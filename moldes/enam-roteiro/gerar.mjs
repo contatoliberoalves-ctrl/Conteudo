@@ -31,6 +31,7 @@ h2{font-size:34px;font-weight:700;color:${C.cinza}}
 .num{flex:none;width:74px;height:74px;border-radius:50%;background:${C.verde};color:#fff;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ptx{font-size:52px;line-height:1.25;font-weight:600;padding-top:6px}
 .ptx b{color:${C.verde}}
+.muitos .box{padding:24px 28px}.muitos .rot{font-size:36px}.muitos .txt{font-size:29px;margin-top:8px}.muitos h1{font-size:60px}
 .base{font-size:24px;color:${C.cinza};margin-top:auto}`;
 const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet"><style>${CSS}</style>`;
 
@@ -43,7 +44,7 @@ function slidesDica(d, meta) {
     ? `<div style="display:flex;gap:22px;align-items:stretch">${d.itens.map((it, i) => `${i ? '<div class="seta">→</div>' : ''}<div class="box" style="flex:1"><div class="rot">${esc(it.rotulo)}</div><div class="txt">${esc(it.texto)}</div></div>`).join('')}</div>`
     : `<div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:26px">${d.itens.map(it => `<div class="box"><div class="rot">${esc(it.rotulo)}</div><div class="txt">${esc(it.texto)}</div></div>`).join('')}</div>`;
   const cab = (etapa) => `${topo(meta, d, etapa)}<div style="margin-top:34px;display:flex;align-items:center;gap:24px"><span class="chip">DICA ${nn(d.n)}</span></div><h1 style="margin-top:18px" data-cabe>${esc(d.titulo)}</h1>`;
-  const s1 = `<div class="sl" id="d${d.n}"><div class="safe">${cab('1/3 · Esquema')}
+  const s1 = `<div class="sl${n > 4 ? ' muitos' : ''}" id="d${d.n}"><div class="safe">${cab('1/3 · Esquema')}
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center"><h2 style="margin-bottom:28px">${esc(d.esquema)}</h2>${itens}</div></div></div>`;
   const s2 = `<div class="sl"><div class="safe">${cab('2/3 · Explique assim')}
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:50px">${d.chave.map((c, i) => `<div class="pt"><div class="num">${i + 1}</div><div class="ptx">${esc(c).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</div></div>`).join('')}</div></div></div>`;
@@ -66,11 +67,11 @@ function capa(meta, dicas) {
   </div></div>`;
 }
 function sumario(meta, dicas) {
-  const col = l => `<div style="display:flex;flex-direction:column;gap:14px">${l.map(d => `<a href="#d${d.n}" style="display:flex;gap:18px;align-items:center;text-decoration:none;color:${C.tinta};background:#fff;border:2px solid ${C.menta};border-radius:16px;padding:10px 18px"><span style="flex:none;width:52px;height:52px;border-radius:50%;background:${C.verde};color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center">${nn(d.n)}</span><span style="font-size:27px;font-weight:600;line-height:1.15">${esc(d.titulo)}</span></a>`).join('')}</div>`;
+  const col = l => `<div style="display:flex;flex-direction:column;gap:10px">${l.map(d => `<a href="#d${d.n}" style="display:flex;gap:18px;align-items:center;text-decoration:none;color:${C.tinta};background:#fff;border:2px solid ${C.menta};border-radius:16px;padding:6px 16px"><span style="flex:none;width:46px;height:46px;border-radius:50%;background:${C.verde};color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center">${nn(d.n)}</span><span style="font-size:25px;font-weight:600;line-height:1.1">${esc(d.titulo)}</span></a>`).join('')}</div>`;
   const m = Math.ceil(dicas.length / 2);
   return `<div class="sl" id="sumario"><div class="safe" style="left:${MX - 60}px;right:${MX - 60}px;top:${MY - 40}px;bottom:${MY - 40}px">
     <div class="topo"><span>Revisão ENAM · ${esc(meta.materia)}</span><span style="color:${C.cinza}">Toque numa dica</span></div>
-    <h1 style="margin:18px 0 26px;font-size:60px">Sumário</h1>
+    <h1 style="margin:10px 0 18px;font-size:52px">Sumário</h1>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">${col(dicas.slice(0, m))}${col(dicas.slice(m))}</div></div></div>`;
 }
 
