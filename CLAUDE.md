@@ -10,6 +10,9 @@ Posts e carrosséis de Instagram gerados por código a partir de moldes. Idioma 
 - `artes/placa-formatura-abc/`: placa de formatura do ABC (20×15 cm, frente com a foto do aluno e verso com a foto da turma) feita por código em 3 variações de tema de conto de fadas; o `README.md` dela diz como gerar.
 - `automacoes/canal-promocoes/`: robô do canal de promoções (Telegram + botão do WhatsApp) que roda no Supabase (Edge Function `promo-bot`, schema `promo`, `pg_cron`). Como configurar, testar e publicar está no `README.md` dele; o código de ativação e os tokens nunca vão para o git.
 
+## Galeria do Daniel
+As peças feitas para o Daniel (placas de formatura, modelos 3D...) ficam em https://claude.ai/artifact/GnPZ2X3AEuUFgabzdt1QeC, montada por `python3 galeria-daniel/gerar.py` a partir das saídas de cada projeto (a lista `PROJETOS` diz de onde vem cada peça); como publicar está no topo do `gerar.py`. Sempre atualize esse mesmo link.
+
 ## Fotos
 O repositório é **público**. Fotos pessoais do dono nunca vão para o git: os originais ficam no Google Drive dele e cada molde tem um script que recria os recortes (ex.: `moldes/estrutura-de-pecas/recortar_fotos.py`). Numa sessão nova sem as fotos, peça o link da pasta do Drive.
 

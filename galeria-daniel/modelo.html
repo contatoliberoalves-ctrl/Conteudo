@@ -1,0 +1,385 @@
+<title>Galeria do Daniel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ateliê: título grande e condensado, cartões de projeto com colagem, grade de peças e visor escuro em tela cheia. */
+:root{
+  --bg:#ECEEF3; --surface:#FFFFFF; --ink:#151925; --muted:#596074; --line:rgba(21,25,37,.12); --chip:#DFE2EA;
+  --acc:#B65A22; --acc-ink:#94440F; --acc-soft:rgba(182,90,34,.12);
+  --sombra:0 1px 2px rgba(21,25,37,.06),0 10px 30px rgba(21,25,37,.08);
+  --display:'Bricolage Grotesque','Arial Narrow','Helvetica Neue',sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --visor:#0D0F15; --visor-ink:#ECEEF4; --visor-muted:#9AA1B3; --visor-line:rgba(236,238,244,.16);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1118; --surface:#181B25; --ink:#ECEEF4; --muted:#9AA1B3; --line:rgba(236,238,244,.12); --chip:#222634;
+  --acc:#E0874A; --acc-ink:#EFA06A; --acc-soft:rgba(224,135,74,.16);
+  --sombra:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1118; --surface:#181B25; --ink:#ECEEF4; --muted:#9AA1B3; --line:rgba(236,238,244,.12); --chip:#222634;
+  --acc:#E0874A; --acc-ink:#EFA06A; --acc-soft:rgba(224,135,74,.16);
+  --sombra:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 80px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-stretch:78%;font-weight:750;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rotulo{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink)}
+
+/* Cabeçalho */
+.topo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;border-bottom:1px solid var(--line);padding-bottom:32px}
+@media (max-width:760px){.topo{grid-template-columns:1fr}}
+h1{font-size:clamp(56px,10vw,120px);line-height:.86;margin-top:12px}
+h1 span{color:var(--acc)}
+.intro{margin:16px 0 0;max-width:58ch;color:var(--muted);font-size:16px}
+.numeros{display:flex;gap:32px;font-variant-numeric:tabular-nums}
+.numeros div{display:flex;flex-direction:column;gap:2px}
+.numeros strong{font-family:var(--display);font-stretch:78%;font-weight:700;font-size:48px;line-height:1}
+.numeros span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* Projetos */
+.sec{display:flex;flex-direction:column;gap:18px}
+.sec-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sec-cab h2{font-size:clamp(30px,4.4vw,44px);line-height:1}
+.sec-cab span{font-size:13px;color:var(--muted)}
+.projetos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.proj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:20px;background:var(--surface);border:2px solid transparent;box-shadow:var(--sombra);transition:border-color .2s}
+.proj:hover{border-color:var(--line)}
+.proj[aria-pressed="true"]{border-color:var(--acc)}
+.colagem{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:5px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--chip)}
+.colagem img{width:100%;height:100%;object-fit:cover;display:block}
+.colagem img:first-child{grid-row:1/3}
+.colagem.uma img:first-child{grid-column:1/3}
+.colagem.duas{grid-template-columns:1fr 1fr}.colagem.duas img:nth-child(2){grid-row:1/3}
+.proj strong{font-family:var(--display);font-stretch:78%;font-weight:700;font-size:30px;line-height:1}
+.proj small{color:var(--muted);font-size:13px}
+.proj small b{color:var(--acc-ink);font-weight:700}
+
+/* Projeto aberto */
+.projeto{display:flex;flex-direction:column;gap:24px}
+.projeto-cab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 44px;align-items:start}
+@media (max-width:860px){.projeto-cab{grid-template-columns:1fr}}
+.formato{display:inline-flex;align-items:center;gap:10px}
+.formato::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--acc)}
+.projeto-cab h2{font-size:clamp(44px,6.4vw,76px);line-height:.92;margin-top:10px}
+.projeto-cab p{margin:12px 0 0;color:var(--muted);max-width:60ch}
+.dicas{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.dicas .rotulo{color:var(--acc)}
+.dicas ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.contagem{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 22px}
+@media (max-width:420px){.grade{grid-template-columns:1fr}}
+.peca{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-width:0}
+.peca .foto{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;background:var(--chip)}
+.peca img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.peca:hover img,.peca:focus-visible img{transform:scale(1.03)}
+.peca .grupo{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(13,15,21,.72);color:#F2F3F6;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(4px)}
+.peca .info{display:flex;flex-direction:column;gap:4px}
+.peca strong{font-family:var(--display);font-stretch:78%;font-weight:700;font-size:27px;line-height:1.02}
+.peca small{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rodape{border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* Visor */
+dialog{border:0;padding:0;margin:0;background:var(--visor);color:var(--visor-ink);max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(8,9,13,.9)}
+.visor{height:100%;display:flex;flex-direction:column;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,calc(env(safe-area-inset-right,0px) + 16px),3vw) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,calc(env(safe-area-inset-left,0px) + 16px),3vw)}
+.visor-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.visor-cab .rotulo{color:var(--acc)}
+.visor-cab h3{font-size:clamp(30px,4.4vw,52px);line-height:1;margin-top:6px}
+.visor-cab p{margin:6px 0 0;color:var(--visor-muted);max-width:70ch;font-size:14px}
+.acoes{display:flex;gap:8px;flex:none}
+.redondo{cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--visor-line);background:rgba(236,238,244,.06);font-size:20px;line-height:1;display:grid;place-items:center;color:var(--visor-ink)}
+.redondo:hover{background:rgba(236,238,244,.16)}
+.redondo:disabled{opacity:.35;cursor:default}
+.imagens{flex:1;min-height:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:center;justify-content:safe center;padding-bottom:4px}
+.imagens figure{margin:0;flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;gap:10px;max-width:100%}
+.imagens img{display:block;height:min(calc(100dvh - 300px),calc((100vw - 140px) * .37));width:auto;max-width:calc(100vw - 48px);object-fit:contain;border-radius:10px;background:#1A1D27}
+@media (max-width:760px){.imagens img{height:auto;width:84vw;max-height:calc(100dvh - 330px)}}
+.imagens figcaption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--visor-muted)}
+.mini{cursor:pointer;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;border:1px solid var(--visor-line);background:rgba(236,238,244,.06);color:var(--visor-ink)}
+.mini:hover{background:rgba(236,238,244,.16)}
+.visor-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border-top:1px solid var(--visor-line);padding-top:14px}
+.visor-pe p{margin:0;font-size:13px;color:var(--visor-muted);max-width:70ch}
+.principal{cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:700;background:var(--acc);color:#14100C;display:inline-flex;align-items:center;gap:10px}
+.principal:hover{filter:brightness(1.08)}
+.principal:disabled,.mini:disabled{opacity:.55;cursor:progress}
+.status{font-size:13px;color:#C9CEDB;min-height:1.2em}
+.so-baixa{display:none}
+.pode-baixar .so-baixa{display:inline-flex}
+.pode-baixar .sem-download{display:none}
+@media (prefers-reduced-motion:reduce){.peca img,.proj{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <div class="rotulo">Ateliê · artes para impressão e modelos 3D</div>
+      <h1>Galeria do <span>Daniel</span></h1>
+      <p class="intro">As peças feitas aqui, organizadas por projeto. Toque numa peça para ver em tamanho grande e baixar os arquivos prontos para a gráfica ou para a impressora 3D.</p>
+    </div>
+    <div class="numeros" id="numeros"></div>
+  </header>
+
+  <section class="sec" aria-labelledby="t-projetos">
+    <div class="sec-cab"><h2 id="t-projetos">Projetos</h2><span id="sub-projetos"></span></div>
+    <div class="projetos" id="projetos"></div>
+  </section>
+
+  <section class="projeto" id="projeto" aria-live="polite"></section>
+
+  <footer class="rodape">
+    <span>Para baixar, abra esta galeria no claude.ai. Cada peça baixa como .zip com tudo o que ela precisa.</span>
+    <span id="atualizado"></span>
+  </footer>
+</div>
+
+<dialog id="visor" aria-labelledby="v-nome">
+  <div class="visor">
+    <div class="visor-cab">
+      <div>
+        <div class="rotulo" id="v-rotulo"></div>
+        <h3 id="v-nome"></h3>
+        <p id="v-resumo"></p>
+      </div>
+      <div class="acoes">
+        <button class="redondo" id="v-ant" aria-label="Peça anterior">‹</button>
+        <button class="redondo" id="v-prox" aria-label="Próxima peça">›</button>
+        <button class="redondo" id="v-fechar" aria-label="Fechar">×</button>
+      </div>
+    </div>
+    <div class="imagens" id="v-imagens"></div>
+    <div class="visor-pe">
+      <p id="v-conteudo"></p>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <button class="principal so-baixa" id="v-zip"></button>
+        <span class="status" id="v-status" role="status"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const DADOS = /*DADOS*/{};
+const DICAS = {
+  "placas": [
+    "Baixe o .zip da opção escolhida: vem a frente e o verso em JPG e os dois PNGs editáveis.",
+    "No PNG editável a janela da foto é transparente: coloque a foto do aluno (ou da turma) por baixo.",
+    "Digite o nome, a série e a escola na plaquinha. Fontes: Playball e Fredoka, grátis no Google Fonts.",
+  ],
+  "modelos-3d": [
+    "Baixe o .zip: vem o 3MF colorido (uma parte por cor) e o STL de uma cor.",
+    "No fatiador, abra o 3MF; se perguntar, carregue como um objeto com várias partes.",
+    "Filamentos: 1 marrom, 2 branco, 3 preto, 4 bege. Use suporte em árvore.",
+  ],
+};
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const mb = (b) => (b / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " MB";
+const projetos = DADOS.projetos || [];
+let atual = null, filtro = "Todas", lista = [], pos = 0, downloads = null;
+
+function numeros() {
+  const pecas = projetos.reduce((n, p) => n + p.itens.length, 0);
+  const imgs = projetos.reduce((n, p) => n + p.itens.reduce((m, i) => m + i.imagens.length, 0), 0);
+  const box = $("#numeros");
+  box.replaceChildren();
+  for (const [v, r] of [[projetos.length, "projetos"], [pecas, "peças"], [imgs, "imagens"]]) {
+    const d = el("div"); d.append(el("strong", null, String(v)), el("span", null, r)); box.append(d);
+  }
+  $("#sub-projetos").textContent = "Escolha um projeto";
+}
+
+function cartoes() {
+  const box = $("#projetos");
+  box.replaceChildren();
+  for (const p of projetos) {
+    const b = el("button", "proj");
+    b.setAttribute("aria-pressed", String(atual === p));
+    const capas = p.itens.slice(0, 3);
+    const c = el("div", "colagem" + (capas.length === 1 ? " uma" : capas.length === 2 ? " duas" : ""));
+    for (const it of capas) { const im = el("img"); im.src = it.capa; im.alt = ""; im.loading = "lazy"; c.append(im); }
+    const s = el("small");
+    s.append(el("b", null, `${p.itens.length} ${p.itens.length === 1 ? "peça" : "peças"}`), document.createTextNode(" · " + p.formato));
+    b.append(c, el("strong", null, p.nome), s);
+    b.addEventListener("click", () => { abrirProjeto(p); history.replaceState(null, "", "#" + p.id); $("#projeto").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    box.append(b);
+  }
+}
+
+function abrirProjeto(p) {
+  atual = p; filtro = "Todas";
+  cartoes();
+  const sec = $("#projeto");
+  sec.replaceChildren();
+  const cab = el("div", "projeto-cab");
+  const esq = el("div");
+  esq.append(el("div", "rotulo formato", p.formato), el("h2", null, p.nome), el("p", null, p.descricao));
+  const dic = el("div", "dicas");
+  dic.append(el("div", "rotulo", "Como usar"));
+  const ol = el("ol");
+  for (const t of DICAS[p.id] || []) ol.append(el("li", null, t));
+  dic.append(ol);
+  cab.append(esq, dic);
+  const barra = el("div", "barra");
+  const grupos = ["Todas", ...new Set(p.itens.map((i) => i.grupo))];
+  const fil = el("div", "filtros");
+  if (grupos.length > 2) {
+    for (const g of grupos) {
+      const b = el("button", null, g);
+      b.setAttribute("aria-pressed", String(g === filtro));
+      b.addEventListener("click", () => { filtro = g; fil.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.textContent === g))); grade(); });
+      fil.append(b);
+    }
+  }
+  const cont = el("span", "contagem");
+  cont.id = "contagem";
+  barra.append(fil, cont);
+  const g = el("div", "grade");
+  g.id = "grade";
+  sec.append(cab, barra, g);
+  grade();
+}
+
+function grade() {
+  lista = atual.itens.filter((i) => filtro === "Todas" || i.grupo === filtro);
+  $("#contagem").textContent = `${lista.length} ${lista.length === 1 ? "peça" : "peças"}`;
+  const g = $("#grade");
+  g.replaceChildren();
+  lista.forEach((it, n) => {
+    const b = el("button", "peca");
+    const f = el("div", "foto");
+    const im = el("img"); im.src = it.capa; im.alt = it.nome; im.loading = "lazy";
+    f.append(im, el("span", "grupo", it.grupo));
+    const info = el("div", "info");
+    info.append(el("strong", null, it.nome), el("small", null, it.resumo));
+    b.append(f, info);
+    b.addEventListener("click", () => abrirVisor(n));
+    g.append(b);
+  });
+}
+
+function abrirVisor(n) {
+  pos = n;
+  const it = lista[n];
+  $("#v-rotulo").textContent = `${atual.nome} · ${it.grupo}`;
+  $("#v-nome").textContent = it.nome;
+  $("#v-resumo").textContent = it.resumo;
+  $("#v-conteudo").textContent = it.conteudo;
+  $("#v-status").textContent = "";
+  const zip = $("#v-zip");
+  zip.textContent = `Baixar tudo (.zip, ${mb(it.baixar.bytes)})`;
+  zip.onclick = () => baixarPeca(it, zip);
+  const box = $("#v-imagens");
+  box.replaceChildren();
+  for (const [k, img] of it.imagens.entries()) {
+    const fig = el("figure");
+    const im = el("img"); im.src = img.src; im.alt = `${it.nome}: ${img.legenda}`; im.width = img.w; im.height = img.h;
+    const cap = el("figcaption");
+    cap.append(el("span", null, img.legenda));
+    const b = el("button", "mini so-baixa", "Baixar JPG");
+    b.addEventListener("click", () => baixar(img.src, `${it.id}-${k + 1}-${img.legenda.toLowerCase().replace(/\s+/g, "-")}.jpg`, b));
+    cap.append(b);
+    fig.append(im, cap);
+    box.append(fig);
+  }
+  box.scrollLeft = 0;
+  $("#v-ant").disabled = n === 0;
+  $("#v-prox").disabled = n === lista.length - 1;
+  const d = $("#visor");
+  if (!d.open) d.showModal();
+}
+
+// O .zip da peça: montado aqui com as imagens publicadas, ou decodificado do .txt (modelos 3D).
+async function montarZip(it) {
+  if (it.baixar.tipo === "b64") {
+    const r = await fetch(it.baixar.src);
+    if (!r.ok) throw { code: "arquivo" };
+    const txt = (await r.text()).trim();
+    const bin = new Uint8Array(txt.length * 3 / 4 - (txt.endsWith("==") ? 2 : txt.endsWith("=") ? 1 : 0));
+    const s = atob(txt);
+    for (let i = 0; i < bin.length; i++) bin[i] = s.charCodeAt(i);
+    return bin;
+  }
+  if (typeof JSZip === "undefined") throw { code: "sem_zip" };
+  const zip = new JSZip();
+  for (const a of it.baixar.arquivos) {
+    const r = await fetch(a.src);
+    if (!r.ok) throw { code: "arquivo" };
+    zip.file(a.nome, await r.blob());
+  }
+  return await zip.generateAsync({ type: "blob", compression: "STORE" });
+}
+
+async function baixarPeca(it, botao) {
+  const st = $("#v-status");
+  if (!downloads) { st.textContent = "Para baixar, abra esta galeria no claude.ai."; return; }
+  botao.disabled = true;
+  st.textContent = "Montando o .zip…";
+  try {
+    const data = await montarZip(it);
+    st.textContent = "Confirme o download…";
+    await downloads.save({ filename: `${it.id}.zip`, data });
+    st.textContent = "Arquivo salvo.";
+  } catch (e) {
+    st.textContent = mensagemErro(e);
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+function mensagemErro(e) {
+  const c = e && e.code;
+  return c === "declined" ? "Download cancelado." : c === "rate_limited" ? "Já há um download aberto. Conclua ou cancele e tente de novo."
+    : c === "host_unavailable" ? "Este app não salva arquivos. Abra a galeria no navegador ou no computador."
+    : c === "sem_zip" ? "Não deu para montar o .zip aqui. Baixe as imagens uma a uma." : "Não deu para baixar agora. Tente de novo.";
+}
+
+async function baixar(url, nome, botao) {
+  const st = $("#v-status");
+  if (!downloads) { st.textContent = "Para baixar, abra esta galeria no claude.ai."; return; }
+  botao.disabled = true;
+  st.textContent = "Preparando o arquivo…";
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw { code: "arquivo" };
+    await downloads.save({ filename: nome, data: await r.blob() });
+    st.textContent = "Arquivo salvo.";
+  } catch (e) {
+    st.textContent = mensagemErro(e);
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+$("#v-fechar").addEventListener("click", () => $("#visor").close());
+$("#v-ant").addEventListener("click", () => pos > 0 && abrirVisor(pos - 1));
+$("#v-prox").addEventListener("click", () => pos < lista.length - 1 && abrirVisor(pos + 1));
+$("#visor").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" && pos > 0) abrirVisor(pos - 1);
+  if (e.key === "ArrowRight" && pos < lista.length - 1) abrirVisor(pos + 1);
+});
+
+function rota() {
+  const id = location.hash.slice(1);
+  abrirProjeto(projetos.find((p) => p.id === id) || projetos[0]);
+}
+window.addEventListener("hashchange", rota);
+numeros();
+if (projetos.length) rota();
+$("#atualizado").textContent = DADOS.atualizado || "";
+
+window.claude?.use?.("downloads").then((d) => {
+  downloads = d;
+  document.body.classList.toggle("pode-baixar", !!d);
+}).catch(() => {});
+</script>
