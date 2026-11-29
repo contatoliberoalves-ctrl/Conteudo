@@ -177,5 +177,95 @@
         "escurecer": 0.15
       }
     ]
+  },
+  {
+    "id": "terminei-samdal-ri",
+    "titulo": "Nativo · Terminei De volta às raízes",
+    "slides": [
+      {
+        "foto": "welcome-to-samdal-ri/cena-02.jpg",
+        "fotoPos": "45% center",
+        "blocos": [
+          {
+            "texto": "terminei\nDe volta às raízes 🌊",
+            "cor": "branco",
+            "y": 1080,
+            "tam": 64
+          }
+        ],
+        "figurinhas": [
+          {
+            "tipo": "slider",
+            "texto": "minha nota",
+            "nota": 9,
+            "emoji": "🥹",
+            "y": 760,
+            "largura": 640
+          }
+        ]
+      },
+      {
+        "foto": "welcome-to-samdal-ri/cena-01.jpg",
+        "fotoPos": "30% center",
+        "escurecer": 0.15,
+        "blocos": [
+          {
+            "texto": "o que ficou em mim:",
+            "cor": "turquesa",
+            "y": 90,
+            "tam": 54
+          },
+          {
+            "texto": "voltar pra casa não é desistir,\né recomeçar",
+            "cor": "branco",
+            "y": 190,
+            "tam": 50
+          }
+        ],
+        "figurinhas": [
+          {
+            "tipo": "enquete",
+            "texto": "já assistiu?",
+            "opcoes": [
+              "Sim, chorei 😭",
+              "Vou começar hoje"
+            ],
+            "y": 1010,
+            "largura": 680
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final-25-21",
+    "titulo": "Nativo · O final de 25, 21",
+    "slides": [
+      {
+        "foto": "vinte-e-cinco-vinte-e-um/poster-02.jpg",
+        "fotoPos": "55% center",
+        "escurecer": 0,
+        "blocos": [
+          {
+            "texto": "o final de 25, 21\nainda me deve uma explicação",
+            "cor": "branco",
+            "y": 90,
+            "tam": 56
+          }
+        ],
+        "figurinhas": [
+          {
+            "tipo": "enquete",
+            "texto": "final justo?",
+            "opcoes": [
+              "Justo",
+              "Injusto 😤"
+            ],
+            "y": 1030,
+            "largura": 620
+          }
+        ]
+      }
+    ]
   }
 ]

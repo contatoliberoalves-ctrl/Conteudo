@@ -16,6 +16,12 @@ Identidade em `moldes/dorama-comum/` (leia o README de lá). Três moldes, cada 
 ## Capas com foto do dorama
 No carrossel, a capa aceita a foto de uma cena de fundo: `estilo` `foto`, `cinema`, `moldura`, `vidro` ou `fotonota` (veja o README do molde). As fotos ficam em `moldes/dorama-comum/fotos/<dorama>/` (fora do git), vindas da pasta "Fotos dos doramas" do Drive do usuário (veja o README de `dorama-comum`). Dorama novo: peça as cenas ao usuário (ele tem um prompt para a IA buscar e pôr no Drive). Use `credito` com a emissora ("Imagem: tvN"). Antes de escrever, olhe `dorama-comum/acervo.json` (o que ele já assistiu e os formatos que já usa). Confira o enquadramento (`fotoPos`) para o rosto não ficar atrás do título.
 
+## Voz do perfil (tirada dos posts antigos do Canva)
+- Conversa com o seguidor como amigo: "Gente,", "kkkk", "pasmem", "maratonar", "shippar", "enredo", "protagonista". Confissão em primeira pessoa ("inclusive eu", "confesso que…", "eu fiquei foi pensativo").
+- Formatos que ele já usa e funcionam: **#Indicação**; reflexão **"sob a óptica de [dorama]"** (história → o que me pegou → paralelo bíblico, às vezes com um personagem da Bíblia como Elias, Davi ou Moisés → versículo); **Ensinos bíblicos em [dorama]** (3 ensinos, cada um com o versículo no fim, em itálico); **o que [dorama] nos ensina a NÃO fazer**; **listas de 3** ("3 doramas pra…", OSTs, filmes, lugares de Seul); **#Acompanhando**; memes de dorameiro; fechamento "e você…?".
+- Equilíbrio: não demoniza dorama, mas aponta com franqueza o que destoa da fé. Avisa spoiler no título.
+- Só fale como quem assistiu de doramas que estão no `acervo.json` (lista `doramas`); os do `banco_de_fotos` que não estão lá servem para indicação geral ou lista de lançamentos, não para "terminei".
+
 ## Tom e conteúdo
 - **Nada com cara de template ou de IA** (pedido do usuário): sem traço antes do rótulo, sem número de página ("EP. 02 / 06"), sem emoji decorativo (💡, ✨, 💬), sem cartões de "salva / compartilha / segue" e sem blocos de enchimento como "antes de dar o play". Cada slide com uma ideia só; na dúvida, corte texto. Fechamento no jeito do perfil: "Então curte, comenta e compartilha com os amigos." + uma pergunta.
 - Fundos lisos levam os trigramas da bandeira esmaecidos nos cantos (`enfeite`), como no Canva antigo do perfil.
