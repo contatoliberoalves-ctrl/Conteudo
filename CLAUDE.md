@@ -14,9 +14,11 @@ O repositório é **público**. Fotos pessoais do dono nunca vão para o git: os
 `materiais/README.md` lista o conteúdo do autor já recebido (estruturas, competências, guia, Diário Constitucional…) e os temas de cada um. Os arquivos em si não ficam no repositório: peça-os ao usuário quando for escrever um post a partir deles.
 
 ## Galeria
-São duas, para caber no limite de 511 arquivos por versão; `galeria/galerias.json` diz quais moldes vão em cada uma (os não listados ficam na principal):
+São três (mais a de Packs), para caber no limite de 511 arquivos por versão; `galeria/galerias.json` diz quais moldes vão em cada uma (os não listados ficam na principal):
 - **Principal** ("Galeria de moldes"): https://claude.ai/artifact/JSzYWuCwSijXjH6GcfzvGq, pasta `galeria/dist`.
 - **Galeria do Líbero** (moldes do @liberofilho, PratFlix, Argumenta, PodConst, Método VDE): https://claude.ai/artifact/6KjmpAJr3nJb7v2k2UiSPM, pasta `galeria/dist-libero`.
+
+- **Galeria Cristão Dorameiro** (moldes `dorama-*` do @cristaodorameiro): https://claude.ai/artifact/DKHKt1S6rZBCCWq5eQLBN5, pasta `galeria/dist-dorama`.
 
 - **Packs de Concursos** (os packs de 5 PDFs do molde `concurso-pdf`, fixada no menu): https://claude.ai/artifact/36kdVavDjiXJDuJttJqufY, pasta `galeria/dist-packs`. Gere com `python3 galeria/packs/gerar.py` (lê `colecoes.json`, os `dados*.json` e as `saida/` do molde) e publique `dist-packs/index.html` com `root: galeria/dist-packs`, `capabilities: {downloads: true}` e o `files` de `dist-packs/files.json` (2 arquivos por material: a tira `.webp` e o `.pdf`).
 

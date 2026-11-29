@@ -100,6 +100,8 @@ h1 span{color:var(--accent)}
 .compacto .proj-btn .capa img:not(:first-child){display:none}
 .compacto .proj-btn strong{font-size:14px;font-family:var(--body);font-weight:600;padding:0}
 .compacto .proj-btn small{display:none}
+.outra-gal{text-decoration:none;color:inherit;background:transparent;border-style:dashed;box-shadow:none}
+.outra-gal .capa{display:grid;place-items:center;font-size:34px;color:var(--accent);background:var(--accent-soft)}
 .compacto .proj-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
 
 /* Moldes */
@@ -437,8 +439,10 @@ const PROJETOS = [
   { id: 'podconst', nome: 'PodConst', perfil: 'Líbero e Natália Valença', teste: m => /podconst/i.test(m.perfil + ' ' + m.id) },
   { id: 'renato', nome: 'Pastor Renato', perfil: 'Interpretação Bíblica', teste: m => /renato/i.test(m.perfil + ' ' + m.id) },
   { id: 'cartorio', nome: 'Cartório', perfil: 'Curral Queimado', teste: m => /cart[oó]rio/i.test(m.perfil + ' ' + m.id) },
+  { id: 'anoreg', nome: 'ANOREG/PE', perfil: 'Notários e Registradores de PE', teste: m => /anoreg/i.test(m.perfil + ' ' + m.id) },
+  { id: 'dorama', nome: 'Cristão Dorameiro', perfil: '@cristaodorameiro', teste: m => /dorameiro|dorama/i.test(m.perfil + ' ' + m.id) },
 ];
-const ORDEM_TESTE = ['cartorio', 'renato', 'vde', 'argumenta', 'podconst', 'concurso', 'etica', 'eduarda', 'constitucional', 'pessoal'];
+const ORDEM_TESTE = ['dorama', 'anoreg', 'cartorio', 'renato', 'vde', 'argumenta', 'podconst', 'concurso', 'etica', 'eduarda', 'constitucional', 'pessoal'];
 const projetoDe = m => (m.projeto && PROJETOS.find(p => p.id === m.projeto)) || ORDEM_TESTE.map(id => PROJETOS.find(p => p.id === id)).find(p => p.teste(m)) || OUTROS;
 const OUTROS = { id: 'outros', nome: 'Outros', perfil: '' };
 const projetosVisiveis = () => [...PROJETOS, OUTROS].filter(p => MOLDES.some(m => projetoDe(m) === p));
@@ -479,8 +483,9 @@ function desenharProjetos() {
       <strong>${esc(p.nome)}</strong>
       <small>${p.perfil ? `${esc(p.perfil)} · ` : ''}${ms.length} ${ms.length === 1 ? 'molde' : 'moldes'} · ${posts} posts</small>
     </button>`;
-  }).join('');
-  document.querySelectorAll('.proj-btn').forEach(b => b.onclick = () => transicao(() => {
+  }).join('') + (projeto ? '' : (GALERIA?.outras || []).map((o, i) => `<a class="proj-btn outra-gal" style="--i:${ps.length + i}" href="${esc(o.url)}" target="_blank" rel="noopener">
+      <div class="capa"><span>↗</span></div><strong>${esc(o.nome)}</strong><small>Abre em outra aba</small></a>`).join(''));
+  document.querySelectorAll('.proj-btn[data-proj]').forEach(b => b.onclick = () => transicao(() => {
     projeto = ps.find(p => p.id === b.dataset.proj); guardar('projeto', projeto.id);
     ativo = moldesDe(projeto).find(m => m.id === ler('molde')) || moldesDe(projeto)[0];
     filtroTema = 'todos'; termo = ''; MARC.clear(); desenharTudo();
