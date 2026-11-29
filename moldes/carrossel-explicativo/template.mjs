@@ -142,78 +142,84 @@ function capaG(c) {
 
 const CAPAS = { G: [capaG, COR.base], A: [capaA, COR.base], C: [capaC, '#FFFFFF'], T: [capaT, COR.base] };
 
+// ——— Miolo "Moderno" (nov/2026) ——— títulos em Inter Tight pesada com a última palavra no verde (ou limonada no
+// escuro), texto em Inter, tudo alinhado à esquerda, listas em blocos retos, alternativas com a letra numa caixa
+// limonada e a "Dica de ouro" num bloco limonada. Sem tracinhos, sem texto gigante translúcido ao fundo.
+const TIT = "font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.035em";
+const TXT = "font-family:Inter,sans-serif";
+const FONTES_MIOLO = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap';
+// Fundos do miolo: claro (branco ou papel) e escuro (mata). O "estilo" muda só a ordem e o tom do claro.
+const CLARO = { bg: CG.branco, bloco: CG.papel, tit: CG.escuro, txt: CG.escuro, mut: CG.cinza, ac: CG.verde, escuro: false };
+const PAPEL = { ...CLARO, bg: CG.papel, bloco: CG.branco };
+const MATA = { bg: CG.escuro, bloco: 'rgba(255,255,255,.07)', tit: '#fff', txt: 'rgba(255,255,255,.92)', mut: 'rgba(255,255,255,.7)', ac: CG.claro, escuro: true };
+const TEMA = {
+  classico: { claro: CLARO, verde: MATA },
+  caderno: { claro: PAPEL, verde: MATA },
+  noturno: { claro: MATA, verde: CLARO },
+};
+// Título: a última palavra na cor de destaque.
+const tituloMod = (linhas, T) => {
+  const t = linhas.join(' ').trim(), i = t.lastIndexOf(' ');
+  return i < 0 ? `<span style="color:${T.ac}">${esc(t)}</span>` : `${esc(t.slice(0, i))} <span style="color:${T.ac}">${esc(t.slice(i + 1))}</span>`;
+};
+// **negrito**: no claro, marca-texto limonada; no escuro, limonada.
+const ricoMod = (s, T) => esc(s).replace(/\*\*(.+?)\*\*/g, T.escuro
+  ? `<b style="font-weight:600;color:${CG.claro}">$1</b>`
+  : `<b style="font-weight:600;background:${CG.claro};padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</b>`);
+// Item "**Rótulo:** texto" vira rótulo pequeno em caixa alta + texto.
+const separa = t => { const m = String(t).match(/^\*\*(.+?):?\*\*:?\s*(.*)$/s); return m && m[2].trim() ? [m[1].replace(/:$/, ''), m[2]] : [null, t]; };
+
 function conteudo(s, k, estilo) {
   const fundo = s.fundo || RITMO[k % RITMO.length];
-  const escuro = fundo === 'verde';
-  const direita = (s.alinhamento || (k % 2 ? 'direita' : 'esquerda')) === 'direita';
   const T = TEMA[estilo][fundo];
-  const titulo = lista(s.titulo).map(l => l.toUpperCase());
-  const alinhar = direita ? 'text-align:right;align-items:flex-end' : 'text-align:left;align-items:flex-start';
-  const linha = direita ? 'row-reverse' : 'row';
-  // "compacto": true encolhe texto e espaçamentos para slides mais cheios (questões, tabelas longas).
   const cp = !!s.compacto;
-  const itens = (arr, marcador) => `<div style="display:flex;flex-direction:column;gap:${cp ? 22 : 34}px;width:100%;${alinhar}">${arr.map((t, i) =>
-    `<div style="display:flex;flex-direction:${linha};gap:24px;align-items:flex-start;max-width:888px">
-      ${marcador(i)}
-      <span style="font-size:${cp ? 34 : 38}px;line-height:${cp ? 1.35 : 1.4};color:${T.txt};text-wrap:pretty">${rico(t, T.negrito)}</span></div>`).join('')}</div>`;
-  const quadrado = () => `<span style="flex:0 0 18px;width:18px;height:18px;border-radius:4px;background:${T.acento};margin-top:17px"></span>`;
-  const rotulo = texto => `<span style="flex:0 0 auto;${bebas};font-size:64px;line-height:.9;color:${T.rotulo};min-width:44px;margin-top:2px">${texto}</span>`;
-  const numero = i => rotulo(String(i + 1).padStart(2, '0'));
-  // "inicio": continua a contagem de letras/romanos quando a lista segue de um slide anterior.
-  const letra = i => rotulo('ABCDEFGH'[i + (s.inicio || 0)]);
-  const romano = i => rotulo(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i + (s.inicio || 0)]);
-  const paragrafos = arr => arr.map(p => `<p style="margin:0;font-size:${cp ? 42 : 46}px;line-height:${cp ? 1.35 : 1.4};color:${T.txt};max-width:888px;text-wrap:pretty">${rico(p, T.negrito)}</p>`).join('');
-
+  const dica = s._tipo === 'dica';
+  const titulo = lista(s.titulo);
+  const tamTit = Math.max(64, Math.min(cp ? 88 : 104, Math.floor(1700 / Math.max(titulo.join(' ').length, 8))));
+  const fs = cp ? 32 : 38;
+  const par = arr => arr.map(p => `<p style="margin:0;${TXT};font-size:${cp ? 36 : 42}px;line-height:1.45;color:${T.txt};text-wrap:pretty">${ricoMod(p, T)}</p>`).join('');
+  const bloco = (conteudo, extra = '') => `<div style="background:${T.bloco};padding:${cp ? '16px 24px' : '26px 30px'};${extra}">${conteudo}</div>`;
+  const rot = r => `<div style="${TXT};font-size:${cp ? 19 : 21}px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${T.ac};margin-bottom:8px">${esc(r)}</div>`;
+  const itensLista = arr => `<div style="display:flex;flex-direction:column;gap:${cp || arr.length > 6 ? 10 : 16}px">${arr.map(t => {
+    const [r, x] = separa(t);
+    return bloco(`${r ? rot(r) : ''}<div style="${TXT};font-size:${fs}px;line-height:1.4;color:${T.txt}">${ricoMod(x, T)}</div>`);
+  }).join('')}</div>`;
+  const caixaLetra = l => `<span style="flex:none;min-width:${cp ? 54 : 62}px;height:${cp ? 54 : 62}px;padding:0 8px;background:${CG.claro};color:${CG.escuro};${TIT};font-size:${cp ? 32 : 38}px;display:flex;align-items:center;justify-content:center">${l}</span>`;
+  const itensMarcados = (arr, marca) => { const m = arr.length > 6; return `<div style="display:flex;flex-direction:column;gap:${cp || m ? 10 : 16}px">${arr.map((t, i) =>
+    `<div style="display:flex;gap:24px;align-items:${m ? 'center' : 'flex-start'};background:${T.bloco};padding:${m ? '10px 20px' : cp ? '14px 22px' : '22px 26px'}">${caixaLetra(marca(i))}<span style="${TXT};font-size:${fs}px;line-height:1.4;color:${T.txt};padding-top:${m ? 0 : cp ? 6 : 8}px">${ricoMod(t, T)}</span></div>`).join('')}</div>`; };
+  const numero = i => String(i + 1);
+  const letra = i => 'ABCDEFGH'[i + (s.inicio || 0)];
+  const romano = i => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i + (s.inicio || 0)];
+  const corpoDica = dica ? `<div style="background:${CG.claro};padding:${cp ? '36px 40px' : '44px 48px'}">${lista(s.texto).map(p => `<p style="margin:0;${TXT};font-size:${cp ? 36 : 40}px;line-height:1.45;font-weight:500;color:${CG.escuro}">${esc(p).replace(/\*\*(.+?)\*\*/g, '<b style="font-weight:700">$1</b>')}</p>`).join('')}</div>` : '';
   return {
     bg: T.bg,
     html: `
-  ${T.decor || ''}
-  ${s.marca ? `<div style="position:absolute;${direita ? 'left:-40px' : 'right:-40px'};bottom:40px;${bebas};font-size:300px;line-height:.8;white-space:nowrap;color:${T.marca}">${esc(s.marca)}</div>` : ''}
-  ${s.figura ? `<img src="${esc(s.figura)}" style="position:absolute;${direita ? 'left:-60px' : 'right:-60px'};bottom:80px;height:560px;object-fit:contain">` : ''}
-  ${handle(T.handle, 'top:64px')}
-  <div data-bloco style="position:absolute;left:96px;right:96px;top:${cp ? 130 : 150}px;bottom:${cp ? 110 : 130}px;display:flex;flex-direction:column;justify-content:center;gap:${cp ? 28 : 40}px;${alinhar}">
-    ${s.barra === true ? `<span style="width:80px;height:6px;background:${T.acento};flex:0 0 auto"></span>` : ''}
-    ${titulo.length ? `<div style="${bebas};font-size:${caber(titulo, cp ? 150 : 200, 110)}px;line-height:.96;color:${T.tit}">${titulo.map(l => T.grifo ? `<span style="background:linear-gradient(transparent 60%,${T.grifo} 60%);padding:0 8px">${esc(l)}</span>` : esc(l)).join('<br>')}</div>` : ''}
-    ${paragrafos(lista(s.texto))}
-    ${s.lista ? itens(s.lista, quadrado) : ''}
-    ${s.numerada ? itens(s.numerada, numero) : ''}
-    ${s.afirmativas ? itens(s.afirmativas, romano) : ''}
-    ${paragrafos(lista(s.textoMeio))}
-    ${s.alternativas ? itens(s.alternativas, letra) : ''}
-    ${paragrafos(lista(s.textoFinal))}
+  ${s.figura ? `<img src="${esc(s.figura)}" style="position:absolute;right:-60px;bottom:80px;height:560px;object-fit:contain">` : ''}
+  <div style="position:absolute;left:90px;top:70px;${TXT};font-size:22px;font-weight:600;color:${T.mut}">@constitucionalgabaritado</div>
+  <div data-bloco style="position:absolute;left:90px;right:90px;top:${cp ? 140 : 160}px;bottom:${cp ? 100 : 130}px;display:flex;flex-direction:column;justify-content:center;gap:${cp ? 28 : 38}px">
+    ${titulo.length ? `<div style="${TIT};font-size:${tamTit}px;line-height:1;color:${T.tit};text-wrap:balance">${tituloMod(titulo, T)}</div>` : ''}
+    ${dica ? corpoDica : par(lista(s.texto))}
+    ${s.lista ? itensLista(s.lista) : ''}
+    ${s.numerada ? itensMarcados(s.numerada, numero) : ''}
+    ${s.afirmativas ? itensMarcados(s.afirmativas, romano) : ''}
+    ${par(lista(s.textoMeio))}
+    ${s.alternativas ? itensMarcados(s.alternativas, letra) : ''}
+    ${par(lista(s.textoFinal))}
   </div>`,
   };
 }
 
-
-// ——— Estilos do miolo ——— (campo "estilo": classico, caderno ou noturno). Cada um define as cores
-// dos slides "claro" e "verde" do ritmo e a decoração de fundo.
-// Uma família só: branco (ou papel), degradê e escuro. O "estilo" muda só a ordem dos fundos.
-const CLARO = { bg: COR.gelo, txt: COR.texto, tit: COR.base, acento: COR.verde, negrito: COR.base, marca: 'rgba(47,122,69,.07)', handle: COR.verde, rotulo: COR.verde };
-const PAPEL = { ...CLARO, bg: CG.papel };
-const DEG = { bg: DEGRADE, txt: 'rgba(255,255,255,.93)', tit: '#fff', acento: COR.claro, negrito: COR.claro, marca: 'rgba(221,235,168,.12)', handle: 'rgba(255,255,255,.8)', rotulo: COR.claro };
-const ESC = { ...DEG, bg: COR.base };
-const TEMA = {
-  classico: { claro: CLARO, verde: DEG },
-  caderno: { claro: PAPEL, verde: ESC },
-  noturno: { claro: ESC, verde: CLARO },
-};
-
-// CTA: tela cheia em degradê, tudo centralizado: rótulo, pergunta grande, chamada e as 3 ações do Instagram.
-const ICONE = {
-  comentar: '<path d="M8 10h32v22H20l-8 7v-7H8z"/>',
-  salvar: '<path d="M13 7h22v34l-11-8-11 8z"/>',
-  enviar: '<path d="M6 22 42 7 30 42l-7-14z"/><path d="M23 28 42 7"/>',
-};
+// CTA: mata, título grande, chamada e as três ações do Instagram em blocos retos.
 function cta(c) {
-  const acoes = [['comentar', c.acao1 || 'Comente'], ['salvar', 'Salve'], ['enviar', 'Envie pra alguém']];
+  const acoes = [c.acao1 || 'Comente', 'Salve', 'Envie pra alguém'];
   return `
-  <div data-bloco style="position:absolute;left:96px;right:96px;top:120px;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;text-align:center">
-    ${c.rotulo ? `<span style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${COR.claro}">${esc(c.rotulo)}</span>` : ''}
-    <div style="${bebas};font-size:${caber([c.pergunta || ''], 170, 110, 860)}px;line-height:.95;color:#fff;text-wrap:balance">${esc((c.pergunta || 'Gostou da explicação?').toUpperCase())}</div>
-    <div style="font-size:40px;font-weight:600;line-height:1.3;color:${CG.nevoa};text-wrap:balance;max-width:820px">${esc(c.chamada || 'Salva pra revisar depois')}</div>
-  </div>
-  ${handle('rgba(255,255,255,.85)', 'bottom:64px')}`;
+  <div style="position:absolute;left:90px;top:70px;${TXT};font-size:22px;font-weight:600;color:rgba(255,255,255,.7)">@constitucionalgabaritado</div>
+  <div data-bloco style="position:absolute;left:90px;right:90px;top:160px;bottom:130px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+    ${c.rotulo ? `<div style="${TXT};font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${CG.claro}">${esc(c.rotulo)}</div>` : ''}
+    <div style="${TIT};font-size:${Math.max(80, Math.min(130, Math.floor(2200 / Math.max((c.pergunta || '').length, 10))))}px;line-height:.98;color:#fff;text-wrap:balance">${tituloMod([c.pergunta || 'Gostou da explicação?'], { ac: CG.claro })}</div>
+    <div style="${TXT};font-size:40px;line-height:1.35;color:rgba(255,255,255,.85);max-width:820px">${esc(c.chamada || 'Salva pra revisar depois')}</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">${acoes.map((a, i) => `<span style="${TXT};font-size:30px;font-weight:600;padding:16px 26px;${i ? 'border:2px solid rgba(255,255,255,.35);color:#fff' : `background:${CG.claro};color:${CG.escuro}`}">${esc(a)}</span>`).join('')}</div>
+  </div>`;
 }
 
 export function renderCarrossel(c) {
@@ -222,11 +228,11 @@ export function renderCarrossel(c) {
   const slides = [
     { bg: fundoCapa, html: fazCapa(c) },
     ...lista(c.slides).map((s, k) => conteudo(s, k, estilo)),
-    { bg: DEGRADE, html: cta({ ...(c.cta || {}) }) },
+    { bg: CG.escuro, html: cta({ ...(c.cta || {}) }) },
   ];
   const total = slides.length;
   const html = `<!doctype html><html><head><meta charset="utf-8">
-<link href="${FONTES_CG}" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="${FONTES_CG}" rel="stylesheet"><link href="${FONTES_MIOLO}" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif}</style></head><body>
 <div id="painel" style="position:relative;width:${total * 1080}px;height:1350px;overflow:hidden">
 ${slides.map((s, i) => `<div id="slide-${i + 1}" style="position:absolute;left:${i * 1080}px;top:0;width:1080px;height:1350px;overflow:hidden;background:${s.bg}">${s.html}</div>`).join('\n')}

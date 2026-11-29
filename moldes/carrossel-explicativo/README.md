@@ -35,6 +35,7 @@ Carrossel de Instagram para explicar um tema em 6 ou 7 slides de 1080×1350: **c
   - `T` Tema: foto do assunto em tela cheia (STF, Congresso, urna, Constituição…, em `../cg-comum/temas/`, créditos em `CREDITOS.md`) com o título no alto. Campos `fundo` (`"temas/stf-fachada.jpg"`) e `fundoPos` (enquadramento, ex.: `"40% center"`).
   - `G` Documento: fundo em degradê, folha inclinada com riscos e correções, carimbo e o autor recortado (`recorte`). Para retificação e anulação.
   (Saíram, a pedido: marca-texto, fita, página de jornal, balão e, em nov/2026, Dividida (B), Painel (D) e Número (F).)
+- Miolo "Moderno" (nov/2026): títulos em Inter Tight pesada (última palavra em verde, ou limonada no escuro), texto em Inter, tudo alinhado à esquerda, listas em blocos retos ("**Rótulo:** texto" vira rótulo pequeno + texto), alternativas e numeradas com a letra numa caixa limonada, "Dica de ouro" (`_tipo: dica`) num bloco limonada. `marca` e `alinhamento` não aparecem mais.
 - `estilo`: ordem dos fundos dos slides de conteúdo, sempre na mesma paleta:
   - `classico`: branco e degradê.
   - `caderno`: papel e verde-escuro.
