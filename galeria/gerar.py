@@ -96,7 +96,7 @@ for pasta in sorted((raiz.parent / 'moldes').iterdir()):
             'id': c['id'],
             'titulo': titulo(c),
             'tema': c.get('tema', ''), 'nativo': nativo(c),
-            'topicos': len(c.get('topicos', [])),
+            'topicos': len(c.get('topicos', [])), 'legenda': c.get('legenda', ''),
             'painel': f'{base}-painel.jpg' if len(slides) > 3 else f'{base}-slides.webp',
             'tira': f'{base}-slides.webp',
             'n': len(slides), 'w': larg, 'h': alt, 'por': por,
