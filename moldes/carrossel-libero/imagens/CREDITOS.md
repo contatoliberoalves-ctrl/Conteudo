@@ -10,3 +10,4 @@ Fotos de domínio público (CC0 ou Public Domain Mark), encontradas pelo Openver
 | justica.jpg | Justice | rawpixel | CC0 | https://www.rawpixel.com/image/9201537/justice |
 | mar-amanhecer.jpg | Sunrise over a blue ocean | Markus Spiske | CC0 | https://www.rawpixel.com/image/432156/free-photo-image-beach-sea-tropical |
 | robo-braco.jpg | Robotic arm machine in the lab | rawpixel | CC0 | https://www.rawpixel.com/image/4042546/photo-image-technology-yellow |
+| davi-alcolumbre-plenario.jpg | Rodrigo Maia, Davi Alcolumbre e Eduardo Gomes (recorte) | Jefferson Rudy/Agência Senado | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rodrigo_Maia,_Davi_Alcolumbre_e_Eduardo_Gomes.jpg |
