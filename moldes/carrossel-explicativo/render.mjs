@@ -25,8 +25,8 @@ const browser = await chromium.launch(launch);
 let problemas = 0;
 for (const c of dados) {
   if (filtro && c.id !== filtro) continue;
-  const foto = path.isAbsolute(c.foto) ? c.foto : '../fotos/' + c.foto;
-  const { html, total } = renderCarrossel({ ...c, foto, _fonte: fonteDe(c.foto) });
+  const foto = !c.foto ? '' : path.isAbsolute(c.foto) ? c.foto : '../fotos/' + c.foto;
+  const { html, total } = renderCarrossel({ ...c, foto, _fonte: c.foto ? fonteDe(c.foto) : undefined });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
   const page = await browser.newPage({ viewport: { width: total * 1080, height: 1350 } });
@@ -74,7 +74,7 @@ for (const c of dados) {
     const s1 = document.getElementById('slide-1'), f = s1.querySelector('[data-caixa]');
     return f && { caixa: f.dataset.caixa.split(',').map(Number), foco: f.dataset.foco ? Number(f.dataset.foco) : null, fundo: getComputedStyle(s1).backgroundColor };
   });
-  const fonte = fonteDe(c.foto);
+  const fonte = c.foto ? fonteDe(c.foto) : undefined;
   if (capaInfo) {
     const [, , W, H] = capaInfo.caixa;
     const geo = fonte ? geometriaFonte(fonte, W, H, capaInfo.foco) : {};

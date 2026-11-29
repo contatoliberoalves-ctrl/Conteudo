@@ -52,11 +52,11 @@ function capaEstante(s) {
 function capaPostit(s) {
   const sig = String(s.sigla || lista(s.pedacos).join(''));
   return `<div style="position:absolute;inset:0;background:#fff"></div>
-    <div style="position:absolute;left:70px;right:70px;top:60px;font-family:'Instrument Serif',serif;font-size:50px;line-height:1.5;color:rgba(21,48,31,.30);text-align:justify">${esc(s.lei || '')} ${esc(s.lei || '')}</div>
+    <div style="position:absolute;left:70px;right:70px;top:60px;font-family:'Instrument Serif',serif;font-size:50px;line-height:1.5;color:rgba(21,48,31,.30);text-align:justify">${[1, 2, 3].map(() => esc(s.lei || '')).join(' ')}</div>
     <div style="position:absolute;left:150px;width:780px;top:380px;height:640px;background:${K.lim};transform:rotate(-3deg);box-shadow:0 26px 40px rgba(0,0,0,.18)">
       <div style="position:absolute;left:300px;top:-26px;width:180px;height:52px;background:rgba(243,242,234,.75);transform:rotate(2deg)"></div>
       <div style="position:absolute;left:60px;top:66px;${IN};font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${K.verde}">Macete · ${esc(s.artigo || '')}</div>
-      <div style="position:absolute;left:56px;right:40px;top:120px;${TITULO};font-size:${s.tsigla || (sig.length > 6 ? 150 : 300)}px;line-height:1;color:${K.mata}">${esc(sig)}</div>
+      <div style="position:absolute;left:56px;right:40px;top:120px;${TITULO};font-size:${s.tsigla || (sig.length > 6 ? 150 : 300)}px;line-height:1;white-space:nowrap;color:${K.mata}">${esc(sig)}</div>
       <div style="position:absolute;left:60px;right:50px;bottom:70px;${TT};font-size:64px;line-height:1;color:${K.mata}">${esc(lista(s.titulo).join(' '))}</div>
     </div>
     <div style="position:absolute;left:0;right:0;bottom:48px;text-align:center"><span style="background:#fff;padding:10px 24px;${IN};font-size:24px;font-weight:600;color:${K.cinza}">@constitucionalgabaritado</span></div>`;

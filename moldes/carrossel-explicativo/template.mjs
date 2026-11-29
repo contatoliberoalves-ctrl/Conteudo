@@ -106,6 +106,7 @@ function capaT(c) {
   <img src="../../cg-comum/${esc(c.fundo || '')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(c.fundoPos || 'center')}">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,10,.88) 0%,rgba(8,14,10,.7) 30%,rgba(8,14,10,.15) 55%,rgba(8,14,10,0) 72%,rgba(8,14,10,.55) 100%)"></div>
   <div data-bloco style="position:absolute;left:96px;right:96px;top:110px;display:flex;flex-direction:column;gap:16px">
+    ${c.noticia ? `<div style="align-self:flex-start;background:#fff;color:${COR.base};font-size:22px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;margin-bottom:8px">Notícia · ${esc(c.noticia.data || '')}${c.noticia.veiculo ? ` · ${esc(c.noticia.veiculo)}` : ''}</div>` : ''}
     ${kick(c.etiqueta, COR.claro)}
     ${apoio ? `<div style="font-size:42px;font-weight:600;color:#fff;margin-top:6px">${esc(apoio)}</div>` : ''}
     <div data-destaque style="${bebas};font-size:${tam}px;line-height:1.02;color:#fff">${d.map((l, i) => i === d.length - 1 ? `<span style="color:${COR.claro}">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
