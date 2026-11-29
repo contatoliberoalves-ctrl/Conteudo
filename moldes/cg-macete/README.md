@@ -2,7 +2,7 @@
 
 Uma sigla ou regra para decorar, com um slide por pedaço.
 
-Base comum em `../cg-comum/base.mjs` (cores e fontes do @constitucionalgabaritado: base `#1c1f1e`, verde `#3b4c49`, verde-claro `#9be0a3`, gelo `#f6f7f6`; Bebas Neue + Poppins; fundo de colmeia; textura). Gerado por `../libero-comum/render-base.mjs`: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`). Saída em `saida/<id>/`.
+Base comum em `../cg-comum/base.mjs` (cores e fontes do @constitucionalgabaritado, ver `../cg-comum/identidade.mjs`). Gerado por `../libero-comum/render-base.mjs`: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`). Saída em `saida/<id>/`.
 
 Em todo slide: `tipo`, `tema` (`verde`, `base` ou `gelo`; nunca 3 iguais seguidos), `kicker`, `titulo` (linhas; `**negrito**`, `{{verde}}`, `[[caixa]]`; `ts` = px).
 
@@ -11,7 +11,7 @@ Slides comuns (cg-comum): `texto` (texto, artigo) · `destaque` (`grande`: núme
 Fotos do autor (fora do git): `fotos/` do molde, `../carrossel-libero/fotos` ou `../carrossel-explicativo/fotos`.
 
 ## Tipos próprios
-- `capa`: foto do autor no alto, sem filtro (`foto`, `fotoY`, `fotoEscala`, `alturaFoto`), e painel em degradê com a sigla: em blocos alternando branco e verde-claro se vier `pedacos` (ex.: ["SO","CI","DI","VA","PLU"], `tped` = px) ou inteira (`sigla`, `tsigla`); `regra` e `artigo` embaixo. Prompts para gerar a foto da capa em outra IA: `PROMPTS-CAPAS.md`.
+- `capa`: sem foto, em três estilos que se revezam (`estilo`; **nunca o mesmo do macete anterior**, para quem passa rápido no feed não achar que é o mesmo post): `tabela` (cada pedaço vira um elemento da tabela periódica, com o inciso e o nome), `estante` (cada pedaço é a lombada de um livro) e `postit` (o texto do artigo ao fundo e a sigla num post-it). Campos: `titulo` (2 linhas), `pedacos`, `nomes` (um por pedaço, curto), `sigla`, `artigo`, `lei` (texto literal do artigo, para o postit), `tsigla`/`tt` (px).
 - `letra`: `letra` (o pedaço, vazado e gigante no canto), `palavra` (com `{{pedaço}}` em verde), `texto`, `artigo`.
 - `resumo`: `sigla` e `itens` ([pedaço, palavra]), `artigo`.
 

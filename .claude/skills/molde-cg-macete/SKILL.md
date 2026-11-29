@@ -11,3 +11,7 @@ Pasta: `moldes/cg-macete/`. Visual em `template.mjs` e `../cg-comum/base.mjs`; p
 2. Cada pedaço com o artigo exato (inciso). Macete do autor tem prioridade; não invente siglas que distorçam o texto da lei.
 3. Foto do autor (fora do git, `../carrossel-explicativo/fotos/`): escolha uma expressão que combine (pensando, apontando).
 4. Gere: `cd moldes/cg-macete && CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs <id>` (✓), confira, atualize a galeria e faça commit.
+
+
+## Capa (nov/2026)
+Sem foto. Escolha `estilo` entre `tabela`, `estante` e `postit`, sempre diferente do macete anterior em `dados.json` (rodízio tabela → estante → postit). Preencha `titulo` (2 linhas), `pedacos`, `nomes` (curtos) e, no postit, `lei` com o texto literal do artigo.

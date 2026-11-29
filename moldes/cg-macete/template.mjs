@@ -1,5 +1,5 @@
 // Molde "Macete" (@constitucionalgabaritado): uma sigla ou regra para decorar (GPS, LIMPE, SOCIDIVAPLU, 3·3·3).
-// Capa com a foto do autor (fotos fora do git), a sigla gigante e "regra para…" ao lado; um slide por pedaço da
+// Capa sem foto em três estilos que se revezam (tabela periódica, estante, post-it); um slide por pedaço da
 // sigla ("letra": pedaço vazado gigante, a palavra com o pedaço em verde, explicação e artigo); "resumo" com a
 // sigla inteira; e os slides comuns de cg-comum (pegadinha, lista, lei, cta…).
 import { DEGRADE as DEGRADE_CG } from '../cg-comum/identidade.mjs';
@@ -10,27 +10,61 @@ const artigo = (a, t) => a ? `<div style="${TEXTO};font-size:26px;font-weight:60
 
 const PESADO = "font-family:'Poppins',sans-serif;font-weight:900;letter-spacing:-.04em";
 
+// Capa sem foto, em três estilos que se revezam (campo "estilo"; nunca o mesmo do macete anterior, para o feed
+// não parecer repetido): "tabela" (cada pedaço é um elemento da tabela periódica, com o inciso e o nome),
+// "estante" (cada pedaço é a lombada de um livro numa prateleira) e "postit" (o texto real do artigo ao fundo
+// e a sigla num post-it colado por cima). Campos: titulo (2 linhas), pedacos, nomes, sigla, artigo, lei (postit).
+const K = { mata: '#15301F', musgo: '#1F4A2E', verde: '#2F7A45', lim: '#DDEBA8', papel: '#F3F2EA', cinza: '#55645A' };
+const FONTES_CAPA = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Inter+Tight:wght@800&family=Instrument+Serif&display=swap" rel="stylesheet">';
+const TT = "font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.035em";
+const IN = "font-family:Inter,sans-serif";
+const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+const elemento = p => /^[A-Za-zÀ-ú]+$/.test(p) ? p[0].toUpperCase() + p.slice(1).toLowerCase() : p;
+const topoCapa = (cor, ac) => `<div style="position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;${IN};font-size:22px;font-weight:600;color:${cor}"><span style="color:${ac};letter-spacing:.14em;text-transform:uppercase">Macete</span><span>@constitucionalgabaritado</span></div>`;
+const tituloCapa = (s, cor, ac) => { const l = lista(s.titulo); return `<div style="position:absolute;left:88px;right:90px;top:150px;${TT};font-size:${s.tt || 104}px;line-height:.98;color:${cor}">${esc(l[0] || '')}${l[1] ? `<br><span style="color:${ac}">${esc(l[1])}</span>` : ''}</div>`; };
+
+function capaTabela(s) {
+  const ped = lista(s.pedacos), nomes = lista(s.nomes), n = ped.length, w = 290;
+  return `<div style="position:absolute;inset:0;background:${K.papel}"></div>${topoCapa(K.cinza, K.verde)}${tituloCapa(s, K.mata, K.verde)}
+    <div style="position:absolute;left:90px;top:${n > 3 ? 560 : 700}px;display:grid;grid-template-columns:repeat(3,${w}px);gap:16px">
+    ${ped.map((p, i) => { const e = elemento(p), cor = i === 0 ? K.lim : i % 2 ? K.mata : K.musgo, fg = i === 0 ? K.mata : K.papel; return `<div style="height:${w}px;background:${cor};color:${fg};position:relative;padding:22px 24px">
+      <div style="${IN};font-size:26px;font-weight:600;opacity:.8">${ROM[i]}</div>
+      <div style="position:absolute;left:22px;top:${e.length > 2 ? 78 : 62}px;${TT};font-size:${e.length > 2 ? 120 : 150}px;letter-spacing:-.04em">${esc(e)}</div>
+      <div style="position:absolute;left:24px;bottom:22px;${IN};font-size:24px;font-weight:500;opacity:.85">${esc(nomes[i] || '')}</div></div>`; }).join('')}
+    </div>
+    <div style="position:absolute;left:90px;bottom:70px;${IN};font-size:26px;font-weight:600;color:${K.verde}">${esc(s.artigo || '')}</div>`;
+}
+
+function capaEstante(s) {
+  const ped = lista(s.pedacos), nomes = lista(s.nomes), n = ped.length, lw = n > 3 ? 150 : 210;
+  const alt = [760, 690, 730, 650, 710, 680, 720], cores = [K.papel, K.lim, K.verde, '#2a5a3a', K.papel, K.lim, K.verde];
+  return `<div style="position:absolute;inset:0;background:${K.mata}"></div>${topoCapa('rgba(243,242,234,.7)', K.lim)}${tituloCapa(s, K.papel, K.lim)}
+    <div style="position:absolute;left:90px;right:90px;bottom:170px;display:flex;align-items:flex-end;gap:12px">
+    ${ped.map((p, i) => { const c = cores[i], fg = c === K.papel || c === K.lim ? K.mata : K.papel; return `<div style="width:${lw}px;height:${alt[i] - (n > 3 ? 60 : 0)}px;background:${c};color:${fg};position:relative;${i === 2 && n > 3 ? 'transform:rotate(-4deg);transform-origin:bottom left;margin-right:24px;' : ''}">
+      <div style="position:absolute;left:0;right:0;top:34px;height:6px;background:${fg};opacity:.25"></div><div style="position:absolute;left:0;right:0;top:48px;height:2px;background:${fg};opacity:.25"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);${TITULO};font-size:${n > 3 ? 120 : 170}px;white-space:nowrap">${esc(p)}</div>
+      <div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;${IN};font-size:${n > 3 ? 17 : 22}px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8">${esc(String(nomes[i] || '').split(' ')[0])}</div></div>`; }).join('')}
+    </div>
+    <div style="position:absolute;left:60px;right:60px;bottom:150px;height:20px;background:#0b1a11"></div>
+    <div style="position:absolute;left:90px;bottom:70px;${IN};font-size:26px;font-weight:600;color:${K.lim}">${esc(s.artigo || '')}</div>`;
+}
+
+function capaPostit(s) {
+  const sig = String(s.sigla || lista(s.pedacos).join(''));
+  return `<div style="position:absolute;inset:0;background:#fff"></div>
+    <div style="position:absolute;left:70px;right:70px;top:60px;font-family:'Instrument Serif',serif;font-size:50px;line-height:1.5;color:rgba(21,48,31,.30);text-align:justify">${esc(s.lei || '')} ${esc(s.lei || '')}</div>
+    <div style="position:absolute;left:150px;width:780px;top:380px;height:640px;background:${K.lim};transform:rotate(-3deg);box-shadow:0 26px 40px rgba(0,0,0,.18)">
+      <div style="position:absolute;left:300px;top:-26px;width:180px;height:52px;background:rgba(243,242,234,.75);transform:rotate(2deg)"></div>
+      <div style="position:absolute;left:60px;top:66px;${IN};font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${K.verde}">Macete · ${esc(s.artigo || '')}</div>
+      <div style="position:absolute;left:56px;right:40px;top:120px;${TITULO};font-size:${s.tsigla || (sig.length > 6 ? 150 : 300)}px;line-height:1;color:${K.mata}">${esc(sig)}</div>
+      <div style="position:absolute;left:60px;right:50px;bottom:70px;${TT};font-size:64px;line-height:1;color:${K.mata}">${esc(lista(s.titulo).join(' '))}</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:48px;text-align:center"><span style="background:#fff;padding:10px 24px;${IN};font-size:24px;font-weight:600;color:${K.cinza}">@constitucionalgabaritado</span></div>`;
+}
+const CAPAS = { tabela: capaTabela, estante: capaEstante, postit: capaPostit };
+
 const TIPOS = {
-  // Capa: a foto no alto, sem filtro, e embaixo um painel em degradê com a sigla grande (cada pedaço numa
-  // caixa reta, quando "pedacos" vier) e a regra. Borda reta entre foto e painel, com um fio verde-claro.
-  capa(s, t, ctx) {
-    const src = s.foto ? ctx.foto(s.foto) : '';
-    const sigla = String(s.sigla || '');
-    const ped = lista(s.pedacos);
-    const px = s.tsigla || Math.min(250, Math.floor(920 / (Math.max(sigla.length, 1) * .5)));
-    const siglaHtml = ped.length
-      ? `<div style="display:flex;gap:12px;flex-wrap:nowrap">${ped.map((p, i) => `<span style="${TITULO};font-size:${s.tped || 150}px;line-height:1;padding:10px 22px 6px;${i % 2 ? `background:${COR.claro};color:${COR.base}` : 'background:#fff;color:' + COR.base}">${esc(p)}</span>`).join('')}</div>`
-      : `<div style="${TITULO};font-size:${px}px;line-height:1;color:#fff;white-space:nowrap;letter-spacing:.02em">${esc(sigla)}</div>`;
-    return `${src ? `<div style="position:absolute;left:0;top:0;width:1080px;height:${s.alturaFoto || 820}px;overflow:hidden"><img src="${src}" style="position:absolute;left:0;top:${s.fotoY ?? 0}px;width:1080px;height:1350px;object-fit:cover;transform:scale(${s.fotoEscala || 1});transform-origin:50% 15%"></div>` : ''}
-      <div style="position:absolute;left:0;right:0;top:${s.alturaFoto || 820}px;bottom:0;background:${DEGRADE_CG};z-index:2"></div>
-      <div style="position:absolute;left:80px;top:${(s.alturaFoto || 820) - 26}px;background:${COR.base};color:${COR.claro};${TEXTO};font-size:22px;font-weight:800;letter-spacing:.2em;padding:10px 20px;z-index:4">MACETE</div>
-      <div style="position:absolute;left:80px;right:80px;top:${(s.alturaFoto || 820) + 60}px;bottom:120px;display:flex;flex-direction:column;justify-content:center;gap:20px;z-index:5">
-        ${siglaHtml}
-        <div style="${TEXTO};font-size:${s.tregra || 40}px;font-weight:700;line-height:1.15;text-transform:uppercase;color:#fff">${lista(s.regra).map(l => rico(l, t)).join(' ')}</div>
-        ${s.artigo ? `<div style="${TEXTO};font-size:26px;font-weight:600;color:${COR.claro}">${esc(s.artigo)}</div>` : ''}
-      </div>
-      <div style="position:absolute;left:0;right:0;bottom:56px;text-align:center;${TEXTO};font-size:24px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.85);z-index:6">@CONSTITUCIONAL<b style="font-weight:800">GABARITADO</b></div>`;
-  },
+  capa(s) { return FONTES_CAPA + (CAPAS[s.estilo] || capaTabela)(s); },
   // Um pedaço da sigla: "letra" vazada gigante, "palavra" (com {{pedaço}} em verde), texto e artigo.
   letra(s, t) {
     const px = s.tl || Math.min(420, Math.floor(1500 / Math.max(String(s.letra).length, 1)));
