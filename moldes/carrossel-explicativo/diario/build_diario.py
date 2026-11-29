@@ -162,10 +162,9 @@ for i, n in enumerate(sorted(CAPA)):
     if 'expl_idx' in aj: expl = [expl[k] for k in aj['expl_idx']]
     ex = pacotes(expl, aj.get('expl_limite', 430))[:livre]
     exp_slides = [{'titulo': 'Explicação' if k == 0 else 'E mais:', '_tipo': 'exp', 'texto': p} for k, p in enumerate(ex)]
-    slides = [{'titulo': 'Dica de ouro', '_tipo': 'dica', 'texto': dica, 'marca': f'DIA {n}'}] + exp_slides + tab + q_slides
+    slides = [{'titulo': 'Dica de ouro', '_tipo': 'dica', 'texto': dica}] + exp_slides + tab + q_slides
     post = {
         'id': f'diario-{n}-{slug(" ".join(destaque))}',
-        'etiqueta': f'Diário Constitucional · Dia {n}',
         'apoio': apoio, 'destaque': destaque, **({'subtitulo': sub} if sub else {}),
         'foto': FOTOS[i] + '.jpg',
         'slides': slides,
