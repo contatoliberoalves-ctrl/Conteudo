@@ -91,7 +91,46 @@ const COMPOE = {
 };
 if (!fs.existsSync(path.join(OUT, 'mascara.png'))) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=760x760', '-vf', "format=gray,geq=lum='if(lt(hypot(X-380,Y-380),378),255,0)'", '-frames:v', '1', path.join(OUT, 'mascara.png')]);
 
-const VERSOES = { v1, v2, v3, v4 };
+
+// v5/v6: só legenda + prints reais da plataforma (fotos/plataforma/, fora do git) aparecendo no alto, sobre a
+// cortina, nos momentos em que ele fala de cada parte. v5: legenda em frase (cartão escuro); v6: legenda dinâmica.
+const PRINTS = [ // [início, fim, arquivo, recorte x0,y0,x1,y1 do print 2000px]
+  [2.6, 7.85, 'p31.png', [90, 170, 1260, 420]],
+  [8.4, 13.3, 'p30.png', [80, 10, 1440, 780]],
+  [13.7, 20.6, 'p31.png', [80, 440, 1080, 790]],
+  [21.2, 27.8, 'p27.png', [70, 30, 1310, 480]],
+  [28.4, 35.6, 'p28.png', [70, 25, 1300, 570]],
+  [36.3, 41.9, 'p29.png', [100, 10, 1300, 480]]];
+const ANIM = .3;
+const RECORTE = {}; // recorte do print em data URI (cache), via Python/PIL
+import { execFileSync as _ex } from 'node:child_process';
+function recorte(arq, c) {
+  const k = arq + c.join(',');
+  if (!RECORTE[k]) RECORTE[k] = 'data:image/jpeg;base64,' + _ex('python3', ['-c', `import sys,io,base64;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB').crop(tuple(map(int,sys.argv[2:6])));im=im.resize((1920,round(im.height*1920/im.width)),Image.LANCZOS);b=io.BytesIO();im.save(b,'JPEG',quality=90);print(base64.b64encode(b.getvalue()).decode())`, path.join(root, 'fotos', 'plataforma', arq), ...c.map(String)], { maxBuffer: 64 << 20 }).toString().trim();
+  return RECORTE[k];
+}
+function print(t) {
+  const p = PRINTS.find(([a, b]) => t >= a && t < b); if (!p) return '';
+  const [a, b, arq, [x0, y0, x1, y1]] = p;
+  const k = Math.min(1, (t - a) / ANIM, (b - t) / ANIM), e = k * k * (3 - 2 * k);
+  const L = 960, esc = L / (x1 - x0), alt = Math.round((y1 - y0) * esc), topo = Math.round(470 - alt / 2);
+  return `<div style="position:absolute;left:60px;top:${topo}px;width:${L}px;height:${alt}px;border-radius:28px;overflow:hidden;opacity:${e.toFixed(2)};transform:translateY(${((1 - e) * 40).toFixed(0)}px) scale(${(.96 + .04 * e).toFixed(3)});box-shadow:0 30px 70px rgba(0,0,0,.45);border:4px solid #fff;background:#fff">
+    <img src="${recorte(arq, [x0, y0, x1, y1])}" style="display:block;width:100%;height:100%"></div>`;
+}
+function v5(t) {
+  let h = print(t);
+  const g = grupos(7).find(g => t >= g.ini && t < g.fim);
+  if (g) h += `<div style="position:absolute;left:80px;right:80px;top:1540px;display:flex;justify-content:center"><div style="background:rgba(43,14,0,.82);border-radius:26px;padding:22px 32px;text-align:center;font-family:Inter;font-weight:700;font-size:52px;line-height:1.25;color:#fff">${g.palavras.map(p => pal(p, `color:${C.laranja}`)).join(' ')}</div></div>`;
+  return h;
+}
+function v6(t) {
+  let h = print(t);
+  const g = grupos(3).find(g => t >= g.ini && t < g.fim);
+  if (g) h += `<div style="position:absolute;left:70px;right:70px;top:1520px;text-align:center;${T};font-size:88px;line-height:1.08;color:#fff;
+    text-shadow:0 6px 0 ${C.carvao},0 0 24px rgba(0,0,0,.55);-webkit-text-stroke:3px ${C.carvao};paint-order:stroke">${g.palavras.map(p => pal(p, `display:inline-block;background:${G};padding:0 16px;border-radius:14px;-webkit-text-stroke:0;text-shadow:none;transform:rotate(-2deg)`)).join(' ')}</div>`;
+  return h;
+}
+const VERSOES = { v1, v2, v3, v4, v5, v6 };
 const pedidas = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(VERSOES);
 
 const launch = {};
@@ -107,6 +146,7 @@ for (const nome of pedidas) {
   const marcos = new Set([0, .6, 4, CTA_INI, FIM]);
   for (const n of [3, 7]) for (const g of grupos(n)) { marcos.add(+g.ini.toFixed(2)); marcos.add(+g.fim.toFixed(2)); }
   for (const [a, b] of TOPICOS) { marcos.add(a); marcos.add(b); }
+  if (nome === 'v5' || nome === 'v6') for (const [a, b] of PRINTS) for (let k = 0; k <= 6; k++) { marcos.add(+(a + k * ANIM / 6).toFixed(3)); marcos.add(+(b - k * ANIM / 6).toFixed(3)); }
   const ts = [...marcos].filter(x => x >= 0 && x <= FIM).sort((a, b) => a - b);
   const dir = path.join(OUT, `${nome}-quadros`); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   let lista = '', ultimo = null, ultimoArq = '';
