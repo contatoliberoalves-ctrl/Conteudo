@@ -1,4 +1,4 @@
-// Modelo visual do "Carrossel Explicativo": capa com foto (layouts A–D, F e G, campo "capa"), 4 ou 5 slides de
+// Modelo visual do "Carrossel Explicativo": capa com foto (layouts A, C, T e G, campo "capa"), 4 ou 5 slides de
 // conteúdo (3 estilos, campo "estilo") e CTA.
 // Gera um painel com todos os slides lado a lado (N × 1080 por 1350). Regras em README.md.
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -62,11 +62,10 @@ const linhasDe = c => lista(c.destaque).map(l => l.toUpperCase());
 // Tamanho do destaque limitado pela largura e pela altura disponível.
 const tamanho = (linhas, max, min, largura, altura) => Math.max(min, Math.min(caber(linhas, max, min, largura), Math.floor(altura / (linhas.length * 0.9))));
 
-// ——— Capas ——— (campo "capa": A, B, C, D ou F; todas usam os mesmos campos: etiqueta, apoio, destaque, subtitulo, elemento)
+// ——— Capas ——— (campo "capa": A, C, T ou G; todas usam os mesmos campos: etiqueta, apoio, destaque, subtitulo)
 
 // Capas novas (sem marca-texto, sem fita, sem página de jornal; fotos sem filtro colorido).
 const kick = (t, cor) => t ? `<div style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${cor}">${esc(t)}</div>` : '';
-const numeroDe = c => (String(c.etiqueta || '').match(/dia\s*(\d+)/i) || [])[1] || '';
 
 // A · Editorial: foto em tela cheia, escurecimento neutro embaixo e o título grande solto, sem caixas.
 function capaA(c) {
@@ -84,24 +83,6 @@ function capaA(c) {
   ${handle('rgba(255,255,255,.8)', 'bottom:60px')}`;
 }
 
-// B · Dividida: foto à esquerda em altura cheia e o título na coluna da direita, sobre o degradê.
-function capaB(c) {
-  const d = linhasDe(c), apoio = lista(c.apoio).join(' ');
-  const tam = tamanho(d, 170, 96, 500, 620);
-  return `
-  ${caixaFoto(c, 0, 0, 480, 1350, 0.3)}
-  <div style="position:absolute;left:480px;right:0;top:0;bottom:0;background:${DEGRADE}"></div>
-  <div style="position:absolute;left:480px;top:0;bottom:0;width:8px;background:${COR.claro}"></div>
-  <div data-bloco style="position:absolute;left:532px;right:44px;top:120px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:22px">
-    ${c.etiqueta ? `<div style="font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${COR.claro};line-height:1.4">${esc(c.etiqueta)}</div>` : ''}
-    <span style="width:70px;height:5px;background:${COR.claro}"></span>
-    ${apoio ? `<div style="font-size:32px;font-weight:600;color:#fff;line-height:1.25">${esc(apoio)}</div>` : ''}
-    <div data-destaque style="${bebas};font-size:${tam}px;line-height:1.08;color:#fff">${d.map(esc).join('<br>')}</div>
-    ${c.subtitulo ? `<div style="font-size:26px;font-weight:500;color:${CG.nevoa};line-height:1.35">${esc(c.subtitulo)}</div>` : ''}
-  </div>
-  <div style="position:absolute;left:532px;right:44px;bottom:64px;font-size:20px;font-weight:500;letter-spacing:1px;color:rgba(255,255,255,.8)">${HANDLE}</div>`;
-}
-
 // C · Quadro: a foto inteira dentro de um passe-partout branco e o título num bloco escuro reto que avança sobre a borda.
 function capaC(c) {
   const d = linhasDe(c), apoio = lista(c.apoio).join(' ');
@@ -116,39 +97,21 @@ function capaC(c) {
   <div style="position:absolute;right:54px;bottom:44px;font-size:22px;font-weight:600;letter-spacing:1px;color:${COR.base}">${HANDLE}</div>`;
 }
 
-// D · Painel: foto no alto e um painel em degradê (escuro → verde) com o título, de borda reta.
-function capaD(c) {
+// T · Tema: foto do assunto (STF, Congresso, urna…, em ../cg-comum/temas/, campo "fundo") em tela cheia, sem véu
+// colorido, e o título no alto, sobre um escurecimento neutro só atrás do texto. "fundoPos" ajusta o enquadramento.
+function capaT(c) {
   const d = linhasDe(c), apoio = lista(c.apoio).join(' ');
-  const tam = tamanho(d, 200, 96, 888, 330 - (apoio ? 56 : 0) - (c.subtitulo ? 60 : 0));
+  const tam = tamanho(d, 210, 100, 888, 400);
   return `
-  ${caixaFoto(c, 0, 0, 1080, 860, 0.36)}
-  <div style="position:absolute;left:0;right:0;top:800px;bottom:0;background:${DEGRADE}"></div>
-  <div style="position:absolute;left:96px;top:784px;width:180px;height:32px;background:${COR.claro}"></div>
-  ${c.elemento ? `<div style="position:absolute;top:130px;right:96px;${bebas};font-size:120px;line-height:.9;color:${COR.claro}">${esc(c.elemento)}</div>` : ''}
-  <div data-bloco style="position:absolute;left:96px;right:96px;top:850px;bottom:130px;display:flex;flex-direction:column;justify-content:center;gap:14px">
-    ${c.etiqueta ? `<div style="font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:${COR.claro}">${esc(c.etiqueta)}</div>` : ''}
-    ${apoio ? `<div style="font-size:38px;font-weight:600;color:#fff">${esc(apoio)}</div>` : ''}
-    <div data-destaque style="${bebas};font-size:${tam}px;line-height:.92;color:#fff">${d.map(esc).join('<br>')}</div>
-    ${c.subtitulo ? `<div style="font-size:32px;font-weight:500;color:${CG.nevoa}">${esc(c.subtitulo)}</div>` : ''}
-  </div>
-  ${handle('rgba(255,255,255,.8)', 'bottom:56px')}`;
-}
-
-// F · Número: degradê com o número do dia vazado ao fundo, a foto num retângulo com fio claro e o título embaixo.
-function capaF(c) {
-  const d = linhasDe(c), apoio = lista(c.apoio).join(' '), n = numeroDe(c);
-  const tam = tamanho(d, 170, 90, 888, 300);
-  return `
-  ${n ? `<div style="position:absolute;left:40px;top:40px;${bebas};font-size:620px;line-height:.85;color:transparent;-webkit-text-stroke:3px rgba(111,211,155,.22)">${esc(n)}</div>` : ''}
-  <div style="position:absolute;left:470px;top:110px;width:540px;height:660px;border:3px solid ${COR.claro};transform:translate(-26px,26px)"></div>
-  ${caixaFoto(c, 470, 110, 540, 660, 0.36)}
-  <div data-bloco style="position:absolute;left:96px;right:96px;top:810px;bottom:120px;display:flex;flex-direction:column;justify-content:center;gap:14px">
+  <img src="../../cg-comum/${esc(c.fundo || '')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(c.fundoPos || 'center')}">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,10,.88) 0%,rgba(8,14,10,.7) 30%,rgba(8,14,10,.15) 55%,rgba(8,14,10,0) 72%,rgba(8,14,10,.55) 100%)"></div>
+  <div data-bloco style="position:absolute;left:96px;right:96px;top:110px;display:flex;flex-direction:column;gap:16px">
     ${kick(c.etiqueta, COR.claro)}
-    ${apoio ? `<div style="font-size:38px;font-weight:600;color:#fff">${esc(apoio)}</div>` : ''}
-    <div data-destaque style="${bebas};font-size:${tam}px;line-height:1.08;color:#fff">${d.map(esc).join('<br>')}</div>
-    ${c.subtitulo ? `<div style="font-size:30px;font-weight:500;color:${CG.nevoa}">${esc(c.subtitulo)}</div>` : ''}
+    ${apoio ? `<div style="font-size:42px;font-weight:600;color:#fff;margin-top:6px">${esc(apoio)}</div>` : ''}
+    <div data-destaque style="${bebas};font-size:${tam}px;line-height:1.02;color:#fff">${d.map((l, i) => i === d.length - 1 ? `<span style="color:${COR.claro}">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
+    ${c.subtitulo ? `<div style="font-size:32px;font-weight:500;color:#fff;max-width:800px">${esc(c.subtitulo)}</div>` : ''}
   </div>
-  ${handle('rgba(255,255,255,.8)', 'bottom:56px')}`;
+  ${handle('rgba(255,255,255,.9)', 'bottom:56px')}`;
 }
 
 // G · Documento: fundo escuro com grade, título no alto, uma folha (ex.: padrão de resposta) inclinada com
@@ -161,7 +124,7 @@ function capaG(c) {
     .replace(/\{\{(.+?)\}\}/g, `<span style="font-family:Caveat,cursive;font-weight:700;font-size:1.7em;line-height:.6;color:${COR.medio};margin:0 4px">$1</span>`)
     .replace(/\*\*(.+?)\*\*/g, '<b style="font-weight:700">$1</b>');
   return `
-  <div style="position:absolute;inset:0;background:linear-gradient(rgba(111,211,155,.06) 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,rgba(111,211,155,.06) 2px,transparent 2px) 0 0/54px 54px,${DEGRADE}"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(221,235,168,.06) 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,rgba(221,235,168,.06) 2px,transparent 2px) 0 0/54px 54px,${DEGRADE}"></div>
   ${c.recorte ? `<img src="../fotos/${esc(c.recorte)}" style="position:absolute;right:-70px;bottom:0;height:${c.recorteH || 800}px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));z-index:2">` : ''}
   <div style="position:absolute;left:70px;top:80px;z-index:4">${c.etiqueta ? `<span style="background:${COR.claro};color:${COR.base};font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:10px 22px">${esc(c.etiqueta)}</span>` : ''}</div>
   <div data-bloco style="position:absolute;left:70px;right:70px;top:150px;z-index:4">
@@ -174,10 +137,10 @@ function capaG(c) {
     ${[86, 70, 92].map(w => `<div style="height:12px;border-radius:6px;background:#e6e9e7;width:${w}%;margin-top:18px"></div>`).join('')}
   </div>
   ${c.carimbo ? `<div style="position:absolute;left:${c.carimboX ?? 420}px;top:${c.carimboY ?? 980}px;transform:rotate(-12deg);border:8px solid #d64545;color:#d64545;${bebas};font-size:${c.carimboT || 86}px;line-height:1;padding:12px 26px 4px;border-radius:12px;background:rgba(251,250,246,.9);z-index:5">${esc(c.carimbo)}</div>` : ''}
-  <div style="position:absolute;left:70px;bottom:44px;font-size:24px;font-weight:500;letter-spacing:1px;color:rgba(111,211,155,.9);z-index:6">${HANDLE}</div>`;
+  <div style="position:absolute;left:70px;bottom:44px;font-size:24px;font-weight:500;letter-spacing:1px;color:rgba(221,235,168,.9);z-index:6">${HANDLE}</div>`;
 }
 
-const CAPAS = { G: [capaG, COR.base], A: [capaA, COR.base], B: [capaB, COR.base], C: [capaC, '#FFFFFF'], D: [capaD, COR.base], F: [capaF, DEGRADE] };
+const CAPAS = { G: [capaG, COR.base], A: [capaA, COR.base], C: [capaC, '#FFFFFF'], T: [capaT, COR.base] };
 
 function conteudo(s, k, estilo) {
   const fundo = s.fundo || RITMO[k % RITMO.length];
@@ -226,9 +189,9 @@ function conteudo(s, k, estilo) {
 // ——— Estilos do miolo ——— (campo "estilo": classico, caderno ou noturno). Cada um define as cores
 // dos slides "claro" e "verde" do ritmo e a decoração de fundo.
 // Uma família só: branco (ou papel), degradê e escuro. O "estilo" muda só a ordem dos fundos.
-const CLARO = { bg: COR.gelo, txt: COR.texto, tit: COR.base, acento: COR.verde, negrito: COR.base, marca: 'rgba(31,138,85,.07)', handle: COR.verde, rotulo: COR.verde };
+const CLARO = { bg: COR.gelo, txt: COR.texto, tit: COR.base, acento: COR.verde, negrito: COR.base, marca: 'rgba(47,122,69,.07)', handle: COR.verde, rotulo: COR.verde };
 const PAPEL = { ...CLARO, bg: CG.papel };
-const DEG = { bg: DEGRADE, txt: 'rgba(255,255,255,.93)', tit: '#fff', acento: COR.claro, negrito: COR.claro, marca: 'rgba(111,211,155,.12)', handle: 'rgba(255,255,255,.8)', rotulo: COR.claro };
+const DEG = { bg: DEGRADE, txt: 'rgba(255,255,255,.93)', tit: '#fff', acento: COR.claro, negrito: COR.claro, marca: 'rgba(221,235,168,.12)', handle: 'rgba(255,255,255,.8)', rotulo: COR.claro };
 const ESC = { ...DEG, bg: COR.base };
 const TEMA = {
   classico: { claro: CLARO, verde: DEG },

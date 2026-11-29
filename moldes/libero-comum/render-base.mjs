@@ -20,8 +20,8 @@ export async function gerarPosts(root, posts, escolher, filtro) {
   posts = posts.filter(c => !filtro || c.id === filtro);
   if (!posts.length) return 0;
   fs.mkdirSync(path.join(root, 'build'), { recursive: true });
-  // Fotos do autor (fora do git): fotos/ do molde, do Carrossel Libero ou do Carrossel Explicativo.
-  const pastas = ['fotos', '../carrossel-libero/fotos', '../carrossel-explicativo/fotos'].map(p => path.join(root, p));
+  // Fotos do autor (fora do git): fotos/ do molde, do Carrossel Libero ou do Carrossel Explicativo; fotos de tema: temas/<nome>.jpg (cg-comum).
+  const pastas = ['fotos', '../carrossel-libero/fotos', '../carrossel-explicativo/fotos', '../cg-comum'].map(p => path.join(root, p));
   const faltando = new Set();
   const ctx = {
     asset: n => 'file://' + path.join(comum, 'assets', n),

@@ -18,13 +18,13 @@ import { CG, DEGRADE, FONTES_CG, TIT_CG, TXT_CG, ARROBA } from '../cg-comum/iden
 const COR = { escuro: CG.escuro, escuro2: CG.escuro2, verde: CG.verde, claro: CG.claro, papel: CG.papel, branco: CG.branco, corpo: CG.tinta, cinza: CG.cinza, nevoa: CG.nevoa, menta: CG.menta };
 const handle = (px, cor) => `<span style="${TXT_CG};font-size:${px}px;color:${cor};font-weight:400;letter-spacing:.06em">${ARROBA}</span>`;
 // Rótulo reto (sem pílula): barra curta + texto espaçado.
-const rotulo = (txt, cor, barra = cor) => `<span style="display:inline-flex;align-items:center;gap:14px;${TXT_CG};font-size:22px;font-weight:700;letter-spacing:.2em;color:${cor};white-space:nowrap"><i style="display:block;width:40px;height:4px;background:${barra}"></i>${esc(txt)}</span>`;
+const rotulo = (txt, cor, barra = cor) => `<span style="display:inline-flex;align-items:center;gap:14px;${TXT_CG};font-size:22px;font-weight:700;letter-spacing:.2em;color:${cor};white-space:nowrap">${esc(txt)}</span>`;
 const grade = cor => `<div style="position:absolute;inset:0;background-image:linear-gradient(${cor} 1px,transparent 1px),linear-gradient(90deg,${cor} 1px,transparent 1px);background-size:90px 90px"></div>`;
 const tema = autoral => autoral
   ? { bg: COR.escuro, tinta: COR.branco, tag: 'CASO AUTORAL', selo: 'AUTORAL' }
   : { bg: DEGRADE, tinta: COR.branco, tag: 'TREINO DE PEÇAS', selo: 'PROVA DA OAB' };
 const SIGLAS = ['MS', 'MS COLETIVO', 'HD', 'HC', 'MI', 'AÇÃO POPULAR', 'ACP', 'ADI', 'ADC', 'ADO', 'ADPF', 'RE', 'ROC', 'RECLAMAÇÃO', 'APELAÇÃO'];
-const cabecalho = (T, cor = T.tinta) => `<div style="position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid ${cor === COR.branco ? 'rgba(255,255,255,.25)' : 'rgba(11,38,25,.18)'}">${handle(24, cor)}${rotulo(T.tag, cor === COR.branco ? COR.claro : COR.verde)}</div>`;
+const cabecalho = (T, cor = T.tinta) => `<div style="position:absolute;left:90px;right:90px;top:84px;display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid ${cor === COR.branco ? 'rgba(255,255,255,.25)' : 'rgba(21,48,31,.18)'}">${handle(24, cor)}${rotulo(T.tag, cor === COR.branco ? COR.claro : COR.verde)}</div>`;
 const pe = (cor, esq = 'LEIA O CASO ATÉ O FIM') => `<div style="position:absolute;left:90px;right:90px;bottom:76px;display:flex;justify-content:space-between;${TXT_CG};font-size:22px;font-weight:600;letter-spacing:.16em;color:${cor}"><span>${esq}</span><span>ARRASTE →</span></div>`;
 // Primeiras linhas do enunciado (sem o comando, sem dizer a peça): só para despertar a leitura.
 const comeco = c => semHifen(lista(c.enunciado)[0] || '').slice(0, 260);
@@ -33,7 +33,7 @@ const comeco = c => semHifen(lista(c.enunciado)[0] || '').slice(0, 260);
 // "folha": QUAL É A PEÇA? grande e a folha de prova com o começo do enunciado, sumindo.
 function capaFolha(c, autoral) {
   const T = tema(autoral);
-  return { bg: T.bg, html: `${grade('rgba(111,211,155,.06)')}${cabecalho(T)}
+  return { bg: T.bg, html: `${grade('rgba(221,235,168,.06)')}${cabecalho(T)}
     <div style="position:absolute;left:90px;right:90px;top:200px;${TIT_CG};font-size:236px;line-height:.9;color:${T.tinta}">QUAL É<br><span style="color:${COR.claro}">A PEÇA?</span></div>
     <div style="position:absolute;left:150px;right:90px;top:720px;height:450px;background:${COR.branco};transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.4);padding:46px 52px;overflow:hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;${TXT_CG};font-size:20px;font-weight:700;letter-spacing:.18em;color:${COR.verde}"><span>${autoral ? 'CASO' : 'ENUNCIADO'}</span><span style="color:${COR.cinza}">VALE 5,00</span></div>
@@ -47,11 +47,11 @@ function capaFolha(c, autoral) {
 function capaSiglas(c, autoral) {
   const T = { ...tema(autoral), bg: COR.escuro };
   const sig = SIGLAS.slice(0, 11);
-  return { bg: T.bg, html: `${grade('rgba(111,211,155,.05)')}${cabecalho(T)}
+  return { bg: T.bg, html: `${grade('rgba(221,235,168,.05)')}${cabecalho(T)}
     <div style="position:absolute;left:90px;right:90px;top:210px;${TIT_CG};font-size:200px;line-height:.92;color:${COR.branco}">QUAL É<br>A <span style="color:${COR.claro}">PEÇA?</span></div>
     <div style="position:absolute;left:90px;right:90px;top:668px;${TXT_CG};font-size:34px;line-height:1.4;color:${COR.nevoa}">Leia o ${autoral ? 'caso' : 'enunciado'} e escolha uma.<br>Só uma é a certa.</div>
     <div style="position:absolute;left:90px;right:90px;top:830px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-      ${sig.map(s => `<span style="display:flex;align-items:center;justify-content:center;height:96px;border:2px solid rgba(111,211,155,.45);${TIT_CG};font-size:${s.length > 6 ? 30 : 44}px;color:${COR.branco}">${s}</span>`).join('')}
+      ${sig.map(s => `<span style="display:flex;align-items:center;justify-content:center;height:96px;border:2px solid rgba(221,235,168,.45);${TIT_CG};font-size:${s.length > 6 ? 30 : 44}px;color:${COR.branco}">${s}</span>`).join('')}
       <span style="display:flex;align-items:center;justify-content:center;height:96px;background:${COR.claro};${TIT_CG};font-size:64px;color:${COR.escuro}">?</span>
     </div>${pe(COR.nevoa)}` };
 }
@@ -59,7 +59,7 @@ function capaSiglas(c, autoral) {
 // "branco": fundo claro, interrogação vazada gigante em verde e a pergunta em faixa escura reta.
 function capaBranco(c, autoral) {
   const T = { ...tema(autoral), tinta: COR.escuro };
-  return { bg: COR.papel, html: `${grade('rgba(11,38,25,.05)')}
+  return { bg: COR.papel, html: `${grade('rgba(21,48,31,.05)')}
     ${cabecalho(T, COR.escuro)}
     <div style="position:absolute;left:90px;top:250px;${TIT_CG};font-size:120px;line-height:1;color:${COR.verde}">VOCÊ ACERTA<br>ESSA?</div>
     <div style="position:absolute;left:0;right:0;top:600px;height:300px;background:${DEGRADE};display:flex;align-items:center;padding-left:90px;${TIT_CG};font-size:170px;line-height:1;white-space:nowrap;color:${COR.branco}">QUAL É A&nbsp;<span style="color:${COR.claro}">PEÇA?</span></div>
@@ -86,9 +86,9 @@ function antes(c, autoral) {
   const qs = lista(c.perguntas).length ? lista(c.perguntas) : ['Quem pede, e quem praticou o ato?', 'O ato é lei, decisão, omissão ou ato administrativo?', 'Qual direito ou regra da Constituição foi atingido?', 'A prova já está pronta ou precisa ser produzida?', 'O que se quer: anular, mandar fazer, declarar ou reformar?'];
   return { bg: COR.branco, html: `
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:84px 90px 90px;color:${COR.escuro}">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid rgba(11,38,25,.15)">${handle(24, COR.escuro)}${rotulo('ANTES DE RESPONDER', COR.verde)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:2px solid rgba(21,48,31,.15)">${handle(24, COR.escuro)}${rotulo('ANTES DE RESPONDER', COR.verde)}</div>
       <div style="margin-top:70px;${TIT_CG};font-size:120px;line-height:.95">MARQUE NO<br><span style="color:${COR.verde}">ENUNCIADO</span></div>
-      <div style="margin-top:56px;display:flex;flex-direction:column;gap:0">${qs.map((q, i) => `<div style="display:flex;gap:26px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(11,38,25,.12)"><span style="flex:none;width:46px;height:46px;border:4px solid ${COR.verde}"></span><span style="${TXT_CG};font-size:36px;font-weight:500;line-height:1.28">${semHifen(q)}</span></div>`).join('')}</div>
+      <div style="margin-top:56px;display:flex;flex-direction:column;gap:0">${qs.map((q, i) => `<div style="display:flex;gap:26px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(21,48,31,.12)"><span style="flex:none;width:46px;height:46px;border:4px solid ${COR.verde}"></span><span style="${TXT_CG};font-size:36px;font-weight:500;line-height:1.28">${semHifen(q)}</span></div>`).join('')}</div>
       <div style="margin-top:auto;background:${COR.escuro};color:${COR.branco};padding:26px 32px;${TXT_CG};font-size:32px;font-weight:600">A peça nasce do requisito, <span style="color:${COR.claro}">não do nome.</span></div>
     </div>` };
 }

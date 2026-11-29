@@ -19,9 +19,9 @@ const COLMEIA = cor => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='18
 
 // Fundos: "verde" (escuro com colmeia), "base" (quase preto), "gelo" (claro).
 export const TEMAS = {
-  verde: { bg: `${COLMEIA('rgba(111,211,155,.08)')} 0 0/180px 312px, ${DEGRADE}`, tit: '#fff', txt: '#E3EBE7', destaque: COR.claro, kicker: COR.claro, cartao: 'rgba(28,31,30,.45)', borda: 'rgba(111,211,155,.22)', linha: 'rgba(255,255,255,.18)', escuro: true },
-  base: { bg: `${COLMEIA('rgba(111,211,155,.06)')} 0 0/180px 312px, ${COR.base}`, tit: '#fff', txt: '#DDE5E1', destaque: COR.claro, kicker: COR.claro, cartao: COR.cartao, borda: 'rgba(111,211,155,.2)', linha: 'rgba(255,255,255,.16)', escuro: true },
-  gelo: { bg: `${COLMEIA('rgba(31,138,85,.07)')} 0 0/180px 312px, #FFFFFF`, tit: COR.texto, txt: COR.texto, destaque: COR.medio, kicker: COR.medio, cartao: '#fff', borda: '#D9E3DE', linha: '#D9E3DE', escuro: false },
+  verde: { bg: `${COLMEIA('rgba(221,235,168,.08)')} 0 0/180px 312px, ${DEGRADE}`, tit: '#fff', txt: '#E6E8DC', destaque: COR.claro, kicker: COR.claro, cartao: 'rgba(28,31,30,.45)', borda: 'rgba(221,235,168,.22)', linha: 'rgba(255,255,255,.18)', escuro: true },
+  base: { bg: `${COLMEIA('rgba(221,235,168,.06)')} 0 0/180px 312px, ${COR.base}`, tit: '#fff', txt: '#E0E2D6', destaque: COR.claro, kicker: COR.claro, cartao: COR.cartao, borda: 'rgba(221,235,168,.2)', linha: 'rgba(255,255,255,.16)', escuro: true },
+  gelo: { bg: `${COLMEIA('rgba(47,122,69,.07)')} 0 0/180px 312px, #FFFFFF`, tit: COR.texto, txt: COR.texto, destaque: COR.medio, kicker: COR.medio, cartao: '#fff', borda: '#DCDDD2', linha: '#DCDDD2', escuro: false },
 };
 
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -80,11 +80,16 @@ export const COMUNS = {
 };
 
 // Monta a página: cada slide é um <section> 1080×1350 com o fundo do tema.
-export function pagina(slides, tipos, ctx, c) {
+// Os mesmos fundos sem a colmeia (Macete: visual mais limpo, só cor e grão).
+export const TEMAS_LISOS = {
+  verde: { ...TEMAS.verde, bg: DEGRADE }, base: { ...TEMAS.base, bg: COR.base }, gelo: { ...TEMAS.gelo, bg: CG.papel },
+};
+
+export function pagina(slides, tipos, ctx, c, temas = TEMAS) {
   const avisos = [];
   const secoes = lista(slides).map((s, i) => {
-    const t = TEMAS[s.tema] || TEMAS.verde;
-    if (!TEMAS[s.tema]) avisos.push(`slide ${i + 1}: tema "${s.tema}" não existe (${Object.keys(TEMAS).join(', ')})`);
+    const t = temas[s.tema] || temas.verde;
+    if (!temas[s.tema]) avisos.push(`slide ${i + 1}: tema "${s.tema}" não existe (${Object.keys(temas).join(', ')})`);
     const f = tipos[s.tipo] || COMUNS[s.tipo];
     if (!f) avisos.push(`slide ${i + 1}: tipo "${s.tipo}" não existe`);
     return `<section id="slide-${i + 1}" style="background:${t.bg}">${(f || COMUNS.texto)(s, t, ctx, c, i)}${textura(t)}</section>`;

@@ -17,3 +17,5 @@ Posts de rito (PEC, impeachment, veto…) têm `etapas` no carrossel: `[{nome, q
 - `capa`: `selo` (padrão "PLANTÃO CONSTITUCIONAL"), `titulo` (cada linha numa faixa verde), `pergunta` (pílula), `fotos` (1 ou 2 recortes PNG sem fundo das autoridades, em `fotos/`: saem em preto e branco; `alturaFotos`) ou `icone` (`congresso`, `stf`, `planalto`, `cpi`, `relogio`, `escudo`, `sirene`, `passaporte`) quando não houver foto; `fundo` (imagem em `fotos/`, ex.: arte de IA, com `fundoPos`) vira o fundo da capa, escurecido e puxado para o verde. Prompts prontos em `PROMPTS-CAPAS.md`.
 - `linha`: passos ligados por uma linha (`itens`: [{`titulo`, `texto`, `artigo`, `n`}], `atual` acende um passo).
 - `versus`: comparação em duas colunas (`lados`: [a, b]; `linhas`: [[critério, a, b]]).
+
+Fundos de capa (nov/2026): use `"fundo": "temas/<arquivo>.jpg"` (fotos do tema em `../cg-comum/temas/`, créditos em `CREDITOS.md`) e `fundoPos` para o enquadramento. A foto entra sem véu colorido; só um escurecimento neutro atrás do título (mais forte nas capas de passo a passo, por causa da trilha).

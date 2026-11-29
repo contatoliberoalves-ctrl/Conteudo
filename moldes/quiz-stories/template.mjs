@@ -4,11 +4,11 @@
 // no seguinte, o gabarito com a explicação e o fundamento. O trilho continua de um story para o outro.
 
 const TEMAS = {
-  dark:  { bg: '#0b2619', title: '#e8eeee', fg: '#b9cbc3', accent: '#6FD39B', cardBg: '#123A27', cardFg: '#e8eeee', pillBg: '#6FD39B', pillFg: '#0b2619', vazado: 'rgba(111,211,155,.22)', no: '#0b2619' },
-  light: { bg: '#FFFFFF', title: '#0b2619', fg: '#1f3a2e', accent: '#1F8A55', cardBg: '#0b2619', cardFg: '#e8eeee', pillBg: '#0b2619', pillFg: '#e8eeee', vazado: 'rgba(31,138,85,.20)', no: '#e8eeee' },
-  mint:  { bg: 'linear-gradient(160deg,#173F2D 0%,#1B4F37 55%,#225F40 100%)', title: '#FFFFFF', fg: '#DCEFE3', accent: '#6FD39B', cardBg: '#0B2619', cardFg: '#F2F6F3', pillBg: '#0B2619', pillFg: '#F2F6F3', vazado: 'rgba(111,211,155,.22)', no: '#1F8A55' },
+  dark:  { bg: '#15301F', title: '#ECEDE3', fg: '#C3CBB8', accent: '#DDEBA8', cardBg: '#1F4A2E', cardFg: '#ECEDE3', pillBg: '#DDEBA8', pillFg: '#15301F', vazado: 'rgba(221,235,168,.22)', no: '#15301F' },
+  light: { bg: '#FFFFFF', title: '#15301F', fg: '#1F4A2E', accent: '#2F7A45', cardBg: '#15301F', cardFg: '#ECEDE3', pillBg: '#15301F', pillFg: '#ECEDE3', vazado: 'rgba(47,122,69,.20)', no: '#ECEDE3' },
+  mint:  { bg: 'linear-gradient(160deg,#15301F 0%,#1A3D27 55%,#1F4A2E 100%)', title: '#FFFFFF', fg: '#E9F0D2', accent: '#DDEBA8', cardBg: '#15301F', cardFg: '#F3F2EA', pillBg: '#15301F', pillFg: '#F3F2EA', vazado: 'rgba(221,235,168,.22)', no: '#2F7A45' },
 };
-const VERDE = '#1F8A55', MENTA = '#6FD39B', ESCURO = '#0b2619', GELO = '#e8eeee', ERRO = '#e2574c';
+const VERDE = '#2F7A45', MENTA = '#DDEBA8', ESCURO = '#15301F', GELO = '#ECEDE3', ERRO = '#e2574c';
 // Pergunta e gabarito em temas diferentes, alternando entre os quizzes.
 const PARES = [['dark', 'light'], ['mint', 'dark'], ['light', 'dark']];
 const W = 1080, H = 1920;
@@ -73,7 +73,7 @@ section{position:relative;width:${W}px;height:${H}px;overflow:hidden}
 h1,h2,.numero,.botao{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase}
 .topo{position:absolute;left:96px;right:96px;top:250px;z-index:3}
 .kicker{display:flex;align-items:center;gap:16px;font:600 26px Poppins;letter-spacing:4px;text-transform:uppercase}
-.kicker i{display:block;width:48px;height:3px;flex:none}
+.kicker i{display:none}
 h1{font-size:176px;line-height:.94;margin-top:26px}
 .numero{position:absolute;right:40px;top:150px;font-size:560px;line-height:.8;color:transparent;z-index:1}
 .cartao{position:absolute;left:96px;right:96px;border-radius:28px;padding:60px 60px 56px;font-size:50px;font-weight:500;line-height:1.3;text-wrap:pretty;overflow:hidden;z-index:3}

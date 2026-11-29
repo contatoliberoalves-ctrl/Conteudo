@@ -3,12 +3,12 @@
 // renderCarrossel(c) devolve { html, total }; o render.mjs fotografa a faixa e recorta de 1080 em 1080.
 
 const TEMAS = {
-  dark:  { bg: '#0b2619', title: '#e8eeee', fg: '#b9cbc3', strong: '#e8eeee', accent: '#6FD39B', num: '#6FD39B', cardBg: '#123A27', cardFg: '#e8eeee', cardAccent: '#6FD39B', border: '#6FD39B', counter: '#6FD39B', hlBg: '#6FD39B', hlFg: '#0b2619', pillBg: '#6FD39B', pillFg: '#0b2619' },
-  light: { bg: '#FFFFFF', title: '#0b2619', fg: '#1f3a2e', strong: '#0b2619', accent: '#1F8A55', num: '#6FD39B', cardBg: '#0b2619', cardFg: '#e8eeee', cardAccent: '#6FD39B', border: '#6FD39B', counter: '#1F8A55', hlBg: '#6FD39B', hlFg: '#0b2619', pillBg: '#6FD39B', pillFg: '#0b2619' },
-  mint:  { bg: 'linear-gradient(160deg,#173F2D 0%,#1B4F37 55%,#225F40 100%)', title: '#FFFFFF', fg: '#DCEFE3', strong: '#FFFFFF', accent: '#6FD39B', num: '#6FD39B', cardBg: '#0B2619', cardFg: '#F2F6F3', cardAccent: '#6FD39B', border: '#6FD39B', counter: '#6FD39B', hlBg: '#6FD39B', hlFg: '#0B2619', pillBg: '#0B2619', pillFg: '#F2F6F3' },
+  dark:  { bg: '#15301F', title: '#ECEDE3', fg: '#C3CBB8', strong: '#ECEDE3', accent: '#DDEBA8', num: '#DDEBA8', cardBg: '#1F4A2E', cardFg: '#ECEDE3', cardAccent: '#DDEBA8', border: '#DDEBA8', counter: '#DDEBA8', hlBg: '#DDEBA8', hlFg: '#15301F', pillBg: '#DDEBA8', pillFg: '#15301F' },
+  light: { bg: '#FFFFFF', title: '#15301F', fg: '#1F4A2E', strong: '#15301F', accent: '#2F7A45', num: '#DDEBA8', cardBg: '#15301F', cardFg: '#ECEDE3', cardAccent: '#DDEBA8', border: '#DDEBA8', counter: '#2F7A45', hlBg: '#DDEBA8', hlFg: '#15301F', pillBg: '#DDEBA8', pillFg: '#15301F' },
+  mint:  { bg: 'linear-gradient(160deg,#15301F 0%,#1A3D27 55%,#1F4A2E 100%)', title: '#FFFFFF', fg: '#E9F0D2', strong: '#FFFFFF', accent: '#DDEBA8', num: '#DDEBA8', cardBg: '#15301F', cardFg: '#F3F2EA', cardAccent: '#DDEBA8', border: '#DDEBA8', counter: '#DDEBA8', hlBg: '#DDEBA8', hlFg: '#15301F', pillBg: '#15301F', pillFg: '#F3F2EA' },
 };
 const ORDEM = ['dark', 'light', 'mint'];
-const VERDE = '#1F8A55';
+const VERDE = '#2F7A45';
 const W = 1080, H = 1350;
 const PAD = 96, PAD_LIGACAO = 300;
 const TOPOS = [420, 640, 360, 700]; // y do topo da figura/foto, em rodízio pelas divisões
@@ -65,7 +65,7 @@ function tamanho(texto, base, coluna, fator = 0.46) {
 
 const selo = t => `<div class="selo" style="background:${t.pillBg};color:${t.pillFg}"><b>@CONSTITUCIONAL</b>GABARITADO</div>`;
 // Cabeçalho da capa: perfil, fio e o ícone do tema inteiro num círculo vazado.
-const cabecalho = (c, t, bg) => `<div class="capa-cab" style="color:${t.accent};border-bottom:2px solid ${bg === 'mint' ? 'rgba(255,255,255,.25)' : bg === 'light' ? 'rgba(11,38,25,.15)' : 'rgba(111,211,155,.3)'}">
+const cabecalho = (c, t, bg) => `<div class="capa-cab" style="color:${t.accent};border-bottom:2px solid ${bg === 'mint' ? 'rgba(255,255,255,.25)' : bg === 'light' ? 'rgba(21,48,31,.15)' : 'rgba(221,235,168,.3)'}">
     <span><b>@CONSTITUCIONAL</b>GABARITADO</span>
     ${c.icone ? `<span class="capa-ic" style="border-color:${t.accent}">${icone(c.icone, 64, t.accent, 6)}</span>` : ''}
   </div>`;
@@ -191,7 +191,7 @@ export function renderCarrossel(c) {
     }
     if (c.link === 'icones') {
       const nome = (c.icones || [])[k] || c.icone, d = 300, top = TOPOS[k % TOPOS.length] + 40;
-      return `<div class="lig selo-ic" data-ligacao style="left:${cx - d / 2}px;top:${top}px;width:${d}px;height:${d}px;transform:rotate(${k % 2 ? 8 : -8}deg)">${icone(nome, 170, '#f4f8f6', 6)}</div>`;
+      return `<div class="lig selo-ic" data-ligacao style="left:${cx - d / 2}px;top:${top}px;width:${d}px;height:${d}px;transform:rotate(${k % 2 ? 8 : -8}deg)">${icone(nome, 170, '#F6F5EE', 6)}</div>`;
     }
     const f = FIGURAS[c.shape] || FIGURAS.ring;
     const top = TOPOS[k % TOPOS.length] + 60;
@@ -217,7 +217,7 @@ section{position:relative;flex:none;width:${W}px;height:${H}px;overflow:hidden}
 .selo{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);padding:8px 18px;border-radius:8px;font:400 24px Poppins;white-space:nowrap;z-index:3}
 .selo b{font-weight:700}
 .kicker{display:flex;align-items:center;gap:16px;font:600 24px Poppins;letter-spacing:4px;text-transform:uppercase}
-.kicker i{display:block;width:48px;height:3px;flex:none}
+.kicker i{display:none}
 h1,.num,.hl,.cartao span,.letras span,h2{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;line-height:.96}
 h1{overflow-wrap:normal;line-height:1.02}
 .pre{font:300 44px Poppins;line-height:1.2}
@@ -226,7 +226,7 @@ h1{overflow-wrap:normal;line-height:1.02}
 .corpo{font-size:35px;line-height:1.45;text-wrap:pretty}
 .corpo b{font-weight:700}
 mark{background:none;color:inherit;font-weight:700}
-h1 mark{color:#6FD39B}
+h1 mark{color:#DDEBA8}
 .caixa{padding:28px 32px;border-radius:20px;font-size:31px;line-height:1.45;text-wrap:pretty}
 .cab{display:flex;align-items:baseline;gap:28px}
 .num{font-size:180px;line-height:.8}
@@ -259,7 +259,7 @@ h1 mark{color:#6FD39B}
 .of-itens i{font-style:normal;font-weight:700}
 .of-botao{display:flex;align-items:center;gap:18px;padding:24px 56px;border-radius:60px;font:700 40px Poppins;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .of-botao span{font-size:44px}
-.selo-ic{border-radius:50%;background:${VERDE};border:10px solid #f4f8f6;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.selo-ic{border-radius:50%;background:${VERDE};border:10px solid #F6F5EE;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 50px rgba(0,0,0,.28)}
 .capa-cab{position:absolute;left:96px;right:96px;top:96px;height:96px;display:flex;align-items:center;justify-content:space-between;font:400 24px Poppins;letter-spacing:2px;z-index:3}
 .capa-cab b{font-weight:700}
 .capa-ic{width:86px;height:86px;border-radius:50%;border:3px solid;display:flex;align-items:center;justify-content:center;margin-bottom:-6px}
@@ -267,10 +267,10 @@ h1 mark{color:#6FD39B}
 .capa-bloco .sub{padding-top:30px;font-size:36px;max-width:700px}
 .foto{border-radius:24px}
 .foto.vazia{border:4px dashed ${VERDE};background:rgba(232,238,238,.85)}
-.ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px;text-align:center;font:400 28px Poppins;color:#1f3a2e}
+.ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px;text-align:center;font:400 28px Poppins;color:#1F4A2E}
 .ph b{font:600 20px Poppins;letter-spacing:4px;color:${VERDE}}
 .trilho{position:absolute;top:1296px;z-index:2}
-.no{position:absolute;top:1283px;width:30px;height:30px;border-radius:50%;background:#e8eeee;border:3px solid ${VERDE};z-index:3}
+.no{position:absolute;top:1283px;width:30px;height:30px;border-radius:50%;background:#ECEDE3;border:3px solid ${VERDE};z-index:3}
 .seta{position:absolute;top:1285.5px;width:0;height:0;border-left:24px solid ${VERDE};border-top:12px solid transparent;border-bottom:12px solid transparent;z-index:3}
 </style></head><body><div class="faixa">${secoes}${ligacoes}${trilho}</div></body></html>`;
   return { html, total: n, avisos };

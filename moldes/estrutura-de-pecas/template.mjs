@@ -15,11 +15,11 @@ function fotoNaCaixa(c, x0, y0, W, H, estiloRecorte) {
 export function renderCarrossel(c) {
   const light = c.tema === 'claro';
   const T = {
-    cardBg: light ? '#F2F6F3' : 'linear-gradient(160deg,#173F2D 0%,#1B4F37 55%,#225F40 100%)', cardInk: light ? '#0B2619' : '#F2F6F3', cardHead: light ? '#0B2619' : '#FFFFFF',
-    cardRule: light ? 'rgba(11,38,25,.16)' : 'rgba(255,255,255,.14)', cardLine: light ? 'rgba(11,38,25,.07)' : 'rgba(255,255,255,.05)',
-    s3Bg: light ? 'linear-gradient(160deg,#173F2D 0%,#1B4F37 55%,#225F40 100%)' : '#F2F6F3', s3Ink: light ? '#FFFFFF' : '#0B2619', s3Line: light ? 'rgba(255,255,255,.05)' : 'rgba(11,38,25,.07)',
-    ctaBg: light ? '#FFFFFF' : '#0B2619', ctaInk: light ? '#0B2619' : '#FFFFFF',
-    acc: light ? '#1F8A55' : '#6FD39B', accCta: light ? '#1F8A55' : '#6FD39B',
+    cardBg: light ? '#F3F2EA' : 'linear-gradient(160deg,#15301F 0%,#1A3D27 55%,#1F4A2E 100%)', cardInk: light ? '#15301F' : '#F3F2EA', cardHead: light ? '#15301F' : '#FFFFFF',
+    cardRule: light ? 'rgba(21,48,31,.16)' : 'rgba(255,255,255,.14)', cardLine: light ? 'rgba(21,48,31,.07)' : 'rgba(255,255,255,.05)',
+    s3Bg: light ? 'linear-gradient(160deg,#15301F 0%,#1A3D27 55%,#1F4A2E 100%)' : '#F3F2EA', s3Ink: light ? '#FFFFFF' : '#15301F', s3Line: light ? 'rgba(255,255,255,.05)' : 'rgba(21,48,31,.07)',
+    ctaBg: light ? '#FFFFFF' : '#15301F', ctaInk: light ? '#15301F' : '#FFFFFF',
+    acc: light ? '#2F7A45' : '#DDEBA8', accCta: light ? '#2F7A45' : '#DDEBA8',
   };
   const titulo = c.titulo.map(l => l.toUpperCase());
   const maxLen = Math.max(...titulo.map(l => l.length));
@@ -42,21 +42,20 @@ export function renderCarrossel(c) {
   <div style="position:absolute;left:2160px;top:0;width:1080px;height:1350px;background-image:repeating-radial-gradient(circle at 80% 30%,transparent 0 38px,${T.s3Line} 38px 40px);opacity:.5"></div>
 
   <!-- SLIDE 1: capa -->
-  <div id="slide-1" style="position:absolute;left:0;top:0;width:1080px;height:1350px;background:#0B2619;overflow:hidden">
+  <div id="slide-1" style="position:absolute;left:0;top:0;width:1080px;height:1350px;background:#15301F;overflow:hidden">
     <div data-foto style="position:absolute;left:0;top:0;width:1020px;height:${c.fotoAltura || 1000}px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)">
       ${fotoNaCaixa(c, 0, 0, 1020, c.fotoAltura || 1000, `position:absolute;left:0;top:0;width:1020px;height:${c.fotoAltura || 1000}px;object-fit:cover;object-position:center top`)}
     </div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,10,.15) 0%,rgba(8,12,10,0) 30%,rgba(8,12,10,.55) 50%,#0A0F0C 66%)"></div>
     <div style="position:absolute;left:84px;right:120px;bottom:190px;display:flex;flex-direction:column;gap:20px">
-      <div style="display:flex;align-items:center;gap:18px">
-        <span style="width:64px;height:5px;background:#6FD39B"></span>
-        <span style="font-size:34px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6FD39B">${esc(c.kicker || 'Estrutura de Peças')}</span>
+      <div style="display:flex;align-items:center">
+        <span style="font-size:34px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#DDEBA8">${esc(c.kicker || 'Estrutura de Peças')}</span>
       </div>
       <div style="${bebas};font-size:${titleSize}px;line-height:${titleLH};color:#fff">${titulo.map(l => `<div>${esc(l)}</div>`).join('')}</div>
     </div>
     <div style="position:absolute;left:84px;right:120px;bottom:84px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:26px;letter-spacing:.04em">
       <span style="font-weight:300">${handle}</span>
-      <span style="display:flex;align-items:center;gap:12px;font-weight:500;opacity:.85">Arraste <span style="font-size:34px;color:#6FD39B">→</span></span>
+      <span style="display:flex;align-items:center;gap:12px;font-weight:500;opacity:.85">Arraste <span style="font-size:34px;color:#DDEBA8">→</span></span>
     </div>
   </div>
 
@@ -96,14 +95,13 @@ export function renderCarrossel(c) {
   <div style="position:absolute;left:2220px;top:0;width:1020px;height:1350px;display:flex;flex-direction:column;align-items:center;padding:140px 90px 120px 90px">
     <div style="font-size:30px;letter-spacing:.04em;font-weight:300;color:${T.s3Ink}">${handle}</div>
     <div style="margin-top:auto;width:100%;background:${T.ctaBg};padding:64px 56px 60px;display:flex;flex-direction:column;align-items:center;gap:36px;box-shadow:0 40px 80px rgba(0,0,0,.18)">
-      <span style="width:120px;height:5px;background:${T.accCta};border-radius:3px"></span>
       <div style="${bebas};font-size:112px;line-height:1.02;text-align:center;color:${T.ctaInk};text-wrap:balance">${esc(c.ctaTitulo || 'Gostou de aprender o funcionamento da peça?')}</div>
       <div style="font-size:34px;font-weight:600;color:${T.accCta};text-align:center">${esc(c.ctaSub || 'Então já salva pra revisar depois')}</div>
     </div>
     <div style="display:flex;gap:18px;margin-top:40px">
       ${['SALVAR', 'COMPARTILHAR'].map(t => `<span style="font-size:24px;font-weight:600;letter-spacing:.08em;color:${T.s3Ink};border:2px solid ${T.s3Ink};padding:10px 26px;opacity:.8">${t}</span>`).join('')}
     </div>
-    <div style="margin-top:auto;width:200px;height:200px;border-radius:50%;background:#F2F6F3;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.15)">
+    <div style="margin-top:auto;width:200px;height:200px;border-radius:50%;background:#F3F2EA;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.15)">
       <img src="../assets/logo.png" style="width:160px;height:160px;object-fit:contain;mix-blend-mode:multiply">
     </div>
   </div>

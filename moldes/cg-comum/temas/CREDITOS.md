@@ -1,0 +1,28 @@
+# Fotos de tema (Wikimedia Commons)
+
+Usadas no fundo das capas. Licenças livres; crédito exigido pelas CC BY / CC BY-SA:
+
+- `senado-plenario.jpg`: [Plenário do Senado (27892785047).jpg](https://commons.wikimedia.org/wiki/File:Plenário_do_Senado_(27892785047).jpg), Senado Federal, CC BY 2.0
+- `senado-plenario-2.jpg`: [Senado Federal do Brasil Fotos produzidas pelo Senado (16419054302).jpg](https://commons.wikimedia.org/wiki/File:Senado_Federal_do_Brasil_Fotos_produzidas_pelo_Senado_(16419054302).jpg), Senado Federal, CC BY 2.0
+- `planalto.jpg`: [Fachada do Palácio do Planalto - 49727772326.jpg](https://commons.wikimedia.org/wiki/File:Fachada_do_Palácio_do_Planalto_-_49727772326.jpg), Senado Federal, CC BY 2.0
+- `planalto-arvore.jpg`: [Fachada do Palácio do Planalto - 49727227028.jpg](https://commons.wikimedia.org/wiki/File:Fachada_do_Palácio_do_Planalto_-_49727227028.jpg), Senado Federal, CC BY 2.0
+- `senado-cupula.jpg`: [Cúpula do Senado Federal (17534823114).jpg](https://commons.wikimedia.org/wiki/File:Cúpula_do_Senado_Federal_(17534823114).jpg), Senado Federal, CC BY 2.0
+- `camara-plenario.jpg`: [2026-03-04 - Plenário - Sessão Deliberativa.jpg](https://commons.wikimedia.org/wiki/File:2026-03-04_-_Plenário_-_Sessão_Deliberativa.jpg), Bruno Spada/Câmara dos Deputados, CC BY 3.0
+- `exercito.jpg`: [Desfile Militar - Operação Formosa (51370425730).jpg](https://commons.wikimedia.org/wiki/File:Desfile_Militar_-_Operação_Formosa_(51370425730).jpg), Senado Federal from Brasilia, Brazil, CC BY 2.0
+- `passaporte.jpg`: [Passaporte brasileiro 2015 (cortado).jpg](https://commons.wikimedia.org/wiki/File:Passaporte_brasileiro_2015_(cortado).jpg), Marcelo Camargo/Agência Brasil, CC BY 3.0 br
+- `congresso-lua.jpg`: [Congresso Nacional do Brasil em noite de lua cheia.jpg](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_do_Brasil_em_noite_de_lua_cheia.jpg), Rodolfo Stuckert, CC BY 3.0
+- `placar-impeachment.jpg`: [Placar final impeachment.jpg](https://commons.wikimedia.org/wiki/File:Placar_final_impeachment.jpg), Antonio Augusto / Câmara dos Deputados, CC BY 3.0
+- `stf-fachada.jpg`: [Fachada do Supremo Tribunal Federal (STF) (54333425092).jpg](https://commons.wikimedia.org/wiki/File:Fachada_do_Supremo_Tribunal_Federal_(STF)_(54333425092).jpg), Agência Senado from Brasilia, Brazil, CC BY 2.0
+- `stf-fachada-2.jpg`: [Fachada do Supremo Tribunal Federal (STF) (54334559198).jpg](https://commons.wikimedia.org/wiki/File:Fachada_do_Supremo_Tribunal_Federal_(STF)_(54334559198).jpg), Agência Senado from Brasilia, Brazil, CC BY 2.0
+- `stf-noite.jpg`: [Fachada do STF com iluminação azul (53314988849).jpg](https://commons.wikimedia.org/wiki/File:Fachada_do_STF_com_iluminação_azul_(53314988849).jpg), Supremo Tribunal Federal STF, Public domain
+- `stj-corredor.jpg`: [Edifício-sede e Instalações do STJ (50087178976).jpg](https://commons.wikimedia.org/wiki/File:Edifício-sede_e_Instalações_do_STJ_(50087178976).jpg), Superior Tribunal de Justiça STJ from Brasil, CC BY 2.0
+- `stj-corredor-2.jpg`: [Edifício-sede e Instalações do STJ (50086605278).jpg](https://commons.wikimedia.org/wiki/File:Edifício-sede_e_Instalações_do_STJ_(50086605278).jpg), Superior Tribunal de Justiça STJ from Brasil, CC BY 2.0
+- `esplanada-aerea.jpg`: [Arquivo da Agência Brasil - Brasília 15.jpg](https://commons.wikimedia.org/wiki/File:Arquivo_da_Agência_Brasil_-_Brasília_15.jpg), Arquivo/Agência Brasil, CC BY 3.0 br
+- `ministerio.jpg`: [Esplanada dos Ministérios (52232232753).jpg](https://commons.wikimedia.org/wiki/File:Esplanada_dos_Ministérios_(52232232753).jpg), Agência Senado from Brasilia, Brazil, CC BY 2.0
+- `urna-dedo.jpg`: [Tudo-o-que-voce-sempre-quis-saber-sobre-a-urna-eletronica-brasileira (page 146 crop).jpg](https://commons.wikimedia.org/wiki/File:Tudo-o-que-voce-sempre-quis-saber-sobre-a-urna-eletronica-brasileira_(page_146_crop).jpg), TSE, CC BY-SA 4.0
+- `urna.jpg`: [Urna Eletrônica Brasileira.jpg](https://commons.wikimedia.org/wiki/File:Urna_Eletrônica_Brasileira.jpg), Vinicius Depizzol, CC BY-SA 4.0
+- `justica-amarelo.jpg`: [Supreme Federal Court - Statue.jpg](https://commons.wikimedia.org/wiki/File:Supreme_Federal_Court_-_Statue.jpg), Dasfour2022, CC BY-SA 4.0
+- `justica-estatua.jpg`: [Justitia (Themis) (3489300195).jpg](https://commons.wikimedia.org/wiki/File:Justitia_(Themis)_(3489300195).jpg), Ricαrdo from Fortaleza/CE, Brasil, CC BY 2.0
+- `constituicao-livro.jpg`: [Constituição da República Federativa do Brasil 1988 (livro de bolso,exemplar especial pela Encyclopaedia Britannica do Brasil)1.JPG](https://commons.wikimedia.org/wiki/File:Constituição_da_República_Federativa_do_Brasil_1988_(livro_de_bolso,exemplar_especial_pela_Encyclopaedia_Britannica_do_Brasil)1.JPG), República Federativa do Brasil, Public domain
+- `constituicao-bandeira.jpg`: [Constituição do Brasil de 1988 in exposition.JPG](https://commons.wikimedia.org/wiki/File:Constituição_do_Brasil_de_1988_in_exposition.JPG), Moacir Ximenes, Public domain
+- `assembleia.jpg`: [Abertura do ano legislativo 2011 na Assembléia Legislativa da Bahia.jpg](https://commons.wikimedia.org/wiki/File:Abertura_do_ano_legislativo_2011_na_Assembléia_Legislativa_da_Bahia.jpg), Agecom Bahia, CC BY 2.0

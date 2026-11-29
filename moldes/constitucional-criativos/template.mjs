@@ -15,7 +15,7 @@ const IOS = "font-family:'Inter','Noto Color Emoji',sans-serif";
 const PERFIL = '@constitucionalgabaritado';
 const RUIDO = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 const ESCURO = DEGRADE;
-const GRADE = `linear-gradient(rgba(111,211,155,.07) 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,rgba(111,211,155,.07) 2px,transparent 2px) 0 0/54px 54px`;
+const GRADE = `linear-gradient(rgba(221,235,168,.07) 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,rgba(221,235,168,.07) 2px,transparent 2px) 0 0/54px 54px`;
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lista = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -41,13 +41,13 @@ const LAYOUTS = {
   // degradê verde, acento manuscrito e linha de apoio.
   manchete(p, c, H, story) {
     const t = lista(p.linhas);
-    return `<div style="position:absolute;inset:0;background:#0B2619"></div>${fotoTopo(p, c, H, story ? .62 : .55)}
+    return `<div style="position:absolute;inset:0;background:#15301F"></div>${fotoTopo(p, c, H, story ? .62 : .55)}
       <div data-area style="position:absolute;left:60px;right:60px;bottom:${story ? 330 : 110}px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4">
-        ${t.map((l, i) => i === p.destaque ? `<div style="${TITULO};font-size:${p.td || 190}px;line-height:.86;background:linear-gradient(180deg,#E6F7EC,${COR.claro} 50%,${COR.medio});-webkit-background-clip:text;background-clip:text;color:transparent">${esc(l)}</div>`
+        ${t.map((l, i) => i === p.destaque ? `<div style="${TITULO};font-size:${p.td || 190}px;line-height:.86;background:linear-gradient(180deg,#EEF3D8,${COR.claro} 50%,${COR.medio});-webkit-background-clip:text;background-clip:text;color:transparent">${esc(l)}</div>`
           : `<div style="${TITULO};font-size:${p.ts || 104}px;line-height:.92;color:#fff">${esc(l)}</div>`).join('')}
         ${p.acento ? `<div style="align-self:flex-end;margin:-4px 30px 0 0;font-family:'Caveat',cursive;font-weight:700;font-size:66px;line-height:1;color:#fff;transform:rotate(-6deg)">${esc(p.acento)}</div>` : ''}
-        ${p.sub ? `<div style="${TEXTO};font-size:34px;font-weight:500;line-height:1.3;color:#DCEFE3;margin-top:18px;max-width:880px">${rico(p.sub, COR.claro)}</div>` : ''}
-      </div>${p.semArroba ? '' : arroba('rgba(111,211,155,.85)', story ? 230 : 44)}${textura()}`;
+        ${p.sub ? `<div style="${TEXTO};font-size:34px;font-weight:500;line-height:1.3;color:#E9F0D2;margin-top:18px;max-width:880px">${rico(p.sub, COR.claro)}</div>` : ''}
+      </div>${p.semArroba ? '' : arroba('rgba(221,235,168,.85)', story ? 230 : 44)}${textura()}`;
   },
   // Resultado / aviso (tela única), com elementos do insta pessoal adaptados à paleta do perfil: título condensado
   // gigante com [[faixa]] verde reta, carimbo de borda dupla, anéis cortados nos cantos, cartão branco com ícone de
@@ -66,7 +66,7 @@ const LAYOUTS = {
         ${a.texto ? `<div style="${TEXTO};font-size:32px;font-weight:600;color:${CG.cinza};margin-top:10px">${rico(a.texto, COR.verde)}</div>` : ''}</div>
         <div style="flex:none;width:120px;height:120px;border:6px solid ${COR.verde};display:flex;align-items:center;justify-content:center">${link}</div></div>` : '';
     const comentario = p.comentario ? `<div style="background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35);padding:28px 34px;display:flex;align-items:center;gap:24px;margin-top:20px;transform:rotate(-1.5deg)">
-        ${balao}<span style="flex:1;${TEXTO};font-size:34px;font-weight:500;color:#7C8A83">${esc(p.comentario)}</span>
+        ${balao}<span style="flex:1;${TEXTO};font-size:34px;font-weight:500;color:#7C877F">${esc(p.comentario)}</span>
         <span style="${TEXTO};font-size:30px;font-weight:700;color:${COR.verde}">Publicar</span></div>` : '';
     return `<div style="position:absolute;inset:0;background:${ESCURO}"></div>
       <div style="position:absolute;inset:0;background:${GRADE};z-index:0"></div>
@@ -76,8 +76,8 @@ const LAYOUTS = {
         <h1 style="margin:0;${TITULO};font-size:${p.ts || 150}px;line-height:${p.lh || 1.14};color:#fff">${lista(p.titulo).map(faixa).join('<br>')}</h1>
         ${p.texto ? `<div style="${TEXTO};font-size:${p.tt || 40}px;font-weight:500;line-height:1.3;color:#fff;max-width:880px">${rico(p.texto, COR.claro)}</div>` : ''}
         ${cartao}${comentario}</div>
-      ${p.carimbo ? `<div style="position:absolute;right:${(p.carimboPos || [70, 300])[0]}px;top:${(p.carimboPos || [70, 300])[1]}px;transform:rotate(-12deg);border:8px solid ${COR.claro};outline:3px solid ${COR.claro};outline-offset:7px;padding:10px 24px 6px;${TITULO};font-size:${p.tc || 64}px;line-height:.95;color:${COR.claro};text-align:center;background:rgba(11,38,25,.55);z-index:5">${lista(p.carimbo).map(esc).join('<br>')}</div>` : ''}
-      ${arroba('rgba(111,211,155,.85)', story ? 230 : 44)}${textura(.4)}`;
+      ${p.carimbo ? `<div style="position:absolute;right:${(p.carimboPos || [70, 300])[0]}px;top:${(p.carimboPos || [70, 300])[1]}px;transform:rotate(-12deg);border:8px solid ${COR.claro};outline:3px solid ${COR.claro};outline-offset:7px;padding:10px 24px 6px;${TITULO};font-size:${p.tc || 64}px;line-height:.95;color:${COR.claro};text-align:center;background:rgba(21,48,31,.55);z-index:5">${lista(p.carimbo).map(esc).join('<br>')}</div>` : ''}
+      ${arroba('rgba(221,235,168,.85)', story ? 230 : 44)}${textura(.4)}`;
   },
   // Ref. "Rápido antes que saia do ar": etiquetas do texto nativo do story (máquina de escrever), brancas e a
   // última em verde, sobre a foto.
@@ -146,7 +146,7 @@ const LAYOUTS = {
         ${marca()}
         <div style="${TITULO};font-size:${p.ts || (story ? 190 : 170)}px;line-height:.86;color:#fff;margin-top:12px">${lista(p.linhas).map(l => rico(l, COR.claro)).join('<br>')}</div>
         ${p.caixa ? `<div style="border:4px solid ${COR.claro};border-radius:14px;padding:8px 20px 4px;${TITULO};font-size:${story ? 66 : 58}px;line-height:1;color:${COR.claro}">${rico(p.caixa, '#fff')}</div>` : ''}
-        ${p.sub ? `<div style="${TEXTO};font-size:30px;font-style:italic;font-weight:500;color:#DCEFE3">${esc(p.sub)}</div>` : ''}
+        ${p.sub ? `<div style="${TEXTO};font-size:30px;font-style:italic;font-weight:500;color:#E9F0D2">${esc(p.sub)}</div>` : ''}
         ${p.prova ? `<div style="${TITULO};font-size:${story ? 60 : 50}px;line-height:1;color:#fff;margin-top:${story ? 30 : 12}px">${lista(p.prova).map(l => rico(l, COR.claro)).join('<br>')}</div>` : ''}
       </div>
       <div style="position:absolute;left:${story ? 120 : 70}px;right:${story ? 120 : 70}px;bottom:0;height:${painel}px;background:linear-gradient(160deg,${COR.claro},${COR.medio});border-radius:40px 40px 0 0;padding:${story ? 60 : 44}px 56px;z-index:5;${TEXTO};font-size:${story ? 46 : 40}px;font-weight:700;line-height:1.2;color:${COR.base};text-align:center">${rico(p.acao || 'Toque em “Saiba mais” e garanta sua vaga.', '#fff')}</div>
@@ -160,10 +160,10 @@ const LAYOUTS = {
         ${marca()}
         ${p.kicker ? `<div style="${TEXTO};font-size:26px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${COR.claro};margin-top:${story ? 30 : 18}px">${esc(p.kicker)}</div>` : ''}
         <div style="${TITULO};font-size:${p.ts || (story ? 170 : 150)}px;line-height:.86;color:#fff">${lista(p.linhas).map(l => rico(l, COR.claro)).join('<br>')}</div>
-        ${p.sub ? `<div style="${TEXTO};font-size:${story ? 34 : 30}px;font-weight:500;line-height:1.3;color:#DCEFE3">${rico(p.sub, COR.claro)}</div>` : ''}
+        ${p.sub ? `<div style="${TEXTO};font-size:${story ? 34 : 30}px;font-weight:500;line-height:1.3;color:#E9F0D2">${rico(p.sub, COR.claro)}</div>` : ''}
         <div style="flex:1 1 0;min-height:0;position:relative;margin:0 -40px">${src ? `<img src="${src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">` : ''}</div>
         <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:14px">
-          <div>${p.precoDe ? `<div style="${TEXTO};font-size:26px;font-weight:600;color:#DCEFE3">${rico(p.precoDe, COR.claro)}</div>` : ''}
+          <div>${p.precoDe ? `<div style="${TEXTO};font-size:26px;font-weight:600;color:#E9F0D2">${rico(p.precoDe, COR.claro)}</div>` : ''}
             <div style="${TITULO};font-size:${story ? 110 : 100}px;line-height:1.05;white-space:nowrap;color:${COR.claro}">${rico(p.preco || '', '#fff')}</div></div>
           <span style="background:${COR.claro};color:${COR.base};${TEXTO};font-size:${story ? 36 : 32}px;font-weight:800;border-radius:44px 44px 44px 0;padding:20px 36px;white-space:nowrap">${esc(p.botao || 'Quero o meu')}</span>
         </div>
@@ -173,13 +173,13 @@ const LAYOUTS = {
   lista(p, c, H, story) {
     const src = foto(c, p.foto);
     const itens = lista(p.itens);
-    return `<div style="position:absolute;inset:0;background:#0B2619"></div><div style="position:absolute;inset:0;background:${GRADE}"></div>
+    return `<div style="position:absolute;inset:0;background:#15301F"></div><div style="position:absolute;inset:0;background:${GRADE}"></div>
       ${src ? `<img src="${src}" style="position:absolute;right:${story ? -170 : -60}px;top:${story ? 250 : 0}px;width:${story ? 640 : 560}px;height:${story ? 800 : 700}px;object-fit:cover;z-index:1;-webkit-mask-image:linear-gradient(270deg,#000 35%,transparent 80%),linear-gradient(180deg,#000 50%,transparent 88%);-webkit-mask-composite:source-in;mask-composite:intersect">` : ''}
       <div data-area style="position:absolute;left:70px;right:70px;top:${story ? 290 : 80}px;bottom:${story ? 340 : 70}px;display:flex;flex-direction:column;gap:${story ? 24 : 16}px;z-index:4">
         <div style="${TEXTO};font-size:26px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${COR.claro}">${esc(p.kicker || 'Vagas abertas')}</div>
         <div style="${TITULO};font-size:${p.ts || (story ? 150 : 128)}px;line-height:.86;color:#fff">${lista(p.linhas).map(l => rico(l, COR.claro)).join('<br>')}</div>
         <div style="display:flex;flex-direction:column;gap:${story ? 14 : 8}px;margin-top:${story ? 30 : 10}px;max-width:${src && !story ? 660 : 940}px">
-          ${itens.map(it => `<div style="display:flex;gap:16px;align-items:center;background:rgba(47,61,58,.82);border:1px solid rgba(111,211,155,.18);border-radius:16px;padding:${story ? '16px 22px' : '10px 18px'}">
+          ${itens.map(it => `<div style="display:flex;gap:16px;align-items:center;background:rgba(47,61,58,.82);border:1px solid rgba(221,235,168,.18);border-radius:16px;padding:${story ? '16px 22px' : '10px 18px'}">
             <span style="flex:none;width:${story ? 40 : 34}px;height:${story ? 40 : 34}px;border-radius:10px;background:${COR.medio};color:#fff;display:flex;align-items:center;justify-content:center;font-size:${story ? 26 : 22}px;font-weight:800">✓</span>
             <span style="${TEXTO};font-size:${p.ti || (story ? 32 : 28)}px;font-weight:500;line-height:1.2;color:#fff">${rico(it, COR.claro)}</span></div>`).join('')}
         </div>
@@ -195,10 +195,10 @@ const LAYOUTS = {
 // resposta (NÃO, SIM, CALMA…) gigante com a explicação. Campos: pergunta, selo, resposta, foto (recorte PNG),
 // lado ("esquerda" | "direita", onde fica a foto), fundo ("escuro" | "verde" | "gelo" | "medio"), tp (px da pergunta).
 const FUNDOS_DUVIDA = {
-  escuro: { bg: `${GRADE},${ESCURO}`, balao: '#fff', tBalao: COR.base, selo: COR.claro, txt: '#E6EEEA', chip: COR.claro, tChip: COR.base, arroba: 'rgba(111,211,155,.85)' },
-  verde: { bg: `linear-gradient(160deg,#b4ecba 0%,${COR.claro} 60%,#7fd08a 100%)`, balao: COR.base, tBalao: '#fff', selo: COR.base, txt: COR.texto, chip: COR.base, tChip: COR.claro, arroba: 'rgba(28,31,30,.7)' },
+  escuro: { bg: `${GRADE},${ESCURO}`, balao: '#fff', tBalao: COR.base, selo: COR.claro, txt: '#ECEDE3', chip: COR.claro, tChip: COR.base, arroba: 'rgba(221,235,168,.85)' },
+  verde: { bg: `linear-gradient(160deg,#DDEBA8 0%,${COR.claro} 60%,#C9DC8A 100%)`, balao: COR.base, tBalao: '#fff', selo: COR.base, txt: COR.texto, chip: COR.base, tChip: COR.claro, arroba: 'rgba(28,31,30,.7)' },
   gelo: { bg: `radial-gradient(rgba(59,76,73,.10) 2px,transparent 2px) 0 0/30px 30px,${COR.gelo}`, balao: COR.verde, tBalao: '#fff', selo: COR.medio, txt: COR.texto, chip: COR.medio, tChip: '#fff', arroba: 'rgba(59,76,73,.75)' },
-  medio: { bg: `linear-gradient(165deg,${COR.medio} 0%,${COR.verde} 100%)`, balao: '#fff', tBalao: COR.base, selo: '#fff', txt: '#EAF5EC', chip: '#fff', tChip: COR.verde, arroba: 'rgba(255,255,255,.8)' },
+  medio: { bg: `linear-gradient(165deg,${COR.medio} 0%,${COR.verde} 100%)`, balao: '#fff', tBalao: COR.base, selo: '#fff', txt: '#EEF3D8', chip: '#fff', tChip: COR.verde, arroba: 'rgba(255,255,255,.8)' },
 };
 LAYOUTS.duvida = (p, c, H, story) => {
   const f = FUNDOS_DUVIDA[p.fundo] || FUNDOS_DUVIDA.escuro, dir = p.lado !== 'esquerda', src = foto(c, p.foto);
@@ -236,17 +236,17 @@ LAYOUTS.duvidaSimples = (p, c, H, story) => {
         <div style="${TEXTO};font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${COR.medio};border-bottom:2px solid #e2e6e3;padding-bottom:14px;margin-bottom:22px">${esc(p.rotuloDoc || 'Resposta do professor')}</div>
         <div style="${TEXTO};font-size:${p.tr || 40}px;font-weight:600;line-height:1.35;color:${COR.texto}">${rico(p.resposta, COR.medio)}</div>
         <div style="position:absolute;right:30px;top:-70px;transform:rotate(9deg);border:8px solid #d64545;color:#d64545;${TITULO};font-size:${p.ts || 74}px;line-height:1;padding:12px 24px 4px;border-radius:12px;background:rgba(251,250,246,.95)">${esc(p.selo)}</div>
-      </div>${assinatura('rgba(111,211,155,.85)')}${textura(.22)}`;
+      </div>${assinatura('rgba(221,235,168,.85)')}${textura(.22)}`;
   }
   if (tipo === 'noturno') {
     return `<div style="position:absolute;inset:0;background:#171a19"></div>
-      <div style="position:absolute;inset:34px;border:2px solid rgba(111,211,155,.45);border-radius:6px"></div>${marca('rgba(111,211,155,.08)')}
+      <div style="position:absolute;inset:34px;border:2px solid rgba(221,235,168,.45);border-radius:6px"></div>${marca('rgba(221,235,168,.08)')}
       <div data-area style="position:absolute;left:96px;right:96px;top:${topo + 30}px;bottom:${story ? 360 : 140}px;display:flex;flex-direction:column;gap:34px;z-index:4">${chip(COR.claro, COR.base)}
         <div style="${TITULO};font-size:${p.tp || 112}px;line-height:.95;color:#fff">${marcaTxt(COR.base, COR.claro)}</div>
         <div style="width:110px;height:8px;background:${COR.claro};border-radius:4px"></div>
         <div style="margin-top:auto"><div style="${TITULO};font-size:${p.ts || 190}px;line-height:.82;color:${COR.claro}">${esc(p.selo)}</div>
-        <div style="${TEXTO};font-size:${p.tr || 42}px;font-weight:600;line-height:1.3;color:#E6EEEA;margin-top:18px">${rico(p.resposta, COR.claro)}</div></div>
-      </div>${assinatura('rgba(111,211,155,.8)')}${textura(.25)}`;
+        <div style="${TEXTO};font-size:${p.tr || 42}px;font-weight:600;line-height:1.3;color:#ECEDE3;margin-top:18px">${rico(p.resposta, COR.claro)}</div></div>
+      </div>${assinatura('rgba(221,235,168,.8)')}${textura(.25)}`;
   }
   // caderno
   return `<div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 62px,rgba(59,76,73,.16) 62px 64px),${COR.gelo}"></div>
