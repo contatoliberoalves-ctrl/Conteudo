@@ -15,7 +15,10 @@
 ### Layouts com o pôster/cena de fundo (`foto`, `fotoPos`, `credito`)
 | layout | campos |
 |---|---|
-| `memeposter` | `topo`, `base` (texto de meme em cima e embaixo; `tamTopo`, `tamBase`) |
+| `memeposter` | `topo`, `base` (texto de meme em cima e embaixo; `tamTopo`, `tamBase`). Só com cena, nunca com pôster que já tem o título |
+| `tweet` | `texto` (gancho de 1 ou 2 linhas; `\n` quebra), `tam`, `foto` (cena), `legenda` (fala na cena), `legendaTam` |
+| `tweet2` | `texto` (opcional, vai em cima), `quadros` (2 × `{ fala, foto, fotoPos, tam }`), `alturaFala` |
+| `grade` | `titulo`, `posters` (12 × `{ foto, fotoPos }`), `rodape` |
 | `pergunta` | `kicker` (padrão "Pergunta do dia"), `pergunta`, `opcoes` (2–3), `rodape` |
 | `versus` | `titulo` (a pergunta), `esquerda` e `direita` (`foto`, `fotoPos`, `titulo`), `rodape` |
 | `reflexaofoto` | `kicker`, `titulo`, `texto`, `versiculo`, `ref`, `rodape` |

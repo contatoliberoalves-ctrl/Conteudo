@@ -78,6 +78,29 @@ Object.assign(LAYOUTS, {
     ${p.rodape ? `<div style="position:absolute;left:0;right:0;bottom:60px;text-align:center;font-weight:700;font-size:28px;color:#fff">${rico(p.rodape, FUNDOS_ESCURO)}</div>` : ''}${credito(p)}`,
 });
 const FUNDOS_CLARO = fundo('creme'), FUNDOS_ESCURO = fundo('noite');
+// ---- Card de tweet (o formato que mais cresceu no nicho): fundo claro, identidade no topo, frase curta e a cena ----
+const TW = { bg: '#FAF7F2', ink: '#14171A', cinza: '#6B7480' };
+const cabTweet = () => `<div style="display:flex;align-items:center;gap:22px"><div style="width:104px;height:104px;border-radius:50%;background:${C.turquesa};display:flex;align-items:center;justify-content:center;flex:none">${marca(72, '#FFFFFF')}</div>
+  <div style="line-height:1.15"><div style="font-weight:800;font-size:38px;color:${TW.ink}">Cristão Dorameiro</div><div style="font-weight:500;font-size:30px;color:${TW.cinza}">@cristaodorameiro</div></div></div>`;
+const textoTweet = (t, px) => `<div style="font-weight:500;font-size:${px}px;line-height:1.32;color:${TW.ink};white-space:pre-line">${esc(t)}</div>`;
+const cenaTweet = (q, h, raio = 28) => { const src = foto(q.foto); return `<div style="position:relative;height:${typeof h === 'number' ? h + 'px' : h};border-radius:${raio}px;overflow:hidden;background:#ddd;border:1px solid rgba(0,0,0,.08)">${src ? `<img src="${src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${q.fotoPos || 'center'}">` : ''}
+  ${q.legenda ? `<div style="position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55))"></div><div style="position:absolute;left:26px;right:26px;bottom:26px">${legendaCena(q.legenda, q.legendaTam || 40)}</div>` : ''}</div>`; };
+const legendaCena = (t, px) => `<div style="font-weight:700;font-size:${px}px;line-height:1.25;text-align:center;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.9),0 2px 3px rgba(0,0,0,.9)">${esc(t).replace(/\n/g, '<br>')}</div>`;
+Object.assign(LAYOUTS, {
+  // Card de tweet: cabeçalho, gancho de 1 ou 2 linhas e uma cena com legenda.
+  tweet: (p, f) => `<div style="position:absolute;inset:0;background:${TW.bg}"></div>
+    <div data-cabe style="position:absolute;left:64px;right:64px;top:64px;bottom:64px;display:flex;flex-direction:column;gap:34px;overflow:hidden">${cabTweet()}${textoTweet(p.texto, p.tam || 50)}<div style="flex:1;min-height:0">${cenaTweet(p, '100%')}</div></div>${credito(p, TW.cinza).replace('bottom:18px', 'bottom:22px').replace('text-shadow:0 1px 4px rgba(0,0,0,.5)', '')}`,
+  // Meme de 2 quadros: fala A × fala B, cada uma em cima de uma cena.
+  tweet2: (p, f) => `<div style="position:absolute;inset:0;background:${TW.bg}"></div>
+    <div data-cabe style="position:absolute;left:64px;right:64px;top:64px;bottom:64px;display:flex;flex-direction:column;gap:34px;overflow:hidden">${cabTweet()}${p.texto ? textoTweet(p.texto, p.tam || 46) : ''}
+      <div style="display:flex;gap:20px;flex:1;min-height:0">${lista(p.quadros).map(q => `<div style="flex:1;display:flex;flex-direction:column;gap:18px;min-width:0"><div style="font-weight:700;font-size:${q.tam || 36}px;line-height:1.25;color:${TW.ink};min-height:${p.alturaFala || 96}px">${p.semAspas || p.texto ? '' : '“'}${esc(q.fala)}${p.semAspas || p.texto ? '' : '”'}</div><div style="flex:1;min-height:0">${cenaTweet(q, '100%', 22)}</div></div>`).join('')}</div></div>${credito(p, TW.cinza).replace('bottom:18px', 'bottom:22px').replace('text-shadow:0 1px 4px rgba(0,0,0,.5)', '')}`,
+  // Grade numerada: 12 pôsteres, 4 por linha, com o número de cada um para o seguidor responder.
+  grade: (p, f) => `<div style="position:absolute;inset:0;background:${C.noite}"></div>
+    <div style="position:absolute;left:50px;right:50px;top:48px;height:190px;display:flex;flex-direction:column;justify-content:center;gap:14px"><div style="display:flex;align-items:center;gap:14px">${marca(46, '#FFFFFF')}<span style="font-weight:700;font-size:24px;color:rgba(255,255,255,.75)">@cristaodorameiro</span></div><div style="${SERIF};font-weight:700;font-size:${p.ts || 60}px;line-height:1.05;color:#fff">${rico(p.titulo, FUNDOS_ESCURO)}</div></div>
+    <div style="position:absolute;left:50px;right:50px;top:262px;bottom:${p.rodape ? 110 : 50}px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:14px">${lista(p.posters).map((q, i) => { const src = foto(q.foto); return `<div style="position:relative;border-radius:14px;overflow:hidden;background:#222">${src ? `<img src="${src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${q.fotoPos || 'center top'}">` : ''}<span style="position:absolute;left:10px;top:10px;width:54px;height:54px;border-radius:50%;background:${C.laranja};border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:28px;color:${C.noite}">${i + 1}</span></div>`; }).join('')}</div>
+    ${p.rodape ? `<div style="position:absolute;left:0;right:0;bottom:40px;text-align:center;font-weight:800;font-size:30px;color:#fff">${esc(p.rodape)}</div>` : ''}`,
+});
+
 const PADRAO = { indicacao: 'turquesa', nota: 'creme', meme: 'laranja', curiosidade: 'turquesa', reflexao: 'noite' };
 
 export const slides = p => { const f = fundo(p.fundo || PADRAO[p.layout] || 'creme'); return { w: W, h: H, slides: [`<div style="position:absolute;inset:0;background:${f.bg}"></div>${(p.foto && p.layout !== 'meme') || p.layout === 'versus' ? '' : enfeite(f, W, H)}${(LAYOUTS[p.layout] || LAYOUTS.indicacao)(p, f)}`] }; };

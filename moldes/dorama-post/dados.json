@@ -137,57 +137,6 @@
     "rodape": "Salva pra não esquecer 🍉"
   },
   {
-    "id": "meme-rainha-das-lagrimas",
-    "titulo": "Meme · Rainha das Lágrimas",
-    "layout": "memeposter",
-    "foto": "rainha-das-lagrimas/poster-01.jpg",
-    "fotoPos": "center 30%",
-    "topo": "Eu dando play achando que era comédia romântica",
-    "base": "Eu na metade:\nalguém me passa um lenço",
-    "credito": "Imagem: tvN"
-  },
-  {
-    "id": "meme-round-6",
-    "titulo": "Meme · Round 6",
-    "layout": "memeposter",
-    "foto": "round-six-temporada-2/poster-01.jpg",
-    "fotoPos": "center 40%",
-    "topo": "Quando alguém chama pra brincar de",
-    "base": "Batatinha frita 1, 2, 3",
-    "credito": "Imagem: Netflix"
-  },
-  {
-    "id": "meme-hospital-playlist",
-    "titulo": "Meme · Hospital Playlist",
-    "layout": "memeposter",
-    "foto": "hospital-playlist/poster-01.jpg",
-    "fotoPos": "center 40%",
-    "topo": "Médico de série: salva vidas",
-    "base": "Médico de Hospital Playlist: salva vidas e ainda tem banda",
-    "tamBase": 64,
-    "credito": "Imagem: tvN"
-  },
-  {
-    "id": "meme-marry-my-husband",
-    "titulo": "Meme · A Esposa do Meu Marido",
-    "layout": "memeposter",
-    "foto": "married-to-my-husband/poster-01.jpg",
-    "fotoPos": "center 30%",
-    "topo": "Eu depois de assistir Marry My Husband",
-    "base": "Desconfiando até da minha sombra",
-    "credito": "Imagem: tvN"
-  },
-  {
-    "id": "meme-do-bong-soon",
-    "titulo": "Meme · Mulher Forte, Do Bong-soon",
-    "layout": "memeposter",
-    "foto": "mulher-forte-do-bong-soon/poster-01.jpg",
-    "fotoPos": "center 40%",
-    "topo": "Eu tentando abrir o pote de palmito",
-    "base": "A Do Bong-soon abrindo qualquer coisa",
-    "credito": "Imagem: JTBC"
-  },
-  {
     "id": "pergunta-amor-mora-ao-lado",
     "titulo": "Pergunta · O Amor Mora ao Lado",
     "layout": "pergunta",
@@ -214,35 +163,6 @@
     ],
     "rodape": "No Navillera, ele foi fazer balé 🩰",
     "credito": "Imagem: tvN"
-  },
-  {
-    "id": "pergunta-quando-toca-o-telefone",
-    "titulo": "Pergunta · Quando Toca o Telefone",
-    "layout": "pergunta",
-    "foto": "quando-toca-o-telefone/poster-01.jpg",
-    "fotoPos": "center 20%",
-    "pergunta": "Você atende ligação de *número desconhecido*?",
-    "opcoes": [
-      "Atendo na hora",
-      "Deixo tocar até parar 😅"
-    ],
-    "rodape": "Depois desse dorama, eu não atendo mais kkkk",
-    "credito": "Imagem: MBC"
-  },
-  {
-    "id": "pergunta-miss-night-and-day",
-    "titulo": "Pergunta · Miss Night and Day",
-    "layout": "pergunta",
-    "foto": "miss-night-and-day/poster-01.jpg",
-    "fotoPos": "center 30%",
-    "pergunta": "Se você acordasse *30 anos mais velho(a)*, o que faria primeiro?",
-    "ts": 56,
-    "opcoes": [
-      "Ligaria pra minha mãe",
-      "Ia trabalhar mesmo assim kkkk"
-    ],
-    "rodape": "Conta aqui embaixo 👇",
-    "credito": "Imagem: JTBC"
   },
   {
     "id": "versus-gongjin-samdal-ri",
@@ -329,5 +249,158 @@
     "versiculo": "O cordão de três dobras não se quebra tão depressa.",
     "ref": "Eclesiastes 4:12",
     "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-so-1-episodio",
+    "titulo": "Tweet · Eu dizendo que só ia ver 1 episódio",
+    "layout": "tweet",
+    "texto": "Eu dizendo que só ia ver 1 episódio às 23h",
+    "foto": "reply-1988/cena-05.jpg",
+    "fotoPos": "45% center",
+    "legenda": "(já eram 3h da manhã)",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-apareceu-na-chuva",
+    "titulo": "Tweet · Ele só apareceu na chuva",
+    "layout": "tweet",
+    "texto": "Ele não disse “eu te amo”.\nEle só apareceu na chuva.",
+    "foto": "goblin/cena-06.jpg",
+    "fotoPos": "center 40%",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-final-ainda-doi",
+    "titulo": "Tweet · Esse final ainda dói",
+    "layout": "tweet",
+    "texto": "Esse final ainda dói.",
+    "tam": 58,
+    "foto": "vinte-e-cinco-vinte-e-um/cena-01.jpg",
+    "fotoPos": "center 35%",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-versiculo-do-dia",
+    "titulo": "Tweet · Quando o versículo do dia parece escrito pra mim",
+    "layout": "tweet",
+    "texto": "Quando o versículo do dia parece que foi escrito pra mim",
+    "foto": "pousando-no-amor/cena-06.jpg",
+    "fotoPos": "60% center",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-prioridades-perdao",
+    "titulo": "Tweet · Prioridades",
+    "layout": "tweet",
+    "texto": "Ganhar a discussão: ❌\nPedir perdão primeiro: 😍\n\nPRIORIDADES",
+    "tam": 48,
+    "alturaCena": 640,
+    "foto": "hometown-cha-cha-cha/cena-08.jpg",
+    "fotoPos": "55% center",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-normalizar-homem-dorama",
+    "titulo": "Tweet · Vamos normalizar homem que assiste dorama",
+    "layout": "tweet",
+    "texto": "Vamos normalizar homem que assiste dorama",
+    "foto": "twinkling-watermelon/cena-03.jpg",
+    "fotoPos": "center 40%",
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "tweet-sem-jantar",
+    "titulo": "Tweet · Eu assistindo K-drama sem ter jantado",
+    "layout": "tweet",
+    "texto": "Eu assistindo K-drama sem ter jantado",
+    "foto": "reply-1988/cena-01.jpg",
+    "fotoPos": "45% center",
+    "legenda": "Cada episódio tem uma refeição diferente",
+    "legendaTam": 36,
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "meme2-resolver-sozinha",
+    "titulo": "Meme de 2 quadros · Vou resolver sozinha",
+    "layout": "tweet2",
+    "quadros": [
+      {
+        "fala": "Vou resolver sozinha",
+        "foto": "hometown-cha-cha-cha/cena-05.jpg",
+        "fotoPos": "40% center"
+      },
+      {
+        "fala": "Eu já resolvi",
+        "foto": "hometown-cha-cha-cha/cena-09.jpg",
+        "fotoPos": "45% center"
+      }
+    ],
+    "alturaCena": 800,
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "meme2-primeiro-ultimo-episodio",
+    "titulo": "Meme de 2 quadros · 1º episódio × último",
+    "layout": "tweet2",
+    "quadros": [
+      {
+        "fala": "Eu no 1º episódio",
+        "foto": "reply-1988/cena-05.jpg",
+        "fotoPos": "45% center"
+      },
+      {
+        "fala": "Eu no último episódio",
+        "foto": "reply-1988/cena-06.jpg",
+        "fotoPos": "50% center"
+      }
+    ],
+    "alturaCena": 800,
+    "texto": "“Só vou dar uma olhada nesse dorama”",
+    "alturaFala": 50,
+    "credito": "Imagem: tvN"
+  },
+  {
+    "id": "grade-qual-ja-assistiu",
+    "titulo": "Qual desses K-dramas você *já assistiu*?",
+    "layout": "grade",
+    "rodape": "Responde com os números 👇",
+    "posters": [
+      {
+        "foto": "pousando-no-amor/poster-02.jpg"
+      },
+      {
+        "foto": "hometown-cha-cha-cha/poster-01.jpg"
+      },
+      {
+        "foto": "reply-1988/poster-02.jpg"
+      },
+      {
+        "foto": "advogada-extraordinaria/poster-02.jpg"
+      },
+      {
+        "foto": "twinkling-watermelon/poster-02.jpg"
+      },
+      {
+        "foto": "welcome-to-samdal-ri/poster-01.jpg"
+      },
+      {
+        "foto": "vinte-e-cinco-vinte-e-um/poster-01.jpg"
+      },
+      {
+        "foto": "hospital-playlist/poster-01.jpg"
+      },
+      {
+        "foto": "navillera/poster-01.jpg"
+      },
+      {
+        "foto": "se-a-vida-te-der-tangerinas/poster-01.jpg"
+      },
+      {
+        "foto": "o-amor-mora-ao-lado/poster-02.jpg"
+      },
+      {
+        "foto": "uma-dose-diaria-de-sol/poster-01.jpg"
+      }
+    ]
   }
 ]
