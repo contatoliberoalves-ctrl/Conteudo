@@ -23,3 +23,7 @@ O plano gratuito do Meu Pluggy cobre uso pessoal: até 5 bancos do mesmo titular
 4. Na página, em Conexões, o dono vincula cada conta do banco a um painel e classifica (ou ignora) os lançamentos. Os ignorados ficam em `config/ofignorados`.
 
 Os arquivos gerados têm dados bancários: ficam só no scratchpad, nunca no repositório.
+
+## Versão online (fora do Claude)
+
+`financas/online/` tem o painel pronto para hospedar num site próprio com Supabase: `montar.py` gera `site/index.html` a partir do `index.html`, `site/plataforma.js` liga a página ao Supabase (login, banco em tempo real, anexos, downloads) e `supabase.sql` cria o banco. Passo a passo em `financas/online/LEIA-ME.md`. O `config.js` (chaves) e o `dados-iniciais.sql` (e-mails e nomes) ficam fora do git.
