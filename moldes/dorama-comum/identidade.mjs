@@ -12,7 +12,7 @@ export const C = {
   noite: '#0E2A27', ameixa: '#14453F', rosa: '#FFA34E', rosaForte: '#00B39A', blush: '#E3F8F4',
   creme: '#FFFFFF', papel: '#F4F7F6', tinta: '#12201E', ouro: '#FFA34E', branco: '#FFFFFF', cinza: '#6B7A78',
 };
-export const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700&family=Figtree:wght@700;800&family=Lilita+One&family=Audiowide&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}body{font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}</style>`;
+export const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@500;700&family=Figtree:wght@700;800&family=Lilita+One&family=Audiowide&family=Anton&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0}body{font-family:'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}</style>`;
 export const SERIF = "font-family:'Fraunces',serif;font-optical-sizing:auto";
 export const KR = "font-family:'Noto Serif KR',serif";
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

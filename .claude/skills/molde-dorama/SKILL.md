@@ -10,7 +10,7 @@ Identidade em `moldes/dorama-comum/` (leia o README de lá). Três moldes, cada 
 | molde | quando usar |
 |---|---|
 | `dorama-carrossel` | conteúdo com várias partes: indicação completa (capa cartaz → ficha → do que se trata → motivos → versículo → cta), nota (capa nota → boletim → o que ganhou/pesa → cta), memes de clichês, curiosidades numeradas, reflexão |
-| `dorama-post` | uma imagem só: `indicacao`, `nota`, `meme`, `curiosidade`, `reflexao` |
+| `dorama-post` | uma imagem só: `indicacao`, `nota`, `meme`, `curiosidade`, `reflexao` e, com o pôster de fundo, `memeposter` (meme clássico), `pergunta` (quiz), `versus` (esse ou esse) e `reflexaofoto`. Varie os layouts numa leva de posts: o usuário reclamou quando saíram todos parecidos |
 | `dorama-nativo` | post com cara de feito no app (foto/cena + texto nativo + slider de nota, enquete, caixa de perguntas) |
 
 ## Capas com foto do dorama
