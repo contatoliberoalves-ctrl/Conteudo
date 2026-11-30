@@ -44,10 +44,17 @@ cabeca = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {titulo}
 <style>:root{{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}body{{margin:0;font:14px system-ui,-apple-system,sans-serif}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 </head>
 <body>
 '''
-DESTINO.write_text(cabeca + s.strip() + '\n</body>\n</html>\n', encoding='utf-8')
+registro = "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>\n"
+DESTINO.write_text(cabeca + s.strip() + '\n' + registro + '</body>\n</html>\n', encoding='utf-8')
 print(f'gerado {DESTINO.relative_to(AQUI)} ({DESTINO.stat().st_size // 1024} KB)')
