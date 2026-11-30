@@ -33,3 +33,10 @@ Usadas no fundo das capas. Licenças livres; crédito exigido pelas CC BY / CC B
 - `rampa-posse.jpg`: [01.01.2023 - Solenidade de Posse Presidencial 39º presidente do Brasil (52622122693).jpg](https://commons.wikimedia.org/wiki/File:01.01.2023_-_Solenidade_de_Posse_Presidencial_39º_presidente_do_Brasil_(52622122693).jpg), Palácio do Planalto from Brasilia, Brasil, CC BY 2.0
 - `palacio-guanabara.jpg`: [Palácio Guanabara exterior.JPG](https://commons.wikimedia.org/wiki/File:Palácio_Guanabara_exterior.JPG), Rzpguimaraes, CC BY-SA 3.0
 - `congresso-chuva.jpg`: [Congresso Nacional em dia de chuva.jpg](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_em_dia_de_chuva.jpg), Agência Senado, CC BY-SA 4.0
+- `dino.jpg`: [Sessão plenária do STF - 2026 02 12 (55092695400).jpg](https://commons.wikimedia.org/wiki/File:Sessão_plenária_do_STF_-_2026_02_12_(55092695400).jpg), Rosinei Coutinho / STF, Public domain
+- `moraes.jpg`: [Ministro Alexandre de Moraes como presidente do TSE.jpg](https://commons.wikimedia.org/wiki/File:Ministro_Alexandre_de_Moraes_como_presidente_do_TSE.jpg), Isac Nóbrega, CC BY 2.0
+- `gilmar.jpg`: [Gilmar Mendes.jpg](https://commons.wikimedia.org/wiki/File:Gilmar_Mendes.jpg), Fabio Rodrigues Pozzebom/ABr, CC BY 3.0 br
+- `toffoli.jpg`: [Dias Toffoli em setembro de 2018.jpg](https://commons.wikimedia.org/wiki/File:Dias_Toffoli_em_setembro_de_2018.jpg), Cesar Itiberê/PR, CC BY 2.0
+- `lula-faixa.jpg`: [Posse Presidencial 2023 (52600440687).jpg](https://commons.wikimedia.org/wiki/File:Posse_Presidencial_2023_(52600440687).jpg), Agência Senado from Brasilia, Brazil, CC BY 2.0
+- `castro2.jpg`: [Cláudio Castro, governador do Rio de Janeiro.jpg](https://commons.wikimedia.org/wiki/File:Cláudio_Castro,_governador_do_Rio_de_Janeiro.jpg), Alan Santos/PR, CC BY 2.0
+
