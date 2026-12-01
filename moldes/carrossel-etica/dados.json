@@ -10,7 +10,10 @@
         "tema": "degrade",
         "numero": "4",
         "kicker": "Estatuto da OAB · art. 35",
-        "titulo": ["Sanções", "disciplinares"],
+        "titulo": [
+          "Sanções",
+          "disciplinares"
+        ],
         "texto": "Censura, suspensão, exclusão e multa: quando cabe cada uma.",
         "pilula": "Lei 8.906/94 · arts. 35 a 39"
       },
@@ -18,19 +21,43 @@
         "tipo": "missao",
         "tema": "branco",
         "kicker": "Art. 35",
-        "titulo": ["As quatro"],
+        "titulo": [
+          "As quatro"
+        ],
         "cards": [
-          { "icone": "⚠️", "rotulo": "Art. 36", "titulo": "Censura", "texto": "A mais leve. Pode virar advertência." },
-          { "icone": "⏸️", "rotulo": "Art. 37", "titulo": "Suspensão", "texto": "Afasta da advocacia por um tempo." },
-          { "icone": "🚫", "rotulo": "Art. 38", "titulo": "Exclusão", "texto": "Cancela a inscrição." },
-          { "icone": "💰", "rotulo": "Art. 39", "titulo": "Multa", "texto": "Nunca sozinha: soma com outra." }
+          {
+            "icone": "⚠️",
+            "rotulo": "Art. 36",
+            "titulo": "Censura",
+            "texto": "A mais leve. Pode virar advertência."
+          },
+          {
+            "icone": "⏸️",
+            "rotulo": "Art. 37",
+            "titulo": "Suspensão",
+            "texto": "Afasta da advocacia por um tempo."
+          },
+          {
+            "icone": "🚫",
+            "rotulo": "Art. 38",
+            "titulo": "Exclusão",
+            "texto": "Cancela a inscrição."
+          },
+          {
+            "icone": "💰",
+            "rotulo": "Art. 39",
+            "titulo": "Multa",
+            "texto": "Nunca sozinha: soma com outra."
+          }
         ]
       },
       {
         "tipo": "texto",
         "tema": "degrade",
         "kicker": "Art. 36",
-        "titulo": ["Censura"],
+        "titulo": [
+          "Censura"
+        ],
         "palavra": "CENSURA",
         "palavraLado": "direita",
         "texto": [
@@ -42,7 +69,10 @@
         "tipo": "lei",
         "tema": "branco",
         "kicker": "Art. 36, parágrafo único",
-        "titulo": ["Vira", "advertência?"],
+        "titulo": [
+          "Vira",
+          "advertência?"
+        ],
         "citacao": "A censura pode ser convertida em advertência, em ofício reservado, sem registro nos assentamentos do inscrito, quando presente circunstância atenuante.",
         "traducao": "Traduzindo: com **atenuante**, a censura pode sair sem deixar marca na ficha."
       },
@@ -50,7 +80,9 @@
         "tipo": "texto",
         "tema": "degrade",
         "kicker": "Art. 37",
-        "titulo": ["Suspensão"],
+        "titulo": [
+          "Suspensão"
+        ],
         "palavra": "PAUSA",
         "palavraLado": "esquerda",
         "texto": [
@@ -62,14 +94,19 @@
         "tipo": "impacto",
         "tema": "branco",
         "kicker": "Art. 38, I",
-        "titulo": ["3 suspensões", "= exclusão"],
+        "titulo": [
+          "3 suspensões",
+          "= exclusão"
+        ],
         "sub": "Na terceira, a carteira vai embora."
       },
       {
         "tipo": "lista",
         "tema": "degrade",
         "kicker": "Art. 38",
-        "titulo": ["Exclusão"],
+        "titulo": [
+          "Exclusão"
+        ],
         "itens": [
           "Aplicação, **por três vezes**, de suspensão.",
           "Infrações dos **incisos XXVI a XXVIII do art. 34**: falsa prova para a inscrição, inidoneidade moral e crime infamante.",
@@ -80,7 +117,9 @@
         "tipo": "texto",
         "tema": "branco",
         "kicker": "Art. 39",
-        "titulo": ["Multa"],
+        "titulo": [
+          "Multa"
+        ],
         "palavra": "MULTA",
         "palavraLado": "direita",
         "texto": [
@@ -92,7 +131,9 @@
         "tipo": "frases",
         "tema": "degrade",
         "kicker": "Pra não esquecer",
-        "titulo": ["Cola na mente"],
+        "titulo": [
+          "Cola na mente"
+        ],
         "frases": [
           "Censura: a mais leve.",
           "Suspensão: 30 dias a 12 meses.",
@@ -103,11 +144,15 @@
       {
         "tipo": "cta",
         "tema": "branco",
-        "titulo": ["Salva pra", "revisar"],
+        "titulo": [
+          "Salva pra",
+          "revisar"
+        ],
         "texto": "Sanção disciplinar cai todo exame. Manda pra quem vai fazer a OAB com você.",
         "botao": "Comente ÉTICA"
       }
-    ]
+    ],
+    "legenda": "As 4 sanções disciplinares.\n\nCabe nas infrações dos incisos I a XVI e XXIX do art. 34.\n\nComente ÉTICA.\n\n#eticaoab #oab #primeirafase #examedeordem #estatutodaoab"
   },
   {
     "id": "prazos-processo-disciplinar",
@@ -118,9 +163,17 @@
         "tipo": "capa",
         "estilo": "desafio",
         "tema": "degrade",
-        "progresso": { "valor": 100, "texto": "5", "rotulo": "prazos" },
+        "progresso": {
+          "valor": 100,
+          "texto": "5",
+          "rotulo": "prazos"
+        },
         "kicker": "Revisão de véspera",
-        "titulo": ["Prazos do", "processo", "disciplinar"],
+        "titulo": [
+          "Prazos do",
+          "processo",
+          "disciplinar"
+        ],
         "texto": "Os números que a banca mais gosta de trocar.",
         "pilula": "Estatuto + Código de Ética"
       },
@@ -128,18 +181,38 @@
         "tipo": "missao",
         "tema": "branco",
         "kicker": "Contando o tempo",
-        "titulo": ["Três prazos"],
+        "titulo": [
+          "Três prazos"
+        ],
         "cards": [
-          { "icone": "⏳", "rotulo": "Prescrição · art. 43", "titulo": "5 anos", "texto": "Contados da constatação oficial do fato." },
-          { "icone": "💤", "rotulo": "Intercorrente · art. 43, §1º", "titulo": "3 anos parado", "texto": "Pendente de despacho ou julgamento." },
-          { "icone": "🔁", "rotulo": "Reabilitação · art. 41", "titulo": "1 ano", "texto": "Após cumprir a sanção, com provas de bom comportamento." }
+          {
+            "icone": "⏳",
+            "rotulo": "Prescrição · art. 43",
+            "titulo": "5 anos",
+            "texto": "Contados da constatação oficial do fato."
+          },
+          {
+            "icone": "💤",
+            "rotulo": "Intercorrente · art. 43, §1º",
+            "titulo": "3 anos parado",
+            "texto": "Pendente de despacho ou julgamento."
+          },
+          {
+            "icone": "🔁",
+            "rotulo": "Reabilitação · art. 41",
+            "titulo": "1 ano",
+            "texto": "Após cumprir a sanção, com provas de bom comportamento."
+          }
         ]
       },
       {
         "tipo": "texto",
         "tema": "degrade",
         "kicker": "Art. 70, §3º",
-        "titulo": ["Suspensão", "preventiva"],
+        "titulo": [
+          "Suspensão",
+          "preventiva"
+        ],
         "palavra": "90 DIAS",
         "palavraLado": "direita",
         "texto": [
@@ -151,7 +224,10 @@
         "tipo": "lista",
         "tema": "branco",
         "kicker": "Art. 37, §§ 1º a 3º",
-        "titulo": ["Quanto dura", "a suspensão"],
+        "titulo": [
+          "Quanto dura",
+          "a suspensão"
+        ],
         "itens": [
           "Regra: de **30 dias a 12 meses**.",
           "Incisos XXI e XXIII do art. 34 (contas com o cliente e dívida com a OAB): até a **satisfação integral** da dívida.",
@@ -162,7 +238,9 @@
         "tipo": "balao",
         "tema": "degrade",
         "kicker": "Pegadinha",
-        "titulo": ["É público?"],
+        "titulo": [
+          "É público?"
+        ],
         "texto": [
           "Não. O processo disciplinar tramita em **sigilo** até o término.",
           "Só as partes, seus defensores e a autoridade judiciária competente têm acesso (art. 72, §2º)."
@@ -171,12 +249,19 @@
       {
         "tipo": "cta",
         "tema": "rosa",
-        "progresso": { "valor": 100, "rotulo": "da revisão" },
-        "titulo": ["Revisão", "concluída"],
+        "progresso": {
+          "valor": 100,
+          "rotulo": "da revisão"
+        },
+        "titulo": [
+          "Revisão",
+          "concluída"
+        ],
         "texto": "Salva pra rever na véspera e manda pra sua dupla de estudos.",
         "botao": "Comente PRAZOS"
       }
-    ]
+    ],
+    "legenda": "Prazos do processo disciplinar.\n\nO Tribunal de Ética do Conselho da inscrição principal pode suspender o advogado antes do fim do processo.\n\nNo carrossel:\nTrês prazos\nSuspensão preventiva\nQuanto dura a suspensão\nÉ público?\n\nComente PRAZOS.\n\n#eticaoab #oab #primeirafase #examedeordem #estatutodaoab"
   },
   {
     "id": "incompatibilidade-impedimento",
@@ -188,14 +273,20 @@
         "estilo": "versus",
         "tema": "degrade",
         "kicker": "Estatuto · arts. 27 a 30",
-        "lados": ["Incompatibilidade", "Impedimento"],
+        "lados": [
+          "Incompatibilidade",
+          "Impedimento"
+        ],
         "texto": "Um proíbe tudo. O outro, só uma parte."
       },
       {
         "tipo": "lei",
         "tema": "branco",
         "kicker": "Art. 27",
-        "titulo": ["Total ou", "parcial"],
+        "titulo": [
+          "Total ou",
+          "parcial"
+        ],
         "citacao": "A incompatibilidade determina a proibição total, e o impedimento, a proibição parcial do exercício da advocacia.",
         "traducao": "Traduzindo: o **incompatível** não advoga nem em causa própria; o **impedido** só não advoga em certos casos."
       },
@@ -203,7 +294,9 @@
         "tipo": "lista",
         "tema": "degrade",
         "kicker": "Art. 28 · alguns incompatíveis",
-        "titulo": ["Não advogam"],
+        "titulo": [
+          "Não advogam"
+        ],
         "corpo": 36,
         "itens": [
           "Chefe do **Executivo** e membros da **Mesa do Legislativo**.",
@@ -218,7 +311,9 @@
         "tipo": "texto",
         "tema": "branco",
         "kicker": "Art. 30",
-        "titulo": ["Impedidos"],
+        "titulo": [
+          "Impedidos"
+        ],
         "palavra": "PARCIAL",
         "palavraLado": "direita",
         "texto": [
@@ -230,14 +325,19 @@
         "tipo": "impacto",
         "tema": "degrade",
         "kicker": "Art. 30, parágrafo único",
-        "titulo": ["Professor", "pode"],
+        "titulo": [
+          "Professor",
+          "pode"
+        ],
         "sub": "Docente de curso jurídico não entra no impedimento do servidor."
       },
       {
         "tipo": "frases",
         "tema": "branco",
         "kicker": "Pra não esquecer",
-        "titulo": ["Cola na mente"],
+        "titulo": [
+          "Cola na mente"
+        ],
         "frases": [
           "Incompatibilidade: proibição total.",
           "Impedimento: proibição parcial.",
@@ -247,10 +347,13 @@
       {
         "tipo": "cta",
         "tema": "degrade",
-        "titulo": ["Ficou claro?"],
+        "titulo": [
+          "Ficou claro?"
+        ],
         "texto": "Salva e marca aquele amigo servidor que quer advogar.",
         "botao": "Comente OAB"
       }
-    ]
+    ],
+    "legenda": "Incompatibilidade x impedimento.\n\nTraduzindo: o incompatível não advoga nem em causa própria; o impedido só não advoga em certos casos.\n\nNo carrossel:\nTotal ou parcial\nNão advogam\nProfessor pode\nCola na mente\n\nComente OAB.\n\n#eticaoab #oab #primeirafase #examedeordem #estatutodaoab"
   }
 ]
