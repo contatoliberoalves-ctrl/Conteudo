@@ -1,4 +1,4 @@
-// Facas (embalagens planificadas) da linha de Natal Gran Doces para a gráfica, em escala 1:1 (mm):
+// Facas (embalagens planificadas) da linha de Natal Gran Dooces para a gráfica, em escala 1:1 (mm):
 // casinha com telhado (panetones 500 g, brownietone, mini panetone), rótulo de lata, cinta de brownie e
 // caixa redonda. Linha contínua = corte; tracejada = vinco (dobra). Fundo sangra além do corte.
 // Uso: CHROMIUM_PATH=... RENDER_PROXY=... node facas.mjs  -> saida/facas/Gran-Doces-facas.pdf
@@ -48,9 +48,9 @@ function casinha({ W, Dp, H, T, cor, nome, linha, peso }) {
   const frente = (x0, isFrente) => `<g transform="${t(x0, 0)}">${estrelas(0, -T, W, H + T, 70)}${selo(W / 2, -T * .42, T * .28)}
     ${isFrente ? `<rect x="${W * .1}" y="${H * .12}" width="${W * .8}" height="${H * .32}" fill="none" stroke="${C.ouro}" stroke-width=".6"/><rect x="${W * .1 + 1.6}" y="${H * .12 + 1.6}" width="${W * .8 - 3.2}" height="${H * .32 - 3.2}" fill="none" stroke="${C.ouro}" stroke-width=".3"/>
       <text x="${W / 2}" y="${H * .3}" text-anchor="middle" ${F} font-size="${W * .1}" fill="${C.ouro}" letter-spacing=".6">${nome.toUpperCase()}</text><text x="${W / 2}" y="${H * .39}" text-anchor="middle" ${D} font-size="${W * .032}" letter-spacing="1.2" fill="${C.ouro}">${linha}</text>
-      <text x="${W / 2}" y="${H * .82}" text-anchor="middle" ${F} font-size="${W * .06}" fill="${C.ouro}" letter-spacing=".8">GRAN DOCES</text><text x="${W / 2}" y="${H * .88}" text-anchor="middle" ${D} font-size="${W * .022}" letter-spacing="1.2" fill="${C.ouro}">CONFEITARIA ARTESANAL · ${peso}</text>`
+      <text x="${W / 2}" y="${H * .82}" text-anchor="middle" ${F} font-size="${W * .06}" fill="${C.ouro}" letter-spacing=".8">GRAN DOOCES</text><text x="${W / 2}" y="${H * .88}" text-anchor="middle" ${D} font-size="${W * .022}" letter-spacing="1.2" fill="${C.ouro}">CONFEITARIA ARTESANAL · ${peso}</text>`
     : `<text x="${W / 2}" y="${H * .3}" text-anchor="middle" ${S} font-size="${W * .16}" fill="${C.ouro}">Feliz Natal</text>
-      <text x="${W / 2}" y="${H * .45}" text-anchor="middle" ${D} font-size="${W * .03}" fill="${C.ouro}">Feito à mão com carinho pela Gran Doces.</text>
+      <text x="${W / 2}" y="${H * .45}" text-anchor="middle" ${D} font-size="${W * .03}" fill="${C.ouro}">Feito à mão com carinho pela Gran Dooces.</text>
       <rect x="${W * .12}" y="${H * .56}" width="${W * .76}" height="${H * .3}" fill="#fff" opacity=".92"/><text x="${W * .15}" y="${H * .62}" ${D} font-size="${W * .025}" fill="#333">INGREDIENTES · VALIDADE · LOTE · TABELA NUTRICIONAL</text><text x="${W * .15}" y="${H * .67}" font-family="DM Sans" font-size="${W * .022}" fill="#777">(área reservada para as informações obrigatórias)</text>`}</g>`;
   const lateral = x0 => `<g transform="${t(x0, 0)}">${estrelas(0, -s, Dp, s + H, 60, C.ouro, x0)}${gal(Dp / 2 - H * .17, H * .25, H * .4, C.ouro)}<text x="${Dp / 2}" y="${H * .82}" text-anchor="middle" ${D} font-size="${Dp * .035}" letter-spacing="1" fill="${C.ouro}">@grandoces</text></g>`;
   const folds = [vinco([x1, 0], [x1, H]), vinco([x2, 0], [x2, H]), vinco([x3, 0], [x3, H]), vinco([x4, 0], [x4, H]), vinco([0, H], [x4, H]), vinco([x1, 0], [x2, 0]), vinco([x3, 0], [x4, 0]), vinco([x3, -s], [x4, -s]),
@@ -64,7 +64,7 @@ function casinha({ W, Dp, H, T, cor, nome, linha, peso }) {
 function rotuloLata(dm, h, tipo) { const L = Math.PI * dm + 10, b = 3, w = L + 2 * b, hh = h + 2 * b;
   const bg = { vermelha: C.vermelho, verde: C.verde, fachada: C.verdeEsc }[tipo];
   let art = `<rect width="${w}" height="${hh}" fill="${bg}"/>${estrelas(0, 0, w, hh, 160)}`;
-  for (const cx of [b + L * .25, b + L * .75]) art += `<text x="${cx}" y="${hh * .3}" text-anchor="middle" ${F} font-size="${h * .07}" fill="${C.ouro}" letter-spacing="1">GRAN DOCES</text><text x="${cx}" y="${hh * .55}" text-anchor="middle" ${S} font-size="${h * .22}" fill="${C.ouro}">Feliz Natal</text>${tipo === 'vermelha' ? gal(cx - h * .1, hh * .62, h * .26, C.ouro) : tipo === 'fachada' ? `<rect x="${cx - h * .28}" y="${hh * .68}" width="${h * .56}" height="${hh * .32}" fill="${C.vermelho}"/><rect x="${cx - h * .3}" y="${hh * .66}" width="${h * .6}" height="${h * .04}" fill="#fff"/><text x="${cx}" y="${hh * .78}" text-anchor="middle" ${F} font-size="${h * .04}" fill="${C.ouro}">GRAN DOCES</text>` : `<text x="${cx}" y="${hh * .75}" text-anchor="middle" ${D} font-size="${h * .035}" letter-spacing="2" fill="${C.ouro}">CONFEITARIA ARTESANAL</text>`}`;
+  for (const cx of [b + L * .25, b + L * .75]) art += `<text x="${cx}" y="${hh * .3}" text-anchor="middle" ${F} font-size="${h * .07}" fill="${C.ouro}" letter-spacing="1">GRAN DOOCES</text><text x="${cx}" y="${hh * .55}" text-anchor="middle" ${S} font-size="${h * .22}" fill="${C.ouro}">Feliz Natal</text>${tipo === 'vermelha' ? gal(cx - h * .1, hh * .62, h * .26, C.ouro) : tipo === 'fachada' ? `<rect x="${cx - h * .28}" y="${hh * .68}" width="${h * .56}" height="${hh * .32}" fill="${C.vermelho}"/><rect x="${cx - h * .3}" y="${hh * .66}" width="${h * .6}" height="${h * .04}" fill="#fff"/><text x="${cx}" y="${hh * .78}" text-anchor="middle" ${F} font-size="${h * .04}" fill="${C.ouro}">GRAN DOOCES</text>` : `<text x="${cx}" y="${hh * .75}" text-anchor="middle" ${D} font-size="${h * .035}" letter-spacing="2" fill="${C.ouro}">CONFEITARIA ARTESANAL</text>`}`;
   return { w, h: hh, svg: art + `<rect x="${b}" y="${b}" width="${L}" height="${h}" fill="none" stroke="#E6007E" stroke-width=".35"/>${vinco([b + L - 10, b], [b + L - 10, b + h])}<text x="${b + L - 5}" y="${b + 6}" text-anchor="middle" font-size="2.5" fill="#fff">cola</text>`,
     info: `Lata Ø ${dm} mm × ${h} mm · rótulo ${L.toFixed(0)}×${h} mm (10 mm de sobreposição para colar)` }; }
 // ---------- cinta de brownie (6,5×6,5×3 cm) ----------
@@ -72,7 +72,7 @@ function cinta(cor, txt, sabor) { const A = 65, E = 30, larg = 45, L = 2 * A + 2
   const xs = [0, A, A + E, 2 * A + E, 2 * A + 2 * E].map(v => v + b);
   return { w, h, svg: `<rect width="${w}" height="${h}" fill="${cor}"/>
     <line x1="${b}" y1="${b + 3}" x2="${b + L}" y2="${b + 3}" stroke="${txt}" stroke-width="1.1" stroke-dasharray="0 2.6" stroke-linecap="round"/><line x1="${b}" y1="${b + larg - 3}" x2="${b + L}" y2="${b + larg - 3}" stroke="${txt}" stroke-width="1.1" stroke-dasharray="0 2.6" stroke-linecap="round"/>
-    ${gal(xs[0] + 4, b + 12, 20, txt)}<text x="${xs[0] + A / 2 + 8}" y="${b + 22}" text-anchor="middle" ${F} font-size="8" fill="${txt}">Gran Doces</text><text x="${xs[0] + A / 2 + 8}" y="${b + 35}" text-anchor="middle" ${S} font-size="11" fill="${txt}">${sabor}</text>
+    ${gal(xs[0] + 4, b + 12, 20, txt)}<text x="${xs[0] + A / 2 + 8}" y="${b + 22}" text-anchor="middle" ${F} font-size="8" fill="${txt}">Gran Dooces</text><text x="${xs[0] + A / 2 + 8}" y="${b + 35}" text-anchor="middle" ${S} font-size="11" fill="${txt}">${sabor}</text>
     <text x="${xs[2] + A / 2}" y="${b + 25}" text-anchor="middle" ${D} font-size="3" fill="${txt}" letter-spacing=".8">VALIDADE · LOTE · INGREDIENTES</text>
     <rect x="${b}" y="${b}" width="${L}" height="${larg}" fill="none" stroke="#E6007E" stroke-width=".35"/>${xs.slice(1).map(x => vinco([x, b], [x, b + larg])).join('')}`,
     info: `Brownie 65×65×30 mm · cinta ${L}×${larg} mm (frente · lateral · verso · lateral · 15 mm de cola)` }; }
@@ -81,9 +81,9 @@ function caixaRedonda(dm, h, tampaH) { const b = 3, Lb = Math.PI * dm + 15, Lt =
   const w = Math.max(Lb, Lt) + 2 * b, gap = 10, hh = h + tampaH + 2 * rt + 3 * gap + 2 * b;
   const y1 = b, y2 = y1 + h + gap, y3 = y2 + tampaH + gap;
   return { w, h: hh, svg: `<rect width="${w}" height="${hh}" fill="${C.vermelho}"/>
-    <text x="${b + Lb / 2}" y="${y1 + h * .6}" text-anchor="middle" ${F} font-size="${h * .16}" fill="${C.ouro}" letter-spacing="2">GRAN DOCES</text>
+    <text x="${b + Lb / 2}" y="${y1 + h * .6}" text-anchor="middle" ${F} font-size="${h * .16}" fill="${C.ouro}" letter-spacing="2">GRAN DOOCES</text>
     <text x="${b + Lt / 2}" y="${y2 + tampaH * .65}" text-anchor="middle" ${S} font-size="${tampaH * .55}" fill="${C.ouro}">Feliz Natal</text>
-    <g>${estrelas(b + 20, y3, 2 * rt, 2 * rt, 60)}<text x="${b + rt + 20}" y="${y3 + rt}" text-anchor="middle" ${F} font-size="${rt * .2}" fill="${C.ouro}">Gran Doces</text>${gal(b + rt + 20 - rt * .18, y3 + rt * 1.15, rt * .42, C.ouro)}</g>
+    <g>${estrelas(b + 20, y3, 2 * rt, 2 * rt, 60)}<text x="${b + rt + 20}" y="${y3 + rt}" text-anchor="middle" ${F} font-size="${rt * .2}" fill="${C.ouro}">Gran Dooces</text>${gal(b + rt + 20 - rt * .18, y3 + rt * 1.15, rt * .42, C.ouro)}</g>
     <circle cx="${b + 2 * rt + 50 + r}" cy="${y3 + rt}" r="${r}" fill="#7d1020"/>
     <rect x="${b}" y="${y1}" width="${Lb}" height="${h}" fill="none" stroke="#E6007E" stroke-width=".35"/>${vinco([b + Lb - 15, y1], [b + Lb - 15, y1 + h])}
     <rect x="${b}" y="${y2}" width="${Lt}" height="${tampaH}" fill="none" stroke="#E6007E" stroke-width=".35"/>${vinco([b + Lt - 15, y2], [b + Lt - 15, y2 + tampaH])}
@@ -97,7 +97,7 @@ const PECAS = [
   ['Casinha Brownietone (1,2 kg)', casinha({ W: 200, Dp: 200, H: 150, T: 75, cor: C.azul, nome: 'Brownietone', linha: 'O FAVORITO DA CASA', peso: '1,2 KG' }), 'Papel cartão 350 g ou mais.'],
   ['Casinha Mini Panetone (150 g)', casinha({ W: 95, Dp: 95, H: 95, T: 45, cor: C.verde, nome: 'Mini', linha: 'MINI PANETONE', peso: '150 G' }), 'Cabe 1 mini panetone de até 9 cm.'],
   ['Rótulo de lata · vermelha', rotuloLata(100, 140, 'vermelha'), 'Envolva a lata e cole sobre a faixa de cola.'],
-  ['Rótulo de lata · fachada Gran Doces', rotuloLata(100, 140, 'fachada'), ''],
+  ['Rótulo de lata · fachada Gran Dooces', rotuloLata(100, 140, 'fachada'), ''],
   ['Rótulo de lata · verde', rotuloLata(100, 140, 'verde'), ''],
   ['Cinta de brownie · Tradicional', cinta(C.caramelo, '#F3DDA6', 'Tradicional'), 'Envolve o brownie embalado; fecha no verso.'],
   ['Cinta de brownie · Ninho', cinta(C.ninho, C.azul, 'Ninho'), ''],

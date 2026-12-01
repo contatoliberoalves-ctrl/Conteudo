@@ -1,4 +1,4 @@
-// Impressos de Natal da Gran Doces para os produtos: adesivos (brownie, panetone, torta, biscoitos, sacola),
+// Impressos de Natal da Gran Dooces para os produtos: adesivos (brownie, panetone, torta, biscoitos, sacola),
 // lacres, tags de cordão e cartões, em folhas A4 prontas para a gráfica (PDF vetorial + PNG 300 dpi).
 // Identidade da linha de Natal (linha-natal.mjs): vermelho, verde, creme e ouro; Fraunces, DM Sans e Pinyon Script.
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-impressos.mjs
@@ -66,7 +66,7 @@ const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, dev
 const pngs = [];
 for (const [nome, [titulo, pecas]] of Object.entries(FOLHAS)) {
   const html = `<!doctype html><html><head>${HEAD}</head><body><div style="width:210mm;height:297mm;padding:9mm 10mm;position:relative;overflow:hidden">
-    <div style="font-size:3mm;color:#999;margin-bottom:4mm">Gran Doces · ${titulo} · recorte nas bordas das peças</div>
+    <div style="font-size:3mm;color:#999;margin-bottom:4mm">Gran Dooces · ${titulo} · recorte nas bordas das peças</div>
     <div style="display:flex;flex-wrap:wrap;gap:5mm;align-content:flex-start">${pecas.join('')}</div></div></body></html>`;
   const arq = path.join(BUILD, `natal-${nome}.html`); fs.writeFileSync(arq, html);
   await page.goto('file://' + arq); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400);

@@ -1,4 +1,4 @@
-// Linha de embalagens de Natal Gran Doces nos formatos de mercado (lata, casinha com chaminé, casinha com
+// Linha de embalagens de Natal Gran Dooces nos formatos de mercado (lata, casinha com chaminé, casinha com
 // selo de cera, caixa redonda, caixa imantada, cinta de brownie, fita de cetim), em 3D com CSS e cena
 // em fundo sálvia. Saída: saida/linha-natal/{cenas,artes}. Uso: CHROMIUM_PATH=... RENDER_PROXY=... node linha-natal.mjs
 import { createRequire } from 'node:module';
@@ -49,15 +49,15 @@ const laco = (cor, px, { estampa = true } = {}) => `<svg viewBox="0 0 300 200" s
   <path d="M150 92 C 90 10, 20 30, 40 92 C 55 135, 110 120, 150 92Z M150 92 C 210 10, 280 30, 260 92 C 245 135, 190 120, 150 92Z" fill="url(#lg${cor.slice(1)})" opacity=".55"/>
   <path d="M140 100 L 95 195 L 120 180 L 132 198 L 152 104Z" fill="${cor}"/><path d="M160 100 L 205 195 L 180 180 L 168 198 L 148 104Z" fill="${cor}"/><path d="M160 100 L 205 195 L 180 180 L 168 198 L 148 104Z" fill="#000" opacity=".15"/>
   <rect x="128" y="74" width="44" height="40" rx="12" fill="${cor}"/><rect x="128" y="74" width="44" height="40" rx="12" fill="#fff" opacity=".18"/>
-  ${estampa ? `<text x="60" y="80" font-family="Pinyon Script" font-size="22" fill="#e9cd86" transform="rotate(-25 60 80)">Gran Doces</text>` : ''}</svg>`;
+  ${estampa ? `<text x="60" y="80" font-family="Pinyon Script" font-size="22" fill="#e9cd86" transform="rotate(-25 60 80)">Gran Dooces</text>` : ''}</svg>`;
 
 // ---------- artes (faces) ----------
 const feliz = (px, cor = 'ouro') => `<div class="s ${cor === 'ouro' ? 'ouro' : ''}" style="font-size:${px}px;line-height:1;${cor !== 'ouro' ? `color:${cor}` : ''}">Feliz Natal</div>`;
-const marcaOuro = (px, sub = '') => `<div style="display:flex;flex-direction:column;align-items:center"><div class="f ouro" style="font-weight:700;font-size:${px}px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Gran Doces</div>${sub ? `<div class="ouro" style="font-weight:700;font-size:${px * .32}px;letter-spacing:.4em;margin-top:${px * .15}px">${sub}</div>` : ''}</div>`;
+const marcaOuro = (px, sub = '') => `<div style="display:flex;flex-direction:column;align-items:center"><div class="f ouro" style="font-weight:700;font-size:${px}px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Gran Dooces</div>${sub ? `<div class="ouro" style="font-weight:700;font-size:${px * .32}px;letter-spacing:.4em;margin-top:${px * .15}px">${sub}</div>` : ''}</div>`;
 const xadrez = (bg, l1, l2) => `background:${bg};background-image:repeating-linear-gradient(90deg,transparent 0 46px,${l1} 46px 52px,transparent 52px 60px,${l2} 60px 62px,transparent 62px 120px),repeating-linear-gradient(0deg,transparent 0 46px,${l1} 46px 52px,transparent 52px 60px,${l2} 60px 62px,transparent 62px 120px)`;
 const listras = (bg) => `background:${bg};background-image:repeating-linear-gradient(90deg,transparent 0 16px,#d9b86e 16px 24px)`;
 
-// Lata 1: vermelha com presépio-silhueta substituído por estrela de Belém + galinha; Lata 2: verde com a fachada Gran Doces; Lata 3: verde lisa
+// Lata 1: vermelha com presépio-silhueta substituído por estrela de Belém + galinha; Lata 2: verde com a fachada Gran Dooces; Lata 3: verde lisa
 const lataArte = (tipo, w, h) => {
   if (tipo === 'vermelha') return `<div style="position:absolute;inset:0;background:${C.vermelho}">${estrelas(w, h, 40, 3)}
     <div style="position:absolute;left:0;right:0;top:${h * .1}px;display:flex;flex-direction:column;align-items:center">${marcaOuro(w * .075)}<div style="margin-top:${h * .07}px">${feliz(w * .26)}</div></div>
@@ -68,7 +68,7 @@ const lataArte = (tipo, w, h) => {
     <div style="position:absolute;left:${w * .14}px;right:${w * .14}px;bottom:0;height:${h * .38}px">
       <div style="position:absolute;left:-4%;right:-4%;top:0;height:${h * .07}px;background:#fff;border-radius:${h * .03}px ${h * .03}px 4px 4px;box-shadow:0 4px 0 #ddd"></div>
       <div style="position:absolute;left:0;right:0;top:${h * .06}px;bottom:0;background:${C.vermelho}"></div>
-      <div style="position:absolute;left:8%;right:8%;top:${h * .1}px;height:${h * .06}px;background:${C.vinho};display:flex;align-items:center;justify-content:center"><span class="f ouro" style="font-weight:700;font-size:${h * .04}px;letter-spacing:.08em">GRAN DOCES</span></div>
+      <div style="position:absolute;left:8%;right:8%;top:${h * .1}px;height:${h * .06}px;background:${C.vinho};display:flex;align-items:center;justify-content:center"><span class="f ouro" style="font-weight:700;font-size:${h * .04}px;letter-spacing:.08em">GRAN DOOCES</span></div>
       <div style="position:absolute;left:8%;right:8%;bottom:0;height:${h * .17}px;display:flex;gap:6%">${[0, 1, 2].map(() => `<div style="flex:1;background:linear-gradient(#ffe7a8,#e6a94c);border:3px solid ${C.vinho}"></div>`).join('')}</div></div>
     <div style="position:absolute;right:${w * .06}px;bottom:${h * .3}px">${gal('#e3c37a', h * .15)}</div></div>`;
   return `<div style="position:absolute;inset:0;background:${C.verde}">${estrelas(w, h, 50, 11)}
@@ -123,12 +123,12 @@ function brownieCinta(cinta, texto, sabor, cor = '#e9cd86') {
   const topo = `<div style="position:absolute;inset:0">${massa}${faixa(.62)}
     <div style="position:absolute;left:19%;width:62%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:rotate(-90deg)">
       <div style="position:absolute;inset:6% 4%;border-top:3px dotted ${cor};border-bottom:3px dotted ${cor}"></div>
-      <div class="f" style="font-weight:800;font-size:40px;color:${cor};letter-spacing:.04em">Gran Doces</div><div class="s" style="font-size:40px;color:${cor};line-height:1">${sabor}</div><div style="font-weight:700;font-size:12px;letter-spacing:.3em;color:${cor}">${texto}</div></div></div>`;
+      <div class="f" style="font-weight:800;font-size:40px;color:${cor};letter-spacing:.04em">Gran Dooces</div><div class="s" style="font-size:40px;color:${cor};line-height:1">${sabor}</div><div style="font-weight:700;font-size:12px;letter-spacing:.3em;color:${cor}">${texto}</div></div></div>`;
   const frente = `<div style="position:absolute;inset:0">${massa}${faixa(.62)}</div>`;
   const lado = `<div style="position:absolute;inset:0;background:#2b170d"><div style="position:absolute;inset:0;background:url(${FOTO('brownies')}) 60% 60%/600% auto;filter:brightness(.6)"></div></div>`;
   return caixa3d(w, h, d, { topo, frente, dir: lado }, { rx: -38, ry: -28 });
 }
-const fitaCetim = (cor, txtCor, w = 1000) => `<div style="width:${w}px;height:70px;background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 45%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.3)),${cor};display:flex;align-items:center;gap:40px;overflow:hidden;white-space:nowrap;border-top:2px dashed rgba(233,205,134,.6);border-bottom:2px dashed rgba(233,205,134,.6)">${Array.from({ length: 8 }, (_, i) => i % 2 ? `<span class="s" style="font-size:40px;color:${txtCor}">Feliz Natal</span>` : `<span class="f" style="font-weight:700;font-size:24px;letter-spacing:.18em;color:${txtCor}">GRAN DOCES</span>`).join('')}</div>`;
+const fitaCetim = (cor, txtCor, w = 1000) => `<div style="width:${w}px;height:70px;background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(255,255,255,.18) 45%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.3)),${cor};display:flex;align-items:center;gap:40px;overflow:hidden;white-space:nowrap;border-top:2px dashed rgba(233,205,134,.6);border-bottom:2px dashed rgba(233,205,134,.6)">${Array.from({ length: 8 }, (_, i) => i % 2 ? `<span class="s" style="font-size:40px;color:${txtCor}">Feliz Natal</span>` : `<span class="f" style="font-weight:700;font-size:24px;letter-spacing:.18em;color:${txtCor}">GRAN DOOCES</span>`).join('')}</div>`;
 
 // ---------- cena (fundo sálvia, bokeh, pinheirinhos, mesa) ----------
 const cena = (miolo, { titulo = '', w = 1080, h = 1350, extra = '' } = {}) => { let r = 9, bok = ''; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
@@ -164,7 +164,7 @@ const ARTES = {
   'lata-vermelha-rotulo': [900, 420, `<div style="position:relative;width:900px;height:420px">${lataArte('vermelha', 900, 420)}</div>`],
   'lata-fachada-rotulo': [900, 420, `<div style="position:relative;width:900px;height:420px">${lataArte('fachada', 900, 420)}</div>`],
   'lata-verde-rotulo': [900, 420, `<div style="position:relative;width:900px;height:420px">${lataArte('verde', 900, 420)}</div>`],
-  'cintas-brownie': [1200, 700, `<div style="width:1200px;height:700px;background:#eee;display:flex;flex-direction:column;gap:30px;padding:40px">${[[C.caramelo, 'Tradicional', '#e9cd86'], [C.ninho, 'Ninho', C.azul], [C.cacau, 'Chocolate', '#e9cd86']].map(([bg, s, c]) => `<div style="position:relative;height:190px;background:${bg};display:flex;align-items:center;justify-content:center;gap:40px;border-top:4px dotted ${c};border-bottom:4px dotted ${c};outline:1px dashed #999;outline-offset:6px">${gal(c, 120)}<div class="f" style="font-weight:800;font-size:64px;color:${c}">Gran Doces</div><div class="s" style="font-size:72px;color:${c}">${s}</div></div>`).join('')}</div>`],
+  'cintas-brownie': [1200, 700, `<div style="width:1200px;height:700px;background:#eee;display:flex;flex-direction:column;gap:30px;padding:40px">${[[C.caramelo, 'Tradicional', '#e9cd86'], [C.ninho, 'Ninho', C.azul], [C.cacau, 'Chocolate', '#e9cd86']].map(([bg, s, c]) => `<div style="position:relative;height:190px;background:${bg};display:flex;align-items:center;justify-content:center;gap:40px;border-top:4px dotted ${c};border-bottom:4px dotted ${c};outline:1px dashed #999;outline-offset:6px">${gal(c, 120)}<div class="f" style="font-weight:800;font-size:64px;color:${c}">Gran Dooces</div><div class="s" style="font-size:72px;color:${c}">${s}</div></div>`).join('')}</div>`],
   'fitas-cetim': [1080, 420, `<div style="width:1080px;height:420px;background:#f3efe8;display:flex;flex-direction:column;gap:40px;justify-content:center;padding:40px">${fitaCetim(C.vermelho, '#e9cd86')}${fitaCetim(C.verde, '#e9cd86')}${fitaCetim('#c9a35b', C.vinho)}</div>`],
 };
 
@@ -191,7 +191,7 @@ const DESC = {
   'latas': 'Latas de Natal para biscoitos amanteigados, estrelas de chocolate e bombons. Três estampas exclusivas.',
 };
 const ORDEM = ['panetone-classico', 'panetone-gotas', 'brownietone', 'mini-panetone', 'kits-brownie', 'torta-chocolate', 'caixa-imantada', 'latas'];
-const capaPdf = cena(`<div style="display:flex;flex-direction:column;align-items:center;margin-bottom:-40px"><div style="transform:scale(.85);transform-origin:50% 100%">${casinhaSelo(C.vermelho, 'Natal 2026', 'CARDÁPIO DE PRESENTES')}</div></div>`, { extra: `<div style="position:absolute;left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;gap:10px">${gal('#fff', 170)}<div class="f" style="font-weight:900;font-size:110px;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 20px rgba(0,0,0,.25)">Gran Doces</div><div class="s" style="font-size:100px;color:#fff;line-height:1">Natal 2026</div></div>` });
+const capaPdf = cena(`<div style="display:flex;flex-direction:column;align-items:center;margin-bottom:-40px"><div style="transform:scale(.85);transform-origin:50% 100%">${casinhaSelo(C.vermelho, 'Natal 2026', 'CARDÁPIO DE PRESENTES')}</div></div>`, { extra: `<div style="position:absolute;left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;gap:10px">${gal('#fff', 170)}<div class="f" style="font-weight:900;font-size:110px;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 20px rgba(0,0,0,.25)">Gran Dooces</div><div class="s" style="font-size:100px;color:#fff;line-height:1">Natal 2026</div></div>` });
 const pag = n => `<div style="position:relative;width:1080px;height:1350px;overflow:hidden">${CENAS[n]}
   <div style="position:absolute;left:0;right:0;bottom:0;height:170px;background:#E8D5A6;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 70px"><p style="font-size:32px;line-height:1.4;color:${C.vinho}">${DESC[n]}</p></div></div>`;
 const contatoPdf = cena('', { extra: `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:#fff;text-align:center">${gal('#fff', 300)}<div class="f" style="font-weight:900;font-size:96px">Faça sua encomenda</div><div style="font-size:40px;line-height:1.7">WhatsApp (00) 00000-0000<br>@grandoces<br>Endereço da loja</div><div style="background:${C.vinho};padding:16px 36px;border-radius:999px;font-size:30px;font-weight:700;letter-spacing:.1em">PEDIDOS ATÉ 00/12</div></div>` });

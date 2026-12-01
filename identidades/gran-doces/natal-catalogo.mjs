@@ -1,4 +1,4 @@
-// Catálogo de Natal da Gran Doces (PDF A4 para apresentar): capa, identidade, uma página por produto com as
+// Catálogo de Natal da Gran Dooces (PDF A4 para apresentar): capa, identidade, uma página por produto com as
 // versões de adesivo, lacre, tag e cartão (letra, nome e medida) e a página de como imprimir.
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-catalogo.mjs
 // Saída: saida/natal-impressos/Gran-Doces-Natal-2026-Catalogo.pdf (+ prévias PNG em saida/natal-impressos/catalogo/).
@@ -16,7 +16,7 @@ const ceu = (n, cor, seed = 9) => { let q = seed, o = ''; const rnd = () => (q =
   for (let i = 0; i < n; i++) o += `<div style="position:absolute;left:${rnd() * 205}mm;top:${rnd() * 292}mm;opacity:${.35 + rnd() * .55}">${estrela(1.5 + rnd() * 3.5, cor)}</div>`; return o; };
 const folha = (bg, html) => `<section style="width:210mm;height:297mm;position:relative;overflow:hidden;background:${bg};page-break-after:always">${html}</section>`;
 let nPag = 2;
-const rodape = cor => `<div style="position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:2.8mm;font-weight:700;letter-spacing:.2em;color:${cor};opacity:.7"><span>GRAN DOCES · NATAL 2026</span><span>@GRANDOOCES · ${String(nPag++).padStart(2, '0')}</span></div>`;
+const rodape = cor => `<div style="position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:2.8mm;font-weight:700;letter-spacing:.2em;color:${cor};opacity:.7"><span>GRAN DOOCES · NATAL 2026</span><span>@GRANDOOCES · ${String(nPag++).padStart(2, '0')}</span></div>`;
 
 // Página de produto: título, onde usar e as versões em grade, com letra, nome e medida.
 const pagina = (titulo, sub, desc, itens, { cols = 3, gap = 8, topo = 52 } = {}) => folha(PAPEL, `
@@ -41,7 +41,7 @@ const sw = (cor, nome, hex, txt = '#fff') => `<div style="display:flex;flex-dire
   <div style="font-weight:700;font-size:3.4mm;color:${C.cacau}">${nome}</div><div style="font-size:3mm;color:${C.cacau};opacity:.7">${hex}</div></div>`;
 const identidade = folha(PAPEL, `
   <div style="position:absolute;left:18mm;right:18mm;top:16mm">
-    <div style="display:flex;align-items:baseline;gap:4mm"><div class="f" style="font-weight:900;font-size:13mm;line-height:1;letter-spacing:-.03em;color:${C.vermelho}">A linha de Natal</div><div class="s" style="font-size:10mm;color:${C.verde}">Gran Doces</div></div>
+    <div style="display:flex;align-items:baseline;gap:4mm"><div class="f" style="font-weight:900;font-size:13mm;line-height:1;letter-spacing:-.03em;color:${C.vermelho}">A linha de Natal</div><div class="s" style="font-size:10mm;color:${C.verde}">Gran Dooces</div></div>
     <div style="font-size:3.6mm;line-height:1.5;color:${C.cacau};margin-top:3mm;max-width:160mm">Todas as peças seguem a mesma linha: vermelho e verde de Natal com creme e dourado, o monograma GD e o @grandooces. Assim, brownie, panetone, torta, biscoitos e sacola ficam com cara de coleção quando chegam juntos na mesa do cliente.</div>
     <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5mm;margin-top:12mm">
       ${sw(C.vermelho, 'Vermelho', '#A8142A')}${sw(C.verde, 'Verde', '#1E4A3A')}${sw(C.vinho, 'Vinho', '#6D0F1E')}${sw(C.creme, 'Creme', '#FCEEDF')}${sw(C.ouro, 'Dourado', '#D9B66E')}${sw(C.kraft, 'Kraft', '#C99A63')}</div>
@@ -72,7 +72,7 @@ const PAGINAS = [
     [quad(60, 60, C.cacau, K, O, 'Biscoitos', 'AMANTEIGADOS'), 'Quadrado chocolate', '6 cm · folha 09', .85], [extra.kraft(60, 'Biscoitos', 'AMANTEIGADOS'), 'Kraft redondo', '6 cm · folha 11', .7], [extra.tagKraft(55, 85, 'Boas Festas', 'BISCOITOS AMANTEIGADOS'), 'Tag kraft no cordão', '5,5 × 8,5 cm · folha 13', .75]]),
   pagina('Linha bordô', 'adesivos redondos', 'A versão mais chique da coleção: bordô com letras douradas ou brancas e pouco texto. Funciona em qualquer produto; combine com os lacres e as tags da página seguinte.', [
     [bordo.mono(50), 'Monograma', '5 ou 6 cm · folhas 17 e 18'], [bordo.nome(50, 'Brownie'), 'Nome · Brownie', '5 cm · folha 17'], [bordo.natal(50), 'Feliz Natal', '5 cm · folha 17'],
-    [bordo.arco(50), 'Arco Gran Doces', '5 cm · folha 17'], [bordo.festone(60, 'Panetone'), 'Festonê · Panetone', '6 cm · folha 18', .85], [bordo.nome(60, 'Panetone'), 'Nome · Panetone', '6 cm · folha 18', .85],
+    [bordo.arco(50), 'Arco Gran Dooces', '5 cm · folha 17'], [bordo.festone(60, 'Panetone'), 'Festonê · Panetone', '6 cm · folha 18', .85], [bordo.nome(60, 'Panetone'), 'Nome · Panetone', '6 cm · folha 18', .85],
     [bordo.nome(60, 'Biscoitos'), 'Nome · Biscoitos', '6 cm · folha 18', .85], [bordo.quad(60, 'Biscoitos'), 'Quadrado · Biscoitos', '6 cm · folha 19', .85], [bordo.premium(90, 'Panetone'), 'Premium · Panetone', '9 cm', .55]]),
   pagina('Linha bordô', 'tags, lacres e cartões', 'O mesmo acabamento bordô e dourado para fechar caixas e sacolas, pendurar no cordão e acompanhar o presente.', [
     [bordo.tag(55, 85), 'Tag Feliz Natal', '5,5 × 8,5 cm · folha 19', .8], [bordo.tag(55, 85, 'Boas Festas'), 'Tag Boas Festas', '5,5 × 8,5 cm · folha 19', .8], [bordo.sacola(90, 120), 'Sacola', '9 × 12 cm · folha 21', .55],

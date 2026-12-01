@@ -1,4 +1,4 @@
-// Embalagens Gran Doces desenhadas em SVG (caixas em perspectiva com a arte da marca) para os produtos de
+// Embalagens Gran Dooces desenhadas em SVG (caixas em perspectiva com a arte da marca) para os produtos de
 // Natal, e o cardápio em PDF com elas. Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node embalagens.mjs
 // Precisa de assets/galinha.png e assets/fotos/*.jpg (fora do git).
 import { createRequire } from 'node:module';
@@ -26,7 +26,7 @@ const padrao = (tipo, cor, op = .35) => { const p = id('p');
   return [`<pattern id="${p}" width="60" height="60" patternUnits="userSpaceOnUse">${dentro}</pattern>`, `url(#${p})`]; };
 const seloGD = (cx, cy, r, cor, fundo) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fundo}"/><circle cx="${cx}" cy="${cy}" r="${r * .86}" fill="none" stroke="${cor}" stroke-width="${r * .05}"/><text x="${cx}" y="${cy + r * .3}" text-anchor="middle" ${F} font-size="${r * .82}" fill="${cor}" letter-spacing="-2">GD</text>`;
 const rotulo = (x, y, w, h, fundo, cor, nome, sub) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .14}" fill="${fundo}"/><rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" rx="${h * .1}" fill="none" stroke="${cor}" stroke-width="2" opacity=".6"/>
-  <text x="${x + w / 2}" y="${y + h * .36}" text-anchor="middle" ${F} font-size="${h * .22}" fill="${cor}">Gran Doces</text>
+  <text x="${x + w / 2}" y="${y + h * .36}" text-anchor="middle" ${F} font-size="${h * .22}" fill="${cor}">Gran Dooces</text>
   <text x="${x + w / 2}" y="${y + h * .64}" text-anchor="middle" ${S} font-size="${h * .27}" fill="${cor}">${nome}</text>
   ${sub ? `<text x="${x + w / 2}" y="${y + h * .86}" text-anchor="middle" ${D} font-size="${h * .085}" letter-spacing="3" fill="${cor}">${sub}</text>` : ''}`;
 
@@ -89,18 +89,18 @@ const casinha = (x, y, s, cor, padr, padCor, nome, sub, extra = {}) => { const [
   oitao: (x0, t, w, r) => extra.gal ? galinha(x0 + w / 2 - r * .3, t - r * .78, r * .66, C.creme) : seloGD(x0 + w / 2, t - r * .42, r * .3, cor, C.ouro),
 }); };
 const miniCubo = (x, y, s, cor, padr, padCor, sabor) => { const [pd, pu] = padrao(padr, padCor, .45); return caixa({ x, y, w: s, h: s, d: s * .8, cores: { frente: cor, lado: cor, topo: cor }, fita: C.ouro, laco: true, fitaW: s * .1, fitaFrente: false,
-  frente: (w, h) => `<defs>${pd}</defs><rect width="${w}" height="${h}" fill="${pu}"/><rect x="${w / 2 - s * .05}" width="${s * .1}" height="${h}" fill="${C.ouro}"/><rect x="${w * .1}" y="${h * .58}" width="${w * .8}" height="${h * .3}" rx="12" fill="${C.creme}"/><text x="${w / 2}" y="${h * .71}" text-anchor="middle" ${F} font-size="${w * .09}" fill="${cor}">Gran Doces</text><text x="${w / 2}" y="${h * .83}" text-anchor="middle" ${D} font-size="${w * .055}" letter-spacing="2" fill="${cor}">${sabor}</text>`,
+  frente: (w, h) => `<defs>${pd}</defs><rect width="${w}" height="${h}" fill="${pu}"/><rect x="${w / 2 - s * .05}" width="${s * .1}" height="${h}" fill="${C.ouro}"/><rect x="${w * .1}" y="${h * .58}" width="${w * .8}" height="${h * .3}" rx="12" fill="${C.creme}"/><text x="${w / 2}" y="${h * .71}" text-anchor="middle" ${F} font-size="${w * .09}" fill="${cor}">Gran Dooces</text><text x="${w / 2}" y="${h * .83}" text-anchor="middle" ${D} font-size="${w * .055}" letter-spacing="2" fill="${cor}">${sabor}</text>`,
   lado: (d, h) => `<defs>${pd}</defs><rect width="${d}" height="${h}" fill="${pu}"/>`, topo: (w, d) => `<defs>${pd}</defs><rect width="${w}" height="${d}" fill="${pu}"/>` }); };
 // Caixa de brownies com tampa e janela (vê os brownies)
 const caixaBrownie = (x, y, cor, faixa, nome, foto) => caixa({ x, y, w: 520, h: 110, d: 420, cores: { frente: cor, lado: cor, topo: cor },
   frente: (w, h) => `<rect width="${w}" height="${h}" fill="${faixa}"/><text x="${w / 2}" y="${h * .62}" text-anchor="middle" ${D} font-size="30" letter-spacing="8" fill="${cor}">${nome.toUpperCase()}</text>`,
   lado: (d, h) => `<rect width="${d}" height="${h}" fill="${faixa}"/>`,
   topo: (w, d) => `<rect width="${w}" height="${d}" fill="${cor}"/><rect x="40" y="40" width="${w - 80}" height="${d - 150}" rx="26" fill="#fff"/><image href="${FOTO(foto)}" x="46" y="46" width="${w - 92}" height="${d - 162}" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 22px)"/>
-    <rect x="46" y="46" width="${w - 92}" height="${d - 162}" rx="22" fill="url(#luz)"/><text x="${w / 2}" y="${d - 52}" text-anchor="middle" ${F} font-size="46" fill="${faixa}">Gran Doces</text>${galinha(w - 110, d - 102, 80, faixa)}` });
+    <rect x="46" y="46" width="${w - 92}" height="${d - 162}" rx="22" fill="url(#luz)"/><text x="${w / 2}" y="${d - 52}" text-anchor="middle" ${F} font-size="46" fill="${faixa}">Gran Dooces</text>${galinha(w - 110, d - 102, 80, faixa)}` });
 // Caixa redonda (chapeleira) da torta
 const caixaTorta = (cx, y) => cilindro({ cx, y, r: 340, h: 280, cor: C.verde, tampa: C.verde,
   arte: (w, h) => { const [pd, pu] = padrao('estrelas', C.ouro, .5); return `<defs>${pd}</defs><rect width="${w}" height="${h}" fill="${pu}"/><rect y="${h * .62}" width="${w}" height="44" fill="${C.ouro}"/>`; },
-  topo: (cx, t, r, ry) => `<ellipse cx="${cx}" cy="${t}" rx="${r * .78}" ry="${ry * .78}" fill="none" stroke="${C.ouro}" stroke-width="3"/><g transform="translate(${cx},${t}) scale(1,.32)"><text y="-40" text-anchor="middle" ${F} font-size="58" fill="${C.creme}">Gran Doces</text><text y="60" text-anchor="middle" ${S} font-size="64" fill="${C.ouro}">Torta de Chocolate</text></g>
+  topo: (cx, t, r, ry) => `<ellipse cx="${cx}" cy="${t}" rx="${r * .78}" ry="${ry * .78}" fill="none" stroke="${C.ouro}" stroke-width="3"/><g transform="translate(${cx},${t}) scale(1,.32)"><text y="-40" text-anchor="middle" ${F} font-size="58" fill="${C.creme}">Gran Dooces</text><text y="60" text-anchor="middle" ${S} font-size="64" fill="${C.ouro}">Torta de Chocolate</text></g>
     
     <g transform="translate(${cx + r * .78},${t + ry * 1.9})"><path d="M0 0 C -80 -60, -100 18, 0 0" fill="${C.vermelho}"/><path d="M0 0 C 80 -60, 100 18, 0 0" fill="${C.vermelho}"/><path d="M-5 0 l -34 60 l 16 -4 l 7 14 z" fill="${C.vermelho}"/><path d="M5 0 l 34 60 l -16 -4 l -7 14 z" fill="${C.vermelho}"/><circle r="14" fill="${C.vermelho}"/></g>` });
 
@@ -116,16 +116,16 @@ const PROD = [
     cena: () => `${miniCubo(140, 1080, 230, C.verde, 'gotas', C.ouro, 'GOTAS')}${miniCubo(600, 1080, 230, C.azul, 'bolinhas', C.creme, 'BROWNIETONE')}${miniCubo(370, 1170, 250, C.vermelho, 'estrelas', C.ouro, 'CLÁSSICO')}` },
   { id: 'kits-brownie', nome: 'Kits de Brownie', peso: '6 unidades', foto: 'brownies', fundo: '#F6E7DA', cor: C.cacau, desc: 'Três sabores, cada um com seu adesivo: Tradicional, Ninho e Chocolate. Caixa kraft com laço, pronta para presentear.',
     cena: () => `<g transform="translate(95,215) scale(.8)">${caixaBrownie(120, 640, C.caramelo, C.creme, 'Tradicional', 'brownies')}${caixaBrownie(330, 900, C.ninho, C.azul, 'Ninho', 'brownies')}${caixaBrownie(120, 1160, C.cacau, C.ouro, 'Chocolate', 'brownies')}</g>` },
-  { id: 'torta-chocolate', nome: 'Torta de Chocolate', peso: '10 fatias', foto: 'fatia', fundo: '#E9F0EA', cor: C.verde, desc: 'Massa de cacau, recheio cremoso de brigadeiro e cobertura de ganache. Acompanha o topo de Feliz Natal da Gran Doces.',
+  { id: 'torta-chocolate', nome: 'Torta de Chocolate', peso: '10 fatias', foto: 'fatia', fundo: '#E9F0EA', cor: C.verde, desc: 'Massa de cacau, recheio cremoso de brigadeiro e cobertura de ganache. Acompanha o topo de Feliz Natal da Gran Dooces.',
     cena: () => caixaTorta(540, 1080) },
 ];
-// Foto da embalagem (montar_fotos.py): foto real com o adesivo/etiqueta da Gran Doces aplicado.
+// Foto da embalagem (montar_fotos.py): foto real com o adesivo/etiqueta da Gran Dooces aplicado.
 const FOTOEMB = id => 'file://' + path.join(root, 'saida/fotos-embalagem', id + '.jpg');
 const mockup = p => `<div style="width:1080px;height:1350px;background:url(${FOTOEMB(p.id)}) center/cover"></div>`;
 const post = p => `<div style="position:relative;width:1080px;height:1350px;overflow:hidden">${mockup(p)}
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.62) 0%,rgba(10,6,4,0) 26%,rgba(10,6,4,0) 74%,rgba(10,6,4,.66) 100%)"></div>
   <div style="position:absolute;left:80px;right:80px;top:70px;color:#fff">
-    <div style="font-weight:700;font-size:24px;letter-spacing:.3em;color:${C.ouro}">NATAL 2026 · GRAN DOCES</div>
+    <div style="font-weight:700;font-size:24px;letter-spacing:.3em;color:${C.ouro}">NATAL 2026 · GRAN DOOCES</div>
     <div class="f" style="font-weight:900;font-size:80px;line-height:1;letter-spacing:-.03em;margin-top:12px;max-width:900px">${p.nome}</div></div>
   <div style="position:absolute;left:80px;right:80px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff">
     <div style="font-size:32px;font-weight:700">${p.peso} · <span style="color:${C.ouro}">R$ 00,00</span></div>
@@ -140,7 +140,7 @@ const capa = `<div style="position:relative;width:${W}px;height:${H}px;overflow:
   <div style="position:absolute;left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;text-align:center;color:${C.creme}">
     ${galDiv(C.creme, 300)}<div style="font-weight:700;font-size:38px;letter-spacing:.5em;margin:70px -.5em 0 0;color:${C.ouro}">CARDÁPIO</div>
     <div class="s" style="font-size:200px;line-height:1.1;color:${C.ouro}">Natal 2026</div>
-    <div class="f" style="font-weight:900;font-size:100px;letter-spacing:-.03em;margin-top:60px">Gran Doces</div>
+    <div class="f" style="font-weight:900;font-size:100px;letter-spacing:-.03em;margin-top:60px">Gran Dooces</div>
     <div style="font-weight:700;font-size:26px;letter-spacing:.42em;margin-top:16px">CONFEITARIA</div></div></div>`;
 const pagina = (p, img) => `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.creme}">
   <img src="${FOTOEMB(p.id)}" style="position:absolute;left:0;top:0;width:${W}px;height:${W * 1350 / 1080 * .76}px;object-fit:cover;object-position:center 60%">
@@ -150,7 +150,7 @@ const pagina = (p, img) => `<div style="position:relative;width:${W}px;height:${
         <div style="font-weight:700;font-size:30px;letter-spacing:.12em;color:${C.ouro};margin-top:20px">${p.peso.toUpperCase()} · R$ 00,00</div></div>
       </div>
     <p style="font-size:34px;line-height:1.5;margin-top:26px;max-width:960px;opacity:.94">${p.desc}</p>
-    <div style="position:absolute;right:90px;bottom:60px" class="f"><span style="font-weight:900;font-size:34px;color:${C.ouro}">Gran Doces</span></div></div></div>`;
+    <div style="position:absolute;right:90px;bottom:60px" class="f"><span style="font-weight:900;font-size:34px;color:${C.ouro}">Gran Dooces</span></div></div></div>`;
 const contato = `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.azul};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:${C.creme}">
   ${galDiv(C.creme, 420)}<div class="f" style="font-weight:900;font-size:110px;letter-spacing:-.03em;margin-top:70px">Faça sua encomenda</div>
   <div style="margin-top:60px;display:flex;flex-direction:column;gap:24px;font-size:42px">

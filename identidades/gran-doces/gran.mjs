@@ -1,4 +1,4 @@
-// Identidade visual da confeitaria Gran Doces: logos (com e sem a galinha), paletas (ano todo e Natal),
+// Identidade visual da confeitaria Gran Dooces: logos (com e sem a galinha), paletas (ano todo e Natal),
 // posts de produto, stories, embalagens, cardápio de Natal (PDF A4) e pranchas do manual.
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node gran.mjs
 // Precisa de assets/galinha.png (máscara da mascote) e assets/fotos/*.jpg (fotos de exemplo, CREDITOS.md): fora do git.
@@ -23,7 +23,7 @@ const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css
 const gal = (cor, px, extra = '') => `<span style="display:block;flex:none;width:${px * .876}px;height:${px}px;background:${cor};-webkit-mask:url(${GAL}) center/contain no-repeat;mask:url(${GAL}) center/contain no-repeat;${extra}"></span>`;
 let uid = 0;
 // Selo circular: texto em volta e, no meio, o monograma GD ou a galinha.
-const selo = (px, cor, fundo, { meio = 'gd', texto = 'CONFEITARIA ARTESANAL · GRAN DOCES · ' } = {}) => {
+const selo = (px, cor, fundo, { meio = 'gd', texto = 'CONFEITARIA ARTESANAL · GRAN DOOCES · ' } = {}) => {
   const id = 'c' + (++uid);
   return `<div style="position:relative;width:${px}px;height:${px}px;border-radius:50%;background:${fundo};flex:none">
     <svg viewBox="0 0 400 400" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="${id}" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
@@ -33,9 +33,9 @@ const selo = (px, cor, fundo, { meio = 'gd', texto = 'CONFEITARIA ARTESANAL · G
       ? `<span class="f" style="font-weight:900;font-size:${px * .27}px;line-height:1;color:${cor};letter-spacing:-.04em">GD</span>`
       : gal(cor, px * .4)}</div></div>`;
 };
-// Logotipo: "Gran Doces" em Fraunces macia + "confeitaria" espaçado. Com ou sem a galinha.
+// Logotipo: "Gran Dooces" em Fraunces macia + "confeitaria" espaçado. Com ou sem a galinha.
 const marca = (s, cor, { sub = 'CONFEITARIA', subCor = cor } = {}) => `<div style="display:inline-flex;flex-direction:column;align-items:center;color:${cor};line-height:1">
-  <div class="f" style="font-weight:900;font-size:${s}px;letter-spacing:-.035em;line-height:.9;white-space:nowrap">Gran Doces</div>
+  <div class="f" style="font-weight:900;font-size:${s}px;letter-spacing:-.035em;line-height:.9;white-space:nowrap">Gran Dooces</div>
   ${sub ? `<div style="font-weight:700;font-size:${s * .17}px;letter-spacing:.42em;margin:${s * .16}px -.42em 0 0;color:${subCor}">${sub}</div>` : ''}</div>`;
 const logoH = (s, cor, galCor = cor, sub) => `<div style="display:inline-flex;align-items:center;gap:${s * .32}px">${gal(galCor, s * 1.7)}${marca(s, cor, { sub })}</div>`;
 const logoV = (s, cor, galCor = cor, sub) => `<div style="display:inline-flex;flex-direction:column;align-items:center;gap:${s * .3}px">${gal(galCor, s * 2.1)}${marca(s, cor, { sub })}</div>`;
@@ -44,7 +44,7 @@ const ceu = (cor, n = 26, w = 1080, h = 1350, seed = 7) => { let r = seed, o = '
 const preco = 'R$ 00,00';
 const box = (w, h, bg, html) => `<div style="position:relative;width:${w}px;height:${h}px;overflow:hidden;background:${bg}">${html}</div>`;
 
-// ---------- Produtos (textos da Gran Doces; preços para preencher) ----------
+// ---------- Produtos (textos da Gran Dooces; preços para preencher) ----------
 const PROD = {
   brownietone: { nome: 'Brownietone Clássico', foto: 'brownietone', peso: '1,2 kg', desc: 'Brownie molhadinho em formato de panetone, recheado com brigadeiro cremoso e finalizado com chocolate crocante.' },
   pistache: { nome: 'Brownietone de Pistache', foto: 'fatia', peso: '1,2 kg', desc: 'Nosso brownie com creme de pistache crocante, brigadeiro branco e pistaches por cima.' },
@@ -124,12 +124,12 @@ const tag = box(700, 1100, C.vermelho, `${ceu(C.ouro, 12, 700, 1100, 9)}
     <div style="width:100%;border-bottom:2px dashed rgba(252,238,223,.6);height:70px"></div>
     <div style="margin-top:auto">${marca(36, C.ouro, { sub: '' })}</div></div>`);
 const adesivo = box(900, 900, 'transparent', `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${selo(860, C.creme, C.azul, { meio: 'gal' })}</div>`);
-const adesivoNatal = box(900, 900, 'transparent', `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${selo(860, C.ouro, C.verde, { meio: 'gd', texto: 'FELIZ NATAL · GRAN DOCES · FEITO À MÃO · ' })}</div>`);
+const adesivoNatal = box(900, 900, 'transparent', `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${selo(860, C.ouro, C.verde, { meio: 'gd', texto: 'FELIZ NATAL · GRAN DOOCES · FEITO À MÃO · ' })}</div>`);
 const cartao = box(1500, 1050, C.creme, `
   <div style="position:absolute;left:0;top:0;bottom:0;width:540px;background:${C.azul};display:flex;align-items:center;justify-content:center">${gal(C.creme, 420)}</div>
   <div style="position:absolute;left:620px;right:90px;top:140px;color:${C.noite}">
     <div class="f" style="font-weight:900;font-size:92px;line-height:1;letter-spacing:-.03em">Obrigada por escolher a gente!</div>
-    <p style="font-size:34px;line-height:1.5;margin-top:40px;color:${C.cacau}">Cada doce saiu da nossa cozinha feito com calma e carinho. Conta pra gente o que achou e marca a Gran Doces nas suas fotos.</p>
+    <p style="font-size:34px;line-height:1.5;margin-top:40px;color:${C.cacau}">Cada doce saiu da nossa cozinha feito com calma e carinho. Conta pra gente o que achou e marca a Gran Dooces nas suas fotos.</p>
     <div style="margin-top:60px">${marca(44, C.azul)}</div></div>`);
 
 // ---------- Cardápio de Natal (A4 a 150 dpi: 1240×1754) ----------
@@ -212,7 +212,7 @@ await page.pdf({ path: path.join(OUT, 'Cardapio-Natal-2026-Gran-Doces.pdf'), wid
 const im = (dir, n, w, extra = '') => `<img src="file://${path.join(OUT, dir, n + '.png')}" style="display:block;width:${w}px;border-radius:12px;box-shadow:0 14px 34px rgba(11,43,110,.16);${extra}">`;
 const cab = (n, t, sub) => `<div style="font-weight:700;font-size:20px;letter-spacing:.24em;color:${C.azul}">${n}</div><div class="f" style="font-weight:900;font-size:64px;line-height:1;color:${C.noite};margin-top:6px;letter-spacing:-.03em">${t}</div>${sub ? `<p style="font-size:20px;line-height:1.45;color:#4a4f63;margin-top:10px;max-width:1300px">${sub}</p>` : ''}`;
 const prancha = corpo => `<section style="position:relative;width:1920px;height:1080px;overflow:hidden;background:#F7F2EA;padding:60px 70px;break-after:page">${corpo}
-  <div style="position:absolute;right:70px;bottom:36px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px;letter-spacing:.16em;color:#9a8f86">GRAN DOCES · IDENTIDADE VISUAL ${gal(C.azul, 34)}</div></section>`;
+  <div style="position:absolute;right:70px;bottom:36px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px;letter-spacing:.16em;color:#9a8f86">GRAN DOOCES · IDENTIDADE VISUAL ${gal(C.azul, 34)}</div></section>`;
 const tile = (bg, html, w, h, extra = '') => `<div style="width:${w}px;height:${h}px;border-radius:18px;background:${bg};display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;${extra}">${html}</div>`;
 const sw = (n, h, fg = '#fff') => `<div style="flex:1;height:200px;border-radius:16px;background:${h};color:${fg};padding:20px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid #e8dfd3"><div class="f" style="font-weight:800;font-size:30px">${n}</div><div style="font-size:17px;font-weight:700;margin-top:4px">${h}</div></div>`;
 const PR = [

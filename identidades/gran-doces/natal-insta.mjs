@@ -1,4 +1,4 @@
-// Gran Doces · Natal: posts, carrossel, story e catálogo com as fotos reais dos produtos (fotos-natal/, fora do git).
+// Gran Dooces · Natal: posts, carrossel, story e catálogo com as fotos reais dos produtos (fotos-natal/, fora do git).
 // Linha de alto padrão: a foto é o centro; texto curto em Fraunces, versaletes espaçados em DM Sans, creme e bordô.
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-insta.mjs → saida/natal-insta/
 import { createRequire } from 'node:module';
@@ -14,7 +14,7 @@ const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css
 <style>*{box-sizing:border-box;margin:0}body{font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
 .f{font-family:Fraunces,serif}.caps{text-transform:uppercase;letter-spacing:.34em;font-weight:500}
 .pg{position:relative;overflow:hidden}</style>`;
-const marca = (cor, px = 22) => `<div class="caps" style="font-size:${px}px;color:${cor};letter-spacing:.5em;margin-right:-.5em">Gran Doces</div>`;
+const marca = (cor, px = 22) => `<div class="caps" style="font-size:${px}px;color:${cor};letter-spacing:.5em;margin-right:-.5em">Gran Dooces</div>`;
 const fio = cor => `<div style="width:56px;height:1px;background:${cor};margin:26px auto"></div>`;
 
 // A · foto inteira, véu escuro só embaixo, marca discreta no alto.
@@ -54,16 +54,16 @@ const P = [];
 const add = (pasta, nome, w, h, html) => P.push({ pasta, nome, w, h, html });
 // Posts de feed (4:5)
 add('posts', '01-panetone-pistache', 1080, 1350, fotoCheia(1080, 1350, 'pan-pistache', 'center 60%', 'Panetone artesanal', 'Encomendas de Natal', { kicker: 'Natal 2026' }));
-add('posts', '02-recheio', 1080, 1350, moldura(1080, 1350, 'recheio', 'center', 'Recheado até o fim.', 'Gran Doces · Natal 2026'));
+add('posts', '02-recheio', 1080, 1350, moldura(1080, 1350, 'recheio', 'center', 'Recheado até o fim.', 'Gran Dooces · Natal 2026'));
 add('posts', '03-pronto-para-presentear', 1080, 1350, moldura(1080, 1350, 'mini-caixa', 'center 55%', 'Pronto para presentear.', 'Encomendas abertas'));
-add('posts', '04-chocolate', 1080, 1350, moldura(1080, 1350, 'pan-chocolate-caixa', 'center 62%', 'Chocolate, do topo ao miolo.', 'Gran Doces · Natal 2026'));
+add('posts', '04-chocolate', 1080, 1350, moldura(1080, 1350, 'pan-chocolate-caixa', 'center 62%', 'Chocolate, do topo ao miolo.', 'Gran Dooces · Natal 2026'));
 // Carrossel "Encomendas de Natal"
-add('carrossel', '1', 1080, 1350, fotoCheia(1080, 1350, 'pan-chocolate-urso', 'center 55%', 'Natal Gran Doces', 'Arraste', { kicker: 'Encomendas abertas' }));
+add('carrossel', '1', 1080, 1350, fotoCheia(1080, 1350, 'pan-chocolate-urso', 'center 55%', 'Natal Gran Dooces', 'Arraste', { kicker: 'Encomendas abertas' }));
 add('carrossel', '2', 1080, 1350, moldura(1080, 1350, 'pan-pistache', 'center 62%', 'Pistache', 'Cobertura cremosa e pistache picado'));
 add('carrossel', '3', 1080, 1350, moldura(1080, 1350, 'recheio', 'center', 'Chocolate', 'Recheio generoso, cobertura com granulado'));
 add('carrossel', '4', 1080, 1350, moldura(1080, 1350, 'gotas-corte', 'center 55%', 'Gotas de chocolate', 'Massa macia, gotas em cada fatia'));
 add('carrossel', '5', 1080, 1350, moldura(1080, 1350, 'mini-caixa', 'center 55%', 'Mini panetone', 'Na caixa, pronto para presentear'));
-add('carrossel', '6', 1080, 1350, texto(1080, 1350, 'Faça a sua<br>encomenda', ['Quantidades limitadas para o Natal.', 'Chame no direct.'], 'Gran Doces · Confeitaria'));
+add('carrossel', '6', 1080, 1350, texto(1080, 1350, 'Faça a sua<br>encomenda', ['Quantidades limitadas para o Natal.', 'Chame no direct.'], 'Gran Dooces · Confeitaria'));
 // Story
 add('stories', 'encomendas-abertas', 1080, 1920, fotoCheia(1080, 1920, 'pan-chocolate-urso', 'center 50%', 'Encomendas abertas', 'Panetones artesanais · Natal 2026'));
 add('stories', 'recheio', 1080, 1920, fotoCheia(1080, 1920, 'recheio', 'center', 'Recheado até o fim', 'Chame no direct'));
@@ -74,7 +74,7 @@ const CAT = [
   ficha('pan-chocolate-caixa', 'center 62%', 'Panetone de chocolate', 'Cobertura de chocolate com granulado.', 'R$ 00,00', 2),
   ficha('gotas-corte', 'center 55%', 'Panetone gotas', 'Massa macia com gotas de chocolate.', 'R$ 00,00', 3),
   ficha('mini-caixa', 'center 55%', 'Mini panetone', 'Individual, na caixa de presente.', 'R$ 00,00', 4),
-  texto(1080, 1350, 'Como<br>encomendar', ['Escolha os sabores e as quantidades.', 'Chame no direct para combinar', 'a data de retirada ou entrega.'], 'Gran Doces · Confeitaria'),
+  texto(1080, 1350, 'Como<br>encomendar', ['Escolha os sabores e as quantidades.', 'Chame no direct para combinar', 'a data de retirada ou entrega.'], 'Gran Dooces · Confeitaria'),
 ];
 
 const launch = {};
@@ -95,6 +95,6 @@ const arq = path.join(root, 'build', 'natal-catalogo-fotos.html');
 fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}<style>@page{size:1080px 1350px;margin:0}.pg{page-break-after:always}</style></head><body>${CAT.join('')}</body></html>`);
 await page.setViewportSize({ width: 1080, height: 1350 });
 await page.goto('file://' + arq, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
-await page.pdf({ path: path.join(OUT, 'Gran-Doces-Catalogo-Natal-Panetones.pdf'), width: '1080px', height: '1350px', printBackground: true });
+await page.pdf({ path: path.join(OUT, 'Gran-Dooces-Catalogo-Natal-Panetones.pdf'), width: '1080px', height: '1350px', printBackground: true });
 console.log('✓ catálogo');
 await browser.close();

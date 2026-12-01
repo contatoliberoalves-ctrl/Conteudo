@@ -1,5 +1,5 @@
-// Folhas A4 de adesivos quadrados marrons da Gran Doces (6 × 6 cm, monograma GD + nome do doce + GRAN DOCES),
-// no desenho da página "Gran Doces — Identidade Visual" (Dia a dia · Adesivos de brownie). 12 por folha, com
+// Folhas A4 de adesivos quadrados marrons da Gran Dooces (6 × 6 cm, monograma GD + nome do doce + GRAN DOOCES),
+// no desenho da página "Gran Dooces — Identidade Visual" (Dia a dia · Adesivos de brownie). 12 por folha, com
 // margem de 8 mm para a impressora e marcas de corte discretas. Gera PDF vetorial e PNG a 300 dpi, e o adesivo
 // avulso em PNG (1200 px). Temas: marrom (original), vermelho e verde (com losango amarelo, remetendo à bandeira do Brasil).
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node adesivos-a4.mjs [--tema=vermelho,verde] [Pudim Brownie …]
@@ -28,7 +28,7 @@ const adesivo = (nome, t = TEMAS.marrom) => `<div style="width:60mm;height:60mm;
   <div style="position:relative;font-family:Fraunces;font-weight:800;font-size:${64 * k}mm;letter-spacing:-.04em;line-height:1;color:${t.gTxt}">G<i style="font-weight:600;color:${t.d}">D</i></div></div>`
   : `<div style="font-family:Fraunces;font-weight:800;font-size:${76 * k}mm;letter-spacing:-.04em;line-height:1">G<i style="font-weight:600;color:${t.d}">D</i></div>`}
   <div style="font-family:Fraunces;font-weight:800;font-size:${30 * k}mm;line-height:1">${nome}</div>
-  <div style="font-family:'DM Sans';font-weight:700;font-size:${10 * k}mm;letter-spacing:.34em;margin-right:-.34em">GRAN DOCES</div></div>`;
+  <div style="font-family:'DM Sans';font-weight:700;font-size:${10 * k}mm;letter-spacing:.34em;margin-right:-.34em">GRAN DOOCES</div></div>`;
 // Marcas de corte nos cantos (fora do adesivo).
 const marcas = `<svg style="position:absolute;left:-3mm;top:-3mm;width:66mm;height:66mm;overflow:visible" viewBox="0 0 66 66"><g stroke="#B9A79B" stroke-width=".2">${[[3, 3], [63, 3], [3, 63], [63, 63]].map(([x, y]) => `<line x1="${x}" y1="${y + (y < 30 ? -2.5 : 2.5)}" x2="${x}" y2="${y + (y < 30 ? -.8 : .8)}"/><line x1="${x + (x < 30 ? -2.5 : 2.5)}" y1="${y}" x2="${x + (x < 30 ? -.8 : .8)}" y2="${y}"/>`).join('')}</g></svg>`;
 // A4 com margem de 8 mm: 3 colunas × 4 linhas de 60 mm, espaços iguais.

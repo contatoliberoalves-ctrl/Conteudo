@@ -1,4 +1,4 @@
-// Anúncio "Pudim no copo" e "Brownie de Brigadeiro" da Gran Doces: feed 1080×1350 e stories 1080×1920,
+// Anúncio "Pudim no copo" e "Brownie de Brigadeiro" da Gran Dooces: feed 1080×1350 e stories 1080×1920,
 // um pra cada doce e um com os dois. Uso: CHROMIUM_PATH=... RENDER_PROXY=... node anuncio-pudim-brownie.mjs
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -19,7 +19,7 @@ const GD = px => `<span style="font-family:Fraunces;font-weight:800;font-size:${
 const pill = (t, px) => `<span style="display:inline-block;background:${C.laranja};color:${C.cacau};font-family:'DM Sans';font-weight:700;font-size:${px}px;letter-spacing:.14em;padding:${px * .6}px ${px * 1.3}px;border-radius:999px">${t}</span>`;
 
 const fundo = `background:radial-gradient(70% 50% at 50% 45%,#55301F 0%,${C.cacau} 70%)`;
-const topo = (w, px) => `<div style="position:absolute;left:0;right:0;top:${px * 2.6}px;display:flex;flex-direction:column;align-items:center;gap:${px * .5}px;color:${C.creme}">${GD(px * 2.8)}<span style="font-family:'DM Sans';font-weight:700;font-size:${px * .55}px;letter-spacing:.4em;margin-right:-.4em">GRAN DOCES</span></div>`;
+const topo = (w, px) => `<div style="position:absolute;left:0;right:0;top:${px * 2.6}px;display:flex;flex-direction:column;align-items:center;gap:${px * .5}px;color:${C.creme}">${GD(px * 2.8)}<span style="font-family:'DM Sans';font-weight:700;font-size:${px * .55}px;letter-spacing:.4em;margin-right:-.4em">GRAN DOOCES</span></div>`;
 const rodape = (px, txt = 'FAÇA SEU PEDIDO PELO DIRECT') => `<div style="position:absolute;left:0;right:0;bottom:${px * 3}px;display:flex;justify-content:center">${pill(txt, px * .75)}</div>`;
 
 const peca = (w, h, tipo) => {
