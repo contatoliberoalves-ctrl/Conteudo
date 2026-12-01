@@ -26,9 +26,11 @@ const print = arq => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(root,
 // Legenda no estilo do texto nativo do Instagram: faixa branca arredondada, letra preta pesada.
 const nat = (t, px = 62, extra = '') => `<span style="font:800 ${px}px/1.42 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#0B0D10;background:#fff;padding:.12em .32em;border-radius:.26em;box-decoration-break:clone;-webkit-box-decoration-break:clone;${extra}">${esc(t)}</span>`;
 const natDestaque = (t, px = 62) => nat(t, px, 'background:#FFE600;');
-const vis = (ini, fim) => `opacity:0;animation:on ${(fim - ini).toFixed(3)}s linear ${ini.toFixed(3)}s`;
+// visível só entre ini e fim. O 'forwards' mantém a animação viva depois do fim: sem ele, a que termina antes
+// de a captura começar some de getAnimations() e não dá mais para posicionar no tempo.
+const vis = (ini, fim) => `opacity:0;animation:on ${(fim - ini).toFixed(3)}s linear ${ini.toFixed(3)}s forwards`;
 const css = () => `${cssBase()}
-@keyframes on{from{opacity:1}to{opacity:1}}
+@keyframes on{0%,99.99%{opacity:1}100%{opacity:0}}
 @keyframes rola{from{transform:translateY(0)}to{transform:translateY(var(--dy))}}
 @keyframes aproxima{from{transform:scale(1)}to{transform:scale(var(--z))}}
 @keyframes bate{0%{transform:scale(1.5);opacity:0}100%{transform:none;opacity:1}}
@@ -169,11 +171,11 @@ const CENAS = {
   cortes(s, t0, ev, d) {
     const n = s.itens.length, passo = (d - (s.final || 2.2)) / n;
     return `<div style="position:absolute;inset:0;background:#fff"></div>
-      ${s.itens.map((it, i) => { const a = t0 + i * passo; ev.tick.push(a); return `<img src="${print(it.img)}" style="position:absolute;inset:0;width:1080px;height:1920px;${vis(i ? a : a - 1, i === n - 1 ? t0 + d : a + passo)}">`; }).join('')}
-      <div style="position:absolute;inset:0;background:#0B0D10cc;${vis(t0 + n * passo, t0 + d)}"></div>
+      ${s.itens.map((it, i) => { const a = t0 + i * passo; ev.tick.push(a); return `<img src="${print(it.img)}" style="position:absolute;inset:0;width:1080px;height:1920px;${vis(a, i === n - 1 ? t0 + d + 1 : a + passo)}">`; }).join('')}
+      <div style="position:absolute;inset:0;background:#0B0D10cc;${vis(t0 + n * passo, t0 + d + 1)}"></div>
       <div style="position:absolute;left:60px;right:60px;top:170px;text-align:center">${nat(s.gancho, s.ts || 66)}</div>
-      ${s.itens.map((it, i) => { const a = t0 + i * passo; return `<div style="position:absolute;right:60px;top:430px;${vis(i ? a : a - 1, a + passo)}">${natDestaque(it.n + 'x', 96)}</div>`; }).join('')}
-      <div style="position:absolute;left:60px;right:60px;top:760px;text-align:center;${vis(t0 + n * passo, t0 + d)}"><div style="${an('bate', .3, t0 + n * passo)}">${natDestaque(s.total, 230)}</div><div style="margin-top:70px">${nat(s.fim, 66)}</div></div>`;
+      ${s.itens.map((it, i) => { const a = t0 + i * passo; return `<div style="position:absolute;right:60px;top:430px;${vis(a, a + passo)}">${natDestaque(it.n + 'x', 96)}</div>`; }).join('')}
+      <div style="position:absolute;left:60px;right:60px;top:760px;text-align:center;${vis(t0 + n * passo, t0 + d + 1)}"><div style="${an('bate', .3, t0 + n * passo)}">${natDestaque(s.total, 230)}</div><div style="margin-top:70px">${nat(s.fim, 66)}</div></div>`;
   },
   // noticia: print de notícia com tarja e as mudanças batendo uma a uma
   noticia(s, t0, ev, d) {
