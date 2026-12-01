@@ -132,6 +132,18 @@ const CENAS = {
           <span style="font:600 ${f}px/1.14 'Space Grotesk';letter-spacing:-.02em">${tit(it)}</span></div>`;
       }).join('')}</div></div>`;
   },
+  // flash: formato curto (7 a 10 s, sem narração). O gancho já está legível no primeiro quadro,
+  // o número entra em seguida e a pergunta fecha. Feito para tocar com música em alta, posta no app.
+  flash(s, t0, ev) {
+    ev.impacto.push(t0 + .5);
+    const k = 'f' + s.n + Math.round(t0 * 10);
+    return `<style>@keyframes ${k}{from{--n:0}to{--n:${s.n}}}</style><div style="position:absolute;left:90px;right:90px;top:340px">
+      <div class="tit" style="font-size:${s.ts || 96}px;line-height:1.12">${tit(s.gancho)}</div>
+      <div style="display:flex;align-items:flex-end;gap:20px;margin-top:70px;${an('escala', .5, t0 + .45)}">
+        <span class="tit conta" style="font-size:${s.tn || 520}px;line-height:.78;color:${cor(s.cor)};animation:${k} 1s cubic-bezier(.1,.7,.2,1) ${(t0 + .5).toFixed(3)}s both"></span>
+        ${s.de ? `<span class="mono" style="font-size:54px;color:${C.cinza};padding-bottom:26px">${esc(s.de)}</span>` : ''}</div>
+      <div class="tit" style="font-size:${s.tp || 84}px;line-height:1.12;margin-top:70px;${an('sobe', .5, t0 + (s.tPergunta || 3.2))}">${tit(s.pergunta)}</div></div>`;
+  },
   frase(s, t0, ev, d) {
     const p = s.texto.split(' '), passo = Math.min(.16, (d - 1.6) / p.length);
     ev.impacto.push(t0 + .3);
@@ -345,6 +357,13 @@ const VIDEOS = {
     { tipo: 'cta', titulo: 'Mudou pra [[melhor]]?', texto: 'Comenta o que você achou da regra nova.', digita: 'Finalmente',
       fala: 'Mudou pra melhor? Comenta.' },
   ] },
+  // Formato curto (pesquisa de referências, dez/2026): um dado, 8 s, sem locutor, gancho no primeiro quadro.
+  'flash-60-uma-materia': { n: '15', tema: 'lima', cenas: [
+    { tipo: 'flash', dur: 8, gancho: '60 das 100 questões do ENAC são de [[UMA matéria.]]', n: 60, de: '/100', pergunta: 'Você está estudando [[Notarial e Registral]] o suficiente?', tp: 72 }] },
+  'flash-26-mil-palavras': { n: '16', tema: 'papel', fonte: 'Fonte: caderno de prova, Tipo 3', cenas: [
+    { tipo: 'flash', dur: 8, gancho: 'A prova do ENAC teve [[26 mil palavras.]] Em 5 horas.', n: 26, de: 'mil', pergunta: 'Deu tempo de [[ler tudo]]?' }] },
+  'flash-joao-37-vezes': { n: '17', fonte: 'Fonte: caderno de prova, Tipo 3', cenas: [
+    { tipo: 'flash', dur: 8, gancho: 'O nome [[João]] apareceu na prova do ENAC', n: 37, de: 'vezes', pergunta: 'Marca o [[João]] da sua turma.' }] },
 };
 
 // ---------- narração ----------
@@ -384,7 +403,7 @@ function montar(id, v, estimar) {
     const fade = .3, a = (fade / c.dur * 100).toFixed(2), b = (100 - fade / c.dur * 100).toFixed(2);
     if (i) ev.whoosh.push(t);
     if (c.voz?.f) vozes.push({ f: c.voz.f, t: t + .4 });
-    partes.push(`<style>@keyframes c${i}{0%{opacity:0}${a}%{opacity:1}${b}%{opacity:1}100%{opacity:${i === v.cenas.length - 1 ? 1 : 0}}}</style>
+    partes.push(`<style>@keyframes c${i}{0%{opacity:${i ? 0 : 1}}${a}%{opacity:1}${b}%{opacity:1}100%{opacity:${i === v.cenas.length - 1 ? 1 : 0}}}</style>
       <div class="cena" style="animation:c${i} ${c.dur}s linear ${t}s both">${CENAS[c.tipo](c, t, ev, c.dur)}</div>`);
     t += c.dur;
   });

@@ -19,6 +19,14 @@ Pasta: `moldes/enac-dados/` (campos e layouts no `README.md` de lá; identidade 
 - Toda peça termina numa pergunta para quem fez a prova comentar.
 - A numeração das questões muda conforme o tipo de prova (as letras não): cite o tema e o número em cada tipo.
 
+## O que a pesquisa de referências mostrou (dez/2026)
+
+Os vídeos de 30 a 40 s com locutor e estatística tiveram mediana de 17 views. No nicho funcionam: fato quente com reação no dia, notícia em print, história de aprovação, bastidor real de cartório e humor curto com música em alta; quase sempre em collab e com frase legível no primeiro quadro. Sem rosto só rende com 5 a 10 s. Por isso:
+- Vídeo novo sem rosto usa a cena `flash` (um dado, 8 s, sem `fala`, gancho no primeiro quadro); a música em alta é posta no app do Instagram.
+- O dado entra como argumento de um fato, polêmica ou piada do momento, nunca como "estatística #3".
+- Capa e gancho são uma frase, não título de seção.
+- Os formatos longos com narração (`numero`, `temas`, `barras`…) ficam para quando o Líbero pedir.
+
 ## Como gerar
 
 1. Telas: edite `dados.json` (post novo no fim) e rode `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`. Confira o PNG.
