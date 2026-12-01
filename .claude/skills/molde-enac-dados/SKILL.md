@@ -23,6 +23,7 @@ Pasta: `moldes/enac-dados/` (campos e layouts no `README.md` de lá; identidade 
 
 Os vídeos de 30 a 40 s com locutor e estatística tiveram mediana de 17 views. No nicho funcionam: fato quente com reação no dia, notícia em print, história de aprovação, bastidor real de cartório e humor curto com música em alta; quase sempre em collab e com frase legível no primeiro quadro. Sem rosto só rende com 5 a 10 s. Por isso:
 - Vídeo novo sem rosto usa a cena `flash` (um dado, 8 s, sem `fala`, gancho no primeiro quadro); a música em alta é posta no app do Instagram.
+- Mesmo o `flash` foi reprovado pelo Líbero ("são os mesmos vídeos"): tela só de tipografia, em qualquer duração, parece igual. O padrão passou a ser material real na tela com legenda no estilo nativo do Instagram: cenas `rolagem` (print da questão), `cortes` (recortes da prova com marca-texto e contador) e `noticia` (print de notícia com tarja), em vídeos com `cru: 'claro'|'escuro'`. As imagens ficam em `prints/` (fora do git; `prints/shot.mjs` tira o print de uma página).
 - O dado entra como argumento de um fato, polêmica ou piada do momento, nunca como "estatística #3".
 - Capa e gancho são uma frase, não título de seção.
 - Os formatos longos com narração (`numero`, `temas`, `barras`…) ficam para quando o Líbero pedir.

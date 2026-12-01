@@ -21,7 +21,17 @@ const VOZ = process.env.ENAC_VOZ || 'Paulo Radames';
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const an = (nome, dur, t, extra = '') => `animation:${nome} ${dur}s ${EASE} ${t.toFixed(3)}s both${extra}`;
 
+// Imagem real (print da prova ou de notícia) em prints/, fora do git: entra no HTML como data URI.
+const print = arq => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(root, 'prints', arq)).toString('base64');
+// Legenda no estilo do texto nativo do Instagram: faixa branca arredondada, letra preta pesada.
+const nat = (t, px = 62, extra = '') => `<span style="font:800 ${px}px/1.42 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#0B0D10;background:#fff;padding:.12em .32em;border-radius:.26em;box-decoration-break:clone;-webkit-box-decoration-break:clone;${extra}">${esc(t)}</span>`;
+const natDestaque = (t, px = 62) => nat(t, px, 'background:#FFE600;');
+const vis = (ini, fim) => `opacity:0;animation:on ${(fim - ini).toFixed(3)}s linear ${ini.toFixed(3)}s`;
 const css = () => `${cssBase()}
+@keyframes on{from{opacity:1}to{opacity:1}}
+@keyframes rola{from{transform:translateY(0)}to{transform:translateY(var(--dy))}}
+@keyframes aproxima{from{transform:scale(1)}to{transform:scale(var(--z))}}
+@keyframes bate{0%{transform:scale(1.5);opacity:0}100%{transform:none;opacity:1}}
 .v{width:${W}px;height:${H}px}
 .cena{position:absolute;inset:0}
 .area{position:absolute;left:90px;right:90px;top:330px}
@@ -143,6 +153,38 @@ const CENAS = {
         <span class="tit conta" style="font-size:${s.tn || 520}px;line-height:.78;color:${cor(s.cor)};animation:${k} 1s cubic-bezier(.1,.7,.2,1) ${(t0 + .5).toFixed(3)}s both"></span>
         ${s.de ? `<span class="mono" style="font-size:54px;color:${C.cinza};padding-bottom:26px">${esc(s.de)}</span>` : ''}</div>
       <div class="tit" style="font-size:${s.tp || 84}px;line-height:1.12;margin-top:70px;${an('sobe', .5, t0 + (s.tPergunta || 3.2))}">${tit(s.pergunta)}</div></div>`;
+  },
+  // rolagem: um print alto (a questão inteira) passando devagar, com legendas nativas por cima
+  rolagem(s, t0, ev, d) {
+    ev.impacto.push(t0 + .1);
+    const dy = Math.min(0, 1920 - s.altura - (s.topo || 430) - 420);
+    return `<div style="position:absolute;inset:0;background:#fff"></div>
+      <img src="${print(s.img)}" style="position:absolute;left:40px;top:${s.topo || 430}px;width:1000px;--dy:${dy}px;--z:1.1;transform-origin:50% 0;animation:${dy < -60 ? 'rola' : 'aproxima'} ${d}s linear ${t0}s both">
+      <div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(#fff 78%,#fff0)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(#fff0,#fff 34%)"></div>
+      <div style="position:absolute;left:60px;right:60px;top:170px;text-align:center">${nat(s.gancho, s.ts || 70)}</div>
+      <div style="position:absolute;left:60px;right:60px;bottom:400px;text-align:center;${an('bate', .35, t0 + (s.tFim || d * .55))}">${natDestaque(s.fim, s.tf || 70)}</div>`;
+  },
+  // cortes: recortes da prova trocando seco (um por tempo de música), com contador
+  cortes(s, t0, ev, d) {
+    const n = s.itens.length, passo = (d - (s.final || 2.2)) / n;
+    return `<div style="position:absolute;inset:0;background:#fff"></div>
+      ${s.itens.map((it, i) => { const a = t0 + i * passo; ev.tick.push(a); return `<img src="${print(it.img)}" style="position:absolute;inset:0;width:1080px;height:1920px;${vis(i ? a : a - 1, i === n - 1 ? t0 + d : a + passo)}">`; }).join('')}
+      <div style="position:absolute;inset:0;background:#0B0D10cc;${vis(t0 + n * passo, t0 + d)}"></div>
+      <div style="position:absolute;left:60px;right:60px;top:170px;text-align:center">${nat(s.gancho, s.ts || 66)}</div>
+      ${s.itens.map((it, i) => { const a = t0 + i * passo; return `<div style="position:absolute;right:60px;top:430px;${vis(i ? a : a - 1, a + passo)}">${natDestaque(it.n + 'x', 96)}</div>`; }).join('')}
+      <div style="position:absolute;left:60px;right:60px;top:760px;text-align:center;${vis(t0 + n * passo, t0 + d)}"><div style="${an('bate', .3, t0 + n * passo)}">${natDestaque(s.total, 230)}</div><div style="margin-top:70px">${nat(s.fim, 66)}</div></div>`;
+  },
+  // noticia: print de notícia com tarja e as mudanças batendo uma a uma
+  noticia(s, t0, ev, d) {
+    ev.impacto.push(t0 + .1);
+    const n = s.itens.length, passo = (d - 2.4) / n;
+    return `<img src="${print(s.img)}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 28%;--z:1.12;animation:aproxima ${d}s linear ${t0}s both">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:1150px;background:linear-gradient(#0B0D1000,#0B0D10f2 30%)"></div>
+      <div style="position:absolute;left:0;right:0;top:150px;background:#E5231B;color:#fff;font:900 62px/1 Inter,sans-serif;letter-spacing:.02em;text-align:center;padding:26px 0">${esc(s.tarja)}</div>
+      <div style="position:absolute;left:60px;right:60px;top:1010px">${nat(s.gancho, s.ts || 66)}</div>
+      <div style="position:absolute;left:60px;right:60px;top:1290px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        ${s.itens.map((t, i) => { ev.tick.push(t0 + 1.6 + i * passo); return `<div style="${an('bate', .3, t0 + 1.6 + i * passo)}">${natDestaque(t, 46)}</div>`; }).join('')}</div>`;
   },
   frase(s, t0, ev, d) {
     const p = s.texto.split(' '), passo = Math.min(.16, (d - 1.6) / p.length);
@@ -364,6 +406,15 @@ const VIDEOS = {
     { tipo: 'flash', dur: 8, gancho: 'A prova do ENAC teve [[26 mil palavras.]] Em 5 horas.', n: 26, de: 'mil', pergunta: 'Deu tempo de [[ler tudo]]?' }] },
   'flash-joao-37-vezes': { n: '17', fonte: 'Fonte: caderno de prova, Tipo 3', cenas: [
     { tipo: 'flash', dur: 8, gancho: 'O nome [[João]] apareceu na prova do ENAC', n: 37, de: 'vezes', pergunta: 'Marca o [[João]] da sua turma.' }] },
+  // Formatos com material real na tela e legenda nativa (v.cru tira a moldura do perfil). Sem narração.
+  'print-questao-523-palavras': { n: '18', cru: 'claro', cenas: [
+    { tipo: 'rolagem', dur: 8, img: 'q66.jpg', altura: 1077, topo: 400, gancho: 'A FGV chamou isso de UMA questão', fim: '523 palavras. Você leu até o fim?', tFim: 3.6 }] },
+  'print-joao-na-prova': { n: '19', cru: 'claro', cenas: [
+    { tipo: 'cortes', dur: 8, gancho: 'Alguém avisa a FGV que existem outros nomes', itens: [
+      { img: 'joao-10.jpg', n: 4 }, { img: 'joao-26.jpg', n: 8 }, { img: 'joao-38.jpg', n: 11 }, { img: 'joao-42.jpg', n: 21 }, { img: 'joao-45.jpg', n: 24 }],
+      total: '37x', fim: 'João no ENAC 2026.2. Marca o João da turma' }] },
+  'print-cnj-nova-regra': { n: '20', cru: 'escuro', cenas: [
+    { tipo: 'noticia', dur: 8, img: 'cnj.jpg', tarja: 'ATENÇÃO, CONCURSEIRO', gancho: 'O CNJ mudou a regra do concurso de cartório', itens: ['Acabou o sorteio das vagas reservadas', 'Banca especializada obrigatória', 'Corregedoria Nacional em todas as etapas'] }] },
 };
 
 // ---------- narração ----------
@@ -410,7 +461,8 @@ function montar(id, v, estimar) {
   const fixo = `<div style="position:absolute;left:90px;right:90px;top:150px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5">${logo(64)}<span class="mono" style="font-size:22px;color:${C.cinza}">${v.selo || 'ENAC 2026.2'} · Nº ${v.n}</span></div>
     <div style="position:absolute;left:90px;right:90px;top:250px;height:4px;background:${C.linha};z-index:5"><div style="height:100%;background:${C.lima};transform-origin:left;animation:barra ${total}s linear 0s both"></div></div>
     <div class="mono" style="position:absolute;left:90px;right:90px;bottom:330px;display:flex;justify-content:space-between;font-size:22px;color:${C.cinza};z-index:5"><span>${PERFIL}</span><span>${v.fonte || FONTE}</span></div>`;
-  const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>${css()}</style></head><body><div class="tela v">${fundo()}${partes.join('')}${fixo}</div></body></html>`;
+  const cru = v.cru ? `<div style="position:absolute;left:0;right:0;bottom:338px;text-align:center;font:700 26px Inter,sans-serif;color:${v.cru === 'claro' ? '#0B0D10' : '#fff'};opacity:.75;z-index:5">${PERFIL}</div>` : null;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet"><style>${css()}</style></head><body><div class="tela v">${v.cru ? '' : fundo()}${partes.join('')}${cru || fixo}</div></body></html>`;
   return { html, total, ev, vozes };
 }
 
@@ -427,6 +479,7 @@ async function main() {
     const tmp = path.join(root, 'build', 'video-' + id); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
     const page = await browser.newPage({ viewport: { width: W, height: H } });
     await page.setContent(html); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500);
+    await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
     const ir = ms => page.evaluate(ms => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }), ms);
     if (process.env.PREVIEW) {
       console.log('prévia', id, total.toFixed(1), v.cenas.map(c => c.dur.toFixed(1)).join(' '));
