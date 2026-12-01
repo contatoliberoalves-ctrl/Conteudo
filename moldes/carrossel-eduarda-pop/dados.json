@@ -1776,5 +1776,179 @@
         "botao": "Link na bio ✦"
       }
     ]
+  },
+  {
+    "id": "questao-autoral-heranca-habitacao",
+    "titulo": "Questão autoral 1ª fase · Civil (direito real de habitação)",
+    "estilo": "trend",
+    "slides": [
+      {
+        "tipo": "capaDiario",
+        "layout": "quadro",
+        "foto": "eduarda-joinha-estudio.jpg",
+        "fotoPos": "center",
+        "fantasma": "?",
+        "kicker": "OAB 1ª fase · Civil",
+        "pre": "Questão autoral:",
+        "titulo": [
+          "Você",
+          "acertaria?"
+        ],
+        "ts": 150
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Questão autoral · Direito Civil",
+        "titulo": "O ==caso==",
+        "caixa": "Marta e Paulo eram casados pelo regime da **comunhão parcial de bens**. Paulo faleceu e deixou dois filhos do casal. O **único imóvel residencial** a inventariar é o apartamento onde a família morava. Os filhos querem vender o imóvel e pedem que Marta saia.\n\nSobre o caso, assinale a afirmativa correta."
+      },
+      {
+        "tipo": "lista",
+        "kicker": "Escolha uma:",
+        "titulo": "As ==alternativas==",
+        "subtitulo": "Só uma está correta:",
+        "itens": [
+          "**A)** Marta não pode permanecer, pois a comunhão parcial afasta o direito real de habitação.",
+          "**B)** Marta tem direito real de habitação, qualquer que seja o regime de bens, sem prejuízo da sua participação na herança.",
+          "**C)** Marta tem direito ao usufruto da quarta parte dos bens de Paulo, enquanto durar a viuvez.",
+          "**D)** Marta só pode permanecer no imóvel se não se casar de novo nem constituir união estável."
+        ]
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Gabarito",
+        "titulo": "Alternativa {B}",
+        "caixa": "Art. 1.831 do CC: ao cônjuge sobrevivente, **qualquer que seja o regime de bens**, é assegurado o **direito real de habitação** do imóvel destinado à residência da família, desde que seja o único daquela natureza a inventariar, sem prejuízo da participação que lhe caiba na herança.",
+        "destaque": true
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Por que as outras estão erradas?",
+        "titulo": "As ==pegadinhas==",
+        "caixa": "**A)** O regime de bens não importa: o art. 1.831 vale para todos.\n**C)** O usufruto de 1/4 dos bens era regra do Código de 1916 e não existe no CC/2002.\n**D)** O art. 1.831 não condiciona o direito a ela continuar viúva."
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Acertou?",
+        "titulo": "Comenta a ==sua resposta==",
+        "texto": "E salva pra revisar Sucessões antes da prova.",
+        "botao": "Salvar e compartilhar ✦"
+      }
+    ]
+  },
+  {
+    "id": "repescagem-3-erros-nativo",
+    "titulo": "3 erros de quem reprovou e repete na repescagem · nativo",
+    "estilo": "scrap",
+    "slides": [
+      {
+        "tipo": "legenda",
+        "foto": "eduarda-surpresa.jpg",
+        "fotoPos": "50% 35%",
+        "fotoCrua": true,
+        "texto": "**3 erros de quem reprovou**\n**e repete na repescagem**",
+        "y": 980,
+        "tam": 64,
+        "emojis": [
+          "😬",
+          "📚"
+        ]
+      },
+      {
+        "tipo": "legenda",
+        "foto": "eduarda-explicando.jpg",
+        "fotoPos": "45% 40%",
+        "fotoCrua": true,
+        "texto": "**Recomeçar tudo do zero,**\nvocê já sabe muita coisa:\ncomece pelo que te tirou ponto.",
+        "y": 1040,
+        "emojis": [
+          "🔁",
+          "🧠"
+        ]
+      },
+      {
+        "tipo": "legenda",
+        "foto": "eduarda-tela.jpg",
+        "fotoPos": "45% center",
+        "fotoCrua": true,
+        "texto": "**Não olhar a correção da sua prova,**\nela mostra exatamente\nonde você perdeu nota.",
+        "y": 1040,
+        "emojis": [
+          "🔎",
+          "📝"
+        ]
+      },
+      {
+        "tipo": "legenda",
+        "foto": "eduarda-sorrindo.jpg",
+        "fotoPos": "45% 40%",
+        "fotoCrua": true,
+        "texto": "**Só ler peça pronta,**\ntreino de verdade é escrever\ne corrigir com o gabarito.",
+        "y": 1040,
+        "emojis": [
+          "✍️",
+          "💅"
+        ]
+      },
+      {
+        "tipo": "pergunta",
+        "titulo": "qual desses *você* já cometeu?",
+        "texto": "Comenta aqui que eu te ajudo a ajustar a rota até a **repescagem**."
+      }
+    ]
+  },
+  {
+    "id": "novidades-1fase-oab48",
+    "titulo": "Novidades que podem cair na 1ª fase da OAB 48 · Civil",
+    "estilo": "trend",
+    "slides": [
+      {
+        "tipo": "capaDiario",
+        "layout": "quadro",
+        "foto": "eduarda-oculos-base.jpg",
+        "fotoPos": "center",
+        "fantasma": "!",
+        "kicker": "OAB 48 · 1ª fase",
+        "pre": "Fica de olho:",
+        "titulo": [
+          "Novidades que",
+          "podem cair"
+        ],
+        "ts": 120
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Novidade 1 · Lei 14.905/2024",
+        "titulo": "Juros e ==correção==",
+        "caixa": "Se o contrato não disser nada, a **correção monetária é pelo IPCA** (art. 389, parágrafo único, CC) e os **juros legais são a Selic, descontado o IPCA** (art. 406, § 1º, CC)."
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Novidade 2 · Lei 15.040/2024",
+        "titulo": "Nova lei do {seguro}",
+        "caixa": "O contrato de seguro ganhou **lei própria**, que revogou os **arts. 757 a 802 do Código Civil**. Entrou em vigor um ano depois de publicada, em dezembro de 2025.",
+        "destaque": true
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Novidade 3 · Lei 14.713/2023",
+        "titulo": "Guarda e ==violência doméstica==",
+        "caixa": "A **guarda compartilhada não se aplica** quando houver elementos que evidenciem a probabilidade de risco de **violência doméstica ou familiar** (art. 1.584, § 2º, CC)."
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Novidade 4 · Lei 14.879/2024",
+        "titulo": "Foro de {eleição}",
+        "caixa": "A cláusula de foro precisa ter **pertinência com o domicílio das partes ou o local da obrigação**. Ajuizar em juízo aleatório é **prática abusiva**, e o juiz pode declinar de ofício (art. 63, §§ 1º e 5º, CPC).",
+        "destaque": true
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Atenção ao edital",
+        "titulo": "Salva pra ==revisar==",
+        "texto": "Confira no edital do 48º a data de corte da legislação cobrada. E manda pra quem vai fazer a prova com você.",
+        "botao": "Salvar e compartilhar ✦"
+      }
+    ]
   }
 ]
