@@ -85,7 +85,7 @@ function ma() {
     // pistache: close + detalhe em arco da peça inteira
     sec(`${fotoPag('pistache')}${sombra(24, 16, 50, 26, .65)}${cabec}${bloco(PROD.pist, 'left:84px;top:140px', 440)}${rodape}`),
     // mini
-    sec(`${fotoPag('mini', 'center 70%')}${sombra(72, 16, 46, 28, .55)}${cabec}${bloco(PROD.mini, 'left:580px;top:116px', 420)}${brilhos([[80, 300, 22, .6]])}${rodape}`),
+    sec(`${fotoPag('recheio-mini')}${sombra(72, 16, 46, 28, .55)}${cabec}${bloco(PROD.mini, 'left:580px;top:116px', 420)}${brilhos([[80, 300, 22, .6]])}${rodape}`),
     // presente + desconto
     sec(`${fotoPag('mini-caixa', 'center 62%')}${sombra(30, 12, 60, 24, .6)}${cabec}
       <div style="position:absolute;left:84px;top:140px;width:640px"><div style="position:absolute;left:-15px;top:-6px">${brilho(30, OU)}</div>
