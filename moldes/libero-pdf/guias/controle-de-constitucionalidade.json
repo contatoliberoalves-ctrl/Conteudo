@@ -1,0 +1,303 @@
+{
+ "titulo": "Controle de constitucionalidade sem erro",
+ "paginas": [
+  {
+   "tipo": "capa",
+   "rotulo": "Material grátis · Constitucional",
+   "pre": "Entenda e nunca mais erre",
+   "titulo": [
+    "[[Controle]]",
+    "de constitucionalidade"
+   ],
+   "ts": 76,
+   "sub": "Formal x material, difuso x concentrado, as 4 ações do STF, quem pode propor, rito, efeitos e um roteiro pra escolher a ação certa na prova.",
+   "numeros": [
+    {
+     "numero": "4",
+     "texto": "ações do controle concentrado"
+    },
+    {
+     "numero": "9",
+     "texto": "legitimados do art. 103"
+    },
+    {
+     "numero": "6 votos",
+     "texto": "pra declarar a inconstitucionalidade"
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 1",
+   "titulo": "O vício e os dois sistemas",
+   "rodape": "Controle de constitucionalidade",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "A Constituição está no topo. Toda lei e todo ato normativo precisam estar de acordo com ela, **no jeito de fazer** e **no conteúdo**. Controle de constitucionalidade é o caminho para tirar do sistema o que contraria a CF.",
+      "Antes de escolher a ação, identifique **qual é o vício**."
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "Formal orgânica",
+       "texto": "Quem fez a lei **não tinha competência**. Ex.: lei estadual sobre direito penal, que é privativo da União.",
+       "ref": "Art. 22, I"
+      },
+      {
+       "titulo": "Formal propriamente dita",
+       "texto": "Erro no **processo legislativo**: iniciativa de quem não podia, quórum errado, turno a menos.",
+       "ref": "Arts. 59 a 69"
+      },
+      {
+       "titulo": "Material",
+       "texto": "O **conteúdo** contraria a CF. Ex.: lei que restringe direito fundamental sem justificativa.",
+       "ref": "Ex.: art. 5º"
+      },
+      {
+       "titulo": "Por omissão",
+       "texto": "A CF manda regulamentar e o legislador **não faz**. Aqui o problema é a falta da norma.",
+       "ref": "Art. 103, § 2º",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Não confunda",
+     "texto": [
+      "Lei **anterior** à CF/88 que é incompatível com ela não é inconstitucional: ela simplesmente **não foi recepcionada**. Por isso não cabe ADI contra lei pré-constitucional; o caminho no STF é a **ADPF**."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Difuso x concentrado",
+     "texto": []
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "",
+      "Difuso",
+      "Concentrado"
+     ],
+     "larguras": [
+      24,
+      38,
+      38
+     ],
+     "linhas": [
+      [
+       "Quem julga",
+       "**Qualquer** juiz ou tribunal",
+       "**STF** (CF) ou **TJ** (Constituição Estadual)"
+      ],
+      [
+       "Como aparece",
+       "Como **questão prévia** num caso concreto",
+       "É o **próprio pedido** da ação, em tese"
+      ],
+      [
+       "Quem pode",
+       "Qualquer parte do processo",
+       "Só os **legitimados** (art. 103)"
+      ],
+      [
+       "Efeitos",
+       "Em regra, **só entre as partes**",
+       "**Contra todos** e **vinculante**"
+      ],
+      [
+       "Exemplos",
+       "MS, ação popular, RE",
+       "ADI, ADC, ADO, ADPF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 2",
+   "titulo": "Plenário, Senado e as 4 ações",
+   "rodape": "Controle de constitucionalidade",
+   "blocos": [
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "Reserva de plenário",
+       "texto": "Tribunal só declara inconstitucionalidade pela **maioria absoluta** do plenário ou do órgão especial. Turma ou câmara que afasta a lei sem declarar viola a regra.",
+       "ref": "Art. 97 e SV 10"
+      },
+      {
+       "titulo": "Senado no difuso",
+       "texto": "Declarada a inconstitucionalidade pelo STF em decisão definitiva, o Senado pode **suspender a execução** da lei.",
+       "ref": "Art. 52, X"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "As 4 ações do STF",
+     "texto": []
+    },
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "ADI",
+       "texto": "Contra lei ou ato normativo **federal ou estadual** (e distrital de natureza estadual) que contraria a CF. Pede a declaração de inconstitucionalidade.",
+       "ref": "Art. 102, I, a · Lei 9.868/99"
+      },
+      {
+       "titulo": "ADC",
+       "texto": "Para **confirmar** que uma lei ou ato **federal** é constitucional. Exige **controvérsia judicial relevante** sobre ela.",
+       "ref": "Art. 102, I, a · Lei 9.868/99, art. 14, III"
+      },
+      {
+       "titulo": "ADO",
+       "texto": "Contra a **omissão** em regulamentar a CF. Declarada, o STF dá ciência ao Poder competente; se for órgão administrativo, ele tem **30 dias**.",
+       "ref": "Art. 103, § 2º · Lei 9.868/99, arts. 12-A a 12-H"
+      },
+      {
+       "titulo": "ADPF",
+       "texto": "Para evitar ou reparar lesão a **preceito fundamental**. Cabe contra lei **municipal** e **anterior à CF**. É **subsidiária**: só cabe se não houver outro meio eficaz.",
+       "ref": "Art. 102, § 1º · Lei 9.882/99, arts. 1º e 4º, § 1º",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Na dúvida entre ADI e ADPF",
+     "texto": [
+      "Lei **federal ou estadual** posterior à CF/88: **ADI**. Lei **municipal** em face da CF ou lei **anterior** à CF: **ADPF**. A ADPF não substitui a ADI quando a ADI é cabível."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 3",
+   "titulo": "Quem propõe e o que acontece",
+   "rodape": "Controle de constitucionalidade",
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "Os legitimados do **art. 103** são os mesmos para ADI, ADC, ADO e ADPF. Macete: **3 · 3 · 3**, três pessoas, três Mesas e três entidades."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "",
+      "Universais",
+      "Especiais (pertinência temática)"
+     ],
+     "larguras": [
+      16,
+      42,
+      42
+     ],
+     "linhas": [
+      [
+       "Pessoas",
+       "Presidente da República · Procurador-Geral da República",
+       "Governador de Estado ou do DF"
+      ],
+      [
+       "Mesas",
+       "Mesa do Senado · Mesa da Câmara",
+       "Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF"
+      ],
+      [
+       "Entidades",
+       "Conselho Federal da OAB · partido político com representação no Congresso",
+       "Confederação sindical ou entidade de classe de âmbito nacional"
+      ]
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "Pertinência temática",
+       "texto": "Os especiais precisam mostrar que a norma atinge **os seus interesses** (do Estado, da categoria). Os universais não precisam.",
+       "ref": "Jurisprudência do STF"
+      },
+      {
+       "titulo": "Na peça",
+       "texto": "Abra um tópico **Da Legitimidade Ativa** citando o art. 103 da CF e o art. 2º da Lei 9.868/99 (ou art. 2º, I, da Lei 9.882/99 na ADPF).",
+       "ref": "Art. 103"
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Rito e efeitos",
+     "texto": []
+    },
+    {
+     "tipo": "lista",
+     "marcador": "num",
+     "itens": [
+      "**PGR** é ouvido em todas as ações (art. 103, § 1º).",
+      "**AGU** é citado para defender a norma (art. 103, § 3º). O STF dispensa a defesa quando já decidiu pela inconstitucionalidade.",
+      "**Medida cautelar** na ADI: maioria absoluta dos ministros (Lei 9.868/99, art. 10).",
+      "**Quórum** para julgar: 8 ministros presentes (art. 22). Para declarar: **6 votos**, a maioria absoluta (art. 23).",
+      "**Modulação** dos efeitos: 2/3 dos ministros, por segurança jurídica ou excepcional interesse social (art. 27).",
+      "**Sem recurso**, salvo embargos de declaração, e **sem ação rescisória** (art. 26)."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Efeitos",
+     "texto": [
+      "A decisão vale **contra todos** e tem **efeito vinculante** para o Judiciário e a administração pública (art. 102, § 2º, e Lei 9.868/99, art. 28, parágrafo único). Em regra, retroage (**ex tunc**), salvo modulação."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 4",
+   "titulo": "Roteiro pra nunca mais errar",
+   "rodape": "Controle de constitucionalidade",
+   "blocos": [
+    {
+     "tipo": "lista",
+     "marcador": "num",
+     "itens": [
+      "O problema é a **falta** de norma que a CF exige? **ADO** (ou mandado de injunção, se for para garantir o direito de alguém).",
+      "Quer **confirmar** que uma lei **federal** é constitucional, com decisões judiciais em sentido contrário? **ADC**.",
+      "Lei **federal ou estadual**, posterior a 1988, contrária à CF? **ADI**.",
+      "Lei **municipal** contra a CF, lei **anterior** a 1988 ou ato que nenhuma outra ação alcança? **ADPF**.",
+      "Lei estadual ou municipal contra a **Constituição Estadual**? **Representação de inconstitucionalidade** no TJ (art. 125, § 2º).",
+      "Tem um **caso concreto** e um cliente prejudicado? Controle **difuso**: a inconstitucionalidade vai como fundamento da ação (MS, ação popular, procedimento comum)."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Pegadinhas que a banca adora",
+     "texto": [
+      "Não cabe ADI contra **lei municipal** em face da CF, contra **lei anterior** à CF nem contra **súmula**. ADC é **só federal**. E o legitimado **especial** sem pertinência temática não tem legitimidade."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "cor": "vermelho",
+     "rotulo": "Gostou?",
+     "titulo": "Me segue no @liberofilho",
+     "texto": [
+      "Todo dia tem conteúdo de Constitucional para a OAB e concursos. Manda este PDF pra quem está estudando com você."
+     ]
+    }
+   ]
+  }
+ ]
+}
