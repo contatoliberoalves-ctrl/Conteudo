@@ -65,7 +65,7 @@ function ma() {
         <div style="font-family:Jost;font-weight:400;font-size:19px;letter-spacing:.55em;margin-right:-.55em;color:${CR};margin-top:26px">CARDÁPIO DE PANETONES</div></div>${rodape}`),
     // carta (papel + foto)
     sec(`<div style="position:absolute;left:0;top:0;bottom:0;width:600px;background:#EEE5D6"><div style="position:absolute;inset:0;background:${PAPEL}"></div></div>
-      ${fotoPag('recheio-close', '30% center').replace('inset:0', 'left:600px;right:0;top:0;bottom:0')}
+      ${fotoPag('pistache-close', '25% center').replace('inset:0', 'left:600px;right:0;top:0;bottom:0')}
       <div style="position:absolute;left:90px;width:420px;top:300px">${brilhos([[0, 0, 34], [34, 30, 20], [-6, 44, 14]])}
         <div style="font-family:Jost;font-weight:400;font-size:27px;line-height:1.35;letter-spacing:.04em;color:${TX};margin-top:110px">NATAL É PARA DIVIDIR À MESA E PARA PRESENTEAR QUEM A GENTE AMA.</div>
         <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:30px 0 0">Neste cardápio estão os nossos panetones de Natal: massa macia, recheio generoso e coberturas pensadas para cada sabor. Todos chegam na embalagem de alto padrão, prontos para presentear.</p>
@@ -78,7 +78,7 @@ function ma() {
       <div style="position:absolute;right:22px;top:40px;writing-mode:vertical-rl;font-family:Jost;font-weight:100;font-size:232px;line-height:.86;letter-spacing:-.01em;color:${CR}">PANETONES</div>${rodape}`),
     // chocotone: foto inteira + detalhe em arco
     sec(`${fotoPag('chocotone-caixa', 'center 60%')}${sombra(74, 20, 44, 30, .6)}${cabec}
-      ${arco('recheio-mini', 'center 45%', 'left:60px;top:120px;width:330px;height:450px')}
+      ${arco('recheio-close', 'center 55%', 'left:60px;top:120px;width:330px;height:450px')}
       ${bloco(PROD.choco, 'left:560px;top:150px', 420)}${brilhos([[930, 1180, 22, .7]])}${rodape}`),
     // dubai
     sec(`${fotoPag('dubai', 'center 60%')}${sombra(26, 14, 50, 26, .7)}${cabec}${bloco(PROD.dubai, 'left:84px;top:140px', 440)}${brilhos([[960, 760, 20, .6], [70, 1250, 24, .7]])}${rodape}`),
@@ -95,7 +95,7 @@ function ma() {
         <div style="font-family:Jost;font-weight:400;font-size:30px;color:${OU};margin-top:18px">10% de desconto</div>
         <div style="font-family:Jost;font-weight:300;font-size:19px;color:${CR};margin-top:4px">a partir de 10 unidades</div></div></div>${rodape}`),
     // brinde
-    sec(`${fotoPag('brinde', 'center 60%')}${sombra(72, 16, 46, 28, .6)}${cabec}${arco('chocotone-caixa2', 'center 80%', 'left:70px;top:130px;width:300px;height:420px')}
+    sec(`${fotoPag('brinde', 'center 60%')}${sombra(72, 16, 46, 28, .6)}${cabec}
       <div style="position:absolute;left:560px;top:150px;width:420px"><div style="position:absolute;left:-15px;top:-6px">${brilho(30, OU)}</div>
         <div style="position:absolute;left:0;top:34px;bottom:4px;width:1px;background:linear-gradient(${OU},${OU}00)"></div><div style="padding-left:24px">
         <div style="font-family:Jost;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:.04em;color:${CR}">BRINDE<br>DE NATAL</div>
