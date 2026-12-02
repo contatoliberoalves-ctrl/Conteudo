@@ -20,6 +20,7 @@ const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
 const URL_WA = 'https://wa.me/5587999750430?text=Ol%C3%A1!%20Quero%20encomendar%20panetones%20de%20Natal';
 const RECHEIOS = ['Chocolate Nobre', 'Ninho', 'Nutella', 'Ovomaltine', 'Ninho com Nutella', 'Ferrero Rocher'];
 const EMB = 'Valor inclui a embalagem de alto padrão';
+const BRINDE = ['Compre um panetone e ganhe um', 'Mini Jesus'];
 const DESC = '10% de desconto a partir de 10 unidades';
 const BREVE = 'Em breve, tortas e outras delícias de Natal. Este é o nosso cardápio de panetones.';
 const CARTA = ['Este é o nosso cardápio de panetones para o Natal: massa macia, recheio generoso e uma embalagem de alto padrão, pronta para presentear.', 'Escolha o seu, ou os de quem você ama.'];
@@ -70,6 +71,11 @@ function estiloA() {
       <div style="${it(36, PA)};margin-top:12px;line-height:1.25">Todos os valores incluem a embalagem de alto padrão, pronta para presentear.</div>
       <div style="font-family:Montserrat;font-weight:300;font-size:46px;color:${O};margin-top:30px">10% de desconto</div>
       <div style="${it(32, PA)}">a partir de 10 unidades</div></div></div>`),
+    sec(V, `${foto('brinde', '30% 88%', 'left:0;right:0;top:0;height:1040px')}${vert('BRINDE', O, 104, 470).replace('top:70px', 'top:1090px')}
+      <div style="position:absolute;left:90px;right:220px;top:1120px;display:flex;gap:30px"><div style="width:1px;background:${O};flex:none"></div><div>
+      <div style="${caps('Montserrat', 20, O, .32, 500)}">✦ Brinde de Natal</div>
+      <div style="${it(40, PA)};margin-top:16px">${BRINDE[0]}</div>
+      <div style="font-family:Montserrat;font-weight:300;font-size:64px;letter-spacing:.04em;color:${O};margin-top:6px">${BRINDE[1]}</div></div></div>`),
     sec(V, `<div style="position:absolute;left:0;right:0;top:110px;text-align:center">
       <div style="font-family:Montserrat;font-weight:200;font-size:112px;letter-spacing:.06em;color:${O};line-height:1">ENCOMENDE</div>
       <div style="${it(40, PA)};margin-top:14px">aponte a câmera e fale com a gente no WhatsApp</div></div>
@@ -126,6 +132,13 @@ function estiloB() {
         <div style="height:1px;background:${OU};margin:44px 0"></div>
         <div style="font-family:'Playfair Display';font-size:64px;color:${CR}">10% de desconto</div>
         <div style="font-family:'Playfair Display';font-style:italic;font-size:40px;color:${CR}">a partir de 10 unidades</div></div>`),
+    sec(B1, `${foto('brinde', 'center 58%', 'inset:0')}${veu}
+      <div style="position:absolute;left:90px;right:90px;top:150px">${sobre('Brinde de Natal')}
+        <div style="font-family:'Playfair Display';font-size:84px;line-height:1.02;color:${CR};margin-top:22px">Ganhe de brinde</div>
+        <div style="font-family:Montserrat;font-weight:300;font-size:30px;line-height:1.45;color:${CR};margin-top:18px">${BRINDE[0]} <i>${BRINDE[1]}</i></div></div>
+      ${curva([120, 470], [440, 1130])}
+      <div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="font-family:'Playfair Display';font-style:italic;font-size:76px;color:${CR}">${BRINDE[1]}</div>
+        <div style="${caps('Montserrat', 16, OU, .4)};margin-top:12px">Na compra de um panetone</div></div>`),
     sec(fundo, `<div style="position:absolute;left:0;right:0;top:170px;text-align:center">${sobre('Gran Dooces · Natal 2026')}
       <div style="font-family:'Playfair Display';font-size:130px;color:${CR};margin-top:24px;line-height:1">Encomende</div>
       <div style="font-family:Montserrat;font-weight:300;font-size:28px;color:${CR};margin-top:20px">aponte a câmera para falar no <i>WhatsApp</i></div></div>
@@ -176,6 +189,9 @@ function estiloC() {
       <div style="${cg(84, VE)}">A embalagem</div><div style="${cg(38, AM, 1)};margin-top:16px;line-height:1.35">Todos os valores incluem a embalagem de alto padrão.</div>
       <div style="width:60px;height:1px;background:${DO};margin:40px auto"></div>
       <div style="${caps('Montserrat', 34, VR, .12, 500)}">10% de desconto</div><div style="${cg(38, AM, 1)};margin-top:8px">a partir de 10 unidades</div></div>`)}`),
+    sec(PC, `${foto('brinde', '30% 74%', 'left:0;right:0;top:0;height:1330px')}${frase('Brinde de Natal')}${painel(1210, `<div style="text-align:center;padding:120px 90px 0">
+      <div style="${caps('Montserrat', 15, VE, .42, 500)}">Ganhe de brinde</div><div style="${cg(100, VE)};margin-top:10px;line-height:1">${BRINDE[1]}</div>
+      <div style="${cg(40, AM, 1)};margin-top:18px">${BRINDE[0]} ${BRINDE[1]}.</div></div>`)}`),
     sec(PC, `${foto('mini-caixa', 'center 40%', 'left:0;right:0;top:0;height:760px')}${painel(640, `<div style="text-align:center;padding-top:110px">
       <div style="${cg(100, VE)}">Encomende</div><div style="${cg(36, AM, 1)}">aponte a câmera e fale no WhatsApp</div>
       <div style="width:400px;height:400px;margin:40px auto 0;padding:24px;border:1px solid ${DO};background:#FBF7F0">${qr(350, VE)}</div>
