@@ -11,6 +11,7 @@ const P = new URLSearchParams(location.search);
 const W = +P.get("w") || 1080, H = +P.get("h") || 1920, DUR = 7;
 const TEL = P.get("tel") || "(87) 99183-8662";
 const L = window.LOGO, [x0, y0, x1, y1] = L.caixa, lw = x1 - x0, lh = y1 - y0;
+const u = lw / 573; // as medidas em pixels do logo acompanham o tamanho da imagem de origem
 const AZUL = `rgb(${L.azul})`, OURO = `rgb(${L.ouro})`, FUNDO = `rgb(${L.fundo})`;
 const vertical = H > W;
 const logoW = vertical ? W * 0.8 : W * 0.46, s = logoW / lw, logoH = lh * s;
@@ -39,9 +40,9 @@ document.body.innerHTML = `<svg id="cena" xmlns="http://www.w3.org/2000/svg" wid
   <linearGradient id="faixa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <linearGradient id="escrita" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
   <filter id="suave" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
-  <mask id="m-azul" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><path id="t-azul" d="${linha(L.dente_azul.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_azul.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-  <mask id="m-ouro" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><path id="t-ouro" d="${linha(L.dente_ouro.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_ouro.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-  <mask id="m-news" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><rect x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}" fill="url(#escrita)"/></mask>
+  <mask id="m-azul" maskUnits="userSpaceOnUse" x="${x0 - 40 * u}" y="${y0 - 40 * u}" width="${lw + 80 * u}" height="${lh + 80 * u}"><path id="t-azul" d="${linha(L.dente_azul.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_azul.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+  <mask id="m-ouro" maskUnits="userSpaceOnUse" x="${x0 - 40 * u}" y="${y0 - 40 * u}" width="${lw + 80 * u}" height="${lh + 80 * u}"><path id="t-ouro" d="${linha(L.dente_ouro.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_ouro.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+  <mask id="m-news" maskUnits="userSpaceOnUse" x="${x0 - 40 * u}" y="${y0 - 40 * u}" width="${lw + 80 * u}" height="${lh + 80 * u}"><rect x="${x0 - 40 * u}" y="${y0 - 40 * u}" width="${lw + 80 * u}" height="${lh + 80 * u}" fill="url(#escrita)"/></mask>
   <clipPath id="so-ouro">${[L.dente_ouro, ...L.letras].map((p) => `<path d="${p.d}" clip-rule="evenodd"/>`).join("")}</clipPath>
 </defs>
 <rect width="${W}" height="${H}" fill="${FUNDO}"/>
@@ -60,7 +61,7 @@ document.body.innerHTML = `<svg id="cena" xmlns="http://www.w3.org/2000/svg" wid
     <path id="d-azul" d="${L.dente_azul.d}" fill="${AZUL}" fill-rule="evenodd" mask="url(#m-azul)"/>
     ${L.letras.map((l) => `<path class="letra" d="${l.d}" fill="${OURO}" fill-rule="evenodd"/>`).join("")}
     <path id="news" d="${L.news.d}" fill="${AZUL}" fill-rule="evenodd" mask="url(#m-news)"/>
-    <g clip-path="url(#so-ouro)"><rect id="faixa-luz" x="0" y="${y0 - 30}" width="74" height="${lh + 60}" fill="url(#faixa)" transform="skewX(-18)" opacity="0"/></g>
+    <g clip-path="url(#so-ouro)"><rect id="faixa-luz" x="0" y="${y0 - 30 * u}" width="${74 * u}" height="${lh + 60 * u}" fill="url(#faixa)" transform="skewX(-18)" opacity="0"/></g>
   </g>
   <g id="fio"><line id="fio-e" y1="${yFio}" y2="${yFio}" stroke="${OURO}" stroke-width="2.4" stroke-linecap="round"/><line id="fio-d" y1="${yFio}" y2="${yFio}" stroke="${OURO}" stroke-width="2.4" stroke-linecap="round"/>
     <rect id="losango" x="${cx - 7}" y="${yFio - 7}" width="14" height="14" fill="${OURO}" transform="rotate(45 ${cx} ${yFio})"/></g>
@@ -100,11 +101,11 @@ window.setTime = (t) => {
   letras.forEach((el, i) => {
     const p = prog(t, 1.4 + i * .075, .5);
     el.setAttribute("opacity", clamp(p * 2.4));
-    el.setAttribute("transform", `translate(0 ${(1 - mola(p)) * 20})`);
+    el.setAttribute("transform", `translate(0 ${(1 - mola(p)) * 20 * u})`);
   });
   // palavra manuscrita aparece da esquerda para a direita
-  const [nx0, , nx1] = L.news.caixa, pena = 26, pn = vaiVem(prog(t, 2.0, .85));
-  const borda = nx0 - 6 + (nx1 - nx0 + 12 + pena) * pn;
+  const [nx0, , nx1] = L.news.caixa, pena = 26 * u, pn = vaiVem(prog(t, 2.0, .85));
+  const borda = nx0 - 6 * u + (nx1 - nx0 + 12 * u + pena) * pn;
   $("#escrita").setAttribute("x1", borda - pena);
   $("#escrita").setAttribute("x2", borda);
   // fio e telefone
@@ -122,7 +123,7 @@ window.setTime = (t) => {
   // brilho passando no dourado
   const pb = prog(t, 3.8, 1.0);
   $("#faixa-luz").setAttribute("opacity", pb > 0 && pb < 1 ? 1 : 0);
-  $("#faixa-luz").setAttribute("x", x0 + 60 + (lw + 160) * vaiVem(pb));
+  $("#faixa-luz").setAttribute("x", x0 + 60 * u + (lw + 160 * u) * vaiVem(pb));
   // aproximação lenta
   const z = 1 + .035 * vaiVem(prog(t, 0, DUR));
   $("#conjunto").setAttribute("transform", `translate(${cx} ${yMeio}) scale(${z}) translate(${-cx} ${-yMeio})`);

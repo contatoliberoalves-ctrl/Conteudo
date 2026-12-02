@@ -14,7 +14,7 @@ from scipy import ndimage as ndi
 from skimage import measure, morphology
 
 AQUI = Path(__file__).resolve().parent
-K = 4  # ampliação para contornar com precisão de subpixel
+K = 4  # ampliação para contornar com precisão de subpixel (main() baixa para imagens grandes)
 
 
 def camadas(im):
@@ -82,7 +82,9 @@ def linha_central(mascara):
 
 
 def main():
+    global K
     im = Image.open(AQUI / "entrada" / "logo.jpg")
+    K = max(2, min(4, round(4 * 1170 / im.width)))
     azul, ouro, cor_azul, cor_ouro, cor_fundo = camadas(im)
     az_k, ou_k = ampliar(azul), ampliar(ouro)
 
@@ -91,7 +93,7 @@ def main():
         rot, n = ndi.label(alfa > 0.5)
         tam = ndi.sum(alfa > 0.5, rot, range(1, n + 1))
         for i, t in enumerate(tam, 1):
-            if t < 60:
+            if t < 60 * (im.width / 1170) ** 2:
                 rot[rot == i] = 0
         _, (iy, ix) = ndi.distance_transform_edt(rot == 0, return_indices=True)
         perto = np.kron(rot[iy, ix], np.ones((K, K), int))
@@ -101,9 +103,9 @@ def main():
     rot_o, perto_o, cx_o = pecas(ouro)
     caixa = lambda c: [c[1].start, c[0].start, c[1].stop, c[0].stop]
     ids = lambda cx: [i + 1 for i, c in enumerate(cx) if c is not None]
-    meio_y = im.height * 0.53  # o dente fica acima das palavras
-    dente_a = [i for i in ids(cx_a) if cx_a[i - 1][0].stop < meio_y + 20][0]
-    dente_o = [i for i in ids(cx_o) if cx_o[i - 1][0].stop < meio_y + 20][0]
+    # o dente fica acima das palavras: em cada tinta, é a peça que começa mais alto
+    dente_a = min(ids(cx_a), key=lambda i: cx_a[i - 1][0].start)
+    dente_o = min(ids(cx_o), key=lambda i: cx_o[i - 1][0].start)
 
     def traco(rot, perto, alfa_k, i):
         linha, largura = linha_central(rot == i)
