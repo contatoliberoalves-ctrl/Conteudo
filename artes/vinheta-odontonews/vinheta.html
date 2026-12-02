@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fontes/fontes.css">
+<style>html,body{margin:0;background:#fff;overflow:hidden}svg{display:block}</style>
+</head><body>
+<script>
+// Vinheta de encerramento: o logo se desenha (traços do dente, letras, palavra manuscrita), entra o telefone e
+// tudo fica parado no fim. A cena é uma função do tempo: window.setTime(t) desenha o quadro do instante t (s).
+// O logo vem de window.LOGO (entrada/logo.json, feito pelo tracar.py); ?w=&h= dão o tamanho; ?tel= o telefone.
+const P = new URLSearchParams(location.search);
+const W = +P.get("w") || 1080, H = +P.get("h") || 1920, DUR = 7;
+const TEL = P.get("tel") || "(87) 99183-8662";
+const L = window.LOGO, [x0, y0, x1, y1] = L.caixa, lw = x1 - x0, lh = y1 - y0;
+const AZUL = `rgb(${L.azul})`, OURO = `rgb(${L.ouro})`, FUNDO = `rgb(${L.fundo})`;
+const vertical = H > W;
+const logoW = vertical ? W * 0.8 : W * 0.46, s = logoW / lw, logoH = lh * s;
+const cx = W / 2, cy = vertical ? H * 0.445 : H * 0.415;
+const yFio = cy + logoH / 2 + (vertical ? 92 : 66), yTel = yFio + (vertical ? 112 : 84), corpo = vertical ? 74 : 56;
+const yMeio = (cy - logoH / 2 + yTel) / 2;
+
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const prog = (t, ini, dur) => clamp((t - ini) / dur);
+const sai = (p) => 1 - (1 - p) ** 3;
+const vaiVem = (p) => (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+const mola = (p) => 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2;
+// números "ao acaso" fixos (mesmo filme a cada render)
+let semente = 7;
+const acaso = () => ((semente = (semente * 16807) % 2147483647) / 2147483647);
+
+const linha = (pts) => "M" + pts.map((p) => p.join(" ")).join("L");
+const brilhos = Array.from({ length: 30 }, () => ({ x: acaso() * W, y: acaso() * H, r: 2 + acaso() * 5, v: 14 + acaso() * 26, f: acaso() * 6.28, o: .16 + acaso() * .3 }));
+const margem = 36;
+
+document.body.innerHTML = `<svg id="cena" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs>
+  <radialGradient id="luz" cx="50%" cy="${(yMeio / H * 100).toFixed(1)}%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="borda" cx="50%" cy="50%" r="75%"><stop offset=".62" stop-color="#8a7f6a" stop-opacity="0"/><stop offset="1" stop-color="#8a7f6a" stop-opacity=".2"/></radialGradient>
+  <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c08a"/><stop offset=".5" stop-color="${OURO}"/><stop offset="1" stop-color="#9c8250"/></linearGradient>
+  <linearGradient id="faixa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="escrita" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <filter id="suave" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <mask id="m-azul" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><path id="t-azul" d="${linha(L.dente_azul.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_azul.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+  <mask id="m-ouro" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><path id="t-ouro" d="${linha(L.dente_ouro.linha)}" fill="none" stroke="#fff" stroke-width="${L.dente_ouro.largura * 1.5}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+  <mask id="m-news" maskUnits="userSpaceOnUse" x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}"><rect x="${x0 - 40}" y="${y0 - 40}" width="${lw + 80}" height="${lh + 80}" fill="url(#escrita)"/></mask>
+  <clipPath id="so-ouro">${[L.dente_ouro, ...L.letras].map((p) => `<path d="${p.d}" clip-rule="evenodd"/>`).join("")}</clipPath>
+</defs>
+<rect width="${W}" height="${H}" fill="${FUNDO}"/>
+<rect width="${W}" height="${H}" fill="url(#luz)"/>
+<g id="aneis" fill="none" stroke="${OURO}">
+  <circle cx="${cx}" cy="${yMeio}" r="${logoW * .66}" stroke-width="1.6" stroke-opacity=".3"/>
+  <circle cx="${cx}" cy="${yMeio}" r="${logoW * .86}" stroke-width="1.2" stroke-opacity=".2"/>
+  <circle cx="${cx}" cy="${yMeio}" r="${logoW * 1.1}" stroke-width="1" stroke-opacity=".13"/>
+</g>
+<g id="brilhos" fill="${OURO}" filter="url(#suave)">${brilhos.map(() => `<circle r="1"/>`).join("")}</g>
+<rect width="${W}" height="${H}" fill="url(#borda)"/>
+<rect id="moldura" x="${margem}" y="${margem}" width="${W - 2 * margem}" height="${H - 2 * margem}" rx="30" fill="none" stroke="${OURO}" stroke-opacity=".6" stroke-width="2.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+<g id="conjunto">
+  <g transform="translate(${cx - logoW / 2} ${cy - logoH / 2}) scale(${s}) translate(${-x0} ${-y0})">
+    <path id="d-ouro" d="${L.dente_ouro.d}" fill="${OURO}" fill-rule="evenodd" mask="url(#m-ouro)"/>
+    <path id="d-azul" d="${L.dente_azul.d}" fill="${AZUL}" fill-rule="evenodd" mask="url(#m-azul)"/>
+    ${L.letras.map((l) => `<path class="letra" d="${l.d}" fill="${OURO}" fill-rule="evenodd"/>`).join("")}
+    <path id="news" d="${L.news.d}" fill="${AZUL}" fill-rule="evenodd" mask="url(#m-news)"/>
+    <g clip-path="url(#so-ouro)"><rect id="faixa-luz" x="0" y="${y0 - 30}" width="74" height="${lh + 60}" fill="url(#faixa)" transform="skewX(-18)" opacity="0"/></g>
+  </g>
+  <g id="fio"><line id="fio-e" y1="${yFio}" y2="${yFio}" stroke="${OURO}" stroke-width="2.4" stroke-linecap="round"/><line id="fio-d" y1="${yFio}" y2="${yFio}" stroke="${OURO}" stroke-width="2.4" stroke-linecap="round"/>
+    <rect id="losango" x="${cx - 7}" y="${yFio - 7}" width="14" height="14" fill="${OURO}" transform="rotate(45 ${cx} ${yFio})"/></g>
+  <g id="tel">
+    <g id="icone"><circle r="${corpo * .62}" fill="url(#ouro)"/><path transform="translate(${-corpo * .36} ${-corpo * .36}) scale(${corpo * .03})" fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
+    <text id="numero" y="${yTel}" font-family="Montserrat, sans-serif" font-weight="600" font-size="${corpo}" letter-spacing="${corpo * .03}" fill="${AZUL}" dominant-baseline="central">${TEL}</text>
+  </g>
+</g>
+<rect id="clarao" width="${W}" height="${H}" fill="#fff"/>
+</svg>`;
+
+const $ = (q) => document.querySelector(q);
+const letras = [...document.querySelectorAll(".letra")], pontos = [...document.querySelectorAll("#brilhos circle")];
+let larguraNumero = 0;
+
+window.setTime = (t) => {
+  // fundo
+  $("#clarao").setAttribute("opacity", 1 - sai(prog(t, 0, .55)));
+  $("#aneis").setAttribute("opacity", sai(prog(t, .1, 1.2)));
+  $("#aneis").setAttribute("transform", `translate(${cx} ${yMeio}) scale(${.94 + .08 * vaiVem(prog(t, 0, DUR))}) translate(${-cx} ${-yMeio})`);
+  $("#moldura").setAttribute("stroke-dashoffset", 1 - vaiVem(prog(t, .1, 1.9)));
+  const surge = sai(prog(t, .2, 1.4));
+  brilhos.forEach((b, i) => {
+    const y = ((b.y - t * b.v) % H + H) % H;
+    pontos[i].setAttribute("cx", b.x + Math.sin(t * .6 + b.f) * 16);
+    pontos[i].setAttribute("cy", y);
+    pontos[i].setAttribute("r", b.r);
+    pontos[i].setAttribute("opacity", b.o * surge * (.6 + .4 * Math.sin(t * 1.3 + b.f)));
+  });
+  // dente: os dois traços se desenham
+  for (const [id, ini, dur] of [["azul", .25, 1.05], ["ouro", .8, .9]]) {
+    const p = vaiVem(prog(t, ini, dur));
+    $("#t-" + id).setAttribute("stroke-dashoffset", 1 - p);
+    $("#d-" + id).setAttribute("opacity", p > 0 ? 1 : 0);
+  }
+  // letras douradas sobem uma a uma
+  letras.forEach((el, i) => {
+    const p = prog(t, 1.4 + i * .075, .5);
+    el.setAttribute("opacity", clamp(p * 2.4));
+    el.setAttribute("transform", `translate(0 ${(1 - mola(p)) * 20})`);
+  });
+  // palavra manuscrita aparece da esquerda para a direita
+  const [nx0, , nx1] = L.news.caixa, pena = 26, pn = vaiVem(prog(t, 2.0, .85));
+  const borda = nx0 - 6 + (nx1 - nx0 + 12 + pena) * pn;
+  $("#escrita").setAttribute("x1", borda - pena);
+  $("#escrita").setAttribute("x2", borda);
+  // fio e telefone
+  const pf = sai(prog(t, 2.8, .55)), meio = logoW * .3 * pf;
+  $("#fio-e").setAttribute("x1", cx - 16); $("#fio-e").setAttribute("x2", cx - 16 - meio);
+  $("#fio-d").setAttribute("x1", cx + 16); $("#fio-d").setAttribute("x2", cx + 16 + meio);
+  $("#fio").setAttribute("opacity", pf > 0 ? 1 : 0);
+  $("#losango").setAttribute("transform", `rotate(45 ${cx} ${yFio}) translate(${cx} ${yFio}) scale(${mola(prog(t, 2.75, .4))}) translate(${-cx} ${-yFio})`);
+  const raio = corpo * .62, vao = corpo * .42, total = raio * 2 + vao + larguraNumero, xi = cx - total / 2;
+  const pi = prog(t, 3.1, .45), pt = sai(prog(t, 3.2, .5));
+  $("#icone").setAttribute("transform", `translate(${xi + raio} ${yTel}) scale(${pi > 0 ? mola(pi) : 0})`);
+  $("#numero").setAttribute("x", xi + raio * 2 + vao);
+  $("#numero").setAttribute("opacity", pt);
+  $("#numero").setAttribute("transform", `translate(0 ${(1 - pt) * 28})`);
+  // brilho passando no dourado
+  const pb = prog(t, 3.8, 1.0);
+  $("#faixa-luz").setAttribute("opacity", pb > 0 && pb < 1 ? 1 : 0);
+  $("#faixa-luz").setAttribute("x", x0 + 60 + (lw + 160) * vaiVem(pb));
+  // aproximação lenta
+  const z = 1 + .035 * vaiVem(prog(t, 0, DUR));
+  $("#conjunto").setAttribute("transform", `translate(${cx} ${yMeio}) scale(${z}) translate(${-cx} ${-yMeio})`);
+};
+
+document.fonts.load(`600 ${corpo}px Montserrat`).then(() => {
+  larguraNumero = $("#numero").getComputedTextLength();
+  window.setTime(+P.get("t") || 0);
+  window.pronto = true;
+});
+</script>
+</body></html>
