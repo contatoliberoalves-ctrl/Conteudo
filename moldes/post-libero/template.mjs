@@ -7,6 +7,7 @@
 //   esqueleto — estrutura da peça em trilha numerada, com o endereçamento em destaque;
 //   video    — divulgação de vídeo novo no YouTube: título, o print com play e barra de progresso, barra "Comenta #X";
 //   video-destaque — fundo escuro, título gigante, print inclinado em moldura branca e balão "Comenta #X";
+//   frase    — só o título gigante, com aspas grandes por trás;
 //   trecho   — título (pergunta) + print de um trecho (livro, artigo) numa folha inclinada e balão com a pergunta final.
 // "linhas" é o título na imagem (lista de linhas); "titulo" é o nome do post na galeria.
 // Marcação: **negrito** e [[caixa]] (palavra com fundo sólido, só nos títulos), como no Carrossel Libero.
@@ -156,6 +157,14 @@ Object.assign(LAYOUTS, {
           ${tops.map((tp, i) => { const [a, b] = partes(tp); return `<div style="display:flex;gap:16px;align-items:baseline"><span style="flex:none;width:52px;${TITULO};font-size:${px + 4}px;color:${COR.azul}">${ROMANO[i] || i + 1}</span><div><span data-corpo style="font-size:${px}px;font-weight:800;line-height:1.15;color:${COR.navy}">${rico(a, t)}</span>${b ? `<span data-corpo style="display:block;font-size:${px - 9}px;font-weight:600;line-height:1.2;color:${COR.azul}">${rico(b, t)}</span>` : ''}</div></div>`; }).join('')}
         </div>
         ${p.valor ? `<div style="margin-top:auto;border-top:2px solid #E4E7EE;padding-top:14px;display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:${COR.navy}"><span>${esc(p.valor)}</span><span style="opacity:.6">Local, data · Advogado · OAB</span></div>` : ''}
+      </div>${selo(t)}`;
+  },
+  // Frase: só o título, gigante, com aspas grandes por trás (frase de efeito, meme, reflexão).
+  frase(p, t) {
+    return `<div aria-hidden="true" style="position:absolute;left:70px;top:40px;${TITULO};font-size:560px;line-height:1;color:${t.escuro ? COR.azulClaro : COR.azul};opacity:.16;z-index:1">“</div>
+      <div data-area style="position:absolute;left:110px;right:110px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:34px;z-index:3">
+        ${kicker(p.kicker, t)}${ttl(p.linhas || p.titulo, t, p.ts || tam(p.linhas || p.titulo, 190, 860))}
+        ${p.sub ? `<div data-corpo style="font-size:36px;font-weight:600;color:${t.txt};opacity:.9">${rico(p.sub, t)}</div>` : ''}
       </div>${selo(t)}`;
   },
   // Esqueleto em trilha: endereçamento em destaque e os tópicos como paradas numeradas.
