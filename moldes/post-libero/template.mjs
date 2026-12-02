@@ -7,6 +7,7 @@
 //   esqueleto — estrutura da peça em trilha numerada, com o endereçamento em destaque;
 //   video    — divulgação de vídeo novo no YouTube: título, o print com play e barra de progresso, barra "Comenta #X";
 //   video-destaque — fundo escuro, título gigante, print inclinado em moldura branca e balão "Comenta #X";
+//   meme     — o formato de meme "é apenas um menino": fundo azul-claro, letra preta centralizada;
 //   frase    — só o título gigante, com aspas grandes por trás;
 //   trecho   — título (pergunta) + print de um trecho (livro, artigo) numa folha inclinada e balão com a pergunta final.
 // "linhas" é o título na imagem (lista de linhas); "titulo" é o nome do post na galeria.
@@ -158,6 +159,13 @@ Object.assign(LAYOUTS, {
         </div>
         ${p.valor ? `<div style="margin-top:auto;border-top:2px solid #E4E7EE;padding-top:14px;display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:${COR.navy}"><span>${esc(p.valor)}</span><span style="opacity:.6">Local, data · Advogado · OAB</span></div>` : ''}
       </div>${selo(t)}`;
+  },
+  // Meme: o formato "um homem que não… é apenas um menino" (fundo azul-claro liso, letra preta tipo Arial, centralizada, sem nada mais).
+  meme(p) {
+    const ls = lista(p.linhas), px = p.ts || 108;
+    return `<link href="https://fonts.googleapis.com/css2?family=Arimo&display=swap" rel="stylesheet">
+      <div style="position:absolute;inset:0;z-index:50;background:${p.fundo || '#8CB0EE'};display:flex;align-items:center;justify-content:center">
+        <div data-titulo style="font-family:Arimo,Arial,sans-serif;font-size:${px}px;line-height:1.16;color:#0B0B0B;-webkit-text-stroke:1.6px #0B0B0B;text-align:center;transform:scaleX(.9);white-space:nowrap">${ls.map(esc).join('<br>')}</div></div>`;
   },
   // Frase: só o título, gigante, com aspas grandes por trás (frase de efeito, meme, reflexão).
   frase(p, t) {
