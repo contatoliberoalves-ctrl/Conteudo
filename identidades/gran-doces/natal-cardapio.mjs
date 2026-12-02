@@ -132,13 +132,12 @@ function estiloB() {
         <div style="height:1px;background:${OU};margin:44px 0"></div>
         <div style="font-family:'Playfair Display';font-size:64px;color:${CR}">10% de desconto</div>
         <div style="font-family:'Playfair Display';font-style:italic;font-size:40px;color:${CR}">a partir de 10 unidades</div></div>`),
-    sec(B1, `${foto('brinde', 'center 58%', 'inset:0')}${veu}
+    sec(B1, `${foto('brinde', 'center 58%', 'inset:0')}<div style="position:absolute;inset:0;background:linear-gradient(180deg,${B1}F2 0%,${B1}B0 20%,${B1}00 38%,${B1}00 84%,${B1}E6 93%,${B1} 100%)"></div>
       <div style="position:absolute;left:90px;right:90px;top:150px">${sobre('Brinde de Natal')}
         <div style="font-family:'Playfair Display';font-size:84px;line-height:1.02;color:${CR};margin-top:22px">Ganhe de brinde</div>
         <div style="font-family:Montserrat;font-weight:300;font-size:30px;line-height:1.45;color:${CR};margin-top:18px">${BRINDE[0]} <i>${BRINDE[1]}</i></div></div>
-      ${curva([120, 470], [440, 1130])}
-      <div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="font-family:'Playfair Display';font-style:italic;font-size:76px;color:${CR}">${BRINDE[1]}</div>
-        <div style="${caps('Montserrat', 16, OU, .4)};margin-top:12px">Na compra de um panetone</div></div>`),
+      ${curva([120, 470], [430, 1260])}
+      `),
     sec(fundo, `<div style="position:absolute;left:0;right:0;top:170px;text-align:center">${sobre('Gran Dooces · Natal 2026')}
       <div style="font-family:'Playfair Display';font-size:130px;color:${CR};margin-top:24px;line-height:1">Encomende</div>
       <div style="font-family:Montserrat;font-weight:300;font-size:28px;color:${CR};margin-top:20px">aponte a câmera para falar no <i>WhatsApp</i></div></div>
