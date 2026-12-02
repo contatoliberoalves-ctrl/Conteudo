@@ -76,10 +76,10 @@ const BLOCOS = {
   versus: b => {
     const [A, B] = lista(b.lados), cA = COR.azul, cB = COR.navy;
     const cab = (x, c) => `<div style="background:${c};color:#fff;border-radius:12px 12px 0 0;padding:12px 16px;${TITULO};font-size:30px;line-height:1;text-align:center">${esc(x.nome)}<div style="${TEXTO};font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:4px;opacity:.85;text-transform:none">${esc(x.sub || '')}</div></div>`;
-    return `${b.titulo ? h3(b.titulo) : ''}<div style="display:grid;grid-template-columns:1fr 64px 1fr;align-items:stretch">
+    return `${b.titulo ? h3(b.titulo) : ''}<div style="display:grid;grid-template-columns:1fr 84px 1fr;align-items:stretch">
       ${cab(A, cA)}<div style="display:flex;align-items:center;justify-content:center"><span style="width:50px;height:50px;border-radius:50%;background:${COR.vermelho};color:#fff;${TITULO};font-size:24px;display:flex;align-items:center;justify-content:center">VS</span></div>${cab(B, cB)}
       ${lista(b.linhas).map((l, i) => `<div style="background:#fff;padding:10px 14px;border-left:4px solid ${cA};${TEXTO};font-size:12.8px;line-height:1.42;color:${COR.navy};${i === b.linhas.length - 1 ? 'border-radius:0 0 0 12px' : ''}">${rico(l.a)}</div>
-        <div style="display:flex;align-items:center;justify-content:center;text-align:center;${TEXTO};font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A93A6;padding:0 4px;background:${i % 2 ? '#fff' : '#F0F2F7'}">${esc(l.rotulo)}</div>
+        <div style="display:flex;align-items:center;justify-content:center;text-align:center;${TEXTO};font-size:8.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8A93A6;padding:0 4px;background:${i % 2 ? '#fff' : '#F0F2F7'}">${esc(l.rotulo)}</div>
         <div style="background:#fff;padding:10px 14px;border-right:4px solid ${cB};${TEXTO};font-size:12.8px;line-height:1.42;color:${COR.navy};${i === b.linhas.length - 1 ? 'border-radius:0 0 12px 0' : ''}">${rico(l.b)}</div>`).join('')}</div>`;
   },
   // Ações: blocos grandes com a sigla gigante ({sigla, nome, quando, objeto, ref, cor}).

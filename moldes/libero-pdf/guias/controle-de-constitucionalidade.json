@@ -274,8 +274,8 @@
        "cor": "vermelho"
       },
       {
-       "titulo": "Na sua peça",
-       "texto": "Abra o tópico **Da Legitimidade Ativa**: art. 103 da CF e art. 2º da Lei 9.868/99 (na ADPF, art. 2º, I, da Lei 9.882/99).",
+       "titulo": "Mesmos legitimados",
+       "texto": "O rol do art. 103 vale para **ADI, ADC, ADO e ADPF** (Lei 9.868/99, arts. 2º, 13 e 12-A; Lei 9.882/99, art. 2º, I).",
        "ref": "Art. 103"
       }
      ]
@@ -285,6 +285,85 @@
   },
   {
    "rotulo": "Parte 5",
+   "titulo": "Quando e como se controla",
+   "rodape": "Controle de constitucionalidade",
+   "gap": 24,
+   "blocos": [
+    {
+     "tipo": "versus",
+     "lados": [
+      {
+       "nome": "Preventivo",
+       "sub": "antes da lei existir"
+      },
+      {
+       "nome": "Repressivo",
+       "sub": "depois que a lei existe"
+      }
+     ],
+     "linhas": [
+      {
+       "rotulo": "Legislativo",
+       "a": "A **CCJ** analisa o projeto",
+       "b": "Susta ato do Executivo que exorbita o poder regulamentar (art. 49, V) e rejeita MP (art. 62, § 5º)"
+      },
+      {
+       "rotulo": "Executivo",
+       "a": "**Veto** por inconstitucionalidade (art. 66, § 1º)",
+       "b": "Exceção rara"
+      },
+      {
+       "rotulo": "Judiciário",
+       "a": "**MS de parlamentar** contra o processo de PEC ou projeto",
+       "b": "**A regra**: controle difuso e concentrado"
+      }
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "Técnicas de decisão do STF",
+     "colunas": 2,
+     "px": 12.4,
+     "itens": [
+      {
+       "titulo": "Interpretação conforme",
+       "texto": "A lei fica, mas só vale o sentido **compatível** com a CF."
+      },
+      {
+       "titulo": "Nulidade parcial sem redução de texto",
+       "texto": "O texto fica igual; uma **hipótese de aplicação** cai."
+      },
+      {
+       "titulo": "Modulação",
+       "texto": "Por **2/3**, o STF fixa a partir de quando a decisão vale.",
+       "ref": "Lei 9.868/99, art. 27",
+       "cor": "vermelho"
+      },
+      {
+       "titulo": "Efeito vinculante",
+       "texto": "Obriga Judiciário e administração, mas **não o Legislativo** ao legislar.",
+       "ref": "Art. 102, § 2º",
+       "cor": "navy"
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "Mitos que a banca adora",
+     "marcador": "x",
+     "px": 12.8,
+     "gap": 5,
+     "itens": [
+      "Norma **originária** da CF pode ser inconstitucional. **Falso**: o STF não admite.",
+      "Decreto que contraria a lei é inconstitucional. **Falso**: é ilegalidade (ofensa reflexa), sem ADI.",
+      "Emenda constitucional não pode ser controlada. **Falso**: pode, se violar cláusula pétrea ou o art. 60.",
+      "Existe inconstitucionalidade superveniente. **Falso**: lei anterior incompatível é não recepcionada."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 6",
    "titulo": "Rito e efeitos",
    "rodape": "Controle de constitucionalidade",
    "blocos": [
@@ -360,15 +439,15 @@
    "gap": 30
   },
   {
-   "rotulo": "Parte 6",
-   "titulo": "Fluxograma da prova",
+   "rotulo": "Parte 7",
+   "titulo": "Fluxograma: qual controle?",
    "rodape": "Controle de constitucionalidade",
    "blocos": [
     {
      "tipo": "fluxo",
      "itens": [
       {
-       "pergunta": "Tem um **caso concreto** e um cliente prejudicado pela lei?",
+       "pergunta": "Há um **caso concreto**, com direito de alguém em jogo?",
        "resposta": "Controle difuso",
        "ref": "MS, ação popular, procedimento comum"
       },
