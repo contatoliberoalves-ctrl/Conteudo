@@ -137,7 +137,7 @@ function capaCarimbo(c) {
     <div style="position:absolute;left:${M}px;right:${M}px;top:118px;z-index:3">
       ${c.pre ? `<div style="${TITULO};font-size:40px;line-height:1;color:${COR.azul}">${rico(c.pre)}</div>` : ''}
       <div style="${TITULO};font-size:${c.ts || 92}px;line-height:.95;color:${COR.navy};margin-top:8px">${lista(c.titulo).map(l => rico(l, COR.azul)).join('<br>')}</div></div>
-    <div style="position:absolute;left:150px;top:470px;width:470px;height:430px;background:#fff;border-radius:10px;box-shadow:0 26px 60px rgba(10,30,80,.18);transform:rotate(-4deg);padding:34px 40px;z-index:2">
+    <div style="position:absolute;left:150px;top:470px;width:470px;height:430px;background:#fff;border-radius:10px;box-shadow:0 26px 60px rgba(10,30,80,.18);border:2px solid #DCE1EA;transform:rotate(-4deg);padding:34px 40px;z-index:2">
       <div style="${TEXTO};font-size:11px;font-weight:800;letter-spacing:.18em;color:#8A93A6">DIÁRIO OFICIAL</div>
       <div style="${TITULO};font-size:30px;color:${COR.navy};margin:10px 0 14px">${esc(c.lei || 'Lei nº 0.000')}</div>
       ${[96, 88, 92, 70, 94, 84, 90, 60, 86, 78].map(linha).join('')}
@@ -183,7 +183,8 @@ const guia = JSON.parse(fs.readFileSync(path.join(root, 'guias', `${id}.json`), 
 const pags = guia.paginas;
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(guia.titulo)}</title><link href="${FONTES}" rel="stylesheet">
 <style>@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}body{margin:0;${TEXTO};-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pagina{position:relative;width:${W}px;height:${H}px;overflow:hidden;break-after:page}</style></head><body>
+.pagina{position:relative;width:${W}px;height:${H}px;overflow:hidden;break-after:page}
+@media print{*{box-shadow:none!important}[style*="mix-blend-mode"]{display:none!important}}</style></head><body>
 ${pags.map((p, i) => pagina(p, i, pags.length - 1)).join('\n')}</body></html>`;
 
 const out = path.join(root, 'saida', id);
