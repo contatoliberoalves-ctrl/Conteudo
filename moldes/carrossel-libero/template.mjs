@@ -810,6 +810,33 @@ const CAPAS = {
   // paisagem (foto de viagem em duotone azul, frase pequena no alto), azul (degradê azul do perfil → azul
   // claro, frase branca centralizada) e vertical (off-white com a palavra vertical clarinha na borda, a frase à direita e o anel vermelho no pé).
   // Campos: titulo (linhas; [[palavra]] = destaque da variante), kicker, ts, foto, fotoPos, vazado.
+  // Teclas (tela única): frase dividida em 9 teclas de teclado mecânico, numa grade 3×3 sobre papel granulado
+  // (referência enviada pelo autor). Cores das teclas: azul, off, navy, vidro (transparente) e vermelho.
+  // Campos: fundo (off | navy | azul), teclas (9 × {t, cor}), tt (px máximo da palavra).
+  teclas(s, t, c) {
+    const F = { off: { bg: '#E9EAEE', grao: .55, pe: COR.navy }, navy: { bg: `radial-gradient(90% 70% at 50% 40%,#1d2c4f 0%,${COR.navyFundo} 75%)`, grao: .35, pe: '#fff' }, azul: { bg: `linear-gradient(170deg,${COR.azul} 0%,${COR.azulFundo} 100%)`, grao: .35, pe: '#fff' } }[s.fundo || 'off'];
+    const K = {
+      azul: { base: `linear-gradient(180deg,#0A45BE 0%,#06338C 100%)`, topo: `linear-gradient(160deg,#2B6BEB 0%,${COR.azul} 60%,#0A44BC 100%)`, txt: '#fff' },
+      off: { base: `linear-gradient(180deg,#DADDE3 0%,#BFC4CE 100%)`, topo: `linear-gradient(160deg,#FFFFFF 0%,#F2F3F6 55%,#E3E6EC 100%)`, txt: COR.navy },
+      navy: { base: `linear-gradient(180deg,#141E30 0%,#0B111C 100%)`, topo: `linear-gradient(160deg,#2A3A5C 0%,${COR.navy} 60%,#101A2C 100%)`, txt: '#fff' },
+      vermelho: { base: `linear-gradient(180deg,#D81E43 0%,#A8102E 100%)`, topo: `linear-gradient(160deg,#FF5577 0%,${COR.vermelho} 60%,#E01F45 100%)`, txt: '#fff' },
+      vidro: { base: 'linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(220,228,245,.22) 100%)', topo: 'linear-gradient(160deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 60%,rgba(255,255,255,.28) 100%)', txt: COR.azul, vidro: true },
+    };
+    const L = 272, G = 14;
+    const tecla = (k) => {
+      const c2 = K[k.cor] || K.off, w = String(k.t || ''), maior = Math.max(...w.split(' ').map(x => x.length), 1);
+      const fs = Math.min(s.tt || 86, Math.floor(206 / (maior * .42)));
+      const txt = c2.vidro && s.fundo !== 'off' ? '#fff' : c2.txt;
+      return `<div style="position:relative;width:${L}px;height:${L}px;border-radius:38px;background:${c2.base};box-shadow:${c2.vidro ? 'inset 0 0 0 3px rgba(255,255,255,.75),inset 0 -10px 18px rgba(255,255,255,.35),0 18px 26px rgba(10,20,40,.22)' : 'inset 0 -6px 0 rgba(0,0,0,.18),0 22px 30px rgba(10,20,40,.28),0 4px 6px rgba(10,20,40,.18)'};${c2.vidro ? 'backdrop-filter:blur(2px);' : ''}">
+        <div style="position:absolute;left:30px;right:30px;top:20px;bottom:40px;border-radius:30px;background:${c2.topo};box-shadow:${c2.vidro ? 'inset 0 0 0 2px rgba(255,255,255,.8)' : 'inset 0 2px 0 rgba(255,255,255,.35),0 4px 8px rgba(0,0,0,.12)'};display:flex;align-items:center;justify-content:center;text-align:center">
+          <span style="position:relative;${TITULO};font-size:${fs}px;line-height:.92;color:${txt};padding:0 6px">${esc(w).replace(' ', '<br>')}</span></div></div>`;
+    };
+    const lado = 3 * L + 2 * G;
+    return `<div style="position:absolute;inset:0;background:${F.bg};z-index:0"></div>
+      <div style="position:absolute;inset:0;background-image:url(../assets/grao.png);background-size:400px;opacity:${F.grao};mix-blend-mode:overlay;z-index:1"></div>
+      <div style="position:absolute;left:${(1080 - lado) / 2}px;top:${(1350 - lado) / 2 - 30}px;display:grid;grid-template-columns:repeat(3,${L}px);gap:${G}px;z-index:3">${lista(s.teclas).map(tecla).join('')}</div>
+      <div style="position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:26px;font-weight:700;letter-spacing:.06em;color:${F.pe};opacity:.8;z-index:4">${PERFIL}</div>`;
+  },
   suave(s, t, c) {
     const v = s.variante || 'off', L = lista(s.titulo), R = COR.vermelho;
     const tit = (cor, dest, px, extra = '') => `<h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || px}px;line-height:.98;color:${cor};${extra}">${L.map(l => esc(l).replace(/\[\[(.+?)\]\]/g, dest)).join('<br>')}</h1>`;
