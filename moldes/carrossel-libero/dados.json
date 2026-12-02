@@ -9182,13 +9182,17 @@
     "slides": [
       {
         "tipo": "capa",
-        "tema": "dark",
-        "estilo": "mira",
-        "pre": "Nunca mais erre o",
+        "tema": "light",
+        "estilo": "carimbo",
+        "pre": "Entenda e nunca mais erre",
         "titulo": [
-          "Controle"
+          "Controle de",
+          "[[constitucionalidade]]"
         ],
-        "opcoes": [
+        "ts": 112,
+        "lei": "Lei nº 0.000/2026",
+        "carimbo": "Inconstitucional",
+        "chips": [
           "ADI",
           "ADC",
           "ADO",
@@ -9205,67 +9209,301 @@
         ],
         "palavra": "VAR",
         "texto": [
-          "Toda lei entra em campo seguindo a Constituição. Quando uma lei faz falta, alguém precisa chamar o **VAR** e anular o lance.",
-          "Esse VAR é o **controle de constitucionalidade**. E a prova da OAB adora perguntar qual VAR você chama."
+          "Toda lei entra em campo seguindo a Constituição. Quando uma lei comete falta, alguém chama o **VAR** e anula o lance.",
+          "Esse VAR é o **controle de constitucionalidade**. E a prova quer saber **qual VAR** você chama. Bora aprender a escolher sem erro."
         ]
       },
       {
-        "tipo": "lista",
+        "tipo": "lei",
         "tema": "blue",
-        "kicker": "Primeiro: qual é o vício?",
+        "kicker": "Onde está na CF",
+        "titulo": [
+          "O STF é o",
+          "[[guardião]]"
+        ],
+        "citacao": "Art. 102. Compete ao Supremo Tribunal Federal, precipuamente, a guarda da Constituição, cabendo-lhe: I - processar e julgar, originariamente: a) a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual e a ação declaratória de constitucionalidade de lei ou ato normativo federal;",
+        "traducao": "Repara: a ADI é para lei **federal ou estadual**. A ADC, **só federal**. Guarda isso que é a pegadinha nº 1."
+      },
+      {
+        "tipo": "lista",
+        "tema": "dark",
+        "kicker": "Passo 1: ache o vício",
         "titulo": [
           "Onde a lei",
-          "[[errou]]"
+          "[[errou]]?"
         ],
         "itens": [
           "**Formal orgânico:** quem fez não tinha competência (ex.: Estado legislando sobre direito penal, art. 22, I)",
           "**Formal propriamente dito:** erro no processo legislativo, como iniciativa ou quórum",
           "**Material:** o conteúdo contraria a CF",
           "**Por omissão:** a CF manda regulamentar e ninguém faz"
-        ]
+        ],
+        "corpo": 36
       },
       {
         "tipo": "texto",
-        "tema": "dark",
-        "kicker": "Os dois sistemas",
+        "tema": "light",
+        "kicker": "Passo 2: olhe a data",
         "titulo": [
-          "Difuso x",
-          "[[concentrado]]"
+          "1988 é a",
+          "[[linha de corte]]"
         ],
-        "palavra": "Sistema",
+        "palavra": "1988",
         "texto": [
-          "**Difuso:** qualquer juiz, num caso concreto, como questão prévia. Em regra, vale só entre as partes.",
-          "**Concentrado:** o STF julga a lei em tese, numa ação própria. Vale contra todos e vincula o Judiciário e a administração."
+          "Lei **depois** de 5/10/1988 que contraria a CF: é **inconstitucional**.",
+          "Lei **antes** de 1988 que contraria a CF: **não foi recepcionada**. Não cabe ADI contra ela. No STF, o caminho é a **ADPF**."
         ]
       },
       {
-        "tipo": "lista",
-        "tema": "light",
-        "kicker": "As 4 ações do STF",
+        "tipo": "comparar",
+        "tema": "blue",
+        "kicker": "Passo 3: caso concreto ou lei em tese?",
         "titulo": [
-          "Escolha a",
-          "[[certa]]"
+          "Os dois",
+          "[[sistemas]]"
+        ],
+        "lados": [
+          {
+            "nome": "Difuso",
+            "sub": "o caso concreto"
+          },
+          {
+            "nome": "Concentrado",
+            "sub": "a lei em tese"
+          }
+        ],
+        "linhas": [
+          {
+            "rotulo": "Quem julga",
+            "a": "Qualquer juiz ou tribunal",
+            "b": "STF (frente à CF) ou TJ (frente à CE)"
+          },
+          {
+            "rotulo": "Como",
+            "a": "Questão prévia, dentro do processo",
+            "b": "É o próprio pedido da ação"
+          },
+          {
+            "rotulo": "Quem pede",
+            "a": "Qualquer parte",
+            "b": "Só os legitimados do art. 103"
+          },
+          {
+            "rotulo": "Efeitos",
+            "a": "Em regra, só entre as partes",
+            "b": "Contra todos e vinculante"
+          }
+        ]
+      },
+      {
+        "tipo": "acoes",
+        "tema": "light",
+        "kicker": "Passo 4: escolha a ação",
+        "titulo": [
+          "As 4 ações",
+          "do [[STF]]"
         ],
         "itens": [
-          "**ADI:** lei ou ato federal ou estadual contra a CF (art. 102, I, a)",
-          "**ADC:** confirmar lei federal, se há controvérsia judicial relevante",
-          "**ADO:** falta de norma que a CF exige (art. 103, § 2º)",
-          "**ADPF:** lei municipal, lei anterior a 1988 ou o que nenhuma outra alcança (Lei 9.882/99)"
+          {
+            "sigla": "ADI",
+            "quando": "Lei **federal ou estadual**, depois de 1988, que contraria a CF.",
+            "ref": "Art. 102, I, a"
+          },
+          {
+            "sigla": "ADC",
+            "quando": "**Confirmar** lei **federal** quando há controvérsia judicial relevante.",
+            "ref": "Lei 9.868/99, art. 14, III",
+            "cor": "navy"
+          },
+          {
+            "sigla": "ADO",
+            "quando": "Falta a **norma** que a CF exige.",
+            "ref": "Art. 103, § 2º",
+            "cor": "navy"
+          },
+          {
+            "sigla": "ADPF",
+            "quando": "Lei **municipal**, lei **anterior** a 1988 ou o que nada mais alcança.",
+            "ref": "Lei 9.882/99",
+            "cor": "vermelho"
+          }
         ]
       },
       {
-        "tipo": "texto",
-        "tema": "blue",
-        "kicker": "Quem pode propor",
+        "tipo": "grupos",
+        "tema": "dark",
+        "kicker": "Passo 5: quem pode propor",
         "titulo": [
           "Macete",
           "[[3 · 3 · 3]]"
         ],
-        "palavra": "Art. 103",
-        "texto": [
-          "**3 pessoas:** Presidente, Governador e PGR. **3 Mesas:** Senado, Câmara e Assembleia (ou Câmara Legislativa do DF). **3 entidades:** Conselho Federal da OAB, partido com representação no Congresso e confederação sindical ou entidade de classe nacional.",
-          "Governador, Mesa de Assembleia e confederação precisam de **pertinência temática**."
+        "legenda": [
+          "Não precisa provar interesse",
+          "Precisa de pertinência temática"
+        ],
+        "itens": [
+          {
+            "numero": "3",
+            "rotulo": "Pessoas",
+            "icone": "pessoa",
+            "itens": [
+              "Presidente da República",
+              "Procurador-Geral da República",
+              "Governador"
+            ],
+            "especial": [
+              "Governador"
+            ]
+          },
+          {
+            "numero": "3",
+            "rotulo": "Mesas",
+            "icone": "mesa",
+            "itens": [
+              "Mesa do Senado",
+              "Mesa da Câmara",
+              "Mesa da Assembleia (ou CLDF)"
+            ],
+            "especial": [
+              "Mesa da Assembleia (ou CLDF)"
+            ]
+          },
+          {
+            "numero": "3",
+            "rotulo": "Entidades",
+            "icone": "entidade",
+            "itens": [
+              "Conselho Federal da OAB",
+              "Partido com representação no Congresso",
+              "Confederação sindical ou entidade de classe nacional"
+            ],
+            "especial": [
+              "Confederação sindical ou entidade de classe nacional"
+            ]
+          }
         ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "Dica de ouro",
+        "titulo": [
+          "ADPF é o",
+          "[[plano B]]"
+        ],
+        "palavra": "ADPF",
+        "texto": [
+          "A ADPF é **subsidiária**: só cabe quando nenhuma outra ação resolve (Lei 9.882/99, art. 4º, § 1º).",
+          "Então, se a ADI cabe, a ADPF **não cabe**. Lei municipal contra a CF e lei anterior a 1988 são o terreno dela."
+        ]
+      },
+      {
+        "tipo": "fluxo",
+        "tema": "blue",
+        "kicker": "Na hora da prova",
+        "titulo": [
+          "Responda em",
+          "[[5 perguntas]]"
+        ],
+        "itens": [
+          {
+            "pergunta": "Tem um **cliente** com direito violado num caso concreto?",
+            "resposta": "Difuso"
+          },
+          {
+            "pergunta": "O problema é a **falta** de uma norma?",
+            "resposta": "ADO"
+          },
+          {
+            "pergunta": "Quer **confirmar** uma lei federal?",
+            "resposta": "ADC"
+          },
+          {
+            "pergunta": "Lei **federal ou estadual** pós-1988?",
+            "resposta": "ADI"
+          },
+          {
+            "pergunta": "Lei **municipal** ou **anterior** a 1988?",
+            "resposta": "ADPF",
+            "cor": "vermelho"
+          }
+        ]
+      },
+      {
+        "tipo": "acerto",
+        "tema": "light",
+        "kicker": "Na peça",
+        "titulo": [
+          "Erro x",
+          "[[acerto]]"
+        ],
+        "itens": [
+          {
+            "errado": "Endereçar ao \"Tribunal\"",
+            "certo": "Excelentíssimo Senhor Ministro Presidente do Supremo Tribunal Federal"
+          },
+          {
+            "errado": "Esquecer quem está propondo",
+            "certo": "Tópico **Da Legitimidade Ativa**: art. 103 da CF e art. 2º da Lei 9.868/99"
+          },
+          {
+            "errado": "Pedir citação de réu ou indenização",
+            "certo": "Pedir **informações** a quem editou a norma (art. 6º) e a oitiva do **AGU** e do **PGR** (art. 8º)"
+          },
+          {
+            "errado": "Deixar a cautelar de fora",
+            "certo": "Pedir **medida cautelar** (arts. 10 a 12 da Lei 9.868/99), mostrando a fumaça do bom direito e o perigo da demora"
+          }
+        ]
+      },
+      {
+        "tipo": "questao",
+        "tema": "dark",
+        "kicker": "Teste você · 1 de 2",
+        "titulo": "Qual ação?",
+        "pergunta": "O Partido Alfa, com representação no Congresso, quer questionar no STF uma lei do Município Beta, de 2021, que viola a Constituição Federal.",
+        "opcoes": [
+          "ADI",
+          "ADPF",
+          "ADC",
+          "Representação no TJ"
+        ]
+      },
+      {
+        "tipo": "questao",
+        "tema": "blue",
+        "kicker": "Teste você · 2 de 2",
+        "titulo": "Qual ação?",
+        "pergunta": "Vários juízes deixaram de aplicar a Lei federal X, dizendo que ela é inconstitucional. O Presidente da República quer que o STF declare que ela vale.",
+        "opcoes": [
+          "ADI",
+          "ADO",
+          "ADC",
+          "Reclamação"
+        ]
+      },
+      {
+        "tipo": "gabarito",
+        "tema": "light",
+        "kicker": "Gabarito",
+        "titulo": [
+          "Acertou?"
+        ],
+        "itens": [
+          {
+            "tema": "Questão 1",
+            "letra": "B",
+            "texto": "ADPF: lei municipal frente à CF não tem ADI, e o partido é legitimado universal.",
+            "artigo": "Lei 9.882/99, arts. 1º e 2º, I"
+          },
+          {
+            "tema": "Questão 2",
+            "letra": "C",
+            "texto": "ADC: lei federal com controvérsia judicial relevante, proposta por legitimado do art. 103.",
+            "artigo": "Lei 9.868/99, art. 14, III"
+          }
+        ],
+        "corpo": 34
       },
       {
         "tipo": "lista",
@@ -9276,28 +9514,30 @@
           "[[nessa]]"
         ],
         "itens": [
-          "Lei **municipal** contra a CF não tem ADI: é ADPF ou controle difuso",
-          "Lei **anterior** a 1988 não é inconstitucional: é não recepcionada (ADPF)",
+          "Lei **municipal** contra a CF não tem ADI",
+          "Lei **anterior** a 1988 não é inconstitucional: é não recepcionada",
           "ADC é **só** de lei federal",
-          "Turma de tribunal não declara inconstitucionalidade: reserva de plenário (art. 97 e SV 10)"
-        ]
+          "Turma de tribunal não declara inconstitucionalidade: **reserva de plenário** (art. 97 e SV 10)",
+          "Legitimado **especial** sem pertinência temática não tem legitimidade"
+        ],
+        "corpo": 34
       },
       {
         "tipo": "cta",
-        "tema": "light",
+        "tema": "blue",
         "kicker": "Material grátis",
         "titulo": [
           "Quer tudo isso",
           "num [[PDF]]?"
         ],
         "texto": [
-          "Fiz um resumo completo: vícios, difuso x concentrado, as 4 ações, legitimados, rito, efeitos e um roteiro pra escolher a ação. Comenta **#CONTROLE** que eu te mando."
+          "Fiz um PDF com esquemas, o fluxograma da prova e o rito e os efeitos. Comenta **#CONTROLE** que eu te mando."
         ],
         "botao": "Comente #CONTROLE",
         "foto": "pdf-controle-capa.png",
         "fotoFit": "contain"
       }
     ],
-    "legenda": "Controle de constitucionalidade é aquele tema que todo mundo acha que sabe, até a prova perguntar qual ação cabe.\n\nNo carrossel: o tipo de vício, difuso x concentrado, ADI, ADC, ADO e ADPF, quem pode propor (macete 3 · 3 · 3) e as pegadinhas que a banca adora.\n\nE fiz um PDF grátis com tudo isso e um roteiro pra nunca mais errar a ação. Comenta #CONTROLE que eu te mando.\n\n#direitoconstitucional #oab #examedeordem #concursos"
+    "legenda": "Controle de constitucionalidade é aquele tema que todo mundo acha que sabe, até a prova perguntar qual ação cabe.\n\nNo carrossel eu te levo passo a passo: o vício, a data (1988 é a linha de corte), difuso x concentrado, as 4 ações do STF, o macete 3 · 3 · 3, um fluxograma de 5 perguntas, erro x acerto na peça e 2 questões pra você testar.\n\nE fiz um PDF grátis com tudo isso em esquemas. Comenta #CONTROLE que eu te mando.\n\n#direitoconstitucional #oab #examedeordem #concursos"
   }
 ]

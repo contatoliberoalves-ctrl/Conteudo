@@ -857,6 +857,24 @@ const CAPAS = {
       <div style="position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:26px;font-weight:700;letter-spacing:.06em;color:#fff;opacity:.85;z-index:4">${PERFIL}</div>
       <div style="position:absolute;inset:0;background-image:url(../assets/grao.png);background-size:400px;opacity:.3;mix-blend-mode:overlay;z-index:5;pointer-events:none"></div>`;
   },
+  // Carimbo: uma lei no Diário Oficial, inclinada, com o carimbo vermelho (ex.: "Inconstitucional") e o título no alto.
+  // Campos: pre, titulo ([[caixa]] azul), ts, lei, carimbo, chips (etiquetas no pé da folha), texto.
+  carimbo(s, t) {
+    const linha = w => `<div style="height:14px;width:${w}%;background:#DCE1EA;border-radius:7px;margin:16px 0"></div>`;
+    return `<div style="position:absolute;inset:0;background:${COR.off};z-index:0"></div>
+      <div style="position:absolute;right:-190px;top:-190px;width:460px;height:460px;border-radius:50%;border:40px solid ${COR.vermelho};z-index:1"></div>
+      <div style="position:absolute;left:90px;right:90px;top:100px;z-index:3">
+        ${s.pre ? `<div style="${TITULO};font-size:62px;line-height:1;color:${COR.azul}">${rico(s.pre, t)}</div>` : ''}
+        <h1 data-titulo style="${TITULO};margin:10px 0 0;font-size:${s.ts || 118}px;line-height:.92;color:${COR.navy}">${lista(s.titulo).map(l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="background:${COR.azul};color:#fff;padding:0 .1em">$1</span>`)).join('<br>')}</h1></div>
+      <div style="position:absolute;left:170px;top:${s.folhaY || 560}px;width:740px;height:620px;background:#fff;border-radius:14px;box-shadow:0 40px 80px rgba(10,30,80,.22);transform:rotate(-4deg);padding:50px 60px;z-index:2">
+        <div style="font-size:22px;font-weight:800;letter-spacing:.2em;color:#8A93A6">DIÁRIO OFICIAL</div>
+        <div style="${TITULO};font-size:58px;color:${COR.navy};margin:12px 0 10px">${esc(s.lei || 'Lei nº 0.000')}</div>
+        ${[96, 88, 92, 70, 94, 84, 90, 62].map(linha).join('')}
+        <div style="position:absolute;left:60px;right:60px;bottom:44px;display:flex;gap:14px">${lista(s.chips).map(x => `<span style="${TITULO};font-size:36px;color:${COR.azul};border:4px solid ${COR.azul};border-radius:10px;padding:4px 16px">${esc(x)}</span>`).join('')}</div></div>
+      <div style="position:absolute;left:220px;top:${(s.folhaY || 560) + 210}px;transform:rotate(-14deg);border:12px solid ${COR.vermelho};border-radius:18px;padding:12px 30px;${TITULO};font-size:96px;line-height:1;color:${COR.vermelho};background:rgba(255,255,255,.5);z-index:4">${esc(s.carimbo || 'Inconstitucional')}</div>
+      ${pe(TEMAS.light)}
+      <div style="position:absolute;inset:0;background-image:url(../assets/grao.png);background-size:400px;opacity:.25;mix-blend-mode:overlay;z-index:5;pointer-events:none"></div>`;
+  },
   suave(s, t, c) {
     const v = s.variante || 'off', L = lista(s.titulo), R = COR.vermelho;
     const tit = (cor, dest, px, extra = '') => `<h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || px}px;line-height:.98;color:${cor};${extra}">${L.map(l => esc(l).replace(/\[\[(.+?)\]\]/g, dest)).join('<br>')}</h1>`;
@@ -997,6 +1015,56 @@ const TIPOS = {
       ${s.pre ? `<div style="font-size:56px;font-weight:600;line-height:1.1;color:${t.txt}">${rico(s.pre, t)}</div>` : ''}
       ${titulo(s, t, 190, 860)}
       ${s.texto ? corpo(s, t, 40) : ''}`, 110, 110, `;align-items:center;text-align:center${s.imagem ? ';gap:16px' : ''}`)}${tag}`;
+  },
+  // Comparar: duas colunas (lados [{nome, sub}]) e linhas [{rotulo, a, b}], com "VS" no meio.
+  comparar(s, t) {
+    const [A, B] = lista(s.lados), cB = t.escuro ? COR.azulClaro : COR.navy;
+    const cab = (x, bg, fg) => `<div style="background:${bg};color:${fg};padding:20px 18px;text-align:center"><div style="${TITULO};font-size:66px;line-height:.95">${esc(x.nome)}</div><div style="font-size:24px;font-weight:700;margin-top:4px;opacity:.85">${esc(x.sub || '')}</div></div>`;
+    const cel = (v, k) => `<div data-corpo style="background:${t.escuro ? 'rgba(255,255,255,.06)' : '#fff'};padding:16px 18px;font-size:${s.corpo || 33}px;font-weight:500;line-height:1.25;color:${t.txt}">${rico(v, t)}</div>`;
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 110, 860)}
+      <div style="display:grid;grid-template-columns:1fr 120px 1fr;gap:6px 0;align-items:stretch">
+        ${cab(A, COR.azul, '#fff')}<div style="display:flex;align-items:center;justify-content:center"><span style="width:84px;height:84px;border-radius:50%;background:${COR.vermelho};color:#fff;${TITULO};font-size:40px;display:flex;align-items:center;justify-content:center">VS</span></div>${cab(B, t.escuro ? '#fff' : COR.navy, t.escuro ? COR.navy : '#fff')}
+        ${lista(s.linhas).map(l => `${cel(l.a)}<div style="display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${t.kicker};padding:0 6px">${esc(l.rotulo)}</div>${cel(l.b)}`).join('')}
+      </div>`, 90, 90);
+  },
+  // Ações: 2×2 blocos com a sigla gigante ({sigla, quando, ref, cor: azul|navy|vermelho}).
+  acoes(s, t) {
+    const cor = c => ({ vermelho: COR.vermelho, navy: COR.navy }[c] || COR.azul);
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 110, 860)}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">${lista(s.itens).map(a => `<div style="background:${t.escuro ? 'rgba(255,255,255,.06)' : '#fff'};border-top:12px solid ${cor(a.cor)};padding:20px 24px 22px;box-shadow:0 16px 30px rgba(10,30,80,.12);display:flex;flex-direction:column;gap:10px">
+        <span style="${TITULO};font-size:120px;line-height:.85;color:${cor(a.cor)}">${esc(a.sigla)}</span>
+        <span data-corpo style="font-size:${s.corpo || 33}px;font-weight:600;line-height:1.28;color:${t.txt}">${rico(a.quando, t)}</span>
+        <span style="font-size:21px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${t.escuro ? '#9FB0D0' : '#8A93A6'}">${esc(a.ref)}</span></div>`).join('')}</div>`, 90, 90);
+  },
+  // Grupos com número gigante e ícone ({numero, rotulo, icone: pessoa|mesa|entidade, itens, especial[]}).
+  grupos(s, t) {
+    const ic = {
+      pessoa: `<svg viewBox="0 0 40 40" width="70" height="70"><circle cx="20" cy="13" r="7" fill="#fff"/><path d="M6 36c1-9 7-13 14-13s13 4 14 13z" fill="#fff"/></svg>`,
+      mesa: `<svg viewBox="0 0 40 40" width="70" height="70"><rect x="4" y="12" width="32" height="6" rx="2" fill="#fff"/><rect x="8" y="18" width="4" height="16" fill="#fff"/><rect x="28" y="18" width="4" height="16" fill="#fff"/><rect x="15" y="5" width="10" height="5" rx="1" fill="#fff"/></svg>`,
+      entidade: `<svg viewBox="0 0 40 40" width="70" height="70"><path d="M20 4l16 8H4z" fill="#fff"/><rect x="7" y="14" width="4" height="16" fill="#fff"/><rect x="15" y="14" width="4" height="16" fill="#fff"/><rect x="23" y="14" width="4" height="16" fill="#fff"/><rect x="31" y="14" width="4" height="16" fill="#fff"/><rect x="4" y="31" width="32" height="5" fill="#fff"/></svg>`,
+    };
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 110, 860)}
+      <div style="display:flex;flex-direction:column;gap:16px">${lista(s.itens).map(g => `<div style="display:grid;grid-template-columns:260px 1fr;background:${t.escuro ? 'rgba(255,255,255,.06)' : '#fff'};box-shadow:0 12px 26px rgba(10,30,80,.10)">
+        <div style="background:${COR.navy};display:flex;align-items:center;gap:12px;padding:16px 18px">${ic[g.icone] || ''}<div><div style="${TITULO};font-size:80px;line-height:.8;color:${COR.vermelho}">${esc(g.numero)}</div><div style="${TITULO};font-size:34px;line-height:1;color:#fff">${esc(g.rotulo)}</div></div></div>
+        <div style="padding:14px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px">${lista(g.itens).map(x => `<div data-corpo style="display:flex;gap:12px;align-items:baseline;font-size:${s.corpo || 32}px;font-weight:600;line-height:1.22;color:${t.txt}"><span style="flex:none;width:16px;height:16px;border-radius:50%;background:${lista(g.especial).includes(x) ? COR.vermelho : COR.azul}"></span>${rico(x, t)}</div>`).join('')}</div></div>`).join('')}</div>
+      ${s.legenda ? `<div style="display:flex;flex-wrap:wrap;gap:10px 30px;font-size:26px;font-weight:700;color:${t.txt}"><span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${COR.azul};margin-right:8px"></span>${esc(s.legenda[0])}</span><span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${COR.vermelho};margin-right:8px"></span>${esc(s.legenda[1])}</span></div>` : ''}`, 90, 90);
+  },
+  // Fluxo: perguntas em sequência; SIM → resposta à direita, NÃO desce ({pergunta, resposta, cor}).
+  fluxo(s, t) {
+    const its = lista(s.itens), borda = t.escuro ? '#fff' : COR.navy;
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 105, 860)}
+      <div style="display:flex;flex-direction:column">${its.map((f, i) => `<div style="display:grid;grid-template-columns:1fr 90px 250px;align-items:center">
+        <div data-corpo style="border:4px solid ${borda};border-radius:18px;padding:16px 20px;font-size:${s.corpo || 32}px;font-weight:600;line-height:1.25;color:${t.txt};background:${t.escuro ? 'rgba(255,255,255,.05)' : '#fff'}">${rico(f.pergunta, t)}</div>
+        <div style="text-align:center;font-size:18px;font-weight:800;letter-spacing:.08em;color:${t.kicker}">SIM<div style="${TITULO};font-size:40px;line-height:.7;color:${COR.vermelho}">→</div></div>
+        <div style="background:${f.cor === 'vermelho' ? COR.vermelho : COR.azul};border-radius:18px;padding:14px 16px;text-align:center;${TITULO};font-size:${f.resposta.length > 12 ? 34 : 50}px;line-height:1;color:#fff">${esc(f.resposta)}</div></div>
+        ${i < its.length - 1 ? `<div style="padding:4px 0 4px 34px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:800;letter-spacing:.08em;color:${t.escuro ? '#9FB0D0' : '#8A93A6'}"><span style="width:5px;height:24px;background:${t.escuro ? '#9FB0D0' : '#AEB7C8'}"></span>NÃO</div>` : ''}`).join('')}</div>`, 80, 80);
+  },
+  // Erro x acerto: pares [{errado, certo}] com ✕ vermelho e ✓ azul.
+  acerto(s, t) {
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 110, 860)}
+      <div style="display:flex;flex-direction:column;gap:18px">${lista(s.itens).map(p => `<div style="display:flex;flex-direction:column;gap:6px">
+        <div data-corpo style="display:flex;gap:16px;align-items:baseline;font-size:${s.corpo || 32}px;font-weight:500;line-height:1.25;color:${t.txt};opacity:.75"><span style="flex:none;color:${COR.vermelho};font-weight:900">✕</span><span style="text-decoration:line-through;text-decoration-color:${COR.vermelho};text-decoration-thickness:3px">${rico(p.errado, t)}</span></div>
+        <div data-corpo style="display:flex;gap:16px;align-items:baseline;font-size:${s.corpo || 32}px;font-weight:700;line-height:1.25;color:${t.txt}"><span style="flex:none;color:${t.escuro ? COR.azulClaro : COR.azul};font-weight:900">✓</span><span>${rico(p.certo, t)}</span></div></div>`).join(`<div style="height:2px;background:${t.linha}"></div>`)}</div>`, 100, 100);
   },
   texto(s, t) {
     const [pv, larg, lado] = palavraVertical(s, t);
