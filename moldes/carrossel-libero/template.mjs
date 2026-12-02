@@ -837,6 +837,26 @@ const CAPAS = {
       <div style="position:absolute;left:${(1080 - lado) / 2}px;top:${(1350 - lado) / 2 - 30}px;display:grid;grid-template-columns:repeat(3,${L}px);gap:${G}px;z-index:3">${lista(s.teclas).map(tecla).join('')}</div>
       <div style="position:absolute;left:0;right:0;bottom:118px;text-align:center;font-size:26px;font-weight:700;letter-spacing:.06em;color:${F.pe};opacity:.8;z-index:4">${PERFIL}</div>`;
   },
+  // Ruído (tela única): frases negativas repetidas ao fundo, apagadas, e no meio uma frase de esperança
+  // destacada noutra cor. Campos: ruido (lista de frases que se repetem), titulo (linhas da frase do meio),
+  // ref (referência, ex.: "Jesus · Marcos 5:36"), ts, tr (px das frases do fundo).
+  ruido(s, t, c) {
+    const R = lista(s.ruido), tr = s.tr || 74, linhas = Math.ceil(1350 / (tr * 1.04)) + 1;
+    const fundo = Array.from({ length: linhas }, (_, i) => {
+      const txt = Array.from({ length: 4 }, (_, k) => esc(R[(i + k) % R.length])).join(' · ');
+      return `<div style="white-space:nowrap;margin-left:${-(i * 137) % 400}px">${txt} · ${txt}</div>`;
+    }).join('');
+    const L = lista(s.titulo);
+    return `<div style="position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 50%,#1d2c4f 0%,${COR.navyFundo} 75%);z-index:0"></div>
+      <div style="position:absolute;inset:-20px;${TITULO};font-size:${tr}px;line-height:1.04;color:rgba(228,232,240,.13);overflow:hidden;z-index:1">${fundo}</div>
+      <div style="position:absolute;inset:0;background:radial-gradient(48% 30% at 50% 50%,rgba(18,26,39,.92) 0%,rgba(18,26,39,.6) 60%,rgba(18,26,39,0) 100%);z-index:2"></div>
+      <div data-area style="position:absolute;left:110px;right:110px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;z-index:3">
+        <h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || 120}px;line-height:1;color:#fff">${L.map(l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="color:${COR.azulClaro}">$1</span>`)).join('<br>')}</h1>
+        ${s.ref ? `<div style="background:${COR.azul};color:#fff;font-size:32px;font-weight:800;letter-spacing:.08em;padding:14px 28px;border-radius:6px">${esc(s.ref)}</div>` : ''}
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:26px;font-weight:700;letter-spacing:.06em;color:#fff;opacity:.85;z-index:4">${PERFIL}</div>
+      <div style="position:absolute;inset:0;background-image:url(../assets/grao.png);background-size:400px;opacity:.3;mix-blend-mode:overlay;z-index:5;pointer-events:none"></div>`;
+  },
   suave(s, t, c) {
     const v = s.variante || 'off', L = lista(s.titulo), R = COR.vermelho;
     const tit = (cor, dest, px, extra = '') => `<h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || px}px;line-height:.98;color:${cor};${extra}">${L.map(l => esc(l).replace(/\[\[(.+?)\]\]/g, dest)).join('<br>')}</h1>`;

@@ -141,7 +141,7 @@ def treino(p):
         'Salva pra treinar de novo depois.', '#oab #segundafase #direitoconstitucional #qualeapeca #examedeordem'] if x)
 ESP = {'carrossel-explicativo': explicativo, 'carrossel-infinito': infinito, 'cg-macete': macete, 'cg-plantao': plantao,
        'estrutura-de-pecas': estrutura, 'treino-de-pecas': treino}
-MAO = {'iphones-do-senado', 'ultimo-dia-repescagem-oab48', 'quanto-ganha-deputado-federal', 'etica-temas-1fase', 'teclas-oab-treino', 'teclas-oab-sorte', 'teclas-oab-vermelhinha'}
+MAO = {'iphones-do-senado', 'ultimo-dia-repescagem-oab48', 'quanto-ganha-deputado-federal', 'etica-temas-1fase', 'teclas-oab-treino', 'teclas-oab-sorte', 'teclas-oab-vermelhinha', 'nao-temas-cre-somente'}
 MOLDES = list(ESP) + ['carrossel-libero', 'post-libero', 'carrossel-nativo', 'concurso-libero', 'concurso-nativo', 'concursocomlibero',
   'carrossel-etica', 'carrossel-eduarda-pop', 'carrossel-eduarda-diva', 'carrossel-eduarda', 'post-eduarda', 'argumenta-libero',
   'cartorio-pauta', 'cartorio-amigo-carrossel', 'cartorio-amigo-post', 'cartorio-carrossel', 'cartorio-post', 'renato-carrossel']
