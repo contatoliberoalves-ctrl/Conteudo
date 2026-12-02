@@ -20,7 +20,7 @@ const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
 const URL_WA = 'https://wa.me/5587999750430?text=Ol%C3%A1!%20Quero%20encomendar%20panetones%20de%20Natal';
 const RECHEIOS = ['Chocolate Nobre', 'Ninho', 'Nutella', 'Ovomaltine', 'Ninho com Nutella', 'Ferrero Rocher'];
 const EMB = 'Valor inclui a embalagem de alto padrão';
-const BRINDE = ['Compre um panetone e ganhe um', 'Mini Jesus'];
+const BRINDE = ['Compre um panetone de 700 g e ganhe um', 'Mini Jesus'];
 const DESC = '10% de desconto a partir de 10 unidades';
 const BREVE = 'Em breve, tortas e outras delícias de Natal. Este é o nosso cardápio de panetones.';
 const CARTA = ['Este é o nosso cardápio de panetones para o Natal: massa macia, recheio generoso e uma embalagem de alto padrão, pronta para presentear.', 'Escolha o seu, ou os de quem você ama.'];
