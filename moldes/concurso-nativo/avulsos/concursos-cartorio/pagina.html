@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Carrossel nativo do @concursocomlibero: "o que você precisa saber sobre os concursos de cartório".
+     Estilo pedido pelo autor (nov/2026): texto de máquina de escrever em caixas chapadas, só nas cores do
+     teste dele (ver CORES), título numa caixa e, com um respiro, o texto noutra. Nada sobre o rosto. -->
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#777;font-family:'Courier Prime',monospace}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px}
+.fundo{position:absolute;inset:-40px;background-size:cover;background-position:center}
+.veu{position:absolute;inset:0;background:rgba(10,10,20,.18)}
+.bloco{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:44px;padding:0 90px}
+.cx{text-align:center;padding:26px 40px;letter-spacing:.01em}
+.tit{font-size:60px;line-height:1.15;font-weight:400}
+.txt{font-size:42px;line-height:1.38;font-weight:400;max-width:900px}
+.capa{font-size:48px;white-space:nowrap;padding:18px 30px}
+.txt b{font-weight:700}
+.handle{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:26px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+</style></head><body>
+<div id="raiz"></div>
+<script>
+// Cores do teste do autor: [fundo, texto]
+const C={t01:['#1B1F5E','#DCD6F7'],t02:['#000','#fff'],t03:['#F3F0EA','#9C8655'],t04:['#fff','#111'],t06:['#1B3F9E','#DCE8FF'],
+ t07:['#2D4F23','#E8EDD8'],t08:['#E3EDDF','#2D4F23'],t08b:['#E4E2F6','#1B1F5E'],t10:['#1F5257','#A8F0E8']};
+// Fundos: a selfie do autor desfocada, mudando enquadramento e lado de um slide para outro.
+const F={a:{src:'fotos/selfie.jpg',pos:'center 35%',flip:false},b:{src:'fotos/selfie.jpg',pos:'left 80%',flip:true},c:{src:'fotos/selfie.jpg',pos:'right 15%',flip:false},d:{src:'fotos/selfie.jpg',pos:'center 90%',flip:true}};
+const S=[
+ {f:'a',ct:'t04',cx:'t08b',t:'Calma, eu explico',x:'Cartório é serviço público, mas prestado em <b>caráter privado</b>, por delegação do Poder Público (art. 236 da Constituição). O titular é um delegatário, não um servidor comum.'},
+ {f:'b',ct:'t02',cx:'t04',t:'Como se entra?',x:'Só por <b>concurso público de provas e títulos</b>, feito pelo Tribunal de Justiça de cada estado (art. 236, § 3º). Nenhuma serventia pode ficar vaga por mais de seis meses sem concurso.'},
+ {f:'c',ct:'t01',cx:'t08b',t:'Antes de tudo: o ENAC',x:'O Exame Nacional dos Cartórios é <b>requisito obrigatório</b> para se inscrever nos concursos de cartório. Ele não dá vaga: só habilita, e a aprovação vale por 6 anos.'},
+ {f:'d',ct:'t06',cx:'t04',t:'Quem pode prestar?',x:'Bacharel em Direito. E também quem tem <b>10 anos de exercício</b> em serviço notarial ou de registro, mesmo sem o diploma (art. 15, § 2º, da Lei 8.935/94).'},
+ {f:'a',ct:'t07',cx:'t08',t:'Provimento ou remoção?',x:'Dois terços das vagas são de <b>provimento</b>, para quem quer entrar. Um terço é de <b>remoção</b>, só para quem já é titular há mais de dois anos (arts. 16 e 17 da Lei 8.935/94).'},
+ {f:'b',ct:'t03',cx:'t02',t:'Como é o concurso?',x:'Depois do ENAC, cada TJ abre o seu. Entre as etapas estão a <b>prova escrita e prática</b>, a <b>prova oral</b> e a <b>avaliação de títulos</b>, nas regras da Resolução 81/2009 do CNJ.'},
+ {f:'c',ct:'t10',cx:'t04',t:'E a renda?',x:'O titular não recebe salário do Estado. A receita vem dos <b>emolumentos</b>, fixados em lei estadual, e com ela ele paga equipe, aluguel, sistemas e todas as despesas do cartório.'},
+ {f:'d',ct:'t02',cx:'t06',t:'Você vai prestar o concurso de cartório?',x:'Quer mais conteúdos sobre o tema?<br>Comenta aqui abaixo.'},
+];
+const raiz=document.getElementById('raiz');
+const cx=(k,cls,html)=>`<div class="cx ${cls}" style="background:${C[k][0]};color:${C[k][1]}">${html}</div>`;
+// capa: a foto do autor, como ele mandou, recortada em 4:5
+{const d=document.createElement('div');d.className='s';d.innerHTML=`<div style="position:absolute;inset:0;background:url(fotos/selfie.jpg) center 22%/cover"></div><div class="bloco" style="top:120px;gap:0;padding:0 40px">${cx('t04','tit capa','O que você precisa saber')}${cx('t01','tit capa','sobre os concursos de cartório')}</div>`;raiz.appendChild(d)}
+S.forEach(s=>{const f=F[s.f];const d=document.createElement('div');d.className='s';
+ d.innerHTML=`<div class="fundo" style="background-image:url(${f.src});background-position:${f.pos};filter:blur(18px) saturate(1.05);${f.flip?'transform:scaleX(-1)':''}"></div><div class="veu"></div>
+ <div class="bloco" style="${f.y?`top:${f.y}px`:'top:0;bottom:0;justify-content:center'}">${cx(s.ct,'tit',s.t)}${cx(s.cx,'txt',s.x)}</div>
+ <div class="handle">@concursocomlibero</div>`;raiz.appendChild(d)});
+document.body.dataset.pronto='1';
+</script></body></html>
