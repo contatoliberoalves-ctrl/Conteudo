@@ -28,6 +28,8 @@ Conteúdo do @constitucionalgabaritado usado como fonte dos posts. **Os arquivos
 
 **Plano de posts a partir de tudo isso:** `materiais/ideias-de-conteudo-constitucional.md`.
 
+**@concursocomlibero:** `materiais/ideias-concursocomlibero.md`, a partir do "Raio-X dos perfis de concursos públicos" (docx, 3/12/2026: o que engaja nos perfis de concurso, ganchos, memes e semana modelo).
+
 ## Meu Constitucional Diário — temas (dias 01–40)
 - Dia 01 — Eficácia das Normas Constitucionais
 - Dia 02 — Neoconstitucionalismo
