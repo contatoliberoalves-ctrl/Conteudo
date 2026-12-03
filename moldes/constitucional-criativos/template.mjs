@@ -191,6 +191,39 @@ const LAYOUTS = {
   },
 };
 
+// Post de dados/informação da OAB (o que caiu, o que mais cai, ranking de peças), no mesmo fundo do "resultado":
+// kicker, titulo (linhas; [[faixa verde]], {{verde-claro}}), ts, e um dos blocos (ou os dois):
+//   barras: [{rotulo, valor, texto, nota, destaque}] barras horizontais proporcionais ao maior valor
+//   itens: ["**Rótulo:** texto", …] cartões numerados (numeros: false tira os números), ti (px do texto)
+// rodape: nota pequena (fonte, recorte); carimbo/carimboPos/tc como no "resultado".
+LAYOUTS.dados = (p, c, H, story) => {
+  const faixa = l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="background:${COR.verde};color:#fff;padding:0 18px;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</span>`)
+    .replace(/\{\{(.+?)\}\}/g, `<span style="color:${COR.claro}">$1</span>`);
+  const anel = (css, d, b) => `<div style="position:absolute;${css};width:${d}px;height:${d}px;border:${b}px solid ${COR.verde};border-radius:50%;opacity:.55;z-index:1"></div>`;
+  const barras = lista(p.barras), max = Math.max(...barras.map(b => b.valor), 1);
+  const blocoBarras = barras.length ? `<div style="display:flex;flex-direction:column;gap:${p.gb ?? 14}px;margin-top:14px">${barras.map(b => `
+      <div style="display:grid;grid-template-columns:${p.lr || 300}px 1fr;align-items:center;gap:20px">
+        <div style="${TEXTO};font-size:${p.tr || 30}px;font-weight:700;line-height:1.05;color:${b.destaque ? COR.claro : '#fff'};text-align:right">${rico(b.rotulo, COR.claro)}${b.nota ? `<div style="font-size:19px;font-weight:500;color:rgba(236,237,227,.7);margin-top:4px">${esc(b.nota)}</div>` : ''}</div>
+        <div style="display:flex;align-items:center;gap:16px"><div style="height:${p.ab || 56}px;width:${Math.max(4, Math.round(b.valor / max * 100))}%;max-width:calc(100% - 110px);background:${b.destaque ? COR.claro : COR.verde};box-shadow:0 10px 24px rgba(0,0,0,.25)"></div>
+          <span style="${TITULO};font-size:${p.tv || 60}px;line-height:1;color:${b.destaque ? COR.claro : '#fff'};white-space:nowrap">${esc(b.texto ?? b.valor)}</span></div></div>`).join('')}</div>` : '';
+  const itens = lista(p.itens);
+  const blocoItens = itens.length ? `<div style="display:flex;flex-direction:column;gap:${p.gi ?? 14}px;margin-top:14px">${itens.map((it, i) => `
+      <div style="display:flex;align-items:center;gap:24px;background:#fff;border-left:14px solid ${COR.verde};padding:${p.pi || '20px 28px'};box-shadow:0 18px 36px rgba(0,0,0,.3)">
+        ${p.numeros === false ? '' : `<span style="flex:none;${TITULO};font-size:${p.tn || 64}px;line-height:.9;color:${COR.verde};min-width:44px">${String(i + 1).padStart(2, '0')}</span>`}
+        <span style="${TEXTO};font-size:${p.ti || 30}px;font-weight:500;line-height:1.22;color:${COR.base}">${rico(it, COR.verde)}</span></div>`).join('')}</div>` : '';
+  return `<div style="position:absolute;inset:0;background:${ESCURO}"></div>
+    <div style="position:absolute;inset:0;background:${GRADE};z-index:0"></div>
+    ${anel('right:-230px;top:-230px', 460, 70)}${anel(`left:-300px;top:${story ? 1400 : 1040}px`, 420, 60)}
+    <div data-area style="position:absolute;left:80px;right:80px;top:${story ? 290 : 80}px;bottom:${story ? 330 : 110}px;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:4">
+      ${p.kicker ? `<div style="${TEXTO};font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${COR.claro}">${esc(p.kicker)}</div>` : ''}
+      <h1 style="margin:0 0 10px;${TITULO};font-size:${p.ts || 130}px;line-height:${p.lh || 1.12};color:#fff">${lista(p.titulo).map(faixa).join('<br>')}</h1>
+      ${blocoBarras}${blocoItens}
+      ${p.rodape ? `<div style="${TEXTO};font-size:22px;font-weight:500;line-height:1.35;color:rgba(236,237,227,.72);margin-top:8px">${rico(p.rodape, COR.claro)}</div>` : ''}
+    </div>
+    ${p.carimbo ? `<div style="position:absolute;right:${(p.carimboPos || [70, 300])[0]}px;top:${(p.carimboPos || [70, 300])[1]}px;transform:rotate(-12deg);border:8px solid ${COR.claro};outline:3px solid ${COR.claro};outline-offset:7px;padding:10px 24px 6px;${TITULO};font-size:${p.tc || 64}px;line-height:.95;color:${COR.claro};text-align:center;background:rgba(21,48,31,.55);z-index:5">${lista(p.carimbo).map(esc).join('<br>')}</div>` : ''}
+    ${arroba('rgba(221,235,168,.85)', story ? 230 : 44)}${textura(.4)}`;
+};
+
 // Dúvida de aluno: a pergunta num balão de mensagem, o professor recortado num lado e, no outro, o selo da
 // resposta (NÃO, SIM, CALMA…) gigante com a explicação. Campos: pergunta, selo, resposta, foto (recorte PNG),
 // lado ("esquerda" | "direita", onde fica a foto), fundo ("escuro" | "verde" | "gelo" | "medio"), tp (px da pergunta).
