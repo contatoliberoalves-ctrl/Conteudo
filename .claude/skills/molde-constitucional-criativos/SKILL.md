@@ -1,6 +1,6 @@
 ---
 name: molde-constitucional-criativos
-description: Gera criativos de anúncio/divulgação (tela única) do @constitucionalgabaritado em feed 1080×1350 e stories 1080×1920, nas cores do perfil (verde, base escura, Bebas Neue + Poppins), com foto do autor: manchete, etiquetas de story nativo, nota do iPhone, tweet, oferta com preço e lista de benefícios. Use quando pedirem criativo, anúncio, ad ou story de divulgação de curso/reforço/produto do Constitucional Gabaritado.
+description: Gera criativos de anúncio/divulgação (tela única) do @constitucionalgabaritado em feed 1080×1350 e stories 1080×1920, nas cores do perfil (verde, base escura, Bebas Neue + Poppins), com foto do autor: manchete, etiquetas de story nativo, nota do iPhone, tweet, oferta com preço e lista de benefícios. Use quando pedirem criativo, anúncio, ad ou story de divulgação de curso/reforço/produto do Constitucional Gabaritado, ou um post de tela única sobre a OAB em si (datas, resultado, gabarito, prazos de recurso, dicas de prova).
 ---
 
 # Molde: Constitucional Criativos (@constitucionalgabaritado)
@@ -14,6 +14,9 @@ Pasta: `moldes/constitucional-criativos/`. O visual está em `template.mjs`; par
 3. Crie o item de feed e o de stories (`"de": "<id-feed>"`, `"formato": "story"`).
 4. Gere: `cd moldes/constitucional-criativos && CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs <id>` (precisa terminar com ✓) e confira os PNGs (rosto livre do texto; nos stories, nada importante nas faixas de cima e de baixo).
 5. Atualize a galeria (seção "Galeria" do `CLAUDE.md`, mesmo link) e faça commit.
+
+## Posts sobre a OAB (datas, resultados, dicas)
+Avisos do Exame de Ordem em tela única ("hoje é dia de resultado definitivo", "saiu o gabarito", "último dia de recurso") usam o layout `resultado`: `kicker` com exame, fase e data, título com `[[faixa verde]]`, carimbo curto que não repita o título e o cartão `aviso` com onde conferir. Confira a data no cronograma oficial da FGV (oab.fgv.br) ou em fonte que o cite antes de afirmar; se a divulgação for só prevista, diga "previsto" na legenda. Exemplo: `hoje-resultado-definitivo-feed`.
 
 ## Divulgação da plataforma (antigo molde "Plataforma (divulgação)")
 Carrosséis e cards que divulgam a plataforma Constitucional com Líbero (Reforço) com prints dela ficam em `moldes/constitucional-criativos/plataforma/` (leia o `README.md` de lá) e aparecem na galeria dentro de Constitucional Criativos.
