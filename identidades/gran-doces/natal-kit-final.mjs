@@ -1,6 +1,6 @@
 // Kit final de Natal da Gran Dooces (escolhido em 03/12/2026): só as peças aprovadas, em folhas A4 no tamanho real
 // e um resumo em PDF para apresentar.
-//   Selos vermelho e verde 7 × 7 cm (brownie e panetone) · Torta bordô 10 cm (GD, Gran Dooces e @) e sabor creme/bordô
+//   Selos vermelho e verde 7 × 7 cm (brownie e panetone) · Torta bordô 9 cm (GD, Gran Dooces e @) e sabor creme/bordô
 //   Sacola horizontal 12 × 9 cm (creme e bordô) · Lacre bordô · Tag de cordão creme com letras bordô
 //   Biscoitos de Brownie 10 × 7 cm (selo bordô)
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-kit-final.mjs
@@ -60,7 +60,7 @@ const biscoito = (w, h) => `<div style="width:${w}mm;height:${h}mm;border-radius
   <div class="f" style="font-style:italic;font-weight:500;font-size:${h * .12}mm;line-height:1;color:${B.branco}">Biscoitos de Brownie</div></div>`;
 
 const P = {
-  seloV: () => r.selo(70, V, O, K), seloG: () => r.selo(70, G, O, K), torta: () => torta(100), sabor: () => saborBege(70, 25),
+  seloV: () => r.selo(70, V, O, K), seloG: () => r.selo(70, G, O, K), torta: () => torta(90), sabor: () => saborBege(70, 25),
   sacolaC: () => sacola(120, 90, true), sacolaB: () => sacola(120, 90, false), lacre: () => bordo.lacre(120, 25), tag: () => tag(55, 85), biscoito: () => biscoito(100, 70),
 };
 const rep = (k, f) => Array.from({ length: k }, f);
@@ -69,7 +69,7 @@ const rep = (k, f) => Array.from({ length: k }, f);
 const FOLHAS = [
   ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm · brownie e panetone', [rep(3, P.seloV), rep(3, P.seloV)]],
   ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm · brownie e panetone', [rep(3, P.seloG), rep(3, P.seloG)]],
-  ['03-torta-10cm-e-sabor', 'Torta 10 cm (tampa da caixa de acrílico) e sabor 7 × 2,5 cm', [rep(2, P.torta), rep(9, P.sabor)]],
+  ['03-torta-10cm-e-sabor', 'Torta 9 cm (tampa da caixa de acrílico) e sabor 7 × 2,5 cm', [rep(2, P.torta), rep(9, P.sabor)]],
   ['04-sacola-bege-e-tags', 'Sacola bege 12 × 9 cm e tag de cordão 5,5 × 8,5 cm', [rep(3, P.sacolaC), rep(3, P.tag)]],
   ['05-sacola-bordo-e-tags', 'Sacola bordô 12 × 9 cm e tag de cordão 5,5 × 8,5 cm', [rep(3, P.sacolaB), rep(3, P.tag)]],
   ['06-lacre-bordo-e-tags', 'Lacre bordô 12 × 2,5 cm e tag de cordão 5,5 × 8,5 cm', [rep(9, P.lacre), rep(3, P.tag)]],
@@ -97,8 +97,8 @@ const RESUMO = [
   pagina('Brownie', 'e panetone', 'Os dois selos da linha do brownie, agora em 7 × 7 cm. Servem para a embalagem do brownie e para a caixa do panetone. O Biscoitos de Brownie segue o mesmo selo, em bordô e retangular.', [
     item(P.seloV(), 'A', 'Selo vermelho', '7 × 7 cm · folha 01', .92), item(P.seloG(), 'B', 'Selo verde', '7 × 7 cm · folha 02', .92),
     `<div style="grid-column:1/-1">${item(P.biscoito(), 'C', 'Biscoitos de Brownie', '10 × 7 cm · folha 07', 1)}</div>`]),
-  pagina('Torta', 'caixa de acrílico', 'O mesmo símbolo bordô da torta, maior (10 cm), só com o GD, o nome Gran Dooces e o @. A etiqueta de sabor vai na lateral, em bege com letras bordô, para escrever à mão.', [
-    `<div style="grid-column:1/-1">${item(P.torta(), 'A', 'Torta bordô', '10 cm · folha 03', 1)}</div>`,
+  pagina('Torta', 'caixa de acrílico', 'O mesmo símbolo bordô da torta, em 9 cm (6 por folha A4), só com o GD, o nome Gran Dooces e o @. A etiqueta de sabor vai na lateral, em bege com letras bordô, para escrever à mão.', [
+    `<div style="grid-column:1/-1">${item(P.torta(), 'A', 'Torta bordô', '9 cm · folha 03', 1)}</div>`,
     `<div style="grid-column:1/-1">${item(P.sabor(), 'B', 'Sabor bege', '7 × 2,5 cm · folha 03', 1.2)}</div>`]),
   pagina('Sacola', 'e acabamentos', 'Etiqueta da sacola na horizontal, em bege com letras bordô e em bordô com dourado. Para fechar a sacola ou a caixa, o lacre bordô; no cordão, a tag bege com letras bordô (fure com furador de 6 mm).', [
     item(P.sacolaC(), 'A', 'Sacola bege', '12 × 9 cm · folha 04', .62), item(P.sacolaB(), 'B', 'Sacola bordô', '12 × 9 cm · folha 05', .62),
@@ -120,7 +120,7 @@ const colmeia = d => { const p = d + GAP, dy = Math.sqrt(p * p - (p / 2) ** 2), 
 const IMPRESSAO = [
   ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm', P.seloV, colmeia(70)],
   ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm', P.seloG, colmeia(70)],
-  ['03-torta-10cm', 'Torta bordô 10 cm', P.torta, grade(100, 100)],
+  ['03-torta-9cm', 'Torta bordô 9 cm', P.torta, grade(90, 90)],
   ['04-sabor-torta', 'Sabor bege 7 × 2,5 cm', P.sabor, grade(70, 25)],
   ['05-sacola-bege', 'Sacola bege 12 × 9 cm', P.sacolaC, grade(120, 90, true), true],
   ['06-sacola-bordo', 'Sacola bordô 12 × 9 cm', P.sacolaB, grade(120, 90, true), true],
