@@ -605,6 +605,33 @@ const CAPAS = {
       <div style="position:absolute;left:90px;bottom:60px;background:${COR.navyFundo};color:#fff;font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>
       <div style="position:absolute;right:90px;bottom:68px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:6">Arraste →</div>`;
   },
+  // Formulário: janela de navegador com um formulário (Ouvidoria, protocolo, inscrição), campos preenchidos, botão
+  // "Enviar" com o cursor e carimbo vermelho de prazo. Para pedidos, reclamações, requerimentos online. Campos: pre,
+  // titulo ([[caixa]] vermelha), ts, url, janela (título do formulário), campos ([{rotulo, valor}]), botao, carimbo
+  // (linhas), carimboY, formY.
+  formulario(s, t) {
+    const R = COR.vermelho, y = s.formY || 560;
+    const campos = lista(s.campos).map(c => `<div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6B7590">${esc(c.rotulo)}</span>
+        <span style="border:3px solid #CDD3DF;border-radius:10px;padding:10px 18px;font-size:30px;font-weight:700;color:${COR.navy};display:flex;justify-content:space-between;align-items:center">${rico(c.valor, TEMAS.light)}<span style="color:#9AA3B5;font-size:22px">▾</span></span></div>`).join('');
+    const cursor = `<svg viewBox="0 0 24 24" width="70" style="position:absolute;right:-30px;bottom:-44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="${COR.navy}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    return `<div style="position:absolute;inset:0;background:radial-gradient(100% 70% at 85% 0%,#2B6BF0 0%,${COR.azul} 42%,${COR.azulFundo} 100%);z-index:0"></div>
+      <div data-anel style="position:absolute;right:-250px;top:${y - 120}px;width:500px;height:500px;border:78px solid ${R};border-radius:50%;box-sizing:border-box;z-index:1"></div>
+      <div style="position:absolute;left:90px;right:90px;top:92px;display:flex;flex-direction:column;align-items:flex-start;gap:22px;z-index:4">
+        ${s.pre ? `<div style="background:#fff;color:${COR.azul};font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;border-radius:999px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || 150}px;line-height:1.02;color:#fff">${lista(s.titulo).map(l => rico(l, { ...t, caixa: R })).join('<br>')}</h1></div>
+      <div data-objeto style="position:absolute;left:80px;width:880px;top:${y}px;transform:rotate(-2deg);background:#fff;border-radius:18px;box-shadow:0 40px 80px rgba(8,16,40,.5);z-index:3">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 22px;background:#EEF1F6;border-radius:18px 18px 0 0;border-bottom:2px solid #DDE2EA">
+          <span style="width:16px;height:16px;border-radius:50%;background:${R}"></span><span style="width:16px;height:16px;border-radius:50%;background:#FFD52E"></span><span style="width:16px;height:16px;border-radius:50%;background:#2BC56B"></span>
+          <span style="flex:1;margin-left:14px;background:#fff;border-radius:999px;padding:6px 20px;font-size:21px;font-weight:600;color:#6B7590">🔒 ${esc(s.url || '')}</span></div>
+        <div style="padding:26px 40px 34px;display:flex;flex-direction:column;gap:16px">
+          <div style="${TITULO};font-size:52px;line-height:.95;color:${COR.navy};border-bottom:5px solid ${COR.navy};padding-bottom:12px">${esc(s.janela || 'Formulário')}</div>
+          ${campos}
+          <div style="align-self:flex-end;position:relative;margin-top:6px;background:${COR.azul};color:#fff;${TITULO};font-size:40px;line-height:1;padding:14px 44px 10px;border-radius:10px">${esc(s.botao || 'Enviar')}${cursor}</div></div></div>
+      ${s.carimbo ? `<div data-objeto style="position:absolute;left:${s.carimboX ?? 600}px;top:${y + (s.carimboY ?? -70)}px;transform:rotate(9deg);border:9px solid ${R};outline:4px solid ${R};outline-offset:7px;border-radius:14px;padding:8px 24px 0;${TITULO};font-size:${s.tc || 70}px;line-height:1;text-align:center;color:${R};background:rgba(255,255,255,.92);box-shadow:0 20px 40px rgba(8,16,40,.35);z-index:5">${lista(s.carimbo).map(esc).join('<br>')}</div>` : ''}
+      <div style="position:absolute;left:90px;bottom:60px;background:${COR.navyFundo};color:#fff;font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>
+      <div style="position:absolute;right:90px;bottom:68px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:6">Arraste →</div>`;
+  },
   // Material: as páginas do PDF em leque (a capa na frente), selo vermelho "Grátis" e a caixa de comentário do
   // Insta com a hashtag para receber. Para divulgar material gratuito/PDF. Campos: pre (pílula), titulo
   // ([[caixa]] vermelha), ts, paginas (imagens em imagens/, a 1ª é a capa da frente), selo (linhas), comentario
