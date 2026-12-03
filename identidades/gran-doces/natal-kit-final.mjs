@@ -105,19 +105,47 @@ const RESUMO = [
     item(P.lacre(), 'C', 'Lacre bordô', '12 × 2,5 cm · folha 06', .62), item(P.tag(), 'D', 'Tag de cordão bege', '5,5 × 8,5 cm · folhas 04 a 07', .8)]),
 ];
 
+// ---------- Impressão: 1 arte por folha A4, o máximo de cópias (peças giradas quando cabe mais) ----------
+const GAP = 4, MW = 194, MH = 281; // área útil com margem de 8 mm
+// grade simples (cols × rows) ou colmeia para círculos (linhas alternadas deslocadas)
+const grade = (w, h, girar = false) => { const [W, H] = girar ? [h, w] : [w, h];
+  const cols = Math.floor((MW + GAP) / (W + GAP)), rows = Math.floor((MH + GAP) / (H + GAP)), pos = [];
+  const ox = (MW - (cols * W + (cols - 1) * GAP)) / 2, oy = (MH - (rows * H + (rows - 1) * GAP)) / 2;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) pos.push([ox + i * (W + GAP), oy + j * (H + GAP)]);
+  return { W, H, pos }; };
+const colmeia = d => { const p = d + GAP, dy = Math.sqrt(p * p - (p / 2) ** 2), cols = Math.floor((MW - p / 2 + GAP) / p), rows = Math.floor((MH - d) / dy) + 1, pos = [];
+  const ox = (MW - (cols * p - GAP + p / 2)) / 2, oy = (MH - ((rows - 1) * dy + d)) / 2;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) pos.push([ox + i * p + (j % 2) * p / 2, oy + j * dy]);
+  return { W: d, H: d, pos }; };
+const IMPRESSAO = [
+  ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm', P.seloV, colmeia(70)],
+  ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm', P.seloG, colmeia(70)],
+  ['03-torta-10cm', 'Torta bordô 10 cm', P.torta, grade(100, 100)],
+  ['04-sabor-torta', 'Sabor bege 7 × 2,5 cm', P.sabor, grade(70, 25)],
+  ['05-sacola-bege', 'Sacola bege 12 × 9 cm', P.sacolaC, grade(120, 90, true), true],
+  ['06-sacola-bordo', 'Sacola bordô 12 × 9 cm', P.sacolaB, grade(120, 90, true), true],
+  ['07-lacre-bordo', 'Lacre bordô 12 × 2,5 cm', P.lacre, grade(120, 25, true), true],
+  ['08-tag-cordao', 'Tag de cordão 5,5 × 8,5 cm', P.tag, grade(55, 85)],
+  ['09-biscoitos-de-brownie', 'Biscoitos de Brownie 10 × 7 cm', P.biscoito, grade(100, 70, true), true],
+];
+const folhaImp = ([, titulo, f, { W, H, pos }, girar]) => `<section style="width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always">
+  ${pos.map(([x, y]) => `<div style="position:absolute;left:${8 + x}mm;top:${8 + y}mm;width:${W}mm;height:${H}mm">${girar
+    ? `<div style="position:absolute;left:50%;top:50%;width:${H}mm;height:${W}mm;transform:translate(-50%,-50%) rotate(90deg)">${f()}</div>` : f()}</div>`).join('')}
+  <div style="position:absolute;left:8mm;right:8mm;bottom:2.5mm;display:flex;justify-content:space-between;font-size:2.4mm;font-weight:700;color:#9a8a78"><span>Gran Dooces · Natal 2026 · ${titulo} · ${pos.length} por folha</span><span>imprimir em 100% (tamanho real)</span></div></section>`;
+
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
 const browser = await chromium.launch(launch);
-for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-Final-Folhas-A4', FOLHAS.map(folha), 'folhas']]) {
+for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-Final-Folhas-A4', FOLHAS.map(folha), 'folhas'], ['Kit-Final-Impressao-1-arte-por-folha', IMPRESSAO.map(folhaImp), 'impressao']]) {
   const arq = path.join(BUILD, nome + '.html');
   fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}<style>section:last-child{page-break-after:auto}</style></head><body>${secs.join('')}</body></html>`);
-  const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: png === 'folhas' ? 300 / 96 : 1.5 });
+  const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: png === 'resumo' ? 1.5 : 300 / 96 });
   await page.goto('file://' + arq); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(600);
   await page.pdf({ path: path.join(OUT, `Gran-Dooces-Natal-${nome}.pdf`), width: '210mm', height: '297mm', printBackground: true });
   const dir = path.join(OUT, png); fs.mkdirSync(dir, { recursive: true });
   const els = await page.$$('section');
-  for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(dir, png === 'folhas' ? FOLHAS[i][0] + '.png' : String(i + 1).padStart(2, '0') + '.png') });
+  for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(dir, png === 'folhas' ? FOLHAS[i][0] + '.png' : png === 'impressao' ? IMPRESSAO[i][0] + '.png' : String(i + 1).padStart(2, '0') + '.png') });
   // confere se alguma coluna passou da folha
   const fora = await page.evaluate(() => [...document.querySelectorAll('section')].map((s, i) => { const b = s.getBoundingClientRect(); return [...s.querySelectorAll('section>div>div')].some(c => c.getBoundingClientRect().bottom > b.bottom - 40 || c.getBoundingClientRect().right > b.right - 25) ? i + 1 : 0; }).filter(Boolean));
   if (fora.length) console.log('⚠ passou da margem:', nome, fora);
