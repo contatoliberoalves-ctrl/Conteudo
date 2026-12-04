@@ -17,12 +17,12 @@ const F = n => `url(file://${path.join(root, 'fotos-natal', 'cardapio', n + '.jp
 // ---------- conteúdo ----------
 const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
 const URL_WA = 'https://wa.me/5587999750430?text=Ol%C3%A1!%20Quero%20encomendar%20panetones%20de%20Natal';
-const RECHEIOS = 'Chocolate Nobre, Ninho, Nutella, Ovomaltine, Ninho com Nutella ou Ferrero Rocher';
+const RECHEIOS = 'Chocolate Nobre, Ninho, Kinder ou Ninho com Nutella';
 const PROD = {
-  choco: { nome: 'Chocotone Recheado', peso: '700 g', desc: `Cobertura de chocolate. Recheio à escolha: ${RECHEIOS}.`, vm: 'Cobertura de chocolate. Escolha o recheio:', lista: 1, preco: 'R$ 119,99', frase: 'Recheio até a última fatia.' },
-  dubai: { nome: 'Panetone Dubai', peso: '700 g', desc: 'Cobertura de chocolate com grãos de pistache e recheio de pistache.', preco: 'R$ 129,99', frase: 'Chocolate e pistache na mesma fatia.' },
-  pist: { nome: 'Panetone de Pistache', peso: '700 g', desc: 'Cobertura de pistache com grãos de pistache e recheio de pistache.', preco: 'R$ 139,99', frase: 'Para quem ama pistache.' },
-  mini: { nome: 'Mini Panetone', peso: '200 g', desc: 'Os mesmos seis recheios do Chocotone, em tamanho individual.', vm: 'Tamanho individual, com os mesmos recheios:', lista: 1, preco: 'R$ 29,99', preco2: 'Pistache R$ 39,99', frase: 'Um presente para cada pessoa.' },
+  choco: { nome: 'Chocotone Recheado', peso: '650 g', desc: `Cobertura de chocolate. Recheio à escolha: ${RECHEIOS}.`, vm: 'Cobertura de chocolate. Escolha o recheio:', lista: 1, preco: 'Chocolate Nobre R$ 119,99', preco2: 'Ninho, Kinder ou Ninho com Nutella R$ 129,99', frase: 'Recheio até a última fatia.' },
+  dubai: { nome: 'Panetone Dubai', peso: '650 g', desc: 'Cobertura de chocolate com grãos de pistache e recheio de pistache.', preco: 'R$ 129,99', frase: 'Chocolate e pistache na mesma fatia.' },
+  pist: { nome: 'Panetone de Pistache', peso: '650 g', desc: 'Cobertura de pistache com grãos de pistache e recheio de pistache.', preco: 'R$ 139,99', frase: 'Para quem ama pistache.' },
+  mini: { nome: 'Mini Panetone', peso: '200 g', desc: 'Os mesmos quatro recheios do Chocotone, em tamanho individual.', vm: 'Tamanho individual, com os mesmos recheios:', lista: 1, preco: 'R$ 29,99', preco2: 'Pistache R$ 39,99', frase: 'Um presente para cada pessoa.' },
 };
 const EMB = 'Embalagem de alto padrão inclusa';
 
@@ -99,17 +99,17 @@ function ma() {
       <div style="position:absolute;left:560px;top:150px;width:420px"><div style="position:absolute;left:-15px;top:-6px">${brilho(30, OU)}</div>
         <div style="position:absolute;left:0;top:34px;bottom:4px;width:1px;background:linear-gradient(${OU},${OU}00)"></div><div style="padding-left:24px">
         <div style="font-family:Jost;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:.04em;color:${CR}">BRINDE<br>DE NATAL</div>
-        <div style="font-family:Jost;font-style:italic;font-weight:300;font-size:22px;line-height:1.38;color:${CR};margin-top:14px">Na compra de um panetone de 700 g, você ganha um Mini Jesus.</div></div></div>${rodape}`),
+        <div style="font-family:Jost;font-style:italic;font-weight:300;font-size:22px;line-height:1.38;color:${CR};margin-top:14px">Na compra de um panetone de 650 g, você ganha um Mini Jesus.</div></div></div>${rodape}`),
     // informações e pedidos: resumo de preços + condições + QR
     papel(`<div style="position:absolute;right:40px;top:46px;writing-mode:vertical-rl;font-family:Jost;font-weight:200;font-size:26px;letter-spacing:.16em;color:#B89660">NATAL 2026</div>
       <div style="position:absolute;left:150px;right:150px;top:120px;font-family:Jost;color:${TX}">
         <div style="display:flex;justify-content:center">${brilho(30, '#B89660')}</div>
         <div style="font-weight:400;font-size:34px;letter-spacing:.08em;text-align:center;margin-top:22px">INFORMAÇÕES E PEDIDOS</div>
         <div style="margin-top:56px;border-top:1px solid #B8966088">
-          ${[['Chocotone Recheado', '700 g', 'R$ 119,99'], ['Panetone Dubai', '700 g', 'R$ 129,99'], ['Panetone de Pistache', '700 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 39,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088">
+          ${[['Chocotone · Chocolate Nobre', '650 g', 'R$ 119,99'], ['Chocotone · Ninho, Kinder ou Ninho c/ Nutella', '650 g', 'R$ 129,99'], ['Panetone Dubai', '650 g', 'R$ 129,99'], ['Panetone de Pistache', '650 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 39,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088">
             <div style="font-weight:400;font-size:25px">${n}</div><div style="font-weight:300;font-size:19px;opacity:.7;margin-left:14px">${g}</div><div style="flex:1"></div><div style="font-weight:500;font-size:26px">${v}</div></div>`).join('')}
         </div>
-        ${[['Embalagem de alto padrão', 'inclusa em todos os valores.'], ['10% de desconto', 'a partir de 10 unidades.'], ['Brinde', 'um Mini Jesus na compra de um panetone de 700 g.'], ['Em breve', 'tortas e outras delícias de Natal.']].map(([t, d]) => `<div style="position:relative;margin-top:26px;padding-left:40px;font-size:22px;line-height:1.4"><div style="position:absolute;left:0;top:3px">${brilho(20, '#B89660')}</div><b style="font-weight:500">${t}</b> <span style="font-weight:300">${d}</span></div>`).join('')}
+        ${[['Embalagem de alto padrão', 'inclusa em todos os valores.'], ['10% de desconto', 'a partir de 10 unidades.'], ['Brinde', 'um Mini Jesus na compra de um panetone de 650 g.'], ['Em breve', 'tortas e outras delícias de Natal.']].map(([t, d]) => `<div style="position:relative;margin-top:26px;padding-left:40px;font-size:22px;line-height:1.4"><div style="position:absolute;left:0;top:3px">${brilho(20, '#B89660')}</div><b style="font-weight:500">${t}</b> <span style="font-weight:300">${d}</span></div>`).join('')}
         <div style="display:flex;gap:44px;align-items:center;margin-top:60px">
           <a href="${URL_WA}" style="display:block;padding:16px;border:1px solid #B89660;background:#F8F2E8">${qr(240, TX)}</a>
           <div style="font-weight:300;font-size:22px;line-height:1.7">Encomendas pelo WhatsApp<br><a href="${URL_WA}" style="font-weight:500;font-size:34px;color:${TX};text-decoration:none">${WHATS}</a><br>Instagram ${INSTA}<br><span style="font-size:18px;opacity:.75">Aponte a câmera para o código.</span></div></div>
@@ -139,7 +139,7 @@ function vm() {
       <div style="${caps(22, OU, .32)};margin-top:20px">${p.peso} · ${EMB}</div>
       <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:31px;line-height:1.45;color:${TX};margin-top:22px">${p.vm || p.desc}</div>
       ${p.lista ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:18px;${caps(19, TX, .14)}">${RECHEIOS.replace(' ou ', ', ').split(', ').map(x => `<div>· ${x}</div>`).join('')}</div>` : ''}
-      <div style="display:flex;gap:40px;align-items:baseline;margin-top:30px"><div style="${caps(44, VE, .1, 700)}">${p.preco}</div>${p.preco2 ? `<div style="${caps(28, VE, .12, 700)}">${p.preco2}</div>` : ''}</div></div>`)}`);
+      <div style="display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;margin-top:30px"><div style="${caps(44, VE, .1, 700)}">${p.preco}</div>${p.preco2 ? `<div style="${caps(28, VE, .12, 700)}">${p.preco2}</div>` : ''}</div></div>`)}`);
   return { W, H, pags: [
     sec(`${foto('chocotone-caixa2', 'center 70%', 1920)}<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,8,.72) 0%,rgba(20,6,8,.35) 30%,rgba(20,6,8,0) 45%,rgba(20,6,8,0) 80%,rgba(20,6,8,.5) 100%)"></div>
       <div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div style="font-family:'Pinyon Script';font-size:92px;line-height:1;color:${CR}">Gran Dooces</div>
@@ -158,7 +158,7 @@ function vm() {
     sec(`${foto('brinde', 'center 62%')}${logo(CR, 'BRINDE DE NATAL')}${painel(1210, `<div style="position:absolute;left:84px;right:84px;top:150px">
       <div style="font-family:'Libre Caslon Text';font-weight:700;font-size:64px;line-height:1.05;color:${VE}">Ganhe um Mini Jesus</div>
       <div style="${caps(22, OU, .32)};margin-top:18px">Brinde de Natal</div>
-      <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:30px;line-height:1.45;color:${TX};margin-top:20px">Na compra de um panetone de 700 g: Chocotone Recheado, Panetone Dubai ou Panetone de Pistache.</div></div>`)}`),
+      <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:30px;line-height:1.45;color:${TX};margin-top:20px">Na compra de um panetone de 650 g: Chocotone Recheado, Panetone Dubai ou Panetone de Pistache.</div></div>`)}`),
     sec(`<div style="position:absolute;inset:0;background:#EFE5D3"></div><div style="position:absolute;inset:0;background:${PAPEL}"></div>
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(255,250,238,.6),rgba(140,110,70,.14))"></div>
       <div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div style="font-family:'Pinyon Script';font-size:84px;line-height:1;color:${VE}">Gran Dooces</div>
