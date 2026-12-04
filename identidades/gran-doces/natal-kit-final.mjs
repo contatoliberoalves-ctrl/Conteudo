@@ -8,6 +8,7 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { C, HEAD, gd, estrela, r, sabor, bordo, B, V, G, O, K } from './natal-pecas.mjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const { chromium } = createRequire(path.join(root, '../../moldes/treino-de-pecas/package.json'))('playwright');
@@ -128,15 +129,28 @@ const IMPRESSAO = [
   ['08-tag-cordao', 'Tag de cordão 5,5 × 8,5 cm', P.tag, grade(55, 85)],
   ['09-biscoitos-de-brownie', 'Biscoitos de Brownie 10 × 7 cm', P.biscoito, grade(100, 70, true), true],
 ];
-const folhaImp = ([, titulo, f, { W, H, pos }, girar]) => `<section style="width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always">
+// Peças giradas: o rotate() do CSS sai com defeito no PDF (cantos e faixas cortados), então a peça é renderizada sozinha
+// em 600 dpi, girada como imagem e posta na folha já deitada.
+const GIRADAS = {};
+const folhaImp = ([id, titulo, f, { W, H, pos }, girar]) => `<section style="width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always">
   ${pos.map(([x, y]) => `<div style="position:absolute;left:${8 + x}mm;top:${8 + y}mm;width:${W}mm;height:${H}mm">${girar
-    ? `<div style="position:absolute;left:50%;top:50%;width:${H}mm;height:${W}mm;transform:translate(-50%,-50%) rotate(90deg)">${f()}</div>` : f()}</div>`).join('')}
+    ? `<img src="file://${GIRADAS[id]}" style="display:block;width:${W}mm;height:${H}mm">` : f()}</div>`).join('')}
   <div style="position:absolute;left:8mm;right:8mm;bottom:2.5mm;display:flex;justify-content:space-between;font-size:2.4mm;font-weight:700;color:#9a8a78"><span>Gran Dooces · Natal 2026 · ${titulo} · ${pos.length} por folha</span><span>imprimir em 100% (tamanho real)</span></div></section>`;
 
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
 const browser = await chromium.launch(launch);
+for (const [id, , f, { W, H }, girar] of IMPRESSAO) {
+  if (!girar) continue;
+  const pg = await browser.newPage({ viewport: { width: 1000, height: 1000 }, deviceScaleFactor: 600 / 96 });
+  await pg.setContent(`<!doctype html><html><head>${HEAD}</head><body style="background:transparent"><div id="p" style="display:inline-block;padding:1mm">${f()}</div></body></html>`);
+  await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400);
+  const tmp = path.join(BUILD, `girar-${id}.png`), out = path.join(BUILD, `girada-${id}.png`);
+  await (await pg.$('#p > div')).screenshot({ path: tmp, omitBackground: true });
+  execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).rotate(-90,expand=True).save(sys.argv[2])', tmp, out]);
+  GIRADAS[id] = out; await pg.close();
+}
 for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-Final-Folhas-A4', FOLHAS.map(folha), 'folhas'], ['Kit-Final-Impressao-1-arte-por-folha', IMPRESSAO.map(folhaImp), 'impressao']]) {
   const arq = path.join(BUILD, nome + '.html');
   fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}<style>section:last-child{page-break-after:auto}</style></head><body>${secs.join('')}</body></html>`);
