@@ -32,7 +32,7 @@ const torta = d => `<div style="width:${d}mm;height:${d}mm;border-radius:50%;bac
   ${arcoTxt('GRAN DOOCES', B.ouro, 26, 146, 10)}${arcoTxt('@GRANDOOCES', B.ouro, 18, 167, 5, true)}
   <div style="position:absolute;left:${d * .06}mm;top:50%;transform:translateY(-50%)">${estrela(d * .035, B.ouro)}</div>
   <div style="position:absolute;right:${d * .06}mm;top:50%;transform:translateY(-50%)">${estrela(d * .035, B.ouro)}</div>
-  <div style="position:absolute;inset:0;display:grid;place-items:center"><span class="f" style="font-weight:800;font-size:${d * .3}mm;line-height:1.2;letter-spacing:-.04em;color:${B.branco};padding:0 1mm">G<i style="font-weight:600;${ouroTxt}">D</i></span></div></div>`;
+  <div style="position:absolute;inset:0;display:grid;place-items:center"><span class="f" style="font-weight:800;font-size:${d * .3}mm;line-height:1.2;letter-spacing:-.04em;color:${B.branco};padding:0 1mm">G<i style="display:inline-block;padding:0 .16em 0 .04em;margin:0 -.16em 0 -.04em;font-weight:600;${ouroTxt}">D</i></span></div></div>`;
 // Sabor da torta: fundo bege, letras bordô.
 const saborBege = (w, h) => sabor(w, h, BEGE, B.bordo, B.bordo);
 // Sacola horizontal (12 × 9): versão bege com letras bordô e versão bordô com dourado.
@@ -40,7 +40,7 @@ const sacola = (w, h, claro) => { const bg = claro ? BEGE : B.bordo, cor = claro
   const dourado = claro ? `color:${B.bordo}` : ouroTxt;
   return `<div style="width:${w}mm;height:${h}mm;border-radius:${h * .07}mm;background:${bg};position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;${claro ? corte : ''}">
     <div style="position:absolute;inset:${h * .06}mm;border-radius:${h * .045}mm;border:${h * .007}mm solid ${aro};opacity:.85"></div>
-    <span class="f" style="font-weight:800;font-size:${h * .25}mm;line-height:1.15;letter-spacing:-.04em;color:${cor};padding:0 1mm">G<i style="font-weight:600;${dourado}">D</i></span>
+    <span class="f" style="font-weight:800;font-size:${h * .25}mm;line-height:1.15;letter-spacing:-.04em;color:${cor};padding:0 1mm">G<i style="display:inline-block;padding:0 .16em 0 .04em;margin:0 -.16em 0 -.04em;font-weight:600;${dourado}">D</i></span>
     <div class="f" style="font-weight:900;font-size:${h * .15}mm;letter-spacing:-.03em;color:${cor};line-height:1">Gran Dooces</div>
     <div class="s" style="font-size:${h * .17}mm;line-height:1.4;${dourado};padding:0 2mm;margin:.12em 0 .02em">Feliz Natal</div>
     <div style="font-weight:700;font-size:${h * .055}mm;letter-spacing:.12em;color:${cor};opacity:.9">${ARROBA}</div></div>`; };
@@ -48,7 +48,7 @@ const sacola = (w, h, claro) => { const bg = claro ? BEGE : B.bordo, cor = claro
 const tag = (w, h) => `<div style="width:${w}mm;height:${h}mm;border-radius:${w * .08}mm;background:${BEGE};position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${h * .02}mm;${corte}">
   <div style="position:absolute;top:${h * .05}mm;left:50%;transform:translateX(-50%);width:${w * .11}mm;height:${w * .11}mm;border-radius:50%;background:#fff;box-shadow:0 0 0 .3mm ${B.bordo}"></div>
   <div style="position:absolute;inset:${w * .06}mm;top:${h * .14}mm;border-radius:${w * .05}mm;border:${w * .007}mm solid ${B.bordo};opacity:.8"></div>
-  <span class="f" style="font-weight:800;font-size:${w * .3}mm;line-height:1;letter-spacing:-.04em;color:${B.bordo};margin-top:${h * .08}mm">G<i style="font-weight:600">D</i></span>
+  <span class="f" style="font-weight:800;font-size:${w * .3}mm;line-height:1;letter-spacing:-.04em;color:${B.bordo};margin-top:${h * .08}mm">G<i style="display:inline-block;padding:0 .16em 0 .04em;margin:0 -.16em 0 -.04em;font-weight:600">D</i></span>
   <div class="s" style="font-size:${w * .19}mm;line-height:1.1;color:${B.bordo};white-space:nowrap">Feliz Natal</div>
   <div style="font-weight:700;font-size:${w * .065}mm;letter-spacing:.08em;color:${B.bordo};margin-top:${h * .03}mm">${ARROBA}</div></div>`;
 // Biscoitos de Brownie: o selo do brownie em bordô, retangular na horizontal (10 × 7).
@@ -56,7 +56,7 @@ const biscoito = (w, h) => `<div style="width:${w}mm;height:${h}mm;border-radius
   <div style="position:absolute;inset:${h * .045}mm;border-radius:${h * .075}mm;border:${h * .014}mm solid ${B.ouro}"></div>
   <div style="position:absolute;inset:${h * .13}mm;border-radius:${h * .05}mm;border:${h * .006}mm solid ${B.ouro};opacity:.75"></div>
   <div style="font-weight:700;font-size:${h * .065}mm;letter-spacing:.42em;margin-right:-.42em;color:${B.ouro}">GRAN DOOCES</div>
-  <span class="f" style="font-weight:800;font-size:${h * .32}mm;line-height:1.1;letter-spacing:-.04em;color:${B.ouro};margin-top:${h * .02}mm;padding:0 1mm">G<i style="font-weight:600;color:${B.branco}">D</i></span>
+  <span class="f" style="font-weight:800;font-size:${h * .32}mm;line-height:1.1;letter-spacing:-.04em;color:${B.ouro};margin-top:${h * .02}mm;padding:0 1mm">G<i style="display:inline-block;padding:0 .16em 0 .04em;margin:0 -.16em 0 -.04em;font-weight:600;color:${B.branco}">D</i></span>
   <div class="f" style="font-style:italic;font-weight:500;font-size:${h * .12}mm;line-height:1;color:${B.branco}">Biscoitos de Brownie</div></div>`;
 
 const P = {
