@@ -326,6 +326,45 @@ const SCRAP = {
       </div>
       ${arroba(C.escuro, H - 90)}</div>`;
   },
+  // Print de depoimento (direct, WhatsApp): cartões brancos com fita, levemente tortos, em papel quadriculado.
+  // Campos: prints (1 a 3 arquivos em fotos/, já recortados sem nome nem foto), kicker (etiqueta pink), titulo, ts,
+  // largura (px do cartão, padrão 860), selo (balão pink no pé, opcional).
+  print(s, ctx) {
+    const ps = lista(s.prints), larg = s.largura || 860;
+    const cartoes = ps.map((n, i) => {
+      const src = ctx.imgs[n]; if (!src) ctx.faltando.add(n);
+      const rot = [-2.2, 1.8, -1.2][i % 3];
+      return `<div style="position:relative;width:${larg}px;max-width:100%;background:#fff;border-radius:26px;padding:26px;box-shadow:0 18px 40px rgba(238,42,138,.22);transform:rotate(${rot}deg);${i ? 'margin-top:26px;' : ''}${i % 2 ? 'align-self:flex-end' : 'align-self:flex-start'}">
+        <div style="position:absolute;left:50%;top:-26px;width:170px;height:52px;margin-left:-85px;background:${C.claro}cc;transform:rotate(${-rot * 1.5}deg)"></div>
+        ${src ? `<img src="${src}" style="display:block;width:100%;height:auto;border-radius:12px">` : `<div style="height:200px;background:${C.blush}"></div>`}</div>`;
+    }).join('');
+    return `<div class="ruido" style="position:absolute;inset:0;${pFundo()}">
+      ${estrela(900, 80, 60, C.pink, 10)}${estrela(70, 1150, 54, C.pessego, -10)}${brilho(930, 1110, 60, C.pink, 0)}
+      <div data-area style="position:absolute;left:90px;right:90px;top:110px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:30px;z-index:3">
+        ${s.kicker ? `<div style="align-self:flex-start">${pilula(fmt(s.kicker, pBal), C.pink, '#fff', 'font-size:28px;padding:12px 32px')}</div>` : ''}
+        ${s.titulo ? pTit(s.titulo, s.ts || 84) : ''}
+        <div style="display:flex;flex-direction:column">${cartoes}</div>
+        ${s.selo ? `<div style="align-self:flex-end">${balao(fmt(s.selo, pBal), { bg: C.pink, rot: -2, tam: 32, rabo: 'cima-dir' })}</div>` : ''}
+      </div>${arroba(C.escuro, H - 84)}</div>`;
+  },
+  // Capa mural: prints de depoimento espalhados atrás e o título num cartão branco no meio, com estrelas.
+  // Campos: prints (até 5), titulo, ts, texto, kicker.
+  mural(s, ctx) {
+    const pos = [[-60, 90, -8, 520], [560, 60, 7, 520], [-40, 880, 6, 540], [560, 900, -6, 520], [300, 1080, 3, 480]];
+    const ps = lista(s.prints).slice(0, 5).map((n, i) => {
+      const src = ctx.imgs[n]; if (!src) ctx.faltando.add(n);
+      const [x, y, r, w] = pos[i];
+      return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 14px 30px rgba(238,42,138,.25);transform:rotate(${r}deg);z-index:1">${src ? `<img src="${src}" style="display:block;width:100%;border-radius:10px">` : ''}</div>`;
+    }).join('');
+    return `<div class="ruido" style="position:absolute;inset:0;${pFundo(C.blush)}">${ps}
+      <div style="position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 50%,${C.blush}f2 40%,${C.blush}00 100%);z-index:2"></div>
+      <div data-area style="position:absolute;left:110px;right:110px;top:360px;bottom:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;z-index:3">
+        ${s.kicker ? pilula(fmt(s.kicker, pBal), C.pink, '#fff', 'font-size:28px;padding:12px 32px;transform:rotate(-3deg)') : ''}
+        <div style="background:#fff;border-radius:40px;padding:44px 50px;box-shadow:0 24px 50px rgba(238,42,138,.3);transform:rotate(-1.5deg)">${pTit(s.titulo, s.ts || 112, C.escuro, 'center')}</div>
+        ${s.texto ? `<div style="max-width:760px">${pCorpo(s.texto, 34, C.escuro, 'center', { ...pM, b: 'font-weight:800' })}</div>` : ''}
+      </div>
+      ${estrela(130, 330, 70, C.pink, -12)}${brilho(860, 330, 64, C.pink, 0)}${estrela(860, 960, 60, C.pessego, 10)}${arroba(C.escuro, H - 84)}</div>`;
+  },
   janela(s) {
     return `<div class="ruido" style="position:absolute;inset:0;${pFundo(C.blush)}">
       <div style="position:absolute;left:70px;right:90px;top:140px;bottom:130px;background:#fff;border-radius:28px;transform:rotate(-2deg);border:2px solid ${C.claro};box-shadow:0 20px 50px rgba(238,42,138,.25);z-index:2">
