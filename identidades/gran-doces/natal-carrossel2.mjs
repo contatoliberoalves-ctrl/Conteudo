@@ -15,13 +15,17 @@ const F = n => `url(file://${path.join(root, 'fotos-natal', 'cardapio', n + '.jp
 const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
 const URL_WA = 'https://wa.me/5587999750430?text=Ol%C3%A1!%20Quero%20encomendar%20panetones%20de%20Natal';
 const W = 1080, H = 1350, OU = '#E2C88C', CR = '#F4EBDD', TX = '#3A2E26', OU2 = '#B89660';
-const MAT = JSON.parse(execFileSync('python3', ['-c', `import qrcode,json
-q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=0);q.add_data(${JSON.stringify(URL_WA)});q.make(fit=True)
+const URL_CARDAPIO = 'https://drive.google.com/file/d/14d3md7SS20t7nPc2lyfijY8dmBTWrV6j/view'; // cardápio A no Drive (precisa estar aberto para "qualquer pessoa com o link")
+const matriz = url => JSON.parse(execFileSync('python3', ['-c', `import qrcode,json
+q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=0);q.add_data(${JSON.stringify(url)});q.make(fit=True)
 print(json.dumps([[1 if c else 0 for c in r] for r in q.get_matrix()]))`]).toString());
-const qr = (px, cor) => { const n = MAT.length; let d = ''; MAT.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x} ${y}h1v1h-1z`; })); return `<svg viewBox="0 0 ${n} ${n}" width="${px}" height="${px}" shape-rendering="crispEdges" style="display:block"><path d="${d}" fill="${cor}"/></svg>`; };
+const qr = (url, px, cor) => { const M = matriz(url), n = M.length; let d = ''; M.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x} ${y}h1v1h-1z`; })); return `<svg viewBox="0 0 ${n} ${n}" width="${px}" height="${px}" shape-rendering="crispEdges" style="display:block"><path d="${d}" fill="${cor}"/></svg>`; };
 const PAPEL = `url(data:image/svg+xml;base64,${Buffer.from(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .24 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`).toString('base64')})`;
 const brilho = (px, cor) => `<svg width="${px}" height="${px}" viewBox="0 0 24 24" style="display:block"><path d="M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z" fill="${cor}"/></svg>`;
 
+const cartao = (url, rotulo, linha) => `<div style="text-align:center"><a href="${url}" style="display:block;padding:16px;border:1px solid ${OU2};background:#F8F2E8">${qr(url, 270, TX)}</a>
+  <div style="font-weight:400;font-size:20px;letter-spacing:.32em;margin-right:-.32em;color:${OU2};margin-top:20px">${rotulo}</div>
+  <div style="font-weight:400;font-size:27px;margin-top:6px">${linha}</div></div>`;
 const TOTAL = 8;
 const num = (i, cor = CR) => i ? `<div style="position:absolute;right:44px;top:50px;font-family:Jost;font-weight:300;font-size:19px;letter-spacing:.2em;color:${cor};opacity:.7">${String(i).padStart(2, '0')}/${String(TOTAL).padStart(2, '0')}</div>` : '';
 const sec = (h, i) => `<section style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#2A0B10">${h}${num(i)}</section>`;
@@ -52,16 +56,15 @@ const SLIDES = [
   ['07-brinde', prod(7, 'brinde', 0, 'BRINDE DE NATAL', 'GANHE UM<br>MINI JESUS', 'Na compra de um panetone de 650 g.')],
   ['08-encomende', sec(`<div style="position:absolute;inset:0;background:#EEE5D6"></div><div style="position:absolute;inset:0;background:${PAPEL}"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(255,250,240,.55),rgba(120,95,60,.14))"></div>${marca(TX)}${num(8, TX)}
-    <div style="position:absolute;left:70px;right:70px;top:230px;text-align:center;font-family:Jost;color:${TX}">
+    <div style="position:absolute;left:70px;right:70px;top:250px;text-align:center;font-family:Jost;color:${TX}">
       <div style="display:flex;justify-content:center">${brilho(30, OU2)}</div>
       <div style="font-weight:200;font-size:82px;line-height:1.02;margin-top:22px">FAÇA A SUA<br>ENCOMENDA</div>
-      <div style="font-style:italic;font-weight:300;font-size:30px;margin-top:22px">Peça o cardápio completo pelo WhatsApp.</div>
-      <div style="display:flex;gap:44px;align-items:center;justify-content:center;margin-top:50px">
-        <a href="${URL_WA}" style="display:block;padding:18px;border:1px solid ${OU2};background:#F8F2E8">${qr(250, TX)}</a>
-        <div style="text-align:left"><div style="font-weight:300;font-size:24px">WhatsApp</div><div style="font-weight:500;font-size:46px;margin-top:4px">${WHATS}</div>
-          <div style="font-weight:300;font-size:26px;margin-top:14px">Instagram ${INSTA}</div></div></div>
+      <div style="font-style:italic;font-weight:300;font-size:30px;margin-top:22px">Aponte a câmera e veja o cardápio completo.</div>
+      <div style="display:flex;gap:70px;justify-content:center;margin-top:46px">
+        ${cartao(URL_CARDAPIO, 'CARDÁPIO', 'Sabores e preços')}
+        ${cartao(URL_WA, 'WHATSAPP', WHATS)}</div>
       ${filete(300, OU2)}
-      <div style="font-weight:300;font-size:25px;margin-top:26px;line-height:1.6">Embalagem de alto padrão inclusa · 10% off a partir de 10 unidades<br>Em breve: tortas e outras delícias de Natal.</div></div>`)],
+      <div style="font-weight:300;font-size:25px;margin-top:26px;line-height:1.6">Instagram ${INSTA} · Em breve: tortas e outras delícias de Natal.</div></div>`)],
 ];
 
 const FONTES = 'https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;1,300&display=swap';
