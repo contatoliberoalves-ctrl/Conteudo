@@ -10072,28 +10072,33 @@
   },
   {
     "id": "pec-seguranca-carimbo",
-    "titulo": "PEC da Segurança Pública aprovada: quais as mudanças? (carimbo)",
+    "titulo": "PEC da Segurança Pública aprovada: quais as mudanças? (distintivo)",
     "tema": "EC 142/2026 (PEC da Segurança Pública): Susp, polícias municipais, PRF, facções, fundos, vítimas; maioridade penal fora; regulamentação; Ministério da Segurança Pública",
     "fonte": "Agência Senado (3/11/2026), O Tempo, Diario de Pernambuco e Alma Preta (3/12/2026)",
     "slides": [
       {
         "tipo": "capa",
-        "tema": "light",
-        "estilo": "carimbo",
-        "pre": "Emenda Constitucional 142",
+        "tema": "dark",
+        "estilo": "distintivo",
+        "pre": "O que muda com a EC 142",
         "titulo": [
           "PEC da Segurança",
           "[[aprovada]]"
         ],
-        "ts": 112,
-        "lei": "Emenda Constitucional nº 142/2026",
-        "carimbo": "Promulgada",
+        "ts": 118,
+        "escudo": [
+          "EC",
+          "142"
+        ],
+        "escudoSub": "2026",
+        "fita": "Segurança pública · EC 142",
         "chips": [
           "Susp",
           "Polícia municipal",
           "PRF",
           "Facções"
-        ]
+        ],
+        "escudoY": 540
       },
       {
         "tipo": "texto",
@@ -10266,23 +10271,25 @@
   },
   {
     "id": "pec-seguranca-jornal",
-    "titulo": "PEC da Segurança Pública aprovada: quais as mudanças? (jornal)",
+    "titulo": "PEC da Segurança Pública aprovada: quais as mudanças? (notícia)",
     "tema": "EC 142/2026 (PEC da Segurança Pública): Susp, polícias municipais, PRF, facções, fundos, vítimas; maioridade penal fora; regulamentação; Ministério da Segurança Pública",
     "fonte": "Agência Senado (3/11/2026), O Tempo, Diario de Pernambuco e Alma Preta (3/12/2026)",
     "slides": [
       {
         "tipo": "capa",
-        "estilo": "manchete",
-        "tema": "light",
-        "edicao": "Edição de 5 de dezembro",
-        "secao": "Segurança Pública",
-        "kicker": "Emenda Constitucional 142",
+        "tema": "dark",
+        "estilo": "noticia",
+        "foto": "pm-viatura.jpg",
+        "fotoPos": "35% center",
+        "fotoH": 720,
+        "etiqueta": "Virou Constituição",
         "titulo": [
           "PEC da Segurança",
-          "aprovada: quais as",
-          "[[mudanças?]]"
+          "[[aprovada]]: o que muda?"
         ],
-        "texto": "Susp na Constituição, polícia municipal e regras duras contra facções. E o que ficou de fora."
+        "texto": "Susp, polícia municipal, PRF e facções. E o que ficou de fora.",
+        "fonte": "EC 142/2026 · promulgada em 3/12",
+        "ts": 92
       },
       {
         "tipo": "texto",
@@ -10451,7 +10458,7 @@
         "centro": true
       }
     ],
-    "legenda": "PEC da Segurança Pública aprovada: o que muda?\n\nPromulgada em 3/12/2026, ela virou a Emenda Constitucional 142. O Susp entra na Constituição, os municípios podem criar polícia municipal, a PRF passa a atuar em ferrovias e hidrovias e as regras contra facções e milícias ficam mais duras. A redução da maioridade penal ficou de fora e vai tramitar separada.\n\nBoa parte das mudanças ainda depende de lei. No carrossel eu explico ponto a ponto e o que não mudou.\n\nE você: acha que vai melhorar a segurança? Comenta SIM ou NÃO.\n\n#pecdaseguranca #segurancapublica #direitoconstitucional #oab #concursos"
+    "legenda": "PEC da Segurança Pública aprovada: o que muda?\n\nPromulgada em 3/12/2026, ela virou a Emenda Constitucional 142. O Susp entra na Constituição, os municípios podem criar polícia municipal, a PRF passa a atuar em ferrovias e hidrovias e as regras contra facções e milícias ficam mais duras. A redução da maioridade penal ficou de fora e vai tramitar separada.\n\nBoa parte das mudanças ainda depende de lei. No carrossel eu explico ponto a ponto e o que não mudou.\n\nE você: acha que vai melhorar a segurança? Comenta SIM ou NÃO.\n\n#pecdaseguranca #segurancapublica #direitoconstitucional #oab #concursos\n\nFoto: viatura da Polícia Militar, who0ne/Pexels."
   },
   {
     "id": "pec-seguranca-foto",
@@ -10463,8 +10470,8 @@
         "tipo": "capa",
         "tema": "dark",
         "estilo": "urgente",
-        "foto": "congresso-lua.jpg",
-        "fotoPos": "center 40%",
+        "foto": "prf-agentes.jpg",
+        "fotoPos": "80% center",
         "selo": "Promulgada",
         "rotulo": "Plantão Constitucional",
         "titulo": [
@@ -10473,7 +10480,7 @@
           "as mudanças?"
         ],
         "ts": 82,
-        "letreiro": "EC 142/2026 · Susp · Polícia municipal · Facções"
+        "letreiro": "EC 142/2026 · Susp · PRF · Facções"
       },
       {
         "tipo": "texto",
@@ -10642,6 +10649,6 @@
         "centro": true
       }
     ],
-    "legenda": "PEC da Segurança Pública aprovada: o que muda?\n\nPromulgada em 3/12/2026, ela virou a Emenda Constitucional 142. O Susp entra na Constituição, os municípios podem criar polícia municipal, a PRF passa a atuar em ferrovias e hidrovias e as regras contra facções e milícias ficam mais duras. A redução da maioridade penal ficou de fora e vai tramitar separada.\n\nBoa parte das mudanças ainda depende de lei. No carrossel eu explico ponto a ponto e o que não mudou.\n\nE você: acha que vai melhorar a segurança? Comenta SIM ou NÃO.\n\n#pecdaseguranca #segurancapublica #direitoconstitucional #oab #concursos\n\nFoto: Congresso Nacional, Rodolfo Stuckert (CC BY 3.0)."
+    "legenda": "PEC da Segurança Pública aprovada: o que muda?\n\nPromulgada em 3/12/2026, ela virou a Emenda Constitucional 142. O Susp entra na Constituição, os municípios podem criar polícia municipal, a PRF passa a atuar em ferrovias e hidrovias e as regras contra facções e milícias ficam mais duras. A redução da maioridade penal ficou de fora e vai tramitar separada.\n\nBoa parte das mudanças ainda depende de lei. No carrossel eu explico ponto a ponto e o que não mudou.\n\nE você: acha que vai melhorar a segurança? Comenta SIM ou NÃO.\n\n#pecdaseguranca #segurancapublica #direitoconstitucional #oab #concursos\n\nFoto: agentes da PRF em Londrina (PR), gaion/Pexels."
   }
 ]

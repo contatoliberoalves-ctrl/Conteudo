@@ -605,6 +605,37 @@ const CAPAS = {
       <div style="position:absolute;left:90px;bottom:60px;background:${COR.navyFundo};color:#fff;font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>
       <div style="position:absolute;right:90px;bottom:68px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:6">Arraste →</div>`;
   },
+  // Distintivo: segurança pública, polícia, crime organizado. Fundo navy com o clarão vermelho e azul do giroflex, o
+  // distintivo (escudo) no centro com a lei/número, a sirene em 3D em cima e a fita de isolamento atravessando o pé.
+  // Campos: pre (pílula), titulo ([[caixa]] vermelha), ts, escudo (linhas dentro do escudo, ex.: ["EC", "142"]),
+  // escudoSub (linha pequena, ex.: "2026"), fita (texto repetido na fita), chips (até 4 etiquetas), escudoY.
+  distintivo(s, t) {
+    const R = COR.vermelho, y = s.escudoY ?? 560;
+    const fita = (s.fita || 'Segurança pública').toUpperCase();
+    const chips = lista(s.chips).map(c => `<span style="background:#fff;color:${COR.navy};font-size:26px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:9px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35)">${esc(c)}</span>`).join('');
+    const esc2 = lista(s.escudo || ['EC', '142']);
+    return `<div style="position:absolute;inset:0;background:${COR.navyFundo};z-index:0"></div>
+      <div style="position:absolute;left:-260px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,85,.55) 0%,rgba(255,45,85,0) 65%);z-index:0"></div>
+      <div style="position:absolute;right:-260px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(43,107,240,.75) 0%,rgba(43,107,240,0) 65%);z-index:0"></div>
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 60px);z-index:0"></div>
+      <div style="position:absolute;left:90px;right:90px;top:84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;z-index:4">
+        ${s.pre ? `<div style="background:${R};color:#fff;font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;border-radius:999px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || 118}px;line-height:1.02;color:#fff">${lista(s.titulo).map(l => rico(l, { ...t, caixa: R })).join('<br>')}</h1></div>
+      <div data-objeto style="position:absolute;left:50%;top:${y}px;width:400px;margin-left:-200px;z-index:3;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))">
+        <img src="../assets/police_car_light.png" style="position:absolute;left:50%;top:-118px;width:150px;margin-left:-75px;z-index:2">
+        <svg viewBox="0 0 400 460" width="400" height="460" style="display:block">
+          <path d="M200 12 C260 46 330 58 384 54 C392 210 352 360 200 448 C48 360 8 210 16 54 C70 58 140 46 200 12Z" fill="${COR.azul}" stroke="#fff" stroke-width="14"/>
+          <path d="M200 44 C252 72 310 84 356 82 C360 214 326 336 200 414 C74 336 40 214 44 82 C90 84 148 72 200 44Z" fill="none" stroke="${COR.azulClaro}" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+          ${[[120, 120], [200, 96], [280, 120]].map(([x, yy]) => `<path transform="translate(${x} ${yy}) scale(.9)" d="M0 -14 L4 -4 L14 -4 L6 2 L9 12 L0 6 L-9 12 L-6 2 L-14 -4 L-4 -4Z" fill="#fff"/>`).join('')}
+        </svg>
+        <div style="position:absolute;left:0;right:0;top:150px;text-align:center;${TITULO};color:#fff;line-height:.88">${esc2.map((l, i) => `<div style="font-size:${i ? 150 : 64}px">${esc(l)}</div>`).join('')}
+          ${s.escudoSub ? `<div style="font-family:inherit;font-size:34px;letter-spacing:.2em;color:${COR.azulClaro};margin-top:8px">${esc(s.escudoSub)}</div>` : ''}</div></div>
+      <div style="position:absolute;left:-80px;right:-80px;top:${y + 420}px;height:74px;transform:rotate(-6deg);background:repeating-linear-gradient(-45deg,${R} 0 34px,#fff 34px 68px);box-shadow:0 14px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:4">
+        <span style="background:${COR.navyFundo};color:#fff;${TITULO};font-size:40px;letter-spacing:.06em;padding:4px 26px 0;white-space:nowrap">${esc(fita)}</span></div>
+      ${chips ? `<div style="position:absolute;left:70px;right:70px;top:${y + 560}px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;z-index:5">${chips}</div>` : ''}
+      <div style="position:absolute;left:90px;bottom:60px;background:#fff;color:${COR.navy};font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>
+      <div style="position:absolute;right:90px;bottom:68px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:6">Arraste →</div>`;
+  },
   // Formulário: janela de navegador com um formulário (Ouvidoria, protocolo, inscrição), campos preenchidos, botão
   // "Enviar" com o cursor e carimbo vermelho de prazo. Para pedidos, reclamações, requerimentos online. Campos: pre,
   // titulo ([[caixa]] vermelha), ts, url, janela (título do formulário), campos ([{rotulo, valor}]), botao, carimbo
