@@ -6,6 +6,7 @@
 <title>Elcimária Brito · Advogada criminal em Mineiros (GO)</title>
 <meta name="description" content="Intimação, investigação, prisão ou processo: a advogada Elcimária Brito explica o que está acontecendo e o que fazer agora. Mineiros (GO) e on-line. OAB/GO 80.219.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232A1214'/%3E%3Cg fill='%23F8EBE6'%3E%3Crect x='47' y='10' width='6' height='80'/%3E%3Crect x='22' y='10' width='28' height='3'/%3E%3Crect x='30' y='48.5' width='20' height='3' fill='%23E8B9A0'/%3E%3Crect x='22' y='87' width='28' height='3'/%3E%3Cpath fill-rule='evenodd' d='M50 10h13c12 0 19 7.5 19 19.5S75 51 63 51H50v-3h12c8 0 12-7 12-18.5S70 13 62 13H50Z'/%3E%3Cpath fill-rule='evenodd' d='M50 48h15c13 0 21 8.5 21 20.6S78 90 65 90H50v-3h14c9 0 14-7.5 14-17.6S73 51 64 51H50Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,10 +33,12 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 /* menu flutuante */
 .menu{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;width:min(1040px,calc(100% - 32px));display:flex;align-items:center;gap:30px;padding:10px 10px 10px 24px;border-radius:22px;background:rgba(42,18,20,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:#F5E6E0;transition:background .4s}
 .menu.rolou{background:rgba(42,18,20,.9)}
-.monograma{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.monograma b{font:italic 400 30px/1 var(--serifa);letter-spacing:-.04em}
-.monograma span{border-left:1px solid rgba(255,255,255,.25);padding-left:12px;font:400 22px/1 var(--serifa)}
-.monograma small{display:block;font:500 11px var(--sans);opacity:.7;margin-top:4px}
+.monograma{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;color:inherit}
+.monograma svg{width:36px;height:36px;flex:none}
+.monograma .nome{display:block;font:400 24px/1 var(--serifa);letter-spacing:-.005em}
+.monograma small{display:block;font:600 9.5px/1 var(--sans);letter-spacing:.16em;opacity:.72;margin-top:6px}
+.simbolo .meio{fill:var(--champ)}
+.janela .simbolo .meio,.claro .simbolo .meio{fill:var(--rose)}
 .menu nav{display:flex;gap:26px;font-size:14px}
 .menu nav a{text-decoration:none;opacity:.85}.menu nav a:hover{opacity:1;color:var(--champ)}
 .menu .contato{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 5px 0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.3);text-decoration:none;font-size:13px;font-weight:700;transition:background .3s}
@@ -123,20 +126,59 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 .trio b{display:block;font:400 26px/1.1 var(--serifa);color:var(--tinta)}
 .trio span{font-size:14px;color:var(--cinza);line-height:1.4;display:block;margin-top:4px}
 
-/* como funciona */
+/* como funciona: celular que acompanha as etapas */
 .como{position:relative;color:#F8EBE6;padding:140px 0}
 .como>svg{position:absolute;left:0;width:100%;height:80px}
 .como>svg.t{top:0}.como>svg.b{bottom:0}
 .como .fundo{position:absolute;inset:78px 0;background:var(--cacau)}
 .como .caixa{position:relative}
 .como .cab p{color:#D9BFB7}
-.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
-.passos article{counter-increment:p;border-top:1px solid rgba(232,185,160,.3);padding-top:22px;position:relative}
-.passos article::before{content:counter(p);display:block;font:italic 400 64px/1 var(--serifa);color:var(--champ);margin-bottom:14px}
-.passos article::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--champ);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.passos article.on::after{width:100%}
-.passos h3{font-size:28px;line-height:1.1;margin-bottom:8px}
-.passos p{margin:0;font-size:15.5px;color:#D9BFB7}
+.fluxo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px;align-items:start}
+.cel-w{position:sticky;top:120px;display:grid;justify-items:center;gap:14px}
+.cel{width:300px;height:560px;border-radius:44px;background:#14080A;padding:12px;box-shadow:0 50px 90px -40px #000,inset 0 0 0 1px rgba(255,255,255,.1)}
+.tela{height:100%;border-radius:34px;overflow:hidden;background:#F6EEE9;color:var(--tinta);display:flex;flex-direction:column;position:relative}
+.tela-top{display:flex;align-items:center;gap:10px;padding:34px 16px 12px;background:#fff;border-bottom:1px solid var(--fio)}
+.tela-top .av{width:34px;height:34px;border-radius:50%;background:var(--cacau);color:#F8EBE6;display:grid;place-items:center}
+.tela-top .av svg{width:22px;height:22px}
+.tela-top b{display:block;font-size:13.5px;line-height:1.2}.tela-top small{font-size:11px;color:var(--cinza)}
+.conversa{flex:1;min-height:0;overflow:hidden;padding:16px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;font-size:13px;line-height:1.4}
+.bal{display:none;flex:none;max-width:82%;padding:9px 12px 16px;border-radius:14px;position:relative}
+.bal.on{display:block;animation:balao .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes balao{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.bal time{position:absolute;right:10px;bottom:4px;font-size:9.5px;opacity:.55}
+.bal.eu{align-self:flex-end;background:#F1D9CF;border-bottom-right-radius:4px}
+.bal.ela{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bal.card{align-self:stretch;max-width:none;background:var(--cacau);color:#F8EBE6;padding:12px 14px;gap:10px;align-items:center}
+.bal.card.on{display:flex}
+.bal.card svg{width:22px;height:22px;color:var(--champ);flex:none}
+.bal.card b{display:block;font-size:13px}.bal.card span{font-size:11.5px;color:#D9BFB7}
+.digitando{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:none;gap:4px}
+.digitando.on{display:flex;animation:balao .4s both}
+.digitando i{width:6px;height:6px;border-radius:50%;background:var(--cinza);animation:pula 1.2s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{30%{transform:translateY(-4px);opacity:.5}}
+.chamada-v{position:absolute;inset:0;background:#1A0B0D;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .5s}
+.chamada-v.on{opacity:1}
+.chamada-v img{flex:1;object-fit:cover;object-position:50% 18%;min-height:0}
+.chamada-v .barra-v{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 22px;color:#F8EBE6;font-size:12px}
+.chamada-v .barra-v b{display:block;font-size:13.5px}
+.chamada-v .desl{width:44px;height:44px;border-radius:50%;background:#C2453A;display:grid;place-items:center}
+.chamada-v .desl svg{width:20px;height:20px}
+.chamada-v .eu-v{position:absolute;right:14px;top:44px;width:70px;height:96px;border-radius:12px;background:linear-gradient(160deg,#5A2A30,#2A1214);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:#D9BFB7}
+.cel-w .exemplo{font-size:13px;color:#A88B86}
+.etapas-c{display:grid;gap:12px;counter-reset:e}
+.etapa-c{counter-increment:e;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px 24px 24px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);transition:background .5s,border-color .5s,opacity .5s;opacity:.55;cursor:pointer}
+.etapa-c::before{content:counter(e);font:italic 400 54px/.9 var(--serifa);color:var(--champ);text-align:center}
+.etapa-c.ativa{opacity:1;background:rgba(255,255,255,.06);border-color:rgba(232,185,160,.35)}
+.etapa-c h3{font-size:30px;line-height:1.05;margin-bottom:8px}
+.etapa-c p{margin:0;font-size:16px;color:#E6CFC8}
+.etapa-c .tag-c{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--champ)}
+.etapa-c .tag-c svg{width:15px;height:15px}
+.levar{margin-top:24px;padding:24px;border-radius:18px;background:#F8EBE6;color:var(--tinta)}
+.levar h4{margin:0 0 14px;font:400 26px/1.1 var(--serifa)}
+.levar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.levar li{display:grid;grid-template-columns:24px 1fr;font-size:15px;line-height:1.4;color:var(--texto)}
+.levar li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:5px;border:1.5px solid var(--rose)}
 .como .nota{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
 .como .nota p{margin:0 auto 0 0;color:#F1DED7}
 .como .nota svg{width:22px;height:22px;color:var(--champ);flex:none}
@@ -175,11 +217,23 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 .final .botao i{background:var(--rose);color:#fff}
 .final small{font-size:14px;color:#FFE3D8}
 
-.rodape{background:var(--cacau);color:#D9BFB7;padding:50px 0 30px;font-size:14px}
-.rodape .caixa{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.rodape .monograma{color:#F8EBE6}
-.rodape p{margin:0}
-.rodape .fim{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:block;text-align:center;font-size:13px;color:#A88B86}
+.rodape{background:var(--cacau);color:#D9BFB7;padding:80px 0 28px;font-size:15px;position:relative;overflow:hidden}
+.rodape .marca-d{position:absolute;right:-60px;bottom:-80px;width:440px;height:440px;color:rgba(248,235,230,.035);pointer-events:none}
+.rodape .marca-d .meio{fill:currentColor}
+.rodape .topo-r{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.09)}
+.rodape .monograma{color:#F8EBE6;margin:0}
+.rodape .monograma svg{width:58px;height:58px}
+.rodape .monograma .nome{font-size:38px}
+.rodape .monograma small{font-size:11px}
+.rodape .topo-r p{margin:0;font:italic 400 26px/1.2 var(--serifa);color:#F1DED7;max-width:22ch}
+.rodape .colunas{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding:44px 0}
+.rodape h4{margin:0 0 14px;font:600 13px var(--sans);color:var(--champ)}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rodape a{text-decoration:none;transition:color .3s}.rodape a:hover{color:#fff}
+.rodape .fim{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.09);font-size:13px;color:#A88B86}
+.rodape .fim p{margin:0;max-width:80ch}
+.rodape .subir{background:none;border:1px solid rgba(255,255,255,.18);color:#F1DED7;border-radius:99px;padding:9px 16px;font:600 13px var(--sans);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.rodape .subir:hover{background:rgba(255,255,255,.06)}
 
 /* botão do WhatsApp */
 .zap{position:fixed;right:20px;bottom:20px;z-index:35;display:flex;align-items:center;gap:12px;height:64px;padding:0 24px 0 8px;border-radius:99px;background:linear-gradient(95deg,var(--rose),#D99A80);color:#fff;text-decoration:none;box-shadow:0 18px 40px -14px rgba(58,23,32,.6);transform:translateY(120px);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
@@ -199,7 +253,6 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 .quiz.on .janela{transform:none;opacity:1}
 .janela header{display:flex;align-items:center;gap:14px;padding:22px 26px 0}
 .janela header .monograma{color:var(--tinta);margin-right:auto}
-.janela header .monograma span{border-color:var(--fio);font-size:19px}
 .fechar{width:42px;height:42px;border-radius:50%;border:1px solid var(--fio);background:#fff;cursor:pointer;display:grid;place-items:center}
 .fechar svg{width:16px;height:16px}
 .barra-q{height:4px;background:var(--creme2);border-radius:4px;margin:18px 26px 0;overflow:hidden}
@@ -249,18 +302,24 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
   .lista button span{font:600 15px var(--sans)}
   .lista button[aria-selected=true]{background:var(--cacau);color:#fff;border-color:var(--cacau)}
   .painel{min-height:0}
+  .fluxo{grid-template-columns:1fr;gap:40px}
+  .cel-w{position:relative;top:0}
+  .rodape .colunas{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
   body{font-size:16.5px}
   .menu{padding:8px 8px 8px 16px;gap:10px}
-  .monograma span{font-size:18px}.monograma small{display:none}.monograma b{font-size:26px}
+  .monograma .nome{font-size:20px}.monograma small{font-size:8.5px}.monograma svg{width:30px;height:30px}
   .menu .contato{padding:0 4px 0 14px;font-size:12px;height:42px}.menu .contato i{width:32px;height:32px}
   .heroi h1{font-size:clamp(58px,17vw,80px)}
   .heroi .sub{font-size:18px}
   .grade{grid-template-columns:1fr}
   .problemas,.quem,.areas{padding:80px 0}
   .como{padding:110px 0}
-  .passos{grid-template-columns:1fr}
+  .cel{width:260px;height:480px}
+  .etapa-c{grid-template-columns:44px 1fr;gap:12px;padding:20px 18px 20px 12px}.etapa-c::before{font-size:42px}.etapa-c h3{font-size:26px}
+  .levar ul{grid-template-columns:1fr}
+  .rodape .monograma .nome{font-size:30px}.rodape .monograma svg{width:46px;height:46px}
   .trio{grid-template-columns:1fr}
   .painel{padding:28px 22px}
   .final .bloco{padding:44px 26px}
@@ -272,8 +331,9 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eb" viewBox="0 0 100 100" fill="currentColor"><rect x="47" y="10" width="6" height="80"/><rect x="22" y="10" width="28" height="2.2"/><rect class="meio" x="30" y="48.9" width="20" height="2.2"/><rect x="22" y="87.8" width="28" height="2.2"/><path fill-rule="evenodd" d="M50 10h13c12 0 19 7.5 19 19.5S75 51 63 51H50v-2.2h12c8 0 13-7 13-19.3S70 12.2 62 12.2H50Z"/><path fill-rule="evenodd" d="M50 48.8h15c13 0 21 8.5 21 20.6S78 90 65 90H50v-2.2h14c9 0 15-7.5 15-18.4S73 51 64 51H50Z"/><path d="M22 10v8M22 82v8" stroke="currentColor" stroke-width="1.6"/></symbol></svg>
 <header class="menu" id="menu">
-  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advogada criminal</small></span></a>
+  <a class="monograma" href="#" aria-label="Elcimária Brito, início"><svg class="simbolo" aria-hidden="true"><use href="#eb"/></svg><span><span class="nome">Elcimária Brito</span><small>ADVOCACIA CRIMINAL</small></span></a>
   <nav><a href="#problemas">Como posso ajudar</a><a href="#quem">Quem sou</a><a href="#como">Como funciona</a><a href="#atuacao">Atuação</a></nav>
   <a class="contato" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp<i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i></a>
 </header>
@@ -324,12 +384,32 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
   <div class="fundo"></div>
   <svg class="b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C300 70 520 80 720 54S1160 0 1440 62V0Z" fill="#2A1214"/></svg>
   <div class="caixa">
-    <div class="cab"><h2 class="rev">Como funciona o atendimento</h2><p class="rev">Do primeiro contato à consulta, sem burocracia. Você sabe o que acontece em cada etapa.</p></div>
-    <div class="passos">
-      <article class="rev"><h3>Você manda uma mensagem</h3><p>Conte em poucas palavras o que aconteceu. Se tiver intimação ou número do processo, mande junto.</p></article>
-      <article class="rev"><h3>Marcamos a consulta</h3><p>On-line, por videochamada, ou presencial em Mineiros, no horário que funcionar para você.</p></article>
-      <article class="rev"><h3>Eu explico o seu caso</h3><p>Ouço tudo sem julgamentos, vejo os documentos e mostro os caminhos possíveis, um por um.</p></article>
-      <article class="rev"><h3>Você decide com calma</h3><p>Se seguirmos juntos, acompanho cada etapa e aviso sempre que algo mudar.</p></article>
+    <div class="cab"><h2 class="rev">Como funciona o atendimento</h2><p class="rev">Do primeiro contato à consulta, sem burocracia. Veja ao lado como é na prática.</p></div>
+    <div class="fluxo">
+      <div class="cel-w rev" aria-hidden="true">
+        <div class="cel"><div class="tela">
+          <div class="tela-top"><span class="av"><svg><use href="#eb"/></svg></span><span><b>Elcimária Brito</b><small>Advogada criminal</small></span></div>
+          <div class="conversa" id="conversa">
+            <div class="bal eu" data-e="0">Oi, Dra. Elcimária. Meu irmão recebeu uma intimação para depor na sexta. O que ele precisa fazer?<time>09:12</time></div>
+            <div class="digitando" data-e="0"><i></i><i></i><i></i></div>
+            <div class="bal ela" data-e="1">Bom dia! Vamos conversar com calma. Pode ser por videochamada amanhã, às 14h?<time>09:20</time></div>
+            <div class="bal eu" data-e="1">Pode sim, obrigado!<time>09:21</time></div>
+            <div class="bal card" data-e="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><b>Consulta marcada</b>Amanhã, 14h · videochamada</span></div>
+            <div class="bal ela" data-e="3">Atualização: o depoimento foi remarcado para o dia 12. Já estou acompanhando e te aviso de qualquer novidade.<time>16:05</time></div>
+          </div>
+          <div class="chamada-v" id="chamada-v"><img src="fotos/bracos.webp" alt=""><span class="eu-v">você</span><div class="barra-v"><span><b>Consulta on-line</b>00:18:42</span><span class="desl"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 15.5c5-4.5 13-4.5 18 0l-2.5 2.6-3.2-1.6v-2.4a11 11 0 0 0-6.6 0v2.4l-3.2 1.6Z"/></svg></span></div></div>
+        </div></div>
+        <span class="exemplo">Exemplo ilustrativo de atendimento</span>
+      </div>
+      <div>
+        <div class="etapas-c" id="etapas-c">
+          <article class="etapa-c ativa" data-e="0"><div><h3>Você manda uma mensagem</h3><p>Conte em poucas palavras o que aconteceu. Se tiver intimação, citação ou número do processo, mande uma foto junto.</p><span class="tag-c"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Pelo WhatsApp, a qualquer hora</span></div></article>
+          <article class="etapa-c" data-e="1"><div><h3>Marcamos a consulta</h3><p>Por videochamada, de onde você estiver, ou presencial em Mineiros, no horário que funcionar para você.</p><span class="tag-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Resposta de segunda a sexta, das 8h às 17h</span></div></article>
+          <article class="etapa-c" data-e="2"><div><h3>Eu explico o seu caso</h3><p>Ouço tudo sem julgamentos, vejo os documentos e mostro os caminhos possíveis, um por um, em linguagem clara.</p><span class="tag-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Tudo protegido pelo sigilo profissional</span></div></article>
+          <article class="etapa-c" data-e="3"><div><h3>Você decide e eu acompanho</h3><p>Se seguirmos juntos, cuido de cada etapa e aviso você sempre que algo mudar no caso.</p><span class="tag-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Atualizações pelo WhatsApp</span></div></article>
+        </div>
+        <div class="levar rev"><h4>Para a consulta, tenha em mãos</h4><ul><li>Intimação, citação ou mandado, se houver</li><li>Número do inquérito ou do processo</li><li>Documento com foto</li><li>Datas, nomes e o que você lembra do fato</li></ul></div>
+      </div>
     </div>
     <div class="nota rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Respondo de segunda a sexta, das 8h às 17h. Tudo o que você contar fica protegido pelo sigilo profissional.</p><a class="botao zapb" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Marcar consulta<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
   </div>
@@ -350,17 +430,26 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
   </div>
 </div></section>
 
-<footer class="rodape"><div class="caixa">
-  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advogada criminal</small></span></a>
-  <p>OAB/GO nº 80.219 · (64) 99652-9093 · <a href="https://instagram.com/elcimaria_" target="_blank" rel="noopener">@elcimaria_</a> · Mineiros (GO)</p>
-</div><div class="caixa"><p class="fim">Site de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. As orientações acima são gerais e não substituem a análise do seu caso.</p></div></footer>
+<footer class="rodape">
+  <svg class="marca-d simbolo" aria-hidden="true"><use href="#eb"/></svg>
+  <div class="caixa">
+    <div class="topo-r"><a class="monograma" href="#" aria-label="Elcimária Brito, início"><svg class="simbolo" aria-hidden="true"><use href="#eb"/></svg><span><span class="nome">Elcimária Brito</span><small>ADVOCACIA CRIMINAL</small></span></a><p>Escuta atenta e linguagem clara, da primeira mensagem ao fim do caso.</p></div>
+    <div class="colunas">
+      <div><h4>Navegação</h4><ul><li><a href="#problemas">Como posso ajudar</a></li><li><a href="#quem">Quem sou</a></li><li><a href="#como">Como funciona</a></li><li><a href="#atuacao">Áreas de atuação</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul><li>On-line, por videochamada</li><li>Presencial em Mineiros (GO), com horário marcado</li><li>Segunda a sexta, das 8h às 17h</li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5564996529093" target="_blank" rel="noopener">WhatsApp (64) 99652-9093</a></li><li><a href="https://instagram.com/elcimaria_" target="_blank" rel="noopener">Instagram @elcimaria_</a></li></ul></div>
+      <div><h4>Inscrição</h4><ul><li>Elcimária Brito, advogada</li><li>OAB/GO nº 80.219</li></ul></div>
+    </div>
+    <div class="fim"><p>Site de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. As orientações deste site são gerais e não substituem a análise do seu caso.</p><button class="subir" type="button" onclick="scrollTo({top:0,behavior:'smooth'})">Voltar ao topo ↑</button></div>
+  </div>
+</footer>
 
 <a class="zap" id="zap" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i><span><b>Precisa de ajuda agora?</b>Conte seu caso no WhatsApp</span></a>
 
 <div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
   <div class="veu" data-fecha></div>
   <div class="janela">
-    <header><span class="monograma"><b>EB</b><span>Elcimária Brito</span></span><button class="fechar" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <header><span class="monograma"><svg class="simbolo" aria-hidden="true"><use href="#eb"/></svg><span><span class="nome">Elcimária Brito</span><small>ADVOCACIA CRIMINAL</small></span></span><button class="fechar" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="barra-q"><i id="barra-q"></i></div>
     <div id="etapa-q"></div>
   </div>
@@ -475,10 +564,25 @@ h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01e
 
   // Menu, botão do WhatsApp e entradas.
   const menu = document.getElementById('menu'), zap = document.getElementById('zap'), contato = document.getElementById('contato');
-  const rola = () => { menu.classList.toggle('rolou', scrollY > 60); const c = contato.getBoundingClientRect(); zap.classList.toggle('on', scrollY > 300 && c.top > innerHeight * .6); };
+  const rola = () => { menu.classList.toggle('rolou', scrollY > 60); const c = contato.getBoundingClientRect(); const bt = [...document.querySelectorAll('.como .nota, .painel .botao, .prob.aberto .botao')].some((el) => { const r = el.getBoundingClientRect(); return r.bottom > innerHeight - 110 && r.top < innerHeight; }); zap.classList.toggle('on', scrollY > 300 && c.top > innerHeight * .6 && !bt); };
   addEventListener('scroll', rola, { passive: true }); rola();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rev').forEach((el) => { const irmaos = [...el.parentElement.children].filter((c) => c.classList.contains('rev')); el.style.transitionDelay = Math.min(irmaos.indexOf(el), 5) * 0.08 + 's'; io.observe(el); });
+  // Como funciona: a etapa no centro da tela comanda o celular.
+  const etapas = [...document.querySelectorAll('.etapa-c')], conversa = document.getElementById('conversa'), video = document.getElementById('chamada-v');
+  let atual = -1;
+  const ativa = (n) => {
+    if (n === atual) return; atual = n;
+    etapas.forEach((e, i) => e.classList.toggle('ativa', i === n));
+    video.classList.toggle('on', n === 2);
+    conversa.querySelectorAll('[data-e]').forEach((b, i) => {
+      const e = +b.dataset.e, ver = b.classList.contains('digitando') ? e === n : e <= n && e !== 2;
+      setTimeout(() => b.classList.toggle('on', ver), ver ? i * 140 : 0);
+    });
+  };
+  const ioE = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) ativa(etapas.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px' });
+  etapas.forEach((e, i) => { ioE.observe(e); e.addEventListener('click', () => ativa(i)); });
+  ativa(0);
   const faixa = document.querySelector('.faixa > div'); faixa.innerHTML += faixa.innerHTML;
 }
 </script>
