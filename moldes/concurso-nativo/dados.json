@@ -1435,5 +1435,71 @@
       }
     ],
     "legenda": "Eu depois de acertar a pegadinha da banca.\n\nAquela questão em que você quase marcou a errada e lembrou do detalhe no último segundo.\n\nComenta qual pegadinha você nunca mais erra.\n\n#concursopublico #concurseiros #concursos #estudos #concursocomlibero"
+  },
+  {
+    "id": "conselho-estudou-cansado-v2",
+    "titulo": "Estudou cansado hoje? (versão 2, com caixa de perguntas)",
+    "slides": [
+      {
+        "foto": "libero-estudio-punho.jpg",
+        "fotoPos": "center 0%",
+        "escurecer": 0.2,
+        "elementos": [
+          {
+            "texto": "Dia ruim\ntambém conta",
+            "estilo": "forte",
+            "y": 60,
+            "tam": 84,
+            "cor": "branco"
+          },
+          {
+            "texto": "30 minutos hoje > zero minutos",
+            "y": 320,
+            "tam": 36,
+            "cor": "amarelo"
+          },
+          {
+            "tipo": "pergunta",
+            "titulo": "O que mais te cansa nos estudos?",
+            "y": 1060,
+            "largura": 600
+          }
+        ]
+      }
+    ],
+    "legenda": "Dia ruim também conta.\n\n30 minutos hoje valem mais do que zero. Uma revisão, 10 questões ou um mapa mental já mantêm o ritmo.\n\nMe conta aqui: o que mais te cansa nos estudos?\n\n#concursopublico #concurseiros #concursos #estudos #concursocomlibero"
+  },
+  {
+    "id": "eu-acertei-a-pegadinha-v2",
+    "titulo": "Rei da pegadinha (versão 2, com quiz)",
+    "slides": [
+      {
+        "foto": "libero-coroa-paz.jpg",
+        "fotoPos": "center 20%",
+        "elementos": [
+          {
+            "texto": "Rei da\npegadinha",
+            "estilo": "forte",
+            "y": 60,
+            "tam": 90,
+            "cor": "amarelo",
+            "lado": "esquerda"
+          },
+          {
+            "tipo": "quiz",
+            "pergunta": "Validade do concurso: até quanto?",
+            "opcoes": [
+              "2 anos, prorrogável 1 vez",
+              "4 anos, sem prorrogação"
+            ],
+            "certa": 0,
+            "y": "base",
+            "largura": 620,
+            "escala": 0.8
+          }
+        ]
+      }
+    ],
+    "legenda": "Rei da pegadinha.\n\nResponde no quiz: a validade do concurso é de até 2 anos, prorrogável uma vez por igual período (art. 37, III, da Constituição).\n\nComenta qual pegadinha você nunca mais erra.\n\n#concursopublico #concurseiros #concursos #estudos #concursocomlibero"
   }
 ]

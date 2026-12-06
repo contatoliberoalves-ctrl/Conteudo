@@ -1,0 +1,154 @@
+{
+ "materia": "Direito Constitucional",
+ "tema": "Mandado de|segurança",
+ "subtitulo": "Direito **líquido e certo** contra !!ato ilegal!! de autoridade",
+ "decor": [
+  "escudo",
+  "documento",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Mandado de segurança== protege direito **líquido e certo**, não amparado por HC ou HD, contra ilegalidade ou abuso de poder de **autoridade pública** ou de quem exerce atribuição do Poder Público.",
+ "diagrama": {
+  "tipo": "fluxo",
+  "titulo": "do ato à liminar",
+  "etapas": [
+   {
+    "t": "Ato ilegal",
+    "ic": "documento",
+    "d": "de autoridade ou agente delegado"
+   },
+   {
+    "t": "Ciência",
+    "ic": "calendario",
+    "d": "começa o prazo de **120 dias**"
+   },
+   {
+    "t": "Impetração",
+    "ic": "escrevendo",
+    "d": "prova **pré-constituída**"
+   },
+   {
+    "t": "Liminar",
+    "ic": "raio",
+    "d": "suspende o ato se houver urgência"
+   }
+  ],
+  "rodape": "perdeu os 120 dias? !!não!! cabe MS, mas a ação comum ainda cabe"
+ },
+ "banca": "A Vunesp cobra o **prazo de 120 dias**, quem impetra o **coletivo** e os casos em que o MS !!não cabe!!, como contra lei em tese.",
+ "caixas": [
+  {
+   "titulo": "Individual",
+   "icone": "pessoa",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "documento",
+     "t": "**Líquido e certo**: fatos provados com documentos"
+    },
+    {
+     "ic": "predio",
+     "t": "Contra **autoridade** pública ou agente no exercício de atribuição pública"
+    },
+    {
+     "ic": "cronometro",
+     "t": "Prazo de **120 dias** da ciência (Lei 12.016, art. 23)"
+    }
+   ]
+  },
+  {
+   "titulo": "Coletivo",
+   "icone": "pessoas",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "**Partido** com representação no Congresso"
+    },
+    {
+     "ic": "check",
+     "t": "**Sindicato**, entidade de classe ou associação"
+    },
+    {
+     "ic": "aviso",
+     "t": "Associação: em funcionamento há !!1 ano!!"
+    },
+    {
+     "ic": "check",
+     "t": "Sem **autorização** dos associados (Súm. 629/STF)"
+    }
+   ]
+  },
+  {
+   "titulo": "Não cabe MS",
+   "icone": "proibido",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "x",
+     "t": "Contra **lei em tese** (Súm. 266/STF)"
+    },
+    {
+     "ic": "x",
+     "t": "Contra decisão judicial **transitada em julgado** (Súm. 268/STF)"
+    },
+    {
+     "ic": "x",
+     "t": "Como substituto de **ação de cobrança** (Súm. 269/STF)"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Individual × Coletivo",
+  "icone": "lupa",
+  "cab": [
+   "Individual",
+   "Coletivo"
+  ],
+  "linhas": [
+   [
+    "Quem",
+    "o titular do direito",
+    "partido, sindicato, entidade, associação"
+   ],
+   [
+    "Defende",
+    "direito próprio",
+    "direitos do grupo"
+   ],
+   [
+    "Base",
+    "art. 5º, LXIX",
+    "art. 5º, LXX"
+   ]
+  ]
+ },
+ "formula": [
+  "LÍQUIDO E CERTO = PROVADO COM DOCUMENTO",
+  "120 DIAS DA CIÊNCIA"
+ ],
+ "formulaSep": "·",
+ "comoCai": {
+  "enunciado": "Partido político só impetra mandado de segurança coletivo se estiver em funcionamento há pelo menos um ano.",
+  "gabarito": "ERRADO",
+  "explicacao": "O ano é exigido só da **associação**."
+ },
+ "exemplo": "A escrevente Bia teve as férias negadas por um ato da diretoria sem base legal, e tem tudo documentado. Ela impetra **mandado de segurança** dentro de 120 dias da ciência.",
+ "pegadinha": "**Líquido e certo** fala dos !!fatos!!, provados de plano. A questão de direito pode ser complexa (Súmula 625/STF).",
+ "passos": [
+  "Há prova **documental** pronta?",
+  "Quem praticou o ato é autoridade?",
+  "Já passaram 120 dias?",
+  "Cabe HC ou HD antes?"
+ ],
+ "fixar": [
+  "Sei os 120 dias",
+  "Sei quem impetra o coletivo",
+  "Sei as Súmulas 266 e 269"
+ ],
+ "fonte": "CF/88, art. 5º, LXIX e LXX · Lei 12.016/09 · Súm. 266, 268, 269, 625 e 629/STF"
+}

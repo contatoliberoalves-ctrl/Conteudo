@@ -153,6 +153,24 @@ const CAPAS = {
       ${s.selo ? `<div style="position:absolute;right:${s.seloR ?? -30}px;top:${s.seloY ?? -40}px;width:220px;height:220px;border-radius:50%;background:#FFB511;border:8px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;${T};font-size:${s.seloPx || 40}px;line-height:.92;color:${COR.tinta};z-index:5">${lista(s.selo).map(esc).join('<br>')}</div>` : ''}
     </div>`;
   },
+  // Chat: título e uma conversa com IA em balões (pergunta do aluno à direita, resposta da IA à esquerda com um trecho
+  // riscado em vermelho e o selo "não existe"). Campos: titulo, ts, pergunta, resposta, errado (trecho da resposta), selo.
+  chat: (s, t) => `<div style="${T};font-size:${s.ts || 120}px;line-height:1;color:${t.tit}">${linhas(s.titulo, t)}</div>
+    <div style="position:relative;width:860px;margin:56px auto 0;text-align:left;${I}">
+      <div style="margin-left:auto;width:max-content;max-width:600px;background:${COR.petroleo};color:#fff;border-radius:34px 34px 8px 34px;padding:22px 30px;font-size:32px;font-weight:600;line-height:1.3">${esc(s.pergunta)}</div>
+      <div style="display:flex;gap:18px;align-items:flex-end;margin-top:26px">
+        <div style="flex:none;width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 10px 24px rgba(0,0,0,.25)">✦</div>
+        <div style="position:relative;max-width:720px;background:#fff;color:${COR.tinta};border-radius:34px 34px 34px 8px;padding:24px 30px;font-size:31px;line-height:1.38;box-shadow:0 20px 40px rgba(0,0,0,.28)">${esc(s.resposta).replace(esc(s.errado || '¤'), `<span style="background:#FFE1E2;color:#C8262C;font-weight:800;text-decoration:line-through;text-decoration-thickness:4px">${esc(s.errado)}</span>`)}
+          ${s.selo ? `<div style="position:absolute;right:-30px;top:-46px;transform:rotate(9deg);border:6px solid #E5484D;color:#E5484D;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 18px;${T};font-size:44px;line-height:1">${esc(s.selo)}</div>` : ''}</div></div></div>`,
+  // Resultado: título e a lista de aprovados de um edital (folha branca com linhas cinza) com um nome em destaque
+  // marcado em verde e o carimbo. Campos: titulo, ts, cabecalho, destaque, carimbo.
+  resultado: (s, t) => `<div style="${T};font-size:${s.ts || 130}px;line-height:1;color:${t.tit}">${linhas(s.titulo, t)}</div>
+    <div style="position:relative;width:780px;margin:60px auto 0;background:#fff;border-radius:22px;padding:30px 36px 40px;box-shadow:0 30px 60px rgba(0,0,0,.32);transform:rotate(-2.5deg);text-align:left">
+      <div style="${S};font-size:22px;font-weight:800;letter-spacing:.16em;color:${COR.cinza};text-transform:uppercase">${esc(s.cabecalho || 'Resultado final · aprovados')}</div>
+      ${[1, 2, 3, 4, 5, 6].map(k => k === 4 ? `<div style="display:flex;align-items:center;gap:18px;margin-top:18px;background:#C9F5DD;border-radius:10px;padding:10px 14px;margin-left:-14px;margin-right:-14px"><span style="${T};font-size:40px;color:${COR.tinta}">${String(k).padStart(2, '0')}</span><span style="${S};font-size:32px;font-weight:800;color:${COR.tinta}">${esc(s.destaque || 'Você')}</span><span style="margin-left:auto;font-size:34px">✓</span></div>`
+        : `<div style="display:flex;align-items:center;gap:18px;margin-top:18px"><span style="${T};font-size:34px;color:#9FB7B1">${String(k).padStart(2, '0')}</span><span style="height:14px;border-radius:7px;background:#E3ECE9;width:${[60, 72, 50, 0, 66, 55][k - 1]}%"></span></div>`).join('')}
+      ${s.carimbo ? `<div style="position:absolute;right:-40px;bottom:-34px;transform:rotate(-12deg);border:7px solid #0BA457;color:#0BA457;background:rgba(255,255,255,.9);border-radius:16px;padding:8px 22px;${T};font-size:56px;line-height:1">${esc(s.carimbo)}</div>` : ''}
+    </div>`,
   curva: (s, t) => {
     const c = t.escuro ? '#fff' : COR.tinta, a = t.escuro ? '#FFB511' : '#0BA457';
     return `<div style="${T};font-size:${s.ts || 120}px;line-height:1.02;color:${t.tit}">${linhas(s.titulo, t)}</div>

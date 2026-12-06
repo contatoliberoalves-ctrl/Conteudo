@@ -1,0 +1,155 @@
+{
+ "materia": "Direito Constitucional",
+ "tema": "Injunção e|ação popular",
+ "subtitulo": "Quando **falta a lei** e quando o !!patrimônio!! é lesado",
+ "decor": [
+  "quebra_cabeca",
+  "predio",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Mandado de injunção== supre a **falta de norma** que impede exercer um direito da Constituição. ==Ação popular== permite ao **cidadão** anular ato lesivo ao patrimônio público e à moralidade.",
+ "diagrama": {
+  "tipo": "versus",
+  "titulo": "falta lei × lesão",
+  "a": {
+   "t": "MI",
+   "ic": "quebra_cabeca",
+   "cor": "roxo",
+   "d": [
+    "falta **norma regulamentadora**",
+    "art. 5º, LXXI",
+    "Lei 13.300/2016",
+    "titular do direito impetra"
+   ]
+  },
+  "b": {
+   "t": "AP",
+   "ic": "predio",
+   "cor": "verde",
+   "d": [
+    "ato **lesivo** ao patrimônio",
+    "art. 5º, LXXIII",
+    "Lei 4.717/1965",
+    "só o **cidadão** (eleitor)"
+   ]
+  },
+  "centro": "×",
+  "rodape": "ação popular: autor __isento__ de custas, salvo má-fé"
+ },
+ "banca": "A banca confunde MI com **ADO**, diz que pessoa jurídica propõe ação popular (!!não propõe!!) e cobra os efeitos da decisão no MI.",
+ "caixas": [
+  {
+   "titulo": "Injunção",
+   "icone": "quebra_cabeca",
+   "cor": "roxo",
+   "itens": [
+    {
+     "ic": "aviso",
+     "t": "Cabe quando a falta de norma torna **inviável** um direito constitucional"
+    },
+    {
+     "ic": "pessoa",
+     "t": "Efeito, em regra, **entre as partes** (Lei 13.300, art. 9º)"
+    },
+    {
+     "ic": "pessoas",
+     "t": "Pode valer para **todos** quando necessário"
+    },
+    {
+     "ic": "check",
+     "t": "**Coletivo**: MP, partido, sindicato, associação e Defensoria"
+    }
+   ]
+  },
+  {
+   "titulo": "Ação popular",
+   "icone": "predio",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Anula ato lesivo ao **patrimônio**, à **moralidade**, ao **meio ambiente** e ao patrimônio histórico"
+    },
+    {
+     "ic": "cartao",
+     "t": "Autor: **cidadão**, provado com o título de eleitor"
+    },
+    {
+     "ic": "dinheiro",
+     "t": "**Isento** de custas e sucumbência, salvo má-fé"
+    }
+   ]
+  },
+  {
+   "titulo": "Não propõe AP",
+   "icone": "proibido",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "x",
+     "t": "**Pessoa jurídica** (Súm. 365/STF)"
+    },
+    {
+     "ic": "x",
+     "t": "Quem **não é eleitor**"
+    },
+    {
+     "ic": "aviso",
+     "t": "O **MP** não propõe, mas pode prosseguir se o autor desistir"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "MI × ADO",
+  "icone": "lupa",
+  "cab": [
+   "MI",
+   "ADO"
+  ],
+  "linhas": [
+   [
+    "Quem",
+    "titular do direito",
+    "legitimados do art. 103"
+   ],
+   [
+    "Onde",
+    "juízo competente",
+    "só no STF"
+   ],
+   [
+    "Para quê",
+    "exercer o direito",
+    "declarar a omissão"
+   ]
+  ]
+ },
+ "formula": [
+  "MI = FALTA A LEI",
+  "AP = LESÃO AO PATRIMÔNIO"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "Associação pode propor ação popular para anular contrato lesivo ao patrimônio do município.",
+  "gabarito": "ERRADO",
+  "explicacao": "Só o **cidadão** (Súmula 365/STF)."
+ },
+ "exemplo": "O prefeito contrata, sem licitação, a empresa do cunhado por valor acima do mercado. O eleitor Caio, com o título em dia, entra com **ação popular** para anular o contrato.",
+ "pegadinha": "No MI a decisão vale, em regra, !!só para as partes!!. Valer para todos é exceção prevista na Lei 13.300/2016.",
+ "passos": [
+  "Falta uma **lei**?",
+  "Ou o ato **lesa** o patrimônio?",
+  "Quem está propondo?",
+  "É eleitor?"
+ ],
+ "fixar": [
+  "Sei MI × ADO",
+  "Sei a Súmula 365",
+  "Sei a isenção de custas"
+ ],
+ "fonte": "CF/88, art. 5º, LXXI e LXXIII, e art. 103 · Leis 13.300/16 e 4.717/65 · Súm. 365/STF"
+}

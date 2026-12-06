@@ -34,3 +34,11 @@ Fundo petróleo com grade, manchete (`manchete`, `ts`, `selo`, `sub`), capa do P
 
 ## Quiz rápido de uma página (`tipo: "post"`, `visual: "quiz"`)
 Fundo petróleo com grade, selo "Quiz rápido" (`selo`), `assunto` numa pílula, `pergunta` (linhas, `[[palavra]]` em caixa verde; `ts`), `contexto` opcional, `opcoes` (2 a 4, viram A–D em cartões brancos; `to` = px do texto), barra "Comenta a letra" (`rodape`, padrão "gabarito nos comentários") e `fonte` em letra pequena. O `gabarito` fica só no dados.json, para a legenda ou o comentário fixado. Só pergunte o que está na lei ou no edital.
+
+## Capas `chat` e `resultado`
+- `chat`: conversa com IA (pergunta à direita, resposta com o trecho `errado` riscado e o selo `selo`). Ex.: `ia-inventou-artigo`.
+- `resultado`: lista de aprovados com um nome em destaque (`destaque`), `cabecalho` e o `carimbo`. Ex.: `passou-quando-te-chamam`.
+Varie a capa de um post para o outro (visual e estilo), para o leitor ver que é um post novo.
+
+## Mapas mentais para o Instagram (estilo dos produtos)
+Os mapas de post usam a ficha de revisão dos produtos (`mapas/mapa.mjs`, A4 deitada, 1754×1240): os .json ficam em `mapas/insta/<NN-materia>/<NN-tema>.json` (no git, porque são públicos). Gerar: `ESCALA=1 node mapas/mapa.mjs mapas/insta`. Mapa de 1 página = 1 ficha; mapa de 3 páginas = 3 fichas no mesmo carrossel. Copie os PNGs de `mapas/insta/saida/png/` para `saida/<post>/1.png…` antes de atualizar a galeria.

@@ -1,0 +1,22 @@
+{
+ "materia": "Direito Administrativo", "tema": "Atos|Administrativos",
+ "subtitulo": "Como o ato **nasce**, o que ele !!pode!! e como ele ~~morre~~",
+ "decor": ["lampada","pergaminho","lapis"],
+ "bonecos": {"topo": "apontando_esquerda"},
+ "frase": "==Ato administrativo== é a manifestação **unilateral** da Administração, sob regime de **direito público**, que cria, modifica ou extingue situações jurídicas.\n**Ato da Administração** é mais amplo: inclui contratos, atos de direito privado e atos materiais.",
+ "diagrama": {"tipo":"versus","titulo":"como o ato morre","a":{"t":"Anulação","ic":"juiz","cor":"vermelho","d":["por **ilegalidade**","Administração ou Judiciário","efeito ==ex tunc==: volta tudo"]},"b":{"t":"Revogação","ic":"revogar","cor":"verde","d":["por **inconveniência**","só a Administração","efeito ==ex nunc==: daqui pra frente"]},"centro":"×","rodape":"vício sanável? dá pra salvar: __convalidação__"},
+ "banca": "O ato **nasce** com 5 requisitos, **age** com 4 atributos e **morre** por !!anulação!! (ilegal) ou !!revogação!! (inconveniente). A pegadinha troca ==quem pode== e ==se o efeito retroage==.",
+ "caixas": [
+  {"titulo":"Requisitos","icone":"predio","cor":"verde","sigla":"CO · FI · FO · MO · OB","itens":[{"ic":"cadeado","t":"**Competência**: quem pode. Não se delega ato normativo, recurso nem competência exclusiva (art. 13)"},{"ic":"cadeado","t":"**Finalidade**: sempre o interesse público"},{"ic":"cadeado","t":"**Forma**: em regra, escrita"},{"ic":"balao","t":"**Motivo**: o porquê do ato"},{"ic":"pacote","t":"**Objeto**: o que o ato faz"}]},
+  {"titulo":"Atributos","icone":"raio","cor":"azul","sigla":"P · A · T · I","itens":[{"ic":"check","t":"**Presunção** de legitimidade: ==relativa==, admite prova em contrário"},{"ic":"raio","t":"**Autoexecutoriedade**: executa sem o Judiciário, !!só!! com lei ou urgência"},{"ic":"livros","t":"**Tipicidade**: figura prevista em lei"},{"ic":"aviso","t":"**Imperatividade**: obriga sem concordância. !!Não!! existe em atos negociais e enunciativos"}]},
+  {"titulo":"Tem conserto?","icone":"ferramentas","cor":"teal","intro":"__Convalidação__ corrige vício sanável com efeito ==retroativo==.","itens":[{"ic":"check","t":"**Competência**, salvo exclusiva"},{"ic":"check","t":"**Forma**, salvo essencial"},{"ic":"proibido","t":"Finalidade, motivo e objeto: em regra, !!não!!"}],"nota":"Sem lesão ao interesse público nem prejuízo a terceiros (art. 55)."}
+ ],
+ "tabela": {"titulo":"Anular × revogar","icone":"lupa","cab":["Anulação","Revogação"],"linhas":[["Por quê","ilegalidade","inconveniência"],["Quem","Adm. ou Judiciário","só a Adm."],["Efeito","**ex tunc**\nvolta tudo","**ex nunc**\ndaqui pra frente"],["Prazo","5 anos se favorável, salvo má-fé","não tem, mas há limites"]]},
+ "formula": ["COMPETÊNCIA + FINALIDADE + FORMA = SEMPRE VINCULADOS","MOTIVO + OBJETO = MÉRITO"], "formulaSep": "≠",
+ "comoCai": {"enunciado":"O Judiciário pode revogar ato do Executivo por ser inconveniente.","gabarito":"ERRADO","explicacao":"Ao julgar, ele só **anula** (Súmula 473/STF)."},
+ "exemplo": "Prefeitura dá **licença** para construir e descobre que o terreno é área protegida: licença ilegal, **anula** (ex tunc). Revogar não dá: licença é !!ato vinculado!!.",
+ "pegadinha": "Anular ato favorável: !!5 anos!!, salvo má-fé (art. 54). Revogação não alcança ato **vinculado**, **consumado** ou com **direito adquirido**.",
+ "passos": ["**Legalidade** ou **conveniência**?","Quem age: Adm. ou Judiciário?","O efeito volta ou segue?","Vinculado, consumado, direito adquirido?"],
+ "fixar": ["Sei COFIFOMOB e PATI","Sei quem anula e quem revoga","Sei o prazo de 5 anos"],
+ "fonte": "Lei 9.784/1999, arts. 13, 53 a 55 · Súmula 473/STF"
+}

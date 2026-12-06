@@ -1,0 +1,76 @@
+[
+  {
+    "id": "atos-administrativos",
+    "titulo": "Atos administrativos · mapa infinito",
+    "materia": "Direito Administrativo",
+    "kicker": ["Mapas do edital", "Revisão visual"],
+    "titulo1": "Atos",
+    "titulo2": "Administrativos",
+    "sub": "Como o ato ==nasce==, o que ele ^^pode^^ e como ele !!morre!!",
+    "frase": {
+      "t": "Em uma frase",
+      "p": [
+        "__Ato administrativo__ é a manifestação **unilateral** da Administração, sob regime de **direito público**, que cria, modifica ou extingue situações jurídicas.",
+        "**Ato da Administração** é mais amplo: inclui contratos, atos de direito privado e atos materiais."
+      ]
+    },
+    "banca": {
+      "t": "O que a banca quer",
+      "p": "O ato ==nasce== com 5 requisitos, ++age++ com 4 atributos e !!morre!! por !!anulação!! (ilegal) ou !!revogação!! (inconveniente). A pegadinha troca __quem pode__ e __se o efeito retroage__."
+    },
+    "linha": {
+      "ato": "Ato\npraticado",
+      "hoje": "Hoje",
+      "anula": { "t": "Anulação", "d": "ilegal · volta tudo · **ex tunc**" },
+      "revoga": { "t": "Revogação", "d": "inconveniente · **ex nunc**" },
+      "nota": "vício sanável? dá pra salvar: ==convalidação==",
+      "tempo": "tempo →"
+    },
+    "requisitos": {
+      "t": "Requisitos", "ic": "predio", "sigla": "CO · FI · FO · MO · OB",
+      "itens": [
+        { "ic": "cadeado", "t": "**Competência**: quem pode. Não se delega ato normativo, recurso nem competência exclusiva (art. 13)" },
+        { "ic": "cadeado", "t": "**Finalidade**: sempre o interesse público" },
+        { "ic": "cadeado", "t": "**Forma**: em regra, escrita" },
+        { "ic": "pensamento", "t": "**Motivo**: o porquê do ato" },
+        { "ic": "caixa", "t": "**Objeto**: o que o ato faz" }
+      ]
+    },
+    "atributos": {
+      "t": "Atributos", "ic": "raio", "sigla": "P · A · T · I",
+      "itens": [
+        { "ic": "check", "t": "**Presunção** de legitimidade: __relativa__, admite prova em contrário" },
+        { "ic": "raio", "t": "**Autoexecutoriedade**: executa sem o Judiciário, !!só!! com lei ou urgência" },
+        { "ic": "livros", "t": "**Tipicidade**: figura prevista em lei" },
+        { "ic": "alerta", "t": "**Imperatividade**: obriga sem concordância. !!Não!! existe em atos negociais e enunciativos" }
+      ]
+    },
+    "faixa": ["Competência + Finalidade + Forma = sempre vinculados", "Motivo + Objeto = mérito"],
+    "fixar": { "t": "Para fixar", "itens": ["Sei COFIFOMOB e PATI", "Sei quem anula e quem revoga", "Sei o prazo de 5 anos"] },
+    "conserto": {
+      "t": "Tem conserto?",
+      "p": "**Convalidação** corrige vício sanável com efeito __retroativo__.",
+      "itens": [
+        { "ic": "check", "t": "**Competência**, salvo exclusiva" },
+        { "ic": "check", "t": "**Forma**, salvo essencial" },
+        { "ic": "proibido", "t": "Finalidade, motivo e objeto: em regra, !!não!!" }
+      ],
+      "rodape": "Sem lesão ao interesse público nem prejuízo a terceiros (art. 55)."
+    },
+    "tabela": {
+      "t": "Anular × Revogar",
+      "cols": ["Anulação", "Revogação"],
+      "linhas": [
+        ["Por quê", "ilegalidade", "inconveniência"],
+        ["Quem", "Adm. ou Judiciário", "só a Adm."],
+        ["Efeito", "**ex tunc**\nvolta tudo", "**ex nunc**\ndaqui pra frente"],
+        ["Prazo", "5 anos se favorável, salvo má-fé", "não tem, mas há limites"]
+      ]
+    },
+    "questao": { "t": "Como cai na questão", "p": "“O Judiciário pode revogar ato do Executivo por ser inconveniente.” !!ERRADO.!! Ao julgar, ele só ==anula== (Súmula 473/STF)." },
+    "exemplo": { "t": "Exemplo do Líbero", "p": "Prefeitura dá ==licença== para construir e descobre que o terreno é área protegida: licença ilegal, ==anula== (ex tunc). Revogar não dá: licença é !!ato vinculado!!." },
+    "pegadinha": { "t": "Cuidado: pegadinha", "p": "Anular ato favorável: !!5 anos!!, salvo má-fé (art. 54). Revogação não alcança ato ++vinculado++, ++consumado++ ou com ++direito adquirido++." },
+    "passos": { "t": "Passo mental", "itens": ["==Legalidade== ou ==conveniência==?", "Quem age: Adm. ou Judiciário?", "O efeito volta ou segue?", "Vinculado, consumado, direito adquirido?"] },
+    "fonte": "Lei 9.784/1999, arts. 13, 53 a 55 · Súmula 473/STF"
+  }
+]

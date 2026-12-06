@@ -1,0 +1,164 @@
+{
+ "materia": "Direito Constitucional",
+ "tema": "Habeas corpus|e habeas data",
+ "subtitulo": "Liberdade de **ir e vir** e direito aos !!seus dados!!",
+ "decor": [
+  "algemas",
+  "fichario",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Habeas corpus== protege a **liberdade de locomoção** contra ilegalidade ou abuso de poder. ==Habeas data== garante **conhecer ou corrigir** informações sobre a própria pessoa em bancos de dados públicos.",
+ "diagrama": {
+  "tipo": "versus",
+  "titulo": "cada um no seu quadrado",
+  "a": {
+   "t": "HC",
+   "ic": "algemas",
+   "cor": "azul",
+   "d": [
+    "**liberdade** de locomoção",
+    "art. 5º, LXVIII",
+    "qualquer pessoa impetra",
+    "dispensa advogado"
+   ]
+  },
+  "b": {
+   "t": "HD",
+   "ic": "fichario",
+   "cor": "teal",
+   "d": [
+    "**dados** do impetrante",
+    "art. 5º, LXXII",
+    "exige recusa prévia",
+    "Lei 9.507/1997"
+   ]
+  },
+  "centro": "×",
+  "rodape": "os dois são __gratuitos__ (art. 5º, LXXVII)"
+ },
+ "banca": "A banca troca o objeto: HC para !!dados!!, HD para !!prisão!!. E pergunta se o HD dispensa o pedido administrativo: !!não dispensa!!.",
+ "caixas": [
+  {
+   "titulo": "Habeas corpus",
+   "icone": "algemas",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "escudo",
+     "t": "**Preventivo**: contra a ameaça; gera salvo-conduto"
+    },
+    {
+     "ic": "desbloqueado",
+     "t": "**Repressivo**: contra a prisão já feita"
+    },
+    {
+     "ic": "pessoa",
+     "t": "Qualquer pessoa impetra, em favor próprio ou de outra"
+    },
+    {
+     "ic": "proibido",
+     "t": "Punição disciplinar militar: !!não!! cabe no mérito (art. 142, § 2º)"
+    }
+   ]
+  },
+  {
+   "titulo": "Habeas data",
+   "icone": "fichario",
+   "cor": "teal",
+   "itens": [
+    {
+     "ic": "lupa",
+     "t": "**Conhecer** informações sobre o impetrante"
+    },
+    {
+     "ic": "lapis",
+     "t": "**Retificar** dados errados"
+    },
+    {
+     "ic": "aviso",
+     "t": "Exige **recusa** do pedido administrativo (Súmula 2/STJ)"
+    },
+    {
+     "ic": "predio",
+     "t": "Bancos de entidades **governamentais** ou de caráter público"
+    }
+   ]
+  },
+  {
+   "titulo": "Custo e advogado",
+   "icone": "dinheiro",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "HC e HD: **gratuitos** (art. 5º, LXXVII)"
+    },
+    {
+     "ic": "check",
+     "t": "HC: !!dispensa!! advogado"
+    },
+    {
+     "ic": "x",
+     "t": "HD: precisa de **advogado**"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "HC × HD",
+  "icone": "lupa",
+  "cab": [
+   "HC",
+   "HD"
+  ],
+  "linhas": [
+   [
+    "Protege",
+    "locomoção",
+    "informações"
+   ],
+   [
+    "Quem",
+    "qualquer pessoa",
+    "o titular dos dados"
+   ],
+   [
+    "Advogado",
+    "dispensa",
+    "precisa"
+   ],
+   [
+    "Antes",
+    "nada",
+    "recusa administrativa"
+   ]
+  ]
+ },
+ "formula": [
+  "HC = CORPO (IR E VIR)",
+  "HD = DADOS (INFORMAÇÃO)"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "O habeas data pode ser impetrado direto, sem pedido prévio à entidade que guarda as informações.",
+  "gabarito": "ERRADO",
+  "explicacao": "Precisa da **recusa** administrativa (Súmula 2/STJ)."
+ },
+ "exemplo": "Bia teve o crédito negado porque um cadastro do Estado aponta uma dívida que ela já pagou. Pede a correção e o órgão recusa: cabe **habeas data** para retificar.",
+ "pegadinha": "HC protege a **liberdade de locomoção**. Condenação !!só a multa!! não admite habeas corpus (Súmula 693/STF).",
+ "passos": [
+  "Está em jogo **ir e vir**?",
+  "Ou são **dados** da própria pessoa?",
+  "Houve recusa administrativa?",
+  "Precisa de advogado?"
+ ],
+ "fixar": [
+  "Sei o objeto de cada um",
+  "Sei a Súmula 2 do STJ",
+  "Sei que são gratuitos"
+ ],
+ "fonte": "CF/88, art. 5º, LXVIII, LXXII e LXXVII · Lei 9.507/97 · Súm. 2/STJ e 693/STF"
+}
