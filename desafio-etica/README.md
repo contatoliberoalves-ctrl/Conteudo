@@ -7,17 +7,18 @@ Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página ú
 - **Primeiro acesso**: nome e foto, cronograma e guia "Como usar", com o Prof. Líbero recortado. O guia também abre pelo menu.
 - **Hoje**: anéis da meta, missões, dica do Prof. Líbero, artigo mais cobrado, sequência e o aviso do admin.
 - **Cronograma**:
-  - rota de 7 ou 14 dias;
-  - completo ou foco em leitura, questões, dicas ou mapa;
-  - tempo por dia, que define a meta de cada dia;
-  - lista dos dias.
+  - cartão "Seu plano" com dias fechados, % da rota, média de minutos e dias restantes;
+  - configuração em três colunas: duração (7 ou 14 dias), o que estudar (completo ou foco) e tempo por dia;
+  - meta de hoje e linha do tempo dos dias agrupada por semana;
+  - tabela com o conteúdo de cada dia.
 - **Leitura**: o dia e a incidência geral.
 - **Questões**:
   - o dia ou a rota inteira;
   - filtros: não respondidas, erradas, certas, marcadas e assunto;
   - sortear, refazer e atalhos de teclado.
 - **Dicas**: 10 capas diferentes por dia e filtros.
-- **Mapa mental** e **Desempenho**.
+- **Mapas mentais**: 30 mapas escritos à mão (`mapas.json`, também na chave `mapas` do conteúdo). Cada mapa tem ramos, base legal e pegadinha. A biblioteca traz os mapas do dia em destaque e os agrupa por bloco. Cada mapa abre em `#mapa/<id>`, com "Testar memória", "Marcar como revisado" (+15 XP), anterior e próximo e "Apontar erro". A ligação de cada mapa a um dia fica em `MD` no código, para as rotas de 14 e de 7 dias, e entra na meta do dia.
+- **Desempenho**.
 - **Aulas bônus**: 12 aulas do YouTube (temáticas, Desafio OAB 45 e Maratona), lista `AULAS` no código ou `aulas` na configuração. Cada aula abre num player com comentários e vale XP ao marcar como assistida. A "Revisão final ao vivo" só abre para quem comprou o adicional.
 - **Comentários e erros**: o aluno comenta questões (depois de responder) e aulas, e aponta erros em questões, dicas e aulas. Tudo fica na tabela `etica48_comentarios`; comentário só aparece para a turma depois de aprovado na aba Administração → Comentários, onde o professor também responde e marca erros como corrigidos.
 - **Administração**, só para admin:
@@ -32,7 +33,7 @@ Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página ú
   - Função `etica48-admin`, cujo código está em `supabase/etica48-admin/index.ts`.
   - O conteúdo pago fica no banco (`etica48_conteudo`, chave `v1`) e só é entregue a aluno ativo. Ele fica em cache para uso offline.
   - O progresso sincroniza por aluno.
-- **Demonstração** (Artifact https://claude.ai/artifact/Cqx6dzFdZLqqog84DziQMy): o Artifact não acessa o Supabase. Usa o `data.json` publicado ao lado, guarda o progresso no navegador e mostra dados de exemplo no admin.
+- **Demonstração** (Artifact https://claude.ai/artifact/Cqx6dzFdZLqqog84DziQMy): o Artifact não acessa o Supabase. Usa o `data.json` publicado ao lado, guarda o progresso no navegador. O admin aparece vazio, porque os alunos só existem no servidor.
 
 "Remover" tira o aluno só deste desafio. A conta de login é a mesma das outras plataformas do Líbero, por isso "Reenviar acesso" troca a senha de todas.
 
@@ -44,7 +45,9 @@ Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página ú
 A chave de assinatura (`apk/etica48.keystore`) fica fora do git. Guarde-a: atualizações do app precisam da mesma chave.
 
 ## Fora do git (repositório público)
-- `data.json`: questões, leituras, dicas e ranking. Para recriá-lo a partir do zip da plataforma antiga:
+- `data.json`: questões, leituras, dicas, ranking e mapas.
+- `mapas.json`: os 30 mapas mentais. Para atualizar o banco, junte o arquivo ao `dados` da linha `v1` de `etica48_conteudo`, na chave `mapas`.
+- Para recriar o `data.json` (sem os mapas) a partir do zip da plataforma antiga:
 
       python3 -I extrair_dados.py caminho/para/codigo/index.html
 
