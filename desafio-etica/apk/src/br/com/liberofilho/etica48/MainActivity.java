@@ -9,12 +9,19 @@ import android.os.Bundle;
 import android.view.Window;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** Abre a plataforma (assets/www/index.html) num WebView em tela cheia. */
+/**
+ * Abre a plataforma (assets/www) num WebView em tela cheia. As páginas são servidas
+ * num endereço https próprio (HOST), para o YouTube aceitar os vídeos incorporados
+ * e o login, o armazenamento local e o Supabase funcionarem como num site.
+ */
 public class MainActivity extends Activity {
+    private static final String HOST = "app.eticagabaritada.local";
     private static final int FOTO = 7;
     private WebView web;
     private ValueCallback<Uri[]> escolha;
@@ -31,14 +38,24 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (!HOST.equals(u.getHost())) return null;
+                String path = u.getPath();
+                if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
+                try {
+                    String mime = path.endsWith(".html") ? "text/html" : path.endsWith(".webp") ? "image/webp"
+                        : path.endsWith(".png") ? "image/png" : path.endsWith(".json") ? "application/json" : "application/octet-stream";
+                    return new WebResourceResponse(mime, "utf-8", getAssets().open("www" + path));
+                } catch (Exception e) { return null; }
+            }
+            @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                if (url.startsWith("file:")) return false;
+                if (url.startsWith("https://" + HOST)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
                 return true;
             }
@@ -66,7 +83,7 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(true);
         setContentView(web);
         if (b != null) web.restoreState(b);
-        else web.loadUrl("file:///android_asset/www/index.html");
+        else web.loadUrl("https://" + HOST + "/index.html");
     }
 
     @Override

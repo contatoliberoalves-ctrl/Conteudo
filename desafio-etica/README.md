@@ -1,6 +1,6 @@
 # Desafio Ética Gabaritada · OAB 48
 
-Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página única (`index.html`). Visual: fundo branco, vinho e rosa, Sora + Inter, símbolo "E" com a bolinha de gabarito.
+Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página única (`index.html`). Visual: fundo branco, vinho e rosa, Sora + Inter, símbolo "E" com a bolinha de gabarito; marca "Ética Gabaritada · Com Líbero". Os bonequinhos do Líbero (cartoon) aparecem no guia, nas páginas e nas respostas; a foto real só no login.
 
 ## Telas
 - **Entrada**: login com e-mail e senha.
@@ -17,7 +17,9 @@ Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página ú
   - filtros: não respondidas, erradas, certas, marcadas e assunto;
   - sortear, refazer e atalhos de teclado.
 - **Dicas**: 10 capas diferentes por dia e filtros.
-- **Mapa mental**, **Desempenho** e **Aula bônus**. A Aula bônus só aparece para quem comprou; os outros alunos veem o link de compra.
+- **Mapa mental** e **Desempenho**.
+- **Aulas bônus**: 12 aulas do YouTube (temáticas, Desafio OAB 45 e Maratona), lista `AULAS` no código ou `aulas` na configuração. Cada aula abre num player com comentários e vale XP ao marcar como assistida. A "Revisão final ao vivo" só abre para quem comprou o adicional.
+- **Comentários e erros**: o aluno comenta questões (depois de responder) e aulas, e aponta erros em questões, dicas e aulas. Tudo fica na tabela `etica48_comentarios`; comentário só aparece para a turma depois de aprovado na aba Administração → Comentários, onde o professor também responde e marca erros como corrigidos.
 - **Administração**, só para admin:
   - visão geral da turma;
   - alunos: busca, filtros, ficha do aluno, editar, reenviar acesso, zerar, remover, ações em massa e exportar CSV;
@@ -46,4 +48,4 @@ A chave de assinatura (`apk/etica48.keystore`) fica fora do git. Guarde-a: atual
 
       python3 -I extrair_dados.py caminho/para/codigo/index.html
 
-- `fotos/`: recortes do Líbero, que estão no Drive (`libero.png` e `libero-mk-cut.png`).
+- `fotos/`: recortes do Líbero, que estão no Drive (`libero.png` e `libero-mk-cut.png`), e `fotos/bonecos/` (18 bonequinhos do zip "Libero_Filho_40_Personagens", recortados e em WebP de 520 px de altura).

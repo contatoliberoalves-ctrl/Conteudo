@@ -15,6 +15,7 @@ node icones.js
 # conteúdo web: só a página e as fotos; o conteúdo pago vem do servidor depois do login
 cp ../index.html "$OUT/assets/www/index.html"
 cp ../fotos/*.webp "$OUT/assets/www/fotos/"
+mkdir -p "$OUT/assets/www/fotos/bonecos" && cp ../fotos/bonecos/*.webp "$OUT/assets/www/fotos/bonecos/"
 
 javac --release 8 -nowarn -classpath "$JAR" -d "$OUT/classes" src/br/com/liberofilho/etica48/*.java
 "$BT/dx" --dex --output="$OUT/classes.dex" "$OUT/classes"

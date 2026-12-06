@@ -174,7 +174,7 @@ tr:last-child td{border-bottom:0}
 .trio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:14px;align-items:stretch}
 .trio .card{display:flex;flex-direction:column;gap:12px}
 .profTip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
-.profTip img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:var(--blush);border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.profTip img{width:58px;height:auto}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:auto}
 .week div{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
 .week i{width:100%;aspect-ratio:1;max-width:38px;border-radius:12px;background:var(--blush);display:grid;place-items:center;color:#fff}
@@ -432,11 +432,52 @@ tr:last-child td{border-bottom:0}
 #focus .t b{font-family:var(--disp);font-size:clamp(40px,6.4vw,62px);letter-spacing:-.04em;line-height:1;color:var(--w800)}
 #focus .t span{color:var(--muted);font-size:14px;font-weight:600}
 #focus .fbot{display:grid;justify-items:center;gap:14px;text-align:center}
+/* bonecos, aulas e comentários */
+.brand small.com{font:700 13.5px var(--disp);color:var(--w500);letter-spacing:-.01em}
+.ttl{display:flex;align-items:flex-end;gap:16px}
+.ttl img{height:104px;width:auto;flex:none;margin-bottom:-4px;filter:drop-shadow(0 10px 10px #4b123122)}
+.exp.xb{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:start}
+.exp.xb img{width:62px;height:auto}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.vc{display:grid;align-content:start;text-align:left;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;transition:transform .3s var(--ease),box-shadow .3s}
+.vc:hover{transform:translateY(-4px);box-shadow:0 24px 36px -24px #4b123177}
+.vt{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,var(--w600),var(--w950));overflow:hidden;display:grid;place-items:center}
+.g-oab45 .vt{background:linear-gradient(145deg,var(--w500),var(--w800))}
+.g-maratona .vt{background:linear-gradient(145deg,#c98a2b,#5a2a12)}
+.vt img.yt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#260919b3)}
+.vn{position:absolute;left:14px;bottom:6px;z-index:1;font:800 34px var(--disp);color:#fff;letter-spacing:-.04em}
+.vp{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;color:var(--w800);transition:transform .3s var(--ease)}
+.vc:hover .vp{transform:scale(1.1)}
+.vp .ico{fill:currentColor;stroke:none;margin-left:3px}
+.vt .tag{position:absolute;top:10px;left:10px;z-index:1}
+.vt .seenb{position:absolute;top:10px;right:10px;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.vt .seenb .ico{width:15px;height:15px;stroke-width:3}
+.vb2{padding:14px 16px;display:grid;gap:4px}.vb2 b{font-family:var(--disp);font-size:16px;line-height:1.25}.vb2 span{font-size:13px;color:var(--muted);font-weight:600}
+.sheet .video{border-radius:18px}
+.disc{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px}
+.disc h3{display:flex;align-items:center;gap:8px}
+.cm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.cm .avatar{width:40px;height:40px;font-size:16px}
+.cm p{font-size:15px;margin-top:2px}
+.cm .row{gap:8px}
+.cm.mine{display:block;font-size:14px;padding:10px 14px;border-radius:14px;background:#fbf0e2;border:1px solid #f1dcbc}
+.resp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--soft);border:1px solid #f3d9e5;font-size:14.5px}
+.resp img{width:30px;height:auto}
+.cmform{display:grid;gap:8px}.cmform textarea,.errform textarea{min-height:90px;padding:12px 16px;resize:vertical;line-height:1.5}
+.quote{font-size:13.5px;color:var(--muted);border-left:3px solid var(--p200);padding-left:10px}
+.modl{display:grid;gap:12px}
+.modi{display:grid;gap:10px}
+.errhead{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:center}
+.errhead img{width:90px;height:auto}
+.badge2{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:11.5px;font-weight:800;margin-left:6px}
+@media(max-width:600px){.ttl img{height:74px}.ttl{gap:10px}.exp.xb{grid-template-columns:44px minmax(0,1fr)}.exp.xb img{width:44px}.errhead{grid-template-columns:64px minmax(0,1fr)}.errhead img{width:64px}}
 /* modal */
 #modal{position:fixed;inset:0;z-index:70;background:#26091966;display:grid;place-items:center;padding:16px;animation:fade .25s}
-.sheet{background:#fff;border-radius:28px;padding:28px;width:min(640px,100%);display:grid;gap:16px;max-height:92vh;overflow-y:auto;animation:rise .45s var(--ease)}
+.sheet{background:#fff;border-radius:28px;padding:28px;width:min(640px,100%);display:flex;flex-direction:column;gap:16px;max-height:92vh;overflow-y:auto;animation:rise .45s var(--ease)}
 .sheet.wide{width:min(860px,100%)}
-.sheet .x{justify-self:end;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin:-12px -12px -30px 0}
+.sheet>*{flex-shrink:0}
+.sheet .x{align-self:flex-end;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin:-12px -12px -30px 0}
 .sheet .x:hover{background:var(--soft)}
 /* onboarding */
 #onb{position:fixed;inset:0;z-index:65;background:linear-gradient(180deg,#fff5f9,#fff 70%);overflow-y:auto;display:grid;place-items:center;padding:24px 16px}
@@ -470,7 +511,7 @@ tr:last-child td{border-bottom:0}
 @media(max-width:900px){#login{grid-template-columns:minmax(0,1fr);padding:24px 20px;gap:28px}.stage{order:2;height:440px;justify-self:center}.lform{justify-self:center}
  .hero{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}
  .map{grid-template-columns:minmax(0,1fr);gap:12px}.map>svg{display:none}.core{order:-1}
- .onb{grid-template-columns:minmax(0,1fr)}.onb .guide{order:2}.onb .guide img{height:220px}.onb .guide .bubble{position:static;margin-bottom:10px}}
+ .onb{grid-template-columns:minmax(0,1fr)}.onb .guide{order:-1}.onb .guide img{height:150px}.onb .guide .bubble{position:static;margin-bottom:10px}}
 @media(max-width:600px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.hbars.short .hb .bar{grid-column:auto;grid-row:auto}.missions,.grid2,.trio,.cfg,.tour{grid-template-columns:minmax(0,1fr)}.cfg .card:last-child{grid-column:auto}.art .body{padding-left:18px}.art summary{gap:12px;padding:14px;grid-template-columns:auto minmax(0,1fr)}.art .tags{grid-column:2;justify-content:flex-start}
  .hb{grid-template-columns:minmax(0,1fr) 5.5em}.hb .bar{grid-column:1/-1;grid-row:2}.lvl{grid-template-columns:minmax(0,1fr)}.medals{grid-template-columns:repeat(2,minmax(0,1fr))}
  .top{padding:10px 12px;gap:6px}.chip.xpc,.top .tb .txt,.chip.fire,.chip.sync{display:none}table{font-size:13px}th,td{padding:9px 10px}.keys{display:none}.prog{grid-template-columns:auto minmax(0,1fr)}.prog .tag{display:none}
@@ -486,7 +527,7 @@ tr:last-child td{border-bottom:0}
 
 <section id="login" hidden>
   <div class="lform">
-    <div class="brand"><span class="mk" data-mark></span><span>Ética Gabaritada<small>Prof. Líbero Filho · OAB 48</small></span></div>
+    <div class="brand"><span class="mk" data-mark></span><span>Ética Gabaritada<small class="com">Com Líbero</small></span></div>
     <div><h1>Seu desafio de Ética começa aqui</h1><p class="muted" style="margin-top:12px;font-size:17px">Uma missão por dia, do artigo que mais cai até a questão comentada.</p></div>
     <div id="loginFields"></div>
     <div id="loginErr" class="lerr" hidden></div>
@@ -500,7 +541,7 @@ tr:last-child td{border-bottom:0}
   <aside class="side" id="side"></aside>
   <div class="main">
     <header class="top">
-      <div class="brand tb"><span class="mk" data-mark></span><span class="txt">Ética Gabaritada<small id="routeLbl"></small></span></div>
+      <div class="brand tb"><span class="mk" data-mark></span><span class="txt">Ética Gabaritada<small class="com">Com Líbero</small></span></div>
       <span id="syncChip"></span><span id="timerChip"></span>
       <div class="daysel"><button id="prevDay" aria-label="Dia anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="dayLbl">Dia 1</span><button id="nextDay" aria-label="Próximo dia"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
       <span class="chip fire" id="streakChip" title="Dias seguidos estudando"></span><span class="chip xpc" id="xpChip"></span><button class="avatar" id="avatar" aria-label="Abrir menu"></button>
@@ -571,19 +612,36 @@ const ROUTES={
  7:{start:new Date(2027,0,3),days:7,name:'Rota de 7 dias',desc:'03/01 a 09/01 · intensivo, dois temas por dia.',themes:['Atividade + inscrição + estágio','Direitos e prerrogativas','Honorários + sociedade + advogado empregado','Incompatibilidades + impedimentos + mandato','Deveres éticos + sigilo + publicidade','Infrações + sanções','Processo disciplinar + OAB + revisão']}
 };
 const LEVELS=[[0,'Estudante'],[200,'Estagiário(a)'],[600,'Inscrito(a)'],[1200,'Advogado(a)'],[2000,'Conselheiro(a)'],[3000,'Gabaritado(a)']];
-const XP={read:5,right:10,wrong:3,tip:2,map:15,day:50,focus:20};
+const XP={read:5,right:10,wrong:3,tip:2,map:15,day:50,focus:20,aula:20};
 const MK=['leitura','questoes','dicas','mapa'];
 const LAB={leitura:'Leitura',questoes:'Questões',dicas:'Dicas',mapa:'Mapa mental'};
 const MC={leitura:'#65163f',questoes:'#a23568',dicas:'#d77aa5',mapa:'#c98a2b'};
 const MIN={leitura:2,questoes:2,dicas:1,mapa:10};
-const PROF={full:'fotos/libero-sentado.webp',arms:'fotos/libero-bracos.webp',face:'fotos/libero-sentado-busto.webp'};
+const PROF={full:'fotos/libero-sentado.webp'};
+const BN=n=>`fotos/bonecos/${n}.webp`;
+const ttl=(b,h,p)=>`<div class="ttl"><img src="${BN(b)}" alt="" aria-hidden="true"><div><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div>`;
+const AULAS=[
+ {id:'ao-QvEAPykk',t:'Honorários advocatícios',g:'tema',k:'honorários'},
+ {id:'DiACCdNeTFo',t:'Incompatibilidades e impedimentos',g:'tema',k:'incompatibilidades'},
+ {id:'d8EVXe8lT54',t:'Advogado empregado',g:'tema',k:'advogado empregado'},
+ {id:'QoLKQ_1uak4',t:'Direitos e prerrogativas da advocacia',g:'tema',k:'prerrogativas'},
+ {id:'iKpXvSFqTaQ',t:'Resolução de questões · aula 1',g:'oab45'},
+ {id:'ax2p48uC3FU',t:'Resolução de questões · aula 2',g:'oab45'},
+ {id:'fu4sq_475bo',t:'Resolução de questões 1',g:'maratona'},
+ {id:'DVWLDHnNdvU',t:'Resolução de questões 2',g:'maratona'},
+ {id:'5EFjd3yqVnA',t:'Resolução de questões 3',g:'maratona'},
+ {id:'iZqz2YEk0fM',t:'Resolução de questões 4',g:'maratona'},
+ {id:'z08WgqTfemw',t:'Questões autorais 1',g:'maratona'},
+ {id:'y9iO8OSjSAU',t:'Questões autorais 2',g:'maratona'}];
+const AG={tema:['Aulas temáticas','Um tema da prova por aula, com o que a FGV mais cobra.'],oab45:['Desafio de Ética · OAB 45','Resolução comentada das questões do desafio anterior.'],maratona:['Maratona Ética Gabaritada','Questões resolvidas e autorais para treinar o raciocínio.']};
+const aulas=()=>Array.isArray(GCFG.aulas)&&GCFG.aulas.length?GCFG.aulas:AULAS;
 /* ---------- estado ---------- */
-let D=null,S={},MODE='demo',ME=null,IS_ADMIN=false,GCFG={},pending={},lastPage='',lastQ='',justAns=null,flipped=new Set,menuOpen=false,mapHide=false,syncState='';
+let D=null,S={},CM=[],MODE='demo',ME=null,IS_ADMIN=false,GCFG={},pending={},lastPage='',lastQ='',justAns=null,flipped=new Set,menuOpen=false,mapHide=false,syncState='';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const skey=()=>'etica48_v2:'+(API.s?.uid||'demo');
-function fresh(){return{read:{},ans:{},tips:{},maps:{},active:{},marks:{},focus:{n:0,min:0},fmin:25,hist:{},prefs:{rota:14,modo:'completo',foco:['questoes','leitura'],min:90},t:0}}
+function fresh(){return{read:{},ans:{},tips:{},maps:{},aulas:{},active:{},marks:{},focus:{n:0,min:0},fmin:25,hist:{},prefs:{rota:14,modo:'completo',foco:['questoes','leitura'],min:90},t:0}}
 function norm(o){const f=fresh();o=o&&typeof o==='object'?o:{};for(const k in f)if(o[k]==null||typeof o[k]!==typeof f[k])o[k]=f[k];o.prefs={...f.prefs,...o.prefs};if(![7,14].includes(+o.prefs.rota))o.prefs.rota=14;if(!Array.isArray(o.prefs.foco)||!o.prefs.foco.length)o.prefs.foco=['questoes'];o.prefs.min=Math.min(300,Math.max(15,+o.prefs.min||90));if(![15,25,50].includes(o.fmin))o.fmin=25;return o}
 function loadLocal(){try{S=norm(JSON.parse(lsGet(skey())||'null')||(API.s?null:JSON.parse(lsGet('etica48_v1')||'null')))}catch(e){S=norm(null)}}
 let syncT=0;
@@ -631,11 +689,12 @@ function stats(st=S){
   if(st.maps[`${r}:${n}:m`])maps++;
  }}
  if(st===S)for(let n=1;n<=R().days;n++)if(dayDone(n))days++;
- const comp={leitura:read*XP.read,questoes:right*XP.right+wrong*XP.wrong,dicas:tips*XP.tip,mapa:maps*XP.map,foco:(st.focus?.n||0)*XP.focus,bonus:days*XP.day};
+ const nA=Object.values(st.aulas||{}).filter(Boolean).length;
+ const comp={aulas:nA*XP.aula,leitura:read*XP.read,questoes:right*XP.right+wrong*XP.wrong,dicas:tips*XP.tip,mapa:maps*XP.map,foco:(st.focus?.n||0)*XP.focus,bonus:days*XP.day};
  const xp=Object.values(comp).reduce((a,b)=>a+b,0);
  let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i});
  const next=LEVELS[li+1];
- return{read,right,wrong,tips,maps,days,xp,comp,li,lvl:LEVELS[li][1],next,prog:next?(xp-LEVELS[li][0])/(next[0]-LEVELS[li][0]):1,sec};
+ return{read,right,wrong,tips,maps,days,aulas:nA,xp,comp,li,lvl:LEVELS[li][1],next,prog:next?(xp-LEVELS[li][0])/(next[0]-LEVELS[li][0]):1,sec};
 }
 function streak(st=S){let n=0,d=today();if(!st.active[dkey(d)])d=addD(d,-1);while(st.active[dkey(d)]){n++;d=addD(d,-1)}return n}
 function routePct(){let a=0;for(let n=1;n<=R().days;n++)a+=pct(parts(n));return Math.round(a/R().days)}
@@ -695,14 +754,14 @@ V.hoje=()=>{
  </section>
  <section class="missions">${MK.map(k=>{const on=pl.sel.includes(k),v=p[k],a=c[k],b=pl.meta[k]||pl.tot[k];return `<button class="mis ${v>=1&&on?'full':''} ${on?'':'off'}" data-go="${k}"><div class="row between"><span class="ic" style="background:${MC[k]}">${ico(v>=1&&on?'check':k)}</span><span class="tag line">${on?`~${pl.meta[k]*MIN[k]} min`:'opcional'}</span></div><div><div class="big num">${k==='mapa'?(a?'Feito':'A fazer'):`${a}<small>/${b}</small>`}</div><h3 style="margin-top:8px">${LAB[k]}</h3><p>${desc[k]}${on&&k!=='mapa'&&pl.meta[k]<pl.tot[k]?` · meta ${pl.meta[k]} de ${pl.tot[k]}`:''}</p></div><div class="bar ${v>=1?'ok':''}"><i style="width:${(on?v:Math.min(1,a/(pl.tot[k]||1)))*100}%"></i></div><div class="go"><span>${!on?'Fora do seu foco':v>=1?'Concluída':v>0?'Continuar':'Começar'}</span>${ico('seta')}</div></button>`}).join('')}</section>
  <section class="trio">
-  ${tip?`<div class="card"><div class="profTip"><img src="${PROF.face}" alt="Prof. Líbero"><div><h3>Dica do Prof. Líbero</h3><span class="label">${esc(tip.ref)}</span></div></div><p style="font-size:16px">${esc(tip.text)}</p><div class="row between" style="margin-top:auto"><span class="tag">${esc(tip.label)}</span><button class="star ${S.tips[K(n,ti)]?'on':''}" data-tip="${ti}">${ico('check')} ${S.tips[K(n,ti)]?'Revisada':'Marcar revisada'}</button></div></div>`:''}
+  ${tip?`<div class="card"><div class="profTip"><img src="${BN('professor_livro')}" alt="Prof. Líbero"><div><h3>Dica do Prof. Líbero</h3><span class="label">${esc(tip.ref)}</span></div></div><p style="font-size:16px">${esc(tip.text)}</p><div class="row between" style="margin-top:auto"><span class="tag">${esc(tip.label)}</span><button class="star ${S.tips[K(n,ti)]?'on':''}" data-tip="${ti}">${ico('check')} ${S.tips[K(n,ti)]?'Revisada':'Marcar revisada'}</button></div></div>`:''}
   ${champ?`<div class="card"><div class="row between"><h3>Mais cobrado do tema</h3>${lvlTag(champ.level)}</div><div class="row" style="gap:14px;flex-wrap:nowrap"><button class="tick ${S.read[K(n,akey(champ))]?'on':''}" data-read="${esc(akey(champ))}" aria-label="Marcar como lido">${ico('check')}</button><div><div class="disp" style="font-size:21px;font-weight:800;color:var(--w800)">${esc(champ.article)}, ${esc(champ.norm)}</div><div class="label">citado ${champ.cites}× em ${plural(+champ.questions,'questão','questões')}</div></div></div><div class="devs">${String(champ.devices).split(';').map(x=>x.trim()).filter(x=>x&&x!=='—').slice(0,8).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
   <div class="card wk"><div class="row between"><h3>Sua sequência</h3><span class="chip fire" style="height:32px">${ico('fogo')}${streak()}</span></div><p class="small muted">Estude um pouco todo dia: a constância pesa mais que maratonas.</p><div class="week">${wd.map(x=>{const on=S.active[dkey(x)],td=dkey(x)===dkey(today());return `<div><i class="${on?'on':''} ${td?'today':''}">${on?ico('check'):''}</i>${wk(x)}</div>`}).join('')}</div></div>
  </section>`;
 };
 V.cronograma=()=>{const P=S.prefs,pl=plano(day()),avg=Math.round(R().themes.reduce((a,_,i)=>a+plano(i+1).min,0)/R().days);
  const pres=[30,45,60,90,120,180];
- return `<div class="head"><div><h1>Cronograma</h1><p>Escolha a rota, o quanto você quer fazer e quanto tempo tem por dia. O desafio se ajusta a você.</p></div></div>
+ return `<div class="head">${ttl('meta','Cronograma','Escolha a rota, o quanto você quer fazer e quanto tempo tem por dia. O desafio se ajusta a você.')}</div>
  <section class="cfg">
   <div class="card"><h3>1. Duração</h3>${[14,7].map(r=>`<button class="opt ${P.rota===r?'on':''}" data-route="${r}"><b>${ROUTES[r].name}</b><span>${esc(ROUTES[r].desc)}</span></button>`).join('')}</div>
   <div class="card"><h3>2. O que fazer</h3><button class="opt ${P.modo==='completo'?'on':''}" data-modo="completo"><b>Completo</b><span>Leitura, questões, dicas e mapa mental todos os dias.</span></button><button class="opt ${P.modo==='foco'?'on':''}" data-modo="foco"><b>Focar em…</b><span>Escolha só o que mais precisa agora.</span></button>${P.modo==='foco'?`<div class="chips">${MK.map(k=>`<button class="${P.foco.includes(k)?'on':''}" data-foco="${k}" aria-pressed="${P.foco.includes(k)}">${ico(k)}${LAB[k]}</button>`).join('')}</div>`:''}</div>
@@ -715,7 +774,7 @@ V.cronograma=()=>{const P=S.prefs,pl=plano(day()),avg=Math.round(R().themes.redu
 };
 let readTab='dia',rankQ='';
 V.leitura=()=>{const n=day(),r=[...RD(n)].sort((a,b)=>score(b)-score(a)),pl=plano(n),c=counts(n).leitura,meta=pl.meta.leitura||r.length,metaSet=new Set(r.slice(0,meta).map(akey));
- const head=`<div class="head"><div><h1>Desafio de leitura</h1><p>Dia ${n} · ${esc(R().themes[n-1])}</p></div><div class="seg"><button class="${readTab==='dia'?'on':''}" data-tab="dia">Leitura do dia</button><button class="${readTab==='rank'?'on':''}" data-tab="rank">Incidência geral</button></div></div>`;
+ const head=`<div class="head">${ttl('estudando','Desafio de leitura',`Dia ${n} · ${esc(R().themes[n-1])}`)}<div class="seg"><button class="${readTab==='dia'?'on':''}" data-tab="dia">Leitura do dia</button><button class="${readTab==='rank'?'on':''}" data-tab="rank">Incidência geral</button></div></div>`;
  if(readTab==='rank'){const st=D.reportStats||{},q=rankQ.toLowerCase(),all=D.articleRanking||[],rows=all.map((a,i)=>[a,i]).filter(([a])=>!q||`${a.norm} ${a.article} ${a.devices}`.toLowerCase().includes(q));
   return head+`<div class="kpis"><div class="kpi"><b class="num" data-count="${st.unique||0}">${st.unique||0}</b><span>artigos já cobrados</span></div><div class="kpi"><b class="num" data-count="${st.citations||0}">${st.citations||0}</b><span>citações nos comentários</span></div><div class="kpi"><b class="num" data-count="${st.questions||0}">${st.questions||0}</b><span>questões analisadas</span></div></div>
   <div class="row"><input class="search" id="rankSearch" type="search" placeholder="Buscar artigo ou norma" value="${esc(rankQ)}" aria-label="Buscar artigo"><span class="small muted">${rows.length} artigos, do mais ao menos cobrado</span></div>
@@ -731,17 +790,18 @@ V.questoes=()=>{const pool=qPool(),list=qList(),secs=[...new Set(pool.map(o=>sec
  const cnt={todas:pool.length,nao:pool.filter(o=>!S.ans[K(o.n,o.i)]).length,erradas:pool.filter(o=>S.ans[K(o.n,o.i)]&&!S.ans[K(o.n,o.i)].ok).length,certas:pool.filter(o=>S.ans[K(o.n,o.i)]?.ok).length,marcadas:pool.filter(o=>S.marks[K(o.n,o.i)]).length};
  const filt=`<div class="card qbar"><div class="row between"><div class="seg"><button class="${QF.esc==='dia'?'on':''}" data-qesc="dia">Dia ${day()}</button><button class="${QF.esc==='rota'?'on':''}" data-qesc="rota">Rota inteira</button></div><div class="row"><select class="inp" id="qSec" style="width:auto;min-height:42px" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option>${secs.map(s=>`<option ${s===QF.sec?'selected':''}>${esc(s)}</option>`).join('')}</select><button class="btn ghost sm" data-act="qrand" ${list.length?'':'disabled'}>${ico('dado')} Sortear</button></div></div>
   <div class="chips">${[['todas','Todas'],['nao','Não respondidas'],['erradas','Erradas'],['certas','Certas'],['marcadas','Marcadas']].map(([k,t])=>`<button class="${QF.st===k?'on':''}" data-qst="${k}">${t} <span class="num" style="opacity:.75">${cnt[k]}</span></button>`).join('')}</div></div>`;
- const head=`<div class="head"><div><h1>Questões</h1><p>${QF.esc==='dia'?`Dia ${day()} · ${esc(R().themes[day()-1])}`:`Todas as ${pool.length} questões da ${esc(R().name.toLowerCase())}`}</p></div><span class="keys"><kbd>A</kbd>–<kbd>D</kbd> escolhe · <kbd>Enter</kbd> confirma · <kbd>←</kbd><kbd>→</kbd> navega</span></div>`;
+ const head=`<div class="head">${ttl('quiz','Questões',QF.esc==='dia'?`Dia ${day()} · ${esc(R().themes[day()-1])}`:`Todas as ${pool.length} questões da ${esc(R().name.toLowerCase())}`)}<span class="keys"><kbd>A</kbd>–<kbd>D</kbd> escolhe · <kbd>Enter</kbd> confirma · <kbd>←</kbd><kbd>→</kbd> navega</span></div>`;
  if(!list.length)return head+filt+`<div class="empty">Nenhuma questão neste filtro. ${QF.st!=='todas'||QF.sec?'<button class="btn ghost sm" data-act="qclear" style="margin-left:8px">Limpar filtros</button>':''}</div>`;
  const j=qCur(list),{n,i,x}=list[j],qk=K(n,i),a=S.ans[qk],sel=a?a.sel:pending[qk],enter=qk!==lastQ;lastQ=qk;S.qcur=`${n}:${i}`;
  const ok=list.filter(o=>S.ans[K(o.n,o.i)]?.ok).length,done=list.filter(o=>S.ans[K(o.n,o.i)]).length,sh=justAns===qk,mk=S.marks[qk];
  return head+filt+`${list.length<=80?`<div class="qtrack" style="--n:${list.length}">${list.map((o,k)=>{const s=S.ans[K(o.n,o.i)];return `<button class="${k===j?'cur':''} ${s?(s.ok?'ok':'no'):''}" data-qj="${k}" aria-label="Questão ${k+1}"></button>`}).join('')}</div>`:''}
  <div class="qgrid"><div class="card qcard ${enter?'enter':''}">
-  <div class="row between"><div class="row"><span class="tag">${j+1} de ${list.length}</span>${QF.esc==='rota'?`<span class="tag line">Dia ${n}</span>`:''}<span class="tag line">${esc(String(x.source||'').replace(/[()]/g,''))}</span><span class="tag line">${esc(secName(x.section))}</span></div><button class="star ${mk?'on':''}" data-act="qmark" aria-pressed="${!!mk}">${ico('marca')} ${mk?'Marcada':'Marcar'}</button></div>
+  <div class="row between"><div class="row"><span class="tag">${j+1} de ${list.length}</span>${QF.esc==='rota'?`<span class="tag line">Dia ${n}</span>`:''}<span class="tag line">${esc(String(x.source||'').replace(/[()]/g,''))}</span><span class="tag line">${esc(secName(x.section))}</span></div><div class="row"><button class="star" data-erro="q:${qk}" data-ctx="${esc(String(x.q).slice(0,160))}">${ico('tri')} Apontar erro</button><button class="star ${mk?'on':''}" data-act="qmark" aria-pressed="${!!mk}">${ico('marca')} ${mk?'Marcada':'Marcar'}</button></div></div>
   <p class="qtext">${esc(x.q)}</p>
   <div class="alts">${x.a.map((t,k)=>{let c='';if(a){if(k===x.correct)c='right';else if(k===a.sel)c='wrong'+(sh?' shake':'')}else if(k===sel)c='sel';return `<button class="alt ${c}" data-alt="${k}" ${a?'disabled':''}><span class="L">${'ABCDE'[k]}</span><span>${esc(t)}</span></button>`}).join('')}</div>
-  ${a?`<div class="exp"><b style="color:${a.ok?'var(--ok)':'var(--bad)'}">${a.ok?'Isso! Você acertou.':`Resposta: letra ${'ABCDE'[x.correct]}.`}</b>${esc(x.exp)}</div>`:''}
+  ${a?`<div class="exp xb"><img src="${BN(a.ok?'certo':'errado')}" alt=""><div><b style="color:${a.ok?'var(--ok)':'var(--bad)'}">${a.ok?'Isso! Você acertou.':`Resposta: letra ${'ABCDE'[x.correct]}.`}</b>${esc(x.exp)}</div></div>`:''}
   <div class="row between"><button class="btn ghost" data-qj="${j-1}" ${j?'':'disabled'}>Anterior</button>${a?`<div class="row"><button class="btn ghost sm" data-act="qredo">${ico('refresh')} Refazer</button><button class="btn" data-qj="${j+1}" ${j<list.length-1?'':'disabled'}>Próxima ${ico('seta')}</button></div>`:`<button class="btn" id="confirm" ${sel==null?'disabled':''}>Confirmar resposta</button>`}</div>
+  ${a?discuss('q:'+qk,String(x.q).slice(0,160)):`<p class="small muted">${ico('chat','ico')} Os comentários da turma aparecem depois que você responde.</p>`}
  </div>
  <aside class="qside"><div class="card score"><span class="label">Acertos neste filtro</span><div class="row between" style="margin-top:6px"><b class="num">${ok}<span style="font-size:22px;color:var(--muted)">/${done}</span></b><span class="tag ${done&&ok/done>=.7?'ok':''}">${done?Math.round(ok/done*100):0}%</span></div><div class="qnav">${list.map((o,k)=>{const s=S.ans[K(o.n,o.i)];return `<button class="${k===j?'cur':''} ${s?(s.ok?'ok':'no'):''} ${S.marks[K(o.n,o.i)]?'mk2':''}" data-qj="${k}" title="${QF.esc==='rota'?'Dia '+o.n+', ':''}questão ${o.i+1}">${k+1}</button>`}).join('')}</div></div>
  ${done?`<button class="btn ghost sm" data-act="resetq">Refazer as questões deste filtro</button>`:''}</aside></div>`};
@@ -765,11 +825,11 @@ function cover(x,i,n){const[art,norm]=splitRef(x.ref),v=(i+n*3)%10,lab=esc(x.lab
 let tipF='todas';
 V.dicas=()=>{const n=day(),t=TP(n),c=t.filter((_,i)=>S.tips[K(n,i)]).length,pl=plano(n),labs=[...new Set(t.map(x=>x.label))];
  const vis=t.map((x,i)=>[x,i]).filter(([x,i])=>tipF==='todas'||(tipF==='nao'?!S.tips[K(n,i)]:x.label===tipF));
- return `<div class="head"><div><h1>Dicas rápidas</h1><p>Leia a ficha, tente lembrar a regra e só então vire. ${c} de ${t.length} revisadas${pl.meta.dicas&&pl.meta.dicas<t.length?` · sua meta: ${pl.meta.dicas}`:''}.</p></div><button class="btn ghost sm" data-act="flipall">${ico('virar')} Virar todas</button></div>
+ return `<div class="head">${ttl('ideia','Dicas rápidas',`Leia a ficha, tente lembrar a regra e só então vire. ${c} de ${t.length} revisadas${pl.meta.dicas&&pl.meta.dicas<t.length?` · sua meta: ${pl.meta.dicas}`:''}.`)}<button class="btn ghost sm" data-act="flipall">${ico('virar')} Virar todas</button></div>
  <div class="bar ${c>=(pl.meta.dicas||t.length)?'ok':''}"><i style="width:${t.length?Math.min(1,c/(pl.meta.dicas||t.length))*100:0}%"></i></div>
  <div class="chips">${[['todas','Todas'],['nao','Não revisadas'],...labs.map(l=>[l,cap(l)])].map(([k,tt])=>`<button class="${tipF===k?'on':''}" data-tipf="${esc(k)}">${esc(tt)}</button>`).join('')}</div>
  <div class="flash">${vis.map(([x,i])=>{const on=S.tips[K(n,i)];return `<div class="fc ${flipped.has(K(n,i))?'flip':''} ${on?'rev':''}" data-flip="${i}" tabindex="0" role="button" aria-label="Ficha ${i+1}: ${esc(x.label)}, ${esc(x.ref)}. Toque para virar."><div class="in">${cover(x,i,n)}<span class="done" title="Revisada">${ico('check')}</span></div>
-  <div class="face back"><span class="stamp" style="color:${STAMP(x.label)}">${esc(x.label)}</span><p>${esc(x.text)}</p><div class="foot"><span class="ref">${esc(x.ref)}</span><button class="star ${on?'on':''}" data-tip="${i}">${ico('check')} ${on?'Revisada':'Revisar'}</button></div></div>
+  <div class="face back"><span class="stamp" style="color:${STAMP(x.label)}">${esc(x.label)}</span><p>${esc(x.text)}</p><div class="foot"><span class="ref">${esc(x.ref)}</span><button class="star" data-erro="d:${K(n,i)}" data-ctx="${esc(x.ref+' · '+String(x.text).slice(0,120))}" aria-label="Apontar erro nesta dica" title="Apontar erro">${ico('tri')}</button><button class="star ${on?'on':''}" data-tip="${i}">${ico('check')} ${on?'Revisada':'Revisar'}</button></div></div>
  </div></div>`}).join('')||'<div class="empty">Nenhuma ficha neste filtro.</div>'}</div>`};
 /* mapa */
 function mapData(n){const r=[...RD(n)].sort((a,b)=>score(b)-score(a)),t=TP(n),used=new Set();
@@ -782,7 +842,7 @@ const BC=['#65163f','#a23568','#c25a8c','#812152','#d77aa5','#4b1231','#c98a2b']
 V.mapa=()=>{const n=day(),br=mapData(n),done=S.maps[K(n,'m')],cols=[[],[]],wt=[0,0];
  br.forEach((b,i)=>{const w=2+b.leaves.reduce((a,l)=>a+1+l.t.length/45,0),c=wt[0]<=wt[1]?0:1;cols[c].push([b,i]);wt[c]+=w});
  const B=(b,i)=>`<details class="br" data-br="${i}" ${mapHide?'':'open'}><summary><span class="nb" style="background:${BC[i%BC.length]}">${i+1}</span><span class="tt">${esc(b.title)}<small>${esc(b.sub)}</small></span>${ico('chev','ico chev')}</summary><ul>${b.leaves.map(l=>`<li>${esc(l.t)}${l.e?`<em>${esc(l.e)}</em>`:''}</li>`).join('')}</ul></details>`;
- return `<div class="head"><div><h1>Mapa mental do dia</h1><p>Os artigos mais cobrados do tema, com as dicas ligadas a cada um.</p></div><div class="row"><button class="btn ghost sm" data-act="maphide">${ico('olho')} ${mapHide?'Mostrar tudo':'Testar memória'}</button><button class="btn sm ${done?'ghost':''}" data-act="map">${done?ico('check')+' Revisado':`Marcar como revisado · +${XP.map} XP`}</button></div></div>
+ return `<div class="head">${ttl('mapa_mental','Mapa mental do dia','Os artigos mais cobrados do tema, com as dicas ligadas a cada um.')}<div class="row"><button class="btn ghost sm" data-act="maphide">${ico('olho')} ${mapHide?'Mostrar tudo':'Testar memória'}</button><button class="btn sm ${done?'ghost':''}" data-act="map">${done?ico('check')+' Revisado':`Marcar como revisado · +${XP.map} XP`}</button></div></div>
  ${mapHide?'<p class="small muted">Os ramos estão fechados. Tente lembrar o conteúdo de cada artigo e toque para conferir.</p>':''}
  ${br.length?`<div class="map" id="map"><svg id="mapSvg" aria-hidden="true"></svg><div class="col">${cols[0].map(([b,i])=>B(b,i)).join('')}</div><div class="core" id="core"><span class="mk">${MARK}</span><small>Dia ${n} · ${fmt(dateOf(n))}</small><b>${esc(R().themes[n-1])}</b><div class="stats"><span><b>${RD(n).length}</b>artigos</span><span><b>${TP(n).length}</b>dicas</span><span><b>${Q(n).length}</b>questões</span></div></div><div class="col">${cols[1].map(([b,i])=>B(b,i)).join('')}</div></div>`:'<div class="empty">Sem conteúdo para montar o mapa deste dia.</div>'}`};
 function drawMap(){const m=$('#map'),s=$('#mapSvg');if(!m||!s||getComputedStyle(s).display==='none')return;
@@ -791,22 +851,27 @@ function drawMap(){const m=$('#map'),s=$('#mapSvg');if(!m||!s||getComputedStyle(
   return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="${col}"/><circle cx="${x2}" cy="${y2}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`}).join('')}
 /* aula bônus */
 function ytEmbed(u){const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);if(m)return'https://www.youtube.com/embed/'+m[1];const v=String(u).match(/vimeo\.com\/(\d+)/);return v?'https://player.vimeo.com/video/'+v[1]:''}
-V.aula=()=>{const has=ME?.bonus,url=GCFG.video_url,last=dateOf(R().days);
- if(!has)return `<div class="head"><div><h1>Aula bônus</h1><p>Revisão final ao vivo com o Prof. Líbero Filho.</p></div></div>
- <section class="card lockc"><div><span class="tag warn">${ico('lock')} Conteúdo adicional</span><h2>A aula bônus não faz parte do seu plano</h2><p class="muted">Ela é uma revisão final de tudo o que mais cai em Ética, com as pegadinhas que a FGV repete. Quem adquiriu o adicional vê a aula aqui, no último dia do desafio.</p><div class="row">${GCFG.bonus_checkout?`<a class="btn" href="${esc(GCFG.bonus_checkout)}" target="_blank" rel="noopener">Quero a aula bônus ${ico('seta')}</a>`:''}${GCFG.suporte_whatsapp?`<a class="btn ghost" href="${esc(waLink(GCFG.suporte_whatsapp,'Olá! Quero saber da aula bônus do Desafio Ética Gabaritada.'))}" target="_blank" rel="noopener">${ico('chat')} Falar com o suporte</a>`:''}</div></div><img src="${PROF.arms}" alt="Prof. Líbero Filho"></section>`;
- const emb=url&&ytEmbed(url);
- return `<div class="head"><div><h1>Aula bônus</h1><p>Revisão final com o Prof. Líbero Filho${url?'':`, liberada no último dia do desafio (${fmt(last)})`}.</p></div>${url?`<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">${ico('aula')} Abrir em outra janela</a>`:''}</div>
- <div class="video">${emb?`<iframe src="${esc(emb)}" title="Aula bônus" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:url?`<a class="play" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Assistir">${ico('play')}</a><span>Toque para assistir</span>`:`<div class="play">${ico('lock')}</div><span>A aula aparece aqui em ${fmt(last)}</span>`}</div>
- <div class="grid2"><button class="mis" data-go="leitura" data-tab2="rank"><span class="ic" style="background:${MC.leitura}">${ico('leitura')}</span><div><h3>Incidência geral</h3><p>Os ${D.reportStats?.unique||''} artigos já cobrados, do mais ao menos frequente.</p></div><div class="go"><span>Abrir</span>${ico('seta')}</div></button><button class="mis" data-go="questoes" data-act2="erradas"><span class="ic" style="background:${MC.questoes}">${ico('questoes')}</span><div><h3>Refazer o que errou</h3><p>Todas as questões erradas da rota, num lugar só.</p></div><div class="go"><span>Abrir</span>${ico('seta')}</div></button></div>`};
+V.aula=()=>{const has=ME?.bonus,url=GCFG.video_url,last=dateOf(R().days),th=R().themes[day()-1].toLowerCase(),A=aulas(),seen=A.filter(a=>S.aulas[a.id]).length,rec=A.find(a=>a.k&&th.includes(a.k));
+ const special=has?`<section class="card lockc"><div><span class="tag ok">${ico('star')} Exclusiva do seu plano</span><h2>Revisão final ao vivo</h2><p class="muted">Tudo o que mais cai em Ética, com as pegadinhas que a FGV repete${url?'.':`. Liberada no último dia do desafio (${fmt(last)}).`}</p>${url?`<button class="btn" data-aula="__final">${ico('play')} Assistir agora</button>`:`<span class="tag line">${ico('lock')} Em ${fmt(last)}</span>`}</div><img src="${BN('notebook')}" alt=""></section>`
+ :`<section class="card lockc"><div><span class="tag warn">${ico('lock')} Conteúdo adicional</span><h2>Revisão final ao vivo</h2><p class="muted">Uma aula exclusiva com tudo o que mais cai em Ética. Ela não faz parte do seu plano, mas dá para adicionar.</p><div class="row">${GCFG.bonus_checkout?`<a class="btn" href="${esc(GCFG.bonus_checkout)}" target="_blank" rel="noopener">Quero a revisão final ${ico('seta')}</a>`:''}${GCFG.suporte_whatsapp?`<a class="btn ghost" href="${esc(waLink(GCFG.suporte_whatsapp,'Olá! Quero saber da aula de revisão final do Desafio Ética Gabaritada.'))}" target="_blank" rel="noopener">${ico('chat')} Falar com o suporte</a>`:''}</div></div><img src="${BN('segredo')}" alt=""></section>`;
+ const card=(a,i)=>{const on=S.aulas[a.id],nc=CM.filter(c=>c.ref==='aula:'+a.id&&c.tipo==='comentario'&&c.status==='aprovado').length;return `<button class="vc g-${esc(a.g)}" data-aula="${esc(a.id)}"><div class="vt"><img class="yt" src="https://i.ytimg.com/vi/${esc(a.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="vn">${pad(i+1)}</span><span class="vp">${ico('play')}</span>${rec===a?'<span class="tag ok">Tema de hoje</span>':''}${on?`<span class="seenb">${ico('check')}</span>`:''}</div><div class="vb2"><b>${esc(a.t)}</b><span>${on?'Assistida':`+${XP.aula} XP ao assistir`}${nc?` · ${plural(nc,'comentário','comentários')}`:''}</span></div></button>`};
+ return `<div class="head">${ttl('notebook','Aulas bônus',`Aulas gravadas pelo Prof. Líbero para reforçar o desafio. ${seen} de ${A.length} assistidas.`)}</div>
+ ${special}
+ ${Object.keys(AG).filter(g=>A.some(a=>a.g===g)).map(g=>`<section style="display:grid;gap:14px"><div><h2>${AG[g][0]}</h2><p class="small muted" style="margin-top:4px">${AG[g][1]}</p></div><div class="vgrid">${A.filter(a=>a.g===g).map(card).join('')}</div></section>`).join('')}`};
+function openAula(id){const a=id==='__final'?{id:'__final',t:'Revisão final ao vivo',url:GCFG.video_url}:aulas().find(x=>x.id===id);if(!a)return;
+ const url=a.url||`https://youtu.be/${a.id}`,emb=ytEmbed(url),on=S.aulas[a.id];
+ openModal(`<div class="video">${emb?`<iframe src="${esc(emb)}?rel=0&modestbranding=1" title="${esc(a.t)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<a class="play" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Assistir">${ico('play')}</a>`}</div>
+ <div class="row between"><h2>${esc(a.t)}</h2><div class="row"><a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">${ico('aula')} Abrir no YouTube</a><button class="btn sm ${on?'ghost':''}" data-aseen="${esc(a.id)}">${on?ico('check')+' Assistida':`Marcar como assistida · +${XP.aula} XP`}</button></div></div>
+ ${discuss('aula:'+a.id,a.t)}`,true)}
 /* desempenho */
 const MEDALS=[['questoes','Primeiro acerto','Acerte uma questão',s=>s.right>=1],['foco','Mente focada','Conclua uma sessão de foco',()=>S.focus.n>=1],['leitura','Leitor de lei seca','Leia 25 artigos',s=>s.read>=25],['dicas','Memória afiada','Revise 50 dicas',s=>s.tips>=50],['alvo','Mira certa','Acerte 70% com 20 ou mais respostas',s=>s.right+s.wrong>=20&&s.right/(s.right+s.wrong)>=.7],['check','Dia fechado','Complete um dia inteiro',s=>s.days>=1],['fogo','Sequência de 5','Estude 5 dias seguidos',(s,k)=>k>=5],['star','Gabaritou o desafio','Complete todos os dias da rota',s=>s.days>=R().days]];
 V.desempenho=()=>{const s=stats(),k=streak(),tot=s.right+s.wrong,secs=Object.entries(s.sec).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),acc=tot?Math.round(s.right/tot*100):0;
  let rq=0,rr=0,rw=0;for(let n=1;n<=R().days;n++)Q(n).forEach((_,i)=>{rq++;const a=S.ans[K(n,i)];if(a)a.ok?rr++:rw++});
  const seg=(v,off,col)=>v&&rq?`<circle class="grow" cx="85" cy="85" r="70" fill="none" stroke="${col}" stroke-width="18" pathLength="100" stroke-dasharray="${v/rq*100} 100" stroke-dashoffset="${-off/rq*100}"/>`:'';
  const ds=Array.from({length:14},(_,i)=>addD(today(),i-13)),hv=ds.map(d=>S.hist[dkey(d)]||{xp:0}),mx=Math.max(1,...hv.map(h=>h.xp));
- const comp=[['leitura','Leitura',MC.leitura],['questoes','Questões',MC.questoes],['dicas','Dicas',MC.dicas],['mapa','Mapas',MC.mapa],['foco','Foco','#4b1231'],['bonus','Bônus de dia','#2f7a58']];
+ const comp=[['aulas','Aulas','#e9a5c3'],['leitura','Leitura',MC.leitura],['questoes','Questões',MC.questoes],['dicas','Dicas',MC.dicas],['mapa','Mapas',MC.mapa],['foco','Foco','#4b1231'],['bonus','Bônus de dia','#2f7a58']];
  const rk=D.articleRanking||[],readSet=new Set(Object.keys(S.read).filter(x=>S.read[x]).map(x=>x.split(':').slice(2).join(':'))),totC=rk.reduce((a,x)=>a+(+x.cites||0),0),cov=rk.filter(x=>readSet.has(akey(x))).reduce((a,x)=>a+(+x.cites||0),0),covP=totC?Math.round(cov/totC*100):0;
- return `<h1>Desempenho</h1>
+ return `<div class="head">${ttl('aprovado','Desempenho',`${s.days} de ${R().days} dias fechados · ${tot} questões respondidas`)}</div>
  <section class="card lvl"><div class="badge"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="48" fill="none" stroke="#fdebf2" stroke-width="7"/><circle class="grow" cx="52" cy="52" r="48" fill="none" stroke="#a23568" stroke-width="7" pathLength="100" stroke-dasharray="${Math.max(.1,s.prog*100)} 100" stroke-linecap="round"/></svg><span>${s.li+1}</span></div>
   <div style="display:grid;gap:10px"><div class="row between"><div><span class="label">Nível ${s.li+1}</span><h2>${esc(s.lvl)}</h2></div><div style="text-align:right"><span class="disp num" style="font-size:28px;font-weight:800;color:var(--w700)"><span data-count="${s.xp}">${s.xp}</span> XP</span><div class="small muted">${s.next?`faltam ${s.next[0]-s.xp} para ${esc(s.next[1])}`:'nível máximo'}</div></div></div>
   <div class="stack">${comp.map(([c,,col])=>s.comp[c]?`<i class="hfill" style="width:${s.comp[c]/Math.max(1,s.xp)*100}%;background:${col}"></i>`:'').join('')}</div>
@@ -821,6 +886,51 @@ V.desempenho=()=>{const s=stats(),k=streak(),tot=s.right+s.wrong,secs=Object.ent
  <section class="card"><div class="row between" style="margin-bottom:16px"><h2>Acertos por assunto</h2><span class="label">do mais fraco ao mais forte</span></div>${secs.length?`<div class="hbars">${secs.map(([nm,[o,t]])=>`<div class="hb"><span>${esc(nm)}</span><div class="bar ${o/t>=.7?'ok':''}"><i style="width:${Math.max(2,o/t*100)}%"></i></div><span class="v num">${Math.round(o/t*100)}% <small class="muted">${o}/${t}</small></span></div>`).join('')}</div>`:'<div class="empty">Responda questões para ver seus pontos fortes e fracos por assunto.</div>'}</section>
  <section><h2 style="margin-bottom:14px">Conquistas</h2><div class="medals">${MEDALS.map(([ic,t,d,f])=>`<div class="medal ${f(s,k)?'on':''}"><span class="ic">${ico(ic)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div></section>`};
 
+/* ---------- comentários e erros ---------- */
+const myId=()=>MODE==='online'||MODE==='offline'?API.s?.uid:'demo-me';
+const quando=iso=>{const v=ago(iso);return /^\d/.test(v)?'há '+v:v};
+const pendCm=()=>IS_ADMIN?CM.filter(c=>c.status==='pendente').length:0;
+const DEMO_CM=()=>[{id:'s1',user_id:'demo-1',ref:'q:14:1:0',tipo:'comentario',texto:'Caí nessa! Achei que o advogado suspenso só não podia atuar em juízo.',status:'aprovado',resposta:'Suspenso não pratica nenhum ato privativo, nem consultoria. Os atos são nulos (art. 4º, parágrafo único, do EOAB).',nome:'Ana Ribeiro',criado_em:new Date(Date.now()-2*864e5).toISOString()},
+ {id:'s2',user_id:'demo-2',ref:'q:14:1:0',tipo:'comentario',texto:'Macete: sem inscrição ou suspenso = ato nulo. Não tem convalidação.',status:'pendente',nome:'Bruno Tavares',criado_em:new Date(Date.now()-5*36e5).toISOString()},
+ {id:'s3',user_id:'demo-3',ref:'q:14:1:2',tipo:'erro',texto:'Acho que o comentário da alternativa C cita o artigo errado.',status:'pendente',nome:'Carla Menezes',criado_em:new Date(Date.now()-3*36e5).toISOString()},
+ {id:'s4',user_id:'demo-4',ref:'aula:ao-QvEAPykk',tipo:'comentario',texto:'Essa aula de honorários salvou meu dia 5!',status:'pendente',nome:'Diego Santana',criado_em:new Date(Date.now()-9e5).toISOString()}];
+function loadDemoCm(){try{CM=JSON.parse(lsGet('etica48_demo_cm')||'null')||DEMO_CM()}catch(e){CM=DEMO_CM()}}
+const saveDemoCm=()=>lsSet('etica48_demo_cm',JSON.stringify(CM));
+async function loadCm(){if(MODE!=='online')return;try{CM=await API.rest('etica48_comentarios?select=*&order=criado_em.asc')||[]}catch(e){}}
+function refLabel(ref){const p=String(ref).split(':');if(p[0]==='q')return `Questão ${+p[3]+1} · dia ${p[2]} · rota de ${p[1]} dias`;if(p[0]==='d')return `Dica ${+p[3]+1} · dia ${p[2]} · rota de ${p[1]} dias`;if(p[0]==='aula')return 'Aula: '+(p[1]==='__final'?'Revisão final':aulas().find(a=>a.id===p[1])?.t||p[1]);return ref}
+function refCtx(c){if(c.contexto)return c.contexto;const p=String(c.ref).split(':');if(p[0]==='q'){const x=D?.['questions'+p[1]]?.[p[2]]?.[p[3]];return x?String(x.q).slice(0,160):''}if(p[0]==='d'){const x=D?.['tips'+p[1]]?.[p[2]]?.[p[3]];return x?x.ref+' · '+String(x.text).slice(0,120):''}return ''}
+const respHtml=c=>c.resposta?`<div class="resp"><img src="${BN('professor_livro')}" alt=""><div><b>Prof. Líbero</b><br>${esc(c.resposta)}</div></div>`:'';
+function cmItem(c){return `<div class="cm">${avatarHtml(c)}<div><div class="row"><b>${esc(c.nome||'Aluno(a)')}</b><span class="small muted">${quando(c.criado_em)}</span>${c.status==='pendente'?'<span class="tag warn">Aguardando aprovação</span>':''}</div><p>${esc(c.texto)}</p>${respHtml(c)}</div></div>`}
+function discuss(ref,ctx){const me=myId(),L=CM.filter(c=>c.ref===ref&&c.tipo==='comentario'&&(c.status==='aprovado'||(c.user_id===me&&c.status==='pendente'))),n=L.filter(c=>c.status==='aprovado').length,mine=CM.filter(c=>c.ref===ref&&c.tipo==='erro'&&c.user_id===me);
+ return `<div class="disc" data-ref="${esc(ref)}" data-ctx="${esc(ctx)}"><div class="row between"><h3>${ico('chat')} Comentários${n?` (${n})`:''}</h3><button class="btn ghost sm" data-erro="${esc(ref)}" data-ctx="${esc(ctx)}">${ico('tri')} Apontar erro</button></div>
+ ${L.map(cmItem).join('')||'<p class="small muted">Nenhum comentário ainda. Tire sua dúvida ou deixe seu macete para a turma.</p>'}
+ ${mine.map(c=>`<div class="cm mine"><span class="tag ${c.status==='resolvido'?'ok':'warn'}">${c.status==='resolvido'?'Erro corrigido':'Erro enviado ao professor'}</span> ${esc(c.texto)}${respHtml(c)}</div>`).join('')}
+ <div class="cmform"><label class="sr" for="cm-${esc(ref)}" hidden>Seu comentário</label><textarea class="inp" id="cm-${esc(ref)}" placeholder="Escreva seu comentário, dúvida ou macete…" maxlength="2000" data-cmtext></textarea><div class="row between"><span class="small muted">Os comentários aparecem para a turma depois que o professor aprova.</span><button class="btn sm" data-cmsend="1">Comentar</button></div></div></div>`}
+async function sendCm(ref,ctx,tipo,texto){texto=String(texto||'').trim();if(texto.length<2){toast('<span>Escreva um pouco mais.</span>');return false}
+ const row={ref,contexto:String(ctx||'').slice(0,300),tipo,texto:texto.slice(0,2000)};
+ if(MODE==='online'){try{const j=await API.rest('etica48_comentarios',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});if(Array.isArray(j))CM.push(...j)}catch(e){toast(`<span>Não foi possível enviar: ${esc(e.message)}</span>`);return false}}
+ else if(MODE==='offline'){toast('<span>Sem internet agora. Tente enviar de novo quando conectar.</span>');return false}
+ else{CM.push({...row,id:'l'+Date.now(),user_id:'demo-me',status:'pendente',nome:ME?.nome,foto:ME?.foto,criado_em:new Date().toISOString()});saveDemoCm()}
+ toast(`<span>${tipo==='erro'?'Obrigado! O professor vai conferir.':'Comentário enviado para aprovação.'}</span>`);return true}
+const ERRT=['Gabarito errado','Comentário com erro','Erro de digitação','Outro'];
+function openErro(ref,ctx){openModal(`<div class="errhead"><img src="${BN('duvida')}" alt=""><div><h2>Apontar um erro</h2><p class="small muted" style="margin-top:6px">${esc(refLabel(ref))}</p></div></div>${ctx?`<p class="quote">${esc(ctx)}${ctx.length>=150?'…':''}</p>`:''}<div class="chips" id="errT">${ERRT.map((t,i)=>`<button class="${i?'':'on'}" data-errt="${t}">${t}</button>`).join('')}</div><label class="field errform">O que está errado?<textarea id="errTxt" maxlength="1800" placeholder="Explique o erro e, se souber, qual seria o certo."></textarea></label><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn" id="errSend" data-ref="${esc(ref)}" data-ctx="${esc(ctx)}">Enviar ao professor</button></div>`)}
+async function modCm(id,patch){const c=CM.find(x=>x.id===id);if(!c)return;patch.moderado_em=new Date().toISOString();
+ if(MODE==='online'){try{await API.rest(`etica48_comentarios?id=eq.${id}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(patch)})}catch(e){toast(`<span>${esc(e.message)}</span>`);return}}
+ Object.assign(c,patch);if(MODE!=='online')saveDemoCm();render()}
+async function delCm(id){if(MODE==='online'){try{await API.rest(`etica48_comentarios?id=eq.${id}`,{method:'DELETE',headers:{Prefer:'return=minimal'}})}catch(e){toast(`<span>${esc(e.message)}</span>`);return}}CM=CM.filter(x=>x.id!==id);if(MODE!=='online')saveDemoCm();render()}
+function openRef(ref){const p=String(ref).split(':');if(p[0]==='aula'){go('aula');setTimeout(()=>openAula(p[1]),60);return}
+ if(+p[1]!==S.prefs.rota){toast(`<span>Item da rota de ${p[1]} dias. Troque a rota no cronograma para abrir.</span>`);return}
+ S.day=+p[2];if(p[0]==='q'){QF={esc:'dia',st:'todas',sec:''};S.qcur=`${p[2]}:${p[3]}`}else tipF='todas';save();lastQ='';go(p[0]==='q'?'questoes':'dicas')}
+let CMF='pendente';
+function adComent(){const isE=CMF==='erro',L=CM.filter(c=>isE?c.tipo==='erro':c.tipo==='comentario'&&c.status===CMF).sort((a,b)=>(a.status==='pendente'?0:1)-(b.status==='pendente'?0:1)||String(b.criado_em).localeCompare(String(a.criado_em)));
+ const cnt=k=>k==='erro'?CM.filter(c=>c.tipo==='erro'&&c.status==='pendente').length:CM.filter(c=>c.tipo==='comentario'&&c.status===k).length;
+ const btns=c=>c.tipo==='erro'?(c.status==='pendente'?`<button class="btn sm" data-cmmod="${esc(c.id)}" data-st="resolvido">${ico('check')} Marcar como corrigido</button>`:'<span class="tag ok">Corrigido</span>')+`<button class="btn ghost sm" data-cmsave="${esc(c.id)}">Salvar resposta</button>`
+  :c.status==='pendente'?`<button class="btn sm" data-cmmod="${esc(c.id)}" data-st="aprovado">${ico('check')} Aprovar</button><button class="btn ghost sm" data-cmmod="${esc(c.id)}" data-st="recusado">Recusar</button>`
+  :c.status==='aprovado'?`<button class="btn ghost sm" data-cmsave="${esc(c.id)}">Salvar resposta</button><button class="btn ghost sm" data-cmmod="${esc(c.id)}" data-st="recusado">Ocultar</button>`
+  :`<button class="btn sm" data-cmmod="${esc(c.id)}" data-st="aprovado">Aprovar</button>`;
+ return `<div class="chips">${[['pendente','Aguardando aprovação'],['aprovado','Aprovados'],['erro','Erros apontados'],['recusado','Recusados']].map(([k,t])=>`<button class="${CMF===k?'on':''}" data-cmf="${k}">${t} <span class="num" style="opacity:.75">${cnt(k)}</span></button>`).join('')}</div>
+ <p class="small muted">${isE?'Erros que os alunos apontaram em questões, dicas e aulas. A resposta aparece só para quem apontou.':'Só os comentários aprovados aparecem para a turma. A sua resposta aparece embaixo do comentário.'}</p>
+ <div class="modl">${L.map(c=>`<div class="card modi"><div class="row between"><div class="ap">${avatarHtml(c)}<div><b>${esc(c.nome||'Aluno(a)')}</b><small>${quando(c.criado_em)} · ${esc(refLabel(c.ref))}</small></div></div><div class="row">${c.tipo==='erro'?`<span class="tag ${c.status==='pendente'?'bad':'ok'}">${c.status==='pendente'?'Erro a conferir':'Corrigido'}</span>`:''}<button class="btn ghost sm" data-cmopen="${esc(c.ref)}">Abrir</button></div></div>${refCtx(c)?`<p class="quote">${esc(refCtx(c))}${refCtx(c).length>=150?'…':''}</p>`:''}<p style="font-size:15.5px">${esc(c.texto)}</p><label class="field">Sua resposta (opcional)<textarea class="inp" data-cmresp="${esc(c.id)}" style="min-height:70px;padding:10px 14px" placeholder="${isE?'Ex.: Obrigado, já corrigi!':'Responda a dúvida do aluno'}">${esc(c.resposta||'')}</textarea></label><div class="row">${btns(c)}<button class="btn ghost sm" style="color:var(--bad);margin-left:auto" data-cmdel="${esc(c.id)}">${ico('lixo')} Apagar</button></div></div>`).join('')||'<div class="empty">Nada por aqui.</div>'}</div>`}
 /* ---------- administração ---------- */
 let AD={tab:'geral',data:null,loading:false,err:'',q:'',f:'todos',sort:'recentes',sel:new Set,creds:[]};
 const DEMO_NOMES=['Ana Ribeiro','Bruno Tavares','Carla Menezes','Diego Santana','Eduarda Lins','Felipe Rocha','Gabriela Nunes','Henrique Alves','Isabela Freitas','João Pedro Lima','Larissa Campos','Marcos Vieira'];
@@ -847,12 +957,13 @@ function filtRows(){const q=AD.q.toLowerCase().trim();let L=rows().filter(r=>!q|
  return L.sort(so)}
 V.admin=()=>{if(!IS_ADMIN)return '<div class="empty">Área restrita ao administrador.</div>';
  if(!AD.data&&!AD.loading&&!AD.err)setTimeout(()=>adminLoad(),0);
- const tabs=[['geral','Visão geral'],['alunos','Alunos'],['novo','Adicionar alunos'],['config','Configurações']];
+ const tabs=[['geral','Visão geral'],['alunos','Alunos'],['coment',`Comentários${pendCm()?`<span class="badge2">${pendCm()}</span>`:''}`],['novo','Adicionar alunos'],['config','Configurações']];
  const head=`<div class="head"><div><h1>Administração</h1><p>Acompanhe a turma, cadastre alunos e ajuste a plataforma.</p></div><div class="row">${AD.data?.demo?'<span class="demo">Modo demonstração: dados de exemplo</span>':''}<button class="btn ghost sm" data-act="arefresh">${ico('refresh')} Atualizar</button></div></div>
  <div class="atabs"><div class="seg">${tabs.map(([k,t])=>`<button class="${AD.tab===k?'on':''}" data-atab="${k}">${t}</button>`).join('')}</div></div>`;
+ if(AD.tab==='coment')return head+adComent();
  if(AD.err)return head+`<div class="lerr">Não foi possível carregar: ${esc(AD.err)}</div>`;
  if(!AD.data)return head+'<div class="empty">Carregando alunos…</div>';
- return head+({geral:adGeral,alunos:adAlunos,novo:adNovo,config:adConfig}[AD.tab])()};
+ return head+({geral:adGeral,alunos:adAlunos,coment:adComent,novo:adNovo,config:adConfig}[AD.tab])()};
 function adGeral(){const L=rows(),n=L.length,at=L.filter(r=>r.a.ativo),d7=L.filter(r=>r.last&&Date.now()-new Date(r.last)<7*864e5).length,d1=L.filter(r=>r.last&&Date.now()-new Date(r.last)<864e5).length,nunca=L.filter(r=>!r.last).length,com=L.filter(r=>r.st),
  avgP=com.length?Math.round(com.reduce((a,r)=>a+r.pct,0)/com.length):0,accL=com.filter(r=>r.acc!=null),avgA=accL.length?Math.round(accL.reduce((a,r)=>a+r.acc,0)/accL.length):0,bonus=L.filter(r=>r.a.bonus).length;
  const ds=Array.from({length:14},(_,i)=>addD(today(),i-13)),act=ds.map(d=>L.filter(r=>r.st?.active?.[dkey(d)]).length),mx=Math.max(1,...act);
@@ -935,23 +1046,22 @@ function drawOnb(){const o=$('#onb'),s=OB.step,first=(OB.nome||'').split(' ')[0]
  if(s===0)panel=`<h1>Bem-vindo(a) ao desafio</h1><div class="photo">${OB.foto?`<span class="avatar lg"><img src="${esc(OB.foto)}" alt="Sua foto"></span>`:`<span class="avatar lg">${ico('user')}</span>`}<div class="row"><button class="btn ghost sm" data-act="pickfoto">${ico('camera')} ${OB.foto?'Trocar foto':'Escolher foto'}</button>${OB.foto?'<button class="btn ghost sm" data-act="rmfoto">Remover</button>':''}</div></div><label class="field" for="obNome">Seu nome<input id="obNome" value="${esc(OB.nome)}" autocomplete="name" placeholder="Como quer ser chamado(a)"></label>`;
  if(s===1){const P=S.prefs;panel=`<h1>Seu cronograma</h1><div class="grid2">${[14,7].map(r=>`<button class="opt ${P.rota===r?'on':''}" data-route="${r}"><b>${ROUTES[r].name}</b><span>${esc(ROUTES[r].desc)}</span></button>`).join('')}</div><div class="grid2"><button class="opt ${P.modo==='completo'?'on':''}" data-modo="completo"><b>Completo</b><span>Tudo, todos os dias.</span></button><button class="opt ${P.modo==='foco'?'on':''}" data-modo="foco"><b>Focar em…</b><span>Só o que você escolher.</span></button></div>${P.modo==='foco'?`<div class="chips">${MK.map(k=>`<button class="${P.foco.includes(k)?'on':''}" data-foco="${k}">${ico(k)}${LAB[k]}</button>`).join('')}</div>`:''}<span class="label">Tempo por dia</span><div class="chips">${[30,45,60,90,120,180].map(m=>`<button class="${P.min===m?'on':''}" data-min="${m}">${m<60?m+' min':m/60+(m%60?'h'+m%60:'h')}</button>`).join('')}</div><div class="goal">${ico('alvo')}<span>Meta do dia 1: ${plano(1).sel.map(k=>k==='mapa'?'mapa mental':plano(1).meta[k]+' '+{leitura:'artigos',questoes:'questões',dicas:'dicas'}[k]).join(' · ')} · ~${plano(1).min} min</span></div>`}
  if(s===2)panel=`<h1>Como usar</h1><div class="tour">${[['hoje','Hoje','Sua missão do dia, com os anéis de progresso. Comece sempre por aqui.'],['cronograma','Cronograma','Rota, foco e tempo por dia. Toque num dia para abri-lo.'],['leitura','Leitura','Os artigos que mais caem. Marque o tique ao terminar cada um.'],['questoes','Questões','Responda, veja o comentário e filtre por erradas ou marcadas.'],['dicas','Dicas','Fichas para memorizar: tente lembrar antes de virar.'],['mapa','Mapa mental','O tema numa tela. Use "Testar memória" para revisar.'],['desempenho','Desempenho','Seus números, gráficos e conquistas.'],['foco','Modo foco','Cronômetro de 15, 25 ou 50 minutos que vale XP.']].map(([k,t,d],i)=>`<div><span class="ic" style="background:${[MC.leitura,MC.questoes,MC.dicas,MC.mapa][i%4]}">${ico(k)}</span><span><b>${t}</b>${d}</span></div>`).join('')}</div>`;
- o.innerHTML=`<div class="onb"><div class="guide"><div class="bubble">${esc(say)}</div><img src="${s===1?PROF.arms:PROF.full}" alt="Prof. Líbero Filho"></div><div class="panel"><div class="steps">${[0,1,2].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>${panel}<div class="row between">${s?`<button class="btn ghost" data-act="obback">Voltar</button>`:'<span></span>'}<button class="btn" data-act="obnext">${s<2?'Continuar':'Começar o desafio'} ${ico('seta')}</button></div></div></div>`;
+ o.innerHTML=`<div class="onb"><div class="guide"><div class="bubble">${esc(say)}</div><img src="${BN(['bem_vindo','meta','apontando_direita'][s])}" alt="Prof. Líbero Filho"></div><div class="panel"><div class="steps">${[0,1,2].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>${panel}<div class="row between">${s?`<button class="btn ghost" data-act="obback">Voltar</button>`:'<span></span>'}<button class="btn" data-act="obnext">${s<2?'Continuar':'Começar o desafio'} ${ico('seta')}</button></div></div></div>`;
  setTimeout(()=>o.querySelector('#obNome')?.focus(),60)}
 function readPhoto(file){return new Promise((ok,no)=>{if(!file||!file.type.startsWith('image/'))return no(new Error('Escolha uma imagem.'));const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=220;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,220,220);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};img.onerror=()=>no(new Error('Não deu para abrir essa imagem.'));img.src=url})}
 let photoTarget='onb';
 function openPerfil(){openModal(`<h2>Meu perfil</h2><div class="photo">${avatarHtml(ME,'avatar lg')}<div class="row"><button class="btn ghost sm" data-act="pickfoto2">${ico('camera')} Trocar foto</button>${ME?.foto?'<button class="btn ghost sm" data-act="rmfoto2">Remover foto</button>':''}</div></div><label class="field">Nome<input id="pNome" value="${esc(ME?.nome||'')}"></label>${MODE!=='demo'?`<p class="small muted">E-mail de acesso: ${esc(ME?.email||'')}</p>`:''}<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn" data-act="psave">Salvar</button></div>`)}
 
 /* ---------- render ---------- */
-function navItems(){const it=[['hoje','Hoje'],['cronograma','Cronograma'],['leitura','Leitura'],['questoes','Questões'],['dicas','Dicas'],['mapa','Mapa mental'],['desempenho','Desempenho']];if(ME?.bonus)it.push(['aula','Aula bônus']);if(IS_ADMIN)it.push(['admin','Administração']);return it}
+function navItems(){const it=[['hoje','Hoje'],['cronograma','Cronograma'],['leitura','Leitura'],['questoes','Questões'],['dicas','Dicas'],['mapa','Mapa mental'],['desempenho','Desempenho']];it.push(['aula','Aulas bônus']);if(IS_ADMIN)it.push(['admin','Administração']);return it}
 function countUp(){if(reduced())return;document.querySelectorAll('#view.anim [data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();if(!to)return;const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-(1-k)**3;el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function render(){if(!D||$('#app').hidden)return;
  let pg=location.hash.slice(1)||'hoje';if(pg==='admin'&&!IS_ADMIN)pg='hoje';const page=V[pg]?pg:'hoje',changed=page!==lastPage;lastPage=page;
- const titles={hoje:'Hoje',cronograma:'Cronograma',leitura:'Leitura',questoes:'Questões',dicas:'Dicas',mapa:'Mapa mental',aula:'Aula bônus',desempenho:'Desempenho',admin:'Administração'};
+ const titles={hoje:'Hoje',cronograma:'Cronograma',leitura:'Leitura',questoes:'Questões',dicas:'Dicas',mapa:'Mapa mental',aula:'Aulas bônus',desempenho:'Desempenho',admin:'Administração'};
  document.title=`${titles[page]} · Desafio Ética Gabaritada`;
  const items=navItems(),st=stats(),k=streak(),n=day();
- $('#side').innerHTML=`<div class="brand"><span class="mk">${MARK}</span><span>Ética Gabaritada<small>${esc(R().name)}</small></span></div><nav class="nav" aria-label="Navegação">${items.map(([id,t])=>`${id==='aula'||id==='admin'?(items.find(x=>x[0]==='aula')?.[0]===id||!ME?.bonus?'<div class="sep"></div>':''):''}<button class="${id===page?'on':''}" data-go="${id}" ${id===page?'aria-current="page"':''}>${ico(id)}${t}</button>`).join('')}</nav><button class="me" data-act="menu">${avatarHtml(ME)}<span><b>${esc(ME?.nome||'Aluno(a)')}</b><small>${esc(st.lvl)} · ${st.xp} XP</small></span></button>`;
- $('#dock').innerHTML=items.map(([id,t])=>`<button class="${id===page?'on':''}" data-go="${id}" ${id===page?'aria-current="page"':''}>${ico(id)}${t==='Administração'?'Admin':t}</button>`).join('');
- $('#routeLbl').textContent=R().name;
+ $('#side').innerHTML=`<div class="brand"><span class="mk">${MARK}</span><span>Ética Gabaritada<small class="com">Com Líbero</small></span></div><nav class="nav" aria-label="Navegação">${items.map(([id,t])=>`${id==='aula'?'<div class="sep"></div>':''}<button class="${id===page?'on':''}" data-go="${id}" ${id===page?'aria-current="page"':''}>${ico(id)}${t}${id==='admin'&&pendCm()?`<span class="badge2">${pendCm()}</span>`:''}</button>`).join('')}</nav><button class="me" data-act="menu">${avatarHtml(ME)}<span><b>${esc(ME?.nome||'Aluno(a)')}</b><small>${esc(st.lvl)} · ${st.xp} XP</small></span></button>`;
+ $('#dock').innerHTML=items.map(([id,t])=>`<button class="${id===page?'on':''}" data-go="${id}" ${id===page?'aria-current="page"':''}>${ico(id)}${t==='Administração'?'Admin':t}${id==='admin'&&pendCm()?`<span class="badge2">${pendCm()}</span>`:''}</button>`).join('');
  $('#dayLbl').textContent=`Dia ${n} · ${fmt(dateOf(n))}`;$('#prevDay').disabled=n<=1;$('#nextDay').disabled=n>=R().days;
  $('#streakChip').innerHTML=`${ico('fogo')}<span class="num">${k}</span>`;
  $('#xpChip').innerHTML=`${ico('star')}<span class="num">${st.xp} XP</span>`;
@@ -965,7 +1075,7 @@ function render(){if(!D||$('#app').hidden)return;
 function burst(el){if(reduced())return;const cs=['#2f7a58','#5fae86','#e9a5c3','#a23568','#f4c8da'];for(let i=0;i<18;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*Math.PI*2,d=50+Math.random()*90;s.style.cssText=`background:${cs[i%cs.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.6}px`;el.append(s);setTimeout(()=>s.remove(),950)}}
 function closeMenu(){menuOpen=false;$('#menu').hidden=true}
 function openMenu(){if(menuOpen){closeMenu();return}menuOpen=true;const m=$('#menu');m.hidden=false;const s=stats();
- m.innerHTML=`<div class="menu"><div class="who"><b>${esc(ME?.nome||'Aluno(a)')}</b><div class="muted">${esc(s.lvl)} · ${s.xp} XP · ${esc(R().name)}</div></div><button data-act="perfil">${ico('user')}Meu perfil e foto</button><button data-go="cronograma">${ico('cronograma')}Cronograma</button>${ME?.bonus?'':`<button data-go="aula">${ico('lock')}Aula bônus</button>`}<button data-act="guia">${ico('ajuda')}Como usar</button>${GCFG.suporte_whatsapp?`<a class="menuA" href="${esc(waLink(GCFG.suporte_whatsapp,'Olá! Preciso de ajuda com o Desafio Ética Gabaritada.'))}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600;color:inherit;text-decoration:none">${ico('chat')}Suporte no WhatsApp</a>`:''}${IS_ADMIN?`<button data-go="admin">${ico('admin')}Administração</button>`:''}<button data-act="logout">${ico('sair')}Sair</button></div>`}
+ m.innerHTML=`<div class="menu"><div class="who"><b>${esc(ME?.nome||'Aluno(a)')}</b><div class="muted">${esc(s.lvl)} · ${s.xp} XP · ${esc(R().name)}</div></div><button data-act="perfil">${ico('user')}Meu perfil e foto</button><button data-go="cronograma">${ico('cronograma')}Cronograma</button><button data-act="guia">${ico('ajuda')}Como usar</button>${GCFG.suporte_whatsapp?`<a class="menuA" href="${esc(waLink(GCFG.suporte_whatsapp,'Olá! Preciso de ajuda com o Desafio Ética Gabaritada.'))}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600;color:inherit;text-decoration:none">${ico('chat')}Suporte no WhatsApp</a>`:''}${IS_ADMIN?`<button data-go="admin">${ico('admin')}Administração</button>`:''}<button data-act="logout">${ico('sair')}Sair</button></div>`}
 
 /* ---------- login / entrada ---------- */
 function showLogin(err){$('#boot').hidden=true;$('#app').hidden=true;$('#login').hidden=false;
@@ -992,7 +1102,7 @@ async function afterAuth(){
  if(!ME||!ME.ativo){API.logout();showLogin(ME?'Seu acesso a este desafio está bloqueado. Fale com o suporte.':'Este e-mail ainda não tem acesso ao Desafio Ética Gabaritada OAB 48. Se você comprou, fale com o suporte.');return}
  lsSet('etica48_cache_me',JSON.stringify({ME,IS_ADMIN,GCFG}));
  loadLocal();const srv=es?.[0]?.estado;if(srv&&(srv.t||0)>=(S.t||0))S=norm(srv);if(ME.prefs?.rota&&!srv)S.prefs.rota=+ME.prefs.rota;
- await loadContent();await enterApp();if(!ME.admOnly)patchMe({ultimo_acesso:new Date().toISOString()})}
+ await Promise.all([loadContent(),loadCm()]);await enterApp();if(!ME.admOnly)patchMe({ultimo_acesso:new Date().toISOString()})}
 async function loadContent(){if(D)return;const ck='etica48_conteudo';
  if(MODE==='online'){try{const j=await API.rest('etica48_conteudo?chave=eq.v1&select=dados,atualizado_em');if(j?.[0]?.dados){D=j[0].dados;lsSet(ck,JSON.stringify(D));return}}catch(e){}}
  try{const c=lsGet(ck);if(c){D=JSON.parse(c);return}}catch(e){}
@@ -1023,6 +1133,17 @@ document.addEventListener('click',async e=>{
  const n=day(),ds=t.dataset;
  if(ds.read!=null){e.preventDefault();const k=K(n,ds.read),was=dayDone(n);S.read[k]=!S.read[k];if(S.read[k])gain(XP.read,'artigo lido');else save();checkDay(n,was);render();return}
  if(ds.tip!=null){e.stopPropagation();const k=K(n,ds.tip),was=dayDone(n);S.tips[k]=!S.tips[k];if(S.tips[k])gain(XP.tip,'dica revisada');else save();checkDay(n,was);render();return}
+ if(ds.erro){e.stopPropagation();openErro(ds.erro,ds.ctx||'');return}
+ if(ds.errt){t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.id==='errSend'){const tp=$('#errT .on')?.dataset.errt||'',tx=$('#errTxt').value.trim();if(tx.length<3){toast('<span>Explique o erro em poucas palavras.</span>');return}t.disabled=true;if(await sendCm(ds.ref,ds.ctx,'erro',`[${tp}] ${tx}`)){closeModal();render()}else t.disabled=false;return}
+ if(ds.cmsend){const box=t.closest('.disc'),ta=box.querySelector('[data-cmtext]');t.disabled=true;if(await sendCm(box.dataset.ref,box.dataset.ctx,'comentario',ta.value)){box.outerHTML=discuss(box.dataset.ref,box.dataset.ctx)}else t.disabled=false;return}
+ if(ds.aula){openAula(ds.aula);return}
+ if(ds.aseen){const k=ds.aseen;S.aulas[k]=!S.aulas[k];if(S.aulas[k])gain(XP.aula,'aula assistida');else save();t.classList.toggle('ghost',!!S.aulas[k]);t.innerHTML=S.aulas[k]?ico('check')+' Assistida':`Marcar como assistida · +${XP.aula} XP`;const y=scrollY;render();scrollTo(0,y);return}
+ if(ds.cmf){CMF=ds.cmf;render();return}
+ if(ds.cmmod){const r=document.querySelector(`[data-cmresp="${CSS.escape(ds.cmmod)}"]`);await modCm(ds.cmmod,{status:ds.st,resposta:r?.value.trim()||null});toast(`<span>${{aprovado:'Comentário aprovado.',recusado:'Comentário ocultado.',resolvido:'Erro marcado como corrigido.'}[ds.st]}</span>`);return}
+ if(ds.cmsave){const r=document.querySelector(`[data-cmresp="${CSS.escape(ds.cmsave)}"]`);await modCm(ds.cmsave,{resposta:r?.value.trim()||null});toast('<span>Resposta salva.</span>');return}
+ if(ds.cmdel){const id=ds.cmdel;ask('Apagar este comentário?','Apagar',()=>delCm(id),true);return}
+ if(ds.cmopen){openRef(ds.cmopen);return}
  if(ds.flip!=null){flipCard(t);return}
  if(ds.tab){readTab=ds.tab;lastPage='';render();return}
  if(ds.tipf!=null){tipF=ds.tipf;render();return}
@@ -1107,13 +1228,14 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='ArrowRight'&&j<list.length-1)qGo(j+1);
  else if(e.key==='ArrowLeft'&&j>0)qGo(j-1)});
 addEventListener('hashchange',render);
+document.addEventListener('error',e=>{if(e.target?.matches?.('img.yt'))e.target.remove()},true);
 let rz;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(drawMap)});ro.observe(document.body);
 document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-br]'))drawMap()},true);
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&MODE==='online'&&syncState==='pend'){clearTimeout(syncT);pushState()}});
 addEventListener('online',()=>{if(MODE==='offline'){MODE='online';setSync('pend');pushState()}});
 
 /* ---------- início ---------- */
-async function boot(){S=norm(null);
+async function boot(){S=norm(null);loadDemoCm();
  document.querySelectorAll('[data-mark]').forEach(el=>el.innerHTML=MARK);$('#bootMk').innerHTML=MARK;
  const online=await probe();
  if(online){MODE='online';try{const c=await fetch(`${CFG.url}/rest/v1/etica48_config?chave=eq.geral&select=valor`,{headers:{apikey:CFG.key}});const j=c.ok?await c.json():[];GCFG=j?.[0]?.valor||{}}catch(e){}
