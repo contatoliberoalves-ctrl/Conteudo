@@ -30,11 +30,27 @@ Pesquisa de 06/12/2026, feita depois de o usuário reprovar duas rodadas da Elci
 
 ## Sites de advocacia
 
-| Site | O que é bom | Cuidado |
-|---|---|---|
-| [ario.law/en](https://ario.law/en) | Preto e branco, foto do sócio no escritório real, números em quadros brancos | Números de resultado são proibidos pela OAB; o degradê azul do topo é o que não queremos |
+Quadro visual com prints (privado): https://claude.ai/artifact/6xNTyHsjGFA2mgwTHQ8EL3
 
-(Mais escritórios entram aqui quando a pesquisa terminar.)
+| Site | O que é bom | O que levar / cuidado |
+|---|---|---|
+| [ario.law/en](https://ario.law/en) | Awwwards 2026. Advogada protagonista: retrato grande no escritório real, nome ao lado, nunca sobre o rosto | Números de resultado são proibidos pela OAB; o degradê azul do topo, não |
+| [catheymiles.com](https://catheymiles.com) | Awwwards 2024. Conceito único: a página é uma transcrição de audiência (linhas numeradas, P/R). #9C1B30 + #F5F3F0 | Para criminal: o "termo de audiência" |
+| [cahnwilson.com](https://www.cahnwilson.com) | Quase só tipografia: serifa grande sobre papel quente, foto P&B | A mais fácil de fazer bem |
+| [lacourte.com](https://lacourte.com/en/home) | Awwwards 2023. Uma palavra enorme em didone finíssima (Schnyder) sobre o céu | Bodoni Moda leve como alternativa gratuita |
+| [momentolegal.com](https://momentolegal.com) | Awwwards 2026. Uma fonte só (Forum), texto que sai do desfoque, citação jurídica no canto | |
+| [imk.ca](https://imk.ca) | Awwwards 2026. Ponto final colorido como assinatura; retratos da equipe padronizados; Lenis + Barba | |
+| [heckerfink.com](https://www.heckerfink.com) | Ilustração própria da cidade no lugar de foto de banco; Plantin, Canela | Ilustração em traço da cidade do aluno |
+| [shertremonte.com](https://shertremonte.com) | Criminal. Serifa fina moderna, três frases curtas, a última em cor | A frase deles promete resultado: aqui, não |
+| [vardags.com](https://vardags.com) | Fundadora recortada à direita, nome em serifa caixa-alta espaçada | Sem "free consultation" |
+| [burgessmee.com](https://www.burgessmee.com) | Foto de cena com cara de filme; aba vertical fixa de contato | |
+| [braflaw.com](https://braflaw.com) | Criminal. Cormorant grande + sans leve, botões finos | Contadores de êxito e consulta grátis: proibidos |
+| [werksmanjackson.com](https://werksmanjackson.com) | Criminal. Grafite, título curto dourado, foto real dos sócios com luz dramática | |
+| [podval.adv.br](https://podval.adv.br) | Brasil, criminal. Frase-manifesto com uma palavra em ouro, citação assinada | Referência nacional de tom |
+
+Contraexemplo: [kohenavocats.com](https://kohenavocats.com) (indicado ao Awwwards em 2026): xadrez feito por IA, pílulas, nota do Google flutuando. É a "cara de IA".
+
+Behance, SiteInspire, Land-book e Lapa Ninja bloqueiam acesso automático; o selo de estúdio veio do Awwwards.
 
 ## Repositórios e ferramentas
 
