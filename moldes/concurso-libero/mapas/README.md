@@ -10,7 +10,7 @@ kits/<id>/mapas/saida/                png/ (300 dpi), pdf/ (um por mapa), relato
 
 Gerar: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node mapas/mapa.mjs kits/<id>/mapas [filtro]` (rode de `moldes/concurso-libero/`). `ESCALA=1` gera PNG rápido para conferir (1754×1240); o padrão (2) é 300 dpi. O terminal marca com ⚠ o mapa em que algum texto não coube mesmo depois de encolher: encurte esse texto.
 
-Bonecos do autor ficam em `mapas/bonecos/` (fora do git; vêm do zip "Libero_Filho_40_Personagens_Compacto" no Drive). Ícones 3D em `mapas/ic/` (Fluent Emoji, licença MIT).
+Bonecos do autor ficam em `mapas/bonecos/` (fora do git; vêm do zip "Libero_Filho_40_Personagens_Compacto" no Drive). Ao extrair, reduza para 720 px de altura e 256 cores (PIL `quantize(256, method=FASTOCTREE)`), senão os PDFs passam do limite de 7,5 MB do conector do Drive. Ícones 3D em `mapas/ic/` (Fluent Emoji, licença MIT).
 
 ## Formato do mapa (.json)
 
