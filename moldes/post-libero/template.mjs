@@ -9,6 +9,7 @@
 //   video-destaque — fundo escuro, título gigante, print inclinado em moldura branca e balão "Comenta #X";
 //   treino   — fundo quase preto, sem anel vermelho: símbolo do app no alto, número vazado em menta, matérias em
 //              pílulas e o balão "Comente X" (divulgação de treino/casos no app Argumenta com Líbero);
+//   voce-sabia — meme "Você sabia?": título, duas fotos lado a lado e a frase embaixo;
 //   trecho   — título (pergunta) + print de um trecho (livro, artigo) numa folha inclinada e balão com a pergunta final.
 // "linhas" é o título na imagem (lista de linhas); "titulo" é o nome do post na galeria.
 // Marcação: **negrito** e [[caixa]] (palavra com fundo sólido, só nos títulos), como no Carrossel Libero.
@@ -161,6 +162,17 @@ LAYOUTS.trecho = (p, t) => {
     ${!lista(p.pergunta).length ? '' : `<div style="position:absolute;right:${p.balaoX ?? 90}px;top:${p.balaoY ?? 1135}px;max-width:640px;background:${balao};border-radius:44px 44px 0 44px;padding:26px 38px;box-shadow:0 20px 40px rgba(8,16,40,.35);z-index:4">
       <div style="${TITULO};font-size:${p.tp || 58}px;line-height:.95;color:#fff">${lista(p.pergunta).map(l => rico(l, { ...t, caixa: COR.vermelho })).join('<br>')}</div>
     </div>`}${selo(t)}`;
+};
+
+// Você sabia: meme "VOCÊ SABIA?" no azul do perfil — título no alto, duas fotos lado a lado (`fotos`: [a, b],
+// `fotoPos`: [pos, pos]) e a frase embaixo (`linhas`, `[[caixa]]`; `ts`). Sem fotos de pessoas no git.
+LAYOUTS['voce-sabia'] = (p, t) => {
+  const fs = p._fotos || {}, pos = lista(p.fotoPos);
+  return `<div style="position:absolute;left:0;right:0;top:${p.topo ?? 70}px;text-align:center;${TITULO};font-size:${p.tt || 150}px;line-height:.9;color:#fff;z-index:3">${esc(p.chamada || 'Você sabia?')}</div>
+    <div data-objeto style="position:absolute;left:60px;right:60px;top:${p.fotosY ?? 250}px;height:${p.fotosH || 720}px;display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:2">
+      ${lista(p.fotos).slice(0, 2).map((f, i) => `<div style="background:#0B1A3A url('${fs[f] || ''}') ${pos[i] || 'center top'}/cover no-repeat;box-shadow:0 20px 40px rgba(8,16,40,.35)"></div>`).join('')}</div>
+    <div data-area style="position:absolute;left:70px;right:70px;top:${(p.fotosY ?? 250) + (p.fotosH || 720) + 30}px;bottom:150px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:3">
+      ${ttl(p.linhas, t, p.ts || 96, ';text-align:center')}</div>${selo(t)}`;
 };
 
 // Estrutura das peças (dados puxados do molde Estrutura de Peças pelo render: enderecamento, qualificacao,

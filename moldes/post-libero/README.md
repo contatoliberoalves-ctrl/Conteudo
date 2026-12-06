@@ -28,3 +28,6 @@ Nos layouts `estrutura` e `esqueleto`, qualquer campo do post (`linhas`, `topico
 Nos layouts `material` e `pdf`, a apostila e a página são desenhos: não precisam de arquivo. Não coloque na página conteúdo que o material não tem.
 
 Nos layouts `video`, `video-destaque` e `trecho`, o print é foto pessoal: fica em `fotos/` (fora do git, o repositório é público). Numa sessão nova, peça o print ao usuário.
+
+## Você sabia (`layout: "voce-sabia"`)
+Meme "VOCÊ SABIA?" no azul do perfil: `chamada` (padrão "Você sabia?"; `tt`, `topo`), `fotos` [a, b] lado a lado (em `fotos/`, fora do git; `fotoPos`, `fotosY`, `fotosH`) e a frase em `linhas` com `[[caixa]]` (`ts`). Ex.: `voce-sabia-coringa-oab`.
