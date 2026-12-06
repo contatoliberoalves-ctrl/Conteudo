@@ -9,6 +9,7 @@ Todos os moldes do perfil usam uma identidade só, em `moldes/cg-comum/identidad
 - `moldes/<id>/`: um molde por pasta (`template.mjs` visual, `render.mjs` gera PNGs, `dados.json` conteúdo, `molde.json` dados para a galeria, `fotos/`, `assets/`). Saída em `moldes/<id>/saida/` (fora do git).
 - `.claude/skills/molde-<id>/`: como gerar posts em cada molde. `.claude/skills/novo-molde/`: como cadastrar um molde novo.
 - `galeria/`: página que mostra todos os moldes e posts.
+- `sites-alunos/`: fábrica de sites dos alunos da PratFlix (advogados): manual em `sites-alunos/README.md`, regras de publicidade da OAB em `regras-oab.md`, skill `fabrica-de-sites` e subagente `revisor-de-sites`.
 - `aulas-ao-vivo/`: Arena ao vivo do Método VDE (aula interativa com tela de transmissão, alunos respondendo pelo celular e painel do professor). Site estático + Supabase (tabelas `aovivo_*`); detalhes no `aulas-ao-vivo/README.md`.
 
 ## Fotos
