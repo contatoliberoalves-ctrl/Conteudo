@@ -14,6 +14,17 @@ Pesquisa de 06/12/2026, feita depois de o usuário reprovar duas rodadas da Elci
 6. **Um gesto ousado, um só.** Wordmark enorme (houseofhoney), texto gigante que se monta (leandra-isler), uma seção presa na rolagem. O resto é calmo.
 7. **Detalhe de acabamento.** Cursor, hover de link sublinhado que corre, legenda com número, rodapé caprichado, favicon. É isso que separa "estúdio" de "IA".
 
+## Escolhas do usuário (06/12/2026), o padrão a seguir
+
+Do quadro: **Ario** (advogada protagonista, retrato que cresce na rolagem), **Lacourte** e **Momento Legal** (movimento: palavra gigante em serifa fina, texto que sai do desfoque), **IMK** (rolagem macia, troca de página, ponto final colorido; "melhorando"), **Werksman Jackson** (fundo escuro, título curto dourado, foto real com luz dramática), **Podval** (frase-manifesto com uma palavra em ouro). Do **Kohen Avocats** só o "estilo vivo": cartões que deslizam em carrossel, botão de contato flutuante em vidro, tudo reagindo ao mouse e à rolagem (sem o xadrez, o preço e a nota do Google).
+
+Referências do próprio usuário no Behance (Drive: pasta "Referências", planilha "Lista Behance (links)", códigos B01–B18): sites brasileiros de advogado com **ensaio fotográfico profissional como peça central** (retrato grande, luz de estúdio, fundo escuro ou quente), dourado como destaque, serifa com trecho em itálico, faixa corrida com as áreas, fotos reais do escritório, "Quem é", "Como trabalhamos" em etapas, FAQ. As mais próximas do que ele quer: B07 Brenda Prinsk, B08 Pedro Bertogna, B12 Chaib Ribeiro Severo, B15 Renato Farias, B16 Elisa Beylouni.
+
+O que isso muda:
+- **Sem ensaio fotográfico profissional do aluno não há site nesse padrão.** A foto é o que segura tudo. Pedir as fotos antes de desenhar; se não houver, orientar um ensaio (fundo escuro, luz lateral, roupa na cor da marca, meio corpo, olhando para a câmera e de perfil, foto no escritório).
+- Faixa corrida (marquee) com as áreas está liberada, discreta. Itálico de destaque no título também (uso único).
+- Dos Behance, NÃO copiar: "consulta gratuita", "+120 casos", nota do Google, "especialista" sem título, depoimento de cliente (OAB).
+
 ## Sites (fora do Direito)
 
 | Site | O que é bom | O que levar para advogado |
