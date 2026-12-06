@@ -4014,5 +4014,174 @@
       }
     ],
     "legenda": "A IA inventou um artigo de lei. E você decorou.\n\nModelos como o ChatGPT escrevem o texto mais provável: podem errar o número do artigo ou citar súmula que não existe.\n\nO teste: peça a fonte, abra a lei no planalto.gov.br e compare palavra por palavra.\n\nComenta IA que eu te mando mais prompts.\n\n#inteligenciaartificial #chatgpt #dicasdeestudo #concurseiros #concursocomlibero"
+  },
+  {
+    "id": "prompt-lei-seca-20-questoes",
+    "titulo": "Cole a lei seca nesse prompt e saia com 20 questões",
+    "estilo": "claro",
+    "slides": [
+      {
+        "tipo": "capa",
+        "visual": "numero",
+        "numero": "20",
+        "numeroSub": "questões em 1 prompt",
+        "titulo": [
+          "Cole a lei seca",
+          "e saia com [[questões]]"
+        ],
+        "ts": 100
+      },
+      {
+        "tipo": "texto",
+        "titulo": [
+          "O prompt",
+          "[[pronto]]"
+        ],
+        "paragrafos": [
+          "\"Você é examinador da banca **[Vunesp]**. Com base **apenas** no texto da lei abaixo, crie **20 questões de certo ou errado** no estilo dessa banca, com pegadinhas de prazo, competência e exceções.",
+          "Depois, dê o **gabarito comentado**, citando o artigo exato de cada resposta.",
+          "Texto da lei: **[cole aqui]**\""
+        ],
+        "destaque": "Troque a banca e a lei e use em qualquer matéria."
+      },
+      {
+        "tipo": "lista",
+        "titulo": [
+          "Como tirar o",
+          "[[máximo]]"
+        ],
+        "itens": [
+          {
+            "t": "Cole o texto oficial",
+            "d": "Copie a lei do **planalto.gov.br**. A IA trabalha em cima da fonte certa."
+          },
+          {
+            "t": "Peça poucas por vez",
+            "d": "20 questões por artigo ou capítulo rendem mais do que 100 sobre a lei inteira."
+          },
+          {
+            "t": "Peça o artigo no gabarito",
+            "d": "Assim você confere cada resposta na lei."
+          },
+          {
+            "t": "Errou? Pergunte por quê",
+            "d": "Peça para a IA explicar o erro e criar **mais 3 questões** só sobre esse ponto."
+          }
+        ]
+      },
+      {
+        "tipo": "texto",
+        "titulo": [
+          "Antes de",
+          "[[decorar]]"
+        ],
+        "paragrafos": [
+          "A IA pode errar o gabarito ou inventar exceção que a lei não tem.",
+          "Confira na lei toda resposta que você errou ou achou estranha. Questão de banca de verdade continua sendo o treino principal."
+        ]
+      },
+      {
+        "tipo": "cta",
+        "titulo": [
+          "Salva o",
+          "[[prompt]]"
+        ],
+        "texto": "Manda para quem estuda lei seca. Comenta **IA** que eu te mando mais prompts para estudar.",
+        "comenta": "IA"
+      }
+    ],
+    "legenda": "Cole a lei seca nesse prompt e saia com 20 questões no estilo da sua banca.\n\nO prompt está no segundo slide. Use o texto oficial da lei (planalto.gov.br) e peça o artigo no gabarito para conferir cada resposta.\n\nComenta IA que eu te mando mais prompts.\n\n#inteligenciaartificial #chatgpt #leiseca #concurseiros #concursocomlibero"
+  },
+  {
+    "id": "ciclo-ou-cronograma",
+    "titulo": "Ciclo de estudos ou cronograma fixo?",
+    "estilo": "alternado",
+    "slides": [
+      {
+        "tipo": "capa",
+        "visual": "versus",
+        "titulo": [
+          "Ciclo ou",
+          "[[cronograma]]?"
+        ],
+        "lados": [
+          [
+            "Ciclo"
+          ],
+          [
+            "Crono",
+            "grama"
+          ]
+        ],
+        "ts": 120
+      },
+      {
+        "tipo": "comparativo",
+        "titulo": [
+          "As [[diferenças]]"
+        ],
+        "colunas": [
+          "Ciclo de estudos",
+          "Cronograma fixo"
+        ],
+        "linhas": [
+          [
+            "Como é",
+            "Uma sequência de matérias com horas; quando acaba, recomeça",
+            "Cada dia da semana tem a sua matéria"
+          ],
+          [
+            "Se faltar um dia",
+            "Você continua de onde parou",
+            "A matéria do dia fica para trás"
+          ],
+          [
+            "Peso das matérias",
+            "Mais horas para o que mais cai",
+            "Precisa ajustar a semana"
+          ],
+          [
+            "Melhor para",
+            "Rotina que muda muito",
+            "Rotina previsível"
+          ]
+        ]
+      },
+      {
+        "tipo": "lista",
+        "titulo": [
+          "Como montar",
+          "o [[ciclo]]"
+        ],
+        "itens": [
+          {
+            "t": "Liste as matérias do edital",
+            "d": "Com o número de questões de cada uma."
+          },
+          {
+            "t": "Dê mais horas ao que pesa mais",
+            "d": "E ao que você tem mais dificuldade."
+          },
+          {
+            "t": "Estude em blocos",
+            "d": "Uma ou duas matérias por bloco, na ordem do ciclo."
+          },
+          {
+            "t": "Recomece quando acabar",
+            "d": "Ajuste as horas a cada volta, olhando seus erros."
+          }
+        ]
+      },
+      {
+        "tipo": "cta",
+        "titulo": [
+          "Tanto faz o nome:",
+          "[[constância]]"
+        ],
+        "texto": "Comenta **CICLO** que eu te mando o link da **plataforma Concurso com Líbero**, onde o plano se adapta à sua rotina.",
+        "comenta": "CICLO"
+      }
+    ],
+    "legenda": "Ciclo de estudos ou cronograma fixo?\n\nNo ciclo, você segue uma sequência de matérias e, se faltar um dia, continua de onde parou. No cronograma, cada dia tem a sua matéria.\n\nComenta CICLO que eu te mando o link da plataforma.\n\n#cicloDeEstudos #dicasdeestudo #concursopublico #concurseiros #concursocomlibero"
   }
 ]

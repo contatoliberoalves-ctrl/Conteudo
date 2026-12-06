@@ -1,0 +1,149 @@
+{
+ "materia": "Direito Administrativo",
+ "tema": "Improbidade|administrativa",
+ "subtitulo": "Depois de 2021, **só com dolo** e com !!lista fechada!!",
+ "decor": [
+  "dinheiro",
+  "balanca",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Improbidade administrativa== é o ato **doloso** de agente público (ou de quem age com ele) que gera **enriquecimento ilícito**, **prejuízo ao erário** ou **viola princípios** da Administração.",
+ "diagrama": {
+  "tipo": "arvore",
+  "titulo": "os 3 tipos",
+  "centro": {
+   "t": "Improbidade",
+   "ic": "balanca"
+  },
+  "ramos": [
+   {
+    "t": "Enriquecimento",
+    "d": "art. 9º: vantagem patrimonial indevida"
+   },
+   {
+    "t": "Prejuízo ao erário",
+    "d": "art. 10: perda ou desvio de bens públicos"
+   },
+   {
+    "t": "Princípios",
+    "d": "art. 11: condutas da lista (rol taxativo)"
+   },
+   {
+    "t": "Sempre com dolo",
+    "d": "culpa não é improbidade (art. 1º, § 1º)"
+   }
+  ]
+ },
+ "banca": "A Vunesp cobra que **culpa não basta**, as sanções de cada tipo e a prescrição de !!8 anos!! contados do fato.",
+ "caixas": [
+  {
+   "titulo": "Sanções (art. 12)",
+   "icone": "martelo",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "dinheiro",
+     "t": "**Art. 9º**: suspensão dos direitos políticos até **14 anos**"
+    },
+    {
+     "ic": "dinheiro2",
+     "t": "**Art. 10**: suspensão dos direitos políticos até **12 anos**"
+    },
+    {
+     "ic": "aviso",
+     "t": "**Art. 11**: multa de até 24 vezes a remuneração e proibição de contratar até 4 anos"
+    }
+   ]
+  },
+  {
+   "titulo": "Dolo, não culpa",
+   "icone": "cerebro",
+   "cor": "roxo",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Só existe improbidade **dolosa** (art. 1º, §§ 1º a 3º)"
+    },
+    {
+     "ic": "proibido",
+     "t": "!!Não!! basta exercer a função: precisa da **vontade** de alcançar o resultado ilícito"
+    },
+    {
+     "ic": "proibido",
+     "t": "Divergência na interpretação da lei !!não!! é improbidade (§ 8º)"
+    }
+   ]
+  },
+  {
+   "titulo": "Ação e prazo",
+   "icone": "calendario",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "juiz",
+     "t": "Proposta pelo **MP** ou pela pessoa jurídica interessada (STF, ADI 7042)"
+    },
+    {
+     "ic": "cronometro",
+     "t": "**Prescrição**: 8 anos do fato (art. 23)"
+    },
+    {
+     "ic": "aperto",
+     "t": "Cabe **acordo de não persecução civil** (art. 17-B)"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Antes × depois de 2021",
+  "icone": "lupa",
+  "cab": [
+   "Antes",
+   "Depois"
+  ],
+  "linhas": [
+   [
+    "Culpa",
+    "valia no art. 10",
+    "não existe mais"
+   ],
+   [
+    "Art. 11",
+    "lista aberta",
+    "lista fechada"
+   ],
+   [
+    "Prazo",
+    "5 anos após deixar o cargo",
+    "8 anos do fato"
+   ]
+  ]
+ },
+ "formula": [
+  "DOLO + CONDUTA DA LEI = IMPROBIDADE",
+  "CULPA NÃO É IMPROBIDADE"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "Depois da Lei 14.230/2021, o ato culposo que causa prejuízo ao erário ainda é improbidade.",
+  "gabarito": "ERRADO",
+  "explicacao": "Hoje só existe improbidade **dolosa**."
+ },
+ "exemplo": "O servidor Caio recebe R$ 5 mil de uma empresa para acelerar um alvará. É **enriquecimento ilícito** (art. 9º): além do crime, responde por improbidade.",
+ "pegadinha": "Improbidade !!não é crime!!: é ilícito civil. Mas o mesmo fato pode gerar ação penal e ação de improbidade ao mesmo tempo.",
+ "passos": [
+  "Houve **dolo**?",
+  "Ganhou, causou prejuízo ou violou princípio?",
+  "A conduta está na lista da lei?",
+  "Já passaram 8 anos?"
+ ],
+ "fixar": [
+  "Sei os 3 tipos",
+  "Sei que culpa não vale",
+  "Sei os 8 anos"
+ ],
+ "fonte": "Lei 8.429/92, com a Lei 14.230/21: arts. 1º, 9º a 12, 17, 17-B e 23 · STF, ADI 7042"
+}

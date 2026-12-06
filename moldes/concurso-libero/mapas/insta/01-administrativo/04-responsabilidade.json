@@ -1,0 +1,149 @@
+{
+ "materia": "Direito Administrativo",
+ "tema": "Responsabilidade|do Estado",
+ "subtitulo": "O Estado paga e **depois cobra** do !!servidor!!",
+ "decor": [
+  "predio",
+  "escudo",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "As pessoas jurídicas de **direito público** e as de direito privado que prestam **serviço público** respondem pelos danos que seus agentes causarem a terceiros, ==sem precisar provar culpa== (art. 37, § 6º).",
+ "diagrama": {
+  "tipo": "fluxo",
+  "titulo": "do dano ao regresso",
+  "etapas": [
+   {
+    "t": "Dano",
+    "ic": "aviso",
+    "d": "a vítima sofre o prejuízo"
+   },
+   {
+    "t": "Nexo",
+    "ic": "elo",
+    "d": "causado pelo agente nessa qualidade"
+   },
+   {
+    "t": "Estado paga",
+    "ic": "predio",
+    "d": "responsabilidade **objetiva**"
+   },
+   {
+    "t": "Regresso",
+    "ic": "repetir",
+    "d": "contra o agente com **dolo ou culpa**"
+   }
+  ]
+ },
+ "banca": "A banca cobra a diferença entre **objetiva** (Estado) e **subjetiva** (servidor), a ação de regresso e as excludentes.",
+ "caixas": [
+  {
+   "titulo": "Objetiva",
+   "icone": "predio",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Basta **conduta, dano e nexo** causal"
+    },
+    {
+     "ic": "check",
+     "t": "Concessionárias respondem até perante **não usuários** (STF, RE 591.874)"
+    },
+    {
+     "ic": "livro",
+     "t": "Teoria do **risco administrativo**"
+    }
+   ]
+  },
+  {
+   "titulo": "Excludentes",
+   "icone": "escudo",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "x",
+     "t": "**Culpa exclusiva** da vítima"
+    },
+    {
+     "ic": "x",
+     "t": "**Caso fortuito** ou força maior"
+    },
+    {
+     "ic": "x",
+     "t": "**Fato de terceiro**"
+    },
+    {
+     "ic": "aviso",
+     "t": "Culpa **concorrente** só reduz o valor"
+    }
+   ]
+  },
+  {
+   "titulo": "Omissão",
+   "icone": "olho",
+   "cor": "roxo",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Omissão **específica** (preso sob custódia): objetiva (STF, RE 841.526)"
+    },
+    {
+     "ic": "pensamento",
+     "t": "Omissão **genérica**: a doutrina exige **falta do serviço**"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Estado × Servidor",
+  "icone": "lupa",
+  "cab": [
+   "Estado",
+   "Servidor"
+  ],
+  "linhas": [
+   [
+    "Responde",
+    "sem culpa (objetiva)",
+    "com dolo ou culpa"
+   ],
+   [
+    "Quem cobra",
+    "a vítima",
+    "o Estado, em regresso"
+   ],
+   [
+    "Base",
+    "art. 37, § 6º",
+    "§ 6º, parte final"
+   ]
+  ]
+ },
+ "formula": [
+  "ESTADO = OBJETIVA",
+  "SERVIDOR = DOLO OU CULPA"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "A concessionária de ônibus responde objetivamente pelo dano causado a pedestre que não usava o serviço.",
+  "gabarito": "CERTO",
+  "explicacao": "STF, **RE 591.874**."
+ },
+ "exemplo": "Um ônibus da concessionária atropela Bia na calçada. Ela processa a **empresa**, que responde sem precisar provar culpa. Se o motorista teve culpa, a empresa cobra dele depois.",
+ "pegadinha": "A vítima !!não pode!! processar direto o servidor: a ação é contra o Estado, que cobra do agente depois (STF, Tema 940).",
+ "passos": [
+  "É pessoa de direito público ou prestadora?",
+  "Há dano e nexo?",
+  "Tem excludente?",
+  "O agente teve dolo ou culpa?"
+ ],
+ "fixar": [
+  "Sei o § 6º do art. 37",
+  "Sei as excludentes",
+  "Sei o Tema 940"
+ ],
+ "fonte": "CF/88, art. 37, § 6º · STF: RE 591.874, RE 841.526 e Tema 940"
+}

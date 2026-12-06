@@ -84,6 +84,9 @@ const DIAG = {
   },
 };
 
+// usados também pelo mapa infinito (mapas/infinito.mjs)
+export { INK, VERDE, COR, cor, ic, boneco, BONECOS, esc, rico, ricoFaixa, caixa, li, DIAG, avisos };
+
 export const pagina = (m) => {
   const [t1, t2] = String(m.tema).includes('|') ? m.tema.split('|') : [m.tema, ''];
   const bc = m.bonecos || {};
