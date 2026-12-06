@@ -119,11 +119,24 @@ from PIL import Image
 src,dst=sys.argv[1],sys.argv[2]; os.makedirs(dst,exist_ok=True)
 for f in os.listdir(src):
   if f.endswith('.png'):
-    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((500,500), Image.LANCZOS); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=70,optimize=True)
+    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((440,440), Image.LANCZOS); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=68,optimize=True)
 `, resolve(SAIDA, 'png'), resolve(SAIDA, 'mini')]); mkdirSync(resolve(SAIDA, '_html'), { recursive: true });
 await pdf(`<div class="pg">${capa()}</div>`, 'pack/00-capa.pdf', false, resolve(SAIDA, 'pack', 'capa.png'));
 for (const [i, m] of mats.entries()) await pdf(`<div class="pg">${divisoria(m, i)}</div>`, `pack/div-${m.pasta}.pdf`, false, i === 0 ? resolve(SAIDA, 'pack', 'divisoria-exemplo.png') : undefined);
 await pdf(ementaCapa() + ementaPaginas().join(''), 'Ementa.pdf', true, resolve(SAIDA, 'pack', 'ementa-capa.png'));
+// cópia para o Drive: o conector aceita ~7,4 MB por arquivo; acima disso, divide em duas partes
+const LIMITE = 7.3e6;
+const nomeDrive = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s()-]/g, '').trim().replace(/\s+/g, ' ');
+mkdirSync(resolve(SAIDA, 'drive'), { recursive: true });
+{
+  const nEm = `00 - Ementa - ${nomeDrive(cfg.nome || 'Mapas')}`;
+  if (statSync(resolve(SAIDA, 'Ementa.pdf')).size <= LIMITE) execFileSync('cp', [resolve(SAIDA, 'Ementa.pdf'), resolve(SAIDA, 'drive', nEm + '.pdf')]);
+  else {
+    const ep = ementaPaginas(), h = Math.ceil(ep.length / 2);
+    await pdf(ementaCapa() + ep.slice(0, h).join(''), `drive/${nEm} (parte 1).pdf`, true);
+    await pdf(ep.slice(h).join(''), `drive/${nEm} (parte 2).pdf`, true);
+  }
+}
 await b.close();
 
 // junta num documento só por PDF (fontes e imagens compartilhadas, arquivo leve)
@@ -142,7 +155,14 @@ const doc = async (paginas, arq) => {
 const tudo = [`<div class="pg">${capa()}</div>`];
 for (const [i, m] of mats.entries()) {
   const pags = [`<div class="pg">${divisoria(m, i)}</div>`, ...m.mapas.map(pgMapa)];
-  await doc(pags, resolve(final, `${String(i + 1).padStart(2, '0')} - ${nomeArq(m.nome)}.pdf`));
+  const arqM = `${String(i + 1).padStart(2, '0')} - ${nomeArq(m.nome)}`;
+  await doc(pags, resolve(final, arqM + '.pdf'));
+  if (statSync(resolve(final, arqM + '.pdf')).size <= LIMITE) execFileSync('cp', [resolve(final, arqM + '.pdf'), resolve(SAIDA, 'drive', arqM + '.pdf')]);
+  else {
+    const h = Math.ceil(pags.length / 2);
+    await doc(pags.slice(0, h), resolve(SAIDA, 'drive', `${arqM} (parte 1).pdf`));
+    await doc(pags.slice(h), resolve(SAIDA, 'drive', `${arqM} (parte 2).pdf`));
+  }
   tudo.push(...pags);
 }
 await doc(tudo, resolve(final, `${nomeArq(cfg.nome || 'Mapas')} - completo.pdf`));
