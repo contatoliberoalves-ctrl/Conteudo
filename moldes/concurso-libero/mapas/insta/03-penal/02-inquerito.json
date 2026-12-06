@@ -1,0 +1,158 @@
+{
+ "materia": "Processo Penal",
+ "tema": "Inquérito|policial",
+ "subtitulo": "**Escrito, sigiloso e inquisitivo**, e o delegado !!não arquiva!!",
+ "decor": [
+  "lupa",
+  "pasta",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Inquérito policial== é o procedimento **administrativo** e **inquisitivo** conduzido pela polícia judiciária para apurar a infração e a autoria, e serve de base para a denúncia.",
+ "diagrama": {
+  "tipo": "fluxo",
+  "titulo": "do crime ao relatório",
+  "etapas": [
+   {
+    "t": "Notícia",
+    "ic": "sirene",
+    "d": "de ofício, requisição ou requerimento"
+   },
+   {
+    "t": "Instauração",
+    "ic": "documento",
+    "d": "portaria ou auto de flagrante"
+   },
+   {
+    "t": "Diligências",
+    "ic": "lupa",
+    "d": "oitivas, perícias e indiciamento"
+   },
+   {
+    "t": "Relatório",
+    "ic": "pasta",
+    "d": "enviado ao juiz e ao MP"
+   }
+  ],
+  "rodape": "o delegado !!não pode!! mandar arquivar (art. 17)"
+ },
+ "banca": "A banca cobra as **características** do inquérito, os **prazos** com o investigado preso ou solto e quem pode arquivar.",
+ "caixas": [
+  {
+   "titulo": "Características",
+   "icone": "pasta",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "escrevendo",
+     "t": "**Escrito** (art. 9º)"
+    },
+    {
+     "ic": "cadeado",
+     "t": "**Sigiloso** (art. 20), mas o advogado vê o que já está documentado (SV 14)"
+    },
+    {
+     "ic": "lupa",
+     "t": "**Inquisitivo**: sem contraditório pleno"
+    },
+    {
+     "ic": "check",
+     "t": "**Dispensável**: a denúncia pode vir de outras provas"
+    }
+   ]
+  },
+  {
+   "titulo": "Prazos",
+   "icone": "cronometro",
+   "cor": "laranja",
+   "itens": [
+    {
+     "ic": "algemas",
+     "t": "Preso: **10 dias** (art. 10)"
+    },
+    {
+     "ic": "desbloqueado",
+     "t": "Solto: **30 dias**, prorrogáveis pelo juiz"
+    },
+    {
+     "ic": "predio",
+     "t": "Federal, preso: **15 + 15 dias** (Lei 5.010, art. 66)"
+    },
+    {
+     "ic": "aviso",
+     "t": "Drogas: **30 dias** preso e **90** solto (Lei 11.343, art. 51)"
+    }
+   ]
+  },
+  {
+   "titulo": "Arquivamento",
+   "icone": "fichario",
+   "cor": "roxo",
+   "itens": [
+    {
+     "ic": "proibido",
+     "t": "O delegado !!não!! arquiva (art. 17)"
+    },
+    {
+     "ic": "repetir",
+     "t": "Arquivado por falta de provas, reabre com **prova nova** (Súmula 524/STF)"
+    },
+    {
+     "ic": "cadeado",
+     "t": "Arquivado por **atipicidade**: faz coisa julgada"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Preso × Solto",
+  "icone": "lupa",
+  "cab": [
+   "Preso",
+   "Solto"
+  ],
+  "linhas": [
+   [
+    "Prazo",
+    "10 dias",
+    "30 dias"
+   ],
+   [
+    "Prorroga",
+    "não, em regra",
+    "sim, pelo juiz"
+   ],
+   [
+    "Base",
+    "CPP, art. 10",
+    "art. 10, § 3º"
+   ]
+  ]
+ },
+ "formula": [
+  "ESCRITO · SIGILOSO · INQUISITIVO · DISPENSÁVEL",
+  "DELEGADO NÃO ARQUIVA"
+ ],
+ "formulaSep": "+",
+ "comoCai": {
+  "enunciado": "O delegado pode mandar arquivar o inquérito quando não encontra indícios de autoria.",
+  "gabarito": "ERRADO",
+  "explicacao": "Ele **não pode** (CPP, art. 17)."
+ },
+ "exemplo": "Caio é preso em flagrante por roubo. O delegado tem **10 dias** para concluir o inquérito e enviar o relatório ao juiz.",
+ "pegadinha": "O sigilo do inquérito !!não vale!! para o advogado quanto ao que já está documentado nos autos (Súmula Vinculante 14).",
+ "passos": [
+  "O investigado está preso?",
+  "Quem pode arquivar?",
+  "Há prova nova?",
+  "O advogado pode ver?"
+ ],
+ "fixar": [
+  "Sei as características",
+  "Sei 10 e 30 dias",
+  "Sei a SV 14"
+ ],
+ "fonte": "CPP, arts. 4º a 23 · Lei 5.010/66, art. 66 · Lei 11.343/06, art. 51 · SV 14 · Súm. 524/STF"
+}

@@ -127,7 +127,7 @@ const CAPAS = {
     return `<div style="${T};font-size:${s.ts || 120}px;line-height:1.02;color:${t.tit}">${linhas(s.titulo, t)}</div>
     <div style="position:relative;height:${s.pilhaH || 560}px;margin:56px auto 0;width:880px;text-align:left">
       ${lista(s.folhas).slice(0, 4).map((f, i) => `<div style="position:absolute;left:${pos[i][0] + 20}px;top:${pos[i][1] + 20}px;width:440px;background:#fff;border-radius:18px;box-shadow:0 26px 50px rgba(0,0,0,.35);transform:rotate(${pos[i][2]}deg);overflow:hidden">
-        <div style="background:${cores[i]};${S};font-size:20px;font-weight:800;letter-spacing:.2em;color:#fff;padding:12px 26px">NOVIDADE</div>
+        <div style="background:${cores[i]};${S};font-size:20px;font-weight:800;letter-spacing:.2em;color:#fff;padding:12px 26px">${esc(s.rotuloFolha || "NOVIDADE")}</div>
         <div style="padding:20px 26px 26px"><div style="${T};font-size:92px;line-height:.9;color:${COR.tinta}">${esc(f.sigla)}</div>
         <div style="${I};font-size:24px;font-weight:600;line-height:1.3;color:#1E3A35;margin-top:10px">${esc(f.nome)}</div>
         ${[0, 1, 2].map(k => `<div style="height:8px;border-radius:4px;background:#E3ECE9;margin-top:12px;width:${[90, 70, 80][k]}%"></div>`).join('')}</div></div>`).join('')}
