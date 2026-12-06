@@ -3,265 +3,483 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elcimária Brito · Advocacia criminal</title>
-<meta name="description" content="Elcimária Brito, advogada criminal em Mineiros (GO). Atendimento on-line e presencial. OAB/GO 80.219.">
+<title>Elcimária Brito · Advogada criminal em Mineiros (GO)</title>
+<meta name="description" content="Intimação, investigação, prisão ou processo: a advogada Elcimária Brito explica o que está acontecendo e o que fazer agora. Mineiros (GO) e on-line. OAB/GO 80.219.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Versão 3, no desenho do site da Elisa Beylouni (B16): fundo cacau com luz quente, menu em barra arredondada flutuante,
-   nome enorme em serifa estreita, retrato recortado com formas luminosas atrás, faixa corrida com o nome,
-   seções claras com o nome em itálico sobre a foto e um laço dourado, faixa escura com bordas curvas.
-   Cores da Elcimária: vinho e cacau no lugar do marrom, rosé e champanhe no lugar do laranja. */
-:root{--cacau:#2A1214;--cacau2:#3A1A1D;--vinho:#4A1E27;--rose:#B26A5E;--champ:#E8B9A0;--creme:#FBF5F1;--creme2:#F4E9E4;--tinta:#2E1518;--cinza:#86696B;--fio:rgba(46,21,24,.12);--serifa:'Instrument Serif',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+/* Versão 3, no desenho do site da Elisa Beylouni (B16), rodada 2: fundo cacau com luz de estúdio atrás do retrato,
+   nome grande em serifa estreita, faixa corrida com as situações, problemas reais em cartões que abrem,
+   áreas em abas, quiz de entrada que monta a mensagem do WhatsApp.
+   Serifa só em tamanhos grandes; texto corrido em Figtree 17px para ler fácil. */
+:root{--cacau:#2A1214;--cacau2:#3A1A1D;--rose:#B26A5E;--rose-e:#9A5549;--champ:#E8B9A0;--creme:#FBF5F1;--creme2:#F3E7E1;--tinta:#2E1518;--texto:#4A3134;--cinza:#7E6466;--fio:rgba(46,21,24,.13);--serifa:'Instrument Serif',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--creme);color:var(--tinta);font:400 16px/1.65 var(--sans);overflow-x:clip}
-img{display:block;max-width:100%}figure{margin:0}a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tinta);font:400 17px/1.65 var(--sans);overflow-x:clip}
+body.preso{overflow:hidden}
+img{display:block;max-width:100%}figure{margin:0}a{color:inherit}button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .caixa{width:min(1140px,calc(100% - 48px));margin-inline:auto}
-.botao{display:inline-flex;align-items:center;gap:16px;height:58px;padding:0 8px 0 30px;border-radius:99px;background:linear-gradient(95deg,var(--rose),var(--champ));color:#fff;text-decoration:none;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 14px 34px -14px rgba(178,106,94,.8);transition:transform .35s,box-shadow .35s}
-.botao i{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.botao i svg{width:14px;height:14px}
-.botao:hover{transform:translateY(-2px)}.botao:hover i{transform:rotate(-45deg)}
-.marcador{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--rose);background:rgba(178,106,94,.12);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.botao{display:inline-flex;align-items:center;gap:16px;height:58px;padding:0 8px 0 28px;border-radius:99px;border:0;cursor:pointer;background:linear-gradient(95deg,var(--rose),#D99A80);color:#fff;text-decoration:none;font:700 14px var(--sans);letter-spacing:.02em;box-shadow:0 14px 34px -14px rgba(178,106,94,.8);transition:transform .35s,box-shadow .35s}
+.botao i{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1);flex:none}
+.botao i svg{width:16px;height:16px}
+.botao:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(178,106,94,.9)}.botao:hover i{transform:rotate(-45deg)}
+.botao.zapb:hover i{transform:scale(1.08)}
+.secundario{background:none;border:0;cursor:pointer;font:600 15px var(--sans);color:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;padding:8px 0}
+.secundario:hover{color:var(--champ)}
 
 /* menu flutuante */
-.menu{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;width:min(1000px,calc(100% - 32px));display:flex;align-items:center;gap:30px;padding:12px 12px 12px 26px;border-radius:22px;background:rgba(42,18,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:#F5E6E0;transition:background .4s}
-.menu.rolou{background:rgba(42,18,20,.85)}
+.menu{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;width:min(1040px,calc(100% - 32px));display:flex;align-items:center;gap:30px;padding:10px 10px 10px 24px;border-radius:22px;background:rgba(42,18,20,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:#F5E6E0;transition:background .4s}
+.menu.rolou{background:rgba(42,18,20,.9)}
 .monograma{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .monograma b{font:italic 400 30px/1 var(--serifa);letter-spacing:-.04em}
 .monograma span{border-left:1px solid rgba(255,255,255,.25);padding-left:12px;font:400 22px/1 var(--serifa)}
-.monograma small{display:block;font:400 9.5px var(--sans);opacity:.6;margin-top:3px}
-.menu nav{display:flex;gap:26px;font-size:13px}
+.monograma small{display:block;font:500 11px var(--sans);opacity:.7;margin-top:4px}
+.menu nav{display:flex;gap:26px;font-size:14px}
 .menu nav a{text-decoration:none;opacity:.85}.menu nav a:hover{opacity:1;color:var(--champ)}
-.menu .contato{display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 22px;border-radius:99px;border:1px solid rgba(255,255,255,.3);text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.06em}
-.menu .contato i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center}
-.menu .contato svg{width:12px;height:12px}
+.menu .contato{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 5px 0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.3);text-decoration:none;font-size:13px;font-weight:700;transition:background .3s}
+.menu .contato:hover{background:rgba(255,255,255,.08)}
+.menu .contato i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center}
+.menu .contato svg{width:16px;height:16px}
 
 /* topo */
-.heroi{position:relative;background:radial-gradient(60% 70% at 62% 45%,#6A2C33 0%,#43191F 40%,var(--cacau) 75%);color:#F8EBE6;min-height:min(100svh,900px);overflow:hidden;display:flex;flex-direction:column}
-.heroi .caixa{flex:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:end;gap:20px;padding-top:110px}
-.heroi .texto{align-self:center;padding-bottom:40px}
-.heroi h1{font-size:clamp(64px,8vw,118px);line-height:.9;letter-spacing:-.035em}
-.heroi h1 span{display:block;overflow:hidden}.heroi h1 span span{animation:sobe 1.2s cubic-bezier(.2,.7,.2,1) both}
-.heroi h1 span:nth-child(2) span{animation-delay:.12s}
-.heroi p{font-size:18px;line-height:1.45;max-width:30ch;margin:22px 0 36px;color:#EBD6CF;animation:aparece 1s .4s both}
-.heroi .botao{animation:aparece 1s .55s both}
+.heroi{position:relative;background:var(--cacau);color:#F8EBE6;min-height:min(100svh,920px);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(38% 52% at 68% 40%,rgba(232,185,160,.34),rgba(178,106,94,.12) 55%,transparent 80%),radial-gradient(70% 60% at 70% 100%,rgba(106,44,51,.9),transparent 70%),linear-gradient(180deg,#341618,var(--cacau))}
+.heroi .caixa{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px;padding-top:110px}
+.heroi .texto{align-self:center;padding-bottom:30px}
+.heroi .cargo{font:600 15px var(--sans);color:var(--champ);margin:0 0 14px;animation:aparece 1s both}
+.heroi h1{font-size:clamp(66px,8.4vw,124px);line-height:.88;letter-spacing:-.035em}
+.heroi h1>span{display:block;overflow:hidden;padding-bottom:.04em}.heroi h1 span span{display:block;animation:sobe 1.2s cubic-bezier(.2,.7,.2,1) both}
+.heroi h1>span:nth-child(2) span{animation-delay:.12s}
+.heroi .sub{font-size:19px;line-height:1.5;max-width:31ch;margin:24px 0 32px;color:#F1DED7;animation:aparece 1s .4s both}
+.acoes{display:flex;align-items:center;gap:26px;flex-wrap:wrap;animation:aparece 1s .55s both}
+.confia{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#D9BFB7;animation:aparece 1s .7s both}
+.confia span{display:flex;align-items:center;gap:8px}
+.confia svg{width:16px;height:16px;color:var(--champ)}
 @keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
 @keyframes aparece{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.palco{position:relative;align-self:end;height:min(74vh,700px);display:flex;justify-content:center;align-items:flex-end}
-.palco img{position:relative;z-index:2;height:100%;width:auto;max-width:none;object-fit:contain;-webkit-mask:linear-gradient(0deg,transparent 0,#000 12%);mask:linear-gradient(0deg,transparent 0,#000 12%);animation:aparece 1.4s .2s both}
-.forma{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F6CDB5,var(--rose) 60%,#7C3A3A);box-shadow:0 0 90px 10px rgba(232,185,160,.35)}
-.forma.a{width:min(30vw,330px);aspect-ratio:1;top:6%;right:4%;animation:flutua 9s ease-in-out infinite}
-.forma.b{width:min(18vw,190px);aspect-ratio:1;top:18%;left:6%;opacity:.85;animation:flutua 11s -3s ease-in-out infinite reverse}
-.forma.c{width:min(46vw,520px);aspect-ratio:2/1;border-radius:520px 520px 0 0;bottom:0;left:50%;translate:-50% 0;background:linear-gradient(180deg,rgba(232,185,160,.35),rgba(178,106,94,0));box-shadow:none}
-@keyframes flutua{50%{transform:translate(10px,-18px) scale(1.04)}}
-.faixa{background:#22090C;color:#C9AAA2;overflow:hidden;white-space:nowrap;padding:16px 0;position:relative;z-index:3}
-.faixa div{display:inline-flex;animation:corre 32s linear infinite}
-.faixa span{font:400 26px/1 var(--serifa);padding:0 26px;display:flex;align-items:center;gap:52px}
-.faixa span::after{content:"";width:5px;height:5px;border-radius:50%;background:#7A5550}
+.palco{position:relative;align-self:end;height:min(76vh,720px);display:flex;justify-content:center;align-items:flex-end}
+.palco img{position:relative;z-index:2;height:100%;width:auto;max-width:none;object-fit:contain;-webkit-mask:linear-gradient(0deg,transparent 0,#000 14%);mask:linear-gradient(0deg,transparent 0,#000 14%);animation:aparece 1.4s .2s both;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.palco::before{content:"";position:absolute;left:50%;bottom:0;width:120%;height:85%;translate:-50% 0;background:radial-gradient(50% 60% at 50% 45%,rgba(246,205,181,.28),transparent 70%);z-index:1}
+.faixa{background:#1F0A0D;color:#E6CFC8;overflow:hidden;white-space:nowrap;padding:18px 0;position:relative;z-index:3}
+.faixa>div{display:inline-flex;animation:corre 40s linear infinite}
+.faixa:hover>div{animation-play-state:paused}
+.faixa span{font:italic 400 27px/1 var(--serifa);padding:0 24px;display:flex;align-items:center;gap:48px}
+.faixa span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
 @keyframes corre{to{transform:translateX(-50%)}}
 
+/* títulos de seção */
+.cab{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.cab h2{font-size:clamp(42px,4.8vw,66px);line-height:1}
+.cab p{max-width:40ch;margin:0;color:var(--texto)}
+
+/* problemas */
+.problemas{padding:120px 0 110px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.prob{background:#fff;border:1px solid var(--fio);border-radius:18px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.prob:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(58,23,32,.45);border-color:rgba(178,106,94,.35)}
+.prob>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:14px;width:100%;padding:28px 26px 24px}
+.prob>button:focus-visible{outline:2px solid var(--rose);outline-offset:-4px;border-radius:18px}
+.prob .ic{width:48px;height:48px;border-radius:14px;background:var(--creme2);color:var(--rose);display:grid;place-items:center;transition:background .4s,color .4s}
+.prob .ic svg{width:22px;height:22px}
+.prob h3{font-size:31px;line-height:1.05}
+.prob .fala{margin:0;color:var(--cinza);font-size:16px}
+.prob .abre{display:flex;align-items:center;justify-content:space-between;font:700 14px var(--sans);color:var(--rose);padding-top:12px;border-top:1px solid var(--fio)}
+.prob .abre b{width:30px;height:30px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .45s,background .3s,color .3s}
+.prob .abre svg{width:14px;height:14px}
+.prob .mais{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.prob .mais>div{overflow:hidden}
+.prob .mais .dentro{padding:0 26px 26px}
+.prob.aberto{background:var(--cacau);color:#F8EBE6;border-color:var(--cacau)}
+.prob.aberto .ic{background:var(--rose);color:#fff}
+.prob.aberto .fala{color:#D9BFB7}
+.prob.aberto .abre{color:var(--champ);border-color:rgba(255,255,255,.12)}
+.prob.aberto .abre b{transform:rotate(45deg);background:var(--champ);color:var(--cacau)}
+.prob.aberto .mais{grid-template-rows:1fr}
+.dentro h4{margin:6px 0 10px;font:700 13px var(--sans);letter-spacing:.04em;color:var(--champ)}
+.dentro ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px}
+.dentro li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;font-size:15.5px;line-height:1.5;color:#F1DED7}
+.dentro li::before{content:counter(n);width:22px;height:22px;border-radius:50%;background:rgba(232,185,160,.18);color:var(--champ);font:700 12px/22px var(--sans);text-align:center;margin-top:1px}
+.dentro .ajudo{background:rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;font-size:15px;color:#F1DED7;margin:0 0 18px}
+.dentro .ajudo b{color:#fff}
+.dentro .botao{height:50px;font-size:13.5px;padding-left:22px}.dentro .botao i{width:36px;height:36px}
+.problemas .rodape-p{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:40px;color:var(--texto);font-size:16px}
+.problemas .rodape-p .secundario{color:var(--rose)}
+
 /* quem é */
-.quem{padding:120px 0;position:relative;overflow:hidden}
-.quem .caixa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:70px;align-items:center}
-.quem h2{font-size:clamp(40px,4.4vw,60px);line-height:1;margin-bottom:22px}
-.quem p{color:#5E4547;margin:0 0 18px}
-.quem p b{color:var(--rose);font-weight:600}
-.quem ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
-.quem li{display:grid;grid-template-columns:34px 1fr;gap:14px;font-size:14.5px;color:#5E4547;align-items:start}
-.quem li i{width:34px;height:34px;border-radius:50%;background:rgba(178,106,94,.12);display:grid;place-items:center;color:var(--rose)}
-.quem li svg{width:15px;height:15px}
-.foto-nome{position:relative}
-.foto-nome .quadro{aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(42,18,20,.5)}
-.foto-nome img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.foto-nome .assina{position:absolute;left:-8%;bottom:6%;font:italic 400 clamp(60px,7vw,100px)/.85 var(--serifa);color:#fff;mix-blend-mode:normal;text-shadow:0 4px 30px rgba(42,18,20,.5);pointer-events:none;z-index:2}
-.laco{position:absolute;right:-30%;top:-8%;width:80%;z-index:-1;pointer-events:none}
-.laco path{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 3s cubic-bezier(.4,.1,.2,1)}
-.on .laco path,.laco.on path{stroke-dashoffset:0}
+.quem{padding:110px 0;background:var(--creme2)}
+.quem .caixa{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+.quem figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.quem figure img{width:100%;height:112%;object-fit:cover;object-position:50% 20%}
+.quem figcaption{position:absolute;left:16px;bottom:16px;background:rgba(42,18,20,.82);backdrop-filter:blur(8px);color:#F8EBE6;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.35}
+.quem figcaption b{display:block;font:400 22px var(--serifa)}
+.quem h2{font-size:clamp(42px,4.8vw,66px);line-height:1;margin-bottom:26px}
+.quem .frase{font:italic 400 clamp(26px,2.4vw,34px)/1.2 var(--serifa);color:var(--rose-e);margin:0 0 26px;padding-left:22px;border-left:2px solid var(--rose)}
+.quem p{color:var(--texto);margin:0 0 16px;max-width:58ch}
+.quem p b{color:var(--tinta);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.trio div{background:#fff;border-radius:14px;padding:18px}
+.trio b{display:block;font:400 26px/1.1 var(--serifa);color:var(--tinta)}
+.trio span{font-size:14px;color:var(--cinza);line-height:1.4;display:block;margin-top:4px}
 
-/* faixa escura curva */
-.onda{position:relative;color:#F8EBE6;padding:150px 0}
-.onda>svg{position:absolute;left:0;width:100%;height:90px}
-.onda>svg.t{top:0}.onda>svg.b{bottom:0}
-.onda .fundo{position:absolute;inset:60px 0;background:var(--cacau)}
-.onda .caixa{position:relative}
-.onda h2{text-align:center;font-size:clamp(38px,4.2vw,58px);line-height:1.02;max-width:20ch;margin:0 auto 56px}
-.onda h2 em{font-style:italic;color:var(--champ)}
-.cartao{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;background:linear-gradient(135deg,#3E1B20,#2E1316);border:1px solid rgba(232,185,160,.2);border-radius:20px;padding:44px;max-width:900px;margin:0 auto;position:relative}
-.cartao ol{margin:0 0 30px;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
-.cartao li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;font-size:15px;color:#E3CBC4}
-.cartao li::before{content:counter(n);font:italic 400 24px/1 var(--serifa);color:var(--champ)}
-.cartao p{margin:0 0 18px;color:#E3CBC4}
-.cartao figure{border-radius:12px;overflow:hidden;aspect-ratio:4/5;transform:rotate(2deg);box-shadow:0 30px 60px -30px #000;transition:transform .6s}
-.cartao:hover figure{transform:rotate(0)}
-.cartao figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.cartao .selo{position:absolute;right:28px;top:-26px;width:56px;height:56px;border-radius:50%;background:var(--champ);color:var(--cacau);display:grid;place-items:center;font:italic 400 20px var(--serifa)}
+/* como funciona */
+.como{position:relative;color:#F8EBE6;padding:140px 0}
+.como>svg{position:absolute;left:0;width:100%;height:80px}
+.como>svg.t{top:0}.como>svg.b{bottom:0}
+.como .fundo{position:absolute;inset:78px 0;background:var(--cacau)}
+.como .caixa{position:relative}
+.como .cab p{color:#D9BFB7}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
+.passos article{counter-increment:p;border-top:1px solid rgba(232,185,160,.3);padding-top:22px;position:relative}
+.passos article::before{content:counter(p);display:block;font:italic 400 64px/1 var(--serifa);color:var(--champ);margin-bottom:14px}
+.passos article::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--champ);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.passos article.on::after{width:100%}
+.passos h3{font-size:28px;line-height:1.1;margin-bottom:8px}
+.passos p{margin:0;font-size:15.5px;color:#D9BFB7}
+.como .nota{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.como .nota p{margin:0 auto 0 0;color:#F1DED7}
+.como .nota svg{width:22px;height:22px;color:var(--champ);flex:none}
 
-/* áreas */
-.areas{padding:110px 0}
-.areas .caixa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px;align-items:start}
-.areas figure{position:sticky;top:110px;border-radius:14px;overflow:hidden;aspect-ratio:4/5}
-.areas figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.areas h2{font-size:clamp(40px,4.4vw,60px);line-height:1;margin-bottom:34px}
-.area{border-top:1px solid var(--fio);padding:24px 0}
-.area h3{font-size:30px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.area h3 small{font:italic 400 18px var(--serifa);color:var(--rose)}
-.area p{margin:8px 0 0;color:#5E4547;font-size:15px;max-width:52ch}
+/* áreas em abas */
+.areas{padding:120px 0}
+.abas{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+.lista{display:flex;flex-direction:column;border-top:1px solid var(--fio)}
+.lista button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:46px 1fr 24px;align-items:center;gap:8px;padding:22px 6px;border-bottom:1px solid var(--fio);transition:padding .4s,color .3s}
+.lista button small{font:600 13px var(--sans);color:var(--cinza)}
+.lista button span{font:400 clamp(28px,2.6vw,36px)/1.05 var(--serifa)}
+.lista button svg{width:20px;height:20px;opacity:0;transform:translateX(-8px);transition:.4s;color:var(--rose)}
+.lista button:hover{padding-left:14px}
+.lista button[aria-selected=true]{color:var(--rose)}
+.lista button[aria-selected=true] svg{opacity:1;transform:none}
+.lista button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.painel{background:var(--cacau);color:#F8EBE6;border-radius:22px;padding:40px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:520px}
+.painel::before{content:"";position:absolute;right:-20%;top:-30%;width:70%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(232,185,160,.18),transparent);pointer-events:none}
+.painel>div{position:relative;display:flex;flex-direction:column;height:100%;animation:troca .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes troca{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.painel h3{font-size:clamp(34px,3.2vw,46px);line-height:1;margin-bottom:12px}
+.painel .quando{color:#E6CFC8;margin:0 0 26px;font-size:17px}
+.painel h4{margin:0 0 12px;font:700 13px var(--sans);letter-spacing:.04em;color:var(--champ)}
+.painel ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.painel li{display:grid;grid-template-columns:26px 1fr;font-size:16px;color:#F1DED7;line-height:1.5}
+.painel li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.4' stroke='white' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center/10px no-repeat}
+.painel .botao{margin-top:auto;align-self:flex-start}
 
-/* dúvidas em cartões */
-.duvidas{padding:20px 0 120px}
-.duvidas .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
-.duvidas h2{font-size:clamp(40px,4.4vw,60px);line-height:1}
-.setas{display:flex;gap:10px}
-.setas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--fio);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--tinta);transition:background .3s,color .3s}
-.setas button:last-child{background:linear-gradient(95deg,var(--rose),var(--champ));color:#fff;border:0}
-.setas svg{width:16px;height:16px}
-.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
-.trilho::-webkit-scrollbar{display:none}
-.trilho article{flex:0 0 min(330px,82vw);scroll-snap-align:start;background:var(--creme2);border-radius:14px;padding:30px 28px;display:flex;flex-direction:column;min-height:300px;transition:background .4s,color .4s}
-.trilho article:hover{background:var(--cacau);color:#F8EBE6}
-.trilho small{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--rose)}
-.trilho article:hover small{color:var(--champ)}
-.trilho h3{font-size:27px;line-height:1.1;margin:14px 0 auto}
-.trilho p{margin:20px 0 0;font-size:14px;opacity:.85}
+/* chamada final */
+.final{padding:0 0 110px}
+.final .bloco{background:linear-gradient(120deg,var(--rose),#C98670);color:#fff;border-radius:26px;padding:64px 60px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,4.4vw,62px);line-height:1}
+.final p{margin:16px 0 0;font-size:18px;color:#FFEDE6;max-width:44ch}
+.final .bloco>div:last-child{display:grid;gap:14px;justify-items:start}
+.final .botao{background:#fff;color:var(--rose-e);box-shadow:0 14px 34px -14px rgba(0,0,0,.4)}
+.final .botao i{background:var(--rose);color:#fff}
+.final small{font-size:14px;color:#FFE3D8}
 
-.rodape{background:var(--cacau);color:#C9AAA2;padding:54px 0 30px;font-size:13px}
+.rodape{background:var(--cacau);color:#D9BFB7;padding:50px 0 30px;font-size:14px}
 .rodape .caixa{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .rodape .monograma{color:#F8EBE6}
 .rodape p{margin:0}
-.rodape .fim{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:block;text-align:center}
+.rodape .fim{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:block;text-align:center;font-size:13px;color:#A88B86}
 
-.zap{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;padding:0;justify-content:center;background:linear-gradient(135deg,var(--rose),var(--champ))}
-.zap svg{width:25px;height:25px}
+/* botão do WhatsApp */
+.zap{position:fixed;right:20px;bottom:20px;z-index:35;display:flex;align-items:center;gap:12px;height:64px;padding:0 24px 0 8px;border-radius:99px;background:linear-gradient(95deg,var(--rose),#D99A80);color:#fff;text-decoration:none;box-shadow:0 18px 40px -14px rgba(58,23,32,.6);transform:translateY(120px);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.zap.on{transform:none}
+.zap i{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center;flex:none;position:relative}
+.zap i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pulsa 2.4s ease-out infinite}
+@keyframes pulsa{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.zap svg{width:24px;height:24px}
+.zap span{font:400 13px/1.25 var(--sans)}.zap span b{display:block;font-size:15.5px;font-weight:700}
+
+/* quiz de entrada */
+.quiz{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;visibility:hidden}
+.quiz.on{visibility:visible}
+.quiz .veu{position:absolute;inset:0;background:rgba(31,10,13,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.quiz.on .veu{opacity:1}
+.janela{position:relative;width:min(720px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--creme);border-radius:26px;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);transform:translateY(30px) scale(.97);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.quiz.on .janela{transform:none;opacity:1}
+.janela header{display:flex;align-items:center;gap:14px;padding:22px 26px 0}
+.janela header .monograma{color:var(--tinta);margin-right:auto}
+.janela header .monograma span{border-color:var(--fio);font-size:19px}
+.fechar{width:42px;height:42px;border-radius:50%;border:1px solid var(--fio);background:#fff;cursor:pointer;display:grid;place-items:center}
+.fechar svg{width:16px;height:16px}
+.barra-q{height:4px;background:var(--creme2);border-radius:4px;margin:18px 26px 0;overflow:hidden}
+.barra-q i{display:block;height:100%;width:33%;background:var(--rose);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.etapa-q{padding:26px 26px 28px;animation:troca .45s cubic-bezier(.2,.7,.2,1)}
+.etapa-q .passo{font:600 13px var(--sans);color:var(--rose);margin:0 0 6px}
+.etapa-q h2{font-size:clamp(32px,4vw,44px);line-height:1.02;margin-bottom:8px}
+.etapa-q .ajuda{margin:0 0 20px;color:var(--cinza);font-size:16px}
+.opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opcoes.um{grid-template-columns:1fr}
+.opcoes button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--fio);transition:border-color .3s,transform .3s,background .3s}
+.opcoes button:hover{border-color:var(--rose);transform:translateY(-2px)}
+.opcoes button:focus-visible{outline:2px solid var(--rose)}
+.opcoes .ic{width:44px;height:44px;border-radius:12px;background:var(--creme2);color:var(--rose);display:grid;place-items:center}
+.opcoes .ic svg{width:20px;height:20px}
+.opcoes b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.opcoes small{display:block;font-size:13.5px;color:var(--cinza);margin-top:2px;line-height:1.3}
+.resultado{background:var(--cacau);color:#F8EBE6;border-radius:18px;padding:22px 22px 8px;margin-bottom:18px}
+.resultado h4{margin:0 0 12px;font:700 13px var(--sans);letter-spacing:.04em;color:var(--champ)}
+.resultado .dentro{padding:0}
+.urgente{display:flex;gap:10px;align-items:flex-start;background:#FBE3DA;color:#7A2E22;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.urgente svg{width:18px;height:18px;flex:none;margin-top:2px}
+.rodape-q{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.voltar{background:none;border:0;cursor:pointer;color:var(--cinza);font:600 14px var(--sans);padding:8px 0}
+.sigilo-q{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--cinza);margin:16px 0 0}
+.sigilo-q svg{width:14px;height:14px}
 
 .rev{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rev.on{opacity:1;transform:none}
 
-@media (max-width:900px){
+@media (max-width:960px){
   .menu nav{display:none}
-  .heroi .caixa{grid-template-columns:1fr;padding-top:120px}
+  .heroi .caixa{grid-template-columns:1fr;padding-top:118px}
   .heroi .texto{padding-bottom:0}
-  .palco{height:62vh}
-  .quem .caixa,.areas .caixa,.cartao{grid-template-columns:1fr}
-  .areas figure{position:relative;top:0;aspect-ratio:4/3}
-  .foto-nome .assina{left:4%}
-  .cartao{padding:30px 24px}
+  .palco{height:58vh;margin-top:10px}
+  .grade{grid-template-columns:1fr 1fr}
+  .quem .caixa,.abas,.final .bloco{grid-template-columns:1fr}
+  .quem .caixa{gap:44px}
+  .quem figure{max-width:440px}
+  .passos{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .cab{flex-direction:column;align-items:start;gap:16px}
+  .lista{flex-direction:row;overflow-x:auto;border:0;gap:8px;scrollbar-width:none;margin:0 -24px;padding:0 24px}
+  .lista::-webkit-scrollbar{display:none}
+  .lista button{flex:none;grid-template-columns:auto;border:1px solid var(--fio);border-radius:99px;padding:10px 18px}
+  .lista button:hover{padding-left:18px}
+  .lista button small,.lista button svg{display:none}
+  .lista button span{font:600 15px var(--sans)}
+  .lista button[aria-selected=true]{background:var(--cacau);color:#fff;border-color:var(--cacau)}
+  .painel{min-height:0}
 }
-@media (max-width:560px){
-  .menu{padding:10px 10px 10px 18px;gap:12px}
-  .monograma span{font-size:18px}.monograma small{display:none}
-  .menu .contato{padding:0 4px 0 14px;font-size:10.5px;height:42px}.menu .contato i{width:30px;height:30px}
-  .quem,.areas{padding:80px 0}
-  .onda{padding:120px 0}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .menu{padding:8px 8px 8px 16px;gap:10px}
+  .monograma span{font-size:18px}.monograma small{display:none}.monograma b{font-size:26px}
+  .menu .contato{padding:0 4px 0 14px;font-size:12px;height:42px}.menu .contato i{width:32px;height:32px}
+  .heroi h1{font-size:clamp(58px,17vw,80px)}
+  .heroi .sub{font-size:18px}
+  .grade{grid-template-columns:1fr}
+  .problemas,.quem,.areas{padding:80px 0}
+  .como{padding:110px 0}
+  .passos{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr}
+  .painel{padding:28px 22px}
+  .final .bloco{padding:44px 26px}
+  .opcoes{grid-template-columns:1fr}
+  .etapa-q{padding:20px 18px 22px}.janela header{padding:18px 18px 0}.barra-q{margin:14px 18px 0}
+  .zap{right:12px;bottom:12px;height:58px;padding-right:18px}.zap i{width:42px;height:42px}.zap span{font-size:12px}.zap span b{font-size:14.5px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.laco path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="menu" id="menu">
-  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advocacia criminal</small></span></a>
-  <nav><a href="#quem">Biografia</a><a href="#atuacao">Atuação</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
-  <a class="contato" href="#contato">ENTRAR EM CONTATO<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advogada criminal</small></span></a>
+  <nav><a href="#problemas">Como posso ajudar</a><a href="#quem">Quem sou</a><a href="#como">Como funciona</a><a href="#atuacao">Atuação</a></nav>
+  <a class="contato" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp<i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i></a>
 </header>
 
 <section class="heroi">
   <div class="caixa">
     <div class="texto">
+      <p class="cargo">Advogada criminal · Mineiros (GO) e on-line</p>
       <h1><span><span>Elcimária</span></span><span><span>Brito</span></span></h1>
-      <p>Advocacia criminal com escuta atenta e linguagem clara, em Mineiros (GO) e on-line.</p>
-      <a class="botao" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Entrar em contato<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <p class="sub">Intimação, investigação, prisão ou processo: eu explico o que está acontecendo e o que fazer agora.</p>
+      <div class="acoes">
+        <a class="botao zapb" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp<i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i></a>
+        <button class="secundario" type="button" data-quiz>Descobrir meu primeiro passo</button>
+      </div>
+      <div class="confia">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/></svg>OAB/GO 80.219</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Sigilo desde a primeira mensagem</span>
+      </div>
     </div>
-    <div class="palco">
-      <span class="forma c"></span><span class="forma a"></span><span class="forma b"></span>
-      <img src="fotos/recorte-mesa.webp" alt="Elcimária Brito" fetchpriority="high">
-    </div>
+    <div class="palco"><img src="fotos/recorte-mesa.webp" alt="Elcimária Brito" fetchpriority="high"></div>
   </div>
-  <div class="faixa" aria-hidden="true"><div><span>Elcimária Brito</span><span>Advocacia criminal</span><span>Elcimária Brito</span><span>OAB/GO 80.219</span><span>Elcimária Brito</span><span>Mineiros (GO)</span><span>Elcimária Brito</span><span>Advocacia criminal</span><span>Elcimária Brito</span><span>OAB/GO 80.219</span><span>Elcimária Brito</span><span>Mineiros (GO)</span></div></div>
+  <div class="faixa" aria-hidden="true"><div><span>Intimação para depor</span><span>Inquérito policial</span><span>Prisão em flagrante</span><span>Audiência de custódia</span><span>Medida protetiva</span><span>Processo criminal</span><span>Defesa de vítimas</span><span>Apoio à família</span></div></div>
 </section>
 
+<section class="problemas" id="problemas"><div class="caixa">
+  <div class="cab"><h2 class="rev">O que está acontecendo com você?</h2><p class="rev">Toque na situação mais parecida com a sua para ver o que fazer agora e como eu posso ajudar.</p></div>
+  <div class="grade" id="grade"></div>
+  <div class="rodape-p rev"><span>Não encontrou o seu caso?</span><button class="secundario" type="button" data-quiz>Responder 3 perguntas rápidas</button></div>
+</div></section>
+
 <section class="quem" id="quem"><div class="caixa">
+  <figure class="rev"><img src="fotos/bracos.webp" alt="Retrato de Elcimária Brito" loading="lazy"><figcaption><b>Elcimária Brito</b>Advogada · OAB/GO 80.219</figcaption></figure>
   <div>
-    <span class="marcador rev">Biografia</span>
-    <h2 class="rev">Quem é Elcimária Brito</h2>
-    <p class="rev">Advogada inscrita na OAB de Goiás sob o nº 80.219, atua <b>exclusivamente na área criminal</b>, escolha que fez ainda na segunda fase do Exame de Ordem.</p>
-    <p class="rev">Atende quem enfrenta uma investigação ou um processo e também familiares que procuram ajuda, sempre explicando cada passo em linguagem clara, sem termos difíceis.</p>
-    <ul>
-      <li class="rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/></svg></i>Atuação em inquéritos, prisões em flagrante e processos criminais.</li>
-      <li class="rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>Consultas on-line por videochamada e presenciais em Mineiros, com horário marcado.</li>
-      <li class="rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i>Sigilo profissional desde a primeira mensagem.</li>
-    </ul>
-  </div>
-  <div class="foto-nome rev">
-    <svg class="laco" viewBox="0 0 400 600" fill="none"><path d="M330 20c-60 40-40 160 10 210s40 170-60 200-200-40-160-150 170-60 200 30 0 220-120 280" stroke="#E8B9A0" stroke-width="6" stroke-linecap="round"/></svg>
-    <div class="quadro"><img src="fotos/bracos.webp" alt="Retrato de Elcimária Brito" loading="lazy"></div>
-    <span class="assina">Elcimária<br>Brito</span>
+    <h2 class="rev">Quem vai cuidar do seu caso</h2>
+    <p class="frase rev">“Quem me procura quase nunca sabe por onde começar. Por isso, meu trabalho começa explicando.”</p>
+    <p class="rev">Sou advogada em Mineiros (GO). Escolhi o Direito Criminal ainda na segunda fase do Exame de Ordem e <b>é só nele que eu atuo</b>.</p>
+    <p class="rev">Atendo quem está sendo investigado ou processado, quem foi vítima de um crime e também a família, que muitas vezes é quem dá o primeiro passo. Em cada conversa, troco o juridiquês por respostas diretas: <b>o que está acontecendo, o que pode acontecer e o que fazer agora</b>.</p>
+    <div class="trio">
+      <div class="rev"><b>Só criminal</b><span>atuação exclusiva na área</span></div>
+      <div class="rev"><b>On-line</b><span>videochamada de onde você estiver</span></div>
+      <div class="rev"><b>Mineiros</b><span>presencial, com horário marcado</span></div>
+    </div>
   </div>
 </div></section>
 
-<section class="onda" id="contato">
-  <svg class="t" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C300 10 520 0 720 30s440 60 720-10v70Z" fill="#2A1214"/></svg>
+<section class="como" id="como">
+  <svg class="t" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80C300 10 520 0 720 26s440 54 720-8v62Z" fill="#2A1214"/></svg>
   <div class="fundo"></div>
-  <svg class="b" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C300 80 520 90 720 60S1160 0 1440 70V0Z" fill="#2A1214"/></svg>
+  <svg class="b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C300 70 520 80 720 54S1160 0 1440 62V0Z" fill="#2A1214"/></svg>
   <div class="caixa">
-    <h2 class="rev">Recebeu uma intimação ou alguém da família foi preso? <em>Veja o que fazer primeiro.</em></h2>
-    <div class="cartao rev">
-      <span class="selo">EB</span>
-      <div>
-        <ol>
-          <li>Leia o papel com calma e veja em que condição você foi chamado.</li>
-          <li>Não apague mensagens nem procure as pessoas envolvidas.</li>
-          <li>Se houve prisão, descubra para onde a pessoa foi levada e separe os documentos dela.</li>
-          <li>Fale com uma advogada antes de qualquer depoimento.</li>
-        </ol>
-        <p>Conte o que aconteceu pelo WhatsApp. Respondo de segunda a sexta, das 8h às 17h.</p>
-        <a class="botao" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar agora<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-      </div>
-      <figure><img src="fotos/notebook.webp" alt="Elcimária Brito em atendimento on-line" loading="lazy"></figure>
+    <div class="cab"><h2 class="rev">Como funciona o atendimento</h2><p class="rev">Do primeiro contato à consulta, sem burocracia. Você sabe o que acontece em cada etapa.</p></div>
+    <div class="passos">
+      <article class="rev"><h3>Você manda uma mensagem</h3><p>Conte em poucas palavras o que aconteceu. Se tiver intimação ou número do processo, mande junto.</p></article>
+      <article class="rev"><h3>Marcamos a consulta</h3><p>On-line, por videochamada, ou presencial em Mineiros, no horário que funcionar para você.</p></article>
+      <article class="rev"><h3>Eu explico o seu caso</h3><p>Ouço tudo sem julgamentos, vejo os documentos e mostro os caminhos possíveis, um por um.</p></article>
+      <article class="rev"><h3>Você decide com calma</h3><p>Se seguirmos juntos, acompanho cada etapa e aviso sempre que algo mudar.</p></article>
     </div>
+    <div class="nota rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Respondo de segunda a sexta, das 8h às 17h. Tudo o que você contar fica protegido pelo sigilo profissional.</p><a class="botao zapb" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20marcar%20uma%20consulta." target="_blank" rel="noopener">Marcar consulta<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
   </div>
 </section>
 
 <section class="areas" id="atuacao"><div class="caixa">
-  <figure class="rev"><img src="fotos/terno.webp" alt="Elcimária Brito ajustando o paletó" loading="lazy"></figure>
-  <div>
-    <span class="marcador rev">Atuação</span>
-    <h2 class="rev">Áreas de atuação</h2>
-    <div class="area rev"><h3>Intimação para depor <small>antes de ir</small></h3><p>Orientação sobre o que a intimação pede e sobre o seu direito de ir acompanhado, como testemunha, vítima ou investigado.</p></div>
-    <div class="area rev"><h3>Inquérito policial <small>na investigação</small></h3><p>Acesso ao que já consta, acompanhamento das etapas e orientação sobre o que fazer e o que evitar.</p></div>
-    <div class="area rev"><h3>Prisão em flagrante <small>nas primeiras horas</small></h3><p>Atuação na audiência de custódia, que costuma acontecer em até 24 horas, e apoio à família.</p></div>
-    <div class="area rev"><h3>Processo criminal <small>até o fim</small></h3><p>Defesa em todas as fases, com prazos acompanhados e cada etapa explicada em linguagem clara.</p></div>
+  <div class="cab"><h2 class="rev">Áreas de atuação</h2><p class="rev">Escolha uma área para ver quando ela se aplica e o que eu faço em cada fase.</p></div>
+  <div class="abas rev">
+    <div class="lista" role="tablist" aria-label="Áreas de atuação" id="lista"></div>
+    <div class="painel" role="tabpanel" id="painel" aria-live="polite"></div>
   </div>
 </div></section>
 
-<section class="duvidas" id="duvidas"><div class="caixa">
-  <div class="cab"><div><span class="marcador rev">Dúvidas</span><h2 class="rev">Perguntas frequentes</h2></div><div class="setas"><button type="button" data-v="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-v="1" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-  <div class="trilho" id="trilho">
-    <article><small>INTIMAÇÃO</small><h3>Fui intimado para depor. Preciso ir com advogado?</h3><p>Você tem o direito de ir acompanhado. Antes, vale entender o que a intimação pede e em que condição você foi chamado.</p></article>
-    <article><small>FAMÍLIA</small><h3>Posso pedir ajuda para um familiar?</h3><p>Pode. Muitas vezes o primeiro contato é feito pela família. Explico o que vocês podem fazer agora.</p></article>
-    <article><small>CONSULTA</small><h3>Como funciona a consulta on-line?</h3><p>Por videochamada, no horário combinado. Basta um celular ou computador e um lugar reservado.</p></article>
-    <article><small>SIGILO</small><h3>O que eu contar fica em sigilo?</h3><p>Sim. O sigilo profissional vale desde o primeiro contato, mesmo que a gente não siga com o caso.</p></article>
-    <article><small>ONDE</small><h3>Atende fora de Mineiros?</h3><p>On-line, de onde você estiver. Presencial em Mineiros (GO), com horário a combinar.</p></article>
+<section class="final" id="contato"><div class="caixa">
+  <div class="bloco rev">
+    <div><h2>Conte o que aconteceu. Eu explico o que fazer agora.</h2><p>Uma mensagem basta para começar. Quanto antes você entender a situação, mais tranquila fica cada decisão.</p></div>
+    <div><a class="botao zapb" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp<i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i></a><small>(64) 99652-9093 · segunda a sexta, 8h às 17h</small></div>
   </div>
 </div></section>
 
 <footer class="rodape"><div class="caixa">
-  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advocacia criminal</small></span></a>
-  <p>OAB/GO nº 80.219 · (64) 99652-9093 · @elcimaria_ · Mineiros (GO)</p>
-</div><div class="caixa"><p class="fim">Site de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB.</p></div></footer>
+  <a class="monograma" href="#"><b>EB</b><span>Elcimária Brito<small>Advogada criminal</small></span></a>
+  <p>OAB/GO nº 80.219 · (64) 99652-9093 · <a href="https://instagram.com/elcimaria_" target="_blank" rel="noopener">@elcimaria_</a> · Mineiros (GO)</p>
+</div><div class="caixa"><p class="fim">Site de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB. As orientações acima são gerais e não substituem a análise do seu caso.</p></div></footer>
 
-<a class="botao zap" href="https://wa.me/5564996529093" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<a class="zap" id="zap" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></i><span><b>Precisa de ajuda agora?</b>Conte seu caso no WhatsApp</span></a>
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
+  <div class="veu" data-fecha></div>
+  <div class="janela">
+    <header><span class="monograma"><b>EB</b><span>Elcimária Brito</span></span><button class="fechar" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="barra-q"><i id="barra-q"></i></div>
+    <div id="etapa-q"></div>
+  </div>
+</div>
 
 <script>
 {
-  const menu = document.getElementById('menu');
-  addEventListener('scroll', () => menu.classList.toggle('rolou', scrollY > 60), { passive: true });
+  const ZAP = 'https://wa.me/5564996529093?text=';
+  const I = {
+    papel: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    grade: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 3v18M15 3v18"/>',
+    lupa: '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/>',
+    martelo: '<path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
+    escudo: '<path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/><path d="M9 12l2 2 4-4"/>',
+    mao: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/>',
+    seta: '<path d="M5 12h14M13 6l6 6-6 6"/>', mais: '<path d="M12 5v14M5 12h14"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', eu: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', fam: '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21a7 7 0 0 1 14 0M15 15a5 5 0 0 1 7 6"/>',
+    alerta: '<path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/>', cadeado: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+  };
+  const svg = (k, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+  const ZAPICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+
+  // Problemas reais: o mesmo texto alimenta os cartões e o quiz.
+  const P = [
+    { id: 'intimacao', ic: 'papel', t: 'Recebi uma intimação', curto: 'Intimação para depor', fala: '“Não sei se vou como testemunha ou como suspeito.”',
+      agora: ['Guarde o papel e anote data, horário e número do procedimento.', 'Veja em que condição você foi chamado: testemunha, vítima ou investigado.', 'Não vá sem entender o que pode ser perguntado. Você pode ir acompanhado de advogada.'],
+      ajudo: 'Leio a intimação com você, explico o que esperar e posso acompanhar o depoimento.' },
+    { id: 'preso', ic: 'grade', t: 'Alguém da família foi preso', curto: 'Prisão de familiar', fala: '“Foi ontem à noite e ninguém explica nada.”', urgente: true,
+      agora: ['Descubra para qual delegacia ou unidade a pessoa foi levada.', 'Separe documento com foto, comprovante de endereço e de trabalho dela.', 'Chame logo: a audiência de custódia costuma acontecer em até 24 horas.'],
+      ajudo: 'Atuo na audiência de custódia e explico para a família cada passo.' },
+    { id: 'investigado', ic: 'lupa', t: 'Estou sendo investigado', curto: 'Inquérito policial', fala: '“Tem um inquérito com o meu nome e não sei o que tem nele.”',
+      agora: ['Não apague mensagens nem procure as pessoas envolvidas.', 'Evite dar explicações informais a policiais ou conhecidos.', 'Anote o que você sabe: datas, nomes e como ficou sabendo.'],
+      ajudo: 'Peço acesso ao inquérito, vejo o que já consta e explico os caminhos.' },
+    { id: 'citacao', ic: 'martelo', t: 'Chegou uma citação do fórum', curto: 'Processo criminal', fala: '“Virei réu e tenho medo de perder algum prazo.”', urgente: true,
+      agora: ['Anote a data em que você recebeu a citação.', 'Em regra, são 10 dias para apresentar a defesa por escrito.', 'Separe o papel recebido e tudo o que tiver sobre o caso.'],
+      ajudo: 'Faço a defesa em todas as fases e aviso você de cada movimentação.' },
+    { id: 'protetiva', ic: 'escudo', t: 'Recebi uma medida protetiva', curto: 'Medida protetiva', fala: '“Não sei o que posso ou não posso fazer.”',
+      agora: ['Cumpra a medida à risca, mesmo que discorde dela.', 'Não procure a outra pessoa, nem por mensagem ou por meio de terceiros.', 'Guarde a decisão: descumprir a medida também é crime.'],
+      ajudo: 'Explico o alcance da medida e o que pode ser pedido ao juiz.' },
+    { id: 'vitima', ic: 'mao', t: 'Fui vítima de um crime', curto: 'Defesa da vítima', fala: '“Quero entender os meus direitos e o que fazer agora.”',
+      agora: ['Registre o boletim de ocorrência.', 'Guarde provas: prints, fotos, laudos e nomes de testemunhas.', 'Se houve agressão, procure atendimento médico e guarde o registro.'],
+      ajudo: 'Acompanho você na delegacia e no processo, para que sua voz seja ouvida.' }
+  ];
+  const msg = (p, extra = '') => ZAP + encodeURIComponent(`Olá, vim pelo site. ${p ? 'Minha situação: ' + p.t.toLowerCase() + '.' : ''}${extra} Gostaria de orientação.`);
+  const passos = (p) => `<ol>${p.agora.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+
+  // Cartões de problema que abrem.
+  const grade = document.getElementById('grade');
+  grade.innerHTML = P.map((p, i) => `<article class="prob rev" id="p-${p.id}">
+    <button type="button" aria-expanded="false" aria-controls="m-${p.id}"><span class="ic">${svg(p.ic)}</span><h3>${p.t}</h3><p class="fala">${p.fala}</p><span class="abre">O que fazer agora<b>${svg('mais', 2.2)}</b></span></button>
+    <div class="mais" id="m-${p.id}"><div><div class="dentro"><h4>PRIMEIROS PASSOS</h4>${passos(p)}<p class="ajudo"><b>Como eu ajudo:</b> ${p.ajudo}</p><a class="botao zapb" href="${msg(p)}" target="_blank" rel="noopener">Falar sobre isso${'<i>' + ZAPICO + '</i>'}</a></div></div></div></article>`).join('');
+  grade.querySelectorAll('.prob > button').forEach((b) => b.addEventListener('click', () => {
+    const c = b.parentElement, abrir = !c.classList.contains('aberto');
+    c.classList.toggle('aberto', abrir); b.setAttribute('aria-expanded', abrir);
+  }));
+
+  // Áreas em abas.
+  const A = [
+    { t: 'Inquérito e investigação', q: 'Quando existe uma investigação na delegacia com o seu nome, ou quando você foi chamado para depor.', f: ['Peço acesso ao que já consta no inquérito', 'Acompanho depoimentos e diligências', 'Oriento sobre o que fazer e o que evitar enquanto a investigação corre'] },
+    { t: 'Prisão e custódia', q: 'Quando alguém é preso em flagrante ou por mandado, e a família precisa agir rápido.', f: ['Atuo na audiência de custódia', 'Avalio os pedidos cabíveis, como a liberdade provisória', 'Mantenho a família informada desde as primeiras horas'] },
+    { t: 'Processo criminal', q: 'Quando o Ministério Público oferece denúncia e você é citado para responder ao processo.', f: ['Apresento a defesa dentro do prazo', 'Acompanho audiências e cada fase do processo', 'Explico cada movimentação em linguagem clara'] },
+    { t: 'Medidas protetivas', q: 'Quando há uma medida protetiva envolvendo você, de um lado ou de outro.', f: ['Explico o alcance e a duração da medida', 'Avalio o que pode ser pedido ao juiz', 'Oriento para evitar novos problemas enquanto ela vale'] },
+    { t: 'Vítimas de crime', q: 'Quando você sofreu um crime e quer acompanhar o caso de perto.', f: ['Oriento sobre o registro e as provas', 'Acompanho você na delegacia', 'Atuo no processo para que seus direitos sejam ouvidos'] }
+  ];
+  const lista = document.getElementById('lista'), painel = document.getElementById('painel');
+  lista.innerHTML = A.map((a, i) => `<button type="button" role="tab" id="aba-${i}" aria-selected="${i === 0}" aria-controls="painel" tabindex="${i === 0 ? 0 : -1}"><small>0${i + 1}</small><span>${a.t}</span>${svg('seta')}</button>`).join('');
+  const mostra = (i) => {
+    const a = A[i];
+    lista.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+    painel.setAttribute('aria-labelledby', 'aba-' + i);
+    painel.innerHTML = `<div><h3>${a.t}</h3><p class="quando">${a.q}</p><h4>O QUE EU FAÇO</h4><ul>${a.f.map((x) => `<li>${x}</li>`).join('')}</ul><a class="botao zapb" href="${ZAP + encodeURIComponent('Olá, vim pelo site. Preciso de orientação sobre ' + a.t.toLowerCase() + '.')}" target="_blank" rel="noopener">Falar sobre ${a.t.split(' ')[0].toLowerCase()}<i>${ZAPICO}</i></a></div>`;
+  };
+  lista.querySelectorAll('button').forEach((b, i) => {
+    b.addEventListener('click', () => mostra(i));
+    b.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = (i + d + A.length) % A.length; mostra(n); lista.children[n].focus(); } });
+  });
+  mostra(0);
+
+  // Quiz de entrada: 3 perguntas e o primeiro passo, que já vira mensagem no WhatsApp.
+  const quiz = document.getElementById('quiz'), etapa = document.getElementById('etapa-q'), barra = document.getElementById('barra-q');
+  const r = {};
+  let ultimoFoco = null;
+  const opc = (lista, k, um) => `<div class="opcoes${um ? ' um' : ''}">${lista.map((o) => `<button type="button" data-k="${k}" data-v="${o.v}"><span class="ic">${svg(o.ic)}</span><span><b>${o.b}</b>${o.s ? `<small>${o.s}</small>` : ''}</span></button>`).join('')}</div>`;
+  const telas = [
+    () => `<p class="passo">Pergunta 1 de 3</p><h2 id="quiz-t">Em que situação você está?</h2><p class="ajuda">Escolha a mais parecida. Em 30 segundos você vê o primeiro passo.</p>${opc(P.map((p) => ({ v: p.id, ic: p.ic, b: p.t })), 'p')}<div class="rodape-q" style="margin-top:16px"><button class="voltar" type="button" data-fecha-q>Só quero conhecer o site →</button></div>`,
+    () => `<p class="passo">Pergunta 2 de 3</p><h2 id="quiz-t">Quando isso aconteceu?</h2><p class="ajuda">Alguns casos têm prazos curtos.</p>${opc([{ v: 'hoje', ic: 'alerta', b: 'Hoje ou ontem' }, { v: 'semana', ic: 'relogio', b: 'Nesta semana' }, { v: 'antes', ic: 'papel', b: 'Há mais tempo' }], 'q', true)}${voltar()}`,
+    () => `<p class="passo">Pergunta 3 de 3</p><h2 id="quiz-t">Para quem é a ajuda?</h2><p class="ajuda">A família também pode fazer o primeiro contato.</p>${opc([{ v: 'mim', ic: 'eu', b: 'Para mim' }, { v: 'familia', ic: 'fam', b: 'Para um familiar ou amigo' }], 'quem', true)}${voltar()}`,
+    () => {
+      const p = P.find((x) => x.id === r.p);
+      const quando = { hoje: 'Aconteceu hoje ou ontem.', semana: 'Aconteceu nesta semana.', antes: 'Aconteceu há mais tempo.' }[r.q];
+      const quem = r.quem === 'familia' ? ' Estou buscando ajuda para um familiar.' : '';
+      const urg = p.urgente && r.q !== 'antes' ? `<div class="urgente">${svg('alerta')}<span>${p.id === 'preso' ? 'Prisão recente: a audiência de custódia costuma acontecer em até 24 horas. Chame agora.' : 'O prazo para a defesa já pode estar correndo. Não deixe para depois.'}</span></div>` : '';
+      return `<p class="passo">Seu primeiro passo</p><h2 id="quiz-t">${p.t}</h2><p class="ajuda">${p.fala}</p>${urg}<div class="resultado"><h4>O QUE FAZER AGORA</h4><div class="dentro">${passos(p)}</div></div><div class="rodape-q"><button class="voltar" type="button" data-volta>← Refazer</button><a class="botao zapb" href="${msg(p, ' ' + quando + quem)}" target="_blank" rel="noopener">Enviar meu caso no WhatsApp<i>${ZAPICO}</i></a></div><p class="sigilo-q">${svg('cadeado')}A mensagem já vai escrita. Nada fica gravado neste site.</p>`;
+    }
+  ];
+  function voltar() { return '<div class="rodape-q" style="margin-top:16px"><button class="voltar" type="button" data-volta>← Voltar</button></div>'; }
+  let n = 0;
+  const desenha = () => { etapa.innerHTML = `<div class="etapa-q">${telas[n]()}</div>`; barra.style.width = [25, 50, 75, 100][n] + '%'; const f = etapa.querySelector('button'); if (f) f.focus({ preventScroll: true }); };
+  etapa.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) { r[b.dataset.k] = b.dataset.v; n++; desenha(); }
+    else if (b.hasAttribute('data-fecha-q')) fecha();
+    else if (b.hasAttribute('data-volta')) { n = n === 3 ? 0 : n - 1; desenha(); }
+  });
+  const abre = () => { ultimoFoco = document.activeElement; n = 0; desenha(); quiz.classList.add('on'); document.body.classList.add('preso'); };
+  const fecha = () => { quiz.classList.remove('on'); document.body.classList.remove('preso'); try { sessionStorage.setItem('eb-quiz', '1'); } catch (e) {} if (ultimoFoco) ultimoFoco.focus({ preventScroll: true }); };
+  quiz.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', fecha));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && quiz.classList.contains('on')) fecha(); });
+  document.querySelectorAll('[data-quiz]').forEach((b) => b.addEventListener('click', abre));
+  let visto = false; try { visto = sessionStorage.getItem('eb-quiz') === '1'; } catch (e) {}
+  if (!visto) setTimeout(abre, 1600);
+
+  // Menu, botão do WhatsApp e entradas.
+  const menu = document.getElementById('menu'), zap = document.getElementById('zap'), contato = document.getElementById('contato');
+  const rola = () => { menu.classList.toggle('rolou', scrollY > 60); const c = contato.getBoundingClientRect(); zap.classList.toggle('on', scrollY > 300 && c.top > innerHeight * .6); };
+  addEventListener('scroll', rola, { passive: true }); rola();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.rev').forEach((el) => { const irmaos = [...el.parentElement.children].filter((c) => c.classList.contains('rev')); el.style.transitionDelay = irmaos.indexOf(el) * 0.08 + 's'; io.observe(el); });
-  const trilho = document.getElementById('trilho');
-  document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => trilho.scrollBy({ left: +b.dataset.v * 350, behavior: 'smooth' })));
-  const faixa = document.querySelector('.faixa div'); faixa.innerHTML += faixa.innerHTML;
+  document.querySelectorAll('.rev').forEach((el) => { const irmaos = [...el.parentElement.children].filter((c) => c.classList.contains('rev')); el.style.transitionDelay = Math.min(irmaos.indexOf(el), 5) * 0.08 + 's'; io.observe(el); });
+  const faixa = document.querySelector('.faixa > div'); faixa.innerHTML += faixa.innerHTML;
 }
 </script>
 </body>
