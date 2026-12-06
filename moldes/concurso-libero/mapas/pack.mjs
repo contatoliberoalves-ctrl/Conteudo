@@ -119,7 +119,7 @@ from PIL import Image
 src,dst=sys.argv[1],sys.argv[2]; os.makedirs(dst,exist_ok=True)
 for f in os.listdir(src):
   if f.endswith('.png'):
-    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((640,640)); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=80)
+    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((560,560), Image.LANCZOS); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=72,optimize=True)
 `, resolve(SAIDA, 'png'), resolve(SAIDA, 'mini')]); mkdirSync(resolve(SAIDA, '_html'), { recursive: true });
 await pdf(`<div class="pg">${capa()}</div>`, 'pack/00-capa.pdf', false, resolve(SAIDA, 'pack', 'capa.png'));
 for (const [i, m] of mats.entries()) await pdf(`<div class="pg">${divisoria(m, i)}</div>`, `pack/div-${m.pasta}.pdf`, false, i === 0 ? resolve(SAIDA, 'pack', 'divisoria-exemplo.png') : undefined);
