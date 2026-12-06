@@ -11,6 +11,7 @@
 | `meme` | `kicker`, `titulo`, `legenda`, `legendaKr`, `emoji`, `cena`/`foto`, `episodio` |
 | `curiosidade` | `emoji`, `hangul` (fundo), `titulo`, `texto`, `fonte` |
 | `reflexao` | `kicker`, `versiculo`, `ref`, `texto`, `dorama` (miniatura do cartaz) |
+| `chamada` | chamada para comentar, sem foto: `kicker`, `titulo` (pergunta), `sub` (2ª pergunta, em itálico), `hangul` (fundo, padrão 드라마), `comentario` (texto do campo de comentário), `rodape`; use `fundo: "turquesa"` |
 
 ### Layouts com o pôster/cena de fundo (`foto`, `fotoPos`, `credito`)
 | layout | campos |

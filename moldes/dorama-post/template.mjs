@@ -35,6 +35,15 @@ const LAYOUTS = {
     ${caixa(`<div style="display:flex;align-items:center;gap:24px">${p.emoji ? `<span style="font-size:110px;line-height:1">${p.emoji}</span>` : ''}<span style="${SERIF};font-style:italic;font-weight:700;font-size:96px;line-height:1;color:${f.dest}">Você sabia?</span></div>
       ${tit(p, f, 76)}${lista(p.texto).map(t => `<p style="font-size:${p.corpo || 36}px;font-weight:500;line-height:1.45;color:${f.txt}">${rico(t, f)}</p>`).join('')}
       ${p.fonte ? `<div style="font-size:22px;font-weight:600;color:${f.txt};opacity:.7">Fonte: ${esc(p.fonte)}</div>` : ''}`, 200, p.rodape ? 150 : 100, 'justify-content:center')}${pe(p, f)}`,
+  // Chamada para comentar, sem foto: hangul gigante ao fundo, pergunta grande em serifa e a caixa de comentário do
+  // Insta (avatar, campo e "Publicar"). Campos: kicker, titulo (pergunta; *destaque*), sub (2ª pergunta), hangul,
+  // comentario (texto do campo), rodape.
+  chamada: (p, f) => `<div style="position:absolute;left:-40px;bottom:120px;opacity:.10">${hangul(p.hangul || '드라마', 300, f.tit)}</div>${petalas([[930, 260, 44, 20, .8], [990, 350, 26, -20, .5]])}${cab(f)}
+    ${caixa(`${kicker(p.kicker, f)}${tit(p, f, 104)}${p.sub ? `<div style="${SERIF};font-style:italic;font-weight:500;font-size:${p.tsub || 62}px;line-height:1.1;color:${f.dest}">${rico(p.sub, f)}</div>` : ''}
+      <div style="margin-top:30px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:18px 30px 18px 18px;box-shadow:0 18px 40px rgba(0,60,52,.22)">
+        <span style="flex:none;width:70px;height:70px;border-radius:50%;background:${C.turquesa};display:flex;align-items:center;justify-content:center">${marca ? marca(40, '#FFFFFF') : ''}</span>
+        <span style="flex:1;font-size:34px;font-weight:500;color:#8A9694">${esc(p.comentario || 'Adicione um comentário…')}</span>
+        <span style="font-size:32px;font-weight:800;color:${C.azul}">Publicar</span></div>`, 210, p.rodape ? 150 : 100, 'justify-content:center')}${pe(p, f)}`,
   // Reflexão: versículo grande no centro e a ponte com o dorama.
   reflexao: (p, f) => `${petalas([[120, 230, 44, -20, .8], [60, 320, 26, 30, .5], [930, 1060, 48, 40], [990, 980, 28, 0, .5]])}${cab(f)}
     ${caixa(`${kicker(p.kicker, f)}<div style="${SERIF};font-style:italic;font-weight:500;font-size:${p.ts || 80}px;line-height:1.18;color:${f.tit}">“${rico(p.versiculo, f)}”</div>
