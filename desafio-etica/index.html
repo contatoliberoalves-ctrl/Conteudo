@@ -282,18 +282,18 @@ td.r,th.r{text-align:right}
 <div id="boot"><div><b>Desafio Ética Gabaritada</b><div class="bar"><i id="bootBar"></i></div><p id="bootTxt" style="margin-top:10px;font-size:14px">Carregando as questões…</p></div></div>
 
 <section id="login" hidden>
-  <form class="lform" id="loginForm" autocomplete="on">
+  <div class="lform" id="loginForm">
     <div class="mark"><span class="sq">É</span><span>Ética Gabaritada<small>Prof. Líbero Filho</small></span></div>
     <div>
       <h1>Entre no desafio</h1>
       <p class="muted" style="margin-top:8px">Use o e-mail da sua compra para acessar as missões de cada dia.</p>
     </div>
-    <label class="field" for="lName">Seu nome<input id="lName" name="name" required placeholder="Como quer ser chamado(a)"></label>
-    <label class="field" for="lEmail">E-mail<input id="lEmail" name="email" type="email" required placeholder="voce@email.com"></label>
+    <label class="field" for="lName">Seu nome<input id="lName" name="name" autocomplete="given-name" placeholder="Como quer ser chamado(a)"></label>
+    <label class="field" for="lEmail">E-mail<input id="lEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com"></label>
     <label class="check" for="lKeep"><input id="lKeep" type="checkbox" checked> Manter acesso neste dispositivo</label>
-    <button class="btn" type="submit">Entrar</button>
-    <p class="lnote">Versão de apresentação: o progresso fica salvo neste navegador.</p>
-  </form>
+    <button class="btn" type="button" id="enterBtn">Entrar</button>
+    <p class="lnote">Pode entrar sem preencher. Versão de apresentação: o progresso fica salvo neste navegador.</p>
+  </div>
   <div class="lart">
     <div class="ltrail" id="lTrail"></div>
     <div style="display:grid;gap:16px">
@@ -542,7 +542,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=t
 $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
 $('#prevDay').onclick=()=>setDay(day()-1);
 $('#nextDay').onclick=()=>setDay(day()+1);
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();S.user={name:$('#lName').value.trim(),email:$('#lEmail').value.trim()};S.active[dkey(today())]=1;save();login();if(!S.picked){S.picked=1;save();openRoute()}});
+const enter=()=>{S.user={name:$('#lName').value.trim()||'Aluno(a)',email:$('#lEmail').value.trim()};S.active[dkey(today())]=1;save();login();if(!S.picked){S.picked=1;save();openRoute()}};
+$('#enterBtn').addEventListener('click',enter);
+$('#loginForm').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 addEventListener('hashchange',render);
 const ro=new ResizeObserver(()=>drawMap());ro.observe(document.body);
 document.addEventListener('toggle',e=>{if(e.target.matches?.('[data-br]'))drawMap()},true);
