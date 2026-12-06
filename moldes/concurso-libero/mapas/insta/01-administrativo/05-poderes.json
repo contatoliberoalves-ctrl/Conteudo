@@ -1,0 +1,157 @@
+{
+ "materia": "Direito Administrativo",
+ "tema": "Poderes|administrativos",
+ "subtitulo": "Os **6 poderes** e onde a banca !!confunde!!",
+ "decor": [
+  "martelo",
+  "escudo",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Poderes administrativos== são instrumentos para a Administração alcançar o interesse público. São **poderes-deveres**: o agente não pode deixar de usá-los quando a lei exige.",
+ "diagrama": {
+  "tipo": "arvore",
+  "titulo": "os seis",
+  "centro": {
+   "t": "Poderes",
+   "ic": "martelo"
+  },
+  "ramos": [
+   {
+    "t": "Vinculado",
+    "d": "a lei define tudo, sem escolha"
+   },
+   {
+    "t": "Discricionário",
+    "d": "escolha por conveniência e oportunidade"
+   },
+   {
+    "t": "Hierárquico",
+    "d": "ordenar, rever, delegar e avocar"
+   },
+   {
+    "t": "Disciplinar",
+    "d": "punir servidores e quem tem vínculo especial"
+   },
+   {
+    "t": "Regulamentar",
+    "d": "decretos para a fiel execução da lei"
+   },
+   {
+    "t": "Polícia",
+    "d": "limita liberdade e propriedade"
+   }
+  ]
+ },
+ "banca": "A banca troca **disciplinar** com **polícia** (quem é punido?) e cobra os atributos do poder de polícia e o que !!não pode!! ser delegado.",
+ "caixas": [
+  {
+   "titulo": "Poder de polícia",
+   "icone": "policial",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "livro",
+     "t": "Conceito no **CTN, art. 78**"
+    },
+    {
+     "ic": "raio",
+     "t": "Atributos: **discricionariedade**, **autoexecutoriedade** e **coercibilidade**"
+    },
+    {
+     "ic": "aviso",
+     "t": "Estatal de direito privado pode fiscalizar e multar, mas !!não!! cria a ordem (STF, Tema 532)"
+    }
+   ]
+  },
+  {
+   "titulo": "Hierárquico",
+   "icone": "pessoas",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "**Delegar**: em regra, pode (Lei 9.784, art. 12)"
+    },
+    {
+     "ic": "proibido",
+     "t": "!!Não!! se delega ato normativo, decisão de recurso e competência exclusiva (art. 13)"
+    },
+    {
+     "ic": "repetir",
+     "t": "**Avocar**: excepcional e temporário (art. 15)"
+    }
+   ]
+  },
+  {
+   "titulo": "Disciplinar",
+   "icone": "martelo",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Pune **servidores** e particulares com vínculo especial"
+    },
+    {
+     "ic": "balanca",
+     "t": "Exige **processo** com contraditório e ampla defesa"
+    },
+    {
+     "ic": "aviso",
+     "t": "Multa de trânsito ao cidadão !!não!! é disciplinar: é **polícia**"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Disciplinar × Polícia",
+  "icone": "lupa",
+  "cab": [
+   "Disciplinar",
+   "Polícia"
+  ],
+  "linhas": [
+   [
+    "Quem",
+    "servidor ou contratado",
+    "qualquer particular"
+   ],
+   [
+    "Vínculo",
+    "especial",
+    "geral"
+   ],
+   [
+    "Exemplo",
+    "suspensão do servidor",
+    "multa de trânsito"
+   ]
+  ]
+ },
+ "formula": [
+  "VINCULADO = SEM ESCOLHA",
+  "DISCRICIONÁRIO = CONVENIÊNCIA E OPORTUNIDADE"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "A decisão de recurso administrativo pode ser delegada pela autoridade superior.",
+  "gabarito": "ERRADO",
+  "explicacao": "É **indelegável** (Lei 9.784, art. 13, II)."
+ },
+ "exemplo": "A vigilância sanitária interdita o restaurante de Caio por falta de higiene, sem ordem judicial. É **poder de polícia** com **autoexecutoriedade**.",
+ "pegadinha": "O poder **regulamentar** só detalha a lei: o decreto !!não pode!! criar obrigação que a lei não criou (CF, art. 84, IV).",
+ "passos": [
+  "Quem sofre a medida?",
+  "Tem vínculo especial com a Adm.?",
+  "A lei deixou escolha?",
+  "Pode delegar?"
+ ],
+ "fixar": [
+  "Sei os 6 poderes",
+  "Sei o art. 13 da 9.784",
+  "Sei disciplinar × polícia"
+ ],
+ "fonte": "Lei 9.784/99, arts. 12 a 15 · CTN, art. 78 · CF, art. 84, IV · STF, Tema 532"
+}

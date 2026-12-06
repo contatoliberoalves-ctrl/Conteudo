@@ -116,7 +116,7 @@ const CAPAS = {
   contagem: (s, t) => `<div style="display:flex;justify-content:center"><div style="width:470px;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.32);transform:rotate(-4deg)">
       <div style="position:relative;background:${COR.petroleo};padding:26px 0 20px;${S};font-size:30px;font-weight:800;letter-spacing:.2em;color:#fff">${esc(s.data || '')}
         ${[.25, .75].map(x => `<span style="position:absolute;top:-14px;left:${x * 100}%;width:22px;height:46px;margin-left:-11px;border-radius:11px;background:#9FB7B1;border:4px solid #fff"></span>`).join('')}</div>
-      <div style="${T};font-size:300px;line-height:.95;color:${COR.tinta};padding-top:20px">${esc(s.dias)}</div>
+      <div style="${T};font-size:${s.tdias || 300}px;line-height:.95;color:${COR.tinta};padding-top:20px">${esc(s.dias)}</div>
       <div style="${S};font-size:34px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#D93A30;padding-bottom:34px">${esc(s.diasRotulo || 'dias')}</div></div></div>
     <div style="${T};font-size:${s.ts || 110}px;line-height:1.02;color:${t.tit};margin-top:60px">${linhas(s.titulo, t)}</div>`,
   // Pilha: título e as normas novas como folhas espalhadas na mesa (sigla grande, órgão e ano), com o selo
@@ -170,6 +170,14 @@ const CAPAS = {
       ${[1, 2, 3, 4, 5, 6].map(k => k === 4 ? `<div style="display:flex;align-items:center;gap:18px;margin-top:18px;background:#C9F5DD;border-radius:10px;padding:10px 14px;margin-left:-14px;margin-right:-14px"><span style="${T};font-size:40px;color:${COR.tinta}">${String(k).padStart(2, '0')}</span><span style="${S};font-size:32px;font-weight:800;color:${COR.tinta}">${esc(s.destaque || 'Você')}</span><span style="margin-left:auto;font-size:34px">✓</span></div>`
         : `<div style="display:flex;align-items:center;gap:18px;margin-top:18px"><span style="${T};font-size:34px;color:#9FB7B1">${String(k).padStart(2, '0')}</span><span style="height:14px;border-radius:7px;background:#E3ECE9;width:${[60, 72, 50, 0, 66, 55][k - 1]}%"></span></div>`).join('')}
       ${s.carimbo ? `<div style="position:absolute;right:-40px;bottom:-34px;transform:rotate(-12deg);border:7px solid #0BA457;color:#0BA457;background:rgba(255,255,255,.9);border-radius:16px;padding:8px 22px;${T};font-size:56px;line-height:1">${esc(s.carimbo)}</div>` : ''}
+    </div>`,
+  // Grifo: título e uma folha de PDF com todas as linhas pintadas de marca-texto, o marca-texto inclinado e o
+  // carimbo vermelho (`carimbo`). Campos: titulo, ts, carimbo.
+  grifo: (s, t) => `<div style="${T};font-size:${s.ts || 120}px;line-height:1;color:${t.tit}">${linhas(s.titulo, t)}</div>
+    <div style="position:relative;width:720px;margin:60px auto 0;background:#fff;border-radius:16px;padding:36px 40px 44px;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:rotate(2deg);text-align:left">
+      ${[92, 84, 96, 70, 88, 90, 62, 80].map((w, k) => `<div style="position:relative;height:16px;margin:${k ? 26 : 0}px 0 0;width:${w}%;border-radius:8px;background:#C9D6D2"><div style="position:absolute;left:-8px;right:-8px;top:-10px;bottom:-10px;background:rgba(255,229,0,.65);border-radius:4px;transform:rotate(${k % 2 ? .6 : -.5}deg)"></div></div>`).join('')}
+      <div style="position:absolute;right:-70px;top:-60px;width:70px;height:300px;transform:rotate(35deg)"><div style="height:60px;background:#F3E600;border-radius:10px 10px 0 0;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)"></div><div style="height:240px;background:#FFD400;border-radius:0 0 18px 18px;box-shadow:inset -10px 0 0 rgba(0,0,0,.12)"></div></div>
+      ${s.carimbo ? `<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border:8px solid #E5484D;color:#E5484D;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 28px;${T};font-size:72px;line-height:1;white-space:nowrap">${esc(s.carimbo)}</div>` : ''}
     </div>`,
   curva: (s, t) => {
     const c = t.escuro ? '#fff' : COR.tinta, a = t.escuro ? '#FFB511' : '#0BA457';

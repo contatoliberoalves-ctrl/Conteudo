@@ -1,0 +1,159 @@
+{
+ "materia": "Direito Constitucional",
+ "tema": "Controle de|constitucionalidade",
+ "subtitulo": "**ADI, ADC, ADO e ADPF**: quem propõe e o que !!cada uma!! ataca",
+ "decor": [
+  "balanca",
+  "livro",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Controle de constitucionalidade== verifica se uma lei é compatível com a Constituição. Pode ser **difuso** (qualquer juiz, no caso concreto) ou **concentrado** (STF, em tese).",
+ "diagrama": {
+  "tipo": "versus",
+  "titulo": "dois caminhos",
+  "a": {
+   "t": "Difuso",
+   "ic": "juiz2",
+   "cor": "azul",
+   "d": [
+    "qualquer juiz ou tribunal",
+    "no **caso concreto**",
+    "vale entre as partes",
+    "chega ao STF por RE"
+   ]
+  },
+  "b": {
+   "t": "Concentrado",
+   "ic": "predio",
+   "cor": "verde",
+   "d": [
+    "no **STF**",
+    "em **tese**",
+    "vale para **todos**",
+    "ADI, ADC, ADO e ADPF"
+   ]
+  },
+  "centro": "×",
+  "rodape": "no tribunal: __reserva de plenário__ (art. 97 e SV 10)"
+ },
+ "banca": "A Vunesp cobra **quem pode propor** (art. 103), o objeto de cada ação e a reserva de plenário.",
+ "caixas": [
+  {
+   "titulo": "Quem propõe",
+   "icone": "pessoas",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "Presidente, Mesas do Senado, da Câmara, de Assembleia ou CLDF, governador"
+    },
+    {
+     "ic": "check",
+     "t": "PGR, Conselho Federal da OAB, partido com representação no Congresso"
+    },
+    {
+     "ic": "check",
+     "t": "Confederação sindical ou entidade de classe **nacional**"
+    },
+    {
+     "ic": "aviso",
+     "t": "Mesas, governador, confederação e entidade: **pertinência temática**"
+    }
+   ]
+  },
+  {
+   "titulo": "Cada ação",
+   "icone": "documento",
+   "cor": "roxo",
+   "itens": [
+    {
+     "ic": "x",
+     "t": "**ADI**: lei federal ou estadual contra a CF"
+    },
+    {
+     "ic": "check",
+     "t": "**ADC**: confirmar lei **federal**, com controvérsia relevante"
+    },
+    {
+     "ic": "pare",
+     "t": "**ADO**: omissão do legislador"
+    },
+    {
+     "ic": "escudo",
+     "t": "**ADPF**: subsidiária; alcança lei **municipal** e norma anterior a 1988"
+    }
+   ]
+  },
+  {
+   "titulo": "Efeitos",
+   "icone": "raio",
+   "cor": "teal",
+   "itens": [
+    {
+     "ic": "pessoas",
+     "t": "Mérito: **para todos** e **vinculante** (art. 102, § 2º)"
+    },
+    {
+     "ic": "repetir",
+     "t": "Em regra, retroage (**ex tunc**)"
+    },
+    {
+     "ic": "relogio",
+     "t": "O STF pode **modular** os efeitos por 2/3 (Lei 9.868, art. 27)"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "ADI × ADC",
+  "icone": "lupa",
+  "cab": [
+   "ADI",
+   "ADC"
+  ],
+  "linhas": [
+   [
+    "Objeto",
+    "lei federal ou estadual",
+    "só lei federal"
+   ],
+   [
+    "Pede",
+    "derrubar a lei",
+    "confirmar a lei"
+   ],
+   [
+    "Exige",
+    "nada especial",
+    "dúvida nos tribunais"
+   ]
+  ]
+ },
+ "formula": [
+  "DIFUSO = CASO CONCRETO",
+  "CONCENTRADO = EM TESE"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "Lei municipal contrária à Constituição Federal pode ser atacada por ADI no STF.",
+  "gabarito": "ERRADO",
+  "explicacao": "Cabe **ADPF**."
+ },
+ "exemplo": "Bia discute uma taxa municipal num processo e o juiz deixa de aplicá-la por ser inconstitucional. É **controle difuso**: vale só para o caso dela.",
+ "pegadinha": "Turma ou câmara de tribunal !!não pode!! declarar lei inconstitucional sozinha: é a **reserva de plenário** (art. 97 e SV 10).",
+ "passos": [
+  "Caso concreto ou em tese?",
+  "Norma federal, estadual ou municipal?",
+  "Quem está propondo?",
+  "Precisa de pertinência temática?"
+ ],
+ "fixar": [
+  "Sei o art. 103",
+  "Sei o objeto da ADPF",
+  "Sei a SV 10"
+ ],
+ "fonte": "CF/88, arts. 97, 102 e 103 · Leis 9.868/99 e 9.882/99 · SV 10"
+}

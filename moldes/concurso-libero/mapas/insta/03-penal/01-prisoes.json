@@ -1,0 +1,157 @@
+{
+ "materia": "Processo Penal",
+ "tema": "Prisões|cautelares",
+ "subtitulo": "**Flagrante, preventiva e temporária** sem !!confusão!!",
+ "decor": [
+  "algemas",
+  "juiz2",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "Antes da condenação definitiva, só cabem prisões **cautelares**: em ==flagrante==, ==preventiva== e ==temporária==. Toda prisão exige **ordem escrita e fundamentada** do juiz, salvo o flagrante (CF, art. 5º, LXI).",
+ "diagrama": {
+  "tipo": "fluxo",
+  "titulo": "depois do flagrante",
+  "etapas": [
+   {
+    "t": "Flagrante",
+    "ic": "algemas",
+    "d": "qualquer pessoa pode prender"
+   },
+   {
+    "t": "Custódia",
+    "ic": "relogio",
+    "d": "o preso vê o juiz em até **24 horas**"
+   },
+   {
+    "t": "Decisão",
+    "ic": "juiz2",
+    "d": "relaxa, converte em preventiva ou solta"
+   }
+  ],
+  "rodape": "converter em preventiva !!de ofício!!, não pode (art. 310 e 311)"
+ },
+ "banca": "A banca cobra os **prazos da temporária**, os requisitos da preventiva e quem pode pedir cada uma.",
+ "caixas": [
+  {
+   "titulo": "Flagrante",
+   "icone": "sirene",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "**Próprio**: cometendo ou acaba de cometer"
+    },
+    {
+     "ic": "check",
+     "t": "**Impróprio**: perseguido logo após"
+    },
+    {
+     "ic": "check",
+     "t": "**Presumido**: encontrado logo depois com objetos do crime"
+    },
+    {
+     "ic": "aviso",
+     "t": "Qualquer pessoa **pode** prender; a polícia **deve** (art. 301)"
+    }
+   ]
+  },
+  {
+   "titulo": "Preventiva",
+   "icone": "cadeado",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "proibido",
+     "t": "!!Não!! de ofício: a pedido do MP, querelante, assistente ou delegado"
+    },
+    {
+     "ic": "lupa",
+     "t": "Prova do crime + indício de autoria + **perigo** da liberdade"
+    },
+    {
+     "ic": "balanca",
+     "t": "Em regra, crime doloso com pena máxima **acima de 4 anos**"
+    },
+    {
+     "ic": "calendario",
+     "t": "Revisão a cada **90 dias** (art. 316)"
+    }
+   ]
+  },
+  {
+   "titulo": "Temporária",
+   "icone": "cronometro",
+   "cor": "laranja",
+   "itens": [
+    {
+     "ic": "lupa",
+     "t": "Só na fase de **investigação**"
+    },
+    {
+     "ic": "calendario",
+     "t": "**5 dias**, prorrogáveis por mais 5"
+    },
+    {
+     "ic": "aviso",
+     "t": "Hediondos: **30 + 30 dias**"
+    },
+    {
+     "ic": "proibido",
+     "t": "!!Nunca!! de ofício"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Preventiva × Temporária",
+  "icone": "lupa",
+  "cab": [
+   "Preventiva",
+   "Temporária"
+  ],
+  "linhas": [
+   [
+    "Quando",
+    "inquérito ou processo",
+    "só investigação"
+   ],
+   [
+    "Prazo",
+    "sem prazo fixo",
+    "5+5 ou 30+30"
+   ],
+   [
+    "Base",
+    "CPP, art. 312",
+    "Lei 7.960/89"
+   ]
+  ]
+ },
+ "formula": [
+  "TEMPORÁRIA = SÓ INVESTIGAÇÃO",
+  "PREVENTIVA = INQUÉRITO OU PROCESSO"
+ ],
+ "formulaSep": "≠",
+ "comoCai": {
+  "enunciado": "O juiz pode decretar a prisão preventiva de ofício durante o processo.",
+  "gabarito": "ERRADO",
+  "explicacao": "Só a **pedido** (CPP, art. 311)."
+ },
+ "exemplo": "Caio é preso em flagrante furtando um celular. Em até 24 horas passa pela **audiência de custódia**, e o juiz concede liberdade provisória com cautelares.",
+ "pegadinha": "Temporária em crime **hediondo** é de 30 dias, prorrogáveis por mais 30, e !!não!! 5 + 5 (Lei 8.072, art. 2º, § 4º).",
+ "passos": [
+  "Há processo ou só inquérito?",
+  "Quem pediu a prisão?",
+  "É crime hediondo?",
+  "Já houve a custódia?"
+ ],
+ "fixar": [
+  "Sei os 3 flagrantes",
+  "Sei os prazos da temporária",
+  "Sei que não há prisão de ofício"
+ ],
+ "fonte": "CF, art. 5º, LXI · CPP, arts. 301 a 316 · Leis 7.960/89 e 8.072/90"
+}

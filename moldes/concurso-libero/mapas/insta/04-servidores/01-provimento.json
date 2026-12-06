@@ -1,0 +1,158 @@
+{
+ "materia": "Lei 8.112/90",
+ "tema": "Provimento|e vacância",
+ "subtitulo": "Como o servidor **entra** e como o cargo !!fica vago!!",
+ "decor": [
+  "cartao",
+  "pasta",
+  "lapis"
+ ],
+ "bonecos": {
+  "quiz": false
+ },
+ "frase": "==Provimento== é o ato que preenche um cargo público. ==Vacância== é quando o cargo fica vago. A Lei 8.112/90 traz as formas de cada um para o servidor **federal**.",
+ "diagrama": {
+  "tipo": "fluxo",
+  "titulo": "da nomeação à estabilidade",
+  "etapas": [
+   {
+    "t": "Nomeação",
+    "ic": "documento",
+    "d": "a única forma **originária**"
+   },
+   {
+    "t": "Posse",
+    "ic": "assinatura",
+    "d": "até **30 dias** da publicação"
+   },
+   {
+    "t": "Exercício",
+    "ic": "computador",
+    "d": "até **15 dias** da posse"
+   },
+   {
+    "t": "Estabilidade",
+    "ic": "escudo",
+    "d": "após **3 anos** de exercício"
+   }
+  ],
+  "rodape": "sem posse: nomeação !!sem efeito!!; sem exercício: **exoneração**"
+ },
+ "banca": "A banca troca **reintegração** com **recondução** e **reversão** com **readaptação**, e cobra os prazos de posse e exercício.",
+ "caixas": [
+  {
+   "titulo": "Provimento",
+   "icone": "entrada",
+   "cor": "verde",
+   "itens": [
+    {
+     "ic": "check",
+     "t": "**Nomeação**: a única forma originária"
+    },
+    {
+     "ic": "check",
+     "t": "**Promoção**, **readaptação** e **reversão**"
+    },
+    {
+     "ic": "check",
+     "t": "**Aproveitamento**, **reintegração** e **recondução**"
+    },
+    {
+     "ic": "x",
+     "t": "Ascensão e transferência: !!revogadas!!"
+    }
+   ]
+  },
+  {
+   "titulo": "Quem volta?",
+   "icone": "repetir",
+   "cor": "azul",
+   "itens": [
+    {
+     "ic": "juiz2",
+     "t": "**Reintegração**: demitido com a demissão anulada"
+    },
+    {
+     "ic": "repetir",
+     "t": "**Recondução**: volta ao cargo anterior"
+    },
+    {
+     "ic": "idoso",
+     "t": "**Reversão**: volta do aposentado"
+    },
+    {
+     "ic": "cadeirante",
+     "t": "**Readaptação**: cargo compatível com a limitação de saúde"
+    }
+   ]
+  },
+  {
+   "titulo": "Vacância",
+   "icone": "saida",
+   "cor": "vermelho",
+   "itens": [
+    {
+     "ic": "x",
+     "t": "Exoneração, demissão, promoção e readaptação"
+    },
+    {
+     "ic": "x",
+     "t": "Aposentadoria e falecimento"
+    },
+    {
+     "ic": "x",
+     "t": "**Posse em outro cargo** inacumulável"
+    }
+   ]
+  }
+ ],
+ "tabela": {
+  "titulo": "Exoneração × Demissão",
+  "icone": "lupa",
+  "cab": [
+   "Exoneração",
+   "Demissão"
+  ],
+  "linhas": [
+   [
+    "É",
+    "desligamento sem punição",
+    "penalidade"
+   ],
+   [
+    "Quando",
+    "a pedido ou de ofício",
+    "após processo disciplinar"
+   ],
+   [
+    "Exemplo",
+    "reprovado no estágio",
+    "abandono de cargo"
+   ]
+  ]
+ },
+ "formula": [
+  "POSSE: 30 DIAS",
+  "EXERCÍCIO: 15 DIAS"
+ ],
+ "formulaSep": "→",
+ "comoCai": {
+  "enunciado": "Reintegração é a volta do aposentado por invalidez quando cessam os motivos da aposentadoria.",
+  "gabarito": "ERRADO",
+  "explicacao": "Isso é **reversão** (art. 25)."
+ },
+ "exemplo": "Caio foi demitido, mas a Justiça anulou a demissão. Ele volta por **reintegração**, e quem ocupava a vaga é **reconduzido** ao cargo de origem.",
+ "pegadinha": "A Lei 8.112 fala em estágio de 24 meses, mas a **estabilidade** só vem após !!3 anos!! de exercício (CF, art. 41).",
+ "passos": [
+  "Entrada ou volta ao cargo?",
+  "Demitido, aposentado ou reconduzido?",
+  "Contou 30 e 15 dias?",
+  "Foi punição ou não?"
+ ],
+ "fixar": [
+  "Sei as 7 formas de provimento",
+  "Sei 30 e 15 dias",
+  "Sei reintegração × reversão"
+ ],
+ "fonte": "Lei 8.112/90, arts. 8º, 13, 15, 20, 24 a 34 e 132 · CF, art. 41"
+}
