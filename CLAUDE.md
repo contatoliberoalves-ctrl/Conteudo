@@ -9,6 +9,7 @@ Todos os moldes do perfil usam uma identidade só, em `moldes/cg-comum/identidad
 - `moldes/<id>/`: um molde por pasta (`template.mjs` visual, `render.mjs` gera PNGs, `dados.json` conteúdo, `molde.json` dados para a galeria, `fotos/`, `assets/`). Saída em `moldes/<id>/saida/` (fora do git).
 - `.claude/skills/molde-<id>/`: como gerar posts em cada molde. `.claude/skills/novo-molde/`: como cadastrar um molde novo.
 - `galeria/`: página que mostra todos os moldes e posts.
+- `missao-oab48/`: site da mentoria Missão Aprovação OAB 48 (reta final da 1ª fase, com Líbero): página de vendas, área do aluno gamificada (cronograma diário, caderno de erros, simulados, encontro, XP e patentes) e painel do administrador. Site estático + Supabase (tabelas `missao_*`, bucket `missao` para bonecos e fotos, que ficam fora do git); detalhes no `missao-oab48/README.md`. Prévia (modo demonstração): https://claude.ai/artifact/3WSCS84sHtVVUHfAbZnEMa
 - `aulas-ao-vivo/`: Arena ao vivo do Método VDE (aula interativa com tela de transmissão, alunos respondendo pelo celular e painel do professor). Site estático + Supabase (tabelas `aovivo_*`); detalhes no `aulas-ao-vivo/README.md`.
 
 ## Fotos
