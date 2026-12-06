@@ -1,0 +1,1349 @@
+{
+  "titulo": "Missão Onco · Estuda Ceci",
+  "paginas": [
+    {
+      "tipo": "capa",
+      "rotulo": "Estuda Ceci · Oncologia",
+      "pre": "Resumo gamificado",
+      "titulo": [
+        "Missão",
+        "Onco"
+      ],
+      "ts": 110,
+      "sub": "Diagnóstico, BI-RADS, cirurgias oncológicas, estadiamento, quimioterapia, cuidados com quimioterápicos, efeitos colaterais e cuidados paliativos. Leia, jogue as missões e confira o gabarito.",
+      "fases": [
+        "Diagnóstico e BI-RADS",
+        "Cirurgias oncológicas",
+        "Estadiamento e marcadores",
+        "Quimioterapia",
+        "Cuidados com quimioterápicos",
+        "Efeitos e emergências",
+        "Cuidados paliativos",
+        "Chefão final"
+      ],
+      "mapaY": 500,
+      "numeros": [
+        {
+          "numero": "7 fases",
+          "texto": "de resumo com power-ups"
+        },
+        {
+          "numero": "47",
+          "texto": "exercícios nas missões"
+        },
+        {
+          "numero": "1 chefão",
+          "texto": "caso clínico final"
+        }
+      ]
+    },
+    {
+      "fase": "00",
+      "selo": "START",
+      "rotulo": "Antes de começar",
+      "titulo": "Como jogar",
+      "rodape": "Como jogar",
+      "blocos": [
+        {
+          "tipo": "etapas",
+          "itens": [
+            {
+              "titulo": "Leia a fase",
+              "texto": "Cada fase traz o resumo do tema, com **power-ups** (macetes) e **armadilhas** de prova."
+            },
+            {
+              "titulo": "Jogue a missão",
+              "texto": "Logo depois vêm os exercícios: múltipla escolha, V ou F, complete e ligue."
+            },
+            {
+              "titulo": "Confira",
+              "texto": "O gabarito está no fim. Cada acerto vale **10 XP**.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Enfrente o chefão",
+              "texto": "Um caso clínico que junta tudo. Vale **50 XP**.",
+              "selo": "FASE FINAL"
+            }
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Seu nível",
+          "cab": [
+            "XP",
+            "Nível",
+            "O que significa"
+          ],
+          "larguras": [
+            "18%",
+            "28%",
+            "54%"
+          ],
+          "linhas": [
+            [
+              "0 a 200",
+              "Estagiária(o)",
+              "Releia as fases com calma e refaça as missões."
+            ],
+            [
+              "210 a 350",
+              "Residente",
+              "Base boa. Volte só nos temas em que errou."
+            ],
+            [
+              "360 a 470",
+              "Especialista",
+              "Domina o conteúdo. Revise as armadilhas."
+            ],
+            [
+              "480 a 520",
+              "Lenda da Onco",
+              "Pronta(o) para a prova. Pode comemorar."
+            ]
+          ]
+        },
+        {
+          "tipo": "conquistas",
+          "titulo": "Conquistas da jornada",
+          "itens": [
+            "Fase 1 · Diagnóstico",
+            "Fase 2 · Cirurgias",
+            "Fase 3 · Estadiamento",
+            "Fase 4 · Quimioterapia",
+            "Fase 5 · Segurança",
+            "Fase 6 · Efeitos",
+            "Fase 7 · Paliativos",
+            "Chefão derrotado"
+          ]
+        },
+        {
+          "tipo": "powerup",
+          "titulo": "Dica de jogadora",
+          "texto": "Faça as missões **sem olhar o resumo**. Errou? Ótimo: é exatamente o ponto que você precisa revisar."
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "01",
+      "rotulo": "Fase 1",
+      "titulo": "Diagnóstico e BI-RADS",
+      "progresso": 12,
+      "xp": 90,
+      "rodape": "Diagnóstico",
+      "blocos": [
+        {
+          "tipo": "versus",
+          "lados": [
+            {
+              "nome": "Benigna",
+              "sub": "neoplasia benigna"
+            },
+            {
+              "nome": "Maligna",
+              "sub": "câncer"
+            }
+          ],
+          "linhas": [
+            {
+              "rotulo": "Crescimento",
+              "a": "Lento e organizado",
+              "b": "Rápido e desordenado"
+            },
+            {
+              "rotulo": "Limites",
+              "a": "Bem delimitada, às vezes com cápsula",
+              "b": "Mal delimitada, **invade** tecidos vizinhos"
+            },
+            {
+              "rotulo": "Metástase",
+              "a": "Não faz",
+              "b": "Pode fazer (sangue e linfa)"
+            },
+            {
+              "rotulo": "Células",
+              "a": "Parecidas com as normais",
+              "b": "Atípicas, pouco diferenciadas"
+            }
+          ]
+        },
+        {
+          "tipo": "etapas",
+          "titulo": "O caminho do diagnóstico",
+          "itens": [
+            {
+              "titulo": "Suspeita",
+              "texto": "Sinais, sintomas, rastreamento ou achado de exame."
+            },
+            {
+              "titulo": "Imagem",
+              "texto": "Mamografia, ultrassom, tomografia, ressonância."
+            },
+            {
+              "titulo": "Biópsia",
+              "texto": "Retira um fragmento do tecido suspeito.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Anatomopatológico",
+              "texto": "Confirma o câncer e o tipo histológico.",
+              "selo": "PADRÃO-OURO"
+            },
+            {
+              "titulo": "Estadiamento",
+              "texto": "Mede a extensão da doença (TNM)."
+            }
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "BI-RADS® da mamografia",
+          "cab": [
+            "Categoria",
+            "Significado",
+            "Conduta"
+          ],
+          "larguras": [
+            "16%",
+            "46%",
+            "38%"
+          ],
+          "px": 11.6,
+          "linhas": [
+            [
+              "0",
+              "Inconclusivo: precisa de mais exames",
+              "Exames complementares"
+            ],
+            [
+              "1",
+              "Negativo",
+              "Rotina"
+            ],
+            [
+              "2",
+              "Achado benigno",
+              "Rotina"
+            ],
+            [
+              "3",
+              "Provavelmente benigno (até 2% de malignidade)",
+              "Controle em curto prazo (6 meses)"
+            ],
+            [
+              "4",
+              "Suspeito",
+              "**Biópsia**"
+            ],
+            [
+              "5",
+              "Altamente sugestivo de malignidade (**≥ 95%**)",
+              "**Biópsia** e seguir investigação"
+            ],
+            [
+              "6",
+              "Malignidade já comprovada por biópsia",
+              "Tratamento"
+            ]
+          ]
+        },
+        {
+          "tipo": "powerup",
+          "titulo": "Macete do BI-RADS",
+          "texto": "**0** = faltou exame. **1 e 2** = tranquilo. **3** = espera 6 meses. **4 e 5** = biópsia. **6** = já é câncer, trata."
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "01",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 1 · Diagnóstico e BI-RADS",
+      "titulo": "Bora jogar",
+      "progresso": 18,
+      "rodape": "Missão 1",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Múltipla escolha",
+          "texto": "Marque a alternativa correta.",
+          "xp": 30
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 1,
+          "questoes": [
+            {
+              "enunciado": "A classificação BI-RADS® 5 indica:",
+              "opcoes": [
+                "Achado provavelmente benigno, com controle em 6 meses",
+                "Achado altamente sugestivo de malignidade (≥ 95%), com indicação de biópsia",
+                "Malignidade já comprovada por biópsia",
+                "Exame inconclusivo"
+              ],
+              "colunas": 1
+            },
+            {
+              "enunciado": "O exame que confirma o diagnóstico de câncer é:",
+              "opcoes": [
+                "Mamografia",
+                "Marcador tumoral",
+                "Biópsia com anatomopatológico",
+                "Ultrassonografia"
+              ]
+            },
+            {
+              "enunciado": "Diante de um BI-RADS® 3, a conduta esperada é:",
+              "opcoes": [
+                "Biópsia imediata",
+                "Controle em curto prazo (6 meses)",
+                "Cirurgia de urgência",
+                "Alta, sem retorno"
+              ]
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "missao",
+          "rotulo": "Missão bônus",
+          "titulo": "Verdadeiro ou falso",
+          "texto": "Marque V ou F.",
+          "xp": 40
+        },
+        {
+          "tipo": "vf",
+          "inicio": 4,
+          "itens": [
+            "Toda neoplasia é maligna.",
+            "O BI-RADS® 6 é usado quando a malignidade já foi comprovada por biópsia.",
+            "Tumores malignos podem invadir tecidos vizinhos e dar metástases.",
+            "O BI-RADS® 0 significa exame negativo, sem alterações."
+          ],
+          "gap": 5
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 8,
+          "banco": [
+            "4",
+            "maligna",
+            "benigna",
+            "0"
+          ],
+          "itens": [
+            "Na categoria BI-RADS® ____, os achados são suspeitos e a conduta é a biópsia.",
+            "Crescimento desordenado de células, com capacidade de invadir outros tecidos, é uma neoplasia ____."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "02",
+      "rotulo": "Fase 2",
+      "titulo": "Cirurgias oncológicas",
+      "progresso": 26,
+      "xp": 70,
+      "rodape": "Cirurgias",
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "A cirurgia é um dos pilares do tratamento do câncer, ao lado da **quimioterapia** e da **radioterapia**. O tipo de cirurgia depende do **objetivo**: diagnosticar, estadiar, curar, reduzir, aliviar ou prevenir."
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "colunas": 2,
+          "tc": 17,
+          "px": 12,
+          "itens": [
+            {
+              "titulo": "Diagnóstica",
+              "texto": "Retira tecido para biópsia: **incisional** (um pedaço) ou **excisional** (a lesão inteira)."
+            },
+            {
+              "titulo": "Estadiamento",
+              "texto": "Avalia a **extensão da doença**, ajuda a definir o prognóstico e o planejamento do tratamento."
+            },
+            {
+              "titulo": "Curativa (radical)",
+              "texto": "Retira o tumor inteiro com **margens livres** e, se preciso, os linfonodos.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Citorredutora",
+              "texto": "**Diminui o volume tumoral** quando não dá para retirar tudo ou quando ajuda o tratamento complementar."
+            },
+            {
+              "titulo": "Paliativa",
+              "texto": "Alivia sintomas (dor, obstrução, sangramento) e melhora a **qualidade de vida**. Não busca cura."
+            },
+            {
+              "titulo": "Profilática (redutora de risco)",
+              "texto": "Retira órgão ou tecido **antes** do câncer aparecer, em quem tem risco muito alto (ex.: mutação BRCA)."
+            },
+            {
+              "titulo": "Reconstrutora",
+              "texto": "Restaura forma e função após a retirada do tumor (ex.: reconstrução mamária)."
+            },
+            {
+              "titulo": "De urgência",
+              "texto": "Trata complicações como **obstrução**, **perfuração** ou **hemorragia**.",
+              "cor": "navy"
+            }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Cuidados de enfermagem no perioperatório",
+          "px": 12.4,
+          "itens": [
+            "**Pré**: orientação, consentimento, jejum, preparo emocional (medo do diagnóstico e da mutilação).",
+            "**Pós**: dor, sinais vitais, ferida operatória e **drenos** (aspecto e volume), mobilização precoce.",
+            "**Esvaziamento axilar**: evitar punção e aferição de pressão no braço do lado operado e estimular exercícios, para prevenir o **linfedema**."
+          ]
+        },
+        {
+          "tipo": "armadilha",
+          "titulo": "Margem livre",
+          "texto": "Margem cirúrgica livre = **sem células tumorais** na borda do tecido retirado. Margem comprometida aumenta o risco de a doença voltar."
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "02",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 2 · Cirurgias oncológicas",
+      "titulo": "Bora jogar",
+      "progresso": 32,
+      "rodape": "Missão 2",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Ligue as colunas (questão 10)",
+          "texto": "Escreva o número do tipo de cirurgia na frente da descrição.",
+          "xp": 10
+        },
+        {
+          "tipo": "ligue",
+          "esquerda": [
+            "Diagnóstica",
+            "Estadiamento",
+            "Curativa",
+            "Citorredutora",
+            "Paliativa",
+            "Profilática"
+          ],
+          "direita": [
+            "Reduz o volume tumoral quando não dá para retirar tudo",
+            "Retira tecido de quem tem risco muito alto, antes de a doença aparecer",
+            "Obtém material para biópsia",
+            "Avalia a extensão da doença e orienta o tratamento",
+            "Alivia sintomas e melhora a qualidade de vida, sem intenção de cura",
+            "Remove todo o tumor com margens livres"
+          ]
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 11,
+          "px": 12.2,
+          "questoes": [
+            {
+              "enunciado": "Mulher de 40 anos, com mutação patogênica no gene BRCA1 e forte histórico familiar de câncer de mama, sem evidência de malignidade, opta por mastectomia bilateral. Essa cirurgia é:",
+              "opcoes": [
+                "Citorredutora",
+                "Paliativa",
+                "Profilática (redutora de risco)",
+                "De estadiamento"
+              ]
+            },
+            {
+              "enunciado": "Após mastectomia com esvaziamento axilar à esquerda, qual cuidado é correto?",
+              "opcoes": [
+                "Aferir a pressão no braço esquerdo",
+                "Puncionar acesso venoso no braço esquerdo",
+                "Evitar punções e aferição de pressão no braço esquerdo",
+                "Imobilizar o braço esquerdo por 30 dias"
+              ],
+              "colunas": 1
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 13,
+          "banco": [
+            "citorredutora",
+            "estadiamento",
+            "paliativa"
+          ],
+          "px": 12.4,
+          "itens": [
+            "A cirurgia ____ tem como objetivo diminuir o volume tumoral quando a remoção completa não é possível.",
+            "A cirurgia para ____ permite avaliar a extensão da doença e ajuda a definir o prognóstico."
+          ]
+        },
+        {
+          "tipo": "vf",
+          "inicio": 15,
+          "itens": [
+            "Margem livre significa que não há células tumorais na borda do tecido retirado.",
+            "O principal objetivo da cirurgia paliativa é a cura."
+          ],
+          "gap": 5
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "03",
+      "rotulo": "Fase 3",
+      "titulo": "Estadiamento e marcadores",
+      "progresso": 42,
+      "xp": 70,
+      "rodape": "Estadiamento",
+      "blocos": [
+        {
+          "tipo": "acoes",
+          "titulo": "TNM: a ficha do tumor",
+          "itens": [
+            {
+              "sigla": "T",
+              "nome": "Tumor primário",
+              "quando": "**Tamanho e extensão** do tumor de origem (T1 a T4; Tis = in situ).",
+              "objeto": "Quanto maior o número, maior ou mais invasivo o tumor.",
+              "ref": ""
+            },
+            {
+              "sigla": "N",
+              "nome": "Nódulos (linfonodos)",
+              "quando": "Se há **linfonodos regionais** comprometidos (N0 a N3).",
+              "objeto": "N0 = sem linfonodos comprometidos.",
+              "ref": "",
+              "cor": "navy"
+            },
+            {
+              "sigla": "M",
+              "nome": "Metástase",
+              "quando": "Se há **metástase à distância**.",
+              "objeto": "M0 = não há. M1 = há metástase.",
+              "ref": "",
+              "cor": "vermelho"
+            },
+            {
+              "sigla": "0–IV",
+              "nome": "Estádios",
+              "quando": "O TNM vira um **estádio** de 0 (in situ) a IV (doença à distância).",
+              "objeto": "Guia o tratamento e o prognóstico.",
+              "ref": ""
+            }
+          ],
+          "r1": "O que avalia",
+          "r2": "Como ler"
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Marcadores tumorais mais cobrados",
+          "cab": [
+            "Marcador",
+            "Mais associado a"
+          ],
+          "larguras": [
+            "30%",
+            "70%"
+          ],
+          "px": 10.8,
+          "linhas": [
+            [
+              "PSA",
+              "Próstata"
+            ],
+            [
+              "CA-125",
+              "Ovário"
+            ],
+            [
+              "CEA",
+              "Colorretal (e outros do trato digestivo)"
+            ],
+            [
+              "CA 15-3",
+              "Mama"
+            ],
+            [
+              "CA 19-9",
+              "Pâncreas e vias biliares"
+            ],
+            [
+              "AFP (alfafetoproteína)",
+              "Fígado e tumores de células germinativas"
+            ],
+            [
+              "Beta-hCG",
+              "Tumores de células germinativas e doença trofoblástica"
+            ]
+          ]
+        },
+        {
+          "tipo": "armadilha",
+          "titulo": "Marcador não fecha diagnóstico",
+          "texto": [
+            "Servem mais para **acompanhar** o tratamento do que para diagnosticar. Um aumento **transitório** logo após iniciar certos tratamentos (*tumor flare*) **não confirma sozinho** falha terapêutica: avalie a clínica, a tendência e a imagem."
+          ]
+        }
+      ],
+      "gap": 11
+    },
+    {
+      "fase": "03",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 3 · Estadiamento e marcadores",
+      "titulo": "Bora jogar",
+      "progresso": 48,
+      "rodape": "Missão 3",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Múltipla escolha",
+          "xp": 20
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 17,
+          "questoes": [
+            {
+              "enunciado": "No sistema TNM, a letra N avalia:",
+              "opcoes": [
+                "O número de tumores",
+                "O comprometimento de linfonodos regionais",
+                "A presença de necrose",
+                "O nível de dor"
+              ]
+            },
+            {
+              "enunciado": "O marcador mais usado no acompanhamento do câncer de próstata é:",
+              "opcoes": [
+                "CA-125",
+                "PSA",
+                "CEA",
+                "AFP"
+              ]
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "missao",
+          "rotulo": "Missão bônus",
+          "titulo": "Verdadeiro ou falso",
+          "xp": 30
+        },
+        {
+          "tipo": "vf",
+          "inicio": 19,
+          "itens": [
+            "O aumento transitório dos marcadores após o início de alguns tratamentos confirma, isoladamente, falha terapêutica.",
+            "M1 indica presença de metástase à distância.",
+            "Um marcador tumoral elevado, sozinho, fecha o diagnóstico de câncer."
+          ],
+          "gap": 5
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 22,
+          "banco": [
+            "T",
+            "N",
+            "ovário",
+            "mama"
+          ],
+          "itens": [
+            "No TNM, a letra ____ indica o tamanho e a extensão do tumor primário.",
+            "O CA-125 é mais associado ao câncer de ____."
+          ]
+        },
+        {
+          "tipo": "powerup",
+          "titulo": "Macete do TNM",
+          "texto": "**T** = Tamanho. **N** = Nódulos (linfonodos). **M** = Metástase. E se te perguntarem se você aprendeu TNM: T de traumatizada, N de não aguento mais, M de me deixa ir embora."
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "04",
+      "rotulo": "Fase 4",
+      "titulo": "Quimioterapia",
+      "progresso": 56,
+      "xp": 60,
+      "rodape": "Quimioterapia",
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Quimioterapia é o uso de medicamentos (**antineoplásicos**) que destroem ou impedem a multiplicação das células tumorais. Como agem nas células que se dividem rápido, também atingem células **normais** de multiplicação rápida: **medula óssea, mucosas e folículos pilosos**. Daí vêm os principais efeitos colaterais."
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "titulo": "Classificação pela finalidade",
+          "colunas": 2,
+          "tc": 17,
+          "px": 12,
+          "itens": [
+            {
+              "titulo": "Neoadjuvante",
+              "texto": "**Antes** da cirurgia ou radioterapia, para reduzir o tumor."
+            },
+            {
+              "titulo": "Adjuvante",
+              "texto": "**Depois** da cirurgia, para eliminar células residuais e reduzir recidiva e metástases.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Curativa",
+              "texto": "Busca o controle completo do tumor (ex.: algumas leucemias e linfomas)."
+            },
+            {
+              "titulo": "Paliativa",
+              "texto": "Não busca cura: controla sintomas e melhora a qualidade e o tempo de vida.",
+              "cor": "navy"
+            }
+          ]
+        },
+        {
+          "tipo": "versus",
+          "titulo": "Como as drogas agem no ciclo celular",
+          "lados": [
+            {
+              "nome": "Ciclo-específicas",
+              "sub": "agem em uma fase do ciclo"
+            },
+            {
+              "nome": "Ciclo-inespecíficas",
+              "sub": "agem em qualquer fase"
+            }
+          ],
+          "linhas": [
+            {
+              "rotulo": "Alvo",
+              "a": "Células em divisão, numa fase específica",
+              "b": "Células em divisão ou em repouso"
+            },
+            {
+              "rotulo": "Exemplos",
+              "a": "Metotrexato, 5-fluoruracila, vincristina",
+              "b": "Ciclofosfamida, cisplatina, doxorrubicina"
+            }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Vias e esquemas",
+          "px": 12.4,
+          "itens": [
+            "Vias: **endovenosa** (a mais comum), oral, intratecal, intra-arterial, intravesical, intraperitoneal, subcutânea e intramuscular.",
+            "**Poliquimioterapia**: combinar drogas com mecanismos diferentes aumenta o efeito e reduz a resistência.",
+            "**Ciclos** com intervalos: o descanso permite que a medula óssea se recupere."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "05",
+      "rotulo": "Fase 5",
+      "titulo": "Cuidados com os quimioterápicos",
+      "progresso": 64,
+      "xp": 90,
+      "rodape": "Segurança",
+      "blocos": [
+        {
+          "tipo": "cartoes",
+          "colunas": 2,
+          "tc": 16,
+          "px": 11.8,
+          "itens": [
+            {
+              "titulo": "Preparo",
+              "texto": "Em **cabine de segurança biológica classe II B2**, por profissional capacitado (RDC 220/2004).",
+              "ref": "RDC 220/2004"
+            },
+            {
+              "titulo": "EPI",
+              "texto": "Avental de **baixa permeabilidade**, manga longa e punho; **luvas** sem talco; máscara e óculos se houver risco de respingo."
+            },
+            {
+              "titulo": "Quem não manipula",
+              "texto": "**Gestantes e lactantes** são afastadas das atividades com antineoplásicos.",
+              "ref": "NR 32",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Resíduos",
+              "texto": "Sobras, frascos e materiais contaminados são **Grupo B** (químico), em recipiente identificado.",
+              "ref": "RDC 222/2018"
+            },
+            {
+              "titulo": "Excretas",
+              "texto": "Urina, fezes e vômito do paciente: manusear com luvas e avental nas **48 horas** seguintes à aplicação."
+            },
+            {
+              "titulo": "Derramamento",
+              "texto": "Isolar a área e usar o **kit de derramamento** com EPI completo.",
+              "cor": "navy"
+            }
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Na administração",
+          "px": 12.2,
+          "gap": 5,
+          "itens": [
+            "Conferir prescrição, paciente, droga, dose, via, velocidade e horário (**dupla checagem**).",
+            "Acesso venoso **pérvio**, com refluxo de sangue testado antes e durante a infusão.",
+            "Orientar o paciente a avisar dor, ardência ou inchaço no local da punção."
+          ]
+        },
+        {
+          "tipo": "fluxo",
+          "titulo": "Extravasamento: o que fazer",
+          "itens": [
+            {
+              "pergunta": "Dor, ardor, edema ou parada do refluxo no local da infusão?",
+              "resposta": "Interrompa a infusão",
+              "ref": "Não retire o cateter ainda",
+              "cor": "vermelho"
+            },
+            {
+              "pergunta": "Cateter ainda no lugar?",
+              "resposta": "Aspire o resíduo",
+              "ref": "Depois retire o cateter"
+            },
+            {
+              "pergunta": "Droga vesicante (ex.: doxorrubicina, vincristina)?",
+              "resposta": "Compressa + antídoto",
+              "ref": "Fria nas antraciclinas, morna nos alcaloides da vinca"
+            }
+          ]
+        },
+        {
+          "tipo": "armadilha",
+          "titulo": "Nada de lavar ou massagear",
+          "texto": "Não comprima, não massageie e não lave o local. Eleve o membro, registre e acompanhe a evolução. **Vesicante** = causa necrose se extravasar; **irritante** = causa dor e inflamação, sem necrose."
+        }
+      ],
+      "gap": 9
+    },
+    {
+      "fase": "05",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 4 · Quimioterapia e segurança",
+      "titulo": "Bora jogar",
+      "progresso": 70,
+      "rodape": "Missão 4",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Múltipla escolha",
+          "xp": 30
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 24,
+          "px": 12.2,
+          "questoes": [
+            {
+              "enunciado": "A quimioterapia feita após a cirurgia, para eliminar células malignas residuais, é chamada de:",
+              "opcoes": [
+                "Neoadjuvante",
+                "Adjuvante",
+                "Paliativa",
+                "Profilática"
+              ]
+            },
+            {
+              "enunciado": "A quimioterapia feita antes da cirurgia, para reduzir o tumor, é a:",
+              "opcoes": [
+                "Neoadjuvante",
+                "Adjuvante",
+                "Curativa",
+                "Intratecal"
+              ]
+            },
+            {
+              "enunciado": "Os quimioterápicos devem ser preparados em:",
+              "opcoes": [
+                "Bancada comum, com máscara cirúrgica",
+                "Capela de exaustão química",
+                "Cabine de segurança biológica classe II B2",
+                "Qualquer local, se houver luvas"
+              ],
+              "colunas": 1
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "missao",
+          "rotulo": "Missão bônus",
+          "titulo": "Verdadeiro ou falso",
+          "xp": 40
+        },
+        {
+          "tipo": "vf",
+          "inicio": 27,
+          "itens": [
+            "Gestantes e lactantes podem manipular quimioterápicos, desde que usem EPI.",
+            "Resíduos de quimioterápicos pertencem ao Grupo B (químicos).",
+            "No extravasamento, a primeira conduta é interromper a infusão.",
+            "Diante de extravasamento, deve-se lavar o local com soro e massagear."
+          ],
+          "gap": 5
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 31,
+          "banco": [
+            "vesicante",
+            "irritante",
+            "48",
+            "12"
+          ],
+          "itens": [
+            "Droga que pode causar necrose tecidual se extravasar é chamada de ____.",
+            "As excretas do paciente devem ser manuseadas com luvas e avental nas ____ horas após a quimioterapia."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "06",
+      "rotulo": "Fase 6",
+      "titulo": "Efeitos colaterais e emergências",
+      "progresso": 78,
+      "xp": 90,
+      "rodape": "Efeitos",
+      "blocos": [
+        {
+          "tipo": "acoes",
+          "titulo": "Mielossupressão: a medula sofre",
+          "itens": [
+            {
+              "sigla": "Leuco",
+              "nome": "Leucopenia / neutropenia",
+              "quando": "Queda dos glóbulos brancos: **risco de infecção**.",
+              "objeto": "Higiene das mãos, evitar aglomerações, atenção à febre.",
+              "ref": ""
+            },
+            {
+              "sigla": "Plaq",
+              "nome": "Trombocitopenia",
+              "quando": "Queda das plaquetas: **risco de sangramento**.",
+              "objeto": "Escova macia, evitar injeções IM, observar petéquias e sangramentos.",
+              "ref": "",
+              "cor": "vermelho"
+            },
+            {
+              "sigla": "Anemia",
+              "nome": "Queda da hemoglobina",
+              "quando": "**Fadiga**, palidez, falta de ar.",
+              "objeto": "Repouso intercalado com atividade.",
+              "ref": "",
+              "cor": "navy"
+            },
+            {
+              "sigla": "Nadir",
+              "nome": "O fundo do poço",
+              "quando": "Menor contagem de células, em geral **7 a 14 dias** após a aplicação.",
+              "objeto": "É quando o risco de infecção e sangramento é maior.",
+              "ref": ""
+            }
+          ],
+          "r1": "O que é",
+          "r2": "Cuidado"
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Toxicidades que caem em prova",
+          "cab": [
+            "Droga",
+            "Efeito marcante",
+            "Cuidado"
+          ],
+          "larguras": [
+            "24%",
+            "38%",
+            "38%"
+          ],
+          "px": 10.4,
+          "linhas": [
+            [
+              "Cisplatina",
+              "Náusea e vômito (**alto potencial emetogênico**), nefro e ototoxicidade",
+              "Antiemético profilático e hidratação"
+            ],
+            [
+              "Doxorrubicina",
+              "**Cardiotoxicidade**; vesicante; urina avermelhada",
+              "Avaliar função cardíaca"
+            ],
+            [
+              "Ciclofosfamida",
+              "**Cistite hemorrágica**",
+              "Hidratação e mesna"
+            ],
+            [
+              "Vincristina",
+              "**Neuropatia periférica**; vesicante",
+              "Observar formigamento e constipação"
+            ]
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "titulo": "Emergências oncológicas",
+          "colunas": 2,
+          "tc": 13,
+          "px": 10.6,
+          "itens": [
+            {
+              "titulo": "Neutropenia febril",
+              "texto": "Febre com neutrófilos muito baixos (< 500/mm³). Antibiótico **rápido**.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Hipercalcemia maligna",
+              "texto": "Cálcio **alto**: desidratação, náusea, constipação, confusão. Hidratação e bisfosfonato."
+            },
+            {
+              "titulo": "Síndrome de lise tumoral",
+              "texto": "Morte rápida de células: ácido úrico, potássio e fósforo altos e cálcio baixo."
+            },
+            {
+              "titulo": "Compressão medular",
+              "texto": "Dor nas costas, fraqueza nas pernas, alteração urinária. Urgente.",
+              "cor": "navy"
+            }
+          ]
+        }
+      ],
+      "gap": 8
+    },
+    {
+      "fase": "06",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 5 · Efeitos e emergências",
+      "titulo": "Bora jogar",
+      "progresso": 84,
+      "rodape": "Missão 5",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Múltipla escolha",
+          "xp": 30
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 33,
+          "px": 12.2,
+          "questoes": [
+            {
+              "enunciado": "A redução dos leucócitos (leucopenia) aumenta a suscetibilidade do paciente a:",
+              "opcoes": [
+                "Sangramentos",
+                "Infecções",
+                "Hipertensão",
+                "Edema"
+              ]
+            },
+            {
+              "enunciado": "Paciente em quimioterapia com plaquetas de 18.000/mm³. Qual orientação está correta?",
+              "opcoes": [
+                "Pode receber injeções IM normalmente",
+                "Usar escova macia, evitar IM e observar sangramentos",
+                "Praticar atividades de impacto",
+                "Tomar AAS para a dor"
+              ],
+              "colunas": 1
+            },
+            {
+              "enunciado": "A cisplatina tem potencial emetogênico:",
+              "opcoes": [
+                "Mínimo",
+                "Baixo",
+                "Moderado",
+                "Alto"
+              ]
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "missao",
+          "rotulo": "Missão bônus",
+          "titulo": "Verdadeiro ou falso",
+          "xp": 40
+        },
+        {
+          "tipo": "vf",
+          "inicio": 36,
+          "itens": [
+            "A trombocitopenia eleva o risco de sangramentos.",
+            "Na hipercalcemia maligna, o cálcio sérico está diminuído.",
+            "A neutropenia febril é uma emergência oncológica.",
+            "O nadir costuma ocorrer entre 7 e 14 dias após a quimioterapia."
+          ],
+          "gap": 5
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 40,
+          "banco": [
+            "doxorrubicina",
+            "vincristina",
+            "hemorrágica",
+            "renal"
+          ],
+          "itens": [
+            "Quimioterápico associado à cardiotoxicidade: ____.",
+            "A ciclofosfamida pode causar cistite ____, prevenida com hidratação e mesna."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "07",
+      "rotulo": "Fase 7",
+      "titulo": "Cuidados paliativos",
+      "progresso": 92,
+      "xp": 60,
+      "rodape": "Paliativos",
+      "blocos": [
+        {
+          "tipo": "destaque",
+          "rotulo": "O que é (OMS)",
+          "texto": [
+            "Abordagem que melhora a **qualidade de vida** de pacientes e familiares diante de uma doença que ameaça a vida, por meio da **prevenção e do alívio do sofrimento**: identificação precoce, avaliação e tratamento da dor e de outros problemas físicos, psicossociais e espirituais."
+          ]
+        },
+        {
+          "tipo": "lista",
+          "titulo": "Princípios",
+          "px": 12.2,
+          "gap": 5,
+          "itens": [
+            "Afirmar a vida e considerar a morte um **processo natural**: não acelerar nem adiar a morte.",
+            "Começar **cedo**, junto com o tratamento da doença, e não só no fim da vida.",
+            "Cuidar também da **família**, inclusive no luto.",
+            "Trabalho em **equipe multiprofissional** e comunicação clara (inclusive sobre as vontades do paciente)."
+          ]
+        },
+        {
+          "tipo": "piramide",
+          "titulo": "Escada analgésica da OMS",
+          "degraus": [
+            {
+              "rotulo": "3 · Opioide forte"
+            },
+            {
+              "rotulo": "2 · Opioide fraco"
+            },
+            {
+              "rotulo": "1 · Não opioide"
+            }
+          ],
+          "texto": [
+            "**Degrau 1**: dor leve, analgésico não opioide (paracetamol, dipirona, anti-inflamatório) ± adjuvante.",
+            "**Degrau 2**: dor moderada, opioide fraco (codeína, tramadol) + não opioide.",
+            "**Degrau 3**: dor intensa, opioide forte (morfina, entre outros) + não opioide."
+          ]
+        },
+        {
+          "tipo": "armadilha",
+          "titulo": "Paliativo não é \"não ter mais nada a fazer\"",
+          "texto": "Sempre há o que fazer: controlar dor, falta de ar, náusea e **constipação** (quem usa opioide precisa de laxante preventivo), além de acolher a família."
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "07",
+      "selo": "MISSÃO",
+      "rotulo": "Missão 6 · Cuidados paliativos",
+      "titulo": "Bora jogar",
+      "progresso": 96,
+      "rodape": "Missão 6",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "titulo": "Múltipla escolha",
+          "xp": 20
+        },
+        {
+          "tipo": "quiz",
+          "inicio": 42,
+          "px": 12.2,
+          "questoes": [
+            {
+              "enunciado": "Os cuidados paliativos devem começar:",
+              "opcoes": [
+                "Só quando não há mais tratamento",
+                "Nas últimas 48 horas de vida",
+                "Desde o diagnóstico de doença que ameaça a vida, junto com o tratamento",
+                "Só em pacientes oncológicos"
+              ],
+              "colunas": 1
+            },
+            {
+              "enunciado": "O degrau 2 da escada analgésica da OMS corresponde a:",
+              "opcoes": [
+                "Só analgésico não opioide",
+                "Opioide fraco ± não opioide",
+                "Opioide forte",
+                "Bloqueio anestésico"
+              ]
+            }
+          ],
+          "gap": 8
+        },
+        {
+          "tipo": "missao",
+          "rotulo": "Missão bônus",
+          "titulo": "Verdadeiro ou falso",
+          "xp": 30
+        },
+        {
+          "tipo": "vf",
+          "inicio": 44,
+          "itens": [
+            "Os cuidados paliativos aceleram a morte.",
+            "A família também é foco do cuidado, inclusive no luto.",
+            "Paciente em uso de opioide deve receber prevenção de constipação."
+          ],
+          "gap": 5
+        },
+        {
+          "tipo": "lacuna",
+          "inicio": 47,
+          "banco": [
+            "qualidade",
+            "duração"
+          ],
+          "itens": [
+            "O cuidado paliativo busca melhorar a ____ de vida do paciente e da família."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "fase": "08",
+      "selo": "FINAL",
+      "rotulo": "Fase final",
+      "titulo": "O chefão",
+      "progresso": 100,
+      "xp": 50,
+      "rodape": "Chefão",
+      "blocos": [
+        {
+          "tipo": "chefao",
+          "titulo": "O caso da Dona Rosa",
+          "xp": 50,
+          "texto": [
+            "Dona Rosa, 52 anos, faz mamografia de rastreamento: **BI-RADS® 5**. A biópsia confirma **carcinoma ductal invasivo**. Ela passa por mastectomia com **esvaziamento axilar** à direita e inicia quimioterapia **depois da cirurgia** com doxorrubicina e ciclofosfamida.",
+            "No **10º dia** após o primeiro ciclo, chega ao pronto atendimento com febre de **38,5 °C**. O hemograma mostra **neutrófilos de 400/mm³**."
+          ],
+          "perguntas": [
+            "Qual era a conduta indicada pelo BI-RADS® 5 e por quê?",
+            "Como se classifica essa quimioterapia quanto à finalidade? Justifique.",
+            "Que cuidado a equipe deve ter com o braço direito de Dona Rosa?",
+            "O que está acontecendo no 10º dia e por que é uma emergência?",
+            "Cite dois cuidados específicos na administração da doxorrubicina."
+          ]
+        }
+      ],
+      "gap": 13
+    },
+    {
+      "escura": true,
+      "rodape": "Gabarito",
+      "blocos": [
+        {
+          "tipo": "missao",
+          "rotulo": "Confira",
+          "titulo": "Gabarito e placar de XP",
+          "texto": "Some 10 XP por acerto (questões 1 a 47) e até 50 XP no chefão."
+        },
+        {
+          "tipo": "tabela",
+          "cab": [
+            "Missão",
+            "Respostas"
+          ],
+          "larguras": [
+            "22%",
+            "78%"
+          ],
+          "px": 11.4,
+          "linhas": [
+            [
+              "1 · Diagnóstico",
+              "1-B · 2-C · 3-B · 4-F · 5-V · 6-V · 7-F (0 é inconclusivo) · 8: 4 · 9: maligna"
+            ],
+            [
+              "2 · Cirurgias",
+              "10: 4, 6, 1, 2, 5, 3 (de cima para baixo) · 11-C · 12-C · 13: citorredutora · 14: estadiamento · 15-V · 16-F"
+            ],
+            [
+              "3 · Estadiamento",
+              "17-B · 18-B · 19-F (pode ser tumor flare) · 20-V · 21-F · 22: T · 23: ovário"
+            ],
+            [
+              "4 · Quimio e segurança",
+              "24-B · 25-A · 26-C · 27-F (NR 32 afasta) · 28-V · 29-V · 30-F · 31: vesicante · 32: 48"
+            ],
+            [
+              "5 · Efeitos",
+              "33-B · 34-B · 35-D · 36-V · 37-F (o cálcio está alto) · 38-V · 39-V · 40: doxorrubicina · 41: hemorrágica"
+            ],
+            [
+              "6 · Paliativos",
+              "42-C · 43-B · 44-F · 45-V · 46-V · 47: qualidade"
+            ]
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "cor": "vermelho",
+          "rotulo": "Chefão · respostas esperadas",
+          "px": 11.8,
+          "texto": [
+            "**a)** Biópsia: BI-RADS® 5 tem probabilidade de malignidade de 95% ou mais, e só o anatomopatológico confirma.",
+            "**b)** Adjuvante: feita depois da cirurgia, para eliminar células residuais e reduzir recidiva e metástases.",
+            "**c)** Evitar punções e aferição de pressão no braço direito e estimular exercícios: risco de linfedema após o esvaziamento axilar.",
+            "**d)** Neutropenia febril no nadir: sem defesa contra infecção, pode evoluir rápido para sepse. Exige avaliação e antibiótico imediatos.",
+            "**e)** É vesicante e cardiotóxica: acesso venoso pérvio com refluxo testado, observar o local (risco de extravasamento) e avaliar a função cardíaca. Avisar que a urina pode ficar avermelhada."
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "Fontes",
+          "px": 11,
+          "texto": [
+            "Fontes: INCA (ABC do câncer e Ações de enfermagem para o controle do câncer), ACR BI-RADS® Atlas, 5ª ed., OMS (cuidados paliativos e escada analgésica), RDC Anvisa 220/2004 e 222/2018 e NR 32. Material de estudo: não substitui protocolos da instituição."
+          ]
+        }
+      ],
+      "gap": 13
+    }
+  ]
+}
