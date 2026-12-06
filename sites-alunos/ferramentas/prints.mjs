@@ -59,7 +59,7 @@ for (const pg of paginas) {
     // rola até o fim para disparar lazy-load e animações de entrada, depois volta ao topo
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
-      window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 400));
+      window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 2500));
     });
     await page.screenshot({ path: path.join(saida, `${nome}-${largura}.png`), fullPage: true });
     // dobra (primeira tela): o que o visitante vê em 5 segundos
