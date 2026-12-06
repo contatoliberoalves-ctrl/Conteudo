@@ -1,6 +1,6 @@
 # Desafio Ética Gabaritada · OAB 48
 
-Nova plataforma do desafio (@eticagabaritadanaoba), em página única: fundo branco, tons vinho e rosa da identidade antiga, Plus Jakarta Sans.
+Nova plataforma do desafio (@eticagabaritadanaoba), em página única: fundo branco, tons vinho e rosa da identidade antiga, Sora + Inter, com animações (esfera do dia, trilha sinuosa, cartões que viram, modo foco com cronômetro).
 
 - Publicada em: https://claude.ai/artifact/Cqx6dzFdZLqqog84DziQMy (arquivos `index.html` + `data.json`).
 - Telas: Entrada, Hoje (missões do dia, anel de progresso e trilha), Cronograma, Desafio de leitura (com relatório de incidência), Questões, Dicas rápidas, Mapa mental do dia, Aula bônus, Desempenho (XP, níveis, acertos por assunto, conquistas) e Conteúdo.
