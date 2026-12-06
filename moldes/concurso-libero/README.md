@@ -24,6 +24,10 @@ Para chamar atenção no feed, a capa aceita `visual` (mantém o logo no topo e 
 - `contagem`: folhinha de calendário com os dias que faltam (`dias`, `diasRotulo`, `data`) e título embaixo.
 - `pilha`: título e até 4 normas novas como folhas espalhadas com a faixa "NOVIDADE" (`folhas: [{sigla, nome}]`) e selo amarelo redondo (`selo`: linhas; `seloY`, `seloR`). Ex.: "Novidades que podem cair no ENAC".
 - `curva`: título e o gráfico da curva do esquecimento com as revisões (`rotulos`: 3 marcas do eixo).
+- `mapas`: título e três folhas de mapa mental em leque (`folhas`: 3 nomes de matéria) com o selo amarelo (`selo`, `seloY`, `seloR`, `seloPx`). Ex.: "Mapas mentais do TJ SP".
+
+## Mapa mental de uma página (slide `tipo: "mapa"`)
+Série de mapas mentais explicados (estilo "mapas da aprovação", autoral), um assunto por página: fundo papel com grade, `kicker` ("Mapa 03 · Bloco II"), `titulo` (com `[[caixa]]`; `ts`), `numero` vazado à direita, nó central (`centro`: linhas, `cs` = px; `centroSub`), até 6 `ramos` `{t, tag, d, cor}` em duas colunas ligados ao centro por curvas (cabeçalho colorido com a incidência ou o artigo em `tag`, explicação curta em `d`, até ~25 palavras), `pegadinha` numa barra escura embaixo (`pegadinhaRot` troca o rótulo) e `fonte` pequena à direita do @. Cada ramo tem que estar na lei ou no edital; percentuais com a fonte. Ex.: `tjsp-mapas-mentais`.
 
 ## Tela única de material grátis (`tipo: "post"`, `visual: "pdf"`)
 Fundo petróleo com grade, manchete (`manchete`, `ts`, `selo`, `sub`), capa do PDF desenhada à direita (`pdf: {titulo[], sub, itens[]}`, `pdfY`) com o selo "PDF grátis" e a caixa de comentário com a palavra (`comenta`, `comentaTexto`, padrão "e receba o PDF").

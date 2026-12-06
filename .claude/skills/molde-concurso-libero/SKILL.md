@@ -15,3 +15,5 @@ Pasta `moldes/concurso-libero/`. Leia o `README.md` (tipos de slide e campos).
 
 Fundos sempre em cores fixas (verde, petróleo, branco/papel) ou degradê leve entre dois verdes; o usuário achou o degradê com brilhos "cara de IA" nos posts.
 Capa: só o título pedido, centralizado, e um alerta de prazo (`alerta`) quando houver urgência; sem chips, selos, números, contador de página ou "arrasta". Miolo sem kicker e sem termos genéricos ("anota na agenda", "salva esse post"); títulos diretos.
+
+Mapas mentais explicados ("no estilo Mapas da Aprovação, autoral"): capa `visual: "mapas"` e um slide `tipo: "mapa"` por matéria (nó central, até 6 ramos com incidência ou artigo, pegadinha e fonte). Ramos curtos (~25 palavras), só com o que está na lei, no edital ou num levantamento citado. Modelo: `tjsp-mapas-mentais`.

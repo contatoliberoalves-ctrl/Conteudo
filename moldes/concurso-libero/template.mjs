@@ -134,6 +134,25 @@ const CAPAS = {
       ${s.selo ? `<div style="position:absolute;right:${s.seloR ?? -50}px;top:${s.seloY ?? 430}px;width:230px;height:230px;border-radius:50%;background:#FFB511;border:8px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;${T};font-size:52px;line-height:.92;color:${COR.tinta};z-index:3">${lista(s.selo).map(esc).join('<br>')}</div>` : ''}
     </div>`;
   },
+  // Mapas: título e três folhas de mapa mental em leque (cabeçalho com a matéria e um mapinha desenhado),
+  // com o selo amarelo (`selo`, linhas). Campos: titulo, ts, folhas [nomes] (3), selo.
+  mapas: (s, t) => {
+    const cores = ['#0BA457', COR.petroleo, '#FFB511'];
+    const mini = c => `<svg viewBox="0 0 300 300" width="100%" style="display:block"><g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round">
+      <path d="M150 150 C110 150 100 60 60 60"/><path d="M150 150 C110 150 100 150 60 150"/><path d="M150 150 C110 150 100 240 60 240"/>
+      <path d="M150 150 C190 150 200 60 240 60"/><path d="M150 150 C190 150 200 150 240 150"/><path d="M150 150 C190 150 200 240 240 240"/></g>
+      ${[[10, 40], [10, 130], [10, 220], [240, 40], [240, 130], [240, 220]].map(([x, y], k) => `<rect x="${x}" y="${y}" width="56" height="40" rx="8" fill="#fff" stroke="${k % 2 ? COR.petroleo : '#0BA457'}" stroke-width="4"/><rect x="${x}" y="${y}" width="56" height="12" rx="4" fill="${k % 2 ? COR.petroleo : '#0BA457'}"/>`).join('')}
+      <circle cx="150" cy="150" r="46" fill="${c}"/><rect x="122" y="140" width="56" height="8" rx="4" fill="#fff"/><rect x="132" y="154" width="36" height="7" rx="3.5" fill="#fff" opacity=".7"/></svg>`;
+    const pos = [[-6, 40, -10], [0, 0, 0], [6, 40, 10]];
+    return `<div style="${T};font-size:${s.ts || 130}px;line-height:1;color:${t.tit}">${linhas(s.titulo, t)}</div>
+    <div style="position:relative;display:flex;justify-content:center;gap:0;margin-top:70px;height:${s.pilhaH || 500}px">
+      ${lista(s.folhas).slice(0, 3).map((f, i) => `<div style="width:330px;margin:0 -24px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(${pos[i][2]}deg) translateY(${pos[i][1]}px);z-index:${i === 1 ? 3 : 1};align-self:flex-start">
+        <div style="background:${cores[i]};${S};font-size:22px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${i === 2 ? COR.tinta : '#fff'};padding:14px 0">${esc(f)}</div>
+        <div style="padding:26px 24px 18px">${mini(cores[i] === '#FFB511' ? '#E09A00' : cores[i])}</div>
+        ${[0, 1].map(k => `<div style="height:9px;border-radius:5px;background:#E3ECE9;margin:0 30px 14px;width:${[70, 50][k]}%"></div>`).join('')}</div>`).join('')}
+      ${s.selo ? `<div style="position:absolute;right:${s.seloR ?? -30}px;top:${s.seloY ?? -40}px;width:220px;height:220px;border-radius:50%;background:#FFB511;border:8px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;${T};font-size:${s.seloPx || 40}px;line-height:.92;color:${COR.tinta};z-index:5">${lista(s.selo).map(esc).join('<br>')}</div>` : ''}
+    </div>`;
+  },
   curva: (s, t) => {
     const c = t.escuro ? '#fff' : COR.tinta, a = t.escuro ? '#FFB511' : '#0BA457';
     return `<div style="${T};font-size:${s.ts || 120}px;line-height:1.02;color:${t.tit}">${linhas(s.titulo, t)}</div>
@@ -189,6 +208,40 @@ function conteudo(s, estilo, i) {
     <div style="position:absolute;left:60px;right:60px;top:90px;bottom:120px;background:#fff;border-radius:30px;z-index:4;box-shadow:0 30px 70px rgba(0,0,0,.35)">
       ${s.aba ? `<div style="position:absolute;left:40px;top:-22px;${S};font-size:18px;font-weight:800;letter-spacing:.18em;color:#fff;background:#0BA457;padding:9px 18px;border-radius:10px">${esc(s.aba)}</div>` : ''}
       <div class="caixa" style="position:absolute;left:46px;right:46px;top:50px;bottom:46px;display:flex;align-items:center"><div class="enc" style="width:100%">${CONTEUDO[s.tipo](s, t)}</div></div></div>${rodape(TEMA.escuro)}`);
+}
+
+// Mapa mental de uma página: título da matéria no topo, nó central (`centro`, `centroSub`) e até 6 ramos em
+// duas colunas, cada um num cartão com cabeçalho colorido (`t`, `tag` = incidência ou artigo) e explicação (`d`),
+// ligados ao centro por curvas; `pegadinha` numa barra embaixo e `fonte` no rodapé.
+const RAMO_COR = ['#0BA457', COR.petroleo, '#FFB511', '#078A4A', '#0E5C52', '#E09A00'];
+function mapa(s) {
+  const t = TEMA.claro, rs = lista(s.ramos), meio = Math.ceil(rs.length / 2);
+  const card = (r, k) => { const c = r.cor || RAMO_COR[k % RAMO_COR.length], claro = ['#FFB511', '#E09A00'].includes(c);
+    return `<div class="ramo" data-cor="${c}" style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(4,49,44,.13);border:2px solid ${c}">
+      <div style="display:flex;align-items:center;gap:10px;background:${c};padding:11px 16px">
+        <span style="${S};font-size:21px;font-weight:800;line-height:1.15;color:${claro ? COR.tinta : '#fff'}">${esc(r.t)}</span>
+        ${r.tag ? `<span style="margin-left:auto;flex:none;${S};font-size:17px;font-weight:800;background:${claro ? COR.tinta : '#fff'};color:${claro ? '#fff' : c};border-radius:8px;padding:3px 9px">${esc(r.tag)}</span>` : ''}</div>
+      <div style="${I};font-size:21px;line-height:1.36;color:#1E3A35;padding:12px 16px 14px">${rico(r.d, t)}</div></div>`; };
+  const col = (xs, k0) => `<div style="display:flex;flex-direction:column;justify-content:center;gap:24px">${xs.map((r, k) => card(r, k0 + k)).join('')}</div>`;
+  const grade = `linear-gradient(rgba(11,164,87,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,164,87,.07) 1px,transparent 1px)`;
+  return secao(COR.papel, `${textura(false)}<div style="position:absolute;inset:0;background-image:${grade};background-size:45px 45px"></div>
+    <div style="position:absolute;left:${M - 30}px;right:${M - 30}px;top:66px;z-index:5;display:flex;align-items:flex-end;gap:20px">
+      <div><div style="${S};font-size:21px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#078A4A">${esc(s.kicker || '')}</div>
+      <div style="${T};font-size:${s.ts || 84}px;line-height:1;color:${COR.tinta};margin-top:10px">${linhas(s.titulo, t)}</div></div>
+      ${s.numero ? `<div style="margin-left:auto;${T};font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:3px #0BA457">${esc(s.numero)}</div>` : ''}</div>
+    <div class="caixa mapa-area" style="position:absolute;left:${M - 40}px;right:${M - 40}px;top:${s.topo || 270}px;bottom:${s.pegadinha ? 270 : 150}px;display:flex;align-items:center;z-index:5">
+      <div class="enc mapa" style="width:100%;display:grid;grid-template-columns:1fr 210px 1fr;gap:30px;align-items:center">
+        ${col(rs.slice(0, meio), 0)}
+        <div class="no" style="width:210px;height:210px;border-radius:50%;background:${COR.tinta};border:8px solid #0BA457;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px rgba(4,49,44,.3);position:relative;z-index:2">
+          <div style="${T};font-size:${s.cs || 40}px;line-height:.95;color:#fff">${lista(s.centro).map(esc).join('<br>')}</div>
+          ${s.centroSub ? `<div style="${S};font-size:16px;font-weight:700;line-height:1.2;color:${COR.menta};margin-top:8px;padding:0 18px">${esc(s.centroSub)}</div>` : ''}</div>
+        ${col(rs.slice(meio), meio)}
+      </div></div>
+    ${s.pegadinha ? `<div style="position:absolute;left:${M - 40}px;right:${M - 40}px;bottom:128px;height:118px;display:flex;align-items:center;gap:22px;background:${COR.tinta};border-radius:20px;padding:0 30px;z-index:5">
+      <div style="flex:none;${S};font-size:19px;font-weight:800;letter-spacing:.16em;color:${COR.tinta};background:#FFB511;border-radius:10px;padding:8px 14px">${esc(s.pegadinhaRot || 'PEGADINHA')}</div>
+      <div style="${I};font-size:23px;line-height:1.35;color:#fff">${rico(s.pegadinha, { ...t, forte: '#FFD466' })}</div></div>` : ''}
+    ${rodape(t)}
+    ${s.fonte ? `<div style="position:absolute;right:${M - 40}px;bottom:58px;max-width:620px;text-align:right;${I};font-size:16px;line-height:1.35;color:${COR.cinza};z-index:15">${esc(s.fonte)}</div>` : ''}`);
 }
 
 // Tela única de material grátis: manchete, capa do PDF desenhada (papel com faixa verde, título e selo
@@ -285,8 +338,8 @@ export function renderCarrossel(p) {
   else if (p.tipo === 'grupo') secoes = [grupo(p)];
   else {
     const total = p.slides.length;
-    secoes = p.slides.map((s, i) => s.tipo === 'capa' ? capa(s, p.estilo) : s.tipo === 'cta' ? cta(s) : conteudo(s, p.estilo, i));
-    p.slides.forEach((s, i) => { if (!['capa', 'cta'].includes(s.tipo) && !CONTEUDO[s.tipo]) avisos.push(`slide ${i + 1}: tipo desconhecido ${s.tipo}`); });
+    secoes = p.slides.map((s, i) => s.tipo === 'capa' ? capa(s, p.estilo) : s.tipo === 'cta' ? cta(s) : s.tipo === 'mapa' ? mapa(s) : conteudo(s, p.estilo, i));
+    p.slides.forEach((s, i) => { if (!['capa', 'cta', 'mapa'].includes(s.tipo) && !CONTEUDO[s.tipo]) avisos.push(`slide ${i + 1}: tipo desconhecido ${s.tipo}`); });
   }
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;${I};-webkit-font-smoothing:antialiased}section{position:relative;width:${W}px;height:${H}px;overflow:hidden}p{margin:0}</style></head>
@@ -296,6 +349,11 @@ document.querySelectorAll('.caixa').forEach(c=>{const e=c.firstElementChild,W=c.
   // procura o maior zoom (até 1,3x) em que o conteúdo, com a largura da caixa, ocupa no máximo 92% da altura
   let lo=.7,hi=1.3;const cabe=z=>{e.style.zoom=z;e.style.width=(W/z)+'px';return e.getBoundingClientRect().height<=A*.92;};
   if(cabe(hi)){return;} for(let k=0;k<14;k++){const m=(lo+hi)/2;if(cabe(m))lo=m;else hi=m;} cabe(lo);});
+document.querySelectorAll('.mapa').forEach(m=>{const a=m.closest('.caixa'),A=a.getBoundingClientRect(),n=m.querySelector('.no').getBoundingClientRect();
+  const cx=n.left+n.width/2-A.left,cy=n.top+n.height/2-A.top,r=n.width/2;let d='';
+  m.querySelectorAll('.ramo').forEach(c=>{const b=c.getBoundingClientRect(),esq=b.right<n.left,x=(esq?b.right:b.left)-A.left,y=b.top+b.height/2-A.top,x0=cx+(esq?-r:r),mx=(x0+x)/2,cor=c.dataset.cor;
+    d+='<path d="M'+x0+' '+cy+' C'+mx+' '+cy+' '+mx+' '+y+' '+x+' '+y+'" fill="none" stroke="'+cor+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="8" fill="'+cor+'"/>';});
+  a.insertAdjacentHTML('beforeend','<svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1">'+d+'</svg>');});
 const caixas=[...document.querySelectorAll('.caixa')].flatMap(c=>{const e=c.firstElementChild;return e.getBoundingClientRect().height>c.clientHeight+2?['conteúdo não cabe: '+(c.closest('section').querySelector('div').textContent||'').slice(0,30)]:[]});
 window.__avisos=caixas.concat([...document.querySelectorAll('section')].flatMap((s,i)=>{const r=s.getBoundingClientRect();return [...s.querySelectorAll('div,p,span')].some(e=>{const b=e.getBoundingClientRect();return b.width&&(b.bottom>r.bottom-40||b.right>r.right+1)&&getComputedStyle(e).position!=='absolute'})?['slide '+(i+1)+': conteúdo passa da página']:[]}));window.__pronto=true});</script></body></html>`;
   return { html, avisos, n: secoes.length };
