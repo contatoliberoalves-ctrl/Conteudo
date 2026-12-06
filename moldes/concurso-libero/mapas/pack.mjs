@@ -16,7 +16,7 @@ const INK = '#04312C', VERDE = '#0BA457';
 const url = (p) => pathToFileURL(p).href;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const limpa = (s) => String(s ?? '').replace(/\*\*|!!|==|__|~~/g, '').replace(/\n/g, ' ');
-const ic = (n, s, st = '') => `<img src="${url(resolve(AQUI, 'ic', n + '.png'))}" style="width:${s}px;height:${s}px;object-fit:contain;filter:drop-shadow(1.6px 0 0 ${INK}) drop-shadow(-1.6px 0 0 ${INK}) drop-shadow(0 1.6px 0 ${INK}) drop-shadow(0 -1.6px 0 ${INK});${st}">`;
+const ic = (n, s, st = '') => `<img src="${url(resolve(AQUI, 'ic-contorno', n + '.png'))}" style="width:${s}px;height:${s}px;object-fit:contain;${st}">`;
 const bon = (n, st) => existsSync(resolve(AQUI, 'bonecos')) ? (() => { const f = readdirSync(resolve(AQUI, 'bonecos')).find((x) => x.replace(/^\d+_|\.png$/g, '') === n); return f ? `<img src="${url(resolve(AQUI, 'bonecos', f))}" style="${st}">` : ''; })() : '';
 const CORES = ['#0BA457', '#1F6AD6', '#009A8C', '#7446CF', '#E5484D', '#E07B00'];
 
@@ -119,7 +119,7 @@ from PIL import Image
 src,dst=sys.argv[1],sys.argv[2]; os.makedirs(dst,exist_ok=True)
 for f in os.listdir(src):
   if f.endswith('.png'):
-    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((1100,1100)); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=84)
+    im=Image.open(os.path.join(src,f)).convert('RGB'); im.thumbnail((640,640)); im.save(os.path.join(dst,f[:-4]+'.jpg'),quality=80)
 `, resolve(SAIDA, 'png'), resolve(SAIDA, 'mini')]); mkdirSync(resolve(SAIDA, '_html'), { recursive: true });
 await pdf(`<div class="pg">${capa()}</div>`, 'pack/00-capa.pdf', false, resolve(SAIDA, 'pack', 'capa.png'));
 for (const [i, m] of mats.entries()) await pdf(`<div class="pg">${divisoria(m, i)}</div>`, `pack/div-${m.pasta}.pdf`, false, i === 0 ? resolve(SAIDA, 'pack', 'divisoria-exemplo.png') : undefined);

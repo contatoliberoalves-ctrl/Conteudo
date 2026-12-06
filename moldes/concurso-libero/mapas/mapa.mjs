@@ -20,7 +20,9 @@ const BONECOS = Object.fromEntries(existsSync(resolve(AQUI, 'bonecos')) ? readdi
 const avisos = [];
 const ic = (n, s = 64, st = '') => {
   if (!ICONES.has(n)) { avisos.push(`ícone inexistente: ${n}`); n = 'estrela'; }
-  return `<img src="${url(resolve(AQUI, 'ic', n + '.png'))}" style="width:${s}px;height:${s}px;object-fit:contain;filter:drop-shadow(1.6px 0 0 ${INK}) drop-shadow(-1.6px 0 0 ${INK}) drop-shadow(0 1.6px 0 ${INK}) drop-shadow(0 -1.6px 0 ${INK}) drop-shadow(2px 3px 0 rgba(0,0,0,.12));${st}">`;
+  // contorno já desenhado no arquivo (ic-contorno/): sem filtro, o PDF reaproveita a mesma imagem em todas as páginas
+  const k = s * 1.075;
+  return `<img src="${url(resolve(AQUI, 'ic-contorno', n + '.png'))}" style="width:${k}px;height:${k}px;margin:${(s - k) / 2}px;object-fit:contain;${st}">`;
 };
 const boneco = (n, st) => (BONECOS[n] ? `<img src="${url(BONECOS[n])}" style="${st}">` : '');
 
