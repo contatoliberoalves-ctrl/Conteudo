@@ -1,6 +1,6 @@
 // Artes da Kiwify do Desafio Ética Gabaritada (OAB 48): banner do checkout (1200×360), capa da aula extra (300×250)
 // e capa principal (300×250), na identidade do app (vinho, rosa, branco; Big Shoulders + Schibsted Grotesk).
-// Saída: saida/kiwify/<nome>.png (tamanho exato) e <nome>@2x.png. A foto do autor fica em fotos/ (fora do git).
+// Saída: saida/kiwify/<nome>-<largura>x<altura>.png em alta resolução (4x nas capas, 3x no banner). A foto do autor fica em fotos/ (fora do git).
 // Uso (nuvem): CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node avulsos/kiwify/render.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -50,12 +50,16 @@ for (const [nome, [w, h, corpo]] of Object.entries(ARTES)) {
 <style>*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}</style></head><body>
 <div id="arte" style="position:relative;width:${w}px;height:${h}px;overflow:hidden">${corpo}${textura(.3)}</div></body></html>`;
   const f = path.join(build, `kiwify-${nome}.html`); fs.writeFileSync(f, html);
-  for (const k of [1, 2]) {
+  // Alta resolução (mesma proporção): capas 300×250 saem em 1200×1000 e o banner em 3600×1080, para não pixelar
+  // quando a plataforma amplia a imagem.
+  const k = w <= 400 ? 4 : 3;
+  for (const v of fs.readdirSync(out).filter(a => a.startsWith(nome))) fs.rmSync(path.join(out, v));
+  {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: k });
     await page.goto('file://' + f); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400);
-    await page.locator('#arte').screenshot({ path: path.join(out, `${nome}${k > 1 ? '@2x' : ''}.png`) });
+    await page.locator('#arte').screenshot({ path: path.join(out, `${nome}-${w * k}x${h * k}.png`) });
     await page.close();
   }
-  console.log('✓', nome, `${w}×${h}`);
+  console.log('✓', nome, `${w * k}×${h * k}`);
 }
 await browser.close();
