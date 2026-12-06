@@ -195,6 +195,7 @@ export async function renderizar(pack, filtro, opts = {}) {
       await p.goto(url(f), { waitUntil: 'networkidle' });
       await p.evaluate(() => document.fonts.ready);
       const prob = await p.evaluate(ajustar);
+      writeFileSync(resolve(SAIDA, '_html', id + '.fit.html'), await p.evaluate(() => document.body.innerHTML));
       if (opts.png !== false) await p.screenshot({ path: resolve(SAIDA, 'png', id + '.png') });
       await p.pdf({ path: resolve(SAIDA, 'pdf', id + '.pdf'), width: '297mm', height: '210mm', printBackground: true, scale: (297 / 25.4 * 96) / W });
       const tudo = [...avisos, ...prob];
