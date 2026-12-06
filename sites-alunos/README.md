@@ -122,3 +122,4 @@ Faça:
 
 ## Lições
 (A cada site entregue, uma linha: o que foi corrigido à mão e vira regra.)
+- 06/12/2026 (Elcimária): a 1ª rodada saiu "blog antigo": estática, sem foto, sem movimento. **Padrão mínimo agora:** site vivo (GSAP + ScrollTrigger + Lenis pelo jsDelivr), tipografia de display enorme, uma seção que se fixa na tela, textos que se revelam na rolagem, hover com resposta, fotografia em toda dobra (fotos livres do Unsplash via picsum.photos/id/N quando o aluno não mandou; nunca rosto de outra pessoa no lugar do aluno). Mostrar com vídeo (`ferramentas/video.mjs`) e prévia publicada, não só print.
