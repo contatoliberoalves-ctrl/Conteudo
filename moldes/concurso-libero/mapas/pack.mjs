@@ -124,17 +124,18 @@ for f in os.listdir(src):
 await pdf(`<div class="pg">${capa()}</div>`, 'pack/00-capa.pdf', false, resolve(SAIDA, 'pack', 'capa.png'));
 for (const [i, m] of mats.entries()) await pdf(`<div class="pg">${divisoria(m, i)}</div>`, `pack/div-${m.pasta}.pdf`, false, i === 0 ? resolve(SAIDA, 'pack', 'divisoria-exemplo.png') : undefined);
 await pdf(ementaCapa() + ementaPaginas().join(''), 'Ementa.pdf', true, resolve(SAIDA, 'pack', 'ementa-capa.png'));
-// cópia para o Drive: o conector aceita ~7,4 MB por arquivo; acima disso, divide em duas partes
+// cópia para o Drive: o conector aceita ~7,4 MB por arquivo; acima disso, divide em partes (com folga, já que as partes não saem do mesmo tamanho)
 const LIMITE = 7.3e6;
+const nPartes = (tam) => Math.ceil(tam / (LIMITE * 0.85));
+const fatias = (arr, n) => { const t = Math.ceil(arr.length / n); return Array.from({ length: n }, (_, k) => arr.slice(k * t, (k + 1) * t)).filter((x) => x.length); };
 const nomeDrive = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s()-]/g, '').trim().replace(/\s+/g, ' ');
 mkdirSync(resolve(SAIDA, 'drive'), { recursive: true });
 {
   const nEm = `00 - Ementa - ${nomeDrive(cfg.nome || 'Mapas')}`;
   if (statSync(resolve(SAIDA, 'Ementa.pdf')).size <= LIMITE) execFileSync('cp', [resolve(SAIDA, 'Ementa.pdf'), resolve(SAIDA, 'drive', nEm + '.pdf')]);
   else {
-    const ep = ementaPaginas(), h = Math.ceil(ep.length / 2);
-    await pdf(ementaCapa() + ep.slice(0, h).join(''), `drive/${nEm} (parte 1).pdf`, true);
-    await pdf(ep.slice(h).join(''), `drive/${nEm} (parte 2).pdf`, true);
+    const fs = fatias(ementaPaginas(), nPartes(statSync(resolve(SAIDA, 'Ementa.pdf')).size));
+    for (const [k, f] of fs.entries()) await pdf((k === 0 ? ementaCapa() : '') + f.join(''), `drive/${nEm} (parte ${k + 1}).pdf`, true);
   }
 }
 await b.close();
@@ -159,9 +160,8 @@ for (const [i, m] of mats.entries()) {
   await doc(pags, resolve(final, arqM + '.pdf'));
   if (statSync(resolve(final, arqM + '.pdf')).size <= LIMITE) execFileSync('cp', [resolve(final, arqM + '.pdf'), resolve(SAIDA, 'drive', arqM + '.pdf')]);
   else {
-    const h = Math.ceil(pags.length / 2);
-    await doc(pags.slice(0, h), resolve(SAIDA, 'drive', `${arqM} (parte 1).pdf`));
-    await doc(pags.slice(h), resolve(SAIDA, 'drive', `${arqM} (parte 2).pdf`));
+    const fs = fatias(pags, nPartes(statSync(resolve(final, arqM + '.pdf')).size));
+    for (const [k, f] of fs.entries()) await doc(f, resolve(SAIDA, 'drive', `${arqM} (parte ${k + 1}).pdf`));
   }
   tudo.push(...pags);
 }
