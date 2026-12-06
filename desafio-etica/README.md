@@ -1,12 +1,49 @@
 # Desafio Ética Gabaritada · OAB 48
 
-Nova plataforma do desafio (@eticagabaritadanaoba), em página única: fundo branco, tons vinho e rosa da identidade antiga, Sora + Inter, com animações (esfera do dia, trilha sinuosa, cartões que viram, modo foco com cronômetro).
+Plataforma do desafio (@eticagabaritadanaoba, Prof. Líbero Filho) em página única (`index.html`). Visual: fundo branco, vinho e rosa, Sora + Inter, símbolo "E" com a bolinha de gabarito.
 
-- Publicada em: https://claude.ai/artifact/Cqx6dzFdZLqqog84DziQMy (arquivos `index.html` + `data.json`).
-- Telas: Entrada, Hoje (missões do dia, anel de progresso e trilha), Cronograma, Desafio de leitura (com relatório de incidência), Questões, Dicas rápidas, Mapa mental do dia, Aula bônus, Desempenho (XP, níveis, acertos por assunto, conquistas) e Conteúdo.
-- Rotas: 14 dias (27/12/2026 a 09/01/2027) e 7 dias (03/01 a 09/01/2027).
-- Progresso salvo no navegador (versão de apresentação). Para produção, ligar ao Supabase da plataforma antiga (`profiles`, `student_progress`, `question_answers`, `reading_progress`, `tip_progress`).
+## Telas
+- **Entrada**: login com e-mail e senha.
+- **Primeiro acesso**: nome e foto, cronograma e guia "Como usar", com o Prof. Líbero recortado. O guia também abre pelo menu.
+- **Hoje**: anéis da meta, missões, dica do Prof. Líbero, artigo mais cobrado, sequência e o aviso do admin.
+- **Cronograma**:
+  - rota de 7 ou 14 dias;
+  - completo ou foco em leitura, questões, dicas ou mapa;
+  - tempo por dia, que define a meta de cada dia;
+  - lista dos dias.
+- **Leitura**: o dia e a incidência geral.
+- **Questões**:
+  - o dia ou a rota inteira;
+  - filtros: não respondidas, erradas, certas, marcadas e assunto;
+  - sortear, refazer e atalhos de teclado.
+- **Dicas**: 10 capas diferentes por dia e filtros.
+- **Mapa mental**, **Desempenho** e **Aula bônus**. A Aula bônus só aparece para quem comprou; os outros alunos veem o link de compra.
+- **Administração**, só para admin:
+  - visão geral da turma;
+  - alunos: busca, filtros, ficha do aluno, editar, reenviar acesso, zerar, remover, ações em massa e exportar CSV;
+  - cadastro individual ou em lista;
+  - configurações: aviso, link da aula, checkout, WhatsApp de suporte e endereço.
 
-`data.json` (questões, leituras, dicas e ranking) fica fora do git: o repositório é público. Para recriá-lo a partir do zip da plataforma antiga:
+## Modos
+- **Online** (APK e site): usa o Supabase do projeto `loqepvclohxogkvvnggs`.
+  - Tabelas `etica48_alunos`, `etica48_estado`, `etica48_conteudo` e `etica48_config`, com RLS.
+  - Função `etica48-admin`, cujo código está em `supabase/etica48-admin/index.ts`.
+  - O conteúdo pago fica no banco (`etica48_conteudo`, chave `v1`) e só é entregue a aluno ativo. Ele fica em cache para uso offline.
+  - O progresso sincroniza por aluno.
+- **Demonstração** (Artifact https://claude.ai/artifact/Cqx6dzFdZLqqog84DziQMy): o Artifact não acessa o Supabase. Usa o `data.json` publicado ao lado, guarda o progresso no navegador e mostra dados de exemplo no admin.
 
-    python3 -I extrair_dados.py caminho/para/codigo/index.html
+"Remover" tira o aluno só deste desafio. A conta de login é a mesma das outras plataformas do Líbero, por isso "Reenviar acesso" troca a senha de todas.
+
+## APK (Android)
+`apk/build.sh` gera `apk/build/EticaGabaritada.apk`:
+- é um WebView com `index.html` e as fotos embutidos;
+- abre a escolha de foto e envia links externos (WhatsApp, YouTube) para os apps.
+
+A chave de assinatura (`apk/etica48.keystore`) fica fora do git. Guarde-a: atualizações do app precisam da mesma chave.
+
+## Fora do git (repositório público)
+- `data.json`: questões, leituras, dicas e ranking. Para recriá-lo a partir do zip da plataforma antiga:
+
+      python3 -I extrair_dados.py caminho/para/codigo/index.html
+
+- `fotos/`: recortes do Líbero, que estão no Drive (`libero.png` e `libero-mk-cut.png`).
