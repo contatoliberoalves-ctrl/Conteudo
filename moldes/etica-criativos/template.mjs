@@ -41,7 +41,7 @@ function telaApp(a = {}) {
         <div style="position:relative;width:84px;height:84px;flex:none"><svg width="84" height="84" style="transform:rotate(-90deg)"><circle cx="42" cy="42" r="${r}" fill="none" stroke="${COR.rosaClaro}" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${COR.magenta}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ * v / 100} ${circ}"/></svg>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:${COR.vinho}">${v}%</div></div>
       </div>
-      <div style="display:inline-block;margin-top:14px;background:${COR.rosaClaro};color:${COR.vinho};border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700">Rota 5 dias · 56 questões/dia</div>
+      <div style="display:inline-block;margin-top:14px;background:${COR.rosaClaro};color:${COR.vinho};border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700">${esc(a.rota || 'Rota 5 dias · 56 questões/dia')}</div>
     </div>
     <div style="padding:20px 14px 0;font-size:13px;font-weight:800;letter-spacing:.12em;color:${COR.vinho}">MISSÕES DE HOJE</div>
     ${missoes.map(([ic, rot, tit], i) => `<div style="margin:12px 14px 0;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #F3D9E4;border-left:6px solid ${COR.magenta};border-radius:16px;padding:14px">
@@ -170,6 +170,7 @@ const LAYOUTS = {
   },
 };
 
+export { celular, telaApp, ESCURO, DEGRADE, TITULO, TEXTO, textura };
 export function renderCriativo(c) {
   const story = c.formato === 'story';
   const H = ALTURA[c.formato] || ALTURA.feed;

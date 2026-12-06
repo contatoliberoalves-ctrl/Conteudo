@@ -25,3 +25,6 @@ celular: `{dia, tema, progresso, feitas, missoes: [[emoji, rótulo, título], �
 | `plano` | missões do app | `kicker`, `linhas`, `sub`, `botao` |
 
 Fotos (de pessoas) ficam em `fotos/`, fora do git (repositório público).
+
+## Artes da Kiwify (avulsos/kiwify)
+Banner do checkout (1200×360, celular com a tela do app) e capas 300×250 (aula extra com a foto recortada do autor, `fotos/recorte-0211.png`, fora do git; capa principal do Desafio). Gerar: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node avulsos/kiwify/render.mjs` → `saida/kiwify/<nome>.png` e `<nome>@2x.png`. `telaApp` aceita `rota` (texto da pílula).
