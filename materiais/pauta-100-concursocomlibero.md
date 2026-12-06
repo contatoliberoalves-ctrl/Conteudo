@@ -3,7 +3,9 @@
 Escolha os números (ex.: "quero 1, 4, 12, 30 a 40"). Formato entre colchetes:
 - **[carrossel]** e **[tela única]**: molde Concurso com Líbero (plataforma).
 - **[mapa 3p]** e **[mapa 1p]**: mapa mental explicado, com 3 páginas ou 1 página, como os do TJ SP.
-- **[nativo]**: foto sua de fundo, texto e figurinhas nativas do Insta. Depende das fotos do Drive.
+- **[nativo]**: foto sua de fundo, texto e figurinhas nativas do Insta. Fotos da pasta do Drive "Fotos pra usar nos posts nativos" (só você na foto ou paisagem; ficam fora do git).
+
+Fora por enquanto: Português, Informática, Atualidades, Legislação estadual e Raciocínio lógico.
 
 Regras de produção:
 - Dados de edital (vagas, salário, datas, taxa, banca) são conferidos no edital na hora de fazer, com a fonte citada.
@@ -38,13 +40,13 @@ Regras de produção:
 25. Validade do concurso e nomeação: seus direitos (art. 37, III e IV, da CF; STF, RE 598.099) [carrossel]
 
 ## B. Temas mais cobrados por matéria (26–35)
-26. Português de prova: os 5 temas que mais caem [carrossel]
+26. Direito Penal em concursos: os crimes que mais caem [carrossel]
 27. Direito Constitucional: top 5 nos concursos de tribunal [carrossel]
 28. Direito Administrativo: o que mais cai (Lei 14.133 e improbidade) [carrossel]
-29. Informática: os 3 temas que mais caem [carrossel]
-30. Raciocínio lógico sem desespero: os 4 tipos de questão [carrossel]
-31. Atualidades: como estudar sem ler tudo [carrossel]
-32. Legislação estadual: por que derruba candidato [carrossel]
+29. Direito Processual Penal: o top 5 das bancas [carrossel]
+30. Lei 8.112: os artigos que mais caem [carrossel]
+31. Direitos Humanos em concursos: o que mais cai [carrossel]
+32. Lei Maria da Penha: o que as bancas cobram [carrossel]
 33. Normas internas do TJ SP: o que são e onde estão [carrossel]
 34. Penal para tribunal: crimes contra a administração [carrossel]
 35. Processo Civil para técnico e escrevente: o que cai [carrossel]
@@ -59,43 +61,43 @@ Regras de produção:
 42. Remédios constitucionais [mapa 3p]
 43. Organização dos Poderes [mapa 3p]
 44. Servidores públicos na CF (arts. 37 a 41) [mapa 1p]
-45. Crase e regência [mapa 1p]
-46. Concordância verbal [mapa 1p]
-47. Pontuação: vírgula proibida e obrigatória [mapa 1p]
+45. Controle de constitucionalidade [mapa 3p]
+46. Responsabilidade civil do Estado (art. 37, § 6º) [mapa 1p]
+47. Nacionalidade [mapa 1p]
 48. Crimes contra a administração pública [mapa 3p]
 49. Inquérito policial [mapa 1p]
 50. Juizados Especiais (Cível, Criminal e Fazenda) [mapa 3p]
 51. Prazos processuais no CPC [mapa 1p]
 52. Lei 8.112: provimento e vacância [mapa 1p]
 53. LGPD para concursos [mapa 1p]
-54. Excel e planilhas: o que cai [mapa 1p]
-55. Lógica: proposições e tabela-verdade [mapa 1p]
+54. Prisões: flagrante, preventiva e temporária [mapa 3p]
+55. Lei de Abuso de Autoridade [mapa 1p]
 
 ## D. Neurociência aplicada aos estudos (56–67)
-56. Efeito de teste: por que fazer questão vence reler [carrossel]
-57. Revisão espaçada: o calendário 1-7-30 [carrossel com curva]
-58. Intercalar matérias: por que estudar misturado funciona [carrossel]
-59. Sono e memória: o que acontece quando você dorme [carrossel]
-60. Ilusão de competência: grifar não é aprender [carrossel]
-61. Atenção tem limite: blocos de foco e pausas [carrossel]
-62. Celular na mesa atrapalha mesmo virado para baixo [tela única]
-63. Exercício físico e aprendizagem [carrossel]
-64. Explique em voz alta: o efeito de ensinar [carrossel]
-65. Ansiedade na prova: o que o corpo faz e como baixar [carrossel]
-66. Errar ajuda a lembrar: o efeito do erro corrigido [carrossel]
-67. Dupla codificação: por que mapas mentais funcionam [carrossel]
+56. Você não esquece porque é burro: é o seu cérebro fazendo faxina (e como impedir) [carrossel]
+57. Ler o PDF 3 vezes é o jeito mais lento de aprender (os aprovados fazem isso) [carrossel]
+58. Estudar uma matéria por dia está te atrasando [carrossel]
+59. Virar a noite antes da prova apaga o que você estudou [carrossel]
+60. Grifou o PDF todo? Seu cérebro achou que aprendeu [carrossel]
+61. Por que você trava depois de 40 minutos estudando (e o que fazer) [carrossel]
+62. Seu celular virado para baixo ainda rouba a sua nota [tela única]
+63. 20 minutos de caminhada que valem 1 hora de estudo [carrossel]
+64. O truque do aprovado: ensinar a matéria para a parede [carrossel]
+65. Deu branco na prova? O que acontece no seu cérebro (e como voltar) [carrossel]
+66. Errar questão é o melhor jeito de acertar na prova [carrossel]
+67. Por que você lembra do mapa mental e esquece o PDF [carrossel]
 
 ## E. IA nos estudos (68–77)
-68. 5 prompts para transformar a lei seca em questões [carrossel]
-69. Como montar o plano de estudos com IA (prompt pronto) [carrossel]
-70. IA para corrigir a sua discursiva: o prompt e os limites [carrossel]
-71. Flashcards com IA em 5 minutos [carrossel]
-72. IA erra lei: como conferir antes de decorar [carrossel]
-73. Resumo do edital com IA: passo a passo [carrossel]
-74. Simulado da sua banca com IA [carrossel]
-75. Mapa mental com IA: prompt e exemplo [carrossel]
-76. Explique como se eu tivesse 12 anos: o prompt que destrava matéria difícil [tela única]
-77. O que NÃO fazer com IA nos estudos [carrossel]
+68. Cole a lei seca nesse prompt e saia com 20 questões no estilo da sua banca [carrossel]
+69. Pedi para o ChatGPT montar meu plano até a prova: o prompt e o resultado [carrossel]
+70. A IA corrigiu minha discursiva e errou em 2 pontos: veja onde [carrossel]
+71. 50 flashcards do edital em 5 minutos (prompt pronto) [carrossel]
+72. A IA inventou um artigo de lei: o teste de 30 segundos para não cair nessa [carrossel]
+73. Cole o edital aqui e receba o que estudar primeiro [carrossel]
+74. Simulado da Vunesp feito pela IA: dá para confiar? [carrossel]
+75. Do PDF de 80 páginas ao mapa mental em 1 prompt [carrossel]
+76. O prompt "explique como se eu tivesse 12 anos" que destrava qualquer matéria [tela única]
+77. 5 jeitos de usar IA que fazem você estudar MENOS (e errar mais) [carrossel]
 
 ## F. Dicas, método e macetes (78–88)
 78. Como ler um edital em 20 minutos [carrossel]
