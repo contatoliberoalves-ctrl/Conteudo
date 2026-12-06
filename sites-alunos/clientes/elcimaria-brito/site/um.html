@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elcimária Brito · Advocacia criminal em Mineiros (GO)</title>
+<meta name="description" content="Advocacia criminal com escuta atenta e linguagem clara. Atendimento on-line e presencial em Mineiros (GO). OAB/GO 80.219.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Versão 1, no desenho do site da Brenda Prinsk (B07): foto em tela cheia no escuro, título com a 2ª parte em cor,
+   cartão de vidro com o formulário à direita, faixa de garantias, blocos brancos com cartões, processo em 4 etapas no escuro.
+   Cores da Elcimária: vinho no lugar do azul-noite, rosé e champanhe no lugar do pêssego. */
+:root{--noite:#24100F;--noite2:#2F1519;--vinho:#3A1720;--rose:#B26A5E;--champ:#E9C9B5;--papel:#FBF6F3;--papel2:#F3E8E3;--tinta:#2A1418;--cinza:#7A6266;--fio:rgba(42,20,24,.1);--fio-e:rgba(251,246,243,.12);--serifa:'Source Serif 4',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--larg:1180px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.65 var(--sans);color:var(--tinta);background:var(--papel);overflow-x:clip}
+img{display:block;max-width:100%}figure{margin:0}a{color:inherit}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.caixa{width:min(var(--larg),calc(100% - 48px));margin-inline:auto}
+.tag{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.04em;color:var(--rose);margin-bottom:14px}
+.escuro .tag{color:var(--champ)}
+.dourado{background:linear-gradient(100deg,#F1D4C2,#D9A48F);color:var(--vinho)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:6px;font:600 15px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s,filter .3s}
+.botao:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(217,164,143,.7);filter:brightness(1.04)}
+.botao.cheio{background:var(--vinho);color:var(--papel)}
+.botao svg{width:18px;height:18px}
+
+/* faixa de cima e cabeçalho */
+.aviso{background:var(--noite);color:#E7D6D0;font-size:13.5px;text-align:center;padding:9px 16px;border-bottom:1px solid var(--fio-e);display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.aviso a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:rgba(255,255,255,.06);padding:5px 12px 5px 6px;border-radius:99px;font-weight:600}
+.aviso a i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.aviso svg{width:12px;height:12px}
+.topo{position:absolute;left:0;right:0;z-index:20;padding:26px 0}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--papel)}
+.marca svg{width:38px;height:38px}
+.marca b{display:block;font:400 21px/1.1 var(--serifa)}
+.marca small{display:block;font-size:10.5px;letter-spacing:.06em;opacity:.65;margin-top:3px}
+.contorno{border:1px solid rgba(251,246,243,.55);color:var(--papel);padding:13px 26px;border-radius:6px;text-decoration:none;font-weight:500;font-size:15px;transition:background .3s,color .3s}
+.contorno:hover{background:var(--papel);color:var(--vinho)}
+
+/* topo */
+.heroi{position:relative;background:var(--noite);color:var(--papel);min-height:min(calc(100svh - 100px),880px);display:flex;align-items:flex-end;overflow:hidden;padding:150px 0 0}
+.heroi-foto{position:absolute;inset:0 auto 0 0;width:62%}
+.heroi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:aproxima 2.4s cubic-bezier(.2,.7,.2,1) both}
+.heroi-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,16,15,.15) 0%,rgba(36,16,15,.3) 55%,var(--noite) 99%),linear-gradient(0deg,var(--noite) 2%,rgba(36,16,15,.35) 45%,rgba(36,16,15,.1) 70%,rgba(36,16,15,.6) 100%)}
+@keyframes aproxima{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
+.heroi .caixa{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end;padding-bottom:28px}
+.selo{display:inline-flex;align-items:center;gap:9px;font:600 12px var(--sans);letter-spacing:.04em;margin-bottom:16px}
+.selo i{width:16px;height:16px;border-radius:50%;background:rgba(233,201,181,.25);display:grid;place-items:center}.selo i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--champ)}
+.heroi h1{font-size:clamp(38px,4.3vw,60px);line-height:1.08}
+.heroi h1 em{font-style:normal;color:var(--champ)}
+.heroi .sub{font-size:17px;color:#E3D2CC;max-width:48ch;margin:16px 0 30px}
+.heroi .sub b{color:var(--papel);font-weight:600}
+.numeros{display:flex;gap:34px;flex-wrap:wrap}
+.numeros div{display:flex;align-items:center;gap:10px}
+.numeros b{font:500 24px/1 var(--serifa)}
+.numeros span{font-size:12px;line-height:1.3;color:#CDB7B1}
+.ficha{background:rgba(47,21,25,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(251,246,243,.16);border-radius:12px;padding:30px 30px 24px;margin-bottom:4px;animation:sobe 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.ficha .tag{margin-bottom:6px}
+.ficha h2{font-size:28px;line-height:1.15}
+.ficha .ped{font-size:14px;color:#CDB7B1;margin:4px 0 20px}
+.ficha label{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+.ficha input,.ficha select{width:100%;height:50px;border-radius:6px;border:1px solid rgba(251,246,243,.1);background:rgba(36,16,15,.7);color:var(--papel);font:400 15px var(--sans);padding:0 16px;margin-bottom:16px;appearance:none}
+.ficha select{background-image:linear-gradient(45deg,transparent 50%,var(--champ) 50%),linear-gradient(135deg,var(--champ) 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 17px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.ficha input::placeholder{color:#8F7570}
+.ficha input:focus,.ficha select:focus{outline:none;border-color:var(--champ)}
+.ficha .botao{width:100%;margin-top:4px}
+.ficha .nota{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11.5px;color:#B49D97;margin:14px 0 0;text-align:center}
+.garantias{position:relative;border-top:1px solid var(--fio-e);margin-top:34px}
+.garantias .caixa{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;font-size:12px;letter-spacing:.03em;color:#CDB7B1}
+.garantias span{display:flex;align-items:center;gap:8px}
+.garantias svg{width:14px;height:14px;color:var(--champ)}
+
+/* blocos */
+.bloco{padding:110px 0}
+.titulo{text-align:center;max-width:640px;margin:0 auto 52px}
+.titulo h2{font-size:clamp(32px,3.4vw,46px);line-height:1.12}
+.titulo p{color:var(--cinza);margin:14px 0 0}
+.escuro{background:var(--noite);color:var(--papel)}
+.escuro .titulo p,.escuro p{color:#CDB7B1}
+
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.compara article{background:#fff;border:1px solid var(--fio);border-radius:12px;padding:34px 36px}
+.compara h3{font-size:26px;margin-bottom:20px}
+.compara ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.compara li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:#5B4448}
+.compara li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--papel2) center/9px no-repeat}
+.compara .nao li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2L2 8' stroke='%23B26A5E' stroke-width='1.6'/%3E%3C/svg%3E")}
+.compara .sim li::before{background-color:var(--vinho);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.3 2.3 4.7-5' stroke='%23E9C9B5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")}
+
+.processo .cab{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.processo h2{font-size:clamp(32px,3.4vw,46px);line-height:1.12}
+.processo .cab p{max-width:340px;margin:0;font-size:14.5px}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.etapas article{background:var(--noite2);border:1px solid var(--fio-e);border-radius:10px;padding:26px 24px 30px;min-height:250px;display:flex;flex-direction:column;transition:transform .4s,border-color .4s}
+.etapas article:hover{transform:translateY(-6px);border-color:rgba(233,201,181,.4)}
+.etapas b{font:400 22px var(--serifa);color:var(--champ)}
+.etapas h3{font-size:22px;margin:auto 0 8px}
+.etapas p{margin:0;font-size:14px}
+
+.sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;background:#fff;border:1px solid var(--fio);border-radius:14px;overflow:hidden}
+.sobre figure{position:relative;min-height:520px}
+.sobre figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.sobre figure figcaption{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(36,16,15,.75);backdrop-filter:blur(8px);color:var(--papel);border-radius:8px;padding:14px 16px;font-size:12px;display:flex;gap:22px}
+.sobre figcaption b{display:block;font:500 20px var(--serifa)}
+.sobre .txt{padding:56px 54px}
+.sobre h2{font-size:clamp(32px,3vw,42px);margin-bottom:16px}
+.sobre .txt>p{color:#5B4448;margin:0 0 26px}
+.sobre ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px}
+.sobre li{display:flex;gap:12px;align-items:center;font-size:14.5px;color:#5B4448}
+.sobre li i{width:30px;height:30px;border-radius:50%;background:var(--papel2);flex:none;display:grid;place-items:center;color:var(--rose)}
+.sobre li svg{width:14px;height:14px}
+.sobre .acoes{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--cinza)}
+
+.situ{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:18px}
+.situ .alto{background:var(--noite);color:var(--papel);border-radius:12px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:480px;overflow:hidden;position:relative}
+.camadas{position:relative;height:250px;margin:20px 0}
+.camadas i{position:absolute;left:50%;width:150px;height:150px;transform:translateX(-50%) rotateX(60deg) rotateZ(45deg);border:1px solid rgba(233,201,181,.55);background:rgba(178,106,94,.18);border-radius:6px;animation:flutua 5s ease-in-out infinite}
+.camadas i:nth-child(1){top:0}.camadas i:nth-child(2){top:34px;animation-delay:-.6s}.camadas i:nth-child(3){top:68px;animation-delay:-1.2s}.camadas i:nth-child(4){top:102px;animation-delay:-1.8s;background:rgba(233,201,181,.25)}
+@keyframes flutua{50%{translate:0 -8px}}
+.situ .alto p{margin:0;font-size:13px;color:#CDB7B1}
+.cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cartoes a{background:#fff;border:1px solid var(--fio);border-radius:12px;padding:26px 24px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .4s,box-shadow .4s}
+.cartoes a:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(58,23,32,.35)}
+.cartoes i{width:38px;height:38px;border-radius:8px;background:var(--papel2);display:grid;place-items:center;color:var(--rose);margin-bottom:12px}
+.cartoes svg{width:18px;height:18px}
+.cartoes h3{font-size:21px}
+.cartoes p{margin:0;font-size:14px;color:var(--cinza)}
+.cartoes span{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;color:var(--rose)}
+
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--fio);border-radius:10px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:22px 26px;display:flex;justify-content:space-between;gap:20px;font:500 19px var(--serifa)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--rose);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 26px 24px;color:#5B4448}
+
+.chamada{background:var(--noite);color:var(--papel);border-radius:16px;padding:64px 60px;position:relative;overflow:hidden}
+.chamada::before{content:"";position:absolute;inset:-40% -10% auto 20%;height:140%;background:repeating-linear-gradient(120deg,transparent 0 38px,rgba(178,106,94,.16) 38px 40px);transform:skewY(-8deg);mask:linear-gradient(90deg,transparent,#000 40%,#000 70%,transparent);animation:corre 18s linear infinite}
+@keyframes corre{to{background-position:400px 0}}
+.chamada>*{position:relative}
+.chamada h2{font-size:clamp(32px,3.4vw,48px);line-height:1.1;max-width:16ch}
+.chamada .lin{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-top:60px}
+.chamada .lin p{max-width:52ch;margin:0;color:#CDB7B1}
+
+.rodape{background:var(--noite);color:#CDB7B1;text-align:center;padding:70px 0 40px;margin-top:110px;font-size:13px}
+.rodape svg{width:42px;height:42px;color:var(--papel);margin:0 auto 14px}
+.rodape b{display:block;font:400 28px var(--serifa);color:var(--papel);margin-bottom:8px}
+.rodape p{margin:4px 0}
+
+.zap{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.zap svg{width:26px;height:26px}
+
+.rev{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.on{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .heroi{padding-top:120px}
+  .heroi-foto{width:100%;height:72%}
+  .heroi-foto::after{background:linear-gradient(0deg,var(--noite) 8%,rgba(36,16,15,.3) 60%,rgba(36,16,15,.55) 100%)}
+  .heroi .caixa{grid-template-columns:1fr;padding-top:38vh}
+  .compara,.sobre,.situ{grid-template-columns:1fr}
+  .etapas{grid-template-columns:1fr 1fr}
+  .cartoes{grid-template-columns:1fr 1fr}
+  .processo .cab{flex-direction:column;align-items:start}
+  .sobre figure{min-height:440px}
+}
+@media (max-width:600px){
+  .aviso span{display:none}
+  .contorno{padding:10px 14px;font-size:13px}
+  .marca small{display:none}
+  .etapas,.cartoes{grid-template-columns:1fr}
+  .etapas article{min-height:190px}
+  .bloco{padding:80px 0}
+  .compara article,.sobre .txt{padding:28px 24px}
+  .chamada{padding:44px 26px}
+  .situ .alto{min-height:380px}
+  .numeros{gap:20px}
+  .garantias .caixa{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aviso"><span>Atendimento em advocacia criminal · on-line e em Mineiros (GO)</span><a href="https://wa.me/5564996529093" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></i>(64) 99652-9093</a></div>
+
+<header class="topo"><div class="caixa">
+  <a class="marca" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4v32M8 4h10M8 20h8M8 36h10" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M22 4v32M22 4h5a7 7 0 0 1 0 15h-5h6a8.5 8.5 0 0 1 0 17h-6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span><b>Elcimária Brito</b><small>ADVOGADA · DIREITO CRIMINAL</small></span></a>
+  <a class="contorno" href="#contato">Falar com a advogada</a>
+</div></header>
+
+<section class="heroi">
+  <figure class="heroi-foto"><img src="fotos/mesa.webp" alt="Elcimária Brito no escritório"></figure>
+  <div class="caixa">
+    <div>
+      <p class="selo"><i></i>ADVOCACIA CRIMINAL · OAB/GO 80.219</p>
+      <h1>Defesa criminal com escuta atenta e <em>linguagem que você entende</em></h1>
+      <p class="sub">Investigação, intimação, prisão de alguém da família ou processo em andamento. <b>Você conta o que aconteceu, eu explico os caminhos.</b></p>
+      <div class="numeros">
+        <div><b>On-line</b><span>atendimento por<br>videochamada</span></div>
+        <div><b>Mineiros</b><span>presencial, com<br>horário a combinar</span></div>
+        <div><b>Sigilo</b><span>desde a primeira<br>mensagem</span></div>
+      </div>
+    </div>
+    <form class="ficha" id="ficha">
+      <p class="tag">PRIMEIRO CONTATO</p>
+      <h2>Conte sua situação</h2>
+      <p class="ped">Leva 30 segundos. A conversa continua no WhatsApp.</p>
+      <label for="nome">Nome</label><input id="nome" name="nome" placeholder="Como posso te chamar?" autocomplete="name">
+      <label for="caso">O que está acontecendo?</label>
+      <select id="caso" name="caso"><option value="">Selecione…</option><option>Recebi uma intimação para depor</option><option>Estou sendo investigado</option><option>Alguém da família foi preso</option><option>Já existe um processo criminal</option><option>Quero ajudar alguém próximo</option><option>Outra situação</option></select>
+      <button class="botao dourado" type="submit">Continuar no WhatsApp</button>
+      <p class="nota">Nada é gravado neste site. Você escreve direto para a advogada.</p>
+    </form>
+  </div>
+</section>
+<div class="garantias escuro" style="margin:0"><div class="caixa">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>SIGILO PROFISSIONAL</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>SEGUNDA A SEXTA, 8H ÀS 17H</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>CONSULTA ON-LINE</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>MINEIROS (GO)</span>
+</div></div>
+
+<section class="bloco"><div class="caixa">
+  <div class="titulo rev"><p class="tag">NAS PRIMEIRAS HORAS</p><h2>O que você faz agora pesa lá na frente</h2><p>Quem recebe uma intimação ou vê alguém da família ser preso costuma agir no impulso. Dois caminhos comuns:</p></div>
+  <div class="compara">
+    <article class="nao rev"><h3>No impulso</h3><ul><li>Ir depor sem saber em que condição foi chamado</li><li>Apagar mensagens ou procurar as pessoas envolvidas</li><li>Contar a versão para todo mundo antes de ouvir uma advogada</li><li>Perder o prazo que começou a correr com a citação</li><li>Esperar a audiência de custódia sem documentos da pessoa presa</li></ul></article>
+    <article class="sim rev"><h3>Com orientação</h3><ul><li>Entender o que a intimação pede antes de comparecer</li><li>Preservar mensagens e papéis, sem mexer em nada</li><li>Falar só o necessário, no momento certo</li><li>Ter os prazos acompanhados desde o primeiro dia</li><li>Chegar à custódia com documentos e endereço comprovado</li></ul></article>
+  </div>
+</div></section>
+
+<section class="bloco escuro processo" id="como"><div class="caixa">
+  <div class="cab rev"><div><p class="tag">COMO FUNCIONA</p><h2>Atendimento simples.<br>Do primeiro contato à consulta.</h2></div><p>Quatro etapas, sem burocracia. Você sabe o que vai acontecer em cada uma.</p></div>
+  <div class="etapas">
+    <article class="rev"><b>01.</b><h3>Contato</h3><p>Você chama no WhatsApp e conta em poucas palavras do que se trata.</p></article>
+    <article class="rev"><b>02.</b><h3>Agenda</h3><p>Combinamos o horário da consulta, on-line ou em Mineiros.</p></article>
+    <article class="rev"><b>03.</b><h3>Conversa</h3><p>Ouço o seu relato sem julgamentos e explico os caminhos possíveis.</p></article>
+    <article class="rev"><b>04.</b><h3>Acompanhamento</h3><p>Se seguirmos juntos, aviso você sempre que algo mudar no caso.</p></article>
+  </div>
+</div></section>
+
+<section class="bloco" id="sobre"><div class="caixa">
+  <div class="sobre rev">
+    <figure><img src="fotos/bracos.webp" alt="Retrato de Elcimária Brito" loading="lazy"><figcaption><span><b>80.219</b>OAB/GO</span><span><b>Criminal</b>área exclusiva</span></figcaption></figure>
+    <div class="txt">
+      <p class="tag">QUEM VAI TE ATENDER</p>
+      <h2>Elcimária Brito</h2>
+      <p>Advogada em Mineiros (GO). Escolhi o Direito Criminal ainda na segunda fase do Exame de Ordem e é só nele que atuo. Na consulta, explico cada situação em linguagem clara, sem termos difíceis, para que você entenda o que está acontecendo e possa decidir com calma.</p>
+      <ul>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/></svg></i>Atuação exclusiva em Direito Criminal</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></i>Linguagem clara, sem juridiquês</li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i>Atendimento também para familiares</li>
+      </ul>
+      <div class="acoes"><a class="botao cheio" href="#contato">Falar com a Elcimária</a><span>Resposta em horário comercial</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco" id="situacoes" style="padding-top:0"><div class="caixa">
+  <div class="titulo rev" style="text-align:left;margin-left:0"><p class="tag">EM QUE POSSO AJUDAR</p><h2>Acompanhamento do início ao fim</h2></div>
+  <div class="situ">
+    <div class="alto rev"><svg viewBox="0 0 40 40" style="width:30px;color:var(--champ)"><path d="M8 4v32M8 4h10M8 20h8M8 36h10M22 4v32M22 4h5a7 7 0 0 1 0 15h-5h6a8.5 8.5 0 0 1 0 17h-6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><div class="camadas"><i></i><i></i><i></i><i></i></div><p>Da intimação à sentença, cada fase tem um momento certo para agir.</p></div>
+    <div class="cartoes">
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></i><h3>Intimação</h3><p>Orientação antes de depor, como testemunha, vítima ou investigado.</p><span>Saiba mais →</span></a>
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg></i><h3>Inquérito</h3><p>Acompanhamento da investigação e acesso ao que já consta.</p><span>Saiba mais →</span></a>
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 3v18M15 3v18"/></svg></i><h3>Prisão em flagrante</h3><p>Audiência de custódia, que costuma ocorrer em até 24 horas.</p><span>Saiba mais →</span></a>
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg></i><h3>Processo criminal</h3><p>Defesa em todas as fases, com prazos acompanhados de perto.</p><span>Saiba mais →</span></a>
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg></i><h3>Apoio à família</h3><p>O primeiro contato pode ser feito por quem quer ajudar.</p><span>Saiba mais →</span></a>
+      <a class="rev" href="#contato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><h3>Consulta on-line</h3><p>Por videochamada, de onde você estiver, no horário combinado.</p><span>Saiba mais →</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco" id="duvidas" style="background:var(--papel2)"><div class="caixa">
+  <div class="titulo rev"><p class="tag">DÚVIDAS</p><h2>Perguntas que chegam toda semana</h2></div>
+  <div class="faq">
+    <details class="rev"><summary>Fui intimado para depor. Preciso ir com advogado?</summary><p>Você tem o direito de ser acompanhado por advogado. Antes de comparecer, vale entender o que a intimação pede e em que condição você foi chamado: testemunha, vítima ou investigado.</p></details>
+    <details class="rev"><summary>Posso pedir ajuda para um familiar?</summary><p>Pode. Muitas vezes o primeiro contato é feito pela família. Explico o que vocês podem fazer agora e o que depende da própria pessoa.</p></details>
+    <details class="rev"><summary>Como funciona a consulta on-line?</summary><p>Por videochamada, no horário combinado. Você só precisa de um celular ou computador com internet e de um lugar reservado para conversar.</p></details>
+    <details class="rev"><summary>O que eu contar fica em sigilo?</summary><p>Sim. O sigilo profissional é dever da advocacia e vale desde o primeiro contato, mesmo que a gente não siga com o caso.</p></details>
+    <details class="rev"><summary>Atende fora de Mineiros?</summary><p>On-line, sim, de onde você estiver. O atendimento presencial é em Mineiros (GO), com horário a combinar.</p></details>
+  </div>
+</div></section>
+
+<section class="bloco" id="contato" style="padding-bottom:0"><div class="caixa">
+  <div class="chamada rev">
+    <p class="tag">PRIMEIRO PASSO</p>
+    <h2>Uma mensagem basta para começar</h2>
+    <div class="lin"><p>Conte o que aconteceu, do seu jeito. Respondo de segunda a sexta, das 8h às 17h, e tudo o que você contar fica protegido pelo sigilo profissional.</p><a class="botao dourado" href="https://wa.me/5564996529093?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar pelo WhatsApp</a></div>
+  </div>
+</div></section>
+
+<footer class="rodape">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4v32M8 4h10M8 20h8M8 36h10M22 4v32M22 4h5a7 7 0 0 1 0 15h-5h6a8.5 8.5 0 0 1 0 17h-6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+  <b>Elcimária Brito</b>
+  <p>Advogada · OAB/GO nº 80.219 · Mineiros (GO) · (64) 99652-9093 · @elcimaria_</p>
+  <p>Site de caráter informativo, conforme o Provimento 205/2021 do Conselho Federal da OAB.</p>
+</footer>
+
+<a class="zap dourado" href="https://wa.me/5564996529093" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+{
+  document.getElementById('ficha').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = e.target.nome.value.trim(), c = e.target.caso.value;
+    const t = 'Olá, vim pelo site.' + (n ? ' Meu nome é ' + n + '.' : '') + (c ? ' Situação: ' + c + '.' : '') + ' Gostaria de orientação.';
+    open('https://wa.me/5564996529093?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rev').forEach((el, i) => { el.style.transitionDelay = (el.parentElement.querySelectorAll(':scope > .rev').length > 1 ? [...el.parentElement.children].indexOf(el) * 0.08 : 0) + 's'; io.observe(el); });
+}
+</script>
+</body>
+</html>
