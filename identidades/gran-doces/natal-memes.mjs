@@ -56,7 +56,7 @@ const fotoTexto = (foto, pos, texto, y = 150, tam = 66) => `<div class="pg" styl
 const P = [];
 const add = (pasta, nome, w, h, html, transparente = false) => P.push({ pasta, nome, w, h, html, transparente });
 
-add('posts', '02-tweet-orem-por-mim', 1080, 1350, tweet('Gente, orem por mim.<br>Fiz 300 panetones e comi&nbsp;40.'));
+add('posts', '02-tweet-orem-por-mim', 1080, 1350, tweet('Gente. Orem por mim.<br>Estou viciado em panetones (quero comer um todo&nbsp;dia)'));
 add('posts', '04-meme-dezembro', 1080, 1350, meme('Já tô ansioso pra passar dezembro inteiro vivendo de panetone, salpicão e farofa', 'frames/C1499-16', 'center 30%'));
 add('posts', '16-petrolina-x-juazeiro', 1080, 1350, versus('Petrolina x Juazeiro',
   { foto: 'cardapio/recheio-close', pos: 'center 40%', nome: 'Petrolina', sub: 'chocotone recheado' },
