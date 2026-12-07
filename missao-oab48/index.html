@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Missão Aprovação OAB 48: cronograma com até 30 questões reais por dia, os artigos para revisar, 3 simulados, encontro individual com o Líbero e suporte no WhatsApp até a prova.">
+<meta name="description" content="Missão Aprovação, com Líbero Filho: cronograma com até 30 questões reais por dia, os artigos para revisar, 3 simulados com relatório, mentoria individual e suporte no WhatsApp até a prova da OAB.">
 <meta name="theme-color" content="#0B1E4B">
-<title>Missão Aprovação OAB 48</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23040A1C'/%3E%3Cstop offset='1' stop-color='%231E4FB0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 2l27 15v30L32 62 5 47V17z' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='white' text-anchor='middle'%3E48%3C/text%3E%3C/svg%3E">
+<title>Missão Aprovação · Com Líbero Filho</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306112B'/%3E%3Cstop offset='1' stop-color='%231E4FB0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='url(%23g)'/%3E%3Cpath d='M13 36V16l10.5 12L37 11' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/missao.css">
 <style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
 .nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--a1);font:700 17px var(--fd)}
-.hex{width:38px;height:42px;display:grid;place-items:center;color:#fff;font:700 14px var(--fd);background:var(--grad);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.nav .marca{color:var(--a1)}
 .nav nav{display:flex;gap:22px;margin-left:auto}
 .nav nav a{color:var(--sub);text-decoration:none;font:600 15px var(--fd)}
 .nav nav a:hover{color:var(--a2)}
@@ -24,16 +23,15 @@
 .hero h1{margin:18px 0 20px}
 .hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:58ch}
 .hero .ctas{margin:28px 0 30px}
-.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(127,211,255,.22);margin-top:8px}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);margin-top:8px}
 .hud div{padding:18px 14px 26px 0}
 .hud b{display:block;font:700 clamp(26px,3vw,36px)/1 var(--fd);color:#fff}
 .hud span{font-size:14px;color:#B7C6EA}
 .palco{position:relative;align-self:end;min-height:480px}
-.moldura{position:absolute;inset:0 0 0 8%;border-radius:22px 22px 0 0;overflow:hidden;border:1px solid rgba(127,211,255,.3);border-bottom:0;
-  background:radial-gradient(circle at 50% 30%,rgba(59,116,224,.45),transparent 65%)}
+.moldura{position:absolute;inset:0 0 0 8%;border-radius:22px 22px 0 0;overflow:hidden;border-bottom:0;background:#0B1E4B}
 .moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .moldura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(4,10,28,.55))}
-.palco .boneco{position:absolute;left:-4%;bottom:0;width:38%;height:58%;animation:flutua 5s ease-in-out infinite;z-index:2}
+.palco .boneco{position:absolute;left:-4%;bottom:0;width:36%;height:54%;z-index:2}
 .selo{position:absolute;right:-8px;top:28px;z-index:3;background:#fff;color:var(--a1);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);width:210px}
 .selo b{font:700 28px/1 var(--fd)}
 .selo .barra{margin-top:10px}
@@ -47,7 +45,7 @@
 @media(max-width:900px){.dia{grid-template-columns:minmax(0,1fr)}}
 .passos{display:grid;gap:14px;margin-top:26px}
 .passo{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
-.passo i{width:52px;height:52px;display:grid;place-items:center;font:700 20px var(--fd);font-style:normal;color:#fff;background:var(--grad);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.passo i{width:52px;height:52px;display:grid;place-items:center;font:700 20px var(--fd);font-style:normal;color:#fff;background:var(--grad);border-radius:14px}
 .passo h3{font-size:19px;margin:4px 0 2px}
 .tela{border-radius:20px;padding:22px;background:var(--grad);color:#fff;box-shadow:0 40px 60px -30px rgba(11,30,75,.6);position:relative}
 .tela .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font:600 14px var(--fd);color:#B7C6EA}
@@ -65,12 +63,12 @@
 .entrega .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--grad);margin-bottom:14px}
 .entrega h3{margin-bottom:8px}
 .trilha{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
-.trilha::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--gelo),rgba(127,211,255,.15))}
+.trilha::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.2)}
 .fase{position:relative}
-.fase .no{width:56px;height:56px;display:grid;place-items:center;font:700 20px var(--fd);color:var(--a1);background:#fff;border-radius:50%;box-shadow:0 0 0 6px rgba(127,211,255,.18),0 0 26px rgba(127,211,255,.6);margin-bottom:18px}
+.fase .no{width:56px;height:56px;display:grid;place-items:center;font:700 20px var(--fd);color:var(--a1);background:#fff;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.1);margin-bottom:18px}
 .fase h3{color:#fff;margin:4px 0 8px}
 .fase .per{font:600 15px var(--fd);color:var(--gelo)}
-.fase .sim{display:inline-flex;margin-top:12px;font:600 13px var(--fd);color:#fff;border:1px solid rgba(127,211,255,.4);border-radius:8px;padding:4px 10px}
+.fase .sim{display:inline-flex;margin-top:12px;font:600 13px var(--fd);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 10px}
 @media(max-width:900px){.trilha{grid-template-columns:minmax(0,1fr)}.trilha::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.fase{padding-left:76px}.fase .no{position:absolute;left:0;top:0}}
 .nota20{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:44px;padding:22px}
 .nota20 .boneco{width:110px;height:130px}
@@ -88,11 +86,11 @@
 .jogo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:900px){.jogo{grid-template-columns:minmax(0,1fr)}}
 .pats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.pats span{font:600 14px var(--fd);padding:6px 12px;border-radius:8px;border:1px solid rgba(127,211,255,.35);color:#DCE7FF}
+.pats span{font:600 14px var(--fd);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);color:#DCE7FF}
 .pats span:last-child{background:#fff;color:var(--a1);border-color:#fff}
 .badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .badge{text-align:center;font:600 13px/1.2 var(--fd);color:#DCE7FF}
-.badge i{width:64px;height:72px;margin:0 auto 8px;display:grid;place-items:center;color:var(--a1);background:linear-gradient(160deg,#fff,#BFD8FF);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.badge i{width:60px;height:60px;margin:0 auto 8px;display:grid;place-items:center;color:var(--a1);background:#fff;border-radius:16px}
 .badge.off i{background:rgba(255,255,255,.12);color:#8FA6D6}
 @media(max-width:520px){.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .quem{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
@@ -121,8 +119,8 @@ footer a{color:#fff}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="marca" href="#topo"><span class="hex">48</span>Missão Aprovação</a>
-  <nav aria-label="Seções"><a href="#entregas">O que entra</a><a href="#cronograma">Cronograma</a><a href="#encontro">Encontro</a><a href="#investimento">Investimento</a><a href="app.html">Área do aluno</a></nav>
+  <a class="marca" href="#topo"><svg class="simbolo" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="sgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06112B"/><stop offset="1" stop-color="#1E4FB0"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#sgN)"/><path d="M13 36V16l10.5 12L37 11" fill="none" stroke="#fff" stroke-width="5"/></svg><span><b>Missão Aprovação</b><small>Com Líbero Filho</small></span></a>
+  <nav aria-label="Seções"><a href="#entregas">O que entra</a><a href="#cronograma">Cronograma</a><a href="#encontro">Mentoria</a><a href="#investimento">Investimento</a><a href="app.html">Área do aluno</a></nav>
   <a class="btn peq" href="#investimento" data-cta>Garantir minha vaga</a>
 </div></header>
 
@@ -130,22 +128,22 @@ footer a{color:#fff}
 <section class="escuro hero">
   <div class="wrap">
     <div>
-      <span class="rot">Reta final da 1ª fase · OAB 48</span>
+      <span class="rot">Reta final da 1ª fase · 48º Exame da OAB</span>
       <h1>O que estudar hoje para chegar melhor na prova da OAB?</h1>
-      <p class="lead">Na Missão Aprovação, você recebe um cronograma com até 30 questões reais por dia e os artigos exatos para revisar depois de resolver. São três simulados completos, um encontro individual comigo pra ajustar sua preparação e suporte direto no WhatsApp até a prova. Na última semana, você revisa com base nos pontos que mais precisa recuperar.</p>
+      <p class="lead">Na Missão Aprovação, você recebe um cronograma com até 30 questões reais por dia e os artigos exatos para revisar depois de resolver. São três simulados completos, uma mentoria individual comigo pra ajustar sua preparação e suporte direto no WhatsApp até a prova. Na última semana, você revisa com base nos pontos que mais precisa recuperar.</p>
       <div class="ctas linha">
-        <a class="btn claro" href="#investimento" data-cta>Quero entrar na missão</a>
+        <a class="btn claro" href="#investimento" data-cta>Quero minha vaga</a>
         <a class="btn linha" href="#cronograma">Ver o cronograma</a>
       </div>
       <div class="hud">
         <div><b>30</b><span>questões reais por dia, no máximo</span></div>
         <div><b>3×80</b><span>simulados completos</span></div>
-        <div><b>1:1</b><span>encontro individual</span></div>
+        <div><b>1:1</b><span>mentoria individual</span></div>
         <div><b id="faltam">—</b><span id="faltamTxt">dias para a prova</span></div>
       </div>
     </div>
     <div class="palco">
-      <div class="moldura mira"><img src="img/fotos/hero.webp" data-f="https://loqepvclohxogkvvnggs.supabase.co/storage/v1/object/public/missao/fotos/hero.webp" alt="Líbero Filho de terno azul, com a mão no queixo"></div>
+      <div class="moldura"><img src="img/fotos/hero.webp" data-f="https://loqepvclohxogkvvnggs.supabase.co/storage/v1/object/public/missao/fotos/hero.webp" alt="Líbero Filho de terno azul, com a mão no queixo"></div>
       <div id="bHero" data-boneco="apontando_direita"></div>
       <div class="selo"><span class="pequeno sub">Vagas desta edição</span><br><b id="vagasTxt">20</b> <span class="pequeno sub" id="vagasSub">vagas</span><div class="barra"><i id="vagasBar" style="width:0"></i></div></div>
     </div>
@@ -157,9 +155,9 @@ footer a{color:#fff}
     <span class="rot">O diferencial desta edição</span>
     <h2 style="margin-top:12px;max-width:22ch">Questão de verdade, lei na mão e um ajuste feito comigo</h2>
     <div class="pilares">
-      <article class="card mira pilar"><div data-boneco="quiz"></div><h3>Questões reais da OAB</h3><p class="sub">Baterias com questões oficiais da 1ª fase, selecionadas dos 20 exames anteriores, do 28º ao 47º. Matérias prioritárias combinadas com blocos mistos.</p></article>
-      <article class="card mira pilar"><div data-boneco="professor_livro"></div><h3>Os artigos que foram cobrados</h3><p class="sub">Cada bateria vem com os dispositivos ligados aos temas. Você resolve primeiro e volta à lei na correção, sabendo qual artigo, inciso ou parágrafo ler.</p></article>
-      <article class="card mira pilar"><div data-boneco="ideia"></div><h3>Um encontro individual comigo</h3><p class="sub">Depois do 1º simulado, a gente olha sua nota, encontra onde você está perdendo pontos e define três prioridades para as semanas seguintes.</p></article>
+      <article class="card pilar"><div data-boneco="quiz"></div><h3>Questões reais da OAB</h3><p class="sub">Baterias com questões oficiais da 1ª fase, selecionadas dos 20 exames anteriores, do 28º ao 47º. Matérias prioritárias combinadas com blocos mistos.</p></article>
+      <article class="card pilar"><div data-boneco="professor_livro"></div><h3>Os artigos que foram cobrados</h3><p class="sub">Cada bateria vem com os dispositivos ligados aos temas. Você resolve primeiro e volta à lei na correção, sabendo qual artigo, inciso ou parágrafo ler.</p></article>
+      <article class="card pilar"><div data-boneco="ideia"></div><h3>Uma mentoria individual comigo</h3><p class="sub">Depois do 1º simulado, a gente olha sua nota, encontra onde você está perdendo pontos e define três prioridades para as semanas seguintes.</p></article>
     </div>
   </div>
 </section>
@@ -167,14 +165,14 @@ footer a{color:#fff}
 <section class="band" style="background:var(--suave)">
   <div class="wrap dia">
     <div>
-      <span class="rot">Um dia de missão</span>
+      <span class="rot">Como é um dia</span>
       <h2 style="margin-top:12px">20 questões no bloco principal. Até 10 extras se der tempo.</h2>
       <p class="sub" style="margin-top:14px">Quem trabalha ou se atrasa ainda consegue cumprir a parte mais importante, corrigir e ler a lei. Nos dias de simulado, a atividade do dia é o próprio simulado.</p>
       <div class="passos">
         <div class="passo"><i>1</i><div><h3>Resolva o bloco principal</h3><p class="sub">20 questões oficiais, sem consulta, como na prova.</p></div></div>
-        <div class="passo"><i>2</i><div><h3>Corrija e marque os erros</h3><p class="sub">Gabarito oficial e número do exame em cada questão. O que você errou vai para o seu caderno de erros.</p></div></div>
-        <div class="passo"><i>3</i><div><h3>Volte à lei</h3><p class="sub">Para cada erro, o dispositivo que fundamenta a resposta: artigo, inciso ou parágrafo.</p></div></div>
-        <div class="passo"><i>+</i><div><h3>Extras e XP</h3><p class="sub">As 10 extras somam pontos, sobem sua patente e alimentam a sequência de dias.</p></div></div>
+        <div class="passo"><i>2</i><div><h3>Corrija e marque os erros</h3><p class="sub">Gabarito oficial e número do exame em cada questão. O que você errou vai para o seu Desempenho, com o artigo de cada erro.</p></div></div>
+        <div class="passo"><i>3</i><div><h3>Leia os artigos</h3><p class="sub">Para cada erro, o dispositivo que fundamenta a resposta: artigo, inciso ou parágrafo.</p></div></div>
+        <div class="passo"><i>+</i><div><h3>Extras e XP</h3><p class="sub">As 10 extras somam pontos e sobem sua patente, de Calouro a Advogado.</p></div></div>
       </div>
     </div>
     <div class="tela" aria-label="Exemplo da tela do dia na área do aluno">
@@ -202,8 +200,8 @@ footer a{color:#fff}
 
 <section class="band escuro" id="cronograma">
   <div class="wrap">
-    <span class="rot">Como a reta final se distribui</span>
-    <h2 style="margin-top:12px;max-width:24ch">Quatro fases, três simulados, um destino</h2>
+    <span class="rot">Cronograma</span>
+    <h2 style="margin-top:12px;max-width:24ch">Quatro fases, três simulados, uma prova</h2>
     <div class="trilha" id="trilha"></div>
     <div class="card vidro nota20">
       <div data-boneco="cronometro"></div>
@@ -219,9 +217,9 @@ footer a{color:#fff}
       <span class="chip escuro2">Cerca de 25 minutos</span>
     </div>
     <div>
-      <span class="rot">Encontro individual</span>
+      <span class="rot">Mentoria individual</span>
       <h2 style="margin-top:12px">Sua nota vira um plano com três prioridades</h2>
-      <p class="sub" style="margin-top:14px">O encontro acontece depois do 1º simulado, na primeira metade da semana de 21 a 23/12, quando você ainda tem tempo para aplicar o plano. Você marca o horário pela área do aluno.</p>
+      <p class="sub" style="margin-top:14px">A mentoria acontece depois do 1º simulado, entre 21 e 23/12, quando você ainda tem tempo para aplicar o plano. Eu marco o dia e o horário com você, e eles aparecem no seu cronograma e na missão do dia.</p>
       <div class="tres">
         <div><b>1</b>Eu olho sua nota no simulado</div>
         <div><b>2</b>A gente acha onde você perde pontos</div>
@@ -237,9 +235,9 @@ footer a{color:#fff}
     <span class="rot">Cuidado de produção</span>
     <h2 style="margin-top:12px;max-width:26ch">Questão antiga só entra se continuar certa pela lei de hoje</h2>
     <div class="conf">
-      <div class="card mira"><h3>Conferida com a legislação atual</h3><p class="sub" style="margin-top:8px">Antes de ir para o cronograma, cada questão antiga é checada com a lei vigente.</p></div>
-      <div class="card mira"><h3>Exame, gabarito e fundamento</h3><p class="sub" style="margin-top:8px">Em cada questão você vê o número do exame, o gabarito oficial e o dispositivo que fundamenta a resposta.</p></div>
-      <div class="card mira"><h3>Prejudicada fica de fora</h3><p class="sub" style="margin-top:8px">Questões prejudicadas por mudança legislativa não entram nas baterias nem nos simulados.</p></div>
+      <div class="card"><h3>Conferida com a legislação atual</h3><p class="sub" style="margin-top:8px">Antes de ir para o cronograma, cada questão antiga é checada com a lei vigente.</p></div>
+      <div class="card"><h3>Exame, gabarito e fundamento</h3><p class="sub" style="margin-top:8px">Em cada questão você vê o número do exame, o gabarito oficial e o dispositivo que fundamenta a resposta.</p></div>
+      <div class="card"><h3>Prejudicada fica de fora</h3><p class="sub" style="margin-top:8px">Questões prejudicadas por mudança legislativa não entram nas baterias nem nos simulados.</p></div>
     </div>
   </div>
 </section>
@@ -248,9 +246,9 @@ footer a{color:#fff}
   <div class="wrap jogo">
     <div>
       <span class="rot">Área do aluno</span>
-      <h2 style="margin-top:12px">A reta final vira uma missão: cada dia cumprido conta</h2>
-      <p style="margin-top:14px">Bateria feita, correção, leitura da lei e extras viram XP. Você sobe de patente, mantém a sequência de dias e destrava conquistas até o dia da prova. Seu caderno de erros e a evolução nos simulados ficam no mesmo lugar.</p>
-      <div class="pats"><span>Recruta</span><span>Cadete</span><span>Piloto</span><span>Navegador</span><span>Comandante</span><span>Lenda da Ordem</span></div>
+      <h2 style="margin-top:12px">Cada dia abre com a lista do que fazer. E cada tarefa feita conta.</h2>
+      <p style="margin-top:14px">Questões, correção, artigos e extras viram XP: você sobe de patente e destrava conquistas até o dia da prova. Nos simulados, você liga o cronômetro, marca suas respostas na folha e recebe um relatório com acertos por matéria e onde focar.</p>
+      <div class="pats"><span>Calouro</span><span>Estagiário</span><span>Bacharel</span><span>Examinando</span><span>Aprovado na 1ª fase</span><span>Advogado</span></div>
       <a class="btn claro" href="app.html">Ver a área do aluno</a>
     </div>
     <div class="badges" id="badges"></div>
@@ -261,9 +259,9 @@ footer a{color:#fff}
   <div class="wrap quem">
     <div data-boneco="bem_vindo"></div>
     <div>
-      <span class="rot">Quem conduz a missão</span>
+      <span class="rot">Quem conduz</span>
       <h2 style="margin-top:12px">Líbero Filho</h2>
-      <p class="sub" style="margin-top:12px;max-width:62ch">Professor de Direito Constitucional para a OAB, à frente do @constitucionalgabaritado e coorganizador do Vadão Constitucional · OAB 2ª fase. Na Missão, sou eu que monto o plano, faço o seu encontro individual e respondo no WhatsApp.</p>
+      <p class="sub" style="margin-top:12px;max-width:62ch">Professor de Direito Constitucional para a OAB, à frente do @constitucionalgabaritado e coorganizador do Vadão Constitucional · OAB 2ª fase. Na Missão Aprovação, sou eu que monto o plano, faço a sua mentoria individual e respondo no WhatsApp.</p>
     </div>
   </div>
 </section>
@@ -273,8 +271,8 @@ footer a{color:#fff}
     <div class="preco">
       <div class="esq">
         <span class="rot">Investimento</span>
-        <h2 style="margin-top:12px">Missão Aprovação OAB 48</h2>
-        <p style="margin-top:6px">Reta Final com Líbero</p>
+        <h2 style="margin-top:12px">Missão Aprovação</h2>
+        <p style="margin-top:6px">Com Líbero Filho · reta final da 1ª fase</p>
         <div class="valor"><small>R$</small><span id="preco">300</span></div>
         <p>à vista ou <span id="parcelas">em até 12x no cartão, com juros da plataforma</span>. O valor das parcelas aparece no checkout.</p>
         <div class="linha" style="margin-top:22px">
@@ -301,7 +299,7 @@ footer a{color:#fff}
 </main>
 
 <footer><div class="wrap linha entre">
-  <span>Missão Aprovação OAB 48 · Reta Final com Líbero</span>
+  <span>Missão Aprovação · Com Líbero Filho</span>
   <span><a href="app.html">Área do aluno</a> · <a href="admin.html">Administração</a></span>
 </div></footer>
 <div class="fixo"><a class="btn" href="#investimento" data-cta>Garantir minha vaga · R$ 300</a></div>
@@ -311,28 +309,28 @@ footer a{color:#fff}
 import { boneco, esc, icone, online, sb, dataLocal, hojeISO, diasEntre, FASES, brl } from './js/base.js';
 {
   const ENTREGAS = [
-    ['mira', 'Cronograma com até 30 questões por dia', 'Baterias de questões oficiais da 1ª fase, selecionadas dos 20 exames anteriores, do 28º ao 47º. Matérias prioritárias combinadas com blocos mistos.'],
+    ['calendario', 'Cronograma com até 30 questões por dia', 'Baterias de questões oficiais da 1ª fase, selecionadas dos 20 exames anteriores, do 28º ao 47º. Matérias prioritárias combinadas com blocos mistos.'],
     ['livro', 'Artigos para ler no dia', 'Cada bateria vem com os dispositivos ligados aos temas cobrados. Você resolve primeiro e volta à lei na correção, com indicação de qual artigo, inciso ou parágrafo ler.'],
-    ['radar', '3 simulados de 80 questões', 'Um para diagnóstico, um para acompanhar a evolução e um para ensaiar a prova. Questões reservadas, que não se repetem nas baterias diárias.'],
-    ['alvo', '1 encontro individual comigo', 'Depois do primeiro simulado, por cerca de 25 minutos: sua nota, onde você está perdendo pontos e três prioridades para as semanas seguintes.'],
-    ['raio', 'Suporte individual pelo WhatsApp', 'Canal direto para dúvidas sobre questões, artigos e execução do plano até a prova, nos horários de resposta publicados.'],
-    ['estrela', 'Material e revisão na reta final', 'Resumos e mapas dos temas prioritários ao longo do cronograma. Na última semana, revisão guiada com os erros dos simulados, releitura dos artigos mais importantes e estratégia de prova.']];
+    ['martelo', '3 simulados de 80 questões', 'Na ordem da prova, com cronômetro de 5 horas e folha de respostas. Ao corrigir, você recebe o relatório: acertos por matéria, erros e onde focar.'],
+    ['conversa', '1 mentoria individual comigo', 'Depois do primeiro simulado, por cerca de 25 minutos: sua nota, onde você está perdendo pontos e três prioridades para as semanas seguintes.'],
+    ['zap', 'Suporte individual pelo WhatsApp', 'Canal direto para dúvidas sobre questões, artigos e execução do plano até a prova, nos horários de resposta publicados.'],
+    ['balanca', 'Material e revisão na reta final', 'Resumos e mapas dos temas prioritários ao longo do cronograma. Na última semana, revisão guiada com os erros dos simulados, releitura dos artigos mais importantes e estratégia de prova.']];
   document.getElementById('listaEntregas').innerHTML = ENTREGAS.map(([ic, t, d]) =>
-    `<article class="card mira entrega"><div class="ic">${icone(ic)}</div><h3>${t}</h3><p class="sub">${d}</p></article>`).join('');
+    `<article class="card entrega"><div class="ic">${icone(ic)}</div><h3>${t}</h3><p class="sub">${d}</p></article>`).join('');
   document.getElementById('inclui').innerHTML = ENTREGAS.map(([, t]) => `<li>${icone('escudo', 20)}<span>${t}</span></li>`).join('')
-    + `<li>${icone('escudo', 20)}<span>Área do aluno com XP, patentes, caderno de erros e evolução nos simulados</span></li>`;
+    + `<li>${icone('escudo', 20)}<span>Área do aluno com a lista do dia, XP, patentes da OAB e seu desempenho</span></li>`;
   const SIM = { 1: '1º simulado · 20/12', 2: '2º simulado · 27/12', 3: '3º simulado · 3/1', 4: 'Véspera · checklist da prova' };
   document.getElementById('trilha').innerHTML = FASES.map(f =>
     `<div class="fase"><div class="no">${f.n}</div><span class="per">${f.periodo}</span><h3>${f.nome}</h3><p>${f.txt}</p><span class="sim">${SIM[f.n]}</span></div>`).join('');
-  const BAD = [['foguete', 'Ignição'], ['livro', 'Leitor de lei'], ['chama', 'Órbita estável'], ['radar', 'Diagnóstico'], ['alvo', 'Rota ajustada'],
-    ['sobe', 'Evolução'], ['mira', 'Caçador de erros'], ['raio', 'Combustível extra'], ['estrela', 'Ensaio geral'], ['escudo', 'Linha da aprovação']];
+  const BAD = [['pena', 'Primeira petição'], ['livro', 'Vade Mecum aberto'], ['calendario', 'Prazo em dia'], ['martelo', 'Primeira audiência'], ['conversa', 'Parecer do mentor'],
+    ['sobe', 'Recurso provido'], ['lupa', 'Revisão criminal'], ['relogio', 'Hora extra'], ['balanca', 'Pauta cumprida'], ['escudo', 'Nota de corte']];
   document.getElementById('badges').innerHTML = BAD.map(([ic, n], i) => `<div class="badge ${i > 4 ? 'off' : ''}"><i>${icone(ic, 26)}</i>${n}</div>`).join('');
   const FAQ = [
     ['Quando começa?', 'A missão começa em 14/12 e vai até a véspera da prova. Você recebe o acesso à área do aluno com o seu código assim que a inscrição é confirmada.'],
     ['Trabalho o dia inteiro. Consigo acompanhar?', 'O cronograma foi pensado para isso: 20 questões são o bloco principal e as 10 extras ficam para quando der tempo. Fazendo o principal, corrigindo e lendo a lei, o dia está cumprido.'],
     ['As questões antigas ainda valem?', 'Toda questão é conferida com a legislação atual antes de entrar. As que ficaram prejudicadas por mudança na lei ficam fora das baterias e dos simulados.'],
-    ['Como funciona o encontro individual?', 'Depois do 1º simulado, você escolhe um horário na área do aluno, entre 21 e 23/12. São cerca de 25 minutos para olhar sua nota, ver onde você perde pontos e definir três prioridades.'],
-    ['Qual o horário de resposta no WhatsApp?', 'Os horários de resposta aparecem na área do aluno, junto com o link direto do suporte.'],
+    ['Como funciona a mentoria individual?', 'Depois do 1º simulado, eu marco com você um horário entre 21 e 23/12. Ele aparece no seu cronograma e na missão do dia, com o link da chamada. São cerca de 25 minutos para olhar sua nota, ver onde você perde pontos e definir três prioridades.'],
+    ['Qual o horário de resposta no WhatsApp?', 'Os horários aparecem no botão de suporte da área do aluno, junto com o link direto.'],
     ['Quanto custa?', 'R$ 300 à vista ou em até 12x no cartão, com juros da plataforma. O valor das parcelas aparece no checkout.'],
     ['E o dia 24 e 25/12?', 'São dias de revisão curta e opcional. Descansar também faz parte do plano.']];
   document.getElementById('faq').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
@@ -348,7 +346,7 @@ import { boneco, esc, icone, online, sb, dataLocal, hojeISO, diasEntre, FASES, b
     document.getElementById('vagasTxt').textContent = rest;
     document.getElementById('vagasSub').textContent = rest === 1 ? `vaga de ${total}` : `vagas de ${total}`;
     document.getElementById('vagasBar').style.width = Math.round(ocup / total * 100) + '%';
-    document.getElementById('vagasFinal').textContent = rest ? `Restam ${rest} de ${total} vagas: o número segue a agenda dos encontros individuais.` : 'Vagas esgotadas nesta edição.';
+    document.getElementById('vagasFinal').textContent = rest ? `Restam ${rest} de ${total} vagas: o número segue a agenda das mentorias individuais.` : 'Vagas esgotadas nesta edição.';
   }
   prova('2027-01-10'); vagas(20, 0);
   (async () => {

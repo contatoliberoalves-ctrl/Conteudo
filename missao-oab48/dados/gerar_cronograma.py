@@ -1,4 +1,4 @@
-# Gera dados/cronograma.json (cronograma padrão da Missão OAB 48) e supabase/002_seed.sql.
+# Gera dados/cronograma.json (cronograma padrão da Missão Aprovação) e supabase/002_seed.sql.
 # Os artigos são uma sugestão inicial por matéria: troque no painel pelos dispositivos das questões escolhidas.
 import json
 from datetime import date, timedelta
@@ -77,20 +77,20 @@ def dia(d, fase, tipo, titulo, foco, materias, boneco, artigos=None):
 d0 = date(2026, 12, 14)
 def dt(i): return d0 + timedelta(days=i)
 B = 'Bateria'
-dia(dt(0), 1, 'bateria', 'Ética I', 'Abertura da missão: 20 questões de Ética e até 10 extras. Resolva, corrija e volte ao Estatuto.', ['Ética'], 'bem_vindo')
+dia(dt(0), 1, 'bateria', 'Ética I', 'Primeiro dia: 20 questões de Ética e até 10 extras. Resolva, corrija e volte ao Estatuto.', ['Ética'], 'bem_vindo')
 dia(dt(1), 1, 'bateria', 'Constitucional I', 'Direitos fundamentais, nacionalidade e direitos políticos.', ['Constitucional'], 'constitucional')
 dia(dt(2), 1, 'bateria', 'Ética II', 'Honorários, incompatibilidades e infrações disciplinares.', ['Ética'], 'etica')
 dia(dt(3), 1, 'bateria', 'Constitucional II', 'Organização dos Poderes, processo legislativo e controle de constitucionalidade.', ['Constitucional'], 'professor_livro')
 dia(dt(4), 1, 'bateria', 'Bloco misto I', 'Primeiro bloco misto: as matérias de maior peso juntas, no ritmo da prova.', ['Civil', 'Penal', 'Trabalho', 'Administrativo'], 'mapa_mental', arts('Civil', 'Penal', 'Trabalho', 'Administrativo', n=1))
-dia(dt(5), 1, 'revisao', 'Caderno de erros I', 'Refaça as questões que você errou na semana e releia os artigos marcados. Dia leve, véspera do simulado.', ['Ética', 'Constitucional'], 'revisao', [])
-dia(dt(6), 1, 'simulado', '1º simulado · diagnóstico', '80 questões em 5 horas, como na prova. A atividade do dia é o simulado. Lance a nota e marque seu encontro.', [], 'cronometro', [])
-dia(dt(7), 2, 'bateria', 'Penal + Processo Penal', 'Semana dos encontros individuais. Bateria de Penal e Processo Penal.', ['Penal', 'Processo Penal'], 'importante', arts('Penal', 'Processo Penal', n=2))
+dia(dt(5), 1, 'revisao', 'Revisão de erros I', 'Refaça as questões que você errou na semana e releia os artigos marcados. Dia leve, véspera do simulado.', ['Ética', 'Constitucional'], 'revisao', [])
+dia(dt(6), 1, 'simulado', '1º simulado · diagnóstico', '80 questões em 5 horas, como na prova. A atividade do dia é o simulado. Passe as respostas para a folha e veja o relatório.', [], 'cronometro', [])
+dia(dt(7), 2, 'bateria', 'Penal + Processo Penal', 'Semana das mentorias individuais. Bateria de Penal e Processo Penal.', ['Penal', 'Processo Penal'], 'importante', arts('Penal', 'Processo Penal', n=2))
 dia(dt(8), 2, 'bateria', 'Civil', 'Parte geral, responsabilidade civil, prescrição e sucessões.', ['Civil'], 'anotando')
 dia(dt(9), 2, 'bateria', 'Processo Civil', 'Tutelas, petição inicial e recursos.', ['Processo Civil'], 'estudando')
-dia(dt(10), 2, 'opcional', 'Revisão curta (opcional)', 'Véspera de Natal: 10 questões do seu caderno de erros, se quiser. Descansar também faz parte do plano.', [], 'cafe', [])
+dia(dt(10), 2, 'opcional', 'Revisão curta (opcional)', 'Véspera de Natal: 10 questões que você errou, se quiser. Descansar também faz parte do plano.', [], 'cafe', [])
 dia(dt(11), 2, 'opcional', 'Natal (opcional)', 'Releitura rápida dos artigos que mais apareceram nos seus erros. Só se der vontade.', [], 'comemorando', [])
 dia(dt(12), 2, 'bateria', 'Trabalho + Processo do Trabalho', 'Contrato, jornada, rescisão, reclamação e recursos trabalhistas.', ['Trabalho', 'Processo do Trabalho'], 'notebook', arts('Trabalho', 'Processo do Trabalho', n=2))
-dia(dt(13), 2, 'simulado', '2º simulado · evolução', '80 questões. Compare com o 1º e confira se as três prioridades do encontro andaram.', [], 'meta', [])
+dia(dt(13), 2, 'simulado', '2º simulado · evolução', '80 questões. Compare com o 1º e confira se as três prioridades da mentoria andaram.', [], 'meta', [])
 dia(dt(14), 3, 'bateria', 'Administrativo + Tributário', 'Alternando matérias: Administração Pública e crédito tributário.', ['Administrativo', 'Tributário'], 'ideia', arts('Administrativo', 'Tributário', n=2))
 dia(dt(15), 3, 'bateria', 'Empresarial + CDC + ECA', 'Empresário, sociedades, falência, consumidor e criança e adolescente.', ['Empresarial', 'CDC', 'ECA'], 'documentos', arts('Empresarial', 'CDC', 'ECA', n=2))
 dia(dt(16), 3, 'bateria', 'Matérias de 2 questões', 'Direitos Humanos, Ambiental, Internacional e Filosofia: pontos que muita gente deixa na mesa.', ['Direitos Humanos', 'Ambiental', 'Internacional', 'Filosofia'], 'segredo')
@@ -106,7 +106,7 @@ dia(dt(25), 4, 'revisao', 'Revisão final · Trabalho, Empresarial e Tributário
 dia(dt(26), 4, 'vespera', 'Véspera · checklist da prova', 'Revisão curta, documentos separados, local conferido e cama cedo.', [], 'aprovado', [])
 
 CONFIG = {
- 'nome': 'Missão Aprovação OAB 48',
+ 'nome': 'Missão Aprovação',
  'subtitulo': 'Reta Final com Líbero',
  'prova': '2027-01-10',
  'ranking': False,

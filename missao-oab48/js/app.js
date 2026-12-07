@@ -1,13 +1,15 @@
-// Área do aluno: login por e-mail + código, painel do dia, mapa da missão, caderno de erros, simulados, encontro e suporte.
-import { sb, online, esc, boneco, hojeISO, fmtDia, fmtSem, fmtHora, diasEntre, dataLocal, XP, xpDia, patente, PATENTES,
-  FASES, TIPOS, sequencia, conquistas, icone, padrao, aviso, waLink } from './base.js';
+// Área do aluno: login por e-mail + código, missão do dia (tarefas em lista), cronograma, simulados (download, cronômetro,
+// folha de respostas e relatório), mentoria, desempenho e conquistas. Suporte no botão flutuante do WhatsApp.
+import { sb, online, esc, boneco, marca, hojeISO, fmtDia, fmtSem, diasEntre, XP, xpDia, patente, PATENTES,
+  FASES, TIPOS, sequencia, conquistas, icone, padrao, aviso, waLink, ORDEM_OAB, corrigir } from './base.js';
 
 const raiz = document.getElementById('raiz');
 const CHAVE = 'missao48_acesso', CHAVE_DEMO = 'missao48_demo';
-let S = null;          // estado: { aluno, config, dias, prog{data:p}, sims{n:acertos}, horarios, ranking }
+let S = null;          // { aluno, config, dias, prog{data:p}, sims{n:acertos}, resp{n:[80]}, gabs{n:{link,gabarito,liberado}}, ranking }
 let modo = 'online';   // online | demo
 let hoje = hojeISO();
-let aberto = null;     // data do dia aberto na aba "Dia"
+const abertas = {};    // tarefa aberta em cada lista (chave -> id)
+const verRel = {};     // simulado com a folha reaberta para edição
 
 const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -23,22 +25,29 @@ async function carregarDemo() {
   const salvo = ler(CHAVE_DEMO, null);
   // questões de exemplo nos dias de bateria, só para mostrar a correção
   base.dias.forEach(d => {
-    if (d.tipo === 'bateria') d.questoes = Array.from({ length: 20 }, (_, i) => ({
-      exame: 'exemplo', numero: i + 1, materia: d.materias[i % d.materias.length] || '', gabarito: 'ABCD'[(i * 7 + d.data.length) % 4],
-      dispositivo: d.artigos[i % Math.max(d.artigos.length, 1)] ? `${d.artigos[i % d.artigos.length].lei}, ${d.artigos[i % d.artigos.length].dispositivo}` : '' }));
+    if (d.tipo === 'bateria') d.questoes = Array.from({ length: 30 }, (_, i) => {
+      const a = d.artigos[i % Math.max(d.artigos.length, 1)];
+      return { exame: 'exemplo', numero: i + 1, materia: d.materias[i % d.materias.length] || '', gabarito: 'ABCD'[(i * 7 + d.data.length) % 4],
+        dispositivo: a ? `${a.lei}, ${a.dispositivo}` : '', extra: i >= 20 };
+    });
   });
   const prog = salvo?.prog ?? {
     '2026-12-14': { principal: true, extras: 10, corrigido: true, artigos_lidos: true, erros: [2, 7, 11, 15], refeitos: [2] },
     '2026-12-15': { principal: true, extras: 4, corrigido: true, artigos_lidos: false, erros: [0, 5, 9], refeitos: [] } };
-  const horarios = [21, 22, 23].flatMap(d => ['09:00', '09:30', '10:00', '14:00', '14:30'].map((h, i) => ({
-    id: `h${d}${i}`, inicio: new Date(`2026-12-${d}T${h}:00-03:00`).toISOString(), minutos: 25, livre: !(d === 21 && i < 3), meu: salvo?.horario === `h${d}${i}`, link: '', status: '' })));
-  montar({ aluno: { nome: 'Aluno de demonstração', email: 'demo', prioridades: [] }, config: base.config, dias: base.dias,
-    progresso: Object.entries(prog).map(([data, p]) => ({ data, ...p })), simulados: Object.entries(salvo?.sims ?? {}).map(([n, a]) => ({ numero: +n, acertos: a })),
-    horarios, ranking: null });
+  const gab = Array.from({ length: 80 }, (_, i) => 'ABCD'[(i * 5 + 3) % 4]).join('');
+  montar({ aluno: { nome: 'Aluno de demonstração', email: 'demo', prioridades: [],
+      mentoria_em: '2026-12-22T14:00:00-03:00', mentoria_link: 'https://meet.google.com/', mentoria_feita: false },
+    config: base.config, dias: base.dias,
+    progresso: Object.entries(prog).map(([data, p]) => ({ data, ...p })),
+    simulados: Object.entries(salvo?.sims ?? {}).map(([n, s]) => ({ numero: +n, ...s })),
+    gabaritos: [1, 2, 3].map(n => ({ numero: n, link: '', liberado: true, gabarito: gab })), ranking: null });
 }
 function montar(d) {
-  S = { aluno: d.aluno, config: d.config || {}, dias: d.dias || [], horarios: d.horarios || [], ranking: d.ranking,
-    prog: Object.fromEntries((d.progresso || []).map(p => [p.data, p])), sims: Object.fromEntries((d.simulados || []).map(s => [s.numero, s.acertos])) };
+  S = { aluno: d.aluno, config: d.config || {}, dias: d.dias || [], ranking: d.ranking,
+    prog: Object.fromEntries((d.progresso || []).map(p => [p.data, p])),
+    sims: Object.fromEntries((d.simulados || []).map(s => [s.numero, s.acertos])),
+    resp: Object.fromEntries((d.simulados || []).map(s => [s.numero, s.respostas || []])),
+    gabs: Object.fromEntries((d.gabaritos || []).map(g => [g.numero, g])) };
 }
 async function salvarDia(data, p) {
   S.prog[data] = { ...p, data };
@@ -47,32 +56,29 @@ async function salvarDia(data, p) {
   const { error } = await sb().rpc('missao_salvar', { p_email: a.email, p_codigo: a.codigo, p_data: data, p });
   if (error) aviso('Não salvou. Confira a conexão.');
 }
-async function salvarSimulado(n, acertos) {
-  S.sims[n] = acertos;
-  if (modo === 'demo') return gravar(CHAVE_DEMO, { ...ler(CHAVE_DEMO, {}), sims: S.sims });
-  const a = ler(CHAVE, {});
-  const { error } = await sb().rpc('missao_simulado', { p_email: a.email, p_codigo: a.codigo, p_numero: n, p_acertos: acertos, p_por_materia: {} });
-  if (error) aviso('Não salvou o simulado.');
-}
-async function agendar(id) {
+async function salvarSimulado(n, acertos, por, respostas) {
+  S.sims[n] = acertos; S.resp[n] = respostas;
   if (modo === 'demo') {
-    S.horarios.forEach(h => { h.meu = h.id === id; });
-    gravar(CHAVE_DEMO, { ...ler(CHAVE_DEMO, {}), horario: id }); return true;
+    const sv = ler(CHAVE_DEMO, {}); sv.sims = { ...(sv.sims || {}), [n]: { acertos, por_materia: por, respostas } };
+    return gravar(CHAVE_DEMO, sv);
   }
   const a = ler(CHAVE, {});
-  const { error } = await sb().rpc('missao_agendar', { p_email: a.email, p_codigo: a.codigo, p_horario: id });
-  if (error) { aviso(/ocupado/.test(error.message) ? 'Esse horário acabou de ser ocupado. Escolha outro.' : 'Não deu para marcar.'); }
-  await carregarOnline(a.email, a.codigo); return !error;
+  const { error } = await sb().rpc('missao_simulado', { p_email: a.email, p_codigo: a.codigo, p_numero: n, p_acertos: acertos, p_por_materia: por, p_respostas: respostas });
+  if (error) aviso('Não salvou o simulado. Confira a conexão.');
 }
 
 // ---------- cálculos ----------
 const pDe = d => S.prog[d] || { principal: false, extras: 0, corrigido: false, artigos_lidos: false, erros: [], refeitos: [] };
-const xpTotal = () => Object.values(S.prog).reduce((a, p) => a + xpDia(p), 0) + Object.keys(S.sims).length * XP.simulado + (encontroFeito() ? XP.encontro : 0);
-const encontroFeito = () => S.horarios.some(h => h.meu && h.status === 'feito') || (S.aluno.prioridades || []).length > 0;
-const numSimulado = data => S.dias.filter(d => d.tipo === 'simulado').findIndex(d => d.data === data) + 1;
+const xpTotal = () => Object.values(S.prog).reduce((a, p) => a + xpDia(p), 0) + Object.keys(S.sims).length * XP.simulado + (S.aluno.mentoria_feita ? XP.mentoria : 0);
+const diasSim = () => S.dias.filter(d => d.tipo === 'simulado');
+const numSimulado = data => diasSim().findIndex(d => d.data === data) + 1;
+const ordem = () => (S.config.ordem_oab?.length ? S.config.ordem_oab : ORDEM_OAB);
+const isoDe = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const hora = ts => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const mentoriaDia = () => S.aluno.mentoria_em ? isoDe(S.aluno.mentoria_em) : null;
 function estado(d) {
   const p = S.prog[d.data];
-  const cheio = d.tipo === 'simulado' ? !!S.sims[numSimulado(d.data)] : p && p.principal && (d.tipo !== 'bateria' || (p.corrigido && p.artigos_lidos));
+  const cheio = d.tipo === 'simulado' ? S.sims[numSimulado(d.data)] != null : p && p.principal && (d.tipo !== 'bateria' || (p.corrigido && p.artigos_lidos));
   if (cheio) return 'feito';
   if (p && (p.principal || p.corrigido || p.artigos_lidos || p.extras)) return 'parcial';
   if (d.data === hoje) return 'hoje';
@@ -91,10 +97,204 @@ function todosErros() {
   }
   return out;
 }
+const nomeQ = q => q.exame === 'exemplo' ? `Questão ${esc(q.numero)}` : `Exame ${esc(q.exame)} · questão ${esc(q.numero)}`;
+const dispo = a => `<b>${esc(a.lei)}</b>, ${esc(a.dispositivo)}${a.nota ? ` <span class="sub">· ${esc(a.nota)}</span>` : ''}`;
+
+// ---------- lista de tarefas: a lista é a própria tela, cada item abre o que fazer ----------
+function tog(id, on, txt) { return `<button class="toggle" id="${id}" aria-pressed="${!!on}"><span class="cx"></span>${txt}</button>`; }
+function listaTarefas(el, chave, ts) {
+  const obrig = ts.filter(t => !t.opcional), ok = obrig.filter(t => t.feito).length;
+  const proxima = ts.find(t => !t.feito && !t.bloqueada && !t.opcional) || ts.find(t => !t.feito && !t.bloqueada);
+  const aberta = abertas[chave] !== undefined ? abertas[chave] : proxima?.id;
+  el.innerHTML = `<div class="progTarefas"><span><b>${ok} de ${obrig.length}</b> tarefas feitas${ts.length > obrig.length ? ` <span class="sub">· mais ${ts.length - obrig.length} opcional</span>` : ''}</span>
+      <div class="barra"><i style="width:${obrig.length ? ok / obrig.length * 100 : 0}%"></i></div></div>
+    <ol class="tarefas">${ts.map((t, k) => `<li class="tarefa ${t.feito ? 'ok' : ''} ${t.bloqueada ? 'trava' : ''}" id="t-${t.id}">
+      <button class="tCab" aria-expanded="${aberta === t.id}" data-t="${t.id}">
+        <span class="nT">${t.feito ? '✓' : t.marca || k + 1}</span>
+        <span class="tTxt"><b>${t.titulo}</b><small>${t.resumo}</small></span>
+        <span class="tFim">${t.opcional ? '<span class="chip">opcional</span>' : ''}${t.xp ? `<span class="xp">+${t.xp} XP</span>` : ''}<span class="seta" aria-hidden="true"></span></span></button>
+      <div class="tCorpo" ${aberta === t.id ? '' : 'hidden'}>${t.bloqueada ? `<p class="sub">${t.bloqueada}</p>` : t.corpo}</div></li>`).join('')}</ol>`;
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+    const id = b.dataset.t, abrir = b.getAttribute('aria-expanded') !== 'true';
+    abertas[chave] = abrir ? id : null;
+    el.querySelectorAll('[data-t]').forEach(x => { const on = abrir && x.dataset.t === id; x.setAttribute('aria-expanded', on); x.nextElementSibling.hidden = !on; });
+  });
+  ts.forEach(t => { if (!t.bloqueada && t.ligar) t.ligar(el.querySelector(`#t-${t.id} .tCorpo`)); });
+}
+function irPara(chave, id, alvo) {
+  abertas[chave] = id; render();
+  requestAnimationFrame(() => {
+    const el = document.getElementById(alvo) || document.getElementById(`t-${id}`); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 1800);
+  });
+}
+
+// ---------- tarefas de cada tipo de dia ----------
+function tarefasDia(d) {
+  const p = { ...pDe(d.data) }; p.erros = [...(p.erros || [])]; p.refeitos = [...(p.refeitos || [])];
+  const chave = d.tipo === 'simulado' ? `sim-${numSimulado(d.data)}` : d.data;
+  const salvar = async msg => { await salvarDia(d.data, p); if (msg) aviso(msg); render(); };
+  const link = txt => d.link ? `<a class="btn peq" href="${esc(d.link)}" target="_blank" rel="noopener">${icone('download', 18)} ${txt}</a>` : '<span class="chip alerta">O link aparece aqui quando for publicado</span>';
+  const ts = [];
+  if (mentoriaDia() === d.data) ts.push(tarefaMentoria());
+  if (d.tipo === 'simulado') return [...ts, ...tarefasSimulado(numSimulado(d.data), chave)];
+
+  if (d.tipo === 'vespera') {
+    const lista = S.config.checklist || [];
+    ts.push({ id: 'check', titulo: 'Confira o checklist da prova', resumo: 'Documento, caneta, local e horário. Marque o que já está pronto.', feito: lista.length > 0 && lista.every((_, i) => p.erros.includes(i)),
+      corpo: `<div class="questoes">${lista.map((t, i) => `<label class="qq check"><input type="checkbox" data-c="${i}" ${p.erros.includes(i) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`,
+      ligar: c => c.querySelectorAll('[data-c]').forEach(x => x.onchange = () => { const i = +x.dataset.c; p.erros = x.checked ? [...p.erros, i] : p.erros.filter(y => y !== i); salvar(); }) });
+    ts.push({ id: 'curta', titulo: 'Faça uma revisão curta', resumo: 'Só os artigos que mais geraram erros. Nada de matéria nova.', feito: p.principal, xp: XP.principal,
+      corpo: `<div class="linha"><a class="btn linha peq" href="#desempenho">Ver os artigos que mais errei</a>${tog('tPrinc', p.principal, 'Revisão feita')}</div>`,
+      ligar: c => c.querySelector('#tPrinc').onclick = () => { p.principal = !p.principal; salvar(p.principal ? `Pronto para amanhã. +${XP.principal} XP` : ''); } });
+    return ts;
+  }
+
+  if (d.tipo === 'revisao' || d.tipo === 'opcional') {
+    const erros = todosErros().filter(e => !e.refeito && (!d.materias?.length || d.materias.includes(e.q.materia)));
+    ts.push({ id: 'refazer', titulo: d.tipo === 'opcional' ? 'Revisão curta' : 'Refaça as questões que você errou', opcional: d.tipo === 'opcional', xp: XP.principal, feito: p.principal,
+      resumo: erros.length ? `${erros.length} questões erradas${d.materias?.length ? ' destas matérias' : ''} esperam por você. Refaça sem olhar o gabarito.` : 'Nenhum erro pendente aqui: use o tempo para reler os artigos.',
+      corpo: `${erros.length ? `<div class="questoes">${erros.slice(0, 30).map(e => `<div class="qq"><span class="g">${esc(e.q.gabarito)}</span>
+          <span>${nomeQ(e.q)}<small>errada em ${fmtDia(e.d.data)} · ${esc(e.q.materia || '')}${e.q.dispositivo ? ` · ${esc(e.q.dispositivo)}` : ''}</small></span>
+          <button data-rf="${e.d.data}|${e.i}">refiz</button></div>`).join('')}</div>` : ''}
+        <div class="linha" style="margin-top:12px">${d.link ? link('Abrir a lista do dia') : ''}${tog('tPrinc', p.principal, 'Revisão feita')}</div>`,
+      ligar: c => {
+        c.querySelector('#tPrinc').onclick = () => { p.principal = !p.principal; salvar(p.principal ? `Revisão registrada. +${XP.principal} XP` : ''); };
+        c.querySelectorAll('[data-rf]').forEach(b => b.onclick = async () => { const [dt, i] = b.dataset.rf.split('|'); const q = { ...pDe(dt) }; q.refeitos = [...new Set([...(q.refeitos || []), +i])]; await salvarDia(dt, q); render(); });
+      } });
+    if (d.artigos?.length) ts.push({ id: 'lei', titulo: 'Releia a lei', resumo: `${d.artigos.length} dispositivos ligados aos temas de hoje.`, xp: XP.artigos, feito: p.artigos_lidos, opcional: d.tipo === 'opcional',
+      corpo: `<div class="leis">${d.artigos.map(a => `<div>${dispo(a)}</div>`).join('')}</div><div style="margin-top:12px">${tog('tArt', p.artigos_lidos, 'Li os artigos')}</div>`,
+      ligar: c => c.querySelector('#tArt').onclick = () => { p.artigos_lidos = !p.artigos_lidos; salvar(p.artigos_lidos ? `+${XP.artigos} XP` : ''); } });
+    return ts;
+  }
+
+  // bateria
+  const qs = d.questoes || [], idx = qs.map((q, i) => ({ q, i })), princ = idx.filter(x => !x.q.extra), extras = idx.filter(x => x.q.extra);
+  const errosHoje = p.erros.map(i => ({ q: qs[i], i })).filter(x => x.q);
+  const listaQ = l => `<div class="listaQ">${l.map(({ q }) => `<span>${q.exame === 'exemplo' ? `Q${esc(q.numero)}` : `${esc(q.exame)} · ${esc(q.numero)}`}<small>${esc(q.materia || '')}</small></span>`).join('')}</div>`;
+  ts.push({ id: 'resolver', titulo: `Resolva as ${princ.length || 20} questões principais`, resumo: 'Sem consultar nada, como na prova. Anote suas letras num papel.', xp: XP.principal, feito: p.principal,
+    corpo: `<div class="linha">${link('Abrir as questões do dia')}</div>${princ.length ? `<p class="sub pequeno" style="margin:12px 0 6px">As questões de hoje, nesta ordem:</p>${listaQ(princ)}` : ''}
+      <div style="margin-top:14px">${tog('tPrinc', p.principal, `Terminei as ${princ.length || 20}`)}</div>`,
+    ligar: c => c.querySelector('#tPrinc').onclick = () => { p.principal = !p.principal; abertas[chave] = p.principal ? 'corrigir' : 'resolver'; salvar(p.principal ? `Bloco principal feito. +${XP.principal} XP` : ''); } });
+  ts.push({ id: 'corrigir', titulo: 'Corrija e marque o que errou', resumo: 'Confira com o gabarito oficial. Cada erro leva você ao artigo da tarefa 3.', xp: XP.corrigido, feito: p.corrigido,
+    bloqueada: !p.principal ? 'O gabarito abre quando você marcar a tarefa 1 como feita.' : !qs.length ? 'As questões e o gabarito deste dia aparecem aqui quando forem publicados.' : '',
+    corpo: `<p class="sub pequeno">A letra à esquerda é o gabarito. Toque em <b>Errei</b> nas que você errou: ${qs.length - p.erros.length} de ${qs.length} certas até agora.</p>
+      <div class="questoes">${idx.map(({ q, i }) => `<div class="qq ${p.erros.includes(i) ? 'errei' : ''}"><span class="g" title="Gabarito">${esc(q.gabarito || '?')}</span>
+        <span>${nomeQ(q)}${q.extra ? ' <span class="chip">extra</span>' : ''}<small>${esc(q.materia || '')}${q.dispositivo ? ` · <a href="#" data-ir="${i}">${esc(q.dispositivo)}</a>` : ''}</small></span>
+        <button data-q="${i}" aria-pressed="${p.erros.includes(i)}">${p.erros.includes(i) ? 'Errei ✓' : 'Errei'}</button></div>`).join('')}</div>
+      <div style="margin-top:12px">${tog('tCor', p.corrigido, 'Corrigi tudo')}</div>`,
+    ligar: c => {
+      c.querySelector('#tCor').onclick = () => { p.corrigido = !p.corrigido; abertas[chave] = p.corrigido ? 'lei' : 'corrigir'; salvar(p.corrigido ? `Correção feita. +${XP.corrigido} XP` : ''); };
+      c.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const i = +b.dataset.q; p.erros = p.erros.includes(i) ? p.erros.filter(x => x !== i) : [...p.erros, i]; abertas[chave] = 'corrigir'; salvar(); });
+      c.querySelectorAll('[data-ir]').forEach(a => a.onclick = e => { e.preventDefault(); const i = +a.dataset.ir; irPara(chave, 'lei', p.erros.includes(i) ? `lei-q${i}` : `lei-tema`); });
+    } });
+  ts.push({ id: 'lei', titulo: 'Leia os artigos', resumo: errosHoje.length ? `Primeiro os ${errosHoje.length} dispositivos das questões que você errou, depois os do tema.` : 'Os dispositivos ligados aos temas de hoje.', xp: XP.artigos, feito: p.artigos_lidos,
+    corpo: `${errosHoje.length ? `<p class="rotP">Das questões que você errou</p><div class="leis">${errosHoje.map(({ q, i }) => `<div class="quente" id="lei-q${i}">${q.dispositivo ? `<b>${esc(q.dispositivo)}</b>` : 'Sem dispositivo indicado'}<small>${nomeQ(q)} · gabarito ${esc(q.gabarito)}</small></div>`).join('')}</div>` : ''}
+      ${d.artigos?.length ? `<p class="rotP" id="lei-tema">Do tema de hoje</p><div class="leis">${d.artigos.map(a => `<div>${dispo(a)}</div>`).join('')}</div>` : ''}
+      <div style="margin-top:12px">${tog('tArt', p.artigos_lidos, 'Li os artigos')}</div>`,
+    ligar: c => c.querySelector('#tArt').onclick = () => { p.artigos_lidos = !p.artigos_lidos; abertas[chave] = p.artigos_lidos ? 'extras' : 'lei'; salvar(p.artigos_lidos ? `Lei em dia. +${XP.artigos} XP` : ''); } });
+  ts.push({ id: 'extras', titulo: 'Questões extras', resumo: `Até ${extras.length || 10} questões a mais, se sobrar tempo. Marque quantas fez.`, xp: XP.extra * 10, opcional: true, feito: (p.extras || 0) >= 10,
+    corpo: `${extras.length ? listaQ(extras) : ''}<div class="linha" style="margin-top:12px"><div class="stepper"><button id="menos" aria-label="Menos uma">−</button><output id="ext">${p.extras || 0} / 10</output><button id="mais" aria-label="Mais uma">+</button></div>
+      <span class="sub pequeno">+${XP.extra} XP cada. O gabarito delas também está na tarefa 2.</span></div>`,
+    ligar: c => {
+      const mudar = n => { p.extras = Math.max(0, Math.min(10, (p.extras || 0) + n)); abertas[chave] = 'extras'; salvar(p.extras === 10 && n > 0 ? 'As 10 extras feitas!' : ''); };
+      c.querySelector('#menos').onclick = () => mudar(-1); c.querySelector('#mais').onclick = () => mudar(1);
+    } });
+  return ts;
+}
+function tarefaMentoria() {
+  const a = S.aluno;
+  return { id: 'mentoria', marca: '★', titulo: `Mentoria individual às ${hora(a.mentoria_em)}`, resumo: `Cerca de ${S.config.encontro?.minutos || 25} minutos comigo, por chamada de vídeo.`, feito: !!a.mentoria_feita, xp: XP.mentoria,
+    corpo: `${a.mentoria_link ? `<a class="btn peq" href="${esc(a.mentoria_link)}" target="_blank" rel="noopener">Entrar na chamada</a>` : '<span class="chip alerta">O link da chamada aparece aqui antes do horário</span>'}
+      <p class="sub pequeno" style="margin-top:10px">Tenha à mão o relatório do 1º simulado (aba Simulados) e o seu Desempenho. Saímos com três prioridades para as próximas semanas.</p>` };
+}
+
+// ---------- simulado: baixar, cronômetro, folha de respostas, relatório ----------
+const DUR = 5 * 3600e3;
+const cronoK = n => `missao48_crono_${n}`, folhaK = n => `missao48_folha_${n}`;
+function usadoMs(n) { const c = ler(cronoK(n), { ini: null, acc: 0 }); return c.acc + (c.ini ? Date.now() - c.ini : 0); }
+const fmtT = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+setInterval(() => document.querySelectorAll('[data-crono]').forEach(el => {
+  const ms = DUR - usadoMs(+el.dataset.crono); el.textContent = fmtT(ms); el.classList.toggle('fim', ms <= 0); el.classList.toggle('pouco', ms > 0 && ms < 30 * 60e3);
+}), 1000);
+
+function tarefasSimulado(n, chave) {
+  const g = S.gabs[n] || {}, dia = diasSim()[n - 1], feito = S.sims[n] != null;
+  const c = ler(cronoK(n), { ini: null, acc: 0 }), rodando = !!c.ini, usado = usadoMs(n);
+  const editando = !!verRel[n];
+  const folha = feito && !editando ? S.resp[n] || [] : ler(folhaK(n), S.resp[n]?.length ? S.resp[n] : []);
+  const marcadas = folha.filter(Boolean).length;
+  const gabOk = g.liberado && (g.gabarito || '').length >= 80;
+  let pos = 0;
+  const folhaHtml = ordem().map(([m, q]) => { const ini = pos; pos += q;
+    return `<fieldset><legend>${esc(m)} <small>${ini + 1}${q > 1 ? `–${ini + q}` : ''}</small></legend>${Array.from({ length: q }, (_, k) => { const i = ini + k;
+      return `<div class="fq"><span>${i + 1}</span>${'ABCD'.split('').map(l => `<button data-f="${i}" data-l="${l}" aria-pressed="${folha[i] === l}" aria-label="Questão ${i + 1}, letra ${l}">${l}</button>`).join('')}</div>`; }).join('')}</fieldset>`; }).join('');
+  return [
+    { id: 'baixar', titulo: 'Baixe o caderno do simulado', resumo: `80 questões na ordem da prova da OAB${dia ? `, liberado em ${fmtDia(dia.data)}` : ''}. Imprima ou deixe aberto em outra tela.`, feito: usado > 0 || feito,
+      corpo: g.link ? `<a class="btn peq" href="${esc(g.link)}" target="_blank" rel="noopener">${icone('download', 18)} Baixar o ${n}º simulado</a>` : `<span class="chip alerta">O caderno fica disponível aqui${dia ? ` em ${fmtDia(dia.data)}` : ''}</span>` },
+    { id: 'tempo', titulo: 'Ligue o cronômetro e faça a prova', resumo: '5 horas, como no dia. Marque as respostas no caderno e passe para a folha no fim.', feito: usado > 0 || feito,
+      corpo: `<div class="crono"><output data-crono="${n}">${fmtT(DUR - usado)}</output><div class="linha">
+        <button class="btn peq" id="cIni">${rodando ? 'Pausar' : usado ? 'Continuar' : 'Iniciar o cronômetro'}</button>${usado ? '<button class="btn linha peq" id="cZero">Zerar</button>' : ''}</div></div>
+        <p class="sub pequeno" style="margin-top:8px">O tempo continua contando mesmo se você fechar a página.</p>`,
+      ligar: el => {
+        el.querySelector('#cIni').onclick = () => { const k = ler(cronoK(n), { ini: null, acc: 0 }); gravar(cronoK(n), k.ini ? { ini: null, acc: k.acc + Date.now() - k.ini } : { ini: Date.now(), acc: k.acc }); abertas[chave] = 'tempo'; render(); };
+        const z = el.querySelector('#cZero'); if (z) z.onclick = () => { if (z.dataset.ok !== '1') { z.dataset.ok = '1'; z.textContent = 'Confirmar: zerar'; return; } gravar(cronoK(n), { ini: null, acc: 0 }); abertas[chave] = 'tempo'; render(); };
+      } },
+    { id: 'folha', titulo: 'Passe suas respostas para a folha', resumo: `Toque na letra que você marcou em cada questão. ${marcadas} de 80 preenchidas.`, feito: feito && !editando,
+      corpo: `${feito && !editando ? '<p class="sub pequeno" style="margin-bottom:10px">Folha já corrigida. Para mudar alguma resposta, use "Corrigir minhas respostas" no relatório.</p>' : ''}
+        <div class="folha ${feito && !editando ? 'travada' : ''}">${folhaHtml}</div>
+        ${feito && !editando ? '' : `<div class="linha" style="margin-top:14px"><button class="btn" id="gerar">Corrigir e gerar relatório</button><span class="sub pequeno" id="fCont">${marcadas} de 80 preenchidas</span></div>
+        ${gabOk ? '' : '<p class="chip alerta" style="margin-top:10px">O gabarito oficial ainda não foi liberado. Suas respostas ficam guardadas neste aparelho: volte para gerar o relatório quando ele sair.</p>'}`}`,
+      ligar: el => {
+        if (feito && !editando) return;
+        const f = [...folha]; while (f.length < 80) f.push('');
+        el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+          const i = +b.dataset.f; f[i] = f[i] === b.dataset.l ? '' : b.dataset.l; gravar(folhaK(n), f);
+          el.querySelectorAll(`[data-f="${i}"]`).forEach(x => x.setAttribute('aria-pressed', f[i] === x.dataset.l));
+          el.querySelector('#fCont').textContent = `${f.filter(Boolean).length} de 80 preenchidas`;
+        });
+        el.querySelector('#gerar').onclick = async () => {
+          if (!gabOk) return aviso('O gabarito deste simulado ainda não foi liberado.');
+          const vaz = f.filter(x => !x).length, b = el.querySelector('#gerar');
+          if (vaz && b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = `${vaz} em branco: gerar assim mesmo`; return; }
+          const r = corrigir(f, g.gabarito, ordem()), por = Object.fromEntries(Object.entries(r.por).map(([m, v]) => [m, v.acertos]));
+          verRel[n] = false; abertas[chave] = 'relatorio';
+          await salvarSimulado(n, r.acertos, por, f); localStorage.removeItem(folhaK(n));
+          const k = ler(cronoK(n), null); if (k?.ini) gravar(cronoK(n), { ini: null, acc: k.acc + Date.now() - k.ini });
+          aviso(`${n}º simulado: ${r.acertos}/80. +${XP.simulado} XP`); render();
+          requestAnimationFrame(() => document.getElementById('t-relatorio')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        };
+      } },
+    { id: 'relatorio', titulo: 'Veja o relatório', resumo: 'Acertos, erros por matéria e onde focar daqui para a frente.', feito: feito && !editando,
+      bloqueada: !feito ? 'O relatório aparece quando você corrigir a folha de respostas.' : '',
+      corpo: feito ? relatorio(n) : '',
+      ligar: el => {
+        const e = el.querySelector('#editar'); if (e) e.onclick = () => { gravar(folhaK(n), S.resp[n]); verRel[n] = true; abertas[chave] = 'folha'; render(); };
+        const pr = el.querySelector('#imprimir'); if (pr) pr.onclick = () => window.print();
+      } }];
+}
+function relatorio(n) {
+  const g = S.gabs[n] || {}, resp = S.resp[n] || [];
+  const r = resp.length && (g.gabarito || '').length >= 80 ? corrigir(resp, g.gabarito, ordem()) : null;
+  const ac = S.sims[n], ant = S.sims[n - 1];
+  if (!r) return `<div class="relTopo"><div class="placar"><b>${ac}</b><span>/80</span></div><p class="sub">O relatório por matéria aparece quando a folha de respostas for preenchida.</p></div>`;
+  const ord = ordem().map(([m]) => m).filter(m => r.por[m]);
+  return `<div class="relTopo"><div class="placar ${ac >= 40 ? 'ok' : ''}"><b>${ac}</b><span>/80</span></div>
+      <div><p><b>${ac >= 40 ? `${ac - 40} acima` : `${40 - ac} abaixo`} da nota de corte (40)</b>${ant != null ? ` · ${ac - ant >= 0 ? '+' : ''}${ac - ant} em relação ao ${n - 1}º simulado` : ''}</p>
+      <p class="sub pequeno">${80 - ac - r.branco} erradas · ${r.branco} em branco</p></div></div>
+    <h4 class="rotP">Onde focar</h4>
+    <div class="foco">${r.foco.slice(0, 3).map((f, i) => `<div><b>${i + 1}</b><span><b>${esc(f.materia)}</b>: você deixou ${f.perdidos} ${f.perdidos > 1 ? 'pontos' : 'ponto'} (acertou ${f.acertos} de ${f.total}). ${f.total >= 5 ? 'Peso alto na prova: priorize.' : 'Matéria curta: revisar os artigos rende rápido.'}</span></div>`).join('') || '<p>Nenhum erro. Gabaritou!</p>'}</div>
+    <h4 class="rotP">Por matéria, na ordem da prova</h4>
+    <div class="porMat">${ord.map(m => { const v = r.por[m], pc = v.acertos / v.total * 100;
+      return `<div><span>${esc(m)}</span><div class="barra ${pc < 50 ? 'baixa' : ''}"><i style="width:${pc}%"></i></div><b>${v.acertos}/${v.total}</b></div>`; }).join('')}</div>
+    <h4 class="rotP">Questões que você errou <span class="sub pequeno">(sua letra → gabarito)</span></h4>
+    <div class="errosSim">${r.erros.map(e => `<span title="${esc(e.materia)}"><b>${e.n}</b>${e.marcou || '–'} → ${e.certa}<small>${esc(e.materia)}</small></span>`).join('')}</div>
+    <div class="linha naoImprime" style="margin-top:16px"><button class="btn linha peq" id="imprimir">Salvar relatório em PDF</button><button class="btn linha peq" id="editar">Corrigir minhas respostas</button></div>`;
+}
 
 // ---------- telas ----------
-const ABAS = [['hoje', 'Missão do dia'], ['mapa', 'Mapa'], ['erros', 'Caderno de erros'], ['simulados', 'Simulados'], ['encontro', 'Encontro'], ['conquistas', 'Conquistas'], ['suporte', 'Suporte']];
-function rota() { const h = location.hash.slice(1); return ABAS.some(a => a[0] === h) ? h : h.startsWith('dia-') ? 'dia' : 'hoje'; }
+const ABAS = [['hoje', 'Missão do dia'], ['cronograma', 'Cronograma'], ['simulados', 'Simulados'], ['mentoria', 'Mentoria'], ['desempenho', 'Desempenho'], ['conquistas', 'Conquistas']];
+function rota() { const h = location.hash.slice(1); return ABAS.some(a => a[0] === h) ? h : h.startsWith('dia-') ? 'dia' : h.startsWith('simulado-') ? 'simulados' : 'hoje'; }
 
 function render() {
   const xp = xpTotal(), pt = patente(xp), seq = sequencia(S.dias, S.prog, hoje);
@@ -102,248 +302,179 @@ function render() {
   const feitos = S.dias.filter(d => estado(d) === 'feito').length;
   const atual = diaAtual(), r = rota();
   const primeiro = esc((S.aluno.nome || '').split(' ')[0]);
+  const y = scrollY;
   raiz.innerHTML = `
   ${modo === 'demo' ? '<div class="demo">Modo demonstração: dados de exemplo, salvos só neste navegador. A data simulada é 16/12.</div>' : ''}
   <header class="topo"><div class="wrap">
-    <div class="barraTopo"><a class="marca" href="index.html"><span class="hex">48</span>Missão Aprovação</a>
+    <div class="barraTopo">${marca('index.html')}
       <div class="dir"><button class="sair" id="sair">${modo === 'demo' ? 'Sair da demonstração' : 'Sair'}</button></div></div>
     <div class="heroi">
       ${boneco(atual?.boneco || 'bem_vindo')}
-      <div><span class="rot">${hoje < S.dias[0]?.data ? `Decolagem em ${fmtDia(S.dias[0].data)}` : falta > 0 ? `Faltam ${falta} dias para a prova` : 'Dia de prova'}</span>
-        <h1>${hoje < S.dias[0]?.data ? `Bem-vindo à missão, ${primeiro}` : `Missão do dia, ${primeiro}`}</h1>
+      <div><span class="rot">${hoje < S.dias[0]?.data ? `Começa em ${fmtDia(S.dias[0].data)}` : falta > 0 ? `Faltam ${falta} dias para a prova` : 'Dia de prova'}</span>
+        <h1>${hoje < S.dias[0]?.data ? `Bem-vindo, ${primeiro}` : `Bons estudos, ${primeiro}`}</h1>
         <div class="stats"><div><b>${seq}</b><span>dias seguidos</span></div><div><b>${feitos}/${S.dias.length}</b><span>dias cumpridos</span></div><div><b>${Object.keys(S.sims).length}/3</b><span>simulados</span></div></div></div>
-      <div class="painelXP"><div class="linha entre"><span class="pat">${pt.nome}</span><span class="xp" style="color:var(--gelo)">${xp} XP</span></div>
+      <div class="painelXP"><div class="linha entre"><span class="pat">${pt.nome}</span><span class="xp">${xp} XP</span></div>
         <div class="barra"><i style="width:${pt.pct}%"></i></div>
-        <span class="pequeno" style="color:#B7C6EA">${pt.prox ? `${pt.prox.xp - xp} XP para ${pt.prox.nome}` : 'Patente máxima'}</span></div>
+        <span class="pequeno">${pt.prox ? `${pt.prox.xp - xp} XP para ${pt.prox.nome}` : 'Patente máxima'}</span></div>
     </div>
     <nav class="abas" aria-label="Seções">${ABAS.map(([id, n]) => `<a href="#${id}" ${(r === id || (r === 'dia' && id === 'hoje')) ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
   </div></header>
-  <main class="conteudo"><div class="wrap" id="tela"></div></main>`;
+  <main class="conteudo"><div class="wrap" id="tela"></div></main>
+  ${suporte()}`;
   document.getElementById('sair').onclick = () => { localStorage.removeItem(CHAVE); location.hash = ''; entrar(); };
+  ligarSuporte();
   const tela = document.getElementById('tela');
-  ({ hoje: telaHoje, dia: telaHoje, mapa: telaMapa, erros: telaErros, simulados: telaSimulados, encontro: telaEncontro, conquistas: telaConquistas, suporte: telaSuporte })[r](tela);
+  ({ hoje: telaHoje, dia: telaHoje, cronograma: telaCronograma, simulados: telaSimulados, mentoria: telaMentoria, desempenho: telaDesempenho, conquistas: telaConquistas })[r](tela);
+  if (!render.trocou) scrollTo(0, y);
+  render.trocou = false;
+}
+
+function suporte() {
+  const w = S.config.whatsapp || {}, link = waLink(w.numero, 'Olá, Líbero! Sou aluno da Missão Aprovação e tenho uma dúvida:');
+  return `<div class="suporte"><div class="balao" id="balao" hidden><b>Suporte no WhatsApp</b><p class="sub pequeno">Dúvidas sobre questões, artigos e o plano até a prova. Mande o exame e o número da questão.</p>
+    <p class="pequeno"><b>Respostas:</b> ${esc(w.horarios || 'a definir')}</p>
+    ${link ? `<a class="btn peq" href="${esc(link)}" target="_blank" rel="noopener">Abrir o WhatsApp</a>` : '<p class="sub pequeno">O número aparece aqui em breve.</p>'}</div>
+    <button class="botaoZap" id="zap" aria-expanded="false" aria-controls="balao" aria-label="Suporte no WhatsApp">${icone('zap', 26)}</button></div>`;
+}
+function ligarSuporte() {
+  const b = document.getElementById('zap'), bl = document.getElementById('balao');
+  b.onclick = () => { bl.hidden = !bl.hidden; b.setAttribute('aria-expanded', !bl.hidden); };
 }
 
 function telaHoje(tela) {
   const r = rota();
   const d = r === 'dia' ? S.dias.find(x => `dia-${x.data}` === location.hash.slice(1)) || diaAtual() : diaAtual();
   if (!d) { tela.innerHTML = '<p class="vazio">O cronograma ainda não foi publicado.</p>'; return; }
-  aberto = d.data;
   const idx = S.dias.indexOf(d), ant = S.dias[idx - 1], prox = S.dias[idx + 1];
   const fase = FASES[d.fase - 1];
   tela.innerHTML = `<div class="doisCol">
-    <section class="card mira">
-      <div class="cabDia"><div><span class="rot">Dia ${idx + 1} · ${fmtSem(d.data)} ${fmtDia(d.data)} · Fase ${d.fase}: ${esc(fase?.nome || '')}</span>
+    <section class="card">
+      <div class="cabDia"><div><span class="rot">Dia ${idx + 1} de ${S.dias.length} · ${fmtSem(d.data)} ${fmtDia(d.data)}${d.data === hoje ? ' · hoje' : ''} · ${esc(fase?.nome || '')}</span>
         <h2 style="margin-top:8px">${esc(d.titulo)}</h2></div><span class="chip ${d.tipo === 'simulado' ? 'escuro2' : ''}">${TIPOS[d.tipo] || esc(d.tipo)}</span></div>
       <p class="sub">${esc(d.foco)}</p>
-      ${d.materias?.length ? `<div class="linha" style="margin-top:12px">${d.materias.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
-      <div id="passos" style="margin-top:14px"></div>
+      ${d.materias?.length ? `<div class="linha" style="margin-top:10px;gap:8px">${d.materias.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
+      <h3 class="oQue">O que fazer hoje</h3>
+      <div id="tarefas"></div>
       <div class="linha entre" style="margin-top:18px;border-top:1px solid var(--linha);padding-top:16px">
         ${ant ? `<a class="btn linha peq" href="#dia-${ant.data}">← ${fmtDia(ant.data)}</a>` : '<span></span>'}
         ${prox ? `<a class="btn linha peq" href="#dia-${prox.data}">${fmtDia(prox.data)} →</a>` : ''}</div>
     </section>
     <aside class="lateral" id="lateral"></aside></div>`;
-  passos(d);
+  listaTarefas(document.getElementById('tarefas'), d.tipo === 'simulado' ? `sim-${numSimulado(d.data)}` : d.data, tarefasDia(d));
   lateral(d);
-}
-
-function tog(id, on, txt) { return `<button class="toggle" id="${id}" aria-pressed="${!!on}"><span class="cx"></span>${txt}</button>`; }
-function passos(d) {
-  const el = document.getElementById('passos'), p = { ...pDe(d.data) };
-  p.erros = [...(p.erros || [])]; p.refeitos = [...(p.refeitos || [])];
-  const salvar = async (msg) => { await salvarDia(d.data, p); if (msg) aviso(msg); render(); };
-  const link = d.link ? `<a class="btn peq" href="${esc(d.link)}" target="_blank" rel="noopener">Abrir ${d.tipo === 'simulado' ? 'o simulado' : 'a bateria'}</a>` : '';
-  if (d.tipo === 'simulado') {
-    const n = numSimulado(d.data), v = S.sims[n];
-    el.innerHTML = `<div class="passoDia ${v != null ? 'ok' : ''}"><span class="marcador">${n}</span><div>
-      <h3>${n}º simulado · 80 questões <span class="xp">+${XP.simulado} XP</span></h3>
-      <p class="sub" style="margin:4px 0 12px">Hoje a atividade é o simulado inteiro, com tempo de prova. Depois, lance seus acertos.</p>
-      <div class="linha">${link}<label class="l" for="ac" style="margin:0">Acertos</label>
-        <input class="campo" id="ac" type="number" min="0" max="80" inputmode="numeric" value="${v ?? ''}" style="width:110px">
-        <button class="btn peq" id="lancar">Lançar nota</button></div>
-      ${n === 1 ? '<p class="sub pequeno" style="margin-top:12px">Com a nota lançada, marque seu encontro individual na aba Encontro.</p>' : ''}</div></div>`;
-    document.getElementById('lancar').onclick = async () => {
-      const a = Math.round(+document.getElementById('ac').value);
-      if (!(a >= 0 && a <= 80) || document.getElementById('ac').value === '') return aviso('Digite um número de 0 a 80.');
-      await salvarSimulado(n, a); p.principal = true; await salvar(`Simulado lançado: ${a}/80. +${XP.simulado} XP`);
-    };
-    return;
-  }
-  if (d.tipo === 'vespera') {
-    const lista = S.config.checklist || [];
-    el.innerHTML = `<div class="passoDia ${p.principal ? 'ok' : ''}"><span class="marcador">✓</span><div><h3>Checklist da prova</h3>
-      <div class="questoes">${lista.map((t, i) => `<label class="qq" style="grid-template-columns:28px 1fr"><input type="checkbox" data-c="${i}" ${p.erros.includes(i) ? 'checked' : ''} style="width:22px;height:22px"><span>${esc(t)}</span></label>`).join('')}</div>
-      <div style="margin-top:14px">${tog('tPrinc', p.principal, 'Revisão curta feita')}</div></div></div>`;
-    el.querySelectorAll('[data-c]').forEach(c => c.onchange = () => { const i = +c.dataset.c; p.erros = c.checked ? [...p.erros, i] : p.erros.filter(x => x !== i); salvarDia(d.data, p); });
-    document.getElementById('tPrinc').onclick = () => { p.principal = !p.principal; salvar(p.principal ? `Pronto para amanhã. +${XP.principal} XP` : ''); };
-    return;
-  }
-  if (d.tipo === 'revisao' || d.tipo === 'opcional') {
-    const erros = todosErros().filter(e => !e.refeito && (!d.materias?.length || d.materias.includes(e.q.materia)));
-    el.innerHTML = `<div class="passoDia ${p.principal ? 'ok' : ''}"><span class="marcador">1</span><div>
-      <h3>${d.tipo === 'opcional' ? 'Revisão curta (opcional)' : 'Refaça seus erros'} <span class="xp">+${XP.principal} XP</span></h3>
-      <p class="sub" style="margin:4px 0 10px">${erros.length ? `${erros.length} questões do seu caderno de erros${d.materias?.length ? ' destas matérias' : ''} esperam por você.` : 'Nenhum erro pendente aqui. Use o dia para reler os artigos.'}</p>
-      <div class="linha"><a class="btn linha peq" href="#erros">Abrir caderno de erros</a>${link}${tog('tPrinc', p.principal, 'Revisão feita')}</div></div></div>
-      ${d.artigos?.length ? `<div class="passoDia ${p.artigos_lidos ? 'ok' : ''}"><span class="marcador">2</span><div><h3>Releia a lei <span class="xp">+${XP.artigos} XP</span></h3>
-      <div class="leis">${d.artigos.map(a => `<div><b>${esc(a.lei)}</b>, ${esc(a.dispositivo)}${a.nota ? ` · ${esc(a.nota)}` : ''}</div>`).join('')}</div>
-      <div style="margin-top:12px">${tog('tArt', p.artigos_lidos, 'Li os artigos')}</div></div></div>` : ''}`;
-    document.getElementById('tPrinc').onclick = () => { p.principal = !p.principal; salvar(p.principal ? `Revisão registrada. +${XP.principal} XP` : ''); };
-    const ta = document.getElementById('tArt'); if (ta) ta.onclick = () => { p.artigos_lidos = !p.artigos_lidos; salvar(p.artigos_lidos ? `+${XP.artigos} XP` : ''); };
-    return;
-  }
-  // bateria
-  const qs = d.questoes || [], principais = qs.filter(q => !q.extra), temQ = qs.length > 0;
-  const quentes = new Set(p.erros.map(i => qs[i]?.dispositivo).filter(Boolean));
-  el.innerHTML = `
-    <div class="passoDia ${p.principal ? 'ok' : ''}"><span class="marcador">1</span><div>
-      <h3>Bloco principal · ${principais.length || 20} questões <span class="xp">+${XP.principal} XP</span></h3>
-      <p class="sub" style="margin:4px 0 12px">Resolva sem consultar, como na prova. Só depois abra a correção.</p>
-      <div class="linha">${link}${tog('tPrinc', p.principal, 'Terminei o bloco principal')}</div></div></div>
-    <div class="passoDia ${p.corrigido ? 'ok' : ''}"><span class="marcador">2</span><div>
-      <h3>Correção <span class="xp">+${XP.corrigido} XP</span>${temQ && p.principal ? `<span class="chip">${qs.length - p.erros.length} / ${qs.length} certas</span>` : ''}</h3>
-      ${!temQ ? '<p class="sub" style="margin:4px 0 12px">As questões e o gabarito oficial deste dia aparecem aqui quando forem publicados.</p>'
-        : !p.principal ? '<p class="sub" style="margin-top:4px">O gabarito abre quando você marcar o bloco principal como feito.</p>'
-        : `<p class="sub" style="margin:4px 0 0">Marque as que você errou: elas vão para o seu caderno de erros.</p>
-           <div class="questoes">${qs.map((q, i) => `<div class="qq ${p.erros.includes(i) ? 'errei' : ''}"><span class="g">${esc(q.gabarito || '?')}</span>
-             <span>${q.exame === 'exemplo' ? `Questão de exemplo ${q.numero}` : `${esc(q.exame)} · questão ${esc(q.numero)}`}${q.extra ? ' · extra' : ''}<small>${esc(q.materia || '')}${q.dispositivo ? ` · ${esc(q.dispositivo)}` : ''}</small></span>
-             <button data-q="${i}">${p.erros.includes(i) ? 'errei' : 'marcar erro'}</button></div>`).join('')}</div>`}
-      ${p.principal ? `<div style="margin-top:12px">${tog('tCor', p.corrigido, 'Corrigi tudo')}</div>` : ''}</div></div>
-    <div class="passoDia ${p.artigos_lidos ? 'ok' : ''}"><span class="marcador">3</span><div>
-      <h3>Volte à lei <span class="xp">+${XP.artigos} XP</span></h3>
-      <p class="sub" style="margin-top:4px">${quentes.size ? 'Em amarelo, os dispositivos das questões que você errou hoje.' : 'Os dispositivos ligados aos temas do dia.'}</p>
-      <div class="leis">${[...quentes].map(t => `<div class="quente">${esc(t)}</div>`).join('')}${(d.artigos || []).map(a => `<div><b>${esc(a.lei)}</b>, ${esc(a.dispositivo)}${a.nota ? ` · ${esc(a.nota)}` : ''}</div>`).join('')}</div>
-      <div style="margin-top:12px">${tog('tArt', p.artigos_lidos, 'Li os artigos')}</div></div></div>
-    <div class="passoDia ${p.extras >= 10 ? 'ok' : ''}"><span class="marcador">+</span><div>
-      <h3>Extras <span class="xp">+${XP.extra} XP cada</span></h3>
-      <p class="sub" style="margin:4px 0 12px">Até 10 questões extras, se der tempo.</p>
-      <div class="stepper"><button id="menos" aria-label="Menos uma">−</button><output id="ext">${p.extras || 0} / 10</output><button id="mais" aria-label="Mais uma">+</button></div></div></div>`;
-  document.getElementById('tPrinc').onclick = () => { p.principal = !p.principal; salvar(p.principal ? `Bloco principal feito. +${XP.principal} XP` : ''); };
-  const tc = document.getElementById('tCor'); if (tc) tc.onclick = () => { p.corrigido = !p.corrigido; salvar(p.corrigido ? `Correção feita. +${XP.corrigido} XP` : ''); };
-  document.getElementById('tArt').onclick = () => { p.artigos_lidos = !p.artigos_lidos; salvar(p.artigos_lidos ? `Lei em dia. +${XP.artigos} XP` : ''); };
-  el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const i = +b.dataset.q; p.erros = p.erros.includes(i) ? p.erros.filter(x => x !== i) : [...p.erros, i]; salvar(); });
-  const mudar = n => { p.extras = Math.max(0, Math.min(10, (p.extras || 0) + n)); salvar(p.extras === 10 && n > 0 ? 'As 10 extras! +50 XP no dia' : ''); };
-  document.getElementById('menos').onclick = () => mudar(-1); document.getElementById('mais').onclick = () => mudar(1);
 }
 
 function lateral(d) {
   const el = document.getElementById('lateral');
-  const prio = S.aluno.prioridades || [];
-  const meu = S.horarios.find(h => h.meu);
+  const prio = S.aluno.prioridades || [], m = S.aluno.mentoria_em;
   const mats = [...(d.materiais || []), ...(S.config.materiais || [])];
   el.innerHTML = `
     ${prio.length ? `<section class="card"><span class="rot">Suas 3 prioridades</span>${prio.map((t, i) => `<div class="diretriz"><b>${i + 1}</b><span>${esc(t)}</span></div>`).join('')}</section>` : ''}
-    <section class="card"><span class="rot">Pontos do dia</span>
+    <section class="card"><span class="rot">Mentoria individual</span>
+      <p style="margin-top:8px">${m ? `${S.aluno.mentoria_feita ? 'Feita em' : 'Marcada para'} <b>${fmtSem(isoDe(m))} ${fmtDia(isoDe(m))}, às ${hora(m)}</b>` : 'Depois do 1º simulado eu marco o dia da sua mentoria. Ela aparece aqui e no seu cronograma.'}</p>
+      ${m && !S.aluno.mentoria_feita && isoDe(m) !== d.data ? `<a class="btn linha peq" href="#dia-${isoDe(m)}" style="margin-top:12px">Ver o dia</a>` : ''}</section>
+    <section class="card"><span class="rot">Pontos de hoje</span>
       <div class="num" style="margin:8px 0 2px">${xpDia(pDe(d.data)) + (d.tipo === 'simulado' && S.sims[numSimulado(d.data)] != null ? XP.simulado : 0)} XP</div>
-      <p class="sub pequeno">Principal ${XP.principal} · correção ${XP.corrigido} · lei ${XP.artigos} · extras ${XP.extra} cada · simulado ${XP.simulado}</p></section>
-    <section class="card"><span class="rot">Encontro individual</span>
-      <p style="margin-top:8px">${meu ? `Marcado: <b>${fmtHora(meu.inicio)}</b>` : S.sims[1] != null ? 'Seu 1º simulado está lançado: escolha seu horário.' : 'Depois do 1º simulado (20/12), você escolhe um horário entre 21 e 23/12.'}</p>
-      <a class="btn linha peq" href="#encontro" style="margin-top:12px">${meu ? 'Ver encontro' : 'Ver horários'}</a></section>
-    ${mats.length ? `<section class="card"><span class="rot">Materiais</span><div class="leis">${mats.map(m => `<div><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a></div>`).join('')}</div></section>` : ''}
-    <section class="card"><span class="rot">Dúvida em alguma questão?</span><p class="sub" style="margin:8px 0 12px">${esc(S.config.whatsapp?.horarios || '')}</p>
-      <a class="btn linha peq" href="#suporte">Falar no WhatsApp</a></section>`;
+      <p class="sub pequeno">Cada tarefa mostra quanto vale. O XP sobe sua patente, de Calouro a Advogado.</p></section>
+    ${mats.length ? `<section class="card"><span class="rot">Materiais</span><div class="leis">${mats.map(x => `<div><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a></div>`).join('')}</div></section>` : ''}`;
 }
 
-function telaMapa(tela) {
-  tela.innerHTML = `<h2>Mapa da missão</h2><p class="sub" style="margin-top:6px">Toque num dia para abrir. Os simulados são os chefes de cada fase.</p>
-    <div class="legenda" style="margin:14px 0 24px"><span style="--c:var(--a3)">cumprido</span><span style="--c:#AFC8F7">em andamento</span><span style="--c:var(--gelo)">hoje</span><span style="--c:#F2B8C1">ficou para trás</span><span style="--c:var(--ouro)">simulado feito</span></div>
-    <div class="fases">${FASES.map(f => `<section class="card mira faseMapa"><h3>Fase ${f.n} · ${f.nome} <small>${f.periodo}</small></h3><p class="sub pequeno" style="margin-top:4px">${f.txt}</p>
-      <div class="nos">${S.dias.filter(d => d.fase === f.n).map(d => {
-        const e = estado(d), i = S.dias.indexOf(d) + 1;
-        return `<button class="no ${e} ${d.tipo === 'simulado' ? 'chefe' : ''} ${d.tipo === 'opcional' ? 'opc' : ''}" data-d="${d.data}" title="${esc(d.titulo)}"><i>${d.tipo === 'simulado' ? 'S' + numSimulado(d.data) : i}</i>${fmtDia(d.data)}</button>`; }).join('')}
-      ${f.n === 4 ? `<span class="no chefe"><i>${icone('estrela', 26)}</i>Prova ${fmtDia(S.config.prova || '2027-01-10')}</span>` : ''}</div></section>`).join('')}</div>`;
-  tela.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { location.hash = 'dia-' + b.dataset.d; });
+function telaCronograma(tela) {
+  const md = mentoriaDia();
+  tela.innerHTML = `<h2>Cronograma</h2><p class="sub" style="margin-top:6px">${S.dias.length} dias até a prova. Toque num dia para ver as tarefas.</p>
+    <div class="legenda" style="margin:14px 0 22px"><span class="lg feito">cumprido</span><span class="lg parcial">começado</span><span class="lg hoje">hoje</span><span class="lg perdido">ficou para trás</span></div>
+    <div class="fases">${FASES.map(f => `<section><h3 class="faseT">${f.n}. ${f.nome} <small>${f.periodo}</small></h3><p class="sub pequeno" style="margin:4px 0 12px">${f.txt}</p>
+      <div class="dias">${S.dias.filter(d => d.fase === f.n).map(d => {
+        const e = estado(d), ns = numSimulado(d.data);
+        return `<a class="dia ${e} ${d.tipo}" href="#dia-${d.data}"><span class="dData"><b>${fmtDia(d.data)}</b>${fmtSem(d.data)}</span><span class="dTit">${esc(d.titulo)}</span>
+          <span class="dTags">${d.tipo === 'simulado' ? `<span class="chip escuro2">${ns}º simulado${S.sims[ns] != null ? ` · ${S.sims[ns]}/80` : ''}</span>` : d.tipo !== 'bateria' ? `<span class="chip">${TIPOS[d.tipo]}</span>` : ''}
+          ${md === d.data ? `<span class="chip ok">Mentoria ${hora(S.aluno.mentoria_em)}</span>` : ''}</span></a>`; }).join('')}
+      ${f.n === 4 ? `<div class="dia prova"><span class="dData"><b>${fmtDia(S.config.prova || '2027-01-10')}</b>${fmtSem(S.config.prova || '2027-01-10')}</span><span class="dTit">Prova da OAB</span></div>` : ''}</div></section>`).join('')}</div>`;
 }
 
-function telaErros(tela) {
+function telaSimulados(tela) {
+  const sd = diasSim(), h = location.hash.match(/simulado-(\d)/);
+  const n = h ? +h[1] : ([1, 2, 3].find(k => S.sims[k] == null && sd[k - 1] && sd[k - 1].data <= hoje) || [1, 2, 3].find(k => S.sims[k] == null) || 3);
+  tela.innerHTML = `<div class="doisCol"><section class="card">
+      <h2>Simulados</h2>
+      <div class="seg" role="tablist" style="margin-top:14px">${[1, 2, 3].map(k => `<a role="tab" href="#simulado-${k}" aria-selected="${k === n}">${k}º simulado<small>${sd[k - 1] ? fmtDia(sd[k - 1].data) : ''}${S.sims[k] != null ? ` · ${S.sims[k]}/80` : ''}</small></a>`).join('')}</div>
+      <p class="sub" style="margin:14px 0 4px">80 questões na ordem da prova, com 5 horas. Siga as quatro tarefas abaixo.</p>
+      <div id="tarefas"></div></section>
+    <aside class="lateral"><section class="card"><span class="rot">Evolução</span>${grafico()}</section>
+      <section class="card"><span class="rot">Ordem da prova</span><div class="ordem">${ordem().map(([m, q]) => `<span>${esc(m)}<b>${q}</b></span>`).join('')}</div></section></aside></div>`;
+  listaTarefas(document.getElementById('tarefas'), `sim-${n}`, tarefasSimulado(n, `sim-${n}`));
+}
+function grafico() {
+  const sd = diasSim();
+  return `<div class="grafSim"><div class="linhaAprov" style="bottom:50%"><span>40 · corte</span></div>
+    ${[1, 2, 3].map(n => { const v = S.sims[n]; return `<div class="col">${v != null ? `<b style="bottom:calc(${v / 80 * 100}% + 6px)">${v}</b>` : ''}<i style="height:${v != null ? v / 80 * 100 : 0}%"></i></div>`; }).join('')}</div>
+    <div class="eixo">${[1, 2, 3].map(n => `<span>${n}º · ${fmtDia(sd[n - 1]?.data || '2026-12-20')}</span>`).join('')}</div>`;
+}
+
+function telaMentoria(tela) {
+  const a = S.aluno, m = a.mentoria_em, prio = a.prioridades || [], min = S.config.encontro?.minutos || 25;
+  tela.innerHTML = `<div class="doisCol"><section class="card"><h2>Mentoria individual</h2>
+    <p class="sub" style="margin:8px 0 18px">Cerca de ${min} minutos comigo, depois do 1º simulado. Olhamos sua nota, achamos onde você está perdendo pontos e definimos três prioridades para as semanas seguintes.</p>
+    ${m ? `<div class="agenda"><div class="calDia"><small>${new Date(m).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small><b>${new Date(m).getDate()}</b><small>${fmtSem(isoDe(m))}</small></div>
+        <div><b class="grande">${hora(m)}</b><p class="sub">${a.mentoria_feita ? 'Mentoria realizada.' : 'Chamada de vídeo. O link abre aqui e na sua Missão do dia.'}</p>
+        ${a.mentoria_link && !a.mentoria_feita ? `<a class="btn peq" href="${esc(a.mentoria_link)}" target="_blank" rel="noopener" style="margin-top:10px">Entrar na chamada</a>` : ''}</div></div>`
+      : `<p class="vazio">Eu marco o dia e o horário da sua mentoria depois do 1º simulado (20/12). Quando estiver marcada, ela aparece aqui, no seu cronograma e na missão do dia.</p>`}
+    <h3 style="margin-top:22px;font-size:18px">Para aproveitar melhor</h3>
+    <ol class="prep"><li>Corrija o 1º simulado na aba Simulados: o relatório por matéria é o ponto de partida.</li><li>Dê uma olhada no seu Desempenho, principalmente nos artigos que mais geraram erros.</li><li>Anote as dúvidas que quer tirar comigo.</li></ol></section>
+    <aside class="lateral"><section class="card"><span class="rot">Suas 3 prioridades</span>${prio.length ? prio.map((t, i) => `<div class="diretriz"><b>${i + 1}</b><span>${esc(t)}</span></div>`).join('') : '<p class="sub" style="margin-top:8px">Definidas na mentoria, aparecem aqui e ao lado da sua missão do dia.</p>'}</section>
+    <section class="card bonecoCard">${boneco('apontando_esquerda')}</section></aside></div>`;
+}
+
+function telaDesempenho(tela) {
   const erros = todosErros();
   const porMat = {}, porDisp = {};
-  erros.forEach(e => { porMat[e.q.materia || 'Outras'] = (porMat[e.q.materia || 'Outras'] || 0) + 1; if (e.q.dispositivo) porDisp[e.q.dispositivo] = (porDisp[e.q.dispositivo] || 0) + 1; });
-  const top = Object.entries(porDisp).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const max = Math.max(1, ...Object.values(porMat));
-  tela.innerHTML = `<div class="doisCol"><section class="card mira"><div class="linha entre"><h2>Caderno de erros</h2><span class="chip">${erros.filter(e => e.refeito).length} / ${erros.length} refeitas</span></div>
-    <p class="sub" style="margin:6px 0 14px">Tudo o que você marcou como erro nas correções. Refaça e marque: cada uma refeita conta para a conquista Caçador de erros.</p>
-    ${erros.length ? `<div class="questoes">${erros.map(e => `<div class="qq ${e.refeito ? '' : 'errei'}"><span class="g">${esc(e.q.gabarito)}</span>
-      <span>${e.q.exame === 'exemplo' ? `Exemplo ${e.q.numero}` : `${esc(e.q.exame)} · questão ${esc(e.q.numero)}`}<small>${fmtDia(e.d.data)} · ${esc(e.q.materia || '')}${e.q.dispositivo ? ` · ${esc(e.q.dispositivo)}` : ''}</small></span>
-      <button data-d="${e.d.data}" data-i="${e.i}">${e.refeito ? 'refeita ✓' : 'marcar refeita'}</button></div>`).join('')}</div>` : '<p class="vazio">Nenhum erro marcado ainda. Eles aparecem aqui quando você corrige uma bateria.</p>'}</section>
-    <aside class="lateral"><section class="card"><span class="rot">Erros por matéria</span><div style="display:grid;gap:10px;margin-top:12px">${Object.entries(porMat).sort((a, b) => b[1] - a[1]).map(([m, n]) =>
-      `<div><div class="linha entre pequeno"><span>${esc(m)}</span><b>${n}</b></div><div class="barra"><i style="width:${n / max * 100}%"></i></div></div>`).join('') || '<p class="sub">Sem dados ainda.</p>'}</div></section>
-    <section class="card"><span class="rot">Artigos que mais geraram erros</span><div class="leis">${top.map(([t, n]) => `<div class="quente">${esc(t)} · ${n}×</div>`).join('') || '<p class="sub">Sem dados ainda.</p>'}</div></section></aside></div>`;
+  for (const d of S.dias) { const p = S.prog[d.data]; if (!p?.corrigido || !d.questoes?.length) continue;
+    d.questoes.forEach((q, i) => { const m = q.materia || 'Outras'; porMat[m] ||= { t: 0, e: 0 }; porMat[m].t++; if ((p.erros || []).includes(i)) porMat[m].e++; }); }
+  erros.forEach(e => { if (e.q.dispositivo) porDisp[e.q.dispositivo] = (porDisp[e.q.dispositivo] || 0) + 1; });
+  const top = Object.entries(porDisp).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const tot = Object.values(porMat).reduce((a, v) => ({ t: a.t + v.t, e: a.e + v.e }), { t: 0, e: 0 });
+  const pend = erros.filter(e => !e.refeito);
+  tela.innerHTML = `<h2>Desempenho</h2>
+    <div class="kpis" style="margin:16px 0 22px">
+      <div class="card"><b>${tot.t ? Math.round((tot.t - tot.e) / tot.t * 100) + '%' : '–'}</b><span>de acerto nas baterias corrigidas</span></div>
+      <div class="card"><b>${[1, 2, 3].map(n => S.sims[n] ?? '–').join(' · ')}</b><span>acertos nos simulados</span></div>
+      <div class="card"><b>${pend.length}</b><span>erros para refazer</span></div></div>
+    <div class="doisCol"><section class="card"><div class="linha entre"><h3>Caderno de erros</h3><span class="chip">${erros.filter(e => e.refeito).length} / ${erros.length} refeitas</span></div>
+      <p class="sub pequeno" style="margin:6px 0 12px">Tudo o que você marcou como erro nas correções, com o artigo de cada uma. Refaça e marque.</p>
+      ${erros.length ? `<div class="questoes">${erros.map(e => `<div class="qq ${e.refeito ? '' : 'errei'}"><span class="g">${esc(e.q.gabarito)}</span>
+        <span>${nomeQ(e.q)}<small><a href="#dia-${e.d.data}">${fmtDia(e.d.data)}</a> · ${esc(e.q.materia || '')}${e.q.dispositivo ? ` · <b>${esc(e.q.dispositivo)}</b>` : ''}</small></span>
+        <button data-d="${e.d.data}" data-i="${e.i}">${e.refeito ? 'refeita ✓' : 'refiz'}</button></div>`).join('')}</div>` : '<p class="vazio">Nenhum erro marcado ainda. Eles aparecem aqui quando você corrige uma bateria.</p>'}</section>
+    <aside class="lateral"><section class="card"><span class="rot">Acerto por matéria (baterias)</span><div class="porMat" style="margin-top:12px">${Object.entries(porMat).sort((a, b) => a[1].e / a[1].t - b[1].e / b[1].t).reverse().map(([m, v]) => { const pc = (v.t - v.e) / v.t * 100;
+      return `<div><span>${esc(m)}</span><div class="barra ${pc < 50 ? 'baixa' : ''}"><i style="width:${pc}%"></i></div><b>${Math.round(pc)}%</b></div>`; }).join('') || '<p class="sub">Aparece depois da primeira correção.</p>'}</div></section>
+    <section class="card"><span class="rot">Artigos que mais geraram erros</span><div class="leis">${top.map(([t, n]) => `<div class="quente">${esc(t)} <small>${n} ${n > 1 ? 'erros' : 'erro'}</small></div>`).join('') || '<p class="sub">Sem dados ainda.</p>'}</div></section>
+    <section class="card"><span class="rot">Simulados</span>${grafico()}</section></aside></div>`;
   tela.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
     const data = b.dataset.d, i = +b.dataset.i, p = { ...pDe(data) }; const r = new Set(p.refeitos || []);
     r.has(i) ? r.delete(i) : r.add(i); p.refeitos = [...r]; await salvarDia(data, p); render();
   });
 }
 
-function telaSimulados(tela) {
-  const sd = S.dias.filter(d => d.tipo === 'simulado');
-  const nomes = ['Diagnóstico', 'Evolução', 'Ensaio da prova'];
-  tela.innerHTML = `<h2>Simulados</h2><p class="sub" style="margin:6px 0 18px">80 questões cada. A linha amarela marca 40 acertos, o mínimo para passar na 1ª fase.</p>
-    <div class="doisCol"><section class="card mira"><div class="grafSim" id="graf">
-      <div class="linhaAprov" style="bottom:${40 / 80 * 100}%"><span>40 · aprovação</span></div>
-      ${[1, 2, 3].map(n => { const v = S.sims[n]; return `<div class="col">${v != null ? `<b style="bottom:calc(${v / 80 * 100}% + 6px)">${v}</b>` : ''}<i style="height:${v != null ? v / 80 * 100 : 0}%"></i></div>`; }).join('')}</div>
-      <div class="eixo">${[1, 2, 3].map(n => `<span>${n}º · ${fmtDia(sd[n - 1]?.data || '2026-12-20')}</span>`).join('')}</div></section>
-    <div class="sims" style="grid-template-columns:minmax(0,1fr)">${[1, 2, 3].map(n => `<div class="card"><div class="linha entre"><b style="font-family:var(--fd)">${n}º simulado · ${nomes[n - 1]}</b><span class="chip ${S.sims[n] != null ? 'ok' : ''}">${S.sims[n] != null ? `${S.sims[n]}/80` : sd[n - 1] ? fmtDia(sd[n - 1].data) : ''}</span></div>
-      <div class="linha" style="margin-top:10px"><input class="campo" type="number" min="0" max="80" inputmode="numeric" aria-label="Acertos no ${n}º simulado" id="s${n}" value="${S.sims[n] ?? ''}" style="width:110px"><button class="btn peq" data-s="${n}">Salvar</button>
-      ${sd[n - 1] ? `<a class="btn linha peq" href="#dia-${sd[n - 1].data}">Abrir o dia</a>` : ''}</div></div>`).join('')}</div></div>`;
-  tela.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
-    const n = +b.dataset.s, inp = document.getElementById('s' + n), v = Math.round(+inp.value);
-    if (inp.value === '' || !(v >= 0 && v <= 80)) return aviso('Digite um número de 0 a 80.');
-    await salvarSimulado(n, v); aviso(`${n}º simulado: ${v}/80`); render();
-  });
-}
-
-function telaEncontro(tela) {
-  const meu = S.horarios.find(h => h.meu), prio = S.aluno.prioridades || [];
-  const porDia = {};
-  S.horarios.forEach(h => { const k = new Date(h.inicio).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }); (porDia[k] ||= []).push(h); });
-  const min = S.config.encontro?.minutos || 25;
-  tela.innerHTML = `<div class="doisCol"><section class="card mira"><h2>Encontro individual</h2>
-    <p class="sub" style="margin:8px 0 16px">Cerca de ${min} minutos comigo, depois do 1º simulado. A gente olha sua nota, acha onde você está perdendo pontos e define três prioridades para as semanas seguintes.</p>
-    ${S.sims[1] == null ? '<p class="chip alerta" style="margin-bottom:14px">Lance a nota do 1º simulado antes do encontro: é com ela que a gente trabalha.</p>' : ''}
-    ${meu ? `<div class="card" style="background:var(--suave);box-shadow:none;margin-bottom:18px"><b style="font-family:var(--fd)">Seu horário: ${fmtHora(meu.inicio)}</b>
-      ${meu.link ? `<p style="margin-top:6px"><a href="${esc(meu.link)}" target="_blank" rel="noopener">Entrar na chamada</a></p>` : '<p class="sub pequeno" style="margin-top:6px">O link da chamada aparece aqui antes do encontro.</p>'}
-      ${meu.status === 'marcado' ? '<button class="btn linha peq" id="desmarcar" style="margin-top:10px">Desmarcar</button>' : ''}</div>` : ''}
-    ${Object.keys(porDia).length ? Object.entries(porDia).map(([dia, hs]) => `<h3 style="font-size:16px;text-transform:capitalize">${dia}</h3>
-      <div class="slots">${hs.map(h => `<button class="slot ${h.meu ? 'meu' : ''}" data-h="${esc(h.id)}" ${!h.livre && !h.meu ? 'disabled' : ''}>${new Date(h.inicio).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</button>`).join('')}</div>`).join('')
-      : '<p class="vazio">Os horários dos encontros ainda vão ser abertos.</p>'}</section>
-    <aside class="lateral"><section class="card"><span class="rot">Suas 3 prioridades</span>${prio.length ? prio.map((t, i) => `<div class="diretriz"><b>${i + 1}</b><span>${esc(t)}</span></div>`).join('') : '<p class="sub" style="margin-top:8px">Definidas no encontro, aparecem aqui e no topo do seu dia.</p>'}</section>
-    <section class="card">${boneco('apontando_esquerda')}</section></aside></div>`;
-  tela.querySelectorAll('[data-h]').forEach(b => b.onclick = async () => { if (b.classList.contains('meu')) return; if (await agendar(b.dataset.h)) aviso('Encontro marcado!'); render(); });
-  const dm = document.getElementById('desmarcar'); if (dm) dm.onclick = async () => { await agendar(null); aviso('Horário liberado.'); render(); };
-  tela.querySelector('aside .card:last-child .boneco').style.height = '220px';
-}
-
 function telaConquistas(tela) {
   const xp = xpTotal(), pt = patente(xp);
-  const cs = conquistas(S.dias, S.prog, S.sims, encontroFeito());
+  const cs = conquistas(S.dias, S.prog, S.sims, S.aluno.mentoria_feita);
   tela.innerHTML = `<div class="doisCol"><section><h2>Conquistas</h2><p class="sub" style="margin:6px 0 18px">${cs.filter(c => c.ok).length} de ${cs.length} destravadas.</p>
     <div class="badges">${cs.map(c => `<div class="badge ${c.ok ? '' : 'off'}"><i>${icone(c.ic, 28)}</i><b>${c.nome}</b><small>${c.txt}</small></div>`).join('')}</div></section>
-    <aside class="lateral"><section class="card mira"><span class="rot">Patentes</span><div class="escada" style="margin-top:12px">${PATENTES.map((p, i) =>
-      `<div class="${i + 1 === pt.nivel ? 'atual' : i + 1 < pt.nivel ? 'passou' : ''}"><span>${p.nome}</span><span>${p.xp} XP</span></div>`).join('')}</div></section>
+    <aside class="lateral"><section class="card"><span class="rot">Patentes</span><div class="escada" style="margin-top:12px">${PATENTES.map((p, i) =>
+      `<div class="${i + 1 === pt.nivel ? 'atual' : i + 1 < pt.nivel ? 'passou' : ''}"><span>${p.nome}</span><span>${p.xp} XP</span></div>`).join('')}</div>
+      <p class="sub pequeno" style="margin-top:12px">Bloco principal ${XP.principal} · correção ${XP.corrigido} · artigos ${XP.artigos} · extras ${XP.extra} cada · simulado ${XP.simulado} · mentoria ${XP.mentoria}</p></section>
     ${S.ranking ? `<section class="card"><span class="rot">Ranking da turma</span><table style="margin-top:8px"><tbody>${S.ranking.slice(0, 20).map((r, i) => `<tr${r.eu ? ' style="font-weight:700;color:var(--a3)"' : ''}><td>${i + 1}º</td><td>${esc(r.nome)}</td><td class="n">${r.xp} XP</td></tr>`).join('')}</tbody></table></section>` : ''}</aside></div>`;
-}
-
-function telaSuporte(tela) {
-  const w = S.config.whatsapp || {}, link = waLink(w.numero, 'Olá, Líbero! Sou da Missão OAB 48 e tenho uma dúvida:');
-  tela.innerHTML = `<div class="doisCol"><section class="card mira"><h2>Suporte pelo WhatsApp</h2>
-    <p class="sub" style="margin:8px 0 16px">Canal direto para dúvidas sobre questões, artigos e execução do plano até a prova. Mande o número do exame e da questão para eu achar mais rápido.</p>
-    <p><b>Horários de resposta:</b> ${esc(w.horarios || 'a definir')}</p>
-    ${link ? `<p style="margin-top:16px"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Abrir o WhatsApp</a></p><p class="sub pequeno" style="margin-top:8px">Número: ${esc(w.numero)}</p>` : '<p class="vazio" style="margin-top:16px">O número do suporte aparece aqui em breve.</p>'}</section>
-    <aside class="lateral"><section class="card">${boneco('podcast')}</section>
-    ${(S.config.materiais || []).length ? `<section class="card"><span class="rot">Materiais da missão</span><div class="leis">${S.config.materiais.map(m => `<div><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a></div>`).join('')}</div></section>` : ''}</aside></div>`;
-  tela.querySelector('aside .boneco').style.height = '220px';
 }
 
 // ---------- entrada ----------
 function telaLogin(erro = '') {
-  raiz.innerHTML = `<div class="login"><div class="lado"><a class="marca" href="index.html" style="display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:700 17px var(--fd)"><span class="hex" style="background:#fff;color:var(--a1)">48</span>Missão Aprovação OAB 48</a>
-      ${boneco('bem_vindo')}<div><h1 style="font-size:clamp(28px,3.6vw,44px)">Pronto para a missão de hoje?</h1><p style="margin-top:10px;color:#C9D6F3">Questões reais, a lei na correção e cada dia cumprido valendo XP até a prova.</p></div></div>
+  raiz.innerHTML = `<div class="login"><div class="lado">${marca('index.html')}
+      ${boneco('bem_vindo')}<div><h1 style="font-size:clamp(28px,3.6vw,44px)">Sua missão de hoje está pronta.</h1><p style="margin-top:10px;color:#C9D6F3">Questões reais, a lei na correção e cada dia cumprido valendo XP até a prova.</p></div></div>
     <form id="f" novalidate><h2>Entrar</h2><p class="sub">Use o e-mail da sua inscrição e o código de acesso que você recebeu.</p>
       <div><label class="l" for="em">E-mail</label><input class="campo" id="em" type="email" autocomplete="email" required></div>
       <div><label class="l" for="cd">Código de acesso</label><input class="campo" id="cd" autocomplete="one-time-code" required style="text-transform:uppercase;letter-spacing:.12em"></div>
       <p class="pequeno" style="color:var(--erro);min-height:1.4em" id="erro">${esc(erro)}</p>
-      <button class="btn" type="submit">Entrar na missão</button>
-      <button class="btn linha" type="button" id="demo">Explorar a demonstração</button>
+      <button class="btn" type="submit">Entrar</button>
+      <button class="btn linha" type="button" id="demo">Ver a demonstração</button>
       <p class="sub pequeno">Perdeu o código? Chame no WhatsApp do suporte.</p></form></div>`;
   document.getElementById('demo').onclick = () => iniciarDemo();
   document.getElementById('f').onsubmit = async e => {
@@ -362,5 +493,5 @@ async function entrar() {
   if (a) { try { await carregarOnline(a.email, a.codigo); return render(); } catch { localStorage.removeItem(CHAVE); } }
   telaLogin();
 }
-addEventListener('hashchange', () => { if (S) { render(); scrollTo({ top: 0, behavior: 'smooth' }); } });
+addEventListener('hashchange', () => { if (S) { render.trocou = true; render(); scrollTo({ top: 0, behavior: 'smooth' }); } });
 entrar();

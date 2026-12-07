@@ -1,10 +1,10 @@
-/* Missão Aprovação OAB 48
-   VOICE  painel de missão: confiante, preciso, sem barulho
-   IDEA   console de lançamento — o cronograma é uma trajetória com fases, checkpoints e a prova como destino
-   PICTURE os bonecos do Líbero como tripulação, em órbita, sobre o degradê azul
-   COLOUR branco puro + azul profundo em degradê (mata-noite → cobalto), gelo #7FD3FF só como brilho
-   TYPE   Chakra Petch (títulos, números de HUD) + Manrope (texto)
-   LAYOUT faixas cheias alternando branco e degradê; cartões com cantos de mira */
+/* Missão Aprovação · Com Líbero Filho
+   VOICE  professor do lado: direto, prático, sem barulho
+   IDEA   o plano até a prova como uma lista de tarefas do dia; o jogo (XP, patentes da OAB) só reforça
+   PICTURE os bonecos do Líbero apontando o que fazer, sobre branco ou o degradê azul
+   COLOUR branco puro + azul profundo em degradê (noite → cobalto), gelo #7FD3FF em detalhes
+   TYPE   Archivo (títulos e números) + Manrope (texto)
+   LAYOUT faixas cheias alternando branco e degradê; cartões limpos; símbolo M com visto */
 :root{color-scheme:light;
   --bg:#fff;--ink:#0B1430;--sub:#56627E;--linha:#E2E7F1;--suave:#F4F7FC;
   --a0:#040A1C;--a1:#0A1A3F;--a2:#11306E;--a3:#1E4FB0;--a4:#3B74E0;--gelo:#7FD3FF;
@@ -12,7 +12,7 @@
   --grad:linear-gradient(135deg,#040A1C 0%,#0B1E4B 48%,#1A3F8F 100%);
   --grad2:linear-gradient(90deg,#11306E,#3B74E0);
   --r:14px;--sombra:0 1px 0 rgba(11,20,48,.04),0 12px 32px -14px rgba(11,30,75,.28);
-  --fd:'Chakra Petch',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif}
+  --fd:'Archivo',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -28,18 +28,15 @@ p{margin:0}
 .escuro{background:var(--grad);color:#fff;position:relative;overflow:hidden}
 .escuro .sub,.escuro p{color:#C9D6F3}
 .escuro .card:not(.vidro) .sub,.escuro .selo .sub{color:var(--sub)}
-.escuro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(127,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,211,255,.07) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 75%)}
 .escuro>*{position:relative}
 .sub{color:var(--sub)}
-.rot{font:600 14px/1.2 var(--fd);color:var(--a3);display:inline-flex;align-items:center;gap:8px}
+.rot{font:700 13px/1.2 var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--a3);display:inline-flex;align-items:center;gap:8px}
 .escuro .rot{color:var(--gelo)}
-.rot::before{content:"";width:8px;height:8px;background:currentColor;transform:rotate(45deg);box-shadow:0 0 12px currentColor}
+
 
 /* botões */
 .btn{--c:var(--a2);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;border:0;
-  font:600 16px var(--fd);letter-spacing:.01em;cursor:pointer;text-decoration:none;color:#fff;background:var(--grad2);
+  font:700 16px var(--fd);letter-spacing:0;cursor:pointer;text-decoration:none;color:#fff;background:var(--grad2);
   box-shadow:0 10px 24px -10px rgba(30,79,176,.7),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(30,79,176,.8),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn:focus-visible,.campo:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gelo);outline-offset:2px}
@@ -51,23 +48,17 @@ p{margin:0}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
 button{font-family:inherit}
 
-/* cartão com cantos de mira */
+/* cartão */
 .card{position:relative;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
-.mira::before,.mira::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--a4);pointer-events:none}
-.mira::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:var(--r)}
-.mira::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:var(--r)}
 .card.vidro{background:rgba(255,255,255,.06);border-color:rgba(127,211,255,.22);box-shadow:none;color:#fff;backdrop-filter:blur(6px)}
 
 /* boneco */
 .boneco{position:relative;display:grid;place-items:end center}
-.boneco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 24px rgba(4,10,28,.35))}
-.boneco .orb{position:absolute;inset:auto 6% 2% 6%;height:22%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(127,211,255,.55),rgba(59,116,224,.18) 60%,transparent);z-index:-1}
-.ph{width:100%;height:100%}
+.boneco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 14px rgba(4,10,28,.18))}
 
 /* barra de progresso */
 .barra{height:10px;border-radius:99px;background:var(--suave);overflow:hidden;box-shadow:inset 0 0 0 1px var(--linha)}
-.barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a3),var(--gelo));box-shadow:0 0 14px rgba(127,211,255,.7);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a2),var(--a4));transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .escuro .barra{background:rgba(255,255,255,.1);box-shadow:none}
 
 /* formulários */
@@ -101,3 +92,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @keyframes flutua{50%{transform:translateY(-8px)}}
 @keyframes pulso{50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* marca: símbolo + nome + Com Líbero Filho */
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.marca .simbolo{flex:none;border-radius:11px}
+.marca span{display:grid;line-height:1.05}
+.marca b{font:800 17px/1.05 var(--fd);letter-spacing:-.01em}
+.marca small{font:500 12.5px/1.3 var(--fb);opacity:.75;margin-top:2px}
+.escuro .marca .simbolo,.topo .marca .simbolo,.login .lado .marca .simbolo{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
