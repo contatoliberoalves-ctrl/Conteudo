@@ -4,7 +4,8 @@
 //   Sacola horizontal 12 × 9 cm (creme e bordô) · Lacre bordô · Tag de cordão creme com letras bordô
 //   Biscoitos de Brownie 10 × 7 cm (selo bordô)
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-kit-final.mjs
-// Saída: saida/natal-kit-final/ (Kit-Final-Resumo.pdf, Kit-Final-Folhas-A4.pdf e PNGs de cada folha).
+// Saída: saida/natal-kit-final/ (Kit-Final-Resumo.pdf, Kit-Final-Folhas-A4.pdf, Impressao-ADESIVO.pdf,
+// Impressao-PAPEL-sem-adesivo-gramatura-maior.pdf (só a tag de cordão) e PNGs de cada folha).
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,8 +35,15 @@ const torta = d => `<div style="width:${d}mm;height:${d}mm;border-radius:50%;bac
   <div style="position:absolute;left:${d * .06}mm;top:50%;transform:translateY(-50%)">${estrela(d * .035, B.ouro)}</div>
   <div style="position:absolute;right:${d * .06}mm;top:50%;transform:translateY(-50%)">${estrela(d * .035, B.ouro)}</div>
   <div style="position:absolute;inset:0;display:grid;place-items:center"><span class="f" style="font-weight:800;font-size:${d * .3}mm;line-height:1.2;letter-spacing:-.04em;color:${B.branco};padding:0 1mm">G<i style="display:inline-block;padding:0 .16em 0 .04em;margin:0 -.16em 0 -.04em;font-weight:600;${ouroTxt}">D</i></span></div></div>`;
-// Sabor da torta: fundo bege, letras bordô.
-const saborBege = (w, h) => sabor(w, h, BEGE, B.bordo, B.bordo);
+// Sabor da torta: fundo bege, letras bordô, com espaço para o sabor e a data de validade (escritos à mão).
+const saborBege = (w, h) => { const cor = B.bordo, rot = `font-weight:700;font-size:${h * .1}mm;letter-spacing:.2em;color:${cor};white-space:nowrap`;
+  const linha = `flex:1;border-bottom:.3mm solid ${cor};opacity:.8`;
+  return `<div style="width:${w}mm;height:${h}mm;border-radius:${h * .2}mm;background:${BEGE};display:flex;align-items:center;gap:${h * .16}mm;padding:0 ${h * .22}mm;flex:none;${corte}">
+  ${gd(h * .4, cor, cor)}<div style="flex:1;display:flex;flex-direction:column;gap:${h * .1}mm">
+    <div style="display:flex;align-items:flex-end;gap:1.2mm;height:${h * .3}mm"><span style="${rot}">SABOR</span><span style="${linha}"></span></div>
+    <div style="display:flex;align-items:flex-end;gap:1.2mm;height:${h * .26}mm"><span style="${rot}">VALIDADE</span>
+      ${[0, 1, 2].map(i => `${i ? `<span style="${rot};letter-spacing:0;opacity:.8">/</span>` : ''}<span style="${linha}"></span>`).join('')}</div>
+    <div style="font-weight:700;font-size:${h * .085}mm;letter-spacing:.06em;color:${cor};opacity:.85">${ARROBA}</div></div></div>`; };
 // Sacola horizontal (12 × 9): versão bege com letras bordô e versão bordô com dourado.
 const sacola = (w, h, claro) => { const bg = claro ? BEGE : B.bordo, cor = claro ? B.bordo : B.branco, aro = claro ? B.bordo : B.ouro;
   const dourado = claro ? `color:${B.bordo}` : ouroTxt;
@@ -122,7 +130,7 @@ const IMPRESSAO = [
   ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm', P.seloV, colmeia(70)],
   ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm', P.seloG, colmeia(70)],
   ['03-torta-9cm', 'Torta bordô 9 cm', P.torta, grade(90, 90)],
-  ['04-sabor-torta', 'Sabor bege 7 × 2,5 cm', P.sabor, grade(70, 25)],
+  ['04-sabor-torta', 'Sabor e validade 7 × 2,5 cm', P.sabor, grade(70, 25)],
   ['05-sacola-bege', 'Sacola bege 12 × 9 cm', P.sacolaC, grade(120, 90, true), true],
   ['06-sacola-bordo', 'Sacola bordô 12 × 9 cm', P.sacolaB, grade(120, 90, true), true],
   ['07-lacre-bordo', 'Lacre bordô 12 × 2,5 cm', P.lacre, grade(120, 25, true), true],
@@ -151,7 +159,11 @@ for (const [id, , f, { W, H }, girar] of IMPRESSAO) {
   execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).rotate(-90,expand=True).save(sys.argv[2])', tmp, out]);
   GIRADAS[id] = out; await pg.close();
 }
-for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-Final-Folhas-A4', FOLHAS.map(folha), 'folhas'], ['Kit-Final-Impressao-1-arte-por-folha', IMPRESSAO.map(folhaImp), 'impressao']]) {
+// A tag de cordão vai em papel sem adesivo, de gramatura maior; todo o resto é adesivo.
+const IMP_ADESIVO = IMPRESSAO.filter(x => x[0] !== '08-tag-cordao'), IMP_PAPEL = IMPRESSAO.filter(x => x[0] === '08-tag-cordao');
+const LISTAS = { folhas: FOLHAS, adesivo: IMP_ADESIVO, papel: IMP_PAPEL };
+for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-Final-Folhas-A4', FOLHAS.map(folha), 'folhas'],
+  ['Impressao-ADESIVO', IMP_ADESIVO.map(folhaImp), 'adesivo'], ['Impressao-PAPEL-sem-adesivo-gramatura-maior', IMP_PAPEL.map(folhaImp), 'papel']]) {
   const arq = path.join(BUILD, nome + '.html');
   fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}<style>section:last-child{page-break-after:auto}</style></head><body>${secs.join('')}</body></html>`);
   const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: png === 'resumo' ? 1.5 : 300 / 96 });
@@ -159,7 +171,7 @@ for (const [nome, secs, png] of [['Kit-Final-Resumo', RESUMO, 'resumo'], ['Kit-F
   await page.pdf({ path: path.join(OUT, `Gran-Dooces-Natal-${nome}.pdf`), width: '210mm', height: '297mm', printBackground: true });
   const dir = path.join(OUT, png); fs.mkdirSync(dir, { recursive: true });
   const els = await page.$$('section');
-  for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(dir, png === 'folhas' ? FOLHAS[i][0] + '.png' : png === 'impressao' ? IMPRESSAO[i][0] + '.png' : String(i + 1).padStart(2, '0') + '.png') });
+  for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(dir, LISTAS[png] ? LISTAS[png][i][0] + '.png' : String(i + 1).padStart(2, '0') + '.png') });
   // confere se alguma coluna passou da folha
   const fora = await page.evaluate(() => [...document.querySelectorAll('section')].map((s, i) => { const b = s.getBoundingClientRect(); return [...s.querySelectorAll('section>div>div')].some(c => c.getBoundingClientRect().bottom > b.bottom - 40 || c.getBoundingClientRect().right > b.right - 25) ? i + 1 : 0; }).filter(Boolean));
   if (fora.length) console.log('⚠ passou da margem:', nome, fora);
