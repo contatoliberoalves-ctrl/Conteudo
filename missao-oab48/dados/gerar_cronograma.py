@@ -59,6 +59,12 @@ ART = {
  'Ambiental': [('CF/88', 'art. 225', 'meio ambiente'),
                ('Lei 6.938/81', 'art. 14, § 1º', 'responsabilidade objetiva')],
  'Internacional': [('LINDB', 'arts. 7º a 17', 'conflito de leis no espaço')],
+ 'Eleitoral': [('Lei 9.504/97', 'art. 41-A', 'captação ilícita de sufrágio'),
+           ('LC 64/90', 'art. 1º', 'inelegibilidades')],
+ 'Financeiro': [('CF/88', 'arts. 165 a 169', 'leis orçamentárias'),
+           ('LC 101/00 (LRF)', 'arts. 18 a 23', 'despesa com pessoal')],
+ 'Previdenciário': [('Lei 8.213/91', 'arts. 25 e 26', 'carência'),
+           ('Lei 8.213/91', 'art. 18', 'benefícios do RGPS')],
 }
 
 def arts(*ms, n=None):
@@ -78,26 +84,26 @@ d0 = date(2026, 12, 14)
 def dt(i): return d0 + timedelta(days=i)
 B = 'Bateria'
 dia(dt(0), 1, 'bateria', 'Ética I', 'Primeiro dia: 20 questões de Ética e até 10 extras. Resolva, corrija e volte ao Estatuto.', ['Ética'], 'bem_vindo')
-dia(dt(1), 1, 'bateria', 'Constitucional I', 'Direitos fundamentais, nacionalidade e direitos políticos.', ['Constitucional'], 'constitucional')
-dia(dt(2), 1, 'bateria', 'Ética II', 'Honorários, incompatibilidades e infrações disciplinares.', ['Ética'], 'etica')
-dia(dt(3), 1, 'bateria', 'Constitucional II', 'Organização dos Poderes, processo legislativo e controle de constitucionalidade.', ['Constitucional'], 'professor_livro')
+dia(dt(1), 1, 'bateria', 'Constitucional I', '20 questões de Constitucional dos exames mais recentes da FGV. Corrija e volte à Constituição.', ['Constitucional'], 'constitucional')
+dia(dt(2), 1, 'bateria', 'Ética II', 'Mais uma rodada de Ética, com questões diferentes das de segunda. A matéria que mais pesa na prova.', ['Ética'], 'etica')
+dia(dt(3), 1, 'bateria', 'Constitucional II', 'Segunda rodada de Constitucional, com questões de outros exames.', ['Constitucional'], 'professor_livro')
 dia(dt(4), 1, 'bateria', 'Bloco misto I', 'Primeiro bloco misto: as matérias de maior peso juntas, no ritmo da prova.', ['Civil', 'Penal', 'Trabalho', 'Administrativo'], 'mapa_mental', arts('Civil', 'Penal', 'Trabalho', 'Administrativo', n=1))
 dia(dt(5), 1, 'revisao', 'Revisão de erros I', 'Refaça as questões que você errou na semana e releia os artigos marcados. Dia leve, véspera do simulado.', ['Ética', 'Constitucional'], 'revisao', [])
-dia(dt(6), 1, 'simulado', '1º simulado · diagnóstico', '80 questões em 5 horas, como na prova. A atividade do dia é o simulado. Passe as respostas para a folha e veja o relatório.', [], 'cronometro', [])
+dia(dt(6), 1, 'simulado', '1º simulado · diagnóstico', 'Prova oficial do 38º Exame (FGV): 80 questões em 5 horas, como na prova. A atividade do dia é o simulado. Passe as respostas para a folha e veja o relatório.', [], 'cronometro', [])
 dia(dt(7), 2, 'bateria', 'Penal + Processo Penal', 'Semana das mentorias individuais. Bateria de Penal e Processo Penal.', ['Penal', 'Processo Penal'], 'importante', arts('Penal', 'Processo Penal', n=2))
-dia(dt(8), 2, 'bateria', 'Civil', 'Parte geral, responsabilidade civil, prescrição e sucessões.', ['Civil'], 'anotando')
-dia(dt(9), 2, 'bateria', 'Processo Civil', 'Tutelas, petição inicial e recursos.', ['Processo Civil'], 'estudando')
+dia(dt(8), 2, 'bateria', 'Civil', 'Questões de Civil dos últimos exames: contratos, família, sucessões, responsabilidade civil e direitos reais.', ['Civil'], 'anotando')
+dia(dt(9), 2, 'bateria', 'Processo Civil', 'Questões de Processo Civil dos últimos exames: tutelas, procedimentos, recursos e execução.', ['Processo Civil'], 'estudando')
 dia(dt(10), 2, 'opcional', 'Revisão curta (opcional)', 'Véspera de Natal: 10 questões que você errou, se quiser. Descansar também faz parte do plano.', [], 'cafe', [])
 dia(dt(11), 2, 'opcional', 'Natal (opcional)', 'Releitura rápida dos artigos que mais apareceram nos seus erros. Só se der vontade.', [], 'comemorando', [])
 dia(dt(12), 2, 'bateria', 'Trabalho + Processo do Trabalho', 'Contrato, jornada, rescisão, reclamação e recursos trabalhistas.', ['Trabalho', 'Processo do Trabalho'], 'notebook', arts('Trabalho', 'Processo do Trabalho', n=2))
-dia(dt(13), 2, 'simulado', '2º simulado · evolução', '80 questões. Compare com o 1º e confira se as três prioridades da mentoria andaram.', [], 'meta', [])
+dia(dt(13), 2, 'simulado', '2º simulado · evolução', 'Prova oficial do 42º Exame (FGV), 80 questões. Compare com o 1º e confira se as três prioridades da mentoria andaram.', [], 'meta', [])
 dia(dt(14), 3, 'bateria', 'Administrativo + Tributário', 'Alternando matérias: Administração Pública e crédito tributário.', ['Administrativo', 'Tributário'], 'ideia', arts('Administrativo', 'Tributário', n=2))
 dia(dt(15), 3, 'bateria', 'Empresarial + CDC + ECA', 'Empresário, sociedades, falência, consumidor e criança e adolescente.', ['Empresarial', 'CDC', 'ECA'], 'documentos', arts('Empresarial', 'CDC', 'ECA', n=2))
-dia(dt(16), 3, 'bateria', 'Matérias de 2 questões', 'Direitos Humanos, Ambiental, Internacional e Filosofia: pontos que muita gente deixa na mesa.', ['Direitos Humanos', 'Ambiental', 'Internacional', 'Filosofia'], 'segredo')
+dia(dt(16), 3, 'bateria', 'Matérias de 2 questões', 'Direitos Humanos, Eleitoral, Internacional, Financeiro, Ambiental, Previdenciário e Filosofia: 14 pontos da prova que muita gente deixa na mesa.', ['Direitos Humanos', 'Eleitoral', 'Internacional', 'Financeiro', 'Ambiental', 'Previdenciário', 'Filosofia'], 'segredo')
 dia(dt(17), 3, 'revisao', 'Refazer erros recorrentes', 'Último dia do ano: refaça os erros que mais se repetem e feche o caderno de 2026.', [], 'pegadinha', [])
 dia(dt(18), 3, 'opcional', 'Ano-novo (opcional)', 'Descanso. Se quiser, releia só os artigos marcados como mais errados.', [], 'cafe', [])
 dia(dt(19), 3, 'bateria', 'Bloco misto II', 'Bloco misto com todas as matérias, na proporção da prova.', ['Ética', 'Constitucional', 'Civil', 'Processo Civil', 'Penal', 'Trabalho'], 'quiz', arts('Ética', 'Constitucional', 'Processo Civil', n=1))
-dia(dt(20), 3, 'simulado', '3º simulado · ensaio da prova', '80 questões com horário, intervalo e marcação de gabarito como no dia da prova.', [], 'oab', [])
+dia(dt(20), 3, 'simulado', '3º simulado · ensaio da prova', 'Prova oficial do 45º Exame (FGV): 80 questões com horário, intervalo e marcação de gabarito como no dia da prova.', [], 'oab', [])
 dia(dt(21), 4, 'revisao', 'Revisão final · Ética', 'Revisão a partir dos seus simulados: erros de Ética e os artigos que mais caíram.', ['Ética'], 'revisao')
 dia(dt(22), 4, 'revisao', 'Revisão final · Constitucional e Administrativo', 'Erros dos simulados e releitura dos artigos-chave.', ['Constitucional', 'Administrativo'], 'memorizacao', arts('Constitucional', 'Administrativo', n=3))
 dia(dt(23), 4, 'revisao', 'Revisão final · Civil e Processo Civil', 'Erros dos simulados e releitura dos artigos-chave.', ['Civil', 'Processo Civil'], 'anotando', arts('Civil', 'Processo Civil', n=3))
@@ -120,7 +126,9 @@ CONFIG = {
 }
 
 aqui = Path(__file__).resolve().parent
-(aqui / 'cronograma.json').write_text(json.dumps({'config': CONFIG, 'dias': D}, ensure_ascii=False, indent=1), 'utf8')
+import questoes_oab
+SIMULADOS = questoes_oab.distribuir(D)
+(aqui / 'cronograma.json').write_text(json.dumps({'config': CONFIG, 'dias': D, 'simulados': SIMULADOS}, ensure_ascii=False, indent=1), 'utf8')
 def q(s): return "'" + s.replace("'", "''") + "'"
 sql = ['-- Cronograma padrão (gerado por dados/gerar_cronograma.py). Não sobrescreve dias já editados.']
 sql.append(f"insert into public.missao_config(id, dados) values (1, {q(json.dumps(CONFIG, ensure_ascii=False))}::jsonb) on conflict (id) do nothing;")

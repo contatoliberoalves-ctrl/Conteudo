@@ -11,7 +11,7 @@ Guia para quem vai publicar o site (pessoa ou outra IA). Site estático, sem bui
 - Supabase: projeto `loqepvclohxogkvvnggs` (https://loqepvclohxogkvvnggs.supabase.co). A chave em `js/base.js` é a publicável (pode ficar no front). Tabelas `missao_*`, bucket público `missao` (bonecos e fotos).
 
 ## Passo a passo
-1. **Banco**: as migrações 001 a 004 já foram aplicadas no projeto. Rode só a `supabase/005_ajustes.sql` no SQL Editor do Supabase. Ela cria um índice e apaga um aluno de teste. Para conferir, em Table Editor: `missao_alunos` deve ter a coluna `plano` e `missao_progresso` a coluna `respostas`.
+1. **Banco**: as migrações 001 a 004 e os dados da 006 (questões oficiais) já foram aplicados no projeto. Rode só a `supabase/005_ajustes.sql` no SQL Editor do Supabase. Ela cria um índice, apaga um aluno de teste e remove uma função temporária usada para carregar as questões. Para conferir, em Table Editor: `missao_alunos` deve ter a coluna `plano` e `missao_progresso` a coluna `respostas`.
 2. **Vercel**: New Project → importar o repositório → Root Directory `missao-oab48` → Framework Preset "Other" → sem Build Command, sem Output Directory → Deploy. O `vercel.json` já liga `cleanUrls` e o cache do `vendor/`.
 3. **Domínio** (opcional): Vercel → Settings → Domains.
 4. **Login do admin**: Supabase → Authentication → URL Configuration:
@@ -26,9 +26,9 @@ Guia para quem vai publicar o site (pessoa ou outra IA). Site estático, sem bui
 - [ ] `/admin` → e-mail do admin → link chega → painel abre. Cadastrar um aluno de teste e copiar a mensagem de acesso.
 - [ ] `/app` → entrar com o e-mail e o código do aluno de teste. A Missão do dia aparece.
 - [ ] Missão do dia → "Começar as questões" abre `#questoes-AAAA-MM-DD-q0`. Marcar letras → "Conferir" → resultado, XP e caderno de erros. Recarregar a página: continua corrigido (veio do banco).
-  - O cronograma padrão vem sem questões: cadastre algumas no painel (aba Cronograma) antes do teste.
+  - As baterias já têm questões oficiais da OAB (FGV) com enunciado, alternativas e gabarito definitivo.
 - [ ] Cronograma → "Ajustar meu plano" → trocar tempo, questões e data de um simulado → salvar → recarregar: o plano continua.
-- [ ] Simulados → cronômetro, folha, "Corrigir e gerar relatório" (precisa do gabarito liberado no painel, aba Simulados).
+- [ ] Simulados → "Baixar" abre a prova oficial da FGV (38º, 42º e 45º Exames) → cronômetro, folha, "Corrigir e gerar relatório" (gabaritos definitivos já cadastrados e liberados).
 - [ ] Errar o código 10 vezes seguidas bloqueia aquele e-mail por 15 minutos (proteção contra adivinhar códigos).
 - [ ] No fim: apagar o aluno de teste no painel.
 
@@ -84,9 +84,12 @@ Guia para quem vai publicar o site (pessoa ou outra IA). Site estático, sem bui
 | Login por código sem limite de tentativas. | 10 erros em 15 minutos bloqueiam o e-mail por 15 minutos. |
 | Faltavam `preconnect` para o Supabase e um índice em `missao_progresso.data`. | Os dois foram incluídos. |
 | A caixa de vagas cobria o rosto na nova foto do topo. | A caixa foi para baixo. |
+| Questões de exemplo nas baterias. | 356 questões oficiais da OAB (FGV) com gabarito definitivo; simulados com provas oficiais completas. |
+| Ordem da prova contava 4 de Tributário e 7 de Processo Civil. | 5 e 6, como nas provas reais. |
 
 ## Limites conhecidos
 - O texto das fases no cronograma ("2º simulado em 27/12") é fixo: se o aluno mudar a data do simulado, o cartão do dia muda, mas a frase da fase não.
 - O rascunho das respostas antes de conferir fica no aparelho: quem troca de celular no meio do bloco perde as letras marcadas e não conferidas.
-- A ordem das 80 questões do simulado (`ORDEM_OAB`) deve ser conferida com o edital do 48º Exame (dá para editar em Configurações).
+- A ordem das 80 questões (`ORDEM_OAB`) foi conferida nas provas do 38º ao 47º Exame (Tributário 5, Processo Civil 6). Se o 48º mudar, edite em Configurações.
+- As questões de exames de 2023 a 2026 foram mantidas como saíram; uma ou outra pode ter sido afetada por lei nova (ex.: reforma tributária).
 - A questão do dia mostra o gabarito para quem conferir: é ferramenta de estudo, não de prova.

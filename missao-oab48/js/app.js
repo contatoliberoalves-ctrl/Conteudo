@@ -36,9 +36,9 @@ addEventListener('beforeunload', e => { if (pendentes) { e.preventDefault(); e.r
 async function carregarDemo() {
   const base = await padrao();
   const salvo = ler(CHAVE_DEMO, null);
-  // questões de exemplo nos dias de bateria, só para mostrar a correção
+  // dias de bateria sem questões cadastradas ganham questões de exemplo, só para mostrar a correção
   base.dias.forEach(d => {
-    if (d.tipo === 'bateria') d.questoes = Array.from({ length: 30 }, (_, i) => {
+    if (d.tipo === 'bateria' && !d.questoes?.length) d.questoes = Array.from({ length: 30 }, (_, i) => {
       const a = d.artigos[i % Math.max(d.artigos.length, 1)];
       return { exame: 'exemplo', numero: i + 1, materia: d.materias[i % d.materias.length] || '', gabarito: 'ABCD'[(i * 7 + d.data.length) % 4],
         dispositivo: a ? `${a.lei}, ${a.dispositivo}` : '', extra: i >= 20,
@@ -49,13 +49,13 @@ async function carregarDemo() {
   const prog = salvo?.prog ?? {
     '2026-12-14': { principal: true, extras: 10, corrigido: true, artigos_lidos: true, erros: [2, 7, 11, 15], refeitos: [2] },
     '2026-12-15': { principal: true, extras: 4, corrigido: true, artigos_lidos: false, erros: [0, 5, 9], refeitos: [] } };
-  const gab = Array.from({ length: 80 }, (_, i) => 'ABCD'[(i * 5 + 3) % 4]).join('');
+  const gab = n => base.simulados?.find(x => x.numero === n) || { link: '', gabarito: Array.from({ length: 80 }, (_, i) => 'ABCD'[(i * 5 + 3) % 4]).join('') };
   montar({ aluno: { nome: 'Aluno de demonstração', email: 'demo', prioridades: [],
       mentoria_em: '2026-12-22T14:00:00-03:00', mentoria_link: 'https://meet.google.com/', mentoria_feita: false },
     config: base.config, dias: base.dias,
     progresso: Object.entries(prog).map(([data, p]) => ({ data, ...p })),
     simulados: Object.entries(salvo?.sims ?? {}).map(([n, s]) => ({ numero: +n, ...s })),
-    gabaritos: [1, 2, 3].map(n => ({ numero: n, link: '', liberado: true, gabarito: gab })), ranking: null });
+    gabaritos: [1, 2, 3].map(n => ({ numero: n, link: gab(n).link, liberado: true, gabarito: gab(n).gabarito })), ranking: null });
   S.aluno.plano = salvo?.plano || {};
   S.dias = aplicarPlano(S.diasBase);
 }
@@ -475,7 +475,7 @@ function telaQuestoes(tela) {
     </article>`; };
   const resumo = confP ? `<div class="qResumo"><div class="placar ${acP / princ.length >= .5 ? 'ok' : ''}"><b>${acP}</b><span>/${princ.length}</span></div>
       <div><p><b>${acP === princ.length ? 'Gabaritou o bloco principal!' : `${princ.length - acP} para revisar`}</b>${confE ? ` · extras: ${acE} de ${extras.filter(x => resp[x.i]).length}` : ''}</p>
-      <p class="sub pequeno">Os erros já estão no seu caderno, com o artigo de cada um.</p>
+      <p class="sub pequeno">Os erros já estão no seu caderno de erros, para refazer na revisão.</p>
       <div class="linha" style="margin-top:8px"><a class="btn peq" href="#dia-${d.data}" id="irLei">Ler os artigos das que errei</a></div></div></div>` : '';
   tela.innerHTML = `<section class="card pagQ">
     <div class="qTopo"><a class="btn linha peq" href="#dia-${d.data}">← Missão do dia</a>

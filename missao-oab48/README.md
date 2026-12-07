@@ -22,11 +22,12 @@ XP: bloco principal 100, correção 20, artigos lidos 30, cada extra 5 (até 10)
 - Simulados: a ordem das 80 questões fica em Configurações (padrão em `ORDEM_OAB`, `js/base.js`); o relatório é calculado no navegador e grava acertos, acertos por matéria e as respostas.
 - Administrador: conta do Supabase Auth com o e-mail em `missao_admins` (entra por link no e-mail).
 - `dados/gerar_cronograma.py` gera `dados/cronograma.json` (27 dias, 14/12 a 9/1, prova em 10/1) e `supabase/002_seed.sql`. No painel, "Carregar cronograma padrão" faz o mesmo sem SQL. Os artigos de cada dia são sugestão por matéria: troque pelos dispositivos das questões escolhidas.
+- Questões oficiais: as baterias já vêm com 356 questões reais da 1ª fase (FGV), dos Exames 39º, 40º, 41º, 43º, 44º, 46º e 47º, com enunciado, alternativas e gabarito definitivo; anuladas ficam fora. Os simulados são as provas oficiais completas do 38º, 42º e 45º Exames (PDF da FGV + gabarito definitivo, já liberado). Texto em `dados/questoes/`, distribuição por dia em `dados/questoes_oab.py` (`QUOTAS`), extração dos PDFs em `dados/fgv/`. O banco foi preenchido com `supabase/006_questoes_oab.sql` (só preenche dias sem questões). Questões antigas podem ter sido afetadas por mudança de lei: confira as de Tributário (reforma tributária) antes de usar fora do cronograma.
 - Questões: no painel, aba Cronograma, uma por linha `exame ; número ; matéria ; gabarito ; dispositivo ; extra`; enunciados e alternativas (opcionais) no campo abaixo, em blocos `## N` + texto + `A) …` a `D) …`. Confira cada questão antiga com a lei atual; prejudicadas ficam fora.
 
 ## Imagens (fora do git)
 - Bonecos: zip "Libero_Filho_40_Personagens" (versão compacta). Envie os PNGs pelo painel (aba Imagens) com os nomes da lista (`professor_livro.png`, `bem_vindo.png`…); o painel reduz para 720 px e grava `bonecos/<nome>.webp` no bucket.
-- Fotos: `python3 recortar_fotos.py <DSC08859.JPG> <CONSTITUCIONAL-3.JPG>` gera `img/fotos/hero.webp` e `quadro.webp` (prévia local); no site publicado, envie as duas pela aba Imagens.
+- Fotos: `python3 recortar_fotos.py <foto1.jpg> <foto2.jpg>` (as duas fotos de terno azul enviadas no chat) gera `img/fotos/hero.webp` e `quadro.webp` (prévia local); no site publicado, envie as duas pela aba Imagens.
 - Os 40 bonecos já estão no bucket (`bonecos/<nome>.webp`). As páginas buscam no bucket e, se falhar (prévia sem internet), em `img/…`.
 
 ## Publicar

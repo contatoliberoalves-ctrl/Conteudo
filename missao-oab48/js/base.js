@@ -135,8 +135,8 @@ export function waLink(numero, texto = '') {
 
 // ordem das 80 questões na prova objetiva da OAB (editável em Configurações)
 export const ORDEM_OAB = [['Ética', 8], ['Filosofia', 2], ['Constitucional', 6], ['Direitos Humanos', 2], ['Eleitoral', 2], ['Internacional', 2],
-  ['Financeiro', 2], ['Tributário', 4], ['Administrativo', 5], ['Ambiental', 2], ['Civil', 6], ['ECA', 2], ['Consumidor', 2], ['Empresarial', 4],
-  ['Processo Civil', 7], ['Penal', 6], ['Processo Penal', 6], ['Previdenciário', 2], ['Trabalho', 5], ['Processo do Trabalho', 5]];
+  ['Financeiro', 2], ['Tributário', 5], ['Administrativo', 5], ['Ambiental', 2], ['Civil', 6], ['ECA', 2], ['CDC', 2], ['Empresarial', 4],
+  ['Processo Civil', 6], ['Penal', 6], ['Processo Penal', 6], ['Previdenciário', 2], ['Trabalho', 5], ['Processo do Trabalho', 5]];
 // matéria de cada questão (1 a 80), a partir da ordem
 export function materiasDaProva(ordem = ORDEM_OAB) {
   const out = [];
