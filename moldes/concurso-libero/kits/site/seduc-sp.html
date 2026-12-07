@@ -1,0 +1,345 @@
+
+<title>Do Edital à Prova SEDUC-SP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Oito materiais em PDF para Professor de Ensino Fundamental e Médio da SEDUC-SP (FGV, 5.000 vagas, prova em 25/04/2027): raio-x do edital, o que a FGV cobrou no PSS 2026, estratégia, três cronogramas, edital verticalizado e fichas de gestão de sala, vídeo de aula e discursiva. Por Líbero Filho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@400;600;800&family=Sora:wght@600;700&display=swap">
+<style>
+/* Layout: bandas alternadas de lousa (verde, com o quadriculado de caderno em giz) e papel. O momento interativo é a ficha
+   do componente (o visitante escolhe a opção e vê vagas, turno e o PSS 2026) e a conta das quatro etapas, de 0 a 100.
+   Visual único (não troca com o tema do leitor): todas as cores vêm dos tokens abaixo. */
+:root{
+  --lousa:#16302A; --lousa2:#1D3C34; --lousa3:#2B5246; --papel:#F7F4EC; --tinta:#12241F;
+  --rosa:#B23259; --rosa2:#9A2449; --rosaclaro:#F8D4E0; --giz:#F3E27C; --branco:#FFFFFF;
+  --cinza:#5F6B66; --corpo:#24332E; --borda:#E2DDCF; --trilho:#EAE5D8; --realce:#FBE6EE;
+  --claro-85:rgba(255,255,255,.86); --claro-60:rgba(255,255,255,.62); --claro-20:rgba(255,255,255,.2); --claro-08:rgba(255,255,255,.08);
+  --titulo:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; --texto:'Inter',system-ui,sans-serif; --rotulo:'Sora','Inter',system-ui,sans-serif;
+  --caderno:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 0H0V28' fill='none' stroke='%23FFFFFF' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.55;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--lousa)}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.banda{padding-block:64px}
+.escura{background:var(--lousa) var(--caderno);color:var(--branco)}
+.rot{font-family:var(--rotulo);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa);margin:0 0 10px}
+.escura .rot{color:var(--rosaclaro)}
+h1,h2{font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8.4vw,96px)} h2{font-size:clamp(34px,5.4vw,60px)}
+h1 em,h2 em{font-style:normal;color:var(--rosa)} .escura h1 em,.escura h2 em{color:var(--rosaclaro)}
+h3{font-family:var(--texto);font-weight:800;font-size:17px;margin:0;line-height:1.3}
+.lead{font-size:18px;max-width:60ch;margin:16px 0 0;color:var(--corpo)} .escura .lead{color:var(--claro-85)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rosa);color:var(--branco);font-weight:800;font-size:17px;text-decoration:none;padding:15px 24px;border-radius:10px;border:0;cursor:pointer}
+.btn:hover{background:var(--rosa2)} .btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--giz);outline-offset:3px}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--lousa);border-bottom:1px solid var(--claro-20)}
+.topo .in{display:flex;justify-content:space-between;align-items:center;padding-block:10px;gap:12px}
+.marca{display:flex;align-items:center;gap:9px;color:var(--branco);text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.marca small{display:block;font-family:var(--rotulo);font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rosaclaro)}
+.topo a.preco{font-family:var(--rotulo);font-weight:700;font-size:13px;color:var(--branco);background:var(--rosa);padding:8px 13px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.hero{padding-block:48px 56px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.selo{display:inline-block;font-family:var(--rotulo);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--rosa);color:var(--branco);padding:7px 12px;border-radius:6px;margin-bottom:18px}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.compra p{margin:0;font-size:14px;color:var(--claro-85)} .compra b{font-family:var(--titulo);font-size:34px;color:var(--branco);display:block;line-height:1}
+.dias{display:flex;align-items:center;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--claro-20);max-width:420px}
+.dias strong{font-family:var(--titulo);font-size:56px;line-height:.9;color:var(--giz)} .dias span{font-size:14px;color:var(--claro-85)}
+.capas{position:relative;aspect-ratio:1/1.16;max-width:100%}
+.capas img{position:absolute;width:56%;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.42);border:1px solid var(--claro-20)}
+.capas img:nth-child(1){left:0;top:10%;transform:rotate(-7deg)} .capas img:nth-child(2){right:0;top:0;transform:rotate(6deg)} .capas img:nth-child(3){left:22%;top:22%;transform:rotate(-1deg)}
+.fatos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.fatos div{padding:22px 18px;border-left:1px solid var(--borda)} .fatos div:first-child{border-left:0;padding-left:0}
+.fatos b{font-family:var(--titulo);font-size:46px;line-height:1;color:var(--rosa);display:block;font-variant-numeric:tabular-nums}
+.fatos span{font-size:14px;color:var(--corpo)} .fatos small{display:block;font-family:var(--rotulo);font-weight:600;font-size:10px;letter-spacing:.08em;color:var(--cinza);margin-top:6px}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.cartao{background:var(--branco);color:var(--tinta);border:1px solid var(--borda);border-radius:14px;padding:22px}
+label.campo{display:block;font-family:var(--rotulo);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+select{width:100%;font:600 16px var(--texto);color:var(--tinta);background:var(--papel);border:1.5px solid var(--borda);border-radius:9px;padding:12px}
+.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:16px 0 0;border-top:1px solid var(--borda)}
+.ficha div{padding:13px 0;border-bottom:1px solid var(--borda)} .ficha div:nth-child(odd){padding-right:12px}
+.ficha dt{font-family:var(--rotulo);font-weight:600;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.ficha dd{margin:2px 0 0;font-family:var(--titulo);font-size:30px;line-height:1.05;color:var(--tinta);font-variant-numeric:tabular-nums}
+.ficha dd small{font-family:var(--texto);font-weight:600;font-size:13px;color:var(--cinza)}
+.leitura{margin:14px 0 0;font-size:15px;color:var(--corpo);background:var(--realce);border-radius:10px;padding:12px 14px}
+.regua{margin-bottom:16px} .regua output{font-family:var(--titulo);font-size:28px;float:right;line-height:1;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--rosa);margin-top:8px}
+.nota{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.nota div{background:var(--papel);border-radius:10px;padding:14px} .nota b{font-family:var(--titulo);font-size:44px;line-height:1;display:block;font-variant-numeric:tabular-nums} .nota span{font-size:13px;color:var(--cinza)}
+.barra{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 62px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--claro-20)}
+.barra:first-of-type{border-top:0} .barra span{font-weight:600;font-size:15px} .barra i{display:block;height:13px;border-radius:7px;background:var(--claro-08);overflow:hidden}
+.barra i::after{content:"";display:block;height:100%;width:var(--w);background:var(--rosaclaro);border-radius:7px} .barra b{font-family:var(--titulo);font-size:26px;text-align:right;font-variant-numeric:tabular-nums}
+.barra.oculta span{color:var(--claro-60)} .barra.oculta i::after{background:var(--claro-20)} .barra.oculta b{color:var(--claro-60)}
+.pecas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.peca img{display:block;width:100%;aspect-ratio:794/1123;object-fit:cover;border-radius:8px;border:1px solid var(--borda);box-shadow:0 8px 18px rgba(18,36,31,.14)}
+.peca h3{margin-top:12px} .peca p{margin:4px 0 0;font-size:14px;color:var(--corpo)} .peca small{font-family:var(--rotulo);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
+.dentro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.dentro figure{margin:0} .dentro img{display:block;width:100%;border-radius:8px;border:1px solid var(--claro-20)} .dentro figcaption{font-size:13px;color:var(--claro-85);margin-top:8px}
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.planos b{font-family:var(--titulo);font-size:40px;line-height:1;color:var(--rosa);display:block} .planos p{margin:6px 0 0;font-size:14.5px;color:var(--corpo)}
+.oferta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center;margin-top:28px}
+.oferta ul{list-style:none;margin:0;padding:0} .oferta li{padding:11px 0 11px 30px;border-top:1px solid var(--claro-20);position:relative;font-size:15.5px;color:var(--claro-85)} .oferta li b{color:var(--branco)}
+.oferta li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--giz);border-bottom:2.5px solid var(--giz);transform:rotate(-45deg)}
+.caixa{background:var(--papel);color:var(--tinta);border-radius:16px;padding:26px;text-align:center}
+.caixa b{font-family:var(--titulo);font-size:72px;line-height:1;display:block} .caixa p{margin:4px 0 16px;color:var(--corpo);font-size:14px} .caixa .btn{width:100%} .caixa small{display:block;margin-top:12px;font-size:12.5px;color:var(--cinza)}
+.autor{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:center;margin-top:8px}
+.autor img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--rosa)} .autor p{margin:8px 0 0;color:var(--corpo);max-width:62ch}
+details{border-top:1px solid var(--borda);padding:14px 0} details:last-of-type{border-bottom:1px solid var(--borda)}
+summary{font-weight:800;font-size:16.5px;cursor:pointer} details p{margin:8px 0 0;color:var(--corpo);max-width:70ch}
+.rodape{font-size:12.5px;color:var(--cinza);padding-block:26px}
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--lousa);border-top:1px solid var(--claro-20);padding-bottom:env(safe-area-inset-bottom,0px)}
+.fixa .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.fixa span{color:var(--claro-85);font-size:13.5px} .fixa span b{color:var(--branco);font-size:16px} .fixa .btn{padding:11px 18px;font-size:15px}
+.corte{position:relative;height:16px;border-radius:8px;background:var(--trilho);margin:34px 0 30px}
+.corte i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--rosa);width:var(--w)}
+.corte b{position:absolute;top:-6px;width:3px;height:28px;background:var(--tinta)}
+.corte b span{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--rotulo);font-weight:700;font-size:10.5px;color:var(--cinza)}
+.corte #m-meta span{top:-22px}
+.p1{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--claro-20);font-size:15px}
+.p1 b{font-family:var(--titulo);font-size:22px;color:var(--giz)} .p1 em{font-style:normal;font-family:var(--titulo);font-size:22px;text-align:right}
+.etiq{display:inline-block;font-family:var(--rotulo);font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--realce);color:var(--rosa2);margin-top:10px}
+@media (max-width:820px){
+  .hero .in,.duas,.oferta{grid-template-columns:minmax(0,1fr)} .capas{max-width:420px;margin:0 auto;width:100%}
+  .fatos{grid-template-columns:repeat(2,minmax(0,1fr))} .fatos div{border-left:0;padding-left:0;border-top:1px solid var(--borda)} .fatos div:nth-child(-n+2){border-top:0}
+  .pecas,.dentro{grid-template-columns:repeat(2,minmax(0,1fr))} .planos{grid-template-columns:minmax(0,1fr)}
+  .banda{padding-block:48px} .barra{grid-template-columns:minmax(0,1fr) 62px} .barra i{grid-column:1/-1;grid-row:2}
+  .autor{grid-template-columns:minmax(0,1fr)} .p1{grid-template-columns:52px minmax(0,1fr) 70px}
+}
+@media (prefers-reduced-motion:no-preference){.capas img{transition:transform .5s} .capas:hover img:nth-child(3){transform:rotate(0) translateY(-6px)}}
+</style>
+<header class="topo"><div class="in">
+  <a class="marca" href="#inicio"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B85A"/><stop offset=".55" stop-color="#009A8C"/><stop offset="1" stop-color="#14E6DA"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="28" fill="url(#g)"/><path d="M32 22V70H70" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 46l9 9l18-20" fill="none" stroke="#B9FFF1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Concurso com</small>Líbero</span></a>
+  <a class="preco" href="#oferta">R$ {{PRECO}} · ver o kit</a>
+</div></header>
+
+<section class="banda escura hero" id="inicio"><div class="in">
+  <div>
+    <span class="selo">SEDUC-SP · Professor PEFM · FGV · 5.000 vagas</span>
+    <h1>Do edital <em>à prova</em> em 8 materiais</h1>
+    <p class="lead">O Edital nº 01/2026 lido linha a linha, as 468 questões da FGV no PSS 2026 da rede estadual classificadas pelo edital novo, a rubrica do vídeo de aula e três cronogramas até 25/04/2027.</p>
+    <div class="compra"><a class="btn" data-checkout href="#oferta">Quero o kit</a><p><b>R$ {{PRECO}}</b>8 PDFs, 113 páginas</p></div>
+    <div class="dias" id="conta-dias"><strong id="dias">139</strong><span id="dias-texto">dias até a prova<br>domingo, 25/04/2027 (data provável)</span></div>
+  </div>
+  <div class="capas" aria-hidden="true"><img src="assets/c8.webp" alt=""><img src="assets/c2.webp" alt=""><img src="assets/c1.webp" alt=""></div>
+</div></section>
+
+<section class="in" aria-label="Números do concurso"><div class="fatos">
+  <div><b>5.000</b><span>cargos efetivos: 2.000 de 25 h e 3.000 de 40 h, em 10 componentes ou áreas</span><small>Edital nº 01/2026, Anexo III</small></div>
+  <div><b>R$ 5.565</b><span>de subsídio inicial na jornada de 40 h (R$ 3.478,13 na de 25 h)</span><small>Edital, Capítulo 1</small></div>
+  <div><b>15/02</b><span>último dia de inscrição, até as 16h; R$ 64. Até duas inscrições, em turnos diferentes</span><small>Edital, Capítulo 4 e Anexo I</small></div>
+  <div><b>Sem PSS</b><span>em separado: a lista de professores temporários da rede sai deste concurso</span><small>Edital, Capítulo 1, itens 1.4 e 1.5</small></div>
+</div></section>
+
+<section class="banda"><div class="in">
+  <p class="rot">Escolha o seu componente</p>
+  <h2>Cada opção é <em>uma disputa</em></h2>
+  <p class="lead">Vagas, turno e a prova anterior da FGV são diferentes para cada componente. Escolha o seu e veja as vagas efetivas do edital e como foi o PSS 2026, que teve as mesmas 16 opções.</p>
+  <div class="duas">
+    <div class="cartao">
+      <label class="campo" for="comp">Opção de inscrição</label>
+      <select id="comp"></select>
+      <dl class="ficha">
+        <div><dt>Vagas efetivas · 25 h</dt><dd id="f-25">505</dd></div>
+        <div><dt>Vagas efetivas · 40 h</dt><dd id="f-40">757</dd></div>
+        <div><dt>Inscritos no PSS 2026</dt><dd id="f-ins">15.884</dd></div>
+        <div><dt>Prova em 25/04</dt><dd id="f-turno">Manhã</dd></div>
+      </dl>
+      <p class="leitura" id="f-leitura"></p>
+    </div>
+    <div>
+      <h3>Como ler a ficha</h3>
+      <p style="color:var(--corpo);margin:8px 0 0">As vagas são do Anexo III, divididas entre as 11 regiões do estado. 25 h e 40 h são concorrências separadas e a jornada não se troca depois. Seis opções não têm vaga efetiva e servem só para a lista de contratação temporária.</p>
+      <p style="color:var(--corpo)">Os inscritos são do PSS 2026 da FGV, prova de agosto de 2026 para a mesma rede. Não é a concorrência final, que só sai depois de 15/02, mas mostra o tamanho de cada fila. No PSS, DI e TEA eram uma opção só, Educação Especial.</p>
+      <p style="font-size:13px;color:var(--cinza)">Fontes: Edital de Abertura nº 01/2026 da SEDUC-SP, Capítulos 1, 2 e 9 e Anexo III; FGV, resultado definitivo de homologação e da prova objetiva do PSS 2026. Contagem deste material sobre os dados publicados, sem nomes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="banda" style="padding-top:0"><div class="in">
+  <p class="rot">Faça a conta</p>
+  <h2>Quatro etapas, <em>100 pontos</em></h2>
+  <p class="lead">A objetiva vale 30, mas abre a porta para os outros 70. Mexa nas notas e veja onde você elimina e onde fica a meta do kit.</p>
+  <div class="duas">
+    <div class="cartao">
+      <div class="regua"><label class="campo" for="ge">Objetiva · gestão de sala (de 10) <output id="ge-o" for="ge">6</output></label><input type="range" id="ge" min="0" max="10" value="6"></div>
+      <div class="regua"><label class="campo" for="co">Objetiva · componente (de 20) <output id="co-o" for="co">13</output></label><input type="range" id="co" min="0" max="20" value="13"></div>
+      <div class="regua"><label class="campo" for="di">Discursiva, duas questões (de 20) <output id="di-o" for="di">12</output></label><input type="range" id="di" min="0" max="20" value="12"></div>
+      <div class="regua"><label class="campo" for="vi">Vídeo de aula (de 30) <output id="vi-o" for="vi">20</output></label><input type="range" id="vi" min="0" max="30" value="20"></div>
+      <div class="regua"><label class="campo" for="ti">Títulos e experiência (de 20) <output id="ti-o" for="ti">4</output></label><input type="range" id="ti" min="0" max="20" value="4"></div>
+      <div class="corte" id="barra"><i></i><b id="m-min"><span>mínimo 15</span></b><b id="m-meta"><span>meta 22</span></b></div>
+      <div class="nota"><div><b id="n-obj">19</b><span>acertos na objetiva, de 30</span></div><div><b id="n-fin">55</b><span>nota final, de 100</span></div></div>
+      <p class="leitura" id="veredito"></p>
+    </div>
+    <div>
+      <h3>O que a régua mostra</h3>
+      <p style="color:var(--corpo);margin:8px 0 0">Elimina quem faz menos de 15 na objetiva: sem isso, discursiva, vídeo e títulos nem são corrigidos. Na discursiva, menos de 10 ou zero em uma das duas questões elimina; no vídeo, menos de 15.</p>
+      <p style="color:var(--corpo)">A meta do kit é 22 na objetiva: 8 em gestão e 14 no componente. No PSS 2026, a média dos aprovados nas pedagógicas foi 4,4 de 10, e só 1 em cada 8 acertou 7 ou mais. A barra marca só a objetiva; a nota final soma as quatro etapas.</p>
+      <p style="font-size:13px;color:var(--cinza)">Fontes: Edital nº 01/2026 da SEDUC-SP, Capítulos 9, 10, 11, 13, 14 e 17; FGV, resultado definitivo da prova objetiva do PSS 2026 (128.150 notas de aprovados).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="banda escura"><div class="in">
+  <p class="rot">As 10 questões iguais para todos</p>
+  <h2>Gestão de sala: <em>o Lemov manda</em></h2>
+  <p class="lead">No PSS 2026, as pedagógicas foram iguais em todos os cadernos do mesmo turno: 20 questões ao todo. De onde saiu cada uma:</p>
+  <div style="margin-top:22px;max-width:760px">
+    <div class="barra" style="--w:100%"><span>Lemov, Aula nota 10</span><i></i><b>13</b></div>
+    <div class="barra oculta" style="--w:31%"><span>Metodologias ativas e STEAM</span><i></i><b>4</b></div>
+    <div class="barra oculta" style="--w:15%"><span>Libâneo e mediação</span><i></i><b>2</b></div>
+    <div class="barra oculta" style="--w:8%"><span>Disciplina Positiva</span><i></i><b>1</b></div>
+  </div>
+  <p style="font-size:13px;color:var(--claro-60);margin-top:14px;max-width:70ch">As apagadas vieram de autores que saíram da bibliografia. No edital novo entram Weinstein e Novodvorsky, Wiggins e McTighe e Willingham, com capítulos indicados, e o Lemov continua, com 19 técnicas listadas. A peça 8 traz as 27 fichas, uma por capítulo ou técnica.</p>
+</div></section>
+
+<section class="banda"><div class="in">
+  <p class="rot">O que vem no kit</p>
+  <h2>Oito peças, <em>uma sequência</em></h2>
+  <p class="lead">Primeiro entender o edital e as quatro etapas, depois saber o que cai no seu componente, decidir a ordem de estudo, gravar o vídeo no prazo e seguir um calendário até 25/04.</p>
+  <div class="pecas">
+    <article class="peca"><img src="assets/c1.webp" alt="Capa do Raio-X do edital"><small>Peça 1 · 10 páginas</small><h3>Raio-X do edital</h3><p>Vagas por componente, jornada e região, a conta das quatro etapas, a rubrica do vídeo e o que o PSS 2026 mostrou.</p></article>
+    <article class="peca"><img src="assets/c2.webp" alt="Capa de O que a FGV cobra"><small>Peça 2 · 21 páginas</small><h3>O que a FGV cobra</h3><p>468 questões do PSS 2026 por bloco do edital novo: as 20 de gestão e uma página por componente.</p></article>
+    <article class="peca"><img src="assets/c3.webp" alt="Capa da Estratégia"><small>Peça 3 · 7 páginas</small><h3>Estratégia</h3><p>Ordem de estudo, metas por bloco, as 4 horas de prova, o roteiro do vídeo e as duas inscrições.</p></article>
+    <article class="peca"><img src="assets/c4.webp" alt="Capa do Cronograma A"><small>Peça 4 · 6 páginas</small><h3>Cronograma A · 2 h por dia</h3><p>19 semanas para quem dá aula ou trabalha, com 16 discursivas.</p></article>
+    <article class="peca"><img src="assets/c5.webp" alt="Capa do Cronograma B"><small>Peça 5 · 6 páginas</small><h3>Cronograma B · 4 h por dia</h3><p>19 semanas, o componente inteiro em 8 e duas voltas de revisão, com 26 discursivas.</p></article>
+    <article class="peca"><img src="assets/c6.webp" alt="Capa do Cronograma C"><small>Peça 6 · 4 páginas</small><h3>Cronograma C · reta final</h3><p>8 semanas a partir de 01/03, com o vídeo pronto antes do envio.</p></article>
+    <article class="peca"><img src="assets/c7.webp" alt="Capa do Edital verticalizado"><small>Peça 7 · 46 páginas</small><h3>Edital verticalizado</h3><p>O Anexo VI item por item: gestão de sala e os 16 programas, na ordem do que a FGV mais cobrou.</p></article>
+    <article class="peca"><img src="assets/c8.webp" alt="Capa de Gestão de sala, vídeo e discursiva"><small>Peça 8 · 13 páginas</small><h3>Gestão de sala, vídeo e discursiva</h3><p>27 fichas da bibliografia, as falas do nível 4 da rubrica e a resposta discursiva pela grade.</p></article>
+  </div>
+</div></section>
+
+<section class="banda escura"><div class="in">
+  <p class="rot">O vídeo de aula</p>
+  <h2>Vale 30, <em>e vai antes da prova</em></h2>
+  <p class="lead">Entre 19/03 e 02/04/2027, todos com inscrição deferida enviam um vídeo de 5 a 7 minutos simulando uma aula. Quem não envia é eliminado. A banca avalia quatro dimensões de 7,5 pontos:</p>
+  <div style="margin-top:26px;max-width:760px">
+    <div class="p1"><b>1</b><span>Clareza das orientações: tarefa, tempo e formato do registro explícitos</span><em>7,5</em></div>
+    <div class="p1"><b>2</b><span>Engajamento: momentos em que todos participam, sem depender de voluntários</span><em>7,5</em></div>
+    <div class="p1"><b>3</b><span>Mediação didática: precisão, exemplos do cotidiano, início, meio e fim</span><em>7,5</em></div>
+    <div class="p1"><b>4</b><span>Verificação da aprendizagem: "Entenderam?" não conta</span><em>7,5</em></div>
+  </div>
+  <p style="font-size:13px;color:var(--claro-60);margin-top:16px;max-width:70ch">Item 11 do Capítulo 13. Educação Especial tem rubrica própria, com três dimensões de 10. Menos de 5 minutos tira 10 pontos; vídeo feito por inteligência artificial ou por terceiro zera. A peça 8 traz as falas que levam cada dimensão ao nível 4.</p>
+  <div class="dentro">
+    <figure><img src="assets/p1.webp" alt="Página do Raio-X com a rubrica do vídeo de aula" loading="lazy"><figcaption>Raio-X: a rubrica do vídeo</figcaption></figure>
+    <figure><img src="assets/p2.webp" alt="Página com as técnicas do Lemov cobradas no PSS" loading="lazy"><figcaption>FGV: o Lemov em 13 de 20</figcaption></figure>
+    <figure><img src="assets/p3.webp" alt="Página do cronograma" loading="lazy"><figcaption>Cronograma A: semanas 1 a 7</figcaption></figure>
+    <figure><img src="assets/p4.webp" alt="Página com fichas das técnicas do Lemov" loading="lazy"><figcaption>Fichas das técnicas do Lemov</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="banda"><div class="in">
+  <p class="rot">Três calendários</p>
+  <h2>Escolha pelas <em>horas que você tem</em></h2>
+  <div class="planos">
+    <div class="cartao"><b>2 h por dia</b><h3>Cronograma A · 19 semanas</h3><p>12 horas por semana, de 14/12 até a prova, para quem dá aula. Uma discursiva por semana e o vídeo pronto antes de 19/03.</p></div>
+    <div class="cartao"><b>4 h por dia</b><h3>Cronograma B · 19 semanas</h3><p>24 horas por semana: o componente inteiro em 8 semanas, duas voltas de revisão e duas discursivas por semana.</p></div>
+    <div class="cartao"><b>8 semanas</b><h3>Cronograma C · reta final</h3><p>Para quem começa em 01/03, 3 horas por dia: vídeo, as 19 técnicas do Lemov, os quatro livros e os blocos que mais caíram.</p></div>
+  </div>
+  <p style="font-size:14px;color:var(--cinza);margin-top:16px;max-width:75ch">Natal, Ano-Novo e Carnaval estão marcados nas semanas em que caem. Os cronogramas dizem o que cortar primeiro se você perder dias: nunca o vídeo nem a gestão de sala.</p>
+</div></section>
+
+<section class="banda escura" id="oferta"><div class="in">
+  <p class="rot">O que você recebe</p>
+  <h2>Do Edital à Prova · <em>SEDUC-SP</em></h2>
+  <div class="oferta">
+    <ul>
+      <li><b>Raio-X do edital</b>, com as vagas por componente e região, a conta das quatro etapas e o que o PSS 2026 mostrou</li>
+      <li><b>O que a FGV cobra</b>, com 468 questões classificadas pelo edital novo</li>
+      <li><b>Estratégia</b>, com metas por bloco, as 4 horas de prova e as duas inscrições</li>
+      <li><b>Três cronogramas</b> com folha de controle: 2 h, 4 h e reta final</li>
+      <li><b>Edital verticalizado</b> dos 16 programas, na ordem de cobrança</li>
+      <li><b>Gestão de sala, vídeo e discursiva</b>, em 27 fichas da bibliografia e na rubrica da FGV</li>
+    </ul>
+    <div class="caixa"><b>R$ {{PRECO}}</b><p>pagamento único · 8 PDFs · 113 páginas</p><a class="btn" data-checkout href="#oferta">Quero o kit</a><small>Pagamento pela Kiwify · acesso enviado ao seu e-mail</small></div>
+  </div>
+</div></section>
+
+<section class="banda"><div class="in">
+  <p class="rot">Quem fez</p>
+  <div class="autor"><img src="assets/autor.webp" alt="Líbero Filho" loading="lazy"><div><h2>Líbero Filho</h2><p>Professor e criador do Concurso com Líbero. Este kit foi montado a partir do edital oficial publicado pela FGV e dos cadernos, gabaritos e resultados do Processo Seletivo Simplificado de 2026 da SEDUC-SP, com cada questão classificada pelo edital novo.</p><p>É material próprio, sem vínculo com a Secretaria da Educação do Estado de São Paulo ou com a FGV. Cada página indica o item do edital ou o documento de onde o número saiu.</p></div></div>
+</div></section>
+
+<section class="banda" style="padding-top:0"><div class="in">
+  <p class="rot">Dúvidas</p>
+  <h2>Perguntas frequentes</h2>
+  <div style="margin-top:22px">
+  <details><summary>Serve para qualquer componente?</summary><p>Sim. A gestão de sala, o vídeo, a discursiva, a estratégia e os cronogramas valem para todos. O que a FGV cobra e o edital verticalizado têm uma parte por componente, incluindo as seis opções que só formam a lista temporária e as duas áreas de Educação Especial (DI e TEA).</p></details>
+  <details><summary>Traz o conteúdo das matérias?</summary><p>Não é curso nem apostila. É o planejamento: o que o edital pede, o que a FGV cobra, em que ordem estudar e quando, mais as fichas da bibliografia de gestão de sala e o roteiro do vídeo pela rubrica.</p></details>
+  <details><summary>Sou professor temporário. Preciso fazer?</summary><p>O edital diz que não haverá PSS em separado: durante a validade do concurso, a contratação temporária sai desta lista. Quem tem contrato hoje, sobretudo até o fim de 2027, deve participar (itens 1.4 a 1.6 do Capítulo 1).</p></details>
+  <details><summary>A data da prova é certa?</summary><p>O edital marca 25/04/2027 como data provável. Se mudar por retificação, os cronogramas continuam valendo: basta somar as semanas a mais na revisão.</p></details>
+  <details><summary>Em que formato vem e como recebo?</summary><p>Oito PDFs em A4, para ler no celular, no computador ou imprimir. A compra é pela Kiwify e o acesso chega no e-mail informado no checkout.</p></details>
+  </div>
+  <p class="rodape">Concurso com Líbero · @concursocomlibero. Dados do Edital de Abertura de Inscrições nº 01/2026 da Secretaria da Educação do Estado de São Paulo (Professor de Ensino Fundamental e Médio), banca FGV, e do PSS 2026 da FGV.</p>
+</div></section>
+
+<div class="fixa"><div class="in"><span><b>R$ {{PRECO}}</b> · 8 PDFs da SEDUC-SP</span><a class="btn" data-checkout href="#oferta">Quero o kit</a></div></div>
+
+<script>
+const CHECKOUT = '{{CHECKOUT}}';
+// [id, nome, turno, vagas 25 h, vagas 40 h, inscritos PSS 2026 (homologação), aprovados no PSS, média dos aprovados nas pedagógicas (de 10)]
+const COMPS = [
+  ['mat', 'Matemática', 'Manhã', 505, 757, 15884, 12412, 4.2],
+  ['lp', 'Língua Portuguesa', 'Manhã', 478, 719, 18005, 14337, 4.2],
+  ['fis', 'Física', 'Tarde', 177, 275, 1658, 1334, 5.3],
+  ['cie', 'Ciências', 'Tarde', 152, 297, 6473, 5308, 5.1],
+  ['ing', 'Língua Inglesa', 'Tarde', 145, 285, 4497, 3566, 5.1],
+  ['ef', 'Educação Física', 'Manhã', 140, 275, 9436, 7184, 3.7],
+  ['geo', 'Geografia', 'Tarde', 81, 239, 6686, 5442, 4.8],
+  ['qui', 'Química', 'Tarde', 78, 153, 2857, 2236, 5.4],
+  ['di', 'Educação Especial · DI', 'Manhã', 138, 0, 23924, 20833, 3.7],
+  ['tea', 'Educação Especial · TEA', 'Tarde', 106, 0, 23924, 20833, 3.7],
+  ['art', 'Arte', 'Manhã', 0, 0, 7076, 5599, 4.0],
+  ['bio', 'Biologia', 'Manhã', 0, 0, 4715, 3487, 4.8],
+  ['fil', 'Filosofia', 'Manhã', 0, 0, 1670, 1201, 4.8],
+  ['his', 'História', 'Manhã', 0, 0, 11426, 9015, 4.4],
+  ['soc', 'Sociologia', 'Tarde', 0, 0, 1741, 1293, 5.4],
+  ['ai', 'Anos Iniciais', 'Tarde', 0, 0, 46155, 34903, 4.7]
+];
+(() => {
+  if (CHECKOUT) document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.rel = 'noopener'; a.target = '_blank'; });
+  const $ = id => document.getElementById(id);
+  const br = (n, d = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const hoje = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })); hoje.setHours(0, 0, 0, 0);
+  const dias = Math.round((new Date(2027, 3, 25) - hoje) / 864e5);
+  if (dias > 1) $('dias').textContent = dias;
+  else if (dias === 1) { $('dias').textContent = '1'; $('dias-texto').innerHTML = 'dia até a prova<br>é amanhã'; }
+  else if (dias === 0) { $('dias').textContent = '0'; $('dias-texto').innerHTML = 'A prova é hoje.<br>Boa prova!'; }
+  else $('conta-dias').hidden = true;
+  const sel = $('comp');
+  sel.innerHTML = '<optgroup label="Com vagas efetivas">' + COMPS.filter(c => c[3]).map(c => `<option value="${c[0]}">${c[1]}</option>`).join('') + '</optgroup>'
+    + '<optgroup label="Só lista temporária">' + COMPS.filter(c => !c[3]).map(c => `<option value="${c[0]}">${c[1]}</option>`).join('') + '</optgroup>';
+  let guardada = null; try { guardada = localStorage.getItem('seducsp-comp'); } catch (e) {}
+  sel.value = guardada && COMPS.some(c => c[0] === guardada) ? guardada : 'mat';
+  const ficha = () => {
+    const c = COMPS.find(x => x[0] === sel.value); if (!c) return;
+    try { localStorage.setItem('seducsp-comp', sel.value); } catch (e) {}
+    const [, nome, turno, v25, v40, ins, apr, ge] = c, vagas = v25 + v40, ee = c[0] === 'di' || c[0] === 'tea';
+    $('f-25').innerHTML = vagas ? br(v25) : '0';
+    $('f-40').innerHTML = v40 ? br(v40) : (ee ? '— <small>só 25 h</small>' : '0');
+    $('f-ins').innerHTML = br(ins) + (ee ? ' <small>DI e TEA</small>' : '');
+    $('f-turno').textContent = turno;
+    const ped = `No PSS, ${br(apr)} foram aprovados e acertaram em média ${br(ge, 1)} das 10 pedagógicas.`;
+    $('f-leitura').textContent = !vagas
+      ? `${nome} não tem vaga efetiva neste edital: a inscrição forma a lista de contratação temporária da rede, que não terá outro PSS. ${ped}`
+      : ee
+        ? `${nome}: ${br(vagas)} vagas, só na jornada de 25 h. No PSS 2026, DI e TEA eram uma opção só, com ${br(ins)} inscritos; agora são concorrências separadas, com programa e rubrica do vídeo próprios. ${ped}`
+        : `${nome}: ${br(vagas)} vagas efetivas. Pelos inscritos do PSS, cerca de ${Math.round(ins / vagas)} candidatos por vaga, somando as duas jornadas. ${ped}`;
+  };
+  sel.addEventListener('change', ficha); ficha();
+  const MIN = 15, META = 22;
+  const conta = () => {
+    const g = +$('ge').value, c = +$('co').value, d = +$('di').value, v = +$('vi').value, t = +$('ti').value, o = g + c;
+    ['ge', 'co', 'di', 'vi', 'ti'].forEach(x => $(x + '-o').textContent = $(x).value);
+    $('n-obj').textContent = o; $('n-fin').textContent = o < MIN ? o : o + d + v + t;
+    $('barra').querySelector('i').style.setProperty('--w', o / 30 * 100 + '%');
+    $('m-min').style.left = MIN / 30 * 100 + '%'; $('m-meta').style.left = META / 30 * 100 + '%';
+    $('veredito').textContent = o < MIN ? `Menos de ${MIN} na objetiva: eliminado, e o resto nem é corrigido. A nota fica só nos acertos.`
+      : d < 10 ? 'Passou na objetiva, mas menos de 10 na discursiva elimina.'
+      : v < 15 ? 'Passou na objetiva e na discursiva, mas menos de 15 no vídeo elimina.'
+      : o < META ? `Habilitado, com ${o + d + v + t} pontos. A meta do kit na objetiva é ${META}: cada acerto vale o mesmo que um ponto do vídeo.`
+      : `Na meta do kit (${META} ou mais na objetiva) e habilitado, com ${o + d + v + t} de 100. Títulos só somam: não eliminam.`;
+  };
+  ['ge', 'co', 'di', 'vi', 'ti'].forEach(x => $(x).addEventListener('input', conta)); conta();
+})();
+</script>
