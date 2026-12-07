@@ -18,13 +18,15 @@ MEMES = [
     ('libero-escada-terno.jpg', 0.0, 1.0, 'Nunca lidei com o esgotamento físico e mental e ainda precisei estudar, posso te dar um conselho?', (540, 1180)),
     ('libero-carro-vinho.jpg', 0.0, 1.0, 'Não sei o que é ter que me sacrificar pra pagar inscrição, curso e materiais pra OAB, posso te dar um conselho?', (540, 1180)),
     ('libero-mesa.jpg', 0.0, 1.0, 'Nunca precisei trabalhar o dia inteiro e estudar de madrugada pra OAB, posso te dar um conselho?', (760, 1020)),
+    ('libero-coracao.jpg', 0.1, 1.0, 'Nunca reprovei na OAB e tive que recomeçar tudo do zero, posso te dar um conselho?', (540, 1270)),
+    ('libero-moletom.jpg', 0.1, 1.0, 'Nunca tive que estudar pelo celular no ônibus, voltando do trabalho, posso te dar um conselho?', (540, 1280)),
 ]
 
-def recorte(nome, topo, zoom):
+def recorte(nome, topo, zoom, esq=0.5):
     im = ImageOps.exif_transpose(Image.open(os.path.join(FOT, nome))).convert('RGB')
     k = max(W/im.width, H/im.height)*zoom
     im = im.resize((round(im.width*k), round(im.height*k)), Image.LANCZOS)
-    x0 = (im.width-W)//2; y0 = round((im.height-H)*topo)
+    x0 = round((im.width-W)*esq); y0 = round((im.height-H)*topo)
     return im.crop((x0, y0, x0+W, y0+H))
 
 def quebra(d, texto, fonte, largura):
@@ -40,8 +42,8 @@ def escreve(d, xc, y, linhas, fonte, passo):
         d.text((xc, y+i*passo), l, font=fonte, fill='white', anchor='ma', stroke_width=5, stroke_fill='black')
 
 os.makedirs(OUT, exist_ok=True)
-for n, (foto, topo, zoom, frase, nao) in enumerate(MEMES, 1):
-    im = recorte(foto, topo, zoom); d = ImageDraw.Draw(im)
+for n, (foto, topo, zoom, frase, nao, *esq) in enumerate(MEMES, 1):
+    im = recorte(foto, topo, zoom, *esq); d = ImageDraw.Draw(im)
     f = ImageFont.truetype(FONTE, 58)
     linhas = quebra(d, frase, f, 960)
     escreve(d, W//2, 80 if len(linhas) < 3 else 100, linhas, f, 66)
