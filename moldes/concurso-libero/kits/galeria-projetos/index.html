@@ -100,17 +100,75 @@ textarea{width:100%;min-height:220px;line-height:1.5;resize:vertical}
 .how{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14.5px}
 .how b.n{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
-.ov{position:fixed;inset:0;background:rgba(5,7,10,.5);z-index:40;opacity:0;transition:opacity .3s}
-.ov.on{opacity:1}
-.dw{position:fixed;top:0;right:0;bottom:0;width:min(920px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);border-left:1px solid var(--line)}
-.dw.on{transform:none}
-.dh{display:flex;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dh .sw{width:14px;height:42px;border-radius:5px}
-.dh h2{font-size:clamp(24px,3vw,32px)}
-.db{overflow-y:auto;padding:18px 20px 40px;flex:1}
-.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{border:0;background:none;padding:12px 10px;font-weight:600;font-size:14.5px;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
+.vw{position:fixed;inset:0;z-index:41;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.vw.on{opacity:1;transform:none;visibility:visible}
+.vw.quiet *{animation:none!important}
+.vbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);padding-top:calc(10px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.vbar .tt{font:800 20px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s}
+.vbar.sc .tt{opacity:1}
+.hero{position:relative;background:var(--h0);color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--h1)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(26px,4vw,52px)}
+.hero .gr{font-size:13.5px;font-weight:600;opacity:.78;letter-spacing:.02em}
+.hero h1{margin-top:10px;font-size:clamp(40px,6.4vw,76px);animation:rise .6s .05s both}
+.hero .cg2{margin:10px 0 0;font-size:17px;opacity:.86;max-width:52ch}
+.hero .cd{display:flex;align-items:flex-end;gap:14px;margin-top:22px;animation:rise .6s .15s both}
+.hero .cd b{font:900 clamp(64px,9vw,112px)/.8 'Big Shoulders Display',sans-serif;color:var(--h1);font-variant-numeric:tabular-nums}
+.hero .cd span{font-size:15px;line-height:1.35;padding-bottom:4px}
+.hero .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;animation:rise .6s .25s both}
+.hero .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.hero .btn:hover{border-color:#fff}
+.hero .btn.pri{background:var(--h1);border-color:var(--h1);color:var(--h0)}
+.hero select{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;font-weight:600}
+.hero select option{color:#000}
+.hero .pin{position:static}
+.hero figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .7s .2s both;transform:rotate(-1.2deg)}
+.hero figure img{display:block;width:100%}
+.dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2.6vw,30px)}
+.dk>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh);animation:rise .5s both}
+.dk b{display:block;font:900 clamp(30px,3.4vw,42px)/1 'Big Shoulders Display',sans-serif;font-variant-numeric:tabular-nums}
+.dk span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.dk small{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.pg{height:6px;border-radius:9px;background:var(--soft);margin-top:10px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--ac);border-radius:9px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:clamp(22px,3vw,36px)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2vw,22px);margin-bottom:18px;animation:rise .5s both}
+.blk h3{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.blk h3 em{font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
+.blk p{margin:0 0 10px}
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ck li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}
+.ck button,.ck .auto{width:24px;height:24px;flex:none;border-radius:7px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:800;cursor:pointer;color:transparent;transition:background .2s,border-color .2s}
+.ck .auto{cursor:default}
+.ck [data-on=true]{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+.ck li small{margin-left:auto;font-size:11.5px;color:var(--mut)}
+.ck li.feito span{color:var(--mut);text-decoration:line-through}
+.lk{display:grid;gap:8px}
+.lk a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:11px;text-decoration:none;font-weight:600;font-size:14.5px;transition:border-color .2s,transform .2s}
+.lk a:hover{border-color:var(--ac);transform:translateX(3px)}
+.lk a span{font-weight:500;font-size:12.5px;color:var(--mut)}
+.lk a.off{opacity:.45;pointer-events:none}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:6px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.tl li::before{content:"";position:absolute;left:-18px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.pv::before{background:var(--k);border-color:var(--k);width:14px;height:14px;left:-19px;top:10px}
+.tl li.hj::before{border-color:var(--ac);background:var(--ac)}
+.tl li.passou{opacity:.5}
+.tl b{display:block;font-size:14.5px}
+.tl span{font-size:13px;color:var(--mut)}
+.tl .q{font:900 22px/1 'Big Shoulders Display',sans-serif;text-align:right}
+.tl .q small{display:block;font:600 11px Inter;color:var(--mut)}
+.sw2{display:flex;gap:8px;flex-wrap:wrap}
+.sw2 div{flex:1 1 60px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.sw2 i{display:block;height:46px}
+.sw2 span{display:block;font:600 11.5px ui-monospace,monospace;padding:5px 7px;color:var(--mut)}
+.md{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,7,10,.62);opacity:0;visibility:hidden;transition:opacity .25s}
+.md.on{opacity:1;visibility:visible}
+.md>div{background:var(--bg);border-radius:18px;width:min(980px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;padding:clamp(16px,2.4vw,26px);transform:scale(.96);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.md.on>div{transform:none}
+.lb img{max-height:70vh;object-fit:contain;background:var(--soft)}
+@media(max-width:900px){.hero .w,.cols{grid-template-columns:minmax(0,1fr)}.hero figure{max-width:520px}.dk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;font-size:15px;margin:0}
 .kv dt{color:var(--mut)}
 .kv dd{margin:0}
@@ -199,8 +257,8 @@ textarea{width:100%;min-height:220px;line-height:1.5;resize:vertical}
       <h3>Como usar</h3>
       <ol class="how">
         <li><b class="n">1</b><span>Mude o <b>status</b> de cada projeto e fixe com ★ os que estão em campanha: eles sobem na lista.</span></li>
-        <li><b class="n">2</b><span>Em <b>Abrir</b>, veja links, as 8 peças, a identidade e as pendências.</span></li>
-        <li><b class="n">3</b><span>Na aba <b>Criativos</b>, copie a legenda, ajuste o texto, agende o dia do post e marque como postado.</span></li>
+        <li><b class="n">2</b><span>Clique num projeto para abrir o <b>painel</b> dele: contagem até a prova, checklist de lançamento, links, materiais, datas e notas.</span></li>
+        <li><b class="n">3</b><span>No painel, em <b>Criativos</b>, copie a legenda, ajuste o texto, agende o dia do post e marque como postado.</span></li>
         <li><b class="n">4</b><span>Tudo que você muda fica salvo aqui e aparece na agenda.</span></li>
       </ol>
     </div>
@@ -209,12 +267,8 @@ textarea{width:100%;min-height:220px;line-height:1.5;resize:vertical}
 
 <footer class="band" style="padding-top:0"><div class="w note">Concurso com Líbero · dados dos kits em 07/12/2026 (catálogo do Painel de Produtos). Os links de página de vendas são privados até serem compartilhados.</div></footer>
 
-<div class="ov" id="ov" hidden></div>
-<aside class="dw" id="dw" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dw-t">
-  <div class="dh"><span class="sw" id="dw-sw"></span><div style="flex:1"><div class="grp" id="dw-g"></div><h2 id="dw-t"></h2></div><button class="x" id="dw-x" type="button" aria-label="Fechar">✕</button></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="db" id="dw-b"></div>
-</aside>
+<div class="vw" id="vw" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="v-t"></div>
+<div class="md" id="md" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Criativo"><div id="md-b"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -369,98 +423,156 @@ function agenda() {
 $('agenda').onclick = e => {
   const rm = e.target.closest('[data-rm]');
   if (rm) { const p = P.find(x => x.id === rm.dataset.rm); gravaP(p, {datas: (st(p).datas || []).filter(d => d.id !== rm.dataset.id)}); toast('Data removida'); return; }
-  const v = e.target.closest('[data-abre]'); if (v) { crSel = +v.dataset.cr; aba = 'criativos'; abre(v.dataset.abre, true); }
+  const v = e.target.closest('[data-abre]'); if (v) { crSel = +v.dataset.cr; abre(v.dataset.abre); }
 };
 $('novaData').onsubmit = e => {
   e.preventDefault(); const p = P.find(x => x.id === $('nd-p').value), d = $('nd-d').value, t = $('nd-t').value.trim(); if (!p || !d || !t) return;
   gravaP(p, {datas: [...(st(p).datas || []), {id: Date.now().toString(36), data: d, titulo: t}]}); $('nd-t').value = ''; toast('Data adicionada');
 };
 
-// painel de detalhe
-const TABS = [['geral','Visão geral'],['criativos','Criativos e legendas'],['datas','Datas e notas']];
-function abre(id, manter) {
-  aberto = P.find(p => p.id === id); if (!aberto) return;
-  if (!manter) { aba = 'geral'; crSel = null; }
-  const p = aberto;
-  $('dw-sw').style.background = p.cores[1] || p.cores[0]; $('dw-g').textContent = `${p.grupo}${p.banca ? ' · ' + p.banca : ''}`;
-  $('dw-t').textContent = p.nome.replace(/^Do Edital à Prova · |^Revisão em Dicas · /, '');
-  $('ov').hidden = false; requestAnimationFrame(() => { $('ov').classList.add('on'); $('dw').classList.add('on'); });
-  $('dw').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; corpo(); $('dw-x').focus();
-}
-function fecha() { $('ov').classList.remove('on'); $('dw').classList.remove('on'); $('dw').setAttribute('aria-hidden','true'); document.body.style.overflow = ''; setTimeout(() => $('ov').hidden = true, 300); aberto = null; }
-$('dw-x').onclick = fecha; $('ov').onclick = fecha;
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && aberto) fecha(); });
-$('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { aba = b.dataset.t; crSel = null; corpo(); } };
+// página do projeto (dashboard)
+const titulo = p => p.nome.replace(/^Do Edital à Prova · |^Revisão em Dicas · /, '');
+const CHECKS = [
+  ['materiais', 'Materiais prontos', p => p.pecas.length > 0 || /Pronto|No ar/.test(statusDe(p))],
+  ['site', 'Página de vendas publicada', p => !!url(p.site)],
+  ['drive', 'Entregas no Drive', p => !!url(p.drive)],
+  ['checkout', 'Checkout criado na Kiwify', p => !!url(p.checkout)],
+  ['link', 'Link do checkout no site'],
+  ['capa', 'Capa e infos na Kiwify'],
+  ['post1', 'Primeiro criativo postado', p => p.criativos.some(c => crDoc(p, c).usado)],
+  ['trafego', 'Tráfego pago ligado'],
+  ['bio', 'Link na bio e destaques'],
+];
+const checkOn = (p, [k,, auto]) => auto ? auto(p) || !!(st(p).checks || {})[k] : !!(st(p).checks || {})[k];
+let mdC = null;
 
-function corpo() {
-  const p = aberto; if (!p) return;
-  $('tabs').innerHTML = TABS.filter(([k]) => k !== 'criativos' || p.criativos.length).map(([k,t]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${aba === k}">${t}${k === 'criativos' ? ` (${p.criativos.length})` : ''}</button>`).join('');
-  const B = $('dw-b'); B.scrollTop = 0;
-  if (aba === 'geral') {
-    const ex = p.extras.filter(x => url(x.url));
-    B.innerHTML = `<div class="big">
-        <a ${url(p.site) ? `href="${url(p.site)}" target="_blank" rel="noopener"` : 'class="off"'}><b>Página de vendas</b><span>Site do kit, privado até compartilhar</span></a>
-        <a ${url(p.drive) ? `href="${url(p.drive)}" target="_blank" rel="noopener"` : 'class="off"'}><b>Pasta no Drive</b><span>PDFs, criativos, identidade, produto</span></a>
-        <a ${url(p.checkout) ? `href="${url(p.checkout)}" target="_blank" rel="noopener"` : 'class="off"'}><b>Checkout</b><span>${p.checkout ? 'Kiwify' : 'Ainda não criado'}</span></a>
-        ${ex.map(x => `<a href="${url(x.url)}" target="_blank" rel="noopener"><b>${esc(x.rotulo)}</b><span>Drive</span></a>`).join('')}
-      </div>
-      <dl class="kv">
-        <dt>Público</dt><dd>${esc(p.publico || p.cargo)}</dd>
-        <dt>Prova</dt><dd>${p.prova ? `${fd(p.prova)} · ${dias(p.prova) >= 0 ? dias(p.prova) + ' dias' : 'já aconteceu'}` : 'sem data'}</dd>
-        <dt>Preço</dt><dd>${p.preco ? 'R$ ' + esc(p.preco) : '—'}</dd>
-        <dt>O que tem</dt><dd>${esc(p.conteudo)}</dd>
-        ${p.identidade ? `<dt>Identidade</dt><dd>${esc(p.identidade)}<div class="cores">${p.cores.map(c => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('')}</div></dd>` : ''}
-        <dt>Pendências</dt><dd style="color:var(--warn)">${esc(st(p).pend ?? p.pendencias) || 'nenhuma'}</dd>
-      </dl>
-      ${p.pecas.length ? `<h3 style="margin-top:22px">Os ${p.pecas.length} materiais do kit</h3><ol class="pecas" style="--c1x:${esc(p.cores[1] || p.cores[0])}">${p.pecas.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">Os PDFs estão na pasta "1. PDFs do kit" do Drive.</p>` : ''}`;
-  } else if (aba === 'criativos') {
-    if (crSel) return lightbox(p, p.criativos.find(c => c.n === crSel));
-    const L = p.criativos.filter(c => crFmt === 'todos' || (crFmt === 'usados' ? crDoc(p,c).usado : crFmt === 'pendentes' ? !crDoc(p,c).usado : c.formato === crFmt));
-    B.innerHTML = `<div class="f"><div class="seg" id="cf">${[['todos','Todos'],['feed','Feed 4:5'],['story','Stories 9:16'],['pendentes','A postar'],['usados','Postados']].map(([k,t]) => `<button type="button" data-f="${k}" aria-pressed="${crFmt === k}">${t}</button>`).join('')}</div></div>
-      <p class="note" style="margin:10px 0 0">Toque num criativo para ver a legenda, copiar, editar, agendar e marcar como postado. Os arquivos em tamanho cheio estão no Drive (pasta "2. Criativos").</p>
-      <div class="cg">${L.map((c, i) => { const d = crDoc(p,c); return `<button class="cr ${c.formato === 'story' ? 'story' : ''}" type="button" data-c="${c.n}" style="animation-delay:${i*25}ms"><img src="${esc(c.img)}" alt="Criativo ${c.n}" loading="lazy"><span class="tag">${c.formato === 'story' ? 'Story' : 'Feed'} ${c.n}</span>${d.usado ? '<span class="ok">Postado</span>' : ''}${d.postar ? `<span class="dt">${fd(d.postar).slice(0,5)}</span>` : ''}</button>`; }).join('') || '<div class="empty">Nada aqui.</div>'}</div>`;
-    $('cf').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { crFmt = b.dataset.f; corpo(); } };
-    B.querySelector('.cg').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { crSel = +b.dataset.c; corpo(); } };
-  } else {
-    const ds = datasDe(p).sort((a,b) => pd(a.data) - pd(b.data));
-    B.innerHTML = `<h3>Datas</h3><div class="agenda">${ds.map(d => `<div class="ev ${dias(d.data) < 0 ? 'passou' : ''}"><div class="d">${fd(d.data).slice(0,2)}<small>${MES[pd(d.data).getMonth()]} ${pd(d.data).getFullYear()}</small></div><div><div class="t">${esc(d.titulo)}</div><div class="p">${d.tipo === 'minha' ? 'marcada por você' : d.tipo === 'prova' ? 'prova' : 'do edital'}</div></div>${d.tipo === 'minha' ? `<button class="x" type="button" data-rm="${esc(d.id)}" aria-label="Remover">✕</button>` : '<span></span>'}</div>`).join('') || '<div class="empty">Sem datas.</div>'}</div>
-      <form class="row" id="dd"><input type="date" id="dd-d" required aria-label="Data"><input type="text" id="dd-t" required maxlength="80" placeholder="O quê" aria-label="O quê" style="flex:1"><button class="btn pri" type="submit">Adicionar</button></form>
-      <h3 style="margin-top:24px">Pendências</h3><textarea id="pend" style="min-height:90px" aria-label="Pendências">${esc(st(p).pend ?? p.pendencias)}</textarea>
-      <h3 style="margin-top:18px">Notas</h3><textarea id="notas" style="min-height:140px" placeholder="Ideias de campanha, resultados de anúncio, o que ajustar…" aria-label="Notas">${esc(st(p).notas || '')}</textarea>
-      <div class="row"><button class="btn pri" type="button" id="sv">Salvar pendências e notas</button></div>`;
-    $('dd').onsubmit = e => { e.preventDefault(); gravaP(p, {datas: [...(st(p).datas || []), {id: Date.now().toString(36), data: $('dd-d').value, titulo: $('dd-t').value.trim()}]}); corpo(); toast('Data adicionada'); };
-    B.querySelector('.agenda').onclick = e => { const r = e.target.closest('[data-rm]'); if (r) { gravaP(p, {datas: (st(p).datas || []).filter(d => d.id !== r.dataset.rm)}); corpo(); } };
-    $('sv').onclick = async () => { if (await gravaP(p, {pend: $('pend').value, notas: $('notas').value})) toast('Salvo'); };
-  }
+function abre(id, manter) {
+  const p = P.find(x => x.id === id); if (!p) return;
+  if (location.hash !== '#p-' + id) { history.pushState(null, '', '#p-' + id); }
+  aberto = p; if (!manter) crFmt = 'todos';
+  const v = $('vw'); v.classList.remove('quiet'); clearTimeout(abre.q); abre.q = setTimeout(() => v.classList.add('quiet'), 1200); v.scrollTop = 0; dash(); v.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => { v.classList.add('on'); setTimeout(() => v.querySelectorAll('.pg i').forEach(i => i.style.width = i.dataset.w), 120); });
+  document.body.style.overflow = 'hidden'; setTimeout(() => $('v-x')?.focus({preventScroll: true}), 60);
+  if (crSel) { const c = p.criativos.find(c => c.n === crSel); crSel = null; if (c) modal(p, c); }
 }
-function lightbox(p, c) {
-  const B = $('dw-b'), d = crDoc(p, c), i = p.criativos.indexOf(c);
-  B.innerHTML = `<div class="row" style="margin-top:0"><button class="btn sm" type="button" id="vt">← Todos os criativos</button><span style="flex:1"></span>
-      <button class="btn sm" type="button" id="ant" ${i ? '' : 'disabled'}>Anterior</button><button class="btn sm" type="button" id="prx" ${i < p.criativos.length - 1 ? '' : 'disabled'}>Próximo</button></div>
-    <div class="lb"><div><img src="${esc(c.img)}" alt="Criativo ${c.n}"><p class="note">${c.formato === 'story' ? 'Story 1080×1920' : 'Feed 1080×1350'} · nº ${c.n} · ${esc(c.nome)}</p></div>
+function fecha(semHist) {
+  fechaMd(); $('vw').classList.remove('on'); $('vw').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; aberto = null;
+  if (!semHist && location.hash) history.pushState(null, '', location.pathname + location.search);
+}
+const rota = () => { const m = location.hash.match(/^#p-(.+)$/); if (m && P.some(p => p.id === m[1])) { if (aberto?.id !== m[1]) abre(m[1]); } else if (aberto) fecha(true); };
+addEventListener('popstate', rota); addEventListener('hashchange', rota);
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (mdC) fechaMd(); else if (aberto) fecha(); });
+
+function dash() {
+  const p = aberto; if (!p) return;
+  const s = statusDe(p), d = p.prova ? dias(p.prova) : null, h0 = p.cores[0] || '#222', h1 = p.cores[1] || '#00A651';
+  const usados = p.criativos.filter(c => crDoc(p, c).usado).length, agend = p.criativos.filter(c => crDoc(p, c).postar).length;
+  const ds = datasDe(p).sort((a,b) => pd(a.data) - pd(b.data)), prox = ds.find(x => dias(x.data) >= 0 && x.tipo !== 'prova') || ds.find(x => dias(x.data) >= 0);
+  const ck = CHECKS.map(c => [c, checkOn(p, c)]), feitos = ck.filter(x => x[1]).length;
+  const ex = p.extras.filter(x => url(x.url)), pct = n => Math.round(n * 100) + '%';
+  const L = p.criativos.filter(c => crFmt === 'todos' || (crFmt === 'usados' ? crDoc(p,c).usado : crFmt === 'pendentes' ? !crDoc(p,c).usado : c.formato === crFmt));
+  $('vw').innerHTML = `
+  <div class="vbar" id="vbar"><button class="btn sm" type="button" id="v-x">← Todos os projetos</button><span class="tt">${esc(p.sigla)}</span>
+    <span style="flex:1" class="sp"></span>
+    <button class="btn sm" type="button" data-nav="-1" aria-label="Projeto anterior">‹</button><button class="btn sm" type="button" data-nav="1" aria-label="Próximo projeto">›</button></div>
+  <section class="hero" style="--h0:${esc(h0)};--h1:${esc(h1)}"><div class="w band" style="padding-block:clamp(26px,4vw,52px)">
+    <div>
+      <div class="gr">${esc(p.grupo)}${p.banca ? ' · ' + esc(p.banca) : ''}${p.preco ? ' · R$ ' + esc(p.preco) : ''}</div>
+      <h1 id="v-t">${esc(titulo(p))}</h1>
+      <p class="cg2">${esc(p.publico || p.cargo)}</p>
+      <div class="cd">${d === null ? '<span>Prova sem data marcada</span>' : d >= 0 ? `<b>${d}</b><span>dias até a prova<br><strong>${fd(p.prova)}</strong></span>` : `<span>Prova feita em <strong>${fd(p.prova)}</strong></span>`}</div>
+      <div class="ac">
+        <a class="btn pri" ${url(p.site) ? `href="${url(p.site)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>Página de vendas ↗</a>
+        <a class="btn" ${url(p.drive) ? `href="${url(p.drive)}" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>Drive ↗</a>
+        <select id="v-st" aria-label="Status">${STATUS.map(([x]) => `<option ${x === s ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        <button class="btn" type="button" id="v-pin" aria-pressed="${!!st(p).fixo}" aria-label="Fixar no topo">★ ${st(p).fixo ? 'Fixado' : 'Fixar'}</button>
+      </div>
+    </div>
+    ${p.capa ? `<figure><img src="${esc(p.capa)}" alt="Criativos do ${esc(p.sigla)}"></figure>` : ''}
+  </div></section>
+  <div class="band" style="padding-top:0"><div class="w">
+    <div class="dk">
+      <div style="animation-delay:.05s"><small>Prova</small><b>${d === null ? '—' : d >= 0 ? d + 'd' : 'feita'}</b><span>${p.prova ? fd(p.prova) : 'sem data'}${p.banca ? ' · ' + esc(p.banca) : ''}</span></div>
+      <div style="animation-delay:.1s"><small>Materiais</small><b>${p.pecas.length ? p.pecas.length + ' PDFs' : '—'}</b><span>${p.paginas ? p.paginas + ' páginas no total' : esc(p.conteudo).slice(0, 70)}</span></div>
+      <div style="animation-delay:.15s"><small>Criativos postados</small><b>${p.criativos.length ? `${usados}/${p.criativos.length}` : '—'}</b><span>${p.criativos.length ? `${agend} agendado${agend === 1 ? '' : 's'}` : 'sem criativos'}</span>${p.criativos.length ? `<div class="pg"><i data-w="${pct(usados / p.criativos.length)}"></i></div>` : ''}</div>
+      <div style="animation-delay:.2s"><small>Lançamento</small><b>${feitos}/${CHECKS.length}</b><span>${prox ? `Próxima data: ${esc(prox.titulo)}, ${fd(prox.data).slice(0,5)}` : 'etapas concluídas'}</span><div class="pg"><i data-w="${pct(feitos / CHECKS.length)}"></i></div></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="blk"><h3>Sobre o concurso</h3>${p.sobre ? `<p>${esc(p.sobre)}</p>` : ''}${p.base ? `<p class="mut" style="font-size:14.5px">${esc(p.base)}</p>` : ''}
+          <dl class="kv" style="margin-top:12px"><dt>Público</dt><dd>${esc(p.publico || p.cargo)}</dd><dt>Preço</dt><dd>${p.preco ? 'R$ ' + esc(p.preco) : '—'}</dd><dt>O que tem</dt><dd>${esc(p.conteudo)}</dd></dl></div>
+        ${p.pecas.length ? `<div class="blk" style="animation-delay:.05s"><h3>Os ${p.pecas.length} materiais do kit <em>${p.paginas ? p.paginas + ' páginas' : ''}</em></h3><ol class="pecas" style="--c1x:${esc(h1)}">${p.pecas.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note" style="margin:10px 0 0">Os PDFs estão na pasta "1. PDFs do kit" do Drive.</p></div>` : ''}
+        ${p.criativos.length ? `<div class="blk" style="animation-delay:.1s" id="v-cr"><h3>Criativos e legendas <em>${usados} de ${p.criativos.length} postados</em></h3>
+          <div class="seg" id="cf">${[['todos','Todos'],['feed','Feed 4:5'],['story','Stories 9:16'],['pendentes','A postar'],['usados','Postados']].map(([k,t]) => `<button type="button" data-f="${k}" aria-pressed="${crFmt === k}">${t}</button>`).join('')}</div>
+          <p class="note" style="margin:10px 0 0">Toque num criativo para copiar a legenda, editar, agendar e marcar como postado. Tamanho cheio no Drive, pasta "2. Criativos".</p>
+          <div class="cg" id="v-cg">${L.map((c, i) => { const dc = crDoc(p,c); return `<button class="cr ${c.formato === 'story' ? 'story' : ''}" type="button" data-c="${c.n}" style="animation-delay:${i*22}ms"><img src="${esc(c.img)}" alt="Criativo ${c.n}" loading="lazy"><span class="tag">${c.formato === 'story' ? 'Story' : 'Feed'} ${c.n}</span>${dc.usado ? '<span class="ok">Postado</span>' : ''}${dc.postar ? `<span class="dt">${fd(dc.postar).slice(0,5)}</span>` : ''}</button>`; }).join('') || '<div class="empty">Nada aqui.</div>'}</div></div>` : ''}
+      </div>
+      <div>
+        <div class="blk"><h3>Lançamento <em>${feitos} de ${CHECKS.length}</em></h3><div class="pg" style="margin:0 0 10px"><i data-w="${pct(feitos / CHECKS.length)}"></i></div>
+          <ul class="ck" id="v-ck">${ck.map(([[k,t,auto], on]) => `<li class="${on ? 'feito' : ''}">${auto && auto(p) ? `<span class="auto" data-on="true" aria-label="Feito">✓</span>` : `<button type="button" data-k="${k}" data-on="${on}" aria-pressed="${on}" aria-label="${esc(t)}">✓</button>`}<span>${esc(t)}</span>${auto && auto(p) ? '<small>automático</small>' : ''}</li>`).join('')}</ul></div>
+        <div class="blk" style="animation-delay:.05s"><h3>Links</h3><div class="lk">
+          <a ${url(p.site) ? `href="${url(p.site)}" target="_blank" rel="noopener"` : 'class="off"'}>Página de vendas<span>${url(p.site) ? 'privada até compartilhar' : 'ainda não'}</span></a>
+          <a ${url(p.drive) ? `href="${url(p.drive)}" target="_blank" rel="noopener"` : 'class="off"'}>Pasta no Drive<span>PDFs, criativos, identidade</span></a>
+          <a ${url(p.checkout) ? `href="${url(p.checkout)}" target="_blank" rel="noopener"` : 'class="off"'}>Checkout<span>${url(p.checkout) ? 'Kiwify' : 'ainda não criado'}</span></a>
+          ${ex.map(x => `<a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.rotulo)}<span>↗</span></a>`).join('')}</div></div>
+        <div class="blk" style="animation-delay:.1s"><h3>Datas</h3>
+          <ul class="tl" id="v-tl">${ds.map(x => { const dd = dias(x.data); return `<li class="${x.tipo === 'prova' ? 'pv' : ''} ${dd < 0 ? 'passou' : ''} ${dd === 0 ? 'hj' : ''}" style="--k:${esc(h1)}"><div><b>${esc(x.titulo)}</b><span>${fd(x.data)} · ${x.tipo === 'minha' ? 'marcada por você' : x.tipo === 'prova' ? 'prova' : 'do edital'}${x.tipo === 'minha' ? ` · <button class="x" style="width:auto;height:auto;font-size:13px;padding:0" type="button" data-rm="${esc(x.id)}">remover</button>` : ''}</span></div><div class="q">${dd < 0 ? '✓' : dd}<small>${dd < 0 ? 'passou' : dd === 0 ? 'hoje' : 'dias'}</small></div></li>`; }).join('') || '<li><span>Sem datas.</span></li>'}</ul>
+          <form class="row" id="dd"><input type="date" id="dd-d" required aria-label="Data"><input type="text" id="dd-t" required maxlength="80" placeholder="Ex.: abrir tráfego" aria-label="O quê" style="flex:1 1 140px"><button class="btn pri sm" type="submit">Marcar</button></form></div>
+        <div class="blk" style="animation-delay:.15s"><h3>Pendências e notas</h3>
+          <textarea id="pend" style="min-height:80px" aria-label="Pendências" placeholder="O que falta">${esc(st(p).pend ?? p.pendencias)}</textarea>
+          <textarea id="notas" style="min-height:120px;margin-top:8px" placeholder="Ideias de campanha, resultado de anúncio, o que ajustar…" aria-label="Notas">${esc(st(p).notas || '')}</textarea>
+          <div class="row"><button class="btn pri sm" type="button" id="sv">Salvar</button></div></div>
+        ${p.cores.length ? `<div class="blk" style="animation-delay:.2s"><h3>Identidade</h3>${p.identidade ? `<p class="mut" style="font-size:14px">${esc(p.identidade)}</p>` : ''}<div class="sw2">${p.cores.map(c => `<div><i style="background:${esc(c)}"></i><span>${esc(c)}</span></div>`).join('')}</div></div>` : ''}
+      </div>
+    </div>
+  </div></div>`;
+  const v = $('vw');
+  v.onscroll = () => $('vbar').classList.toggle('sc', v.scrollTop > 220);
+  $('v-x').onclick = () => fecha();
+  v.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { const L = ordenados(), i = L.findIndex(x => x.id === p.id), q = L[(i + +b.dataset.nav + L.length) % L.length]; if (q) abre(q.id); });
+  $('v-st').onchange = e => { gravaP(p, {status: e.target.value}); toast(`${p.sigla}: ${e.target.value}`); dash(); bars(); };
+  $('v-pin').onclick = () => { gravaP(p, {fixo: !st(p).fixo}); dash(); bars(); };
+  $('v-ck').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; gravaP(p, {checks: {...(st(p).checks || {}), [b.dataset.k]: b.dataset.on !== 'true'}}); dash(); bars(); };
+  $('dd').onsubmit = e => { e.preventDefault(); gravaP(p, {datas: [...(st(p).datas || []), {id: Date.now().toString(36), data: $('dd-d').value, titulo: $('dd-t').value.trim()}]}); dash(); bars(); toast('Data marcada'); };
+  $('v-tl').onclick = e => { const r = e.target.closest('[data-rm]'); if (r) { gravaP(p, {datas: (st(p).datas || []).filter(x => x.id !== r.dataset.rm)}); dash(); bars(); } };
+  $('sv').onclick = async () => { if (await gravaP(p, {pend: $('pend').value, notas: $('notas').value})) toast('Salvo'); };
+  const cf = $('cf'); if (cf) cf.onclick = e => { const b = e.target.closest('[data-f]'); if (b) { crFmt = b.dataset.f; dash(); bars(); } };
+  const cg = $('v-cg'); if (cg) cg.onclick = e => { const b = e.target.closest('[data-c]'); if (b) modal(p, p.criativos.find(c => c.n === +b.dataset.c)); };
+}
+const bars = () => setTimeout(() => $('vw').querySelectorAll('.pg i').forEach(i => i.style.width = i.dataset.w), 30);
+
+function modal(p, c) {
+  mdC = c; const B = $('md-b'), d = crDoc(p, c), i = p.criativos.indexOf(c);
+  B.innerHTML = `<div class="row" style="margin-top:0"><h3 style="flex:1">${c.formato === 'story' ? 'Story' : 'Feed'} ${c.n} · ${esc(p.sigla)}</h3>
+      <button class="btn sm" type="button" id="ant" ${i ? '' : 'disabled'}>‹ Anterior</button><button class="btn sm" type="button" id="prx" ${i < p.criativos.length - 1 ? '' : 'disabled'}>Próximo ›</button><button class="x" type="button" id="mx" aria-label="Fechar">✕</button></div>
+    <div class="lb" style="margin-top:14px"><div><img src="${esc(c.img)}" alt="Criativo ${c.n}"><p class="note">${c.formato === 'story' ? 'Story 1080×1920' : 'Feed 1080×1350'} · ${esc(c.nome)}</p></div>
     <div><h3>Legenda</h3><textarea id="leg" aria-label="Legenda">${esc(d.legenda ?? c.legenda)}</textarea>
       <div class="row"><button class="btn pri" type="button" id="cp">Copiar legenda</button><button class="btn" type="button" id="sl">Salvar texto</button>${d.legenda ? '<button class="btn" type="button" id="rs">Voltar ao original</button>' : ''}</div>
       <label class="note" for="po" style="display:block;margin-top:16px">Postar em</label><div class="row" style="margin-top:4px"><input type="date" id="po" value="${esc(d.postar || '')}"><button class="btn" type="button" id="ag">Agendar</button></div>
       <div class="row"><button class="btn" type="button" id="us" aria-pressed="${!!d.usado}">${d.usado ? '✓ Postado' : 'Marcar como postado'}</button></div>
-      <p class="note">${c.formato === 'story' ? 'Nos stories, use o primeiro parágrafo como texto e o link no adesivo.' : 'Legenda gerada do texto do criativo; ajuste à vontade.'}</p></div></div>`;
-  $('vt').onclick = () => { crSel = null; corpo(); };
-  $('ant').onclick = () => { crSel = p.criativos[i-1].n; corpo(); }; $('prx').onclick = () => { crSel = p.criativos[i+1].n; corpo(); };
+      <p class="note">${c.formato === 'story' ? 'Nos stories, use o primeiro parágrafo como texto e o link no adesivo.' : 'Legenda gerada do texto do criativo; ajuste à vontade.'} Use ← → para passar.</p></div></div>`;
+  const m = $('md'); m.setAttribute('aria-hidden', 'false'); m.classList.add('on');
+  const volta = () => { dash(); bars(); };
+  $('mx').onclick = fechaMd;
+  $('ant').onclick = () => modal(p, p.criativos[i-1]); $('prx').onclick = () => modal(p, p.criativos[i+1]);
   $('cp').onclick = async () => { try { await navigator.clipboard.writeText($('leg').value); toast('Legenda copiada'); } catch (e) { $('leg').select(); toast('Selecionei o texto: copie com Ctrl+C'); } };
-  $('sl').onclick = async () => { if (await gravaC(p, c, {legenda: $('leg').value})) { toast('Legenda salva'); lightbox(p, c); } };
-  const rs = $('rs'); if (rs) rs.onclick = async () => { const nd = {...crDoc(p,c)}; delete nd.legenda; C[`${p.id}__${c.n}`] = nd; await grava(`criativos/${p.id}__${c.n}`, nd); lightbox(p, c); };
-  $('ag').onclick = async () => { if (await gravaC(p, c, {postar: $('po').value || null})) { toast($('po').value ? 'Post agendado' : 'Data removida'); agenda(); } };
-  $('us').onclick = async () => { await gravaC(p, c, {usado: !crDoc(p,c).usado}); lightbox(p, c); render(); };
+  $('sl').onclick = async () => { if (await gravaC(p, c, {legenda: $('leg').value})) { toast('Legenda salva'); modal(p, c); } };
+  const rs = $('rs'); if (rs) rs.onclick = async () => { const nd = {...crDoc(p,c)}; delete nd.legenda; C[`${p.id}__${c.n}`] = nd; await grava(`criativos/${p.id}__${c.n}`, nd); modal(p, c); };
+  $('ag').onclick = async () => { if (await gravaC(p, c, {postar: $('po').value || null})) { toast($('po').value ? 'Post agendado' : 'Data removida'); render(); volta(); } };
+  $('us').onclick = async () => { await gravaC(p, c, {usado: !crDoc(p,c).usado}); modal(p, c); render(); volta(); };
 }
-document.addEventListener('keydown', e => { if (aberto && aba === 'criativos' && crSel && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) { if (e.key === 'ArrowRight') $('prx')?.click(); if (e.key === 'ArrowLeft') $('ant')?.click(); } });
+function fechaMd() { if (!mdC) return; mdC = null; $('md').classList.remove('on'); $('md').setAttribute('aria-hidden', 'true'); }
+$('md').onclick = e => { if (e.target === $('md')) fechaMd(); };
+document.addEventListener('keydown', e => { if (mdC && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) { if (e.key === 'ArrowRight') $('prx')?.click(); if (e.key === 'ArrowLeft') $('ant')?.click(); } });
 
 async function iniciar() {
   try { P = await (await fetch('dados.json')).json(); } catch (e) { $('grid').innerHTML = '<div class="empty">Não foi possível carregar os projetos.</div>'; return; }
-  filtros(); render();
+  filtros(); render(); rota();
   const k = setTimeout(() => { $('sync').textContent = 'Modo leitura: alterações não são salvas'; }, 10000);
   try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
   if (!db) { clearTimeout(k); $('sync').textContent = 'Modo leitura: alterações não são salvas'; return; }
-  db.collection('projetos').onSnapshot(s => { clearTimeout(k); S = {}; s.docs.forEach(d => S[d.id] = d.data() || {}); $('sync').textContent = 'Salvo automaticamente'; render(); if (aberto && aba === 'geral') corpo(); }, () => { $('sync').textContent = 'Sem conexão com o banco'; });
-  db.collection('criativos').onSnapshot(s => { C = {}; s.docs.forEach(d => C[d.id] = d.data() || {}); render(); });
+  db.collection('projetos').onSnapshot(s => { clearTimeout(k); S = {}; s.docs.forEach(d => S[d.id] = d.data() || {}); $('sync').textContent = 'Salvo automaticamente'; render(); if (aberto && !mdC) { const y = $('vw').scrollTop; dash(); $('vw').scrollTop = y; bars(); } }, () => { $('sync').textContent = 'Sem conexão com o banco'; });
+  db.collection('criativos').onSnapshot(s => { C = {}; s.docs.forEach(d => C[d.id] = d.data() || {}); render(); if (aberto && !mdC) { const y = $('vw').scrollTop; dash(); $('vw').scrollTop = y; bars(); } });
 }
 iniciar();
 }

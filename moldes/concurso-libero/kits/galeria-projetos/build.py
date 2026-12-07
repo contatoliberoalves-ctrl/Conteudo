@@ -2,7 +2,7 @@ import json,re,os,glob
 from PIL import Image
 K='/home/user/Conteudo/moldes/concurso-libero'
 OUT=os.path.dirname(os.path.abspath(__file__))
-cat=json.load(open(os.environ.get('CATALOGO',OUT+'/produtos-painel.json')))
+cat=json.load(open(OUT+'/../painel/produtos.json'))
 prod={p['id']:p for p in json.load(open(K+'/kits/produtos.json'))}
 readme=open(K+'/kits/README.md').read()
 TAGS={'unificado-ma':'#concursounificadomaranhao #concursoma #fcc','pc-pe':'#pcpe #policiacivilpe #cebraspe #concursopolicial','pp-pe':'#policiapenalpe #ppe #cebraspe #concursopolicial',
@@ -45,6 +45,15 @@ for c in cat:
      'prova':c.get('prova',''),'preco':c.get('preco',''),'status':c.get('status',''),'conteudo':c.get('conteudo',''),'identidade':c.get('identidade',''),'cores':c.get('cores',[]),
      'site':c.get('site',''),'drive':c.get('drive',''),'checkout':c.get('checkout',''),'pendencias':c.get('pendencias',''),'extras':c.get('extras',[]),'datas':DATAS.get(kid,[]),'pecas':[],'criativos':[],'capa':''}
   if dep:
+    m=re.search(r'^- `'+re.escape(kid)+r'`: (.*)$',readme,re.M)
+    if m:
+      t=re.sub(r'\s*Site: https://\S+','',m.group(1)).replace('`','')
+      fr=[f.strip() for f in re.split(r'(?<=[.)])\s+(?=[A-Z])',t)]
+      fr=[f for f in fr if not re.search(r'Playwright|curl|fetch|documento\.|conhecimento\.fgv|vunesp\.com|bloqueia|pedem',f)]
+      fr=[re.sub(r'\s*\((páginas|`)[^)]*\)','',f) for f in fr]
+      p['base']=' '.join(f for f in fr if f.startswith('Corpus'))
+      p['sobre']=' '.join(f for f in fr if not f.startswith(('Corpus','8 PDFs')))
+    pg=re.search(r'8 PDFs \((\d+) páginas\)',c.get('conteudo',''));p['paginas']=int(pg.group(1)) if pg else None
     pr=prod[kid];p['sigla']=pr['sigla'];p['cargo']=CARGO[kid]
     p['pecas']=[n for _,n in pr['pecas']]
     feeds=[f for f in sorted(glob.glob(f'{K}/saida/kit-{kid}/criativos/*.png')) if Image.open(f).size[1]==1350][:3]
@@ -63,7 +72,7 @@ for c in cat:
       d=f'img/{kid}/c{i+1:02d}.webp';thumb(f,f'{OUT}/{d}',480)
       p['criativos'].append({'n':i+1,'nome':x['nome'],'formato':x['formato'],'img':d,'legenda':legenda(x,kid,pr['preco'],'Do Edital à Prova · '+pr['sigla'])})
   else:
-    p['sigla']=c['nome'].split('· ')[-1];p['cargo']=c.get('publico','')
+    p['sigla']=c['nome'].split('· ')[-1];p['cargo']=c.get('publico','');p['sobre']=c.get('conteudo','')
   P.append(p)
 json.dump(P,open(OUT+'/dados.json','w'),ensure_ascii=False)
 print(len(P),sum(len(p['criativos']) for p in P),[ (p['id'],len(p['criativos'])) for p in P])
