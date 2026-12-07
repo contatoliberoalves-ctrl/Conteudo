@@ -1,6 +1,6 @@
 // Kit final de Natal da Gran Dooces (escolhido em 03/12/2026): só as peças aprovadas, em folhas A4 no tamanho real
 // e um resumo em PDF para apresentar.
-//   Selos vermelho e verde 7 × 7 cm (brownie e panetone) · Torta bordô 9 cm (GD, Gran Dooces e @) e sabor creme/bordô
+//   Selos vinho (como a torta) e verde 7 × 7 cm (brownie e panetone) · Torta bordô 9 cm (GD, Gran Dooces e @) e sabor creme/bordô
 //   Sacola horizontal 12 × 9 cm (creme e bordô) · Lacre bordô · Tag de cordão creme com letras bordô
 //   Biscoitos de Brownie 10 × 7 cm (selo bordô)
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node natal-kit-final.mjs
@@ -69,14 +69,14 @@ const biscoito = (w, h) => `<div style="width:${w}mm;height:${h}mm;border-radius
   <div class="f" style="font-style:italic;font-weight:500;font-size:${h * .12}mm;line-height:1;color:${B.branco}">Biscoitos de Brownie</div></div>`;
 
 const P = {
-  seloV: () => r.selo(70, V, O, K), seloG: () => r.selo(70, G, O, K), torta: () => torta(90), sabor: () => saborBege(70, 25),
+  seloV: () => r.selo(70, `radial-gradient(circle at 50% 35%,#6c1428 0%,${B.bordo} 55%,${B.bordoEsc} 100%)`, B.ouro, K), seloG: () => r.selo(70, G, O, K), torta: () => torta(90), sabor: () => saborBege(70, 25),
   sacolaC: () => sacola(120, 90, true), sacolaB: () => sacola(120, 90, false), lacre: () => bordo.lacre(120, 25), tag: () => tag(55, 85), biscoito: () => biscoito(100, 70),
 };
 const rep = (k, f) => Array.from({ length: k }, f);
 
 // ---------- Folhas A4 (margem 8 mm, 4 mm entre peças), em colunas ----------
 const FOLHAS = [
-  ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm · brownie e panetone', [rep(3, P.seloV), rep(3, P.seloV)]],
+  ['01-selo-vinho-7cm', 'Selo vinho 7 × 7 cm · brownie e panetone', [rep(3, P.seloV), rep(3, P.seloV)]],
   ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm · brownie e panetone', [rep(3, P.seloG), rep(3, P.seloG)]],
   ['03-torta-10cm-e-sabor', 'Torta 9 cm (tampa da caixa de acrílico) e sabor 7 × 2,5 cm', [rep(2, P.torta), rep(9, P.sabor)]],
   ['04-sacola-bege-e-tags', 'Sacola bege 12 × 9 cm e tag de cordão 5,5 × 8,5 cm', [rep(3, P.sacolaC), rep(3, P.tag)]],
@@ -104,7 +104,7 @@ const pagina = (titulo, sub, desc, itens, cols = 2) => `<section style="width:21
   <div style="position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:2.8mm;font-weight:700;letter-spacing:.2em;color:${C.cacau};opacity:.7"><span>GRAN DOOCES · KIT DE NATAL 2026</span><span>@GRANDOOCES · ${String(pg++).padStart(2, '0')}</span></div></section>`;
 const RESUMO = [
   pagina('Brownie', 'e panetone', 'Os dois selos da linha do brownie, agora em 7 × 7 cm. Servem para a embalagem do brownie e para a caixa do panetone. O Biscoitos de Brownie segue o mesmo selo, em bordô e retangular.', [
-    item(P.seloV(), 'A', 'Selo vermelho', '7 × 7 cm · folha 01', .92), item(P.seloG(), 'B', 'Selo verde', '7 × 7 cm · folha 02', .92),
+    item(P.seloV(), 'A', 'Selo vinho', '7 × 7 cm · folha 01', .92), item(P.seloG(), 'B', 'Selo verde', '7 × 7 cm · folha 02', .92),
     `<div style="grid-column:1/-1">${item(P.biscoito(), 'C', 'Biscoitos de Brownie', '10 × 7 cm · folha 07', 1)}</div>`]),
   pagina('Torta', 'caixa de acrílico', 'O mesmo símbolo bordô da torta, em 9 cm (6 por folha A4), só com o GD, o nome Gran Dooces e o @. A etiqueta de sabor vai na lateral, em bege com letras bordô, para escrever à mão.', [
     `<div style="grid-column:1/-1">${item(P.torta(), 'A', 'Torta bordô', '9 cm · folha 03', 1)}</div>`,
@@ -127,7 +127,7 @@ const colmeia = d => { const p = d + GAP, dy = Math.sqrt(p * p - (p / 2) ** 2), 
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) pos.push([ox + i * p + (j % 2) * p / 2, oy + j * dy]);
   return { W: d, H: d, pos }; };
 const IMPRESSAO = [
-  ['01-selo-vermelho-7cm', 'Selo vermelho 7 × 7 cm', P.seloV, colmeia(70)],
+  ['01-selo-vinho-7cm', 'Selo vinho 7 × 7 cm', P.seloV, colmeia(70)],
   ['02-selo-verde-7cm', 'Selo verde 7 × 7 cm', P.seloG, colmeia(70)],
   ['03-torta-9cm', 'Torta bordô 9 cm', P.torta, grade(90, 90)],
   ['04-sabor-torta', 'Sabor e validade 7 × 2,5 cm', P.sabor, grade(70, 25)],
