@@ -135,7 +135,6 @@ const IMPRESSAO = [
   ['06-sacola-bordo', 'Sacola bordô 12 × 9 cm', P.sacolaB, grade(120, 90, true), true],
   ['07-lacre-bordo', 'Lacre bordô 12 × 2,5 cm', P.lacre, grade(120, 25, true), true],
   ['08-tag-cordao', 'Tag de cordão 5,5 × 8,5 cm', P.tag, grade(55, 85)],
-  ['09-biscoitos-de-brownie', 'Biscoitos de Brownie 10 × 7 cm', P.biscoito, grade(100, 70, true), true],
 ];
 // Peças giradas: o rotate() do CSS sai com defeito no PDF (cantos e faixas cortados), então a peça é renderizada sozinha
 // em 600 dpi, girada como imagem e posta na folha já deitada.
