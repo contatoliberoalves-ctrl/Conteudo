@@ -75,9 +75,11 @@ add('carrossel-ultima-foto', '5', 1080, 1350, fotoTexto('cardapio/recheio-close'
 // Legendas nativas dos Reels (1080×1920, fundo transparente). Nome = <reel>-<n>.
 const L = (reel, n, texto, y, o = {}) => add('overlays', `${reel}-${n}`, 1080, 1920, `<div class="pg" style="width:1080px;height:1920px">${nativo(texto, { y, ...o })}</div>`, true);
 L('serve-10', 1, 'Serve até 10 pessoas', 300, { tam: 70 });
-L('serve-10', 2, 'E depois de um dia difícil:', 420, { tam: 70 });
+L('serve-10', 2, 'Eu depois de um dia difícil:', 420, { tam: 70 });
 L('pov', 1, 'POV: eu quando vejo o\nchocotone da Gran Dooces', 860, { tam: 54 });
 L('fato', 1, 'Sabia que comer 3 fatias de\npanetone por dia é muito\nmais saudável?', 150, { tam: 54 });
+L('fato', 2, '…do que beber\nágua da Compesa', 1300, { tam: 66 });
+L('fato', 3, 'ou comer um pneu de carro', 1530, { tam: 58, cor: 'preto' });
 L('rica', 1, 'Recebo um pedido de\n50 panetones:', 300, { tam: 64 });
 L('rica', 2, 'rica', 520, { tam: 90 });
 L('rica', 3, 'Compro chocolate e\nembalagem:', 300, { tam: 64 });
@@ -89,6 +91,23 @@ L('so-uma-vez', 1, 'O Natal é só uma vez por ano,\nme deixa com meu chocotone'
 L('fatias', 0, 'Qual você prova primeiro?', 260, { tam: 66 });
 ['1. chocolate', '2. pistache', '3. gotas de chocolate', '4. mini recheado'].forEach((t, i) => L('fatias', i + 1, t, 1500, { tam: 64 }));
 L('fatias', 5, 'comenta o número 👇', 1500, { tam: 64 });
+
+// ---------- 2º lote ----------
+add('posts-2', '01-tweet-panetone-sobrando', 1080, 1350, tweet('Petrolina, se alguém tiver um panetone sobrando, eu aceito. Não precisa nem&nbsp;embrulhar.'));
+add('posts-2', '02-tweet-plano-dezembro', 1080, 1350, tweet('Meu plano pra dezembro: acordar, comer panetone, dormir. Repetir até o dia&nbsp;25.'));
+add('posts-2', '03-meme-tudo-igual', 1080, 1350, meme('Minha cara quando alguém diz que panetone recheado é tudo igual', 'frames/C1497-17.8', 'center 35%'));
+add('posts-2', '04-meme-so-uma-fatia', 1080, 1350, meme('Eu jurando que ia comer só uma fatia', 'frames/C1499-9', 'center 30%'));
+add('posts-2', '05-novembro-x-dezembro', 1080, 1350, versus('Eu em novembro x dezembro',
+  { foto: 'mini-caixa-close', pos: 'center 55%', nome: 'Novembro', sub: '"só um mini, tô de dieta"' },
+  { foto: 'frames/C1499-13', pos: 'center 40%', nome: 'Dezembro', sub: 'o panetone inteiro' }));
+add('posts-2', '06-reuniao-de-familia', 1080, 1350, fotoTexto('pan-chocolate-urso', 'center 55%', 'Natal sem panetone recheado\né só uma reunião de família'));
+L('luta', 1, 'Eu tentando parar de comer\nchocotone em dezembro', 260, { tam: 58 });
+L('luta', 2, 'Mais alguém nessa luta?', 1500, { tam: 66 });
+L('mae', 1, 'POV: sua mãe escondeu o\npanetone da ceia e você achou', 260, { tam: 58 });
+L('2h', 1, 'Ninguém:', 260, { tam: 66 });
+L('2h', 2, 'Eu às 2h da manhã na cozinha:', 380, { tam: 62 });
+L('dieta', 1, 'Eu: esse ano vou fazer dieta', 260, { tam: 62 });
+L('dieta', 2, 'Dezembro:', 380, { tam: 74 });
 
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
