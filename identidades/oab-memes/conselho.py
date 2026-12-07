@@ -14,12 +14,10 @@ W, H = 1080, 1350
 
 # foto, topo do recorte (0 = topo da foto, 1 = base), zoom, frase, posição do "Não" (x, y)
 MEMES = [
-    ('libero-mesa.jpg', 0.0, 1.0, 'Nunca fiz uma peça na vida… mas posso te dar um conselho sobre a 2ª fase?', (760, 1020)),
-    ('libero-tv-aula.jpg', 0.35, 1.0, 'Nunca dei uma aula pra OAB… mas posso te dar um conselho de como estudar?', (540, 1060)),
-    ('libero-notebook.jpg', 0.0, 1.0, 'Nunca passei na OAB… mas posso te dar um conselho?', (540, 930)),
-    ('libero-paleto.jpg', 0.0, 1.0, 'Nunca li um enunciado da FGV até o fim… mas posso te dar um conselho?', (540, 1120)),
-    ('libero-bracos.jpg', 0.0, 1.0, 'Nunca abri um Vade Mecum… mas posso te dar um conselho?', (790, 900)),
-    ('libero-bracos2.jpg', 0.0, 1.0, 'Nunca fiz um simulado… mas posso te dar um conselho?', (540, 1000)),
+    ('libero-tv-aula.jpg', 0.08, 1.0, 'Nunca tive que estudar pra OAB enquanto cuidava da casa e dos filhos, posso te dar um conselho?', (540, 1060)),
+    ('libero-escada-terno.jpg', 0.0, 1.0, 'Nunca lidei com o esgotamento físico e mental e ainda precisei estudar, posso te dar um conselho?', (540, 1180)),
+    ('libero-carro-vinho.jpg', 0.0, 1.0, 'Não sei o que é ter que me sacrificar pra pagar inscrição, curso e materiais pra OAB, posso te dar um conselho?', (540, 1180)),
+    ('libero-mesa.jpg', 0.0, 1.0, 'Nunca precisei trabalhar o dia inteiro e estudar de madrugada pra OAB, posso te dar um conselho?', (760, 1020)),
 ]
 
 def recorte(nome, topo, zoom):
