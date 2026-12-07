@@ -77,7 +77,7 @@ const L = (reel, n, texto, y, o = {}) => add('overlays', `${reel}-${n}`, 1080, 1
 L('serve-10', 1, 'Serve até 10 pessoas', 300, { tam: 70 });
 L('serve-10', 2, 'E depois de um dia difícil:', 420, { tam: 70 });
 L('pov', 1, 'POV: eu quando vejo o\nchocotone da Gran Dooces', 860, { tam: 54 });
-L('fato', 1, 'Sabia que comer 3 fatias de\npanetone por dia é muito\nmais saudável?', 260, { tam: 58 });
+L('fato', 1, 'Sabia que comer 3 fatias de\npanetone por dia é muito\nmais saudável?', 150, { tam: 54 });
 L('rica', 1, 'Recebo um pedido de\n50 panetones:', 300, { tam: 64 });
 L('rica', 2, 'rica', 520, { tam: 90 });
 L('rica', 3, 'Compro chocolate e\nembalagem:', 300, { tam: 64 });
