@@ -6,6 +6,7 @@
 // pp-pe = grafite azulado, laranja de sinalização e concreto, com a muralha de blocos da unidade prisional e carimbo laranja.
 // tj-pb = índigo, amarelo de sol e lilás, com o sol nascente da Ponta do Seixas (onde o sol nasce primeiro nas Américas) e carimbo amarelo.
 // pc-pe = carvão, vermelho e papel de cordel, com cortes de xilogravura (a gravura do cordel nordestino) e carimbo creme.
+// seduc-sp = verde de lousa, giz rosa e papel de caderno, com a folha quadriculada com margem (o caderno de aula) e carimbo amarelo-giz.
 // tj-sp = café torrado, azul cobalto e pedra, com o mosaico da calçada paulista (o mapa do estado em pedra portuguesa, de Mirthes Bernardes) e carimbo caramelo.
 export const TEMAS = {
   'unificado-ma': {
@@ -48,6 +49,14 @@ export const TEMAS = {
     realce: '#E1E9FC', zebra: '#FAF8F4', sobre: '#F4F7FF', caixa: '#A0968D', pauta: '#D6CDC0', fora: '#C7C2BE', neutro: '#EBE5DC',
     vazado: 'rgba(201,216,250,.20)', brilho: 'rgba(47,98,217,.26)',
   },
+  'seduc-sp': {
+    nome: 'Lousa e caderno', textura: 'caderno',
+    escuro: '#16302A', escuro2: '#1D3C34', escuro3: '#2B5246', papel: '#F7F4EC', tinta: '#12241F',
+    cor: '#E0527E', corForte: '#B23259', claro: '#F8D4E0', areia: '#EEE6CF', carimbo: '#F3E27C',
+    cinza: '#66706B', corpo: '#24332E', borda: '#E2DCCD', fio: '#ECE7DB', trilho: '#EBE6D9', suave: '#EE9BB5',
+    realce: '#FCE3EB', zebra: '#FAF8F2', sobre: '#FFF4F7', caixa: '#97A29D', pauta: '#D3CCBB', fora: '#C4C6C2', neutro: '#EAE5D8',
+    vazado: 'rgba(248,212,224,.20)', brilho: 'rgba(224,82,126,.24)',
+  },
 };
 // Tema padrão (sem `tema` no JSON): o verde da plataforma, como no pdf.json.
 export const PADRAO = { escuro: '#04312C', papel: '#F3F7F5', tinta: '#06201C', cor: '#0BA457', corForte: '#078A4A', claro: '#B9FFF1', cinza: '#5E7A74', corpo: '#1E3A35', borda: '#D7E6E2', fio: '#E1ECE8', trilho: '#E7F1EE', suave: '#9CC9B8', realce: '#DDF3E7', zebra: '#F6FAF8', sobre: '#EFFFF6', caixa: '#7FA59A', pauta: '#C9DAD5', fora: '#B9C9C4', neutro: '#E7EEEB' };
@@ -83,7 +92,13 @@ export const mosaico = (cor, op = .14, lado = 96) => {
   const sp = (x, y, k) => `<path d='M${P.map(([a, b]) => `${(x + a * w * k).toFixed(1)} ${(y + b * h * k).toFixed(1)}`).join('L')}Z'/>`;
   return uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' fill='none' stroke='${cor}' stroke-opacity='${op}' stroke-width='1.5' stroke-linejoin='round'>${sp(w * .04, -h * .04, .44)}${sp(w * .54, h * .46, .44)}${sp(-w * .46, h * .46, .44)}<circle cx='${w * .78}' cy='${h * .2}' r='1.5' fill='${cor}' fill-opacity='${op}' stroke='none'/><circle cx='${w * .28}' cy='${h * .72}' r='1.5' fill='${cor}' fill-opacity='${op}' stroke='none'/></svg>`);
 };
-export const tex = (c, cor, op, lado) => ({ dunas, xilo, muralha, sol, mosaico }[c.textura] || dunas)(cor, op, lado);
+// Caderno: a folha quadriculada com a linha da margem e um traço de giz solto, como o caderno de aula.
+export const caderno = (cor, op = .14, lado = 96) => {
+  const w = lado, h = lado, q = w / 6, l = [];
+  for (let i = 1; i < 6; i++) l.push(`<path d='M${(i * q).toFixed(1)} 0V${h}' stroke-opacity='${op * .45}'/><path d='M0 ${(i * q).toFixed(1)}H${w}' stroke-opacity='${op * .45}'/>`);
+  return uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' fill='none' stroke='${cor}' stroke-opacity='${op}' stroke-width='1.1'>${l.join('')}<path d='M0 .5H${w}M.5 0V${h}'/><path d='M${(q * 1.4).toFixed(1)} ${(q * 3.6).toFixed(1)}q${(q * .9).toFixed(1)} ${(-q * .5).toFixed(1)} ${(q * 1.9).toFixed(1)} 0' stroke-width='2' stroke-linecap='round'/></svg>`);
+};
+export const tex = (c, cor, op, lado) => ({ dunas, xilo, muralha, sol, mosaico, caderno }[c.textura] || dunas)(cor, op, lado);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Carimbo redondo com a data da prova (mesmo desenho da Revisão em Dicas).
 export const carimbo = ({ px = 150, cor, topo, base, centro, sub, giro = -12, id = 'c' }) => `<svg width="${px}" height="${px}" viewBox="0 0 200 200" style="display:block;transform:rotate(${giro}deg)"><defs><path id="${id}a" d="M100 100m-74 0a74 74 0 1 1 148 0"/><path id="${id}b" d="M100 100m-82 0a82 82 0 0 0 164 0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="${cor}" stroke-width="5"/><circle cx="100" cy="100" r="60" fill="none" stroke="${cor}" stroke-width="2.5"/><text font-family="Sora,sans-serif" font-weight="700" font-size="15.5" letter-spacing="3" fill="${cor}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${esc(topo)}</textPath></text><text font-family="Sora,sans-serif" font-weight="700" font-size="15.5" letter-spacing="3" fill="${cor}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(base)}</textPath></text><text x="100" y="${sub ? 108 : 116}" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="50" fill="${cor}">${esc(centro)}</text>${sub ? `<text x="100" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="12.5" letter-spacing="2" fill="${cor}">${esc(sub)}</text>` : ''}</svg>`;
