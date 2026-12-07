@@ -155,7 +155,8 @@ function abrirAluno(id, novo = false) {
       <div><label class="l">Mensagem de acesso</label><textarea class="campo" readonly id="msg" style="min-height:150px">${esc(msgAcesso(a))}</textarea>
         <div class="linha" style="margin-top:8px"><button class="btn peq" id="cp">Copiar</button>${a.whatsapp ? `<a class="btn linha peq" href="${esc(waLink(a.whatsapp, msgAcesso(a)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="btn linha peq" id="novoCod">Gerar novo código</button></div></div>
       <div class="grid g2"><div><label class="l" for="an">Nome</label><input class="campo" id="an" value="${esc(a.nome)}"></div><div><label class="l" for="aw">WhatsApp</label><input class="campo" id="aw" value="${esc(a.whatsapp)}"></div></div>
-      <div><label class="l">Simulados</label><p>${[1, 2, 3].map(n => `${n}º: <b>${s[n] ?? '–'}</b>`).join(' · ')} </p></div>
+      <div><label class="l">Simulados</label><p>${[1, 2, 3].map(n => `${n}º: <b>${s[n] ?? '–'}</b>${a.plano?.simulados?.[n] ? ` <span class="sub pequeno">(${fmtDia(a.plano.simulados[n])})</span>` : ''}`).join(' · ')} </p></div>
+      <div><label class="l">Plano do aluno</label><p class="pequeno">${a.plano && Object.keys(a.plano).length ? `${a.plano.minutos || 120} min por dia · ${a.plano.questoes || 20} questões no bloco principal${a.plano.folgas?.length ? ` · folga: ${a.plano.folgas.map(x => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][x]).join(', ')}` : ''}` : '<span class="sub">Padrão: 2 h por dia, 20 questões, sem folgas.</span>'}</p></div>
       <div class="grid g3"><div><label class="l" for="amd">Mentoria: dia e hora</label><input class="campo" id="amd" type="datetime-local" value="${isoLocal(a.mentoria_em)}"></div>
         <div><label class="l" for="aml">Link da chamada</label><input class="campo" id="aml" value="${esc(a.mentoria_link || '')}" placeholder="https://meet…"></div>
         <label class="linha" style="align-self:end;min-height:46px"><input type="checkbox" id="amf" ${a.mentoria_feita ? 'checked' : ''} style="width:20px;height:20px"> Mentoria feita</label></div>
@@ -186,6 +187,18 @@ function abrirAluno(id, novo = false) {
 const qParaTxt = qs => qs.map(q => [q.exame, q.numero, q.materia, q.gabarito, q.dispositivo, q.extra ? 'extra' : ''].join(' ; ')).join('\n');
 const txtParaQ = t => t.split('\n').map(l => l.split(/\s*[;\t]\s*/)).filter(c => c[0]?.trim()).map(([exame, numero, materia, gabarito, dispositivo, extra]) =>
   ({ exame: exame.trim(), numero: (numero || '').trim(), materia: (materia || '').trim(), gabarito: (gabarito || '').trim().toUpperCase(), dispositivo: (dispositivo || '').trim(), extra: /extra/i.test(extra || '') }));
+// enunciados: blocos "## N" (N = posição da questão na lista), o texto e as alternativas "A) …" a "D) …"
+const eParaTxt = qs => qs.map((q, i) => q.enunciado || q.alternativas?.length ? `## ${i + 1}\n${q.enunciado || ''}${(q.alternativas || []).map((a, j) => `\n${'ABCD'[j]}) ${a}`).join('')}` : '').filter(Boolean).join('\n\n');
+function comEnun(qs, t) {
+  const blocos = {};
+  for (const b of t.split(/^##\s*/m).map(x => x.trim()).filter(Boolean)) {
+    const [cab, ...ls] = b.split('\n'), n = parseInt(cab, 10); if (!n) continue;
+    const alts = [], txt = [];
+    for (const l of ls) { const m = l.match(/^\s*([A-Da-d])\s*[).:-]\s*(.*)$/); if (m) alts['ABCD'.indexOf(m[1].toUpperCase())] = m[2].trim(); else if (!alts.length) txt.push(l); else alts[alts.length - 1] += ' ' + l.trim(); }
+    blocos[n] = { enunciado: txt.join('\n').trim(), alternativas: alts.filter(x => x != null).length === 4 ? alts : [] };
+  }
+  return qs.map((q, i) => { const { enunciado, alternativas, ...r } = q; const b = blocos[i + 1]; return b ? { ...r, ...(b.enunciado ? { enunciado: b.enunciado } : {}), ...(b.alternativas.length ? { alternativas: b.alternativas } : {}) } : r; });
+}
 const aParaTxt = as => as.map(a => [a.lei, a.dispositivo, a.nota].join(' ; ')).join('\n');
 const txtParaA = t => t.split('\n').map(l => l.split(/\s*;\s*/)).filter(c => c[0]?.trim()).map(([lei, dispositivo, nota]) => ({ lei: lei.trim(), dispositivo: (dispositivo || '').trim(), nota: (nota || '').trim() }));
 const mParaTxt = ms => ms.map(m => `${m.titulo} | ${m.link}`).join('\n');
@@ -209,11 +222,17 @@ function cronograma(t) {
       <div><label class="l" for="dq">Questões · uma por linha: exame ; número ; matéria ; gabarito ; dispositivo ; extra</label>
         <p class="sub pequeno" style="margin-bottom:6px">Ex.: <code>XLII ; 17 ; Constitucional ; C ; CF/88, art. 12, § 4º, II</code>. Marque <code>extra</code> no fim das 10 extras. Confira cada uma com a lei atual antes de publicar.</p>
         <textarea class="campo" id="dq" style="min-height:220px;font-family:ui-monospace,monospace;font-size:14px">${esc(qParaTxt(d.questoes || []))}</textarea><p class="pequeno sub" id="qc"></p></div>
+      <div><label class="l" for="den">Enunciados e alternativas (opcional) · aparecem na página de questões do aluno</label>
+        <p class="sub pequeno" style="margin-bottom:6px">Um bloco por questão: <code>## 1</code> (posição na lista acima), o enunciado e as linhas <code>A) …</code> a <code>D) …</code>. Sem bloco, o aluno marca só a letra (A–D) e lê a questão no PDF.</p>
+        <textarea class="campo" id="den" style="min-height:180px;font-size:14px">${esc(eParaTxt(d.questoes || []))}</textarea><p class="pequeno sub" id="ec"></p></div>
       <div><label class="l" for="da">Artigos para ler · um por linha: lei ; dispositivo ; nota</label><textarea class="campo" id="da" style="min-height:140px">${esc(aParaTxt(d.artigos || []))}</textarea></div>
       <div><label class="l" for="dm">Materiais do dia · um por linha: título | link</label><textarea class="campo" id="dm">${esc(mParaTxt(d.materiais || []))}</textarea></div>
       <div class="linha"><button class="btn" type="submit">Salvar dia</button><span class="sub pequeno">Os alunos veem a mudança ao abrir o painel.</span></div></form></div>`;
   const qc = () => { const q = txtParaQ(document.getElementById('dq').value); document.getElementById('qc').textContent = `${q.filter(x => !x.extra).length} principais · ${q.filter(x => x.extra).length} extras${q.some(x => !/^[A-D]$/.test(x.gabarito)) ? ' · atenção: há gabarito fora de A a D' : ''}`; };
   qc(); document.getElementById('dq').oninput = qc;
+  const ec = () => { const q = comEnun(txtParaQ(document.getElementById('dq').value), document.getElementById('den').value);
+    document.getElementById('ec').textContent = `${q.filter(x => x.enunciado).length} enunciados · ${q.filter(x => x.alternativas).length} com as 4 alternativas`; };
+  ec(); document.getElementById('den').oninput = ec;
   t.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { diaSel = b.dataset.d; render(); });
   document.getElementById('dbo').onchange = e => { d.boneco = e.target.value; t.querySelector('#fd .boneco').outerHTML = boneco(d.boneco); };
   t.querySelector('#fd .boneco').style.cssText = 'width:90px;height:100px';
@@ -222,7 +241,7 @@ function cronograma(t) {
     const linha = { data: d.data, titulo: document.getElementById('dt').value.trim(), tipo: document.getElementById('dty').value, fase: +document.getElementById('dfa').value,
       foco: document.getElementById('dfo').value.trim(), materias: document.getElementById('dma').value.split(',').map(x => x.trim()).filter(Boolean),
       link: document.getElementById('dli').value.trim(), boneco: document.getElementById('dbo').value, publicado: document.getElementById('dpu').checked,
-      questoes: txtParaQ(document.getElementById('dq').value), artigos: txtParaA(document.getElementById('da').value), materiais: txtParaM(document.getElementById('dm').value) };
+      questoes: comEnun(txtParaQ(document.getElementById('dq').value), document.getElementById('den').value), artigos: txtParaA(document.getElementById('da').value), materiais: txtParaM(document.getElementById('dm').value) };
     if (await salvar('missao_dias', linha, 'data')) { Object.assign(d, linha); aviso('Dia salvo.'); render(); }
   };
 }

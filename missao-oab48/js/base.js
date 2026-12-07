@@ -31,22 +31,16 @@ export async function online() {
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ---------- imagens com fallback: local (img/) -> bucket -> desenho ----------
+// ---------- imagens: bucket do Supabase -> cópia local (img/, só na prévia) -> transparente ----------
+// o ouvinte de erro fica inline no <head> de cada página, para pegar também as imagens que falham antes deste módulo carregar
 export function img(caminho, alt = '', cls = '') {
   const local = `img/${caminho}`, nuvem = BUCKET + caminho;
-  return `<img src="${esc(local)}" data-f="${esc(nuvem)}" alt="${esc(alt)}" class="${esc(cls)}" loading="lazy" decoding="async">`;
+  return `<img src="${esc(nuvem)}" data-f="${esc(local)}" alt="${esc(alt)}" class="${esc(cls)}" loading="lazy" decoding="async">`;
 }
 export function boneco(nome, cls = '') {
   if (!nome) nome = 'professor_livro';
   return `<div class="boneco ${esc(cls)}">${img(`bonecos/${nome}.webp`, '', '')}</div>`;
 }
-addEventListener('error', e => {
-  const el = e.target;
-  if (!(el instanceof HTMLImageElement)) return;
-  const f = el.dataset.f;
-  if (f) { el.dataset.f = ''; el.src = f; }
-  else if (!el.dataset.ph) { el.dataset.ph = 1; el.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; }
-}, true);
 
 // ---------- datas (sempre local) ----------
 export function hojeISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
