@@ -1662,7 +1662,7 @@
           "sobre o [[que mais cai]]"
         ],
         "ts": 104,
-        "texto": "46 exames da FGV em números: as peças, as matérias e os artigos que se repetem.",
+        "texto": "A FGV em números: as peças, as questões, as matérias e os artigos que se repetem.",
         "painel": [
           {
             "valor": "46",
@@ -1673,8 +1673,8 @@
             "rotulo": "teses cobradas"
           },
           {
-            "valor": "15",
-            "rotulo": "tipos de peça"
+            "valor": "172",
+            "rotulo": "questões discursivas"
           }
         ],
         "grafico": [
@@ -1695,8 +1695,8 @@
         ],
         "pilula": "Exames 1 a 46",
         "texto": [
-          "Lemos **todos os padrões de resposta da FGV** da 2ª fase de Constitucional, do exame 1 ao 46, inclusive a reaplicação do XXV.",
-          "Cada tese cobrada virou uma linha: **o exame, a peça, a matéria e o artigo**. Foram 176 teses.",
+          "Lemos **todos os padrões de resposta da FGV** da 2ª fase de Constitucional: as peças dos exames 1 a 46 e as questões discursivas dos exames 1 a 45.",
+          "Cada tese da peça e cada questão virou uma linha: **o exame, a peça, a matéria e o artigo**. São 176 teses e 172 questões.",
           "A partir daí, é só contar. Nada de achismo: tudo o que aparece nesta aula é **o que a banca já pediu**."
         ]
       },
@@ -2124,6 +2124,232 @@
         "numero": "03",
         "kicker": "Parte 3",
         "titulo": [
+          "E as",
+          "[[questões]]?"
+        ],
+        "texto": "172 questões discursivas: temas e artigos dos gabaritos."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Questões por área",
+        "titulo": [
+          "Onde caem as [[questões]]"
+        ],
+        "unidade": "questões",
+        "destaque": 3,
+        "corpo": 32,
+        "gap": 22,
+        "larg": 560,
+        "nota": "Fonte: gabaritos da FGV das questões discursivas de Constitucional, exames 1 a 45 (172 questões; o 10 e o 23 não estão no levantamento). Cada questão conta uma vez por item. Uma questão pode citar mais de uma área.",
+        "itens": [
+          {
+            "rotulo": "Organização dos Poderes",
+            "valor": 68,
+            "nota": "40% · Legislativo, Executivo, Judiciário"
+          },
+          {
+            "rotulo": "Direitos e garantias fundamentais",
+            "valor": 58,
+            "nota": "34% · arts. 5º a 17"
+          },
+          {
+            "rotulo": "Organização do Estado",
+            "valor": 58,
+            "nota": "34% · União, Estados, Municípios"
+          },
+          {
+            "rotulo": "Controle de constitucionalidade",
+            "valor": 34,
+            "nota": "20% · arts. 102 e 103"
+          },
+          {
+            "rotulo": "Ordem econômica e social",
+            "valor": 20,
+            "nota": "12%"
+          },
+          {
+            "rotulo": "Princípios fundamentais",
+            "valor": 14,
+            "nota": "8% · arts. 1º a 4º"
+          },
+          {
+            "rotulo": "Administração Pública",
+            "valor": 8,
+            "nota": "5%"
+          }
+        ]
+      },
+      {
+        "tipo": "barras",
+        "tema": "lavanda",
+        "kicker": "Os temas campeões",
+        "titulo": [
+          "Os [[temas]] que mais caem"
+        ],
+        "unidade": "questões",
+        "destaque": 4,
+        "corpo": 30,
+        "gap": 14,
+        "larg": 560,
+        "nota": "Fonte: gabaritos da FGV das questões discursivas de Constitucional, exames 1 a 45 (172 questões; o 10 e o 23 não estão no levantamento). Cada questão conta uma vez por item.",
+        "itens": [
+          {
+            "rotulo": "Direitos individuais (art. 5º)",
+            "valor": 44
+          },
+          {
+            "rotulo": "Controle de constitucionalidade",
+            "valor": 34
+          },
+          {
+            "rotulo": "Processo legislativo",
+            "valor": 24,
+            "nota": "arts. 59 a 69"
+          },
+          {
+            "rotulo": "Competências da União",
+            "valor": 24,
+            "nota": "arts. 21 a 24"
+          },
+          {
+            "rotulo": "Poder Judiciário",
+            "valor": 17
+          },
+          {
+            "rotulo": "Direitos políticos e partidos",
+            "valor": 14
+          },
+          {
+            "rotulo": "Estados",
+            "valor": 14
+          },
+          {
+            "rotulo": "Princípios fundamentais",
+            "valor": 14
+          },
+          {
+            "rotulo": "Municípios",
+            "valor": 13
+          },
+          {
+            "rotulo": "Ordem social",
+            "valor": 13
+          }
+        ]
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Artigos nas questões",
+        "titulo": [
+          "Os artigos dos [[gabaritos]]"
+        ],
+        "unidade": "questões",
+        "destaque": 4,
+        "corpo": 30,
+        "gap": 14,
+        "nota": "Fonte: gabaritos da FGV das questões discursivas de Constitucional, exames 1 a 45 (172 questões; o 10 e o 23 não estão no levantamento). Cada questão conta uma vez por item.",
+        "itens": [
+          {
+            "rotulo": "art. 5º",
+            "valor": 44,
+            "nota": "direitos individuais"
+          },
+          {
+            "rotulo": "art. 102",
+            "valor": 19,
+            "nota": "competência do STF"
+          },
+          {
+            "rotulo": "art. 103",
+            "valor": 19,
+            "nota": "legitimados e controle"
+          },
+          {
+            "rotulo": "art. 22",
+            "valor": 19,
+            "nota": "competência privativa da União"
+          },
+          {
+            "rotulo": "art. 25",
+            "valor": 10,
+            "nota": "Estados"
+          },
+          {
+            "rotulo": "art. 29",
+            "valor": 9,
+            "nota": "Municípios"
+          },
+          {
+            "rotulo": "art. 61",
+            "valor": 9,
+            "nota": "iniciativa de leis"
+          },
+          {
+            "rotulo": "art. 60",
+            "valor": 8,
+            "nota": "emenda constitucional"
+          },
+          {
+            "rotulo": "arts. 2º, 14 e 109",
+            "valor": 7,
+            "nota": "cada"
+          }
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "lavanda",
+        "kicker": "Top dispositivos nas questões",
+        "titulo": [
+          "Os incisos que [[mais aparecem]]"
+        ],
+        "corpo": 32,
+        "itens": [
+          "**art. 102, I** (o que o STF julga originariamente) e **art. 103** (legitimados): 13 questões cada",
+          "**art. 61, § 1º** (iniciativa privativa do chefe do Executivo): 8 questões",
+          "**art. 5º, LXIX** (mandado de segurança) e **art. 5º, LXXIII** (ação popular): 7 cada",
+          "**art. 60, § 4º** (cláusulas pétreas) e **art. 22, I**: 5 cada"
+        ]
+      },
+      {
+        "tipo": "comparar",
+        "tema": "branco",
+        "kicker": "Peça x questões",
+        "titulo": [
+          "Não estude [[igual]] para as duas"
+        ],
+        "corpo": 30,
+        "lados": [
+          {
+            "rotulo": "Nas questões",
+            "titulo": "Poderes e controle",
+            "itens": [
+              "**Organização dos Poderes** lidera: 40% das questões",
+              "**Processo legislativo** (arts. 59 a 69) em 24 questões",
+              "**arts. 102 e 103** em 19 questões cada",
+              "Administração Pública quase não cai: 8 questões"
+            ]
+          },
+          {
+            "rotulo": "Na peça",
+            "titulo": "Direitos e Administração",
+            "itens": [
+              "**Direitos individuais** lideram: 26% das teses",
+              "**art. 37, caput** é o inciso campeão (13 teses)",
+              "**Competências** dominam o controle concentrado",
+              "Poderes e processo legislativo: só 13 teses (7%)"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "04",
+        "kicker": "Parte 4",
+        "titulo": [
           "Como usar",
           "os [[dados]]"
         ],
@@ -2136,11 +2362,12 @@
         "titulo": [
           "A ordem de [[prioridade]]"
         ],
-        "corpo": 34,
+        "corpo": 32,
         "itens": [
           "**Mandado de segurança + art. 5º**: a peça que mais cai (10 vezes, com o coletivo)",
           "**Controle concentrado + competências** (arts. 22 e 30): ADI, ADC, ADPF e ADO somam 14",
           "**Ação popular + art. 37**: princípios e a Lei 4.717/65 na ponta da língua",
+          "Nas **questões**: processo legislativo, controle (arts. 102 e 103), competências e art. 5º",
           "Depois: reclamação, MI e recursos; HD por último"
         ]
       },
