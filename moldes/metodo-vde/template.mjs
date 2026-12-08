@@ -112,9 +112,39 @@ const rodape = t => `<div style="position:absolute;left:120px;right:120px;bottom
 const numero = (n, t, tam = 84) => `<span style="flex:none;width:${tam}px;height:${tam}px;border-radius:${Math.round(tam * .26)}px;background:${t.escuro ? 'rgba(255,255,255,.14)' : DEG_H};color:#fff;display:flex;align-items:center;justify-content:center;${FONTE};font-weight:700;font-size:${Math.round(tam * .4)}px">${esc(n)}</span>`;
 const topo = (s, t, px = 92) => `<div style="position:absolute;left:120px;right:120px;top:90px;display:flex;flex-direction:column;gap:12px;z-index:3">${kick(s.kicker, t)}${tit(s, t, px, 220)}</div>`;
 
+// Capa "dados" (minicurso de estatística): no lugar dos arcos, um painel com os números grandes em cartões e um
+// gráfico de barras decorativo; o título fica à esquerda. "painel" = [{valor, rotulo}], "grafico" = valores das barras.
+function capaDados(s, t) {
+  const g = lista(s.grafico).length ? lista(s.grafico) : [9, 8, 7, 3, 3, 2, 2], mx = Math.max(...g);
+  const barras = g.map((v, i) => `<div style="flex:1;height:${Math.round(v / mx * 100)}%;border-radius:10px 10px 4px 4px;background:${i === 0 ? '#fff' : `rgba(201,184,255,${(.85 - i * .08).toFixed(2)})`}"></div>`).join('');
+  const tiles = lista(s.painel).map(p => `<div style="background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.2);border-radius:26px;padding:22px 30px;display:flex;align-items:baseline;gap:20px">
+      <span style="${TITULO};font-size:84px;line-height:1;color:#fff">${esc(p.valor)}</span><span style="${FONTE};font-size:26px;font-weight:600;line-height:1.2;color:${COR.lavanda};text-transform:uppercase;letter-spacing:.08em">${esc(p.rotulo)}</span></div>`).join('');
+  return `<div style="position:absolute;left:1320px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(201,184,255,.22),rgba(201,184,255,0) 65%);z-index:1"></div>
+    <div style="position:absolute;right:110px;top:110px;bottom:130px;width:560px;display:flex;flex-direction:column;gap:22px;z-index:3">
+      ${tiles}
+      <div style="flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding:26px 28px 0;border-left:3px solid rgba(255,255,255,.35);border-bottom:3px solid rgba(255,255,255,.35)">${barras}</div></div>
+    <div style="position:absolute;left:120px;top:110px;bottom:150px;width:1080px;display:flex;flex-direction:column;justify-content:center;gap:30px;z-index:3">
+      ${s.pilula ? pilula(s.pilula, t) : ''}${kick(s.kicker, t)}${tit(s, t, 120, 560)}${barra(t)}
+      ${s.texto ? `<div style="font-size:36px;max-width:1000px">${par(s.texto, t)}</div>` : ''}
+    </div>${rodape(t)}`;
+}
+
 const TIPOS = {
+  // Barras horizontais (dados): "itens" = [{rotulo, valor, nota}]; "unidade" vai depois do valor; "destaque" = quantas
+  // barras do topo saem em degradê cheio (as outras em lavanda). "nota" do slide aparece no pé (fonte, observação).
+  barras(s, t) {
+    const its = lista(s.itens), mx = Math.max(...its.map(i => +i.valor || 0)), dq = s.destaque ?? 3;
+    const linha = (it, i) => `<div style="display:grid;grid-template-columns:${s.larg || 430}px 1fr;align-items:center;gap:30px">
+      <span style="font-weight:600;line-height:1.15;color:${t.tit};text-align:right">${rico(it.rotulo, t)}</span>
+      <div style="display:flex;align-items:center;gap:20px"><div style="height:1.35em;width:${Math.max(2, (+it.valor || 0) / mx * 100) * .82}%;border-radius:0 14px 14px 0;background:${i < dq ? DEG_H : COR.lavanda}"></div>
+        <span style="${TITULO};white-space:nowrap;color:${i < dq ? COR.roxo : COR.cinza}">${esc(it.valor)}${s.unidade ? `<span style="font-size:.6em;font-weight:600"> ${esc(s.unidade)}</span>` : ''}${it.nota ? `<span style="font-size:.55em;font-weight:500;color:${COR.cinza};letter-spacing:0"> · ${esc(it.nota)}</span>` : ''}</span></div></div>`;
+    return `${topo(s, t, 80)}
+    <div data-fit="barras" data-min="20" style="position:absolute;left:120px;right:120px;top:${s.titulo ? 290 : 180}px;bottom:${s.nota ? 170 : 130}px;display:flex;flex-direction:column;justify-content:center;gap:${s.gap || 20}px;${FONTE};font-size:${s.corpo || 32}px;overflow:hidden;z-index:3">${its.map(linha).join('')}</div>
+    ${s.nota ? `<div style="position:absolute;left:120px;right:120px;bottom:100px;${FONTE};font-size:22px;color:${COR.cinza};z-index:3">${rico(s.nota, t)}</div>` : ''}${rodape(t)}`;
+  },
   // Capa: kicker, título grande, texto e pílula; arcos à direita.
   capa(s, t) {
+    if (s.painel) return capaDados(s, t);
     return `${arcos(t, 'direita', 560, 7)}
     <div style="position:absolute;left:120px;top:110px;bottom:150px;width:1300px;display:flex;flex-direction:column;justify-content:center;gap:30px;z-index:3">
       ${kick(s.kicker, t)}${tit(s, t, 150, 520)}${barra(t)}

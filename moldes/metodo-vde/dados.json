@@ -1,1649 +1,2197 @@
 [
- {
-  "id": "planejar-a-peca-aula",
-  "titulo": "Como planejar a peça (aula de exemplo)",
-  "tema": "Os 6 pontos para planejar a peça, treino em 3 rodadas e caso 19 do caderno",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Mentoria Método VDE · 2ª fase OAB",
-    "titulo": [
-     "Como planejar",
-     "a [[peça]]"
-    ],
-    "texto": "Os 6 pontos que você resolve antes de escrever a primeira linha.",
-    "pilula": "Direito Constitucional"
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "Antes de começar",
-    "titulo": [
-     "Nome da peça",
-     "não basta"
-    ],
-    "texto": [
-     "Identifique a medida cabível **antes** de consultar o gabarito.",
-     "O objetivo é escrever a peça processual adequada, não apenas indicar o nome dela: **desenvolva os fundamentos e aplique cada artigo aos fatos**."
+  {
+    "id": "planejar-a-peca-aula",
+    "titulo": "Como planejar a peça (aula de exemplo)",
+    "tema": "Os 6 pontos para planejar a peça, treino em 3 rodadas e caso 19 do caderno",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Mentoria Método VDE · 2ª fase OAB",
+        "titulo": [
+          "Como planejar",
+          "a [[peça]]"
+        ],
+        "texto": "Os 6 pontos que você resolve antes de escrever a primeira linha.",
+        "pilula": "Direito Constitucional"
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Antes de começar",
+        "titulo": [
+          "Nome da peça",
+          "não basta"
+        ],
+        "texto": [
+          "Identifique a medida cabível **antes** de consultar o gabarito.",
+          "O objetivo é escrever a peça processual adequada, não apenas indicar o nome dela: **desenvolva os fundamentos e aplique cada artigo aos fatos**."
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "Planejamento",
+        "titulo": [
+          "Os [[6 pontos]] da peça"
+        ],
+        "cards": [
+          {
+            "titulo": "Endereçamento",
+            "texto": "Para quem a peça vai."
+          },
+          {
+            "titulo": "Partes e legitimidade",
+            "texto": "Quem pede e contra quem."
+          },
+          {
+            "titulo": "Cabimento",
+            "texto": "Por que é esta peça e não outra."
+          },
+          {
+            "titulo": "Tutela de urgência",
+            "texto": "Se cabe, e com qual fundamento."
+          },
+          {
+            "titulo": "Artigos, súmulas e teses",
+            "texto": "O mérito, aplicado aos fatos."
+          },
+          {
+            "titulo": "Pedidos",
+            "texto": "O que você quer que o juiz faça."
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Parte 1",
+        "titulo": [
+          "Como treinar"
+        ],
+        "texto": "O mesmo caso, em três rodadas."
+      },
+      {
+        "tipo": "lista",
+        "tema": "lavanda",
+        "kicker": "Treino em 3 rodadas",
+        "titulo": [
+          "Do material",
+          "ao relógio"
+        ],
+        "itens": [
+          "Primeiro: com o seu **material** e o **Vade Mecum**.",
+          "Depois: refaça **só com o Vade**.",
+          "Por fim: com **tempo marcado**, como na prova."
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "branco",
+        "kicker": "Atenção",
+        "titulo": [
+          "Não invente dados"
+        ],
+        "texto": [
+          "Não crie nomes, datas ou informações que o enunciado não deu.",
+          "Use **reticências** para os dados necessários que não foram fornecidos."
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "02",
+        "kicker": "Parte 2",
+        "titulo": [
+          "Na prática:",
+          "caso 19"
+        ],
+        "texto": "Alice e o depósito prévio."
+      },
+      {
+        "tipo": "questao",
+        "tema": "branco",
+        "kicker": "Teste rápido",
+        "titulo": [
+          "Qual é a peça?"
+        ],
+        "enunciado": "Alice teve o recurso administrativo contra uma multa recusado porque não depositou 30% do valor. Quer impugnar **só a exigência do depósito**, por ação constitucional no juízo local, **sem novas provas e sem honorários**. A Secretária não tem foro em tribunal.",
+        "alternativas": [
+          "Habeas data",
+          "Mandado de segurança individual",
+          "Ação popular",
+          "Reclamação ao STF"
+        ],
+        "correta": 1
+      },
+      {
+        "tipo": "questao",
+        "tema": "branco",
+        "kicker": "Gabarito",
+        "titulo": [
+          "Qual é a peça?"
+        ],
+        "enunciado": "Alice teve o recurso administrativo contra uma multa recusado porque não depositou 30% do valor. Quer impugnar **só a exigência do depósito**, por ação constitucional no juízo local, **sem novas provas e sem honorários**. A Secretária não tem foro em tribunal.",
+        "alternativas": [
+          "Habeas data",
+          "Mandado de segurança individual",
+          "Ação popular",
+          "Reclamação ao STF"
+        ],
+        "correta": 1,
+        "gabarito": true
+      },
+      {
+        "tipo": "lei",
+        "tema": "lavanda",
+        "kicker": "A tese",
+        "titulo": [
+          "Súmula Vinculante 21"
+        ],
+        "citacao": "É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo.",
+        "fonte": "STF · Súmula Vinculante 21",
+        "traducao": "Traduzindo: o recurso administrativo **não pode depender de depósito**. Junto com o art. 5º, LIV e LV, é o coração da peça."
+      },
+      {
+        "tipo": "comparar",
+        "tema": "branco",
+        "kicker": "Não confunda",
+        "titulo": [
+          "MS ou reclamação?"
+        ],
+        "lados": [
+          {
+            "rotulo": "A peça do caso",
+            "titulo": "Mandado de segurança",
+            "itens": [
+              "Juízo da Fazenda Pública (ou Cível) local",
+              "Prova pré-constituída",
+              "Sem honorários (Lei 12.016/09, art. 25)"
+            ]
+          },
+          {
+            "rotulo": "A tentação",
+            "titulo": "Reclamação ao STF",
+            "itens": [
+              "Ato administrativo contra súmula vinculante",
+              "Exige **esgotar as vias administrativas**",
+              "Lei 11.417/06, art. 7º, § 1º"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "tabela",
+        "tema": "branco",
+        "kicker": "Gabarito do caso 19",
+        "titulo": [
+          "A estrutura"
+        ],
+        "colunas": [
+          "Ponto",
+          "No caso de Alice"
+        ],
+        "linhas": [
+          [
+            "Endereçamento",
+            "Juízo da Fazenda Pública ou Cível da comarca das Maravilhas"
+          ],
+          [
+            "Partes",
+            "Alice, impetrante; Secretária de Fiscalização, coatora; Município, interessado"
+          ],
+          [
+            "Cabimento",
+            "Direito líquido e certo; prazo de 120 dias (art. 5º, LXIX; Lei 12.016/09, arts. 1º e 23)"
+          ],
+          [
+            "Tutela",
+            "Liminar para afastar o depósito e processar o recurso (art. 7º, III)"
+          ],
+          [
+            "Pedidos",
+            "Liminar, notificação, ciência ao Município, MP e concessão da segurança"
+          ]
+        ]
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Sua vez",
+        "titulo": [
+          "Bora [[treinar]]?"
+        ],
+        "texto": "Escreva a peça do caso 19 inteira e confira com o gabarito do caderno.",
+        "botao": "Mentoria Método VDE"
+      }
     ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "branco",
-    "kicker": "Planejamento",
-    "titulo": [
-     "Os [[6 pontos]] da peça"
-    ],
-    "cards": [
-     {
-      "titulo": "Endereçamento",
-      "texto": "Para quem a peça vai."
-     },
-     {
-      "titulo": "Partes e legitimidade",
-      "texto": "Quem pede e contra quem."
-     },
-     {
-      "titulo": "Cabimento",
-      "texto": "Por que é esta peça e não outra."
-     },
-     {
-      "titulo": "Tutela de urgência",
-      "texto": "Se cabe, e com qual fundamento."
-     },
-     {
-      "titulo": "Artigos, súmulas e teses",
-      "texto": "O mérito, aplicado aos fatos."
-     },
-     {
-      "titulo": "Pedidos",
-      "texto": "O que você quer que o juiz faça."
-     }
+  },
+  {
+    "id": "apostas-pecas-autorais-aula",
+    "titulo": "Apostas: resolução de peças autorais (aula)",
+    "tema": "4 casos autorais (MS, ROC ao STF, ADI e ação popular) com gabarito no esqueleto VDE",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Mentoria Método VDE · Aula de hoje",
+        "titulo": [
+          "Nossas [[apostas]]"
+        ],
+        "texto": "Resolução de 4 peças autorais, uma para cada aposta.",
+        "pilula": "2ª fase OAB · Constitucional"
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "Apostas",
+        "titulo": [
+          "As [[peças]]"
+        ],
+        "colunas": 4,
+        "cards": [
+          {
+            "titulo": "Mandado de segurança",
+            "texto": "Direito líquido e certo contra ato de autoridade."
+          },
+          {
+            "titulo": "ROC ao STF",
+            "texto": "MS denegado em única instância por tribunal superior."
+          },
+          {
+            "titulo": "ADI",
+            "texto": "Lei federal ou estadual contra a Constituição."
+          },
+          {
+            "titulo": "Ação popular",
+            "texto": "Cidadão contra ato lesivo ao patrimônio público."
+          }
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "lavanda",
+        "kicker": "Apostas",
+        "titulo": [
+          "As [[questões]]"
+        ],
+        "itens": [
+          "**Controle de constitucionalidade** com repartição de competências",
+          "**Cabimento de remédio constitucional** a um caso concreto",
+          "**Princípio da simetria** aplicado em âmbito municipal"
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "No radar",
+        "titulo": [
+          "Os [[temas]]"
+        ],
+        "colunas": 3,
+        "cards": [
+          {
+            "icone": "5º",
+            "titulo": "Direito fundamental violado",
+            "texto": "Um inciso do art. 5º no centro da tese."
+          },
+          {
+            "icone": "12",
+            "titulo": "Nacionalidade",
+            "texto": "Art. 12, já com a EC 131/2023."
+          },
+          {
+            "icone": "231",
+            "titulo": "Ordem social: indígenas",
+            "texto": "Arts. 231 e 232 e a competência da União."
+          }
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "Como vamos corrigir",
+        "titulo": [
+          "O [[esqueleto]] VDE"
+        ],
+        "cards": [
+          {
+            "titulo": "Endereçamento"
+          },
+          {
+            "titulo": "Partes e legitimidade"
+          },
+          {
+            "titulo": "Cabimento"
+          },
+          {
+            "titulo": "Tutela de urgência"
+          },
+          {
+            "titulo": "Artigos, súmulas e teses"
+          },
+          {
+            "titulo": "Pedidos"
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Caso 1",
+        "titulo": [
+          "A permissão",
+          "do taxista"
+        ],
+        "texto": "Art. 5º violado e cabimento do remédio.",
+        "pilula": "Aposta: mandado de segurança"
+      },
+      {
+        "tipo": "caso",
+        "tema": "lavanda",
+        "kicker": "Caso 1 · Enunciado",
+        "titulo": [
+          "A permissão",
+          "do taxista"
+        ],
+        "pilula": "Peça autoral",
+        "texto": [
+          "João, taxista há doze anos no Município Alfa, requereu a renovação anual da sua permissão para o serviço de táxi. O Secretário Municipal de Transportes indeferiu o pedido, por escrito, com base exclusiva em decreto municipal editado neste ano, que condiciona a renovação à **filiação do permissionário à Associação dos Taxistas de Alfa**.",
+          "Nenhuma lei municipal prevê essa exigência. João cumpre todos os demais requisitos e não deseja se associar. A permissão vence em quinze dias e, sem ela, ele não poderá trabalhar.",
+          "João tem o requerimento, a decisão de indeferimento, o decreto e os documentos que comprovam os demais requisitos. Ele busca uma ação constitucional que dispense a produção de outras provas e não comporte honorários de sucumbência. O Secretário não possui foro por prerrogativa de função."
+        ],
+        "pergunta": "Como advogado(a) de João, elabore a peça cabível."
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 1 · 1/2",
+        "titulo": [
+          "Esqueleto VDE (1/2)"
+        ],
+        "pontos": [
+          {
+            "n": "01",
+            "nome": "Endereçamento",
+            "texto": [
+              "Juízo da Vara da Fazenda Pública (ou Cível) da comarca de Alfa."
+            ],
+            "artigos": [
+              "Sem foro por prerrogativa"
+            ]
+          },
+          {
+            "n": "02",
+            "nome": "Partes e legitimidade",
+            "texto": [
+              "Impetrante: **João**.",
+              "Autoridade coatora: **Secretário Municipal de Transportes**.",
+              "Pessoa jurídica interessada: **Município Alfa**."
+            ],
+            "artigos": [
+              "Lei 12.016/09, art. 6º"
+            ]
+          },
+          {
+            "n": "03",
+            "nome": "Cabimento",
+            "texto": [
+              "**Mandado de segurança individual**: direito líquido e certo, com prova pré-constituída.",
+              "Ato concreto de autoridade; dentro dos **120 dias**."
+            ],
+            "artigos": [
+              "art. 5º, LXIX",
+              "Lei 12.016/09, arts. 1º e 23"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 1 · 2/2",
+        "titulo": [
+          "Esqueleto VDE (2/2)"
+        ],
+        "pontos": [
+          {
+            "n": "04",
+            "nome": "Tutela de urgência",
+            "texto": [
+              "**Liminar** para renovar a permissão sem a exigência de filiação.",
+              "Permissão vence em quinze dias; João fica sem trabalhar."
+            ],
+            "artigos": [
+              "Lei 12.016/09, art. 7º, III"
+            ]
+          },
+          {
+            "n": "05",
+            "nome": "Teses",
+            "texto": [
+              "**Liberdade de associação**: ninguém pode ser compelido a associar-se.",
+              "**Liberdade de profissão**, atendidas só as qualificações da lei.",
+              "**Legalidade**: decreto não cria obrigação que a lei não prevê."
+            ],
+            "artigos": [
+              "art. 5º, XX",
+              "art. 5º, XIII",
+              "art. 5º, II",
+              "art. 37, caput"
+            ]
+          },
+          {
+            "n": "06",
+            "nome": "Pedidos",
+            "texto": [
+              "Liminar; notificação do coator; ciência ao Município; MP.",
+              "**Concessão da segurança** para renovar a permissão sem a filiação.",
+              "Sem honorários; valor da causa."
+            ],
+            "artigos": [
+              "Lei 12.016/09, arts. 7º, 12 e 25"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "Caso 1",
+        "titulo": [
+          "Pegadinha"
+        ],
+        "texto": [
+          "O mandado de segurança **não ataca o decreto em tese**: ele ataca o **ato concreto** que negou a renovação.",
+          "A ilegalidade do decreto entra como **fundamento** do pedido."
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "02",
+        "kicker": "Caso 2",
+        "titulo": [
+          "A portaria do Ministro"
+        ],
+        "texto": "Nacionalidade depois da EC 131/2023.",
+        "pilula": "Aposta: ROC ao STF"
+      },
+      {
+        "tipo": "caso",
+        "tema": "lavanda",
+        "kicker": "Caso 2 · Enunciado",
+        "titulo": [
+          "A portaria do Ministro"
+        ],
+        "pilula": "Peça autoral",
+        "texto": [
+          "Arsène Lupin, francês, naturalizou-se brasileiro em 2012. Em 2025, obteve também a nacionalidade italiana, por descendência. Em 2026, o Ministro da Justiça e Segurança Pública editou portaria declarando a perda da nacionalidade brasileira de Lupin, apenas por ter adquirido outra nacionalidade. Lupin nunca pediu a perda, e não houve processo judicial.",
+          "Lupin impetrou mandado de segurança originariamente no STJ, com a União como interessada. A Primeira Seção **denegou a segurança**, entendendo que a aquisição voluntária de outra nacionalidade autoriza a declaração de perda pelo Ministro.",
+          "O acórdão foi publicado há cinco dias úteis e não tem omissão, contradição ou obscuridade. Lupin precisa do passaporte brasileiro para uma viagem em quinze dias."
+        ],
+        "pergunta": "Como advogado(a) de Lupin, elabore o recurso cabível."
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 2 · 1/2",
+        "titulo": [
+          "Esqueleto VDE (1/2)"
+        ],
+        "pontos": [
+          {
+            "n": "01",
+            "nome": "Endereçamento",
+            "texto": [
+              "**Interposição**: Ministro Presidente do STJ.",
+              "**Razões**: ao STF."
+            ],
+            "artigos": [
+              "CPC, art. 1.028, §§ 2º e 3º"
+            ]
+          },
+          {
+            "n": "02",
+            "nome": "Partes e legitimidade",
+            "texto": [
+              "Recorrente: **Lupin**, impetrante vencido.",
+              "Recorrida: **União**.",
+              "Indicar o Ministro da Justiça como autoridade coatora."
+            ],
+            "artigos": [
+              "CPC, art. 996"
+            ]
+          },
+          {
+            "n": "03",
+            "nome": "Cabimento",
+            "texto": [
+              "**ROC ao STF**: MS decidido em única instância por tribunal superior e **denegado**.",
+              "15 dias úteis; sem repercussão geral nem prequestionamento."
+            ],
+            "artigos": [
+              "art. 102, II, “a”",
+              "CPC, arts. 1.003, § 5º, e 1.027, I"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 2 · 2/2",
+        "titulo": [
+          "Esqueleto VDE (2/2)"
+        ],
+        "pontos": [
+          {
+            "n": "04",
+            "nome": "Tutela de urgência",
+            "texto": [
+              "**Tutela recursal** para suspender os efeitos da portaria e liberar o passaporte.",
+              "Viagem em quinze dias."
+            ],
+            "artigos": [
+              "CPC, arts. 1.027, § 2º, e 1.029, § 5º"
+            ]
+          },
+          {
+            "n": "05",
+            "nome": "Teses",
+            "texto": [
+              "Desde a **EC 131/2023**, adquirir outra nacionalidade **não** causa perda.",
+              "Perda só por **pedido expresso** ou **cancelamento por sentença judicial** (fraude ou atentado à ordem democrática).",
+              "Ato administrativo sem devido processo."
+            ],
+            "artigos": [
+              "art. 12, § 4º, I e II",
+              "art. 5º, LIV e LV"
+            ]
+          },
+          {
+            "n": "06",
+            "nome": "Pedidos",
+            "texto": [
+              "Intimação para contrarrazões; remessa ao STF.",
+              "Tutela recursal.",
+              "**Provimento** para conceder a segurança e anular a portaria.",
+              "Preparo, se devido; sem honorários."
+            ],
+            "artigos": [
+              "Lei 12.016/09, art. 25"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "comparar",
+        "tema": "lavanda",
+        "kicker": "Caso 2 · Não confunda",
+        "titulo": [
+          "ROC ao STF x ROC ao STJ"
+        ],
+        "lados": [
+          {
+            "rotulo": "Este caso",
+            "titulo": "ROC ao STF",
+            "itens": [
+              "MS, HD, HC ou MI decidido em **única instância por tribunal superior**",
+              "Decisão **denegatória**",
+              "art. 102, II, “a”"
+            ]
+          },
+          {
+            "rotulo": "O primo",
+            "titulo": "ROC ao STJ",
+            "itens": [
+              "MS decidido em **única instância por TJ ou TRF**",
+              "Decisão **denegatória**",
+              "art. 105, II, “b”"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "03",
+        "kicker": "Caso 3",
+        "titulo": [
+          "Minério em terra indígena"
+        ],
+        "texto": "Repartição de competências e ordem social.",
+        "pilula": "Aposta: ADI"
+      },
+      {
+        "tipo": "caso",
+        "tema": "lavanda",
+        "kicker": "Caso 3 · Enunciado",
+        "titulo": [
+          "Minério em terra indígena"
+        ],
+        "pilula": "Peça autoral",
+        "texto": [
+          "O Estado Aurora do Norte editou, em 2026, a Lei nº XX, aprovada pela Assembleia Legislativa e sancionada pelo Governador. O art. 1º autoriza o órgão ambiental estadual a conceder licenças de **pesquisa e lavra de minérios em terras indígenas** situadas no Estado, sem autorização do Congresso Nacional e sem ouvir as comunidades.",
+          "O art. 2º permite o **arrendamento** de até 30% de cada terra indígena a particulares, para agropecuária. O art. 3º condiciona o reconhecimento de qualquer comunidade indígena a um **registro em órgão estadual**. As primeiras licenças serão emitidas em quinze dias.",
+          "Pocahontas, presidente do diretório nacional do Partido Raízes, que tem três deputados federais, quer impugnar todos os artigos no STF, com a Constituição Federal como parâmetro, e impedir sua aplicação durante o processo."
+        ],
+        "pergunta": "Como advogado(a) do partido, elabore a peça cabível."
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 3 · 1/2",
+        "titulo": [
+          "Esqueleto VDE (1/2)"
+        ],
+        "pontos": [
+          {
+            "n": "01",
+            "nome": "Endereçamento",
+            "texto": [
+              "Ministro Presidente do **STF**."
+            ],
+            "artigos": [
+              "art. 102, I, “a”"
+            ]
+          },
+          {
+            "n": "02",
+            "nome": "Partes e legitimidade",
+            "texto": [
+              "Requerente: **Partido Raízes**, pelo diretório nacional, com representação no Congresso: legitimado universal, **sem pertinência temática**.",
+              "Requeridos: **Governador** e **Assembleia Legislativa**."
+            ],
+            "artigos": [
+              "art. 103, VIII",
+              "Lei 9.868/99, art. 2º, VIII"
+            ]
+          },
+          {
+            "n": "03",
+            "nome": "Cabimento",
+            "texto": [
+              "**ADI**: lei **estadual**, posterior a 1988, contra a Constituição Federal.",
+              "Procuração com poderes específicos."
+            ],
+            "artigos": [
+              "art. 102, I, “a”",
+              "Lei 9.868/99, art. 3º"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 3 · 2/2",
+        "titulo": [
+          "Esqueleto VDE (2/2)"
+        ],
+        "pontos": [
+          {
+            "n": "04",
+            "nome": "Tutela de urgência",
+            "texto": [
+              "**Medida cautelar** para suspender os arts. 1º a 3º.",
+              "Licenças em quinze dias."
+            ],
+            "artigos": [
+              "Lei 9.868/99, arts. 10 e 11"
+            ]
+          },
+          {
+            "n": "05",
+            "nome": "Teses",
+            "texto": [
+              "**Vício formal**: legislar sobre populações indígenas e minas é competência **privativa da União**.",
+              "**Vício material**: lavra só com autorização do **Congresso**, ouvidas as comunidades; terras inalienáveis, de usufruto exclusivo; demarcar é da **União**."
+            ],
+            "artigos": [
+              "art. 22, XII e XIV",
+              "arts. 20, XI, e 49, XVI",
+              "art. 231, caput e §§ 2º a 4º e 6º"
+            ]
+          },
+          {
+            "n": "06",
+            "nome": "Pedidos",
+            "texto": [
+              "Cautelar; informações ao Governador e à Assembleia.",
+              "Oitiva do **AGU** e do **PGR**.",
+              "Procedência: inconstitucionalidade dos arts. 1º a 3º, com eficácia **erga omnes e vinculante**."
+            ],
+            "artigos": [
+              "Lei 9.868/99, arts. 6º, 8º e 28"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "Caso 3",
+        "titulo": [
+          "Pegadinha"
+        ],
+        "texto": [
+          "Ataque a lei inteira com **dois vícios**: o **formal** (competência da União) e o **material** (art. 231).",
+          "E não peça pertinência temática: partido com representação no Congresso é **legitimado universal**."
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "04",
+        "kicker": "Caso 4",
+        "titulo": [
+          "O cargo do vereador"
+        ],
+        "texto": "Princípio da simetria no Município.",
+        "pilula": "Aposta: ação popular"
+      },
+      {
+        "tipo": "caso",
+        "tema": "lavanda",
+        "kicker": "Caso 4 · Enunciado",
+        "titulo": [
+          "O cargo do vereador"
+        ],
+        "pilula": "Peça autoral",
+        "texto": [
+          "No Município Lagoa Clara, o vereador Moe apresentou projeto de lei que **criou o cargo em comissão** de “Assessor Especial de Relações Institucionais” no gabinete do Prefeito, com remuneração de R$ 18 mil. A Lei Orgânica reproduz a Constituição Federal e reserva ao Prefeito a iniciativa de leis que criem cargos no Executivo.",
+          "O Prefeito Quimby sancionou a lei e nomeou Barney para o cargo. Barney não exerce função de direção, chefia ou assessoramento: os documentos mostram que ele não comparece ao gabinete. O primeiro pagamento será feito em cinco dias.",
+          "Lisa, brasileira, eleitora com título regular, reuniu a lei, o ato de nomeação e a folha de pagamento. Quer anular a nomeação, impedir os pagamentos e obter o ressarcimento do que for pago, admitindo outras provas, por ação constitucional que a dispense de custas e da sucumbência."
+        ],
+        "pergunta": "Como advogado(a) de Lisa, elabore a peça cabível."
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 4 · 1/2",
+        "titulo": [
+          "Esqueleto VDE (1/2)"
+        ],
+        "pontos": [
+          {
+            "n": "01",
+            "nome": "Endereçamento",
+            "texto": [
+              "Juízo da Vara da Fazenda Pública (ou Cível) da comarca de Lagoa Clara."
+            ],
+            "artigos": [
+              "Lei 4.717/65, art. 5º"
+            ]
+          },
+          {
+            "n": "02",
+            "nome": "Partes e legitimidade",
+            "texto": [
+              "Autora: **Lisa**, cidadã, com título de eleitor.",
+              "Réus: **Município**, **Prefeito Quimby** (praticou o ato) e **Barney** (beneficiário)."
+            ],
+            "artigos": [
+              "art. 5º, LXXIII",
+              "Lei 4.717/65, arts. 1º, § 3º, e 6º"
+            ]
+          },
+          {
+            "n": "03",
+            "nome": "Cabimento",
+            "texto": [
+              "**Ação popular**: ato concreto lesivo ao patrimônio público e à moralidade.",
+              "A inconstitucionalidade da lei é declarada **incidentalmente** (controle difuso)."
+            ],
+            "artigos": [
+              "art. 5º, LXXIII",
+              "Lei 4.717/65, arts. 1º e 2º"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "esqueleto",
+        "tema": "branco",
+        "kicker": "Gabarito · Caso 4 · 2/2",
+        "titulo": [
+          "Esqueleto VDE (2/2)"
+        ],
+        "pontos": [
+          {
+            "n": "04",
+            "nome": "Tutela de urgência",
+            "texto": [
+              "**Liminar** para suspender a nomeação e os pagamentos.",
+              "Primeiro pagamento em cinco dias."
+            ],
+            "artigos": [
+              "Lei 4.717/65, art. 5º, § 4º",
+              "CPC, art. 300"
+            ]
+          },
+          {
+            "n": "05",
+            "nome": "Teses",
+            "texto": [
+              "**Simetria**: a iniciativa privativa do chefe do Executivo para criar cargos vale para o Prefeito.",
+              "O vício de iniciativa é **formal**: a lei nasce inconstitucional.",
+              "Cargo em comissão só para direção, chefia e assessoramento; **moralidade**."
+            ],
+            "artigos": [
+              "art. 61, § 1º, II, “a”",
+              "art. 29, caput",
+              "art. 37, caput, II e V"
+            ]
+          },
+          {
+            "n": "06",
+            "nome": "Pedidos",
+            "texto": [
+              "Liminar; citação dos réus; intimação do **MP**.",
+              "Declaração **incidental** de inconstitucionalidade; anulação da nomeação; **ressarcimento**.",
+              "Isenção de custas; sucumbência dos réus; provas; valor da causa."
+            ],
+            "artigos": [
+              "Lei 4.717/65, arts. 7º, 11 e 12"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "Caso 4",
+        "titulo": [
+          "Pegadinha"
+        ],
+        "texto": [
+          "Lisa **não** pode propor ADI: ela não é legitimada, e o que ela quer é desfazer um **ato concreto**.",
+          "Na ação popular, a inconstitucionalidade da lei entra como **causa de pedir**, não como pedido principal."
+        ]
+      },
+      {
+        "tipo": "tabela",
+        "tema": "branco",
+        "kicker": "Resumo das apostas",
+        "titulo": [
+          "Peça por peça"
+        ],
+        "colunas": [
+          "Caso",
+          "Peça",
+          "Onde",
+          "Tese-chave"
+        ],
+        "linhas": [
+          [
+            "1 · João",
+            "Mandado de segurança",
+            "Fazenda Pública local",
+            "Liberdade de associação e de profissão (art. 5º, XX e XIII)"
+          ],
+          [
+            "2 · Lupin",
+            "ROC ao STF",
+            "Interposição no STJ; razões ao STF",
+            "Perda da nacionalidade após a EC 131/2023"
+          ],
+          [
+            "3 · Partido Raízes",
+            "ADI",
+            "STF",
+            "Competência da União e art. 231"
+          ],
+          [
+            "4 · Lisa",
+            "Ação popular",
+            "Fazenda Pública local",
+            "Simetria: iniciativa do Prefeito"
+          ]
+        ]
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Até a próxima",
+        "titulo": [
+          "Confia no",
+          "[[processo]]."
+        ],
+        "texto": "Cada peça treinada hoje é um ponto a mais no dia da prova."
+      }
     ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "01",
-    "kicker": "Parte 1",
-    "titulo": [
-     "Como treinar"
-    ],
-    "texto": "O mesmo caso, em três rodadas."
-   },
-   {
-    "tipo": "lista",
-    "tema": "lavanda",
-    "kicker": "Treino em 3 rodadas",
-    "titulo": [
-     "Do material",
-     "ao relógio"
-    ],
-    "itens": [
-     "Primeiro: com o seu **material** e o **Vade Mecum**.",
-     "Depois: refaça **só com o Vade**.",
-     "Por fim: com **tempo marcado**, como na prova."
+  },
+  {
+    "id": "mudar-materia-repescagem-aula",
+    "titulo": "Devo mudar de matéria na Repescagem OAB?",
+    "tema": "Aula: quando vale mudar de matéria na repescagem, como decidir, por que Constitucional e como organizar o tempo",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "titulo": [
+          "Devo mudar de",
+          "[[matéria]] na",
+          "Repescagem OAB?"
+        ],
+        "texto": "Como decidir com calma, sem achismo, e o que considerar antes de trocar.",
+        "pilula": "Repescagem · 2ª fase"
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Antes de tudo",
+        "titulo": [
+          "Não existe",
+          "resposta [[única]]"
+        ],
+        "texto": [
+          "Mudar de matéria pode ser a melhor decisão para uma pessoa e a pior para outra.",
+          "O que decide não é a matéria \"mais fácil\": é **a sua relação com ela** e **o que a sua prova mostrou**.",
+          "Nesta aula, você vai sair com um critério para decidir."
+        ],
+        "corpo": 46
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "titulo": [
+          "Quando vale [[mudar]]"
+        ],
+        "texto": "Os sinais de que a troca pode ajudar."
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "Sinais de alerta",
+        "titulo": [
+          "Talvez seja hora de [[trocar]]"
+        ],
+        "colunas": 2,
+        "cards": [
+          {
+            "titulo": "Você não se identifica mais",
+            "texto": "Estudar a matéria virou um peso e a motivação acabou."
+          },
+          {
+            "titulo": "Cansaço acumulado",
+            "texto": "Abrir o material já dá desânimo, mesmo depois de descansar."
+          },
+          {
+            "titulo": "Trava sempre nos mesmos pontos",
+            "texto": "Os mesmos erros se repetem, prova após prova."
+          },
+          {
+            "titulo": "Peças que você não domina",
+            "texto": "Você erra a identificação mesmo depois de muito treino."
+          }
+        ],
+        "corpo": 46
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "Atenção",
+        "titulo": [
+          "Mudar não é [[fugir]]"
+        ],
+        "texto": "Se você ficou perto da nota e o problema foi pontual (tempo, uma questão, um pedido esquecido), continuar na mesma matéria pode ser o caminho mais curto."
+      },
+      {
+        "tipo": "comparar",
+        "tema": "branco",
+        "kicker": "Ficar ou mudar",
+        "titulo": [
+          "Pese os dois [[lados]]"
+        ],
+        "lados": [
+          {
+            "rotulo": "Ficar",
+            "titulo": "Na mesma matéria",
+            "itens": [
+              "Você já conhece a base",
+              "Aproveita o material e as anotações",
+              "Bom se faltou pouco para os 6,00"
+            ]
+          },
+          {
+            "rotulo": "Mudar",
+            "titulo": "Para outra matéria",
+            "itens": [
+              "Recomeço com motivação nova",
+              "Precisa estudar a base do zero",
+              "Bom se a matéria virou um bloqueio"
+            ]
+          }
+        ],
+        "corpo": 42
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "02",
+        "titulo": [
+          "Por que [[Constitucional]]"
+        ],
+        "texto": "Uma boa opção para quem decidiu mudar."
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "Constitucional na repescagem",
+        "titulo": [
+          "Motivos para [[considerar]]"
+        ],
+        "itens": [
+          "**A matéria que menos muda**: O texto-base é a Constituição; o que você estuda continua valendo na prova.",
+          "**Peças com estrutura clara**: Mandado de segurança, habeas corpus, ação popular, ADI: cabimento e estrutura bem definidos.",
+          "**Tudo gira em torno da CF**: Com o índice remissivo bem usado, você acha o artigo rápido.",
+          "**Dá para aprender em pouco tempo**: Muita gente passa com uns 40 dias de preparação."
+        ],
+        "corpo": 36
+      },
+      {
+        "tipo": "texto",
+        "tema": "lavanda",
+        "kicker": "O tempo joga a seu favor",
+        "titulo": [
+          "Com o [[dobro]]",
+          "do tempo"
+        ],
+        "texto": [
+          "Na repescagem você tem mais tempo de estudo do que na preparação regular.",
+          "É tempo para aprender a matéria nova com calma, treinar peças toda semana e fazer simulados antes da prova."
+        ],
+        "corpo": 46
+      },
+      {
+        "tipo": "tabela",
+        "tema": "branco",
+        "kicker": "Como decidir",
+        "titulo": [
+          "Um critério [[simples]]"
+        ],
+        "colunas": [
+          "Situação",
+          "Sugestão"
+        ],
+        "linhas": [
+          [
+            "Faltou pouco e você gosta da matéria",
+            "Fique e ataque o que tirou ponto"
+          ],
+          [
+            "Errou a peça, mas sabe o conteúdo",
+            "Fique e treine identificação"
+          ],
+          [
+            "Cansou da matéria e trava sempre",
+            "Considere mudar"
+          ],
+          [
+            "Quer recomeçar com uma matéria estável",
+            "Considere Constitucional"
+          ]
+        ],
+        "corpo": 40
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "titulo": [
+          "Decidiu? Agora é",
+          "seguir o [[plano]]"
+        ],
+        "texto": "Na Turma de Repescagem do Método VDE você tem cronograma, plano de recuperação, simulados inéditos e encontros ao vivo.",
+        "botao": "@nataliavalenca · @liberofilho"
+      }
     ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "branco",
-    "kicker": "Atenção",
-    "titulo": [
-     "Não invente dados"
-    ],
-    "texto": [
-     "Não crie nomes, datas ou informações que o enunciado não deu.",
-     "Use **reticências** para os dados necessários que não foram fornecidos."
+  },
+  {
+    "id": "repescagem-capas",
+    "titulo": "Aprofundamento na Repescagem: capas das aulas",
+    "marca": "repescagem",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Resolvendo a",
+          "dificuldade na",
+          "[[interpretação]]"
+        ],
+        "pilula": "Aula 01",
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Encontrando",
+          "respostas com o",
+          "[[índice remissivo]]"
+        ],
+        "pilula": "Aula 02",
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Resolução de",
+          "[[questões difíceis]] 01"
+        ],
+        "pilula": "Aula 03",
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Guia de [[identificação]]",
+          "de peças + casos",
+          "difíceis pra identificar"
+        ],
+        "pilula": "Aula 04",
+        "ts": 104
+      }
     ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "02",
-    "kicker": "Parte 2",
-    "titulo": [
-     "Na prática:",
-     "caso 19"
-    ],
-    "texto": "Alice e o depósito prévio."
-   },
-   {
-    "tipo": "questao",
-    "tema": "branco",
-    "kicker": "Teste rápido",
-    "titulo": [
-     "Qual é a peça?"
-    ],
-    "enunciado": "Alice teve o recurso administrativo contra uma multa recusado porque não depositou 30% do valor. Quer impugnar **só a exigência do depósito**, por ação constitucional no juízo local, **sem novas provas e sem honorários**. A Secretária não tem foro em tribunal.",
-    "alternativas": [
-     "Habeas data",
-     "Mandado de segurança individual",
-     "Ação popular",
-     "Reclamação ao STF"
-    ],
-    "correta": 1
-   },
-   {
-    "tipo": "questao",
-    "tema": "branco",
-    "kicker": "Gabarito",
-    "titulo": [
-     "Qual é a peça?"
-    ],
-    "enunciado": "Alice teve o recurso administrativo contra uma multa recusado porque não depositou 30% do valor. Quer impugnar **só a exigência do depósito**, por ação constitucional no juízo local, **sem novas provas e sem honorários**. A Secretária não tem foro em tribunal.",
-    "alternativas": [
-     "Habeas data",
-     "Mandado de segurança individual",
-     "Ação popular",
-     "Reclamação ao STF"
-    ],
-    "correta": 1,
-    "gabarito": true
-   },
-   {
-    "tipo": "lei",
-    "tema": "lavanda",
-    "kicker": "A tese",
-    "titulo": [
-     "Súmula Vinculante 21"
-    ],
-    "citacao": "É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo.",
-    "fonte": "STF · Súmula Vinculante 21",
-    "traducao": "Traduzindo: o recurso administrativo **não pode depender de depósito**. Junto com o art. 5º, LIV e LV, é o coração da peça."
-   },
-   {
-    "tipo": "comparar",
-    "tema": "branco",
-    "kicker": "Não confunda",
-    "titulo": [
-     "MS ou reclamação?"
-    ],
-    "lados": [
-     {
-      "rotulo": "A peça do caso",
-      "titulo": "Mandado de segurança",
-      "itens": [
-       "Juízo da Fazenda Pública (ou Cível) local",
-       "Prova pré-constituída",
-       "Sem honorários (Lei 12.016/09, art. 25)"
-      ]
-     },
-     {
-      "rotulo": "A tentação",
-      "titulo": "Reclamação ao STF",
-      "itens": [
-       "Ato administrativo contra súmula vinculante",
-       "Exige **esgotar as vias administrativas**",
-       "Lei 11.417/06, art. 7º, § 1º"
-      ]
-     }
+  },
+  {
+    "id": "repescagem-identidade",
+    "titulo": "Aprofundamento na Repescagem: identidade dos slides",
+    "marca": "repescagem",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Curso · 2ª fase OAB",
+        "titulo": [
+          "Aprofundamento",
+          "na [[Repescagem]]"
+        ],
+        "texto": "4 aulas com Líbero Filho e Natália Valença.",
+        "pilula": "4 aulas"
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "O curso",
+        "titulo": [
+          "As [[4 aulas]]"
+        ],
+        "itens": [
+          "Resolvendo a dificuldade na interpretação",
+          "Encontrando respostas com o índice remissivo",
+          "Resolução de questões difíceis 01",
+          "Guia de identificação de peças + casos difíceis pra identificar"
+        ],
+        "corpo": 34
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Parte 1",
+        "titulo": [
+          "Título da parte"
+        ],
+        "texto": "Uma frase que resume o que vem nesta parte."
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Tópico",
+        "titulo": [
+          "Título do",
+          "[[tópico]]"
+        ],
+        "texto": [
+          "Espaço para a explicação do tópico, em parágrafos curtos.",
+          "Use **negrito** para o que o aluno não pode esquecer."
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "Resumo",
+        "titulo": [
+          "Os [[pontos-chave]]"
+        ],
+        "cards": [
+          {
+            "titulo": "Ponto 1",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 2",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 3",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 4",
+            "texto": "Uma linha de explicação."
+          }
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "branco",
+        "kicker": "Atenção",
+        "titulo": [
+          "Atenção à",
+          "[[pegadinha]]"
+        ],
+        "texto": [
+          "Espaço para o alerta da aula: o detalhe que a banca usa para derrubar o candidato."
+        ]
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Até a",
+          "[[próxima aula]]"
+        ],
+        "texto": "Líbero Filho e Natália Valença",
+        "botao": "@liberofilho · @nataliavalenca"
+      }
     ]
-   },
-   {
-    "tipo": "tabela",
-    "tema": "branco",
-    "kicker": "Gabarito do caso 19",
-    "titulo": [
-     "A estrutura"
-    ],
-    "colunas": [
-     "Ponto",
-     "No caso de Alice"
-    ],
-    "linhas": [
-     [
-      "Endereçamento",
-      "Juízo da Fazenda Pública ou Cível da comarca das Maravilhas"
-     ],
-     [
-      "Partes",
-      "Alice, impetrante; Secretária de Fiscalização, coatora; Município, interessado"
-     ],
-     [
-      "Cabimento",
-      "Direito líquido e certo; prazo de 120 dias (art. 5º, LXIX; Lei 12.016/09, arts. 1º e 23)"
-     ],
-     [
-      "Tutela",
-      "Liminar para afastar o depósito e processar o recurso (art. 7º, III)"
-     ],
-     [
-      "Pedidos",
-      "Liminar, notificação, ciência ao Município, MP e concessão da segurança"
-     ]
+  },
+  {
+    "id": "hackeando-capas",
+    "titulo": "Hackeando a OAB: capas das aulas",
+    "marca": "hackeando",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Análise da banca:",
+          "dados e estatísticas",
+          "sobre o que [[mais cai]]"
+        ],
+        "pilula": "Aula 01",
+        "ts": 108
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Teses [[mais cobradas]]",
+          "na peça"
+        ],
+        "pilula": "Aula 02",
+        "ts": 124
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Argumentos que mais",
+          "aparecem nas [[questões]]"
+        ],
+        "pilula": "Aula 03",
+        "ts": 112
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "O modelo [[CORINGA]]",
+          "das questões"
+        ],
+        "pilula": "Aula 04",
+        "ts": 128
+      }
     ]
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "kicker": "Sua vez",
-    "titulo": [
-     "Bora [[treinar]]?"
-    ],
-    "texto": "Escreva a peça do caso 19 inteira e confira com o gabarito do caderno.",
-    "botao": "Mentoria Método VDE"
-   }
-  ]
- },
- {
-  "id": "apostas-pecas-autorais-aula",
-  "titulo": "Apostas: resolução de peças autorais (aula)",
-  "tema": "4 casos autorais (MS, ROC ao STF, ADI e ação popular) com gabarito no esqueleto VDE",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Mentoria Método VDE · Aula de hoje",
-    "titulo": [
-     "Nossas [[apostas]]"
-    ],
-    "texto": "Resolução de 4 peças autorais, uma para cada aposta.",
-    "pilula": "2ª fase OAB · Constitucional"
-   },
-   {
-    "tipo": "cards",
-    "tema": "branco",
-    "kicker": "Apostas",
-    "titulo": [
-     "As [[peças]]"
-    ],
-    "colunas": 4,
-    "cards": [
-     {
-      "titulo": "Mandado de segurança",
-      "texto": "Direito líquido e certo contra ato de autoridade."
-     },
-     {
-      "titulo": "ROC ao STF",
-      "texto": "MS denegado em única instância por tribunal superior."
-     },
-     {
-      "titulo": "ADI",
-      "texto": "Lei federal ou estadual contra a Constituição."
-     },
-     {
-      "titulo": "Ação popular",
-      "texto": "Cidadão contra ato lesivo ao patrimônio público."
-     }
+  },
+  {
+    "id": "hackeando-identidade",
+    "titulo": "Hackeando a OAB: identidade dos slides",
+    "marca": "hackeando",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Curso · 2ª fase OAB",
+        "titulo": [
+          "Hackeando",
+          "a OAB"
+        ],
+        "texto": "4 aulas com Líbero Filho e Natália Valença.",
+        "pilula": "4 aulas"
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "O curso",
+        "titulo": [
+          "As [[4 aulas]]"
+        ],
+        "itens": [
+          "Análise da banca: dados e estatísticas sobre o que mais cai",
+          "Teses mais cobradas na peça",
+          "Argumentos que mais aparecem nas questões",
+          "O modelo CORINGA das questões"
+        ],
+        "corpo": 34
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Parte 1",
+        "titulo": [
+          "Título da parte"
+        ],
+        "texto": "Uma frase que resume o que vem nesta parte."
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Tópico",
+        "titulo": [
+          "Título do",
+          "[[tópico]]"
+        ],
+        "texto": [
+          "Espaço para a explicação do tópico, em parágrafos curtos.",
+          "Use **negrito** para o que o aluno não pode esquecer."
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "Resumo",
+        "titulo": [
+          "Os [[pontos-chave]]"
+        ],
+        "cards": [
+          {
+            "titulo": "Ponto 1",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 2",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 3",
+            "texto": "Uma linha de explicação."
+          },
+          {
+            "titulo": "Ponto 4",
+            "texto": "Uma linha de explicação."
+          }
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "branco",
+        "kicker": "Atenção",
+        "titulo": [
+          "Atenção à",
+          "[[pegadinha]]"
+        ],
+        "texto": [
+          "Espaço para o alerta da aula: o detalhe que a banca usa para derrubar o candidato."
+        ]
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Até a",
+          "[[próxima aula]]"
+        ],
+        "texto": "Líbero Filho e Natália Valença",
+        "botao": "@liberofilho · @nataliavalenca"
+      }
     ]
-   },
-   {
-    "tipo": "lista",
-    "tema": "lavanda",
-    "kicker": "Apostas",
-    "titulo": [
-     "As [[questões]]"
-    ],
-    "itens": [
-     "**Controle de constitucionalidade** com repartição de competências",
-     "**Cabimento de remédio constitucional** a um caso concreto",
-     "**Princípio da simetria** aplicado em âmbito municipal"
+  },
+  {
+    "id": "recorri-devo-esperar-aula",
+    "titulo": "Aula: Recorri, mas devo esperar o resultado?",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Método VDE · Repescagem",
+        "titulo": [
+          "Recorri. Devo",
+          "[[esperar]] o resultado?"
+        ],
+        "texto": "O resultado definitivo sai em 03/12. A sua preparação não precisa esperar até lá.",
+        "pilula": "Repescagem"
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "A dúvida",
+        "titulo": [
+          "Começar agora",
+          "ou [[esperar]]?"
+        ],
+        "texto": [
+          "Você entrou com recurso e agora vem a dúvida: começar a se preparar para a repescagem ou esperar o resultado definitivo, que sai em **03/12**?",
+          "A resposta está no que você ganha e no que você perde esperando."
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "A grande vantagem",
+        "titulo": [
+          "Na repescagem,",
+          "[[tempo]] é tudo"
+        ],
+        "texto": [
+          "A maior vantagem da repescagem é o **tempo**.",
+          "Esperar até 03/12 é abrir mão de semanas de preparação."
+        ]
+      },
+      {
+        "tipo": "comparar",
+        "tema": "branco",
+        "kicker": "Pesando os dois lados",
+        "titulo": [
+          "Começar agora x [[esperar]]"
+        ],
+        "lados": [
+          {
+            "rotulo": "Começar agora",
+            "titulo": "O tempo a seu favor",
+            "itens": [
+              "Semanas a mais de treino",
+              "Se o recurso der certo, você está aprovado",
+              "Se não der, você já está na frente"
+            ]
+          },
+          {
+            "rotulo": "Esperar até 03/12",
+            "titulo": "O tempo passa sem você",
+            "itens": [
+              "Semanas sem treinar",
+              "Se o recurso não der certo, você começa atrasado",
+              "A ansiedade não vira estudo"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "E se o recurso der certo?",
+        "titulo": [
+          "Quem passar,",
+          "o VDE [[devolve]]"
+        ],
+        "texto": [
+          "Se você começar agora e for aprovado no recurso, **o VDE devolve o valor**.",
+          "Começar antes do resultado não tem risco."
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "Pela viabilidade do seu recurso",
+        "titulo": [
+          "O que fazer em [[cada caso]]"
+        ],
+        "colunas": 3,
+        "cards": [
+          {
+            "rotulo": "Viabilidade baixa",
+            "titulo": "Não espere",
+            "texto": "Comece a preparação para a repescagem agora."
+          },
+          {
+            "rotulo": "Viabilidade média",
+            "titulo": "Não espere",
+            "texto": "Comece a preparação para a repescagem agora."
+          },
+          {
+            "rotulo": "Viabilidade alta",
+            "titulo": "Comece também",
+            "texto": "Se o recurso der certo, o VDE devolve o valor."
+          }
+        ]
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Método VDE",
+        "titulo": [
+          "Não espere",
+          "o [[03/12]]"
+        ],
+        "texto": "Na repescagem, o tempo é a sua maior vantagem.",
+        "botao": "Comece agora"
+      }
     ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "branco",
-    "kicker": "No radar",
-    "titulo": [
-     "Os [[temas]]"
-    ],
-    "colunas": 3,
-    "cards": [
-     {
-      "icone": "5º",
-      "titulo": "Direito fundamental violado",
-      "texto": "Um inciso do art. 5º no centro da tese."
-     },
-     {
-      "icone": "12",
-      "titulo": "Nacionalidade",
-      "texto": "Art. 12, já com a EC 131/2023."
-     },
-     {
-      "icone": "231",
-      "titulo": "Ordem social: indígenas",
-      "texto": "Arts. 231 e 232 e a competência da União."
-     }
+  },
+  {
+    "id": "repescagem-capas-sem-ordem",
+    "titulo": "Aprofundamento na Repescagem: capas das aulas (sem número da aula)",
+    "marca": "repescagem",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Resolvendo a",
+          "dificuldade na",
+          "[[interpretação]]"
+        ],
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Encontrando",
+          "respostas com o",
+          "[[índice remissivo]]"
+        ],
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Resolução de",
+          "[[questões difíceis]]"
+        ],
+        "ts": 128
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Aprofundamento na Repescagem",
+        "titulo": [
+          "Guia de [[identificação]]",
+          "de peças + casos",
+          "difíceis pra identificar"
+        ],
+        "ts": 104
+      }
     ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "branco",
-    "kicker": "Como vamos corrigir",
-    "titulo": [
-     "O [[esqueleto]] VDE"
-    ],
-    "cards": [
-     {
-      "titulo": "Endereçamento"
-     },
-     {
-      "titulo": "Partes e legitimidade"
-     },
-     {
-      "titulo": "Cabimento"
-     },
-     {
-      "titulo": "Tutela de urgência"
-     },
-     {
-      "titulo": "Artigos, súmulas e teses"
-     },
-     {
-      "titulo": "Pedidos"
-     }
+  },
+  {
+    "id": "hackeando-capas-sem-ordem",
+    "titulo": "Hackeando a OAB: capas das aulas (sem número da aula)",
+    "marca": "hackeando",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Análise da banca:",
+          "dados e estatísticas",
+          "sobre o que [[mais cai]]"
+        ],
+        "ts": 108
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Teses [[mais cobradas]]",
+          "na peça"
+        ],
+        "ts": 124
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "Argumentos que mais",
+          "aparecem nas [[questões]]"
+        ],
+        "ts": 112
+      },
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Hackeando a OAB",
+        "titulo": [
+          "O modelo [[CORINGA]]",
+          "das questões"
+        ],
+        "ts": 128
+      }
     ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "01",
-    "kicker": "Caso 1",
-    "titulo": [
-     "A permissão",
-     "do taxista"
-    ],
-    "texto": "Art. 5º violado e cabimento do remédio.",
-    "pilula": "Aposta: mandado de segurança"
-   },
-   {
-    "tipo": "caso",
-    "tema": "lavanda",
-    "kicker": "Caso 1 · Enunciado",
-    "titulo": [
-     "A permissão",
-     "do taxista"
-    ],
-    "pilula": "Peça autoral",
-    "texto": [
-     "João, taxista há doze anos no Município Alfa, requereu a renovação anual da sua permissão para o serviço de táxi. O Secretário Municipal de Transportes indeferiu o pedido, por escrito, com base exclusiva em decreto municipal editado neste ano, que condiciona a renovação à **filiação do permissionário à Associação dos Taxistas de Alfa**.",
-     "Nenhuma lei municipal prevê essa exigência. João cumpre todos os demais requisitos e não deseja se associar. A permissão vence em quinze dias e, sem ela, ele não poderá trabalhar.",
-     "João tem o requerimento, a decisão de indeferimento, o decreto e os documentos que comprovam os demais requisitos. Ele busca uma ação constitucional que dispense a produção de outras provas e não comporte honorários de sucumbência. O Secretário não possui foro por prerrogativa de função."
-    ],
-    "pergunta": "Como advogado(a) de João, elabore a peça cabível."
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 1 · 1/2",
-    "titulo": [
-     "Esqueleto VDE (1/2)"
-    ],
-    "pontos": [
-     {
-      "n": "01",
-      "nome": "Endereçamento",
-      "texto": [
-       "Juízo da Vara da Fazenda Pública (ou Cível) da comarca de Alfa."
-      ],
-      "artigos": [
-       "Sem foro por prerrogativa"
-      ]
-     },
-     {
-      "n": "02",
-      "nome": "Partes e legitimidade",
-      "texto": [
-       "Impetrante: **João**.",
-       "Autoridade coatora: **Secretário Municipal de Transportes**.",
-       "Pessoa jurídica interessada: **Município Alfa**."
-      ],
-      "artigos": [
-       "Lei 12.016/09, art. 6º"
-      ]
-     },
-     {
-      "n": "03",
-      "nome": "Cabimento",
-      "texto": [
-       "**Mandado de segurança individual**: direito líquido e certo, com prova pré-constituída.",
-       "Ato concreto de autoridade; dentro dos **120 dias**."
-      ],
-      "artigos": [
-       "art. 5º, LXIX",
-       "Lei 12.016/09, arts. 1º e 23"
-      ]
-     }
+  },
+  {
+    "id": "analise-da-banca-aula",
+    "titulo": "(Constitucional) Análise da Banca: dados e estatísticas sobre o que mais cai",
+    "marca": "vde",
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "degrade",
+        "kicker": "Direito Constitucional · 2ª fase OAB",
+        "pilula": "Minicurso · Análise da Banca",
+        "titulo": [
+          "Análise da Banca:",
+          "dados e estatísticas",
+          "sobre o [[que mais cai]]"
+        ],
+        "ts": 104,
+        "texto": "46 exames da FGV em números: as peças, as matérias e os artigos que se repetem.",
+        "painel": [
+          {
+            "valor": "46",
+            "rotulo": "exames analisados"
+          },
+          {
+            "valor": "176",
+            "rotulo": "teses cobradas"
+          },
+          {
+            "valor": "15",
+            "rotulo": "tipos de peça"
+          }
+        ],
+        "grafico": [
+          14,
+          10,
+          7,
+          7,
+          8
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Antes de começar",
+        "titulo": [
+          "De onde vêm",
+          "os [[números]]"
+        ],
+        "pilula": "Exames 1 a 46",
+        "texto": [
+          "Lemos **todos os padrões de resposta da FGV** da 2ª fase de Constitucional, do exame 1 ao 46, inclusive a reaplicação do XXV.",
+          "Cada tese cobrada virou uma linha: **o exame, a peça, a matéria e o artigo**. Foram 176 teses.",
+          "A partir daí, é só contar. Nada de achismo: tudo o que aparece nesta aula é **o que a banca já pediu**."
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "O raio-x em 4 números",
+        "titulo": [
+          "A banca em [[números]]"
+        ],
+        "cards": [
+          {
+            "icone": "46",
+            "rotulo": "exames",
+            "titulo": "Do 1º ao 46º",
+            "texto": "Todos os padrões de resposta da FGV em Constitucional."
+          },
+          {
+            "icone": "176",
+            "rotulo": "teses",
+            "titulo": "Teses cobradas",
+            "texto": "Cada fundamento que valia ponto no gabarito."
+          },
+          {
+            "icone": "15",
+            "rotulo": "peças",
+            "titulo": "Tipos de peça",
+            "texto": "De ADI a habeas data, passando por recursos."
+          },
+          {
+            "icone": "3,8",
+            "rotulo": "média",
+            "titulo": "Teses por peça",
+            "texto": "Em geral, a banca pede de 3 a 4 teses."
+          }
+        ],
+        "colunas": 4,
+        "corpo": 32
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Parte 1",
+        "titulo": [
+          "Quais peças",
+          "[[mais caem]]"
+        ],
+        "texto": "O ranking das peças em 46 exames."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Ranking das peças",
+        "titulo": [
+          "Peça por peça, [[46 exames]]"
+        ],
+        "unidade": "x",
+        "destaque": 3,
+        "corpo": 30,
+        "gap": 14,
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46 (176 teses).",
+        "itens": [
+          {
+            "rotulo": "ADI",
+            "valor": 9
+          },
+          {
+            "rotulo": "Mandado de segurança",
+            "valor": 8
+          },
+          {
+            "rotulo": "Ação popular",
+            "valor": 7
+          },
+          {
+            "rotulo": "Recurso ordinário",
+            "valor": 3
+          },
+          {
+            "rotulo": "Recurso extraordinário",
+            "valor": 3
+          },
+          {
+            "rotulo": "MS coletivo",
+            "valor": 2
+          },
+          {
+            "rotulo": "MI coletivo",
+            "valor": 2
+          },
+          {
+            "rotulo": "ADC",
+            "valor": 2
+          },
+          {
+            "rotulo": "ADPF",
+            "valor": 2
+          },
+          {
+            "rotulo": "Reclamação",
+            "valor": 2
+          },
+          {
+            "rotulo": "Outras",
+            "valor": 1,
+            "nota": "HD, ADO, ACP, apelação, procedimento comum: 1 vez cada"
+          }
+        ]
+      },
+      {
+        "tipo": "barras",
+        "tema": "lavanda",
+        "kicker": "Por família",
+        "titulo": [
+          "Agrupando as [[peças]]"
+        ],
+        "unidade": "exames",
+        "destaque": 2,
+        "corpo": 36,
+        "gap": 30,
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46 (176 teses). No exame 5, o gabarito aceitou procedimento comum ou MS.",
+        "itens": [
+          {
+            "rotulo": "Controle concentrado",
+            "valor": 14,
+            "nota": "30% · ADI, ADC, ADPF, ADO"
+          },
+          {
+            "rotulo": "Mandado de segurança",
+            "valor": 10,
+            "nota": "22% · individual e coletivo"
+          },
+          {
+            "rotulo": "Ação popular",
+            "valor": 7,
+            "nota": "15%"
+          },
+          {
+            "rotulo": "Recursos",
+            "valor": 7,
+            "nota": "15% · RO, RE, apelação"
+          },
+          {
+            "rotulo": "Outras",
+            "valor": 8,
+            "nota": "17% · reclamação, MI, HD, ACP…"
+          }
+        ]
+      },
+      {
+        "tipo": "comparar",
+        "tema": "branco",
+        "kicker": "O que mudou",
+        "titulo": [
+          "Primeira metade x [[segunda metade]]"
+        ],
+        "corpo": 32,
+        "lados": [
+          {
+            "rotulo": "Exames 24 a 46",
+            "titulo": "Ações e remédios",
+            "itens": [
+              "**8** de controle concentrado",
+              "**6** mandados de segurança",
+              "**5** ações populares",
+              "**2** reclamações e 1 MI coletivo",
+              "Só **1** recurso (exame 30)"
+            ]
+          },
+          {
+            "rotulo": "Exames 1 a 23",
+            "titulo": "Mais recursos",
+            "itens": [
+              "**6** recursos (RO, RE e apelação)",
+              "**6** de controle concentrado",
+              "**4** mandados de segurança (+1 opcional)",
+              "**2** ações populares",
+              "HD, ADO, ADPF, ACP e MI: 1 cada"
+            ]
+          }
+        ]
+      },
+      {
+        "tipo": "tabela",
+        "tema": "branco",
+        "kicker": "Os 10 últimos exames",
+        "titulo": [
+          "A linha do [[tempo recente]]"
+        ],
+        "corpo": 28,
+        "colunas": [
+          "Exames",
+          "Peças cobradas"
+        ],
+        "linhas": [
+          [
+            "37 · 38 · 39",
+            "Ação popular · MI coletivo · MS coletivo"
+          ],
+          [
+            "40 · 41 · 42",
+            "ADI · ADC · Reclamação"
+          ],
+          [
+            "43 · 44 · 45",
+            "Mandado de segurança · Ação popular · Mandado de segurança"
+          ],
+          [
+            "46",
+            "ADPF"
+          ],
+          [
+            "Resumo",
+            "**3** de controle concentrado, **3** mandados de segurança, **2** ações populares, 1 MI e 1 reclamação"
+          ]
+        ]
+      },
+      {
+        "tipo": "balao",
+        "tema": "lavanda",
+        "kicker": "Atenção",
+        "titulo": [
+          "O que [[sumiu]] da prova"
+        ],
+        "texto": [
+          "**Recurso não cai desde o exame 30** (recurso ordinário). São 16 exames seguidos só com ações e remédios.",
+          "**Habeas data** caiu uma única vez, no exame 3. **ADO**, só no 19.",
+          "Não dá para descartar nada, mas a prioridade de estudo é clara."
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "02",
+        "kicker": "Parte 2",
+        "titulo": [
+          "Quais matérias",
+          "[[mais caem]]"
+        ],
+        "texto": "As 176 teses separadas por assunto."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Teses por matéria",
+        "titulo": [
+          "Onde estão as [[teses]]"
+        ],
+        "unidade": "teses",
+        "destaque": 3,
+        "corpo": 32,
+        "gap": 22,
+        "larg": 560,
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46 (176 teses).",
+        "itens": [
+          {
+            "rotulo": "Direitos e garantias individuais",
+            "valor": 45,
+            "nota": "26%"
+          },
+          {
+            "rotulo": "Administração Pública",
+            "valor": 37,
+            "nota": "21%"
+          },
+          {
+            "rotulo": "Organização do Estado e competências",
+            "valor": 31,
+            "nota": "18%"
+          },
+          {
+            "rotulo": "Controle e processo constitucional",
+            "valor": 21,
+            "nota": "12%"
+          },
+          {
+            "rotulo": "Ordem econômica e social",
+            "valor": 18,
+            "nota": "10%"
+          },
+          {
+            "rotulo": "Poderes e processo legislativo",
+            "valor": 13,
+            "nota": "7%"
+          },
+          {
+            "rotulo": "Direitos sociais e saúde",
+            "valor": 11,
+            "nota": "6%"
+          }
+        ]
+      },
+      {
+        "tipo": "tabela",
+        "tema": "lavanda",
+        "kicker": "Cada peça tem a sua matéria",
+        "titulo": [
+          "A matéria que [[domina]] cada peça"
+        ],
+        "corpo": 28,
+        "colunas": [
+          "Peça",
+          "Teses",
+          "Matéria campeã"
+        ],
+        "linhas": [
+          [
+            "Controle concentrado",
+            "51",
+            "**Competências**: 23 teses (45%)"
+          ],
+          [
+            "Mandado de segurança",
+            "46",
+            "**Direitos individuais**: 20 teses (43%)"
+          ],
+          [
+            "Ação popular",
+            "28",
+            "**Administração Pública**: 19 teses (68%)"
+          ],
+          [
+            "Recursos",
+            "23",
+            "**Direitos individuais**: 12 teses (52%)"
+          ]
+        ]
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Artigos da Constituição",
+        "titulo": [
+          "Os artigos que [[mais aparecem]]"
+        ],
+        "unidade": "teses",
+        "destaque": 3,
+        "corpo": 32,
+        "gap": 18,
+        "nota": "Artigo principal de cada uma das 176 teses (21 teses não têm artigo no gabarito). Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46.",
+        "itens": [
+          {
+            "rotulo": "art. 5º",
+            "valor": 39,
+            "nota": "direitos individuais"
+          },
+          {
+            "rotulo": "art. 37",
+            "valor": 19,
+            "nota": "Administração Pública"
+          },
+          {
+            "rotulo": "art. 22",
+            "valor": 19,
+            "nota": "competência privativa da União"
+          },
+          {
+            "rotulo": "Leis específicas",
+            "valor": 14,
+            "nota": "Lei 4.717/65, Lei 12.016/09…"
+          },
+          {
+            "rotulo": "art. 170",
+            "valor": 5,
+            "nota": "ordem econômica"
+          },
+          {
+            "rotulo": "art. 1º",
+            "valor": 5,
+            "nota": "fundamentos"
+          },
+          {
+            "rotulo": "arts. 7º, 30 e 225",
+            "valor": 4,
+            "nota": "cada"
+          }
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "lavanda",
+        "kicker": "Top dispositivos",
+        "titulo": [
+          "Os incisos [[campeões]]"
+        ],
+        "corpo": 34,
+        "itens": [
+          "**art. 37, caput** (princípios da Administração): 13 teses",
+          "**art. 5º, caput** (igualdade) e **art. 22, I** (direito civil, penal, processual…): 7 cada",
+          "**art. 5º, II, XVI e LXXIII** (legalidade, reunião, ação popular): 4 cada",
+          "**art. 1º, III**, **art. 5º, IX** e **art. 30, I**: 3 cada"
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "O combo de cada peça",
+        "titulo": [
+          "Os artigos que andam [[juntos]]"
+        ],
+        "colunas": 3,
+        "corpo": 30,
+        "cards": [
+          {
+            "icone": "AP",
+            "rotulo": "Ação popular",
+            "titulo": "art. 37, caput + Lei 4.717/65",
+            "texto": "Somados, 16 citações nas teses. Mais o art. 5º, LXXIII para o cabimento."
+          },
+          {
+            "icone": "CC",
+            "rotulo": "Controle concentrado",
+            "titulo": "art. 22 e art. 30, I",
+            "texto": "Competência da União x interesse local. Só o art. 22, I aparece 6 vezes."
+          },
+          {
+            "icone": "MS",
+            "rotulo": "Mandado de segurança",
+            "titulo": "art. 5º (liberdades)",
+            "texto": "Expressão (IX), reunião (XVI) e livre iniciativa (art. 170)."
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "03",
+        "kicker": "Parte 3",
+        "titulo": [
+          "Como usar",
+          "os [[dados]]"
+        ],
+        "texto": "Do número para o plano de estudo."
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "Plano de ataque",
+        "titulo": [
+          "A ordem de [[prioridade]]"
+        ],
+        "corpo": 34,
+        "itens": [
+          "**Controle concentrado + competências** (arts. 22 e 30): a família que mais cai",
+          "**Mandado de segurança + art. 5º**: direito líquido e certo nas liberdades",
+          "**Ação popular + art. 37**: princípios e a Lei 4.717/65 na ponta da língua",
+          "Depois: reclamação, MI, ADC e ADPF; recursos e HD por último"
+        ]
+      },
+      {
+        "tipo": "questao",
+        "tema": "lavanda",
+        "kicker": "Teste rápido",
+        "titulo": [
+          "Pelos [[dados]]…"
+        ],
+        "enunciado": "Somando os 46 exames, qual família de peça a FGV mais cobrou em Constitucional?",
+        "alternativas": [
+          "Recursos (RO, RE e apelação)",
+          "Mandado de segurança",
+          "Controle concentrado (ADI, ADC, ADPF e ADO)",
+          "Ação popular"
+        ],
+        "correta": 2
+      },
+      {
+        "tipo": "questao",
+        "tema": "lavanda",
+        "kicker": "Gabarito",
+        "titulo": [
+          "Pelos [[dados]]…"
+        ],
+        "enunciado": "Somando os 46 exames, qual família de peça a FGV mais cobrou em Constitucional?",
+        "alternativas": [
+          "Recursos (RO, RE e apelação)",
+          "Mandado de segurança",
+          "Controle concentrado (ADI, ADC, ADPF e ADO): 14 exames",
+          "Ação popular"
+        ],
+        "correta": 2,
+        "gabarito": true
+      },
+      {
+        "tipo": "fim",
+        "tema": "degrade",
+        "kicker": "Análise da Banca",
+        "titulo": [
+          "A banca [[repete]].",
+          "Quem conhece o padrão, sai na frente."
+        ],
+        "ts": 104,
+        "texto": "Estude pelo que mais cai e treine cada peça com as teses de sempre.",
+        "botao": "Bora pra próxima aula"
+      }
     ]
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 1 · 2/2",
-    "titulo": [
-     "Esqueleto VDE (2/2)"
-    ],
-    "pontos": [
-     {
-      "n": "04",
-      "nome": "Tutela de urgência",
-      "texto": [
-       "**Liminar** para renovar a permissão sem a exigência de filiação.",
-       "Permissão vence em quinze dias; João fica sem trabalhar."
-      ],
-      "artigos": [
-       "Lei 12.016/09, art. 7º, III"
-      ]
-     },
-     {
-      "n": "05",
-      "nome": "Teses",
-      "texto": [
-       "**Liberdade de associação**: ninguém pode ser compelido a associar-se.",
-       "**Liberdade de profissão**, atendidas só as qualificações da lei.",
-       "**Legalidade**: decreto não cria obrigação que a lei não prevê."
-      ],
-      "artigos": [
-       "art. 5º, XX",
-       "art. 5º, XIII",
-       "art. 5º, II",
-       "art. 37, caput"
-      ]
-     },
-     {
-      "n": "06",
-      "nome": "Pedidos",
-      "texto": [
-       "Liminar; notificação do coator; ciência ao Município; MP.",
-       "**Concessão da segurança** para renovar a permissão sem a filiação.",
-       "Sem honorários; valor da causa."
-      ],
-      "artigos": [
-       "Lei 12.016/09, arts. 7º, 12 e 25"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "lavanda",
-    "kicker": "Caso 1",
-    "titulo": [
-     "Pegadinha"
-    ],
-    "texto": [
-     "O mandado de segurança **não ataca o decreto em tese**: ele ataca o **ato concreto** que negou a renovação.",
-     "A ilegalidade do decreto entra como **fundamento** do pedido."
-    ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "02",
-    "kicker": "Caso 2",
-    "titulo": [
-     "A portaria do Ministro"
-    ],
-    "texto": "Nacionalidade depois da EC 131/2023.",
-    "pilula": "Aposta: ROC ao STF"
-   },
-   {
-    "tipo": "caso",
-    "tema": "lavanda",
-    "kicker": "Caso 2 · Enunciado",
-    "titulo": [
-     "A portaria do Ministro"
-    ],
-    "pilula": "Peça autoral",
-    "texto": [
-     "Arsène Lupin, francês, naturalizou-se brasileiro em 2012. Em 2025, obteve também a nacionalidade italiana, por descendência. Em 2026, o Ministro da Justiça e Segurança Pública editou portaria declarando a perda da nacionalidade brasileira de Lupin, apenas por ter adquirido outra nacionalidade. Lupin nunca pediu a perda, e não houve processo judicial.",
-     "Lupin impetrou mandado de segurança originariamente no STJ, com a União como interessada. A Primeira Seção **denegou a segurança**, entendendo que a aquisição voluntária de outra nacionalidade autoriza a declaração de perda pelo Ministro.",
-     "O acórdão foi publicado há cinco dias úteis e não tem omissão, contradição ou obscuridade. Lupin precisa do passaporte brasileiro para uma viagem em quinze dias."
-    ],
-    "pergunta": "Como advogado(a) de Lupin, elabore o recurso cabível."
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 2 · 1/2",
-    "titulo": [
-     "Esqueleto VDE (1/2)"
-    ],
-    "pontos": [
-     {
-      "n": "01",
-      "nome": "Endereçamento",
-      "texto": [
-       "**Interposição**: Ministro Presidente do STJ.",
-       "**Razões**: ao STF."
-      ],
-      "artigos": [
-       "CPC, art. 1.028, §§ 2º e 3º"
-      ]
-     },
-     {
-      "n": "02",
-      "nome": "Partes e legitimidade",
-      "texto": [
-       "Recorrente: **Lupin**, impetrante vencido.",
-       "Recorrida: **União**.",
-       "Indicar o Ministro da Justiça como autoridade coatora."
-      ],
-      "artigos": [
-       "CPC, art. 996"
-      ]
-     },
-     {
-      "n": "03",
-      "nome": "Cabimento",
-      "texto": [
-       "**ROC ao STF**: MS decidido em única instância por tribunal superior e **denegado**.",
-       "15 dias úteis; sem repercussão geral nem prequestionamento."
-      ],
-      "artigos": [
-       "art. 102, II, “a”",
-       "CPC, arts. 1.003, § 5º, e 1.027, I"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 2 · 2/2",
-    "titulo": [
-     "Esqueleto VDE (2/2)"
-    ],
-    "pontos": [
-     {
-      "n": "04",
-      "nome": "Tutela de urgência",
-      "texto": [
-       "**Tutela recursal** para suspender os efeitos da portaria e liberar o passaporte.",
-       "Viagem em quinze dias."
-      ],
-      "artigos": [
-       "CPC, arts. 1.027, § 2º, e 1.029, § 5º"
-      ]
-     },
-     {
-      "n": "05",
-      "nome": "Teses",
-      "texto": [
-       "Desde a **EC 131/2023**, adquirir outra nacionalidade **não** causa perda.",
-       "Perda só por **pedido expresso** ou **cancelamento por sentença judicial** (fraude ou atentado à ordem democrática).",
-       "Ato administrativo sem devido processo."
-      ],
-      "artigos": [
-       "art. 12, § 4º, I e II",
-       "art. 5º, LIV e LV"
-      ]
-     },
-     {
-      "n": "06",
-      "nome": "Pedidos",
-      "texto": [
-       "Intimação para contrarrazões; remessa ao STF.",
-       "Tutela recursal.",
-       "**Provimento** para conceder a segurança e anular a portaria.",
-       "Preparo, se devido; sem honorários."
-      ],
-      "artigos": [
-       "Lei 12.016/09, art. 25"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "comparar",
-    "tema": "lavanda",
-    "kicker": "Caso 2 · Não confunda",
-    "titulo": [
-     "ROC ao STF x ROC ao STJ"
-    ],
-    "lados": [
-     {
-      "rotulo": "Este caso",
-      "titulo": "ROC ao STF",
-      "itens": [
-       "MS, HD, HC ou MI decidido em **única instância por tribunal superior**",
-       "Decisão **denegatória**",
-       "art. 102, II, “a”"
-      ]
-     },
-     {
-      "rotulo": "O primo",
-      "titulo": "ROC ao STJ",
-      "itens": [
-       "MS decidido em **única instância por TJ ou TRF**",
-       "Decisão **denegatória**",
-       "art. 105, II, “b”"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "03",
-    "kicker": "Caso 3",
-    "titulo": [
-     "Minério em terra indígena"
-    ],
-    "texto": "Repartição de competências e ordem social.",
-    "pilula": "Aposta: ADI"
-   },
-   {
-    "tipo": "caso",
-    "tema": "lavanda",
-    "kicker": "Caso 3 · Enunciado",
-    "titulo": [
-     "Minério em terra indígena"
-    ],
-    "pilula": "Peça autoral",
-    "texto": [
-     "O Estado Aurora do Norte editou, em 2026, a Lei nº XX, aprovada pela Assembleia Legislativa e sancionada pelo Governador. O art. 1º autoriza o órgão ambiental estadual a conceder licenças de **pesquisa e lavra de minérios em terras indígenas** situadas no Estado, sem autorização do Congresso Nacional e sem ouvir as comunidades.",
-     "O art. 2º permite o **arrendamento** de até 30% de cada terra indígena a particulares, para agropecuária. O art. 3º condiciona o reconhecimento de qualquer comunidade indígena a um **registro em órgão estadual**. As primeiras licenças serão emitidas em quinze dias.",
-     "Pocahontas, presidente do diretório nacional do Partido Raízes, que tem três deputados federais, quer impugnar todos os artigos no STF, com a Constituição Federal como parâmetro, e impedir sua aplicação durante o processo."
-    ],
-    "pergunta": "Como advogado(a) do partido, elabore a peça cabível."
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 3 · 1/2",
-    "titulo": [
-     "Esqueleto VDE (1/2)"
-    ],
-    "pontos": [
-     {
-      "n": "01",
-      "nome": "Endereçamento",
-      "texto": [
-       "Ministro Presidente do **STF**."
-      ],
-      "artigos": [
-       "art. 102, I, “a”"
-      ]
-     },
-     {
-      "n": "02",
-      "nome": "Partes e legitimidade",
-      "texto": [
-       "Requerente: **Partido Raízes**, pelo diretório nacional, com representação no Congresso: legitimado universal, **sem pertinência temática**.",
-       "Requeridos: **Governador** e **Assembleia Legislativa**."
-      ],
-      "artigos": [
-       "art. 103, VIII",
-       "Lei 9.868/99, art. 2º, VIII"
-      ]
-     },
-     {
-      "n": "03",
-      "nome": "Cabimento",
-      "texto": [
-       "**ADI**: lei **estadual**, posterior a 1988, contra a Constituição Federal.",
-       "Procuração com poderes específicos."
-      ],
-      "artigos": [
-       "art. 102, I, “a”",
-       "Lei 9.868/99, art. 3º"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 3 · 2/2",
-    "titulo": [
-     "Esqueleto VDE (2/2)"
-    ],
-    "pontos": [
-     {
-      "n": "04",
-      "nome": "Tutela de urgência",
-      "texto": [
-       "**Medida cautelar** para suspender os arts. 1º a 3º.",
-       "Licenças em quinze dias."
-      ],
-      "artigos": [
-       "Lei 9.868/99, arts. 10 e 11"
-      ]
-     },
-     {
-      "n": "05",
-      "nome": "Teses",
-      "texto": [
-       "**Vício formal**: legislar sobre populações indígenas e minas é competência **privativa da União**.",
-       "**Vício material**: lavra só com autorização do **Congresso**, ouvidas as comunidades; terras inalienáveis, de usufruto exclusivo; demarcar é da **União**."
-      ],
-      "artigos": [
-       "art. 22, XII e XIV",
-       "arts. 20, XI, e 49, XVI",
-       "art. 231, caput e §§ 2º a 4º e 6º"
-      ]
-     },
-     {
-      "n": "06",
-      "nome": "Pedidos",
-      "texto": [
-       "Cautelar; informações ao Governador e à Assembleia.",
-       "Oitiva do **AGU** e do **PGR**.",
-       "Procedência: inconstitucionalidade dos arts. 1º a 3º, com eficácia **erga omnes e vinculante**."
-      ],
-      "artigos": [
-       "Lei 9.868/99, arts. 6º, 8º e 28"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "lavanda",
-    "kicker": "Caso 3",
-    "titulo": [
-     "Pegadinha"
-    ],
-    "texto": [
-     "Ataque a lei inteira com **dois vícios**: o **formal** (competência da União) e o **material** (art. 231).",
-     "E não peça pertinência temática: partido com representação no Congresso é **legitimado universal**."
-    ]
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "04",
-    "kicker": "Caso 4",
-    "titulo": [
-     "O cargo do vereador"
-    ],
-    "texto": "Princípio da simetria no Município.",
-    "pilula": "Aposta: ação popular"
-   },
-   {
-    "tipo": "caso",
-    "tema": "lavanda",
-    "kicker": "Caso 4 · Enunciado",
-    "titulo": [
-     "O cargo do vereador"
-    ],
-    "pilula": "Peça autoral",
-    "texto": [
-     "No Município Lagoa Clara, o vereador Moe apresentou projeto de lei que **criou o cargo em comissão** de “Assessor Especial de Relações Institucionais” no gabinete do Prefeito, com remuneração de R$ 18 mil. A Lei Orgânica reproduz a Constituição Federal e reserva ao Prefeito a iniciativa de leis que criem cargos no Executivo.",
-     "O Prefeito Quimby sancionou a lei e nomeou Barney para o cargo. Barney não exerce função de direção, chefia ou assessoramento: os documentos mostram que ele não comparece ao gabinete. O primeiro pagamento será feito em cinco dias.",
-     "Lisa, brasileira, eleitora com título regular, reuniu a lei, o ato de nomeação e a folha de pagamento. Quer anular a nomeação, impedir os pagamentos e obter o ressarcimento do que for pago, admitindo outras provas, por ação constitucional que a dispense de custas e da sucumbência."
-    ],
-    "pergunta": "Como advogado(a) de Lisa, elabore a peça cabível."
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 4 · 1/2",
-    "titulo": [
-     "Esqueleto VDE (1/2)"
-    ],
-    "pontos": [
-     {
-      "n": "01",
-      "nome": "Endereçamento",
-      "texto": [
-       "Juízo da Vara da Fazenda Pública (ou Cível) da comarca de Lagoa Clara."
-      ],
-      "artigos": [
-       "Lei 4.717/65, art. 5º"
-      ]
-     },
-     {
-      "n": "02",
-      "nome": "Partes e legitimidade",
-      "texto": [
-       "Autora: **Lisa**, cidadã, com título de eleitor.",
-       "Réus: **Município**, **Prefeito Quimby** (praticou o ato) e **Barney** (beneficiário)."
-      ],
-      "artigos": [
-       "art. 5º, LXXIII",
-       "Lei 4.717/65, arts. 1º, § 3º, e 6º"
-      ]
-     },
-     {
-      "n": "03",
-      "nome": "Cabimento",
-      "texto": [
-       "**Ação popular**: ato concreto lesivo ao patrimônio público e à moralidade.",
-       "A inconstitucionalidade da lei é declarada **incidentalmente** (controle difuso)."
-      ],
-      "artigos": [
-       "art. 5º, LXXIII",
-       "Lei 4.717/65, arts. 1º e 2º"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "esqueleto",
-    "tema": "branco",
-    "kicker": "Gabarito · Caso 4 · 2/2",
-    "titulo": [
-     "Esqueleto VDE (2/2)"
-    ],
-    "pontos": [
-     {
-      "n": "04",
-      "nome": "Tutela de urgência",
-      "texto": [
-       "**Liminar** para suspender a nomeação e os pagamentos.",
-       "Primeiro pagamento em cinco dias."
-      ],
-      "artigos": [
-       "Lei 4.717/65, art. 5º, § 4º",
-       "CPC, art. 300"
-      ]
-     },
-     {
-      "n": "05",
-      "nome": "Teses",
-      "texto": [
-       "**Simetria**: a iniciativa privativa do chefe do Executivo para criar cargos vale para o Prefeito.",
-       "O vício de iniciativa é **formal**: a lei nasce inconstitucional.",
-       "Cargo em comissão só para direção, chefia e assessoramento; **moralidade**."
-      ],
-      "artigos": [
-       "art. 61, § 1º, II, “a”",
-       "art. 29, caput",
-       "art. 37, caput, II e V"
-      ]
-     },
-     {
-      "n": "06",
-      "nome": "Pedidos",
-      "texto": [
-       "Liminar; citação dos réus; intimação do **MP**.",
-       "Declaração **incidental** de inconstitucionalidade; anulação da nomeação; **ressarcimento**.",
-       "Isenção de custas; sucumbência dos réus; provas; valor da causa."
-      ],
-      "artigos": [
-       "Lei 4.717/65, arts. 7º, 11 e 12"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "lavanda",
-    "kicker": "Caso 4",
-    "titulo": [
-     "Pegadinha"
-    ],
-    "texto": [
-     "Lisa **não** pode propor ADI: ela não é legitimada, e o que ela quer é desfazer um **ato concreto**.",
-     "Na ação popular, a inconstitucionalidade da lei entra como **causa de pedir**, não como pedido principal."
-    ]
-   },
-   {
-    "tipo": "tabela",
-    "tema": "branco",
-    "kicker": "Resumo das apostas",
-    "titulo": [
-     "Peça por peça"
-    ],
-    "colunas": [
-     "Caso",
-     "Peça",
-     "Onde",
-     "Tese-chave"
-    ],
-    "linhas": [
-     [
-      "1 · João",
-      "Mandado de segurança",
-      "Fazenda Pública local",
-      "Liberdade de associação e de profissão (art. 5º, XX e XIII)"
-     ],
-     [
-      "2 · Lupin",
-      "ROC ao STF",
-      "Interposição no STJ; razões ao STF",
-      "Perda da nacionalidade após a EC 131/2023"
-     ],
-     [
-      "3 · Partido Raízes",
-      "ADI",
-      "STF",
-      "Competência da União e art. 231"
-     ],
-     [
-      "4 · Lisa",
-      "Ação popular",
-      "Fazenda Pública local",
-      "Simetria: iniciativa do Prefeito"
-     ]
-    ]
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "kicker": "Até a próxima",
-    "titulo": [
-     "Confia no",
-     "[[processo]]."
-    ],
-    "texto": "Cada peça treinada hoje é um ponto a mais no dia da prova."
-   }
-  ]
- },
- {
-  "id": "mudar-materia-repescagem-aula",
-  "titulo": "Devo mudar de matéria na Repescagem OAB?",
-  "tema": "Aula: quando vale mudar de matéria na repescagem, como decidir, por que Constitucional e como organizar o tempo",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "titulo": [
-     "Devo mudar de",
-     "[[matéria]] na",
-     "Repescagem OAB?"
-    ],
-    "texto": "Como decidir com calma, sem achismo, e o que considerar antes de trocar.",
-    "pilula": "Repescagem · 2ª fase"
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "Antes de tudo",
-    "titulo": [
-     "Não existe",
-     "resposta [[única]]"
-    ],
-    "texto": [
-     "Mudar de matéria pode ser a melhor decisão para uma pessoa e a pior para outra.",
-     "O que decide não é a matéria \"mais fácil\": é **a sua relação com ela** e **o que a sua prova mostrou**.",
-     "Nesta aula, você vai sair com um critério para decidir."
-    ],
-    "corpo": 46
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "01",
-    "titulo": [
-     "Quando vale [[mudar]]"
-    ],
-    "texto": "Os sinais de que a troca pode ajudar."
-   },
-   {
-    "tipo": "cards",
-    "tema": "branco",
-    "kicker": "Sinais de alerta",
-    "titulo": [
-     "Talvez seja hora de [[trocar]]"
-    ],
-    "colunas": 2,
-    "cards": [
-     {
-      "titulo": "Você não se identifica mais",
-      "texto": "Estudar a matéria virou um peso e a motivação acabou."
-     },
-     {
-      "titulo": "Cansaço acumulado",
-      "texto": "Abrir o material já dá desânimo, mesmo depois de descansar."
-     },
-     {
-      "titulo": "Trava sempre nos mesmos pontos",
-      "texto": "Os mesmos erros se repetem, prova após prova."
-     },
-     {
-      "titulo": "Peças que você não domina",
-      "texto": "Você erra a identificação mesmo depois de muito treino."
-     }
-    ],
-    "corpo": 46
-   },
-   {
-    "tipo": "balao",
-    "tema": "lavanda",
-    "kicker": "Atenção",
-    "titulo": [
-     "Mudar não é [[fugir]]"
-    ],
-    "texto": "Se você ficou perto da nota e o problema foi pontual (tempo, uma questão, um pedido esquecido), continuar na mesma matéria pode ser o caminho mais curto."
-   },
-   {
-    "tipo": "comparar",
-    "tema": "branco",
-    "kicker": "Ficar ou mudar",
-    "titulo": [
-     "Pese os dois [[lados]]"
-    ],
-    "lados": [
-     {
-      "rotulo": "Ficar",
-      "titulo": "Na mesma matéria",
-      "itens": [
-       "Você já conhece a base",
-       "Aproveita o material e as anotações",
-       "Bom se faltou pouco para os 6,00"
-      ]
-     },
-     {
-      "rotulo": "Mudar",
-      "titulo": "Para outra matéria",
-      "itens": [
-       "Recomeço com motivação nova",
-       "Precisa estudar a base do zero",
-       "Bom se a matéria virou um bloqueio"
-      ]
-     }
-    ],
-    "corpo": 42
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "02",
-    "titulo": [
-     "Por que [[Constitucional]]"
-    ],
-    "texto": "Uma boa opção para quem decidiu mudar."
-   },
-   {
-    "tipo": "lista",
-    "tema": "branco",
-    "kicker": "Constitucional na repescagem",
-    "titulo": [
-     "Motivos para [[considerar]]"
-    ],
-    "itens": [
-     "**A matéria que menos muda**: O texto-base é a Constituição; o que você estuda continua valendo na prova.",
-     "**Peças com estrutura clara**: Mandado de segurança, habeas corpus, ação popular, ADI: cabimento e estrutura bem definidos.",
-     "**Tudo gira em torno da CF**: Com o índice remissivo bem usado, você acha o artigo rápido.",
-     "**Dá para aprender em pouco tempo**: Muita gente passa com uns 40 dias de preparação."
-    ],
-    "corpo": 36
-   },
-   {
-    "tipo": "texto",
-    "tema": "lavanda",
-    "kicker": "O tempo joga a seu favor",
-    "titulo": [
-     "Com o [[dobro]]",
-     "do tempo"
-    ],
-    "texto": [
-     "Na repescagem você tem mais tempo de estudo do que na preparação regular.",
-     "É tempo para aprender a matéria nova com calma, treinar peças toda semana e fazer simulados antes da prova."
-    ],
-    "corpo": 46
-   },
-   {
-    "tipo": "tabela",
-    "tema": "branco",
-    "kicker": "Como decidir",
-    "titulo": [
-     "Um critério [[simples]]"
-    ],
-    "colunas": [
-     "Situação",
-     "Sugestão"
-    ],
-    "linhas": [
-     [
-      "Faltou pouco e você gosta da matéria",
-      "Fique e ataque o que tirou ponto"
-     ],
-     [
-      "Errou a peça, mas sabe o conteúdo",
-      "Fique e treine identificação"
-     ],
-     [
-      "Cansou da matéria e trava sempre",
-      "Considere mudar"
-     ],
-     [
-      "Quer recomeçar com uma matéria estável",
-      "Considere Constitucional"
-     ]
-    ],
-    "corpo": 40
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "titulo": [
-     "Decidiu? Agora é",
-     "seguir o [[plano]]"
-    ],
-    "texto": "Na Turma de Repescagem do Método VDE você tem cronograma, plano de recuperação, simulados inéditos e encontros ao vivo.",
-    "botao": "@nataliavalenca · @liberofilho"
-   }
-  ]
- },
- {
-  "id": "repescagem-capas",
-  "titulo": "Aprofundamento na Repescagem: capas das aulas",
-  "marca": "repescagem",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Resolvendo a",
-     "dificuldade na",
-     "[[interpretação]]"
-    ],
-    "pilula": "Aula 01",
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Encontrando",
-     "respostas com o",
-     "[[índice remissivo]]"
-    ],
-    "pilula": "Aula 02",
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Resolução de",
-     "[[questões difíceis]] 01"
-    ],
-    "pilula": "Aula 03",
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Guia de [[identificação]]",
-     "de peças + casos",
-     "difíceis pra identificar"
-    ],
-    "pilula": "Aula 04",
-    "ts": 104
-   }
-  ]
- },
- {
-  "id": "repescagem-identidade",
-  "titulo": "Aprofundamento na Repescagem: identidade dos slides",
-  "marca": "repescagem",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Curso · 2ª fase OAB",
-    "titulo": [
-     "Aprofundamento",
-     "na [[Repescagem]]"
-    ],
-    "texto": "4 aulas com Líbero Filho e Natália Valença.",
-    "pilula": "4 aulas"
-   },
-   {
-    "tipo": "lista",
-    "tema": "branco",
-    "kicker": "O curso",
-    "titulo": [
-     "As [[4 aulas]]"
-    ],
-    "itens": [
-     "Resolvendo a dificuldade na interpretação",
-     "Encontrando respostas com o índice remissivo",
-     "Resolução de questões difíceis 01",
-     "Guia de identificação de peças + casos difíceis pra identificar"
-    ],
-    "corpo": 34
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "01",
-    "kicker": "Parte 1",
-    "titulo": [
-     "Título da parte"
-    ],
-    "texto": "Uma frase que resume o que vem nesta parte."
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "Tópico",
-    "titulo": [
-     "Título do",
-     "[[tópico]]"
-    ],
-    "texto": [
-     "Espaço para a explicação do tópico, em parágrafos curtos.",
-     "Use **negrito** para o que o aluno não pode esquecer."
-    ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "lavanda",
-    "kicker": "Resumo",
-    "titulo": [
-     "Os [[pontos-chave]]"
-    ],
-    "cards": [
-     {
-      "titulo": "Ponto 1",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 2",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 3",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 4",
-      "texto": "Uma linha de explicação."
-     }
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "branco",
-    "kicker": "Atenção",
-    "titulo": [
-     "Atenção à",
-     "[[pegadinha]]"
-    ],
-    "texto": [
-     "Espaço para o alerta da aula: o detalhe que a banca usa para derrubar o candidato."
-    ]
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Até a",
-     "[[próxima aula]]"
-    ],
-    "texto": "Líbero Filho e Natália Valença",
-    "botao": "@liberofilho · @nataliavalenca"
-   }
-  ]
- },
- {
-  "id": "hackeando-capas",
-  "titulo": "Hackeando a OAB: capas das aulas",
-  "marca": "hackeando",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Análise da banca:",
-     "dados e estatísticas",
-     "sobre o que [[mais cai]]"
-    ],
-    "pilula": "Aula 01",
-    "ts": 108
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Teses [[mais cobradas]]",
-     "na peça"
-    ],
-    "pilula": "Aula 02",
-    "ts": 124
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Argumentos que mais",
-     "aparecem nas [[questões]]"
-    ],
-    "pilula": "Aula 03",
-    "ts": 112
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "O modelo [[CORINGA]]",
-     "das questões"
-    ],
-    "pilula": "Aula 04",
-    "ts": 128
-   }
-  ]
- },
- {
-  "id": "hackeando-identidade",
-  "titulo": "Hackeando a OAB: identidade dos slides",
-  "marca": "hackeando",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Curso · 2ª fase OAB",
-    "titulo": [
-     "Hackeando",
-     "a OAB"
-    ],
-    "texto": "4 aulas com Líbero Filho e Natália Valença.",
-    "pilula": "4 aulas"
-   },
-   {
-    "tipo": "lista",
-    "tema": "branco",
-    "kicker": "O curso",
-    "titulo": [
-     "As [[4 aulas]]"
-    ],
-    "itens": [
-     "Análise da banca: dados e estatísticas sobre o que mais cai",
-     "Teses mais cobradas na peça",
-     "Argumentos que mais aparecem nas questões",
-     "O modelo CORINGA das questões"
-    ],
-    "corpo": 34
-   },
-   {
-    "tipo": "secao",
-    "tema": "degrade",
-    "numero": "01",
-    "kicker": "Parte 1",
-    "titulo": [
-     "Título da parte"
-    ],
-    "texto": "Uma frase que resume o que vem nesta parte."
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "Tópico",
-    "titulo": [
-     "Título do",
-     "[[tópico]]"
-    ],
-    "texto": [
-     "Espaço para a explicação do tópico, em parágrafos curtos.",
-     "Use **negrito** para o que o aluno não pode esquecer."
-    ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "lavanda",
-    "kicker": "Resumo",
-    "titulo": [
-     "Os [[pontos-chave]]"
-    ],
-    "cards": [
-     {
-      "titulo": "Ponto 1",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 2",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 3",
-      "texto": "Uma linha de explicação."
-     },
-     {
-      "titulo": "Ponto 4",
-      "texto": "Uma linha de explicação."
-     }
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "branco",
-    "kicker": "Atenção",
-    "titulo": [
-     "Atenção à",
-     "[[pegadinha]]"
-    ],
-    "texto": [
-     "Espaço para o alerta da aula: o detalhe que a banca usa para derrubar o candidato."
-    ]
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Até a",
-     "[[próxima aula]]"
-    ],
-    "texto": "Líbero Filho e Natália Valença",
-    "botao": "@liberofilho · @nataliavalenca"
-   }
-  ]
- },
- {
-  "id": "recorri-devo-esperar-aula",
-  "titulo": "Aula: Recorri, mas devo esperar o resultado?",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Método VDE · Repescagem",
-    "titulo": [
-     "Recorri. Devo",
-     "[[esperar]] o resultado?"
-    ],
-    "texto": "O resultado definitivo sai em 03/12. A sua preparação não precisa esperar até lá.",
-    "pilula": "Repescagem"
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "A dúvida",
-    "titulo": [
-     "Começar agora",
-     "ou [[esperar]]?"
-    ],
-    "texto": [
-     "Você entrou com recurso e agora vem a dúvida: começar a se preparar para a repescagem ou esperar o resultado definitivo, que sai em **03/12**?",
-     "A resposta está no que você ganha e no que você perde esperando."
-    ]
-   },
-   {
-    "tipo": "balao",
-    "tema": "lavanda",
-    "kicker": "A grande vantagem",
-    "titulo": [
-     "Na repescagem,",
-     "[[tempo]] é tudo"
-    ],
-    "texto": [
-     "A maior vantagem da repescagem é o **tempo**.",
-     "Esperar até 03/12 é abrir mão de semanas de preparação."
-    ]
-   },
-   {
-    "tipo": "comparar",
-    "tema": "branco",
-    "kicker": "Pesando os dois lados",
-    "titulo": [
-     "Começar agora x [[esperar]]"
-    ],
-    "lados": [
-     {
-      "rotulo": "Começar agora",
-      "titulo": "O tempo a seu favor",
-      "itens": [
-       "Semanas a mais de treino",
-       "Se o recurso der certo, você está aprovado",
-       "Se não der, você já está na frente"
-      ]
-     },
-     {
-      "rotulo": "Esperar até 03/12",
-      "titulo": "O tempo passa sem você",
-      "itens": [
-       "Semanas sem treinar",
-       "Se o recurso não der certo, você começa atrasado",
-       "A ansiedade não vira estudo"
-      ]
-     }
-    ]
-   },
-   {
-    "tipo": "texto",
-    "tema": "branco",
-    "kicker": "E se o recurso der certo?",
-    "titulo": [
-     "Quem passar,",
-     "o VDE [[devolve]]"
-    ],
-    "texto": [
-     "Se você começar agora e for aprovado no recurso, **o VDE devolve o valor**.",
-     "Começar antes do resultado não tem risco."
-    ]
-   },
-   {
-    "tipo": "cards",
-    "tema": "lavanda",
-    "kicker": "Pela viabilidade do seu recurso",
-    "titulo": [
-     "O que fazer em [[cada caso]]"
-    ],
-    "colunas": 3,
-    "cards": [
-     {
-      "rotulo": "Viabilidade baixa",
-      "titulo": "Não espere",
-      "texto": "Comece a preparação para a repescagem agora."
-     },
-     {
-      "rotulo": "Viabilidade média",
-      "titulo": "Não espere",
-      "texto": "Comece a preparação para a repescagem agora."
-     },
-     {
-      "rotulo": "Viabilidade alta",
-      "titulo": "Comece também",
-      "texto": "Se o recurso der certo, o VDE devolve o valor."
-     }
-    ]
-   },
-   {
-    "tipo": "fim",
-    "tema": "degrade",
-    "kicker": "Método VDE",
-    "titulo": [
-     "Não espere",
-     "o [[03/12]]"
-    ],
-    "texto": "Na repescagem, o tempo é a sua maior vantagem.",
-    "botao": "Comece agora"
-   }
-  ]
- },
- {
-  "id": "repescagem-capas-sem-ordem",
-  "titulo": "Aprofundamento na Repescagem: capas das aulas (sem número da aula)",
-  "marca": "repescagem",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Resolvendo a",
-     "dificuldade na",
-     "[[interpretação]]"
-    ],
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Encontrando",
-     "respostas com o",
-     "[[índice remissivo]]"
-    ],
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Resolução de",
-     "[[questões difíceis]]"
-    ],
-    "ts": 128
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Aprofundamento na Repescagem",
-    "titulo": [
-     "Guia de [[identificação]]",
-     "de peças + casos",
-     "difíceis pra identificar"
-    ],
-    "ts": 104
-   }
-  ]
- },
- {
-  "id": "hackeando-capas-sem-ordem",
-  "titulo": "Hackeando a OAB: capas das aulas (sem número da aula)",
-  "marca": "hackeando",
-  "slides": [
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Análise da banca:",
-     "dados e estatísticas",
-     "sobre o que [[mais cai]]"
-    ],
-    "ts": 108
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Teses [[mais cobradas]]",
-     "na peça"
-    ],
-    "ts": 124
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "Argumentos que mais",
-     "aparecem nas [[questões]]"
-    ],
-    "ts": 112
-   },
-   {
-    "tipo": "capa",
-    "tema": "degrade",
-    "kicker": "Hackeando a OAB",
-    "titulo": [
-     "O modelo [[CORINGA]]",
-     "das questões"
-    ],
-    "ts": 128
-   }
-  ]
- }
+  }
 ]
