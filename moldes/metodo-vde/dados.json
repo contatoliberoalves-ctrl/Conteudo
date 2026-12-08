@@ -1752,7 +1752,7 @@
         "tema": "branco",
         "kicker": "Ranking das peças",
         "titulo": [
-          "Peça por peça, [[46 exames]]"
+          "O MS é a [[peça que mais cai]]"
         ],
         "unidade": "x",
         "destaque": 3,
@@ -1761,12 +1761,13 @@
         "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46 (176 teses).",
         "itens": [
           {
-            "rotulo": "ADI",
-            "valor": 9
+            "rotulo": "Mandado de segurança",
+            "valor": 10,
+            "nota": "8 individual + 2 coletivo"
           },
           {
-            "rotulo": "Mandado de segurança",
-            "valor": 8
+            "rotulo": "ADI",
+            "valor": 9
           },
           {
             "rotulo": "Ação popular",
@@ -1779,10 +1780,6 @@
           {
             "rotulo": "Recurso extraordinário",
             "valor": 3
-          },
-          {
-            "rotulo": "MS coletivo",
-            "valor": 2
           },
           {
             "rotulo": "MI coletivo",
@@ -2141,10 +2138,10 @@
         ],
         "corpo": 34,
         "itens": [
-          "**Controle concentrado + competências** (arts. 22 e 30): a família que mais cai",
-          "**Mandado de segurança + art. 5º**: direito líquido e certo nas liberdades",
+          "**Mandado de segurança + art. 5º**: a peça que mais cai (10 vezes, com o coletivo)",
+          "**Controle concentrado + competências** (arts. 22 e 30): ADI, ADC, ADPF e ADO somam 14",
           "**Ação popular + art. 37**: princípios e a Lei 4.717/65 na ponta da língua",
-          "Depois: reclamação, MI, ADC e ADPF; recursos e HD por último"
+          "Depois: reclamação, MI e recursos; HD por último"
         ]
       },
       {
@@ -2154,14 +2151,14 @@
         "titulo": [
           "Pelos [[dados]]…"
         ],
-        "enunciado": "Somando os 46 exames, qual família de peça a FGV mais cobrou em Constitucional?",
+        "enunciado": "Contando peça por peça, qual a FGV mais cobrou em Constitucional nos 46 exames?",
         "alternativas": [
-          "Recursos (RO, RE e apelação)",
-          "Mandado de segurança",
-          "Controle concentrado (ADI, ADC, ADPF e ADO)",
-          "Ação popular"
+          "ADI",
+          "Mandado de segurança (individual ou coletivo)",
+          "Ação popular",
+          "Recurso ordinário"
         ],
-        "correta": 2
+        "correta": 1
       },
       {
         "tipo": "questao",
@@ -2170,14 +2167,14 @@
         "titulo": [
           "Pelos [[dados]]…"
         ],
-        "enunciado": "Somando os 46 exames, qual família de peça a FGV mais cobrou em Constitucional?",
+        "enunciado": "Contando peça por peça, qual a FGV mais cobrou em Constitucional nos 46 exames?",
         "alternativas": [
-          "Recursos (RO, RE e apelação)",
-          "Mandado de segurança",
-          "Controle concentrado (ADI, ADC, ADPF e ADO): 14 exames",
-          "Ação popular"
+          "ADI",
+          "Mandado de segurança: 10 vezes (8 individual + 2 coletivo)",
+          "Ação popular",
+          "Recurso ordinário"
         ],
-        "correta": 2,
+        "correta": 1,
         "gabarito": true
       },
       {
