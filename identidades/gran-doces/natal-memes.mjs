@@ -125,6 +125,17 @@ L('vale', 1, 'O Natal em Petrolina e\nJuazeiro tem sabor de:', 240, { tam: 60 })
 ['chocotone recheado', 'panetone de pistache', 'panetone Dubai', 'mini panetone'].forEach((t, i) => L('vale', i + 2, t, 1500, { tam: 70 }));
 L('vale', 6, 'Gran Dooces 🎄\nencomende: (87) 99975-0430', 1400, { tam: 58 });
 
+// ---------- 4º lote (09/12): reels com locução ----------
+L('r-chefe', 1, 'Chefe, se você tá vendo isso…', 250, { tam: 64 });
+L('r-confra', 1, 'POV: você levou Gran Dooces\npra confraternização da firma', 240, { tam: 56 });
+L('r-anuncio', 1, 'Natal em Petrolina\ne Juazeiro 🎄', 240, { tam: 70 });
+L('r-ponte', 1, 'Vale atravessar a ponte\npor um panetone?', 240, { tam: 64 });
+L('r-brinde', 1, 'Panetone que vem\ncom presente 🎁', 240, { tam: 70 });
+L('r-ceia', 1, 'A ceia de Natal em\nPetrolina e Juazeiro:', 240, { tam: 64 });
+L('r-fim', 1, 'Gran Dooces 🎄', 300, { tam: 84 });
+L('r-fim', 2, 'WhatsApp (87) 99975-0430', 430, { tam: 54, cor: 'preto' });
+L('r-fim', 3, '@grandooces · Petrolina e Juazeiro', 530, { tam: 38 });
+
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors', '--allow-file-access-from-files'] });
