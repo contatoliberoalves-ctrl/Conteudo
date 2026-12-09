@@ -109,6 +109,22 @@ L('2h', 2, 'Eu às 2h da manhã na cozinha:', 380, { tam: 62 });
 L('dieta', 1, 'Eu: esse ano vou fazer dieta', 260, { tam: 62 });
 L('dieta', 2, 'Dezembro:', 380, { tam: 74 });
 
+// ---------- 3º lote (09/12): Petrolina e Juazeiro ----------
+L('pj', 1, 'Petrolina ou Juazeiro?', 260, { tam: 70 });
+L('pj', 2, 'Aqui a briga é outra:', 390, { tam: 62 });
+L('pj', 3, 'chocolate', 1500, { tam: 76 });
+L('pj', 4, 'ou pistache?', 1500, { tam: 76 });
+L('pj', 5, 'comenta o seu 👇', 1500, { tam: 66, cor: 'preto' });
+L('calor', 1, 'Fazendo 38 graus em\nPetrolina e Juazeiro', 240, { tam: 62 });
+L('calor', 2, 'e eu comendo panetone recheado\ncomo se fosse inverno', 430, { tam: 50, cor: 'preto' });
+L('firma', 1, 'Amigo secreto da firma em\nPetrolina e Juazeiro:', 240, { tam: 60 });
+L('firma', 2, 'por favor, não dá caneca\nde novo', 430, { tam: 54, cor: 'vermelho' });
+L('firma', 3, 'dá chocotone recheado 🎁', 260, { tam: 66 });
+L('firma', 4, 'encomendas no WhatsApp\n(87) 99975-0430', 1460, { tam: 56, cor: 'preto' });
+L('vale', 1, 'O Natal em Petrolina e\nJuazeiro tem sabor de:', 240, { tam: 60 });
+['chocotone recheado', 'panetone de pistache', 'panetone Dubai', 'mini panetone'].forEach((t, i) => L('vale', i + 2, t, 1500, { tam: 70 }));
+L('vale', 6, 'Gran Dooces 🎄\nencomende: (87) 99975-0430', 1400, { tam: 58 });
+
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors', '--allow-file-access-from-files'] });
