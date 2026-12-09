@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// Vistas de um GLB (eixos da peça: z para cima, frente em -y). Malhas com nome começando por "base" saem facetadas.
+const rad = g => g * Math.PI / 180, G = {};
+window.montar = async (b64, o) => {
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+  const gltf = await new Promise((ok, erro) => new GLTFLoader().parse(bin, '', ok, erro));
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setClearColor(0x000000, 0);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+  document.body.appendChild(R.domElement);
+  const cena = new THREE.Scene(), raiz = new THREE.Group();
+  raiz.rotation.x = -Math.PI / 2;                       // z da peça -> y da cena
+  raiz.add(gltf.scene); cena.add(raiz);
+  gltf.scene.traverse(m => {
+    if (!m.isMesh) return;
+    const cor = m.material.color.clone(), base = /^base/.test(m.name) || /^base/.test(m.parent?.name || '');
+    if (!base) { m.geometry.deleteAttribute('normal'); m.geometry.computeVertexNormals(); }
+    m.material = new THREE.MeshStandardMaterial({ color: cor, roughness: o.rugosidade ?? 0.62, metalness: 0, flatShading: base });
+    m.castShadow = true; m.receiveShadow = true;
+  });
+  raiz.updateMatrixWorld(true);
+  const cx = new THREE.Box3().setFromObject(raiz);
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.ShadowMaterial({ opacity: o.sombra ?? 0.3 }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = cx.min.y - 0.01; chao.receiveShadow = true; cena.add(chao);
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x50505a, o.amb ?? 0.75));
+  const t = Math.max(cx.max.x - cx.min.x, cx.max.y - cx.min.y, cx.max.z - cx.min.z), meio = cx.getCenter(new THREE.Vector3());
+  const key = new THREE.DirectionalLight(0xffffff, o.key ?? 1.6);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  Object.assign(key.shadow.camera, { left: -t, right: t, top: t, bottom: -t, near: 1, far: t * 8 });
+  key.shadow.radius = 4; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.25;
+  cena.add(key); cena.add(key.target);
+  const fill = new THREE.DirectionalLight(0xffffff, o.fill ?? 0.55); cena.add(fill); cena.add(fill.target);
+  Object.assign(G, { R, cena, cx, meio, t, key, fill });
+  return { min: cx.min.toArray(), max: cx.max.toArray() };
+};
+
+window.vista = (v) => {
+  const { R, cena, cx, meio, t, key, fill } = G;
+  R.setSize(v.largura, v.altura);
+  const el = rad(v.el), az = rad(v.az);                 // az 0 = de frente; positivo gira para a direita de quem olha
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+  const cam = new THREE.PerspectiveCamera(v.fov ?? 26, v.largura / v.altura, 1, t * 40);
+  if (v.el > 89) cam.up.set(0, 0, -1);
+  const alvo = v.alvo ? new THREE.Vector3(...v.alvo) : meio.clone();
+  const cantos = [];
+  const b = v.caixa ? new THREE.Box3(new THREE.Vector3(...v.caixa[0]), new THREE.Vector3(...v.caixa[1])) : cx;
+  for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) cantos.push(new THREE.Vector3(x, y, z));
+  if (!v.alvo) alvo.copy(b.getCenter(new THREE.Vector3()));
+  let d = t * 2;
+  for (let i = 0; i < 40; i++) {                        // afasta ou aproxima até a caixa caber com a margem pedida
+    cam.position.copy(alvo).addScaledVector(dir, d); cam.lookAt(alvo); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+    let m = 0, sx = 0, sy = 0;
+    for (const c of cantos) { const p = c.clone().project(cam); m = Math.max(m, Math.abs(p.x), Math.abs(p.y)); sx += p.x / 8; sy += p.y / 8; }
+    d *= m / (v.margem ?? 0.9);
+  }
+  // luz principal presa à câmera (acima e à esquerda), para todas as vistas ficarem bem iluminadas
+  const lado = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize();
+  if (v.el > 89) lado.set(1, 0, 0);
+  key.position.copy(alvo).addScaledVector(dir, t * 1.6).addScaledVector(lado, -t * 1.1).add(new THREE.Vector3(0, t * 1.8, 0)); key.target.position.copy(alvo);
+  fill.position.copy(alvo).addScaledVector(dir, t * 1.5).addScaledVector(lado, t * 1.6).add(new THREE.Vector3(0, t * 0.4, 0)); fill.target.position.copy(alvo);
+  R.render(cena, cam);
+  return R.domElement.toDataURL('image/png');
+};
+window.pronto = true;
+</script></body></html>
