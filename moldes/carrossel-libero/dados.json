@@ -6250,5 +6250,145 @@
         "botao": "Seguir @liberofilho"
       }
     ]
+  },
+  {
+    "id": "repescagem-o-que-precisa-saber",
+    "titulo": "O que você PRECISA saber sobre a repescagem",
+    "tema": "Repescagem OAB 48: mesma prova, o tempo começa hoje (81 dias até 28/02/2027), inscrições encerradas; CTA das novidades do Método VDE Repescagem",
+    "pontes": [
+      {
+        "img": "alarm_clock.png",
+        "entre": 3,
+        "y": 250,
+        "tam": 300,
+        "rot": -8
+      },
+      {
+        "img": "rocket.png",
+        "entre": 6,
+        "y": 1030,
+        "tam": 300,
+        "rot": -10
+      }
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "tema": "dark",
+        "fundoTexto": "REPESCAGEM",
+        "pre": "OAB 48 · 2ª fase",
+        "titulo": [
+          "O que você",
+          "[[PRECISA]] saber",
+          "sobre a repescagem"
+        ],
+        "texto": "3 coisas que mudam como você vai estudar daqui pra frente.",
+        "ts": 130,
+        "objeto": {
+          "img": "megaphone.png",
+          "onde": "canto",
+          "tam": 330,
+          "rot": -10
+        }
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "1. A prova",
+        "titulo": [
+          "É a mesma",
+          "prova"
+        ],
+        "palavra": "MESMA",
+        "texto": [
+          "Não existe prova \"da repescagem\". Você faz **a mesma 2ª fase** de quem passar na 1ª fase da **OAB 48**.",
+          "Mesma peça, mesmas questões, **mesma banca, mesma correção**.",
+          "Ou seja: não vai vir mais fácil porque você já tentou uma vez."
+        ]
+      },
+      {
+        "tipo": "impacto",
+        "tema": "blue",
+        "kicker": "2. O tempo começa hoje",
+        "titulo": [
+          "81 dias."
+        ],
+        "sub": "Até a prova: 28/02/2027, às 13h.",
+        "ts": 200
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "3. Inscrições",
+        "titulo": [
+          "Já [[encerraram]]"
+        ],
+        "texto": [
+          "Quem se inscreveu, tá dentro. **Acabou a parte burocrática.**",
+          "Agora não tem mais formulário, taxa nem boleto pra resolver: **só sobrou a preparação**.",
+          "E ela começa hoje, não em janeiro."
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "dark",
+        "kicker": "E com esses 81 dias?",
+        "titulo": [
+          "O que fazer",
+          "agora"
+        ],
+        "marcador": "num",
+        "itens": [
+          "Descobrir **o que te reprovou** (peça? questões? tempo?)",
+          "Montar um **cronograma** até 28/02",
+          "Treinar **identificação de peças** e argumentação",
+          "Fazer **simulados** com correção de verdade"
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "blue",
+        "kicker": "Método VDE Repescagem",
+        "titulo": [
+          "5 novidades",
+          "da [[repescagem]]"
+        ],
+        "marcador": "num",
+        "itens": [
+          "**Maior tempo** de acesso",
+          "**10 simulados** inéditos",
+          "**Novas questões**",
+          "**Plano de recuperação**",
+          "**Encontros exclusivos** ao vivo"
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "Pra todo nível de prova",
+        "titulo": [
+          "Venha a prova",
+          "que vier"
+        ],
+        "palavra": "PREPARO",
+        "texto": [
+          "Um curso pra quem precisa se preparar pra **todo nível de prova**: da mais tranquila à mais pesada.",
+          "Aulas completas de **direito material e processo**, **cronograma pronto** e suporte pra dúvidas.",
+          "E **2 minicursos extras, sem custo adicional**: Aprofundamento na Repescagem e Hackeando a Repescagem."
+        ]
+      },
+      {
+        "tipo": "cta",
+        "tema": "dark",
+        "centro": true,
+        "kicker": "81 dias. Bora?",
+        "titulo": [
+          "Quer entrar",
+          "no VDE?"
+        ],
+        "texto": "Comenta aí que eu te mando **todos os detalhes** do **Método VDE Repescagem**.",
+        "botao": "Comente #REPESCAGEM"
+      }
+    ]
   }
 ]
