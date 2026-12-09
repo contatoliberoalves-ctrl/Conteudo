@@ -1637,19 +1637,18 @@
     "legenda": "Aprovados com recurso do VDE.\n\nO resultado definitivo saiu e a caixa de mensagens não parou: gente que estava fora da lista e passou depois do recurso.\n\nCada recurso foi feito em cima da prova de cada um, item por item, com o padrão de resposta na mão. Parabéns a todos vocês, essa conquista é de vocês.\n\nMais uma vez o Método VDE resolvendo algumas injustiças da banca.\n\n#oab #segundafase #direitocivil #examedeordem #aprovacao"
   },
   {
-    "id": "repescagem-aprovados-retrato",
-    "titulo": "Aprovados na repescagem · capa retrato",
+    "id": "repescagem-aprovados-foto",
+    "titulo": "Aprovados na repescagem · capa com foto",
     "estilo": "scrap",
     "slides": [
       {
-        "tipo": "capaRetrato",
+        "tipo": "capaFoto",
         "foto": "eduarda-treino-dificil.jpg",
-        "fundo": "blush",
-        "kicker": "repescagem OAB",
-        "titulo": "eles não desistiram e\n*foram aprovados*\nna repescagem",
-        "ts": 74,
-        "fotoLargura": 470,
-        "fotoY": 96
+        "fotoPos": "center 40%",
+        "y": "base",
+        "fonte": "serif",
+        "kicker": "eles não desistiram",
+        "titulo": "aprovados na\n*repescagem*"
       },
       {
         "tipo": "print",
@@ -1690,28 +1689,76 @@
     "legenda": "Eles não desistiram e conquistaram a aprovação na repescagem.\n\nNota que parecia insuficiente, luto no meio do caminho, ansiedade, medo da concorrência. E mesmo assim voltaram, estudaram com método e viram o próprio nome na lista.\n\nSe você não passou dessa vez, isso não define quem você é. Define só o seu próximo passo.\n\nAs matrículas da repescagem estão abertas. Sua nova chance começa agora.\n\n#oab #repescagemoab #segundafase #direitocivil #aprovacao"
   },
   {
-    "id": "repescagem-aprovados-quadro",
-    "titulo": "Aprovados na repescagem · capa quadro",
+    "id": "repescagem-aprovados-bloco",
+    "titulo": "Aprovados na repescagem · capa bloco",
     "estilo": "scrap",
     "slides": [
       {
         "tipo": "capaDiario",
-        "layout": "quadro",
-        "fundo": "papel",
+        "layout": "bloco",
         "foto": "eduarda-treino-dificil.jpg",
-        "fotoPos": "center 38%",
-        "fotoW": 560,
-        "fotoH2": 620,
-        "fotoY": 90,
-        "fantasma": "✦",
+        "fotoPos": "center 40%",
         "kicker": "repescagem OAB",
         "pre": "eles não desistiram e",
         "titulo": [
           "foram",
           "aprovados"
         ],
-        "ts": 124,
-        "base": 150
+        "ts": 96,
+        "blocoW": 720,
+        "base": 130
+      },
+      {
+        "tipo": "print",
+        "kicker": "do 5,70 à aprovação ✦",
+        "prints": [
+          "rep-depoimento-1.png"
+        ]
+      },
+      {
+        "tipo": "print",
+        "kicker": "Deus me livrou…",
+        "prints": [
+          "rep-depoimento-2.png"
+        ],
+        "largura": 590
+      },
+      {
+        "tipo": "print",
+        "kicker": "me identifiquei ✦",
+        "prints": [
+          "rep-depoimento-3.png"
+        ],
+        "largura": 530
+      },
+      {
+        "tipo": "print",
+        "kicker": "plantei e a colheita foi certa",
+        "prints": [
+          "rep-depoimento-4.png"
+        ]
+      },
+      {
+        "tipo": "cta",
+        "titulo": "as matrículas da\n*repescagem* estão abertas",
+        "texto": "sua **nova chance** começa agora ✦"
+      }
+    ],
+    "legenda": "Eles não desistiram e conquistaram a aprovação na repescagem.\n\nNota que parecia insuficiente, luto no meio do caminho, ansiedade, medo da concorrência. E mesmo assim voltaram, estudaram com método e viram o próprio nome na lista.\n\nSe você não passou dessa vez, isso não define quem você é. Define só o seu próximo passo.\n\nAs matrículas da repescagem estão abertas. Sua nova chance começa agora.\n\n#oab #repescagemoab #segundafase #direitocivil #aprovacao"
+  },
+  {
+    "id": "repescagem-aprovados-faixas",
+    "titulo": "Aprovados na repescagem · capa faixas",
+    "estilo": "scrap",
+    "slides": [
+      {
+        "tipo": "capaFoto",
+        "foto": "eduarda-treino-dificil.jpg",
+        "fotoPos": "center 40%",
+        "y": "base",
+        "kicker": "repescagem OAB",
+        "titulo": "eles não desistiram e\n*foram aprovados*",
+        "ts": 64
       },
       {
         "tipo": "print",
