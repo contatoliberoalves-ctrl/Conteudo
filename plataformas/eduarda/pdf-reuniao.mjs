@@ -1,4 +1,4 @@
-// PDF A4 de 6 páginas ("Plano de jogo") para a Eduarda ler e aprovar, em forma de missões com pontos: reunião de 09/12/2026, ideias de posts e
+// PDF A4 de 6 páginas ("Plano de conteúdo") para a Eduarda ler e aprovar, organizado em 4 etapas: reunião de 09/12/2026, ideias de posts e
 // referências de identidade visual (Behance). Visual da Linha Clara do molde Carrossel Eduarda (galeria de moldes):
 // fundo branco → #F3EFEE, Gilda Display + Poppins, rosé #C99A9D, foto em arco com contorno deslocado, cards de cantos
 // arredondados com borda rosé, faixa rosé no pé e a assinatura "Eduarda Caraciolo | Advogada · Direito Civil e ECA".
@@ -20,7 +20,7 @@ const PRECISO = [
   ['Memes e trends novas', 'Podem ser de lugares em que você foi, não só seus.'],
   ['Temas para posts', 'O que as alunas perguntam, o que você quer ensinar.'],
   ['Memes e trends de que você gosta', 'Se não lembrar de nenhum agora, encaminhe quando achar no Insta.'],
-  ['Escolher a identidade visual definitiva', 'As opções estão na missão 4, página 6.'],
+  ['Escolher a identidade visual definitiva', 'As opções estão na etapa 4, página 6.'],
 ];
 const REPESCAGEM = [
   ['Novidades na repescagem', 'Carrossel'],
@@ -121,19 +121,17 @@ const simbolo = (w = 30, cor = C.ink, ac = C.roseEsc) => `<svg width="${w}" heig
 const caixa = '<span class="cx"></span>';
 const item = ([t, f, n]) => `<li>${caixa}<span class="it">${esc(t)}${n ? '<em class="nv">nova</em>' : ''}</span><span class="fmt">${esc(f)}</span></li>`;
 const MISSOES = [['Mande pra mim', 3], ['Grave em Fortaleza', 3], ['Aprove os posts', 4], ['Escolha o visual', 6]];
-// trilha de progresso no topo: a missão da página fica cheia
-const topo = (pag, m) => `<header class="tp"><span class="mar">${simbolo(17)}<b>Plano de jogo</b></span><div class="trilha">${MISSOES.map((x, i) => `<span class="no${i + 1 === m ? ' at' : ''}${i + 1 < m ? ' ok' : ''}">${i + 1 < m ? '✓' : i + 1}</span>`).join('<i></i>')}<i></i><span class="no tr">★</span></div><span class="pg">${String(pag).padStart(2, '0')}/${String(NPAG).padStart(2, '0')}</span></header>`;
+// trilha de progresso no topo: a etapa da página fica cheia
+const topo = (pag, m) => `<header class="tp"><span class="mar">${simbolo(17)}<b>Reunião de 09/12</b></span><div class="trilha">${MISSOES.map((x, i) => `<span class="no${i + 1 === m ? ' at' : ''}${i + 1 < m ? ' ok' : ''}">${i + 1 < m ? '✓' : i + 1}</span>`).join('<i></i>')}</div><span class="pg">${String(pag).padStart(2, '0')}/${String(NPAG).padStart(2, '0')}</span></header>`;
 const pe = `<footer class="pe"><span>Eduarda Caraciolo</span><span style="color:${C.rose}">|</span><b>Advogada · Direito Civil e ECA</b></footer><div class="barra"></div>`;
 const enfeite = (css) => `<div class="bola" style="${css}"></div>`;
-const legenda = `<p class="leg">${caixa} marque o que aprova (1 ponto cada) · <em class="nv">nova</em> ideia sugerida além das da reunião · risque o que não quiser e anote ao lado</p>`;
+const legenda = `<p class="leg">${caixa} marque o que aprova · <em class="nv">nova</em> ideia sugerida além das da reunião · risque o que não quiser e anote ao lado</p>`;
 const foto = fs.existsSync(FOTO) ? `url(file://${FOTO})` : 'none';
-// cabeçalho de missão: selo com o número, título, recompensa e o passo a passo
-const missao = (n, titulo, sub, premio, passos) => `<div class="mh"><div class="selo"><small>Missão</small><b>0${n}</b></div><div><h1>${titulo}</h1><p class="sub">${sub}</p></div><div class="xp"><b>${premio[0]}</b><span>${premio[1]}</span></div></div>
+// cabeçalho de etapa: selo com o número, título, recompensa e o passo a passo
+const etapa = (n, titulo, sub, premio, passos) => `<div class="mh"><div class="selo"><small>Etapa</small><b>0${n}</b></div><div><h1>${titulo}</h1><p class="sub">${sub}</p></div><div class="xp"><b>${premio[0]}</b><span>${premio[1]}</span></div></div>
   <div class="como"><b>Como fazer</b>${passos.map((p, i) => `<span><em>${i + 1}</em>${p}</span>`).join('')}</div>`;
 const placar = (n, rot = 'aprovados') => `<p class="plc">${rot}: <span></span> / ${n}</p>`;
 const FORMATOS = [['Carrossel', 'várias telas para arrastar'], ['Nativo', 'foto + texto do próprio Insta'], ['Tela única', 'um post de uma imagem só'], ['Reels', 'vídeo curto'], ['Stories', 'some em 24 h; bom para quiz e caixinha'], ['Forms', 'formulário do Google']];
-const TOTAL = PRECISO.length + FORTALEZA.length + REPESCAGEM.length + NOCAUTE.length + FASE2.length + MEMES.length + 5;
-const NIVEIS = [['Aquecendo', `0 a ${Math.round(TOTAL / 3)}`], ['No ritmo', `${Math.round(TOTAL / 3) + 1} a ${Math.round(TOTAL * 2 / 3)}`], ['Temporada aprovada', `${Math.round(TOTAL * 2 / 3) + 1} a ${TOTAL}`]];
 
 const css = `
 @page{size:A4;margin:0}
@@ -176,12 +174,12 @@ li:first-child{border-top:0}
 .bloco{margin-top:5mm}
 .plc{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;margin-top:2.5mm;font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${C.roseEsc}}
 .plc span{display:inline-block;width:14mm;border-bottom:1.2px solid ${C.rose}}
-/* cabeçalho de missão */
+/* cabeçalho de etapa */
 .mh{display:grid;grid-template-columns:23mm 1fr auto;gap:6mm;align-items:center;margin-top:6mm}
 .selo{width:23mm;height:23mm;border-radius:50%;background:${BG_ROSE};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 1.5mm #fff,0 0 0 1.9mm ${C.borda}}
 .selo small{font-size:7px;font-weight:600;letter-spacing:.26em;text-transform:uppercase}
 .selo b{font-family:'Gilda Display';font-weight:400;font-size:30px;line-height:1}
-.xp{border:1.2px dashed ${C.rose};border-radius:3.5mm;padding:2.5mm 4mm;text-align:center;transform:rotate(3deg);background:#fff}
+.xp{border:1.2px dashed ${C.rose};border-radius:3.5mm;padding:2.5mm 4mm;text-align:center;background:#fff}
 .xp b{display:block;font-family:'Gilda Display';font-weight:400;font-size:20px;color:${C.roseEsc};line-height:1.05}
 .xp span{font-size:7.5px;color:${C.mute};letter-spacing:.06em}
 .como{display:flex;align-items:center;gap:5mm;margin-top:4mm;padding:2.6mm 4.5mm;border-radius:99px;background:${C.blush};font-size:9px;color:${C.sec}}
@@ -251,7 +249,7 @@ li:first-child{border-top:0}
 .resp{margin-top:3mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}
 .resp p{border-bottom:1.2px solid ${C.rose};padding:8px 0 3px;font-size:9.5px;color:${C.mute}}
 .dens{font-size:9.2px}.dens li{padding:3.1px 0}.dens .box{padding:3mm 4.5mm 2.5mm}.dens h2{font-size:17px;margin-bottom:5px}
-/* placar final */
+/* resumo */
 .final{display:grid;grid-template-columns:1fr;gap:2.5mm;padding:4mm 5mm;border-radius:4.5mm;background:${BG_ROSE};color:#fff}
 .final h3{font-size:19px}
 .final table{width:100%;border-collapse:collapse;font-size:9.5px}
@@ -266,19 +264,19 @@ li:first-child{border-top:0}
 
 const p1 = `<section class="pag capa">${enfeite('left:-55mm;top:70mm;width:150mm;height:150mm')}${enfeite('right:-50mm;top:-40mm;width:110mm;height:110mm')}
   <div class="assin">${simbolo(46)}<b>Eduarda Caraciolo</b><small>Advogada · Direito Civil e ECA</small></div>
-  <div class="arco"><div class="ct"></div><div class="ft"></div><div class="adesivo"><b>4</b><span>missões</span></div></div>
+  <div class="arco"><div class="ct"></div><div class="ft"></div><div class="adesivo"><b>4</b><span>etapas</span></div></div>
   <p class="eb">Reunião de conteúdo · 09/12/2026</p>
-  <h1>Plano de <span class="r">jogo</span></h1>
-  <p class="sub">Tudo o que combinamos, em 4 missões com pontos, para a temporada até a repescagem de 28/02/2027.</p>
+  <h1>Plano de <span class="r">conteúdo</span></h1>
+  <p class="sub">Tudo o que combinamos na reunião, organizado em 4 etapas, até a repescagem de 28/02/2027.</p>
   <div class="chips">${MISSOES.map(([t], i) => `<div><em>0${i + 1}</em>${t}</div>`).join('')}</div>
   ${pe}</section>`;
 
 const p2 = `<section class="pag">${topo(2, 0)}
   ${enfeite('right:-45mm;top:-45mm;width:110mm;height:110mm')}
-  <h1 style="margin-top:7mm;font-size:36px">Como <span class="r">jogar</span></h1><p class="sub">Leva uns 15 minutos. Pode ser no celular, com caneta ou em voz alta comigo.</p>
-  <div class="regras"><div><em>1</em><b>Leia uma missão por vez</b><p>Cada missão tem o passo a passo no topo da página.</p></div><div><em>2</em><b>Marque e ganhe pontos</b><p>Cada ${caixa.replace('class="cx"', 'class="cx" style="display:inline-block;vertical-align:-1px"')} marcado vale 1 ponto. Riscou? Tudo bem, só anote o porquê.</p></div><div><em>3</em><b>Some o placar</b><p>No fim da missão 4 (página 6), some os pontos e veja o seu nível.</p></div></div>
-  <h2 style="margin-top:8mm">O mapa</h2>
-  <div class="mapa">${MISSOES.map(([t, p], i) => `<div><span class="bl">${i + 1}</span><b>${t}</b><span>página ${p}</span></div>`).join('')}<div class="fim"><span class="bl">★</span><b>Temporada no ar</b><span>repescagem 28/02</span></div></div>
+  <h1 style="margin-top:7mm;font-size:36px">Como <span class="r">usar</span></h1><p class="sub">Leva uns 15 minutos. Pode ser no celular, com caneta ou em voz alta comigo.</p>
+  <div class="regras"><div><em>1</em><b>Uma etapa por vez</b><p>Cada etapa tem o passo a passo no topo da página.</p></div><div><em>2</em><b>Marque o que aprova</b><p>Cada ${caixa.replace('class="cx"', 'class="cx" style="display:inline-block;vertical-align:-1px"')} marcado é um sim. Riscou? Tudo bem, só anote o porquê.</p></div><div><em>3</em><b>Confira o resumo</b><p>Na página 6, anote quantos itens aprovou em cada etapa.</p></div></div>
+  <h2 style="margin-top:8mm">O caminho</h2>
+  <div class="mapa">${MISSOES.map(([t, p], i) => `<div><span class="bl">${i + 1}</span><b>${t}</b><span>página ${p}</span></div>`).join('')}<div class="fim"><span class="bl">✓</span><b>Posts no ar</b><span>repescagem 28/02</span></div></div>
   <div class="bloco" style="margin-top:8mm"><div class="mini"><div><h3>A pauta de 09/12</h3><ol>${PAUTA.map(t => `<li>${t}</li>`).join('')}</ol></div><div><h3>As metas que combinamos</h3><ol>${COMBINADO.map(t => `<li>${t}</li>`).join('')}</ol></div></div></div>
   <div class="bloco" style="margin-top:8mm"><h2>Glossário dos formatos</h2><p class="sub" style="margin:-2px 0 3mm">Cada ideia vem com uma etiqueta rosa dizendo o formato sugerido. Ela pode mudar.</p>
     <div class="gloss box">${FORMATOS.map(([f, d]) => `<div><span class="fmt">${f}</span>${d}</div>`).join('')}</div></div>
@@ -286,16 +284,16 @@ const p2 = `<section class="pag">${topo(2, 0)}
 
 const p3 = `<section class="pag">${topo(3, 1)}
   ${enfeite('left:-40mm;bottom:-50mm;width:120mm;height:120mm')}
-  ${missao(1, 'Mande <span class="r">pra mim</span>', 'O que eu preciso de você para programar os posts com antecedência.', ['+1', 'ponto por envio'], ['Leia os 4 pedidos', 'Mande pelo WhatsApp quando lembrar', 'Marque aqui o que já mandou'])}
+  ${etapa(1, 'Mande <span class="r">pra mim</span>', 'O que eu preciso de você para programar os posts com antecedência.', [PRECISO.length, 'pedidos'], ['Leia os 4 pedidos', 'Mande pelo WhatsApp quando lembrar', 'Marque aqui o que já mandou'])}
   <ul class="box bloco">${PRECISO.map(([t, d]) => `<li>${caixa}<span class="it"><b style="font-weight:600">${t}</b><small>${d}</small><span class="linhas"><i></i></span></span></li>`).join('')}</ul>${placar(PRECISO.length, 'enviados')}
-  <div class="mh m2"><div class="selo"><small>Missão</small><b>02</b></div><div><h1>Grave em <span class="r">Fortaleza</span></h1><p class="sub">Os vídeos para gravar na viagem. Marque os que topa gravar.</p></div><div class="xp"><b>+1</b><span>ponto por vídeo</span></div></div>
+  <div class="mh m2"><div class="selo"><small>Etapa</small><b>02</b></div><div><h1>Grave em <span class="r">Fortaleza</span></h1><p class="sub">Os vídeos para gravar na viagem. Marque os que topa gravar.</p></div><div class="xp"><b>${FORTALEZA.length}</b><span>vídeos</span></div></div>
   <div class="como"><b>Como fazer</b><span><em>1</em>Marque os que topa</span><span><em>2</em>Risque os que não</span><span><em>3</em>Leve a lista na viagem</span></div>
   <ul class="box bloco">${FORTALEZA.map(item).join('')}</ul>${placar(FORTALEZA.length, 'topo gravar')}
   ${legenda}${pe}</section>`;
 
 const p4 = `<section class="pag dens">${topo(4, 3)}
   ${enfeite('right:-45mm;top:-45mm;width:110mm;height:110mm')}
-  ${missao(3, 'Aprove os <span class="r">posts</span>', 'As ideias da reunião e mais algumas sugestões, marcadas como <em class="nv">nova</em>. Parte 1 de 2.', ['+1', 'ponto por post'], ['Marque o que aprova', 'Risque o que não quer', 'Some no rodapé de cada lista'])}
+  ${etapa(3, 'Aprove os <span class="r">posts</span>', 'As ideias da reunião e mais algumas sugestões, marcadas como <em class="nv">nova</em>. Parte 1 de 2.', [NOCAUTE.length + REPESCAGEM.length, 'ideias nesta página'], ['Marque o que aprova', 'Risque o que não quer', 'Some no rodapé de cada lista'])}
   <div class="g2 bloco"><div><h2>Revisão Nocaute <small>post todo dia</small></h2><ul class="box">${NOCAUTE.map(item).join('')}</ul>${placar(NOCAUTE.length)}</div>
     <div><h2>Repescagem</h2><ul class="box">${REPESCAGEM.map(item).join('')}</ul>${placar(REPESCAGEM.length)}
     <h2 style="margin-top:4mm">Semana-tipo da Nocaute <small>para programar</small></h2><ul class="box">${SEMANA.map(([d, t, f]) => `<li><b style="font-family:'Gilda Display';font-weight:400;font-size:13px;width:30px;flex:none;color:${C.rose}">${d}</b><span class="it">${t}</span><span class="fmt">${f}</span></li>`).join('')}</ul></div></div>
@@ -303,26 +301,26 @@ const p4 = `<section class="pag dens">${topo(4, 3)}
 
 const p5 = `<section class="pag dens">${topo(5, 3)}
   ${enfeite('left:-40mm;bottom:-50mm;width:120mm;height:120mm')}
-  <div class="mh"><div class="selo"><small>Missão</small><b>03</b></div><div><h1>Aprove os <span class="r">posts</span></h1><p class="sub">Parte 2 de 2: a 2ª fase e os memes. Quase lá!</p></div><div class="xp"><b>+1</b><span>ponto por post</span></div></div>
+  <div class="mh"><div class="selo"><small>Etapa</small><b>03</b></div><div><h1>Aprove os <span class="r">posts</span></h1><p class="sub">Parte 2 de 2: a 2ª fase e os memes.</p></div><div class="xp"><b>${FASE2.length + MEMES.length}</b><span>ideias nesta página</span></div></div>
   <div class="g2 bloco"><div><h2>2ª fase</h2><ul class="box">${FASE2.map(item).join('')}</ul>${placar(FASE2.length)}</div>
     <div><h2>Memes e trends</h2><ul class="box">${MEMES.map(item).join('')}</ul>${placar(MEMES.length)}
-    <h2 style="margin-top:5mm">Tem uma ideia sua?</h2><div class="box"><p style="color:${C.mute};font-size:9px">Escreva aqui. Cada ideia nova vale +1 ponto bônus.</p><div class="linhas"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    <h2 style="margin-top:5mm">Tem uma ideia sua?</h2><div class="box"><p style="color:${C.mute};font-size:9px">Escreva aqui as suas ideias de post.</p><div class="linhas"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
   ${legenda}${pe}</section>`;
 
 const p6 = `<section class="pag dens">${topo(6, 4)}
   ${enfeite('left:-40mm;top:-40mm;width:100mm;height:100mm')}
-  ${missao(4, 'Escolha o <span class="r">visual</span>', 'Referências no Behance em rosa e rosé. Clique no nome para abrir. As bolinhas de cor dos três primeiros são uma ideia das cores; confira no link.', ['+5', 'pontos ao responder'], ['Abra as que chamarem atenção', 'Marque quantas quiser', 'Responda as 4 perguntas'])}
+  ${etapa(4, 'Escolha o <span class="r">visual</span>', 'Referências no Behance em rosa e rosé. Clique no nome para abrir. As bolinhas de cor dos três primeiros são uma ideia das cores; confira no link.', [REFS.length, 'referências'], ['Abra as que chamarem atenção', 'Marque quantas quiser', 'Responda as 4 perguntas'])}
   <div class="dest bloco">${REFS.slice(0, 3).map(([t, d, u, sw], i) => `<a class="card" href="${u}"><span class="n">0${i + 1}</span><b>${t}</b><span>${d}</span><div class="sw">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</div><span class="ab">Abrir no Behance</span><span style="display:flex;gap:6px;align-items:center;margin-top:4px">${caixa} gostei</span></a>`).join('')}</div>
   <div class="lst box" style="margin-top:4mm">${REFS.slice(3).map(([t, d, u], i) => `<a href="${u}">${caixa}<span class="num">${String(i + 4).padStart(2, '0')}</span><span><b>${t}</b> · ${d}</span><u>abrir</u></a>`).join('')}</div>
   <div class="fts box" style="margin-top:4mm">${FONTES.map(([f, n, d, sz]) => `<div><span class="nm">${caixa}${n}</span><span class="am" style="font-family:${f};font-size:${Math.round(sz * .6)}px">Herdeiros necessários</span><small>${d}</small></div>`).join('')}</div>
   <div class="g2" style="margin-top:4mm;grid-template-columns:1fr 78mm;align-items:start"><div class="resp" style="margin:0;grid-template-columns:1fr"><p>Gostei das referências nº</p><p>Fontes que mais combinam comigo</p><p>Cores: mais claras, mais vinho ou mais rosa?</p><p>O que não quero de jeito nenhum</p></div>
-  <div class="final"><h3>Placar final</h3><table>
-    <tr><td>Missão 1 · Mande pra mim</td><td><u></u> / ${PRECISO.length}</td></tr>
-    <tr><td>Missão 2 · Grave em Fortaleza</td><td><u></u> / ${FORTALEZA.length}</td></tr>
-    <tr><td>Missão 3 · Aprove os posts</td><td><u></u> / ${REPESCAGEM.length + NOCAUTE.length + FASE2.length + MEMES.length}</td></tr>
-    <tr><td>Missão 4 · Escolha o visual</td><td><u></u> / 5</td></tr>
-    <tr class="tot"><td>Total (+ bônus)</td><td><u></u> / ${TOTAL}</td></tr></table>
-    <div class="niv">${NIVEIS.map(([n, f]) => `<div><b>${n}</b>${f}</div>`).join('')}</div></div></div>
+  <div class="final"><h3>Resumo</h3><table>
+    <tr><td>01 · Mande pra mim</td><td><u></u> / ${PRECISO.length}</td></tr>
+    <tr><td>02 · Grave em Fortaleza</td><td><u></u> / ${FORTALEZA.length}</td></tr>
+    <tr><td>03 · Aprove os posts</td><td><u></u> / ${REPESCAGEM.length + NOCAUTE.length + FASE2.length + MEMES.length}</td></tr>
+    <tr><td>04 · Referências que gostei</td><td><u></u> / ${REFS.length}</td></tr>
+    </table>
+    <p style="font-size:9px;line-height:1.4">Depois de marcar, me devolva o PDF ou mande uma foto das páginas pelo WhatsApp.</p></div></div>
   ${pe}</section>`;
 
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
