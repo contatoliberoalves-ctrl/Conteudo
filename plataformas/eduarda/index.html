@@ -1,147 +1,350 @@
-<title>Plataforma Eduarda Caraciolo</title>
-<meta name="claude:search" content="Plataforma de uma advogada e professora de Direito Civil e ECA: página pública com uma trilha de estudo gamificada, desafio de certo ou errado com pontos e selos, e uma área interna com prazos, produção de conteúdo em quadro e calendário do mês. Visual rosé e marfim, títulos serifados, animações suaves. Parecido com um portal de curso com painel administrativo.">
+<title>Eduarda Caraciolo</title>
+<meta name="claude:search" content="Site da Eduarda Caraciolo, advogada e professora de Direito Civil para a 2ª fase da OAB: fundo branco, monograma em arco, foto dela, como é a prova prática, as peças que mais caíram em Civil, mitos e verdades, produtos (VDE Civil, VDE 1ª fase, Vade de Civil, marcadores), desafio de certo ou errado com pontos e uma área interna com prazos, produção de conteúdo e calendário.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Gilda+Display&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, elegante: escritório de advocacia boutique que também dá aula
-   IDEA a moldura em arco das capas da Eduarda vira a porta de entrada; a trilha é um caderno de estudo com selos
-   PICTURE na pública, o arco com a trilha de 6 matérias e o anel de progresso; na interna, o calendário do mês
-   COLOUR marfim #FBF7F4, rosé #C79496, cacau #3E3334, vinho #7A3B45 como acento; noite #1C1617
-   TYPE Gilda Display + Hanken Grotesk
-   LAYOUT laptop: título à esquerda, arco à direita; celular: título, arco, desafio */
-:root{color-scheme:light dark;--bg:light-dark(#FBF7F4,#1C1617);--card:light-dark(#FFFFFF,#262021);--blush:light-dark(#F3E6E6,#2E2526);--ink:light-dark(#3E3334,#F3E8E8);--soft:light-dark(#8C7F80,#B9A9AA);--rose:light-dark(#C79496,#D9A7A9);--rose2:light-dark(#D9B9BB,#5A4446);--wine:light-dark(#7A3B45,#E7B3B8);--line:light-dark(#EADCDC,#3A3031);--ok:light-dark(#4E7A5A,#8FC29C);--no:light-dark(#A2414B,#E58C95)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a professora que fala como gente, num site de escritório boutique
+   IDEA o arco das capas dela vira o símbolo (monograma E + c dentro do arco) e a moldura das fotos
+   COLOUR branco puro, tinta #2B2224, rosé #C79496, blush #F7EEEE, vinho #7A3B45
+   TYPE Gilda Display (títulos), Cormorant Garamond itálico (acentos), Hanken Grotesk (texto)
+   Fundo branco por pedido do usuário: página só no tema claro. */
+:root{color-scheme:light;--bg:#FFFFFF;--paper:#FCF8F7;--blush:#F7EEEE;--blush2:#EFDCDC;--ink:#2B2224;--soft:#7D7072;--rose:#C79496;--rose2:#DDBDBF;--wine:#7A3B45;--wine2:#5E2B34;--line:#EEE4E4;--ok:#3F7A55;--no:#A2414B;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Gilda Display',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Gilda Display',Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.04;margin:0}
+em.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--rose);letter-spacing:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1200px;margin:0 auto}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px}
-body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.mono{width:40px;height:46px;border-radius:20px 20px 4px 4px;border:1.5px solid var(--rose);display:grid;place-items:center;font-family:'Gilda Display',serif;font-size:19px;color:var(--wine)}
-.brand b{font-family:'Gilda Display',serif;font-weight:400;font-size:20px;display:block;line-height:1.1}
-.brand small{color:var(--soft);font-size:13px}
-.seg{position:relative;display:flex;background:var(--blush);border-radius:999px;padding:4px}
-.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--soft);transition:color .3s}
-.seg button[aria-selected=true]{color:var(--ink)}
-.seg i{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--card);box-shadow:0 2px 10px rgba(62,51,52,.12);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
-.view{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes entra{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* pública */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.kick{color:var(--wine);font-weight:600;font-size:15px;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,5.4vw,68px)}
-.hero p.lead{font-size:18px;color:var(--soft);max-width:34em;margin:20px 0 26px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;font-weight:600;background:var(--ink);color:var(--bg);text-decoration:none;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(62,51,52,.18)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rose2)}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
-.stats div{font-size:14px;color:var(--soft)}
-.stats b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:34px;color:var(--ink);line-height:1.1}
-.arch{position:relative;aspect-ratio:5/6;max-height:600px;width:100%;border-radius:999px 999px 18px 18px;background:linear-gradient(170deg,var(--blush),color-mix(in srgb,var(--rose) 35%,var(--blush)));overflow:hidden}
-.arch::after{content:"";position:absolute;inset:14px;border-radius:999px 999px 10px 10px;border:1px solid color-mix(in srgb,var(--rose) 70%,transparent);pointer-events:none}
-.arch svg{position:absolute;inset:0;width:100%;height:100%}
-.ring{position:absolute;left:50%;top:15%;transform:translateX(-50%);text-align:center}
-.ring b{font-family:'Gilda Display',serif;font-weight:400;font-size:46px;display:block;line-height:1}
-.ring span{font-size:14px;color:var(--soft)}
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sec-h h2{font-size:clamp(30px,3.4vw,42px)}
-.sec-h p{margin:6px 0 0;color:var(--soft);max-width:36em}
-.desafio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
-.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);min-height:330px;display:flex;flex-direction:column;overflow:hidden}
-.qcard .tema{font-weight:600;font-size:14px;color:var(--wine)}
-.qcard .num{position:absolute;right:28px;top:20px;z-index:0;font-family:'Gilda Display',serif;font-size:70px;color:var(--blush);line-height:1}
-.qcard h3{position:relative;z-index:1;font-size:clamp(24px,2.6vw,32px);margin:14px 0 24px;max-width:22em}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
-.acts button{flex:1;min-width:130px;border-radius:16px;padding:16px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;transition:transform .2s,border-color .2s,background .3s}
-.acts button:hover{transform:translateY(-2px);border-color:var(--rose)}
-.acts button.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-color:var(--ok);color:var(--ok)}
-.acts button.no{background:color-mix(in srgb,var(--no) 12%,var(--card));border-color:var(--no);color:var(--no)}
-.coment{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--blush);font-size:15px;animation:entra .45s ease}
+a{color:inherit}
+.pad{padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sec{padding-block:clamp(64px,9vw,128px)}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.h2{font-size:clamp(36px,4.6vw,64px);margin-top:18px}
+.sub{color:var(--soft);font-size:18px;max-width:36em;margin:18px 0 0}
+
+/* topo */
+.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:42px;flex:none}
+.brand b{font-family:'Gilda Display',serif;font-weight:400;font-size:21px;line-height:1;display:block}
+.brand small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:5px}
+.nav{display:flex;gap:28px;align-items:center;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft);transition:color .2s;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a:not(.btn):hover{color:var(--ink)}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 28px;font-weight:600;font-size:15px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(43,34,36,.45)}
+.btn.wine{background:var(--wine)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rose2)}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--wine)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn .seta{transition:transform .3s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,100px)}
+.hero h1{font-size:clamp(44px,6.3vw,92px);margin:26px 0 0}
+.hero h1 .ln>span{white-space:nowrap}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:sobe 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes sobe{to{transform:none}}
+.hero .lead{font-size:19px;color:var(--soft);max-width:31em;margin:28px 0 34px}
+.hero .lead b{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fade{opacity:0;animation:aparece 1s var(--ease) forwards}
+@keyframes aparece{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.palco{position:relative;justify-self:center;width:min(100%,500px)}
+.arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:radial-gradient(120% 80% at 50% 10%,#fff 0%,var(--blush) 45%,var(--blush2) 100%);overflow:hidden;clip-path:inset(100% 0 0 0 round 999px 999px 0 0);animation:abre 1.4s .2s var(--ease) forwards}
+@keyframes abre{to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
+.arco .marca{position:absolute;left:50%;top:7%;width:78%;transform:translateX(-50%);opacity:.5}
+.arco img{position:absolute;left:50%;bottom:0;width:104%;transform:translate(-50%,0);will-change:transform}
+.arco .sem{position:absolute;inset:auto 0 32% 0;text-align:center;color:var(--rose);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px}
+.contorno{position:absolute;inset:-14px -14px 0;border:1px solid var(--rose2);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.chao{height:1px;background:var(--ink);margin-top:0}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px -22px rgba(94,43,52,.35),0 0 0 1px var(--line);font-size:14px;line-height:1.35;animation:flut 6s ease-in-out infinite}
+.chip b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:26px;color:var(--wine);line-height:1.05}
+.chip.c1{left:-11%;top:30%}
+.chip.c2{right:-9%;bottom:16%;animation-delay:-3s}
+.chip.fade{animation:aparece 1s var(--ease) forwards,flut 6s ease-in-out 1s infinite}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* faixa */
+.faixa{border-block:1px solid var(--line);overflow:hidden;padding-block:20px;background:var(--bg)}
+.faixa .rolo{display:flex;gap:48px;width:max-content;animation:rola 42s linear infinite}
+.faixa span{font-family:'Gilda Display',serif;font-size:clamp(24px,2.6vw,34px);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.faixa span::after{content:"✦";font-size:14px;color:var(--rose)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.nums div{padding:28px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:clamp(48px,5.4vw,80px);line-height:1;letter-spacing:-.02em}
+.nums b sup{font-size:.4em;color:var(--rose);vertical-align:top;margin-left:4px}
+.nums span{display:block;color:var(--soft);font-size:15px;margin-top:12px;max-width:16em}
+
+/* a prova */
+.prova{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.folha{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.folha h3{font-size:24px;margin-bottom:6px}
+.folha p{margin:0;color:var(--soft);font-size:15px}
+.pts{display:grid;grid-template-columns:2fr repeat(4,minmax(0,.5fr));gap:6px;margin:26px 0 12px;height:120px}
+.pts i{border-radius:14px;background:var(--blush2);position:relative;transform-origin:bottom;transform:scaleY(.04);transition:transform 1.1s var(--ease)}
+.pts i:first-child{background:var(--wine)}
+.pts i:nth-child(n+2){background:var(--rose)}
+.vis .pts i{transform:none}
+.pts i:nth-child(2){transition-delay:.12s}.pts i:nth-child(3){transition-delay:.2s}.pts i:nth-child(4){transition-delay:.28s}.pts i:nth-child(5){transition-delay:.36s}
+.ptsl{display:grid;grid-template-columns:2fr 2fr;gap:6px;font-size:14px}
+.ptsl b{font-family:'Gilda Display',serif;font-weight:400;font-size:22px;display:block}
+.regras{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.regras li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.regras li:last-child{border-bottom:1px solid var(--line)}
+.regras .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--rose);line-height:1}
+.regras b{display:block;font-weight:600;margin-bottom:2px}
+.regras span{color:var(--soft);font-size:16px}
+
+/* dados */
+.dados{background:var(--paper);border-block:1px solid var(--line)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);margin-top:48px;align-items:start}
+.barras{display:grid;gap:22px}
+.barra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:end}
+.barra .nome{font-weight:600}
+.barra .q{font-family:'Gilda Display',serif;font-size:34px;line-height:1;text-align:right}
+.barra .q small{font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:var(--soft);margin-left:4px}
+.barra .t{grid-column:1/-1;height:14px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.barra .t i{display:block;height:100%;width:0;border-radius:9px;background:var(--rose);transition:width 1.3s var(--ease)}
+.barra.top1 .t i{background:linear-gradient(90deg,var(--rose),var(--wine))}
+.barra.outras .t i{background:var(--blush2)}
+.barra.outras .nome,.barra.outras .q{color:var(--soft)}
+.fonte{font-size:13px;color:var(--soft);margin-top:22px}
+.donut{position:relative;width:min(100%,280px);aspect-ratio:1;margin:0 auto}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16}
+.donut .arc{stroke:var(--wine);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.6s var(--ease) .2s}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font-family:'Gilda Display',serif;font-weight:400;font-size:64px;line-height:1}
+.donut .mid span{font-size:14px;color:var(--soft);max-width:12em}
+.ultimas{margin-top:34px}
+.ultimas h4{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.ultimas li{list-style:none;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.ultimas ol{padding:0;margin:0}
+.ultimas li b{font-family:'Gilda Display',serif;font-weight:400;font-size:20px;color:var(--rose);min-width:46px}
+
+/* por que civil */
+.porque{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.fotoarco{position:sticky;top:110px;border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:3/4;background:var(--blush)}
+.fotoarco img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.fotoarco::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 16px 16px;border:1px solid rgba(255,255,255,.6);pointer-events:none}
+.motivos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:40px}
+.mot{padding:28px 0;border-top:1px solid var(--line)}
+.mot .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--rose)}
+.mot h3{font-size:26px;margin:6px 0 10px}
+.mot p{margin:0;color:var(--soft);font-size:16px}
+.mot p b{color:var(--ink);font-weight:600}
+
+/* mitos */
+.mitos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.mito{perspective:1200px;min-height:340px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.mito .in{position:relative;width:100%;height:100%;min-height:340px;transition:transform .9s var(--ease);transform-style:preserve-3d}
+.mito.v .in{transform:rotateY(180deg)}
+.mito .f,.mito .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;padding:24px;display:flex;flex-direction:column}
+.mito .f{background:#fff;border:1px solid var(--line)}
+.mito .b{background:var(--wine);color:#fff;transform:rotateY(180deg)}
+.mito small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+.mito .b small{color:var(--rose2)}
+.mito h3{font-size:24px;margin:14px 0 0}
+.mito .f h3::before{content:"“";color:var(--rose)}
+.mito .f h3::after{content:"”";color:var(--rose)}
+.mito p{margin:12px 0 0;font-size:15px;line-height:1.5;opacity:.92}
+.mito .vira{margin-top:auto;font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.mito .vira i{width:30px;height:30px;border-radius:50%;border:1px solid var(--rose2);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease)}
+.mito:hover .vira i{transform:rotate(180deg)}
+.mito:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:26px}
+
+/* produtos */
+.prods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:48px}
+.prod{position:relative;border-radius:30px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.prod:hover{transform:translateY(-6px);box-shadow:0 40px 60px -40px rgba(94,43,52,.4)}
+.prod.dest{grid-column:span 7;grid-row:span 3;background:var(--wine);color:#fff;border:0}
+.prod.p2,.prod.p3,.prod.p4{grid-column:span 5;padding-right:150px}
+.prod.p2 h3,.prod.p3 h3,.prod.p4 h3{font-size:clamp(26px,2.4vw,34px);margin:8px 0 6px}
+.prod.p2 .vai,.prod.p3 .vai,.prod.p4 .vai{padding-top:14px}
+.prod .tipo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--wine)}
+.prod.dest .tipo{color:var(--rose2)}
+.prod h3{font-size:clamp(30px,3vw,42px);margin:12px 0 10px}
+.prod.dest h3{font-size:clamp(40px,4.6vw,64px)}
+.prod p{margin:0;color:var(--soft);font-size:16px;max-width:30em}
+.prod.dest p{color:#F1DEDF}
+.prod ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:0}
+.prod li{padding:12px 0;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:12px;font-size:16px}
+.prod li::before{content:"✦";color:var(--rose2);font-size:12px;margin-top:5px}
+.prod .vai{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prod.dest .btn{background:#fff;color:var(--wine)}
+.prod .data{font-size:14px;color:var(--rose2)}
+.prod .data b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:26px;color:#fff}
+.prod .ilu{position:absolute;right:-6px;bottom:-8px;width:150px;height:132px;pointer-events:none;opacity:.95;transition:transform .6s var(--ease)}
+.prod:hover .ilu{transform:translate(-6px,-6px) rotate(-3deg)}
+.prod.p2 p,.prod.p3 p,.prod.p4 p{max-width:20em}
+.prod .vai .lk{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center;color:var(--wine)}
+.prod .vai .lk .seta{transition:transform .3s var(--ease)}
+.prod:hover .vai .lk .seta{transform:translateX(5px)}
+.aviso{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* desafio */
+.desafio{background:var(--blush);border-radius:40px;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;overflow:hidden}
+.desafio .marca{position:absolute;right:-40px;bottom:-60px;width:300px;opacity:.18}
+.placar{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.placar div{font-size:14px;color:var(--soft)}
+.placar b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:44px;color:var(--ink);line-height:1.05}
+.selos{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.selo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px 7px 8px;border-radius:999px;background:#fff;color:var(--soft);transition:all .4s}
+.selo i{width:20px;height:20px;border-radius:50%;border:1px dashed var(--rose);display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+.selo.on{color:var(--wine)}
+.selo.on i{background:var(--wine);border:0}
+.qcard{position:relative;z-index:1;background:#fff;border-radius:30px;padding:clamp(24px,3vw,40px);box-shadow:0 40px 70px -50px rgba(94,43,52,.55);min-height:360px;display:flex;flex-direction:column}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qtop .tema{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--wine)}
+.pontos{display:flex;gap:5px}
+.pontos i{width:8px;height:8px;border-radius:50%;background:var(--blush2)}
+.pontos i.f{background:var(--rose)}
+.pontos i.a{background:var(--wine);transform:scale(1.3)}
+.qcard h3{font-size:clamp(24px,2.5vw,32px);margin:22px 0 26px}
+.acts{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.acts button{flex:1;min-width:120px;border-radius:16px;padding:16px;border:1px solid var(--line);background:#fff;font-weight:600;transition:transform .2s,border-color .2s,background .3s}
+.acts button:not(:disabled):hover{transform:translateY(-2px);border-color:var(--wine)}
+.acts button.ok{background:#EEF5F0;border-color:var(--ok);color:var(--ok)}
+.acts button.no{background:#F9ECED;border-color:var(--no);color:var(--no)}
+.acts button.sb{flex:0 0 auto;min-width:0;width:54px;padding:16px 0}
+.coment{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--paper);font-size:15px;animation:aparece .5s var(--ease)}
 .coment b{color:var(--wine)}
-.side{display:flex;flex-direction:column;gap:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
-.panel h4{margin:0 0 12px;font-size:15px;font-weight:600}
-.xp{display:flex;justify-content:space-between;align-items:baseline}
-.xp b{font-family:'Gilda Display',serif;font-weight:400;font-size:40px}
-.bar{height:8px;border-radius:9px;background:var(--blush);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--wine));border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.selos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.selo{text-align:center;font-size:13px;color:var(--soft);transition:opacity .4s}
-.selo svg{width:58px;height:58px;display:block;margin:0 auto 6px}
-.selo.off{opacity:.38}
-.trilha{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.est{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .3s,border-color .3s}
-.est:hover{transform:translateY(-3px);border-color:var(--rose)}
-.est .n{font-family:'Gilda Display',serif;font-size:26px;color:var(--rose)}
-.est b{font-weight:600;line-height:1.25}
-.est small{color:var(--soft);font-size:13px}
-.est .bar{margin-top:auto}
-.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* depoimento + sobre */
+.depo{text-align:center;max-width:900px;margin:0 auto}
+.depo blockquote{margin:28px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(28px,3.4vw,44px);line-height:1.22}
+.depo blockquote b{font-weight:500;color:var(--wine)}
+.depo cite{display:block;margin-top:24px;font-style:normal;font-size:14px;color:var(--soft)}
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sobre .fotoarco{position:relative;top:0}
+.recarco{position:relative;aspect-ratio:4/5;max-width:480px;border-radius:999px 999px 24px 24px;background:radial-gradient(120% 80% at 50% 10%,#fff 0%,var(--blush) 45%,var(--blush2) 100%);overflow:hidden}
+.recarco img{position:absolute;left:50%;bottom:0;width:112%;transform:translateX(-56%)}
+.recarco .marca{position:absolute;left:50%;top:8%;width:70%;transform:translateX(-50%);opacity:.45}
+.sobre p{color:var(--soft);font-size:18px}
+.sobre p b{color:var(--ink);font-weight:600}
+.assin{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;color:var(--wine);margin-top:10px}
+
+/* rodapé */
+.rodape{border-top:1px solid var(--line);padding-block:56px 40px}
+.rodape .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center}
+.rodape svg{width:64px;height:80px}
+.rodape b{font-family:'Gilda Display',serif;font-weight:400;font-size:28px;display:block}
+.rodape small{color:var(--soft)}
+.rodape .lks{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
+.rodape .lks a{color:var(--soft);text-decoration:none}
+.rodape .lks a:hover{color:var(--wine)}
+
+/* revelar ao rolar */
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-r].vis{opacity:1;transform:none}
+
 /* interna */
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.interna{padding-block:48px 80px;animation:aparece .6s var(--ease)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font-size:clamp(34px,3.6vw,48px)}
+.sec-h p{margin:6px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:26px;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:12px 16px;font-weight:600;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .3s}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--wine)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+.panel h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--wine)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
 .kpi span{font-size:14px;color:var(--soft)}
-.kpi b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:40px;line-height:1.15}
+.kpi b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:46px;line-height:1.1}
 .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.dt{text-align:center;border-radius:14px;background:var(--blush);padding:6px 4px;line-height:1.1}
+.dt{text-align:center;border-radius:16px;background:var(--blush);padding:6px 4px;line-height:1.1}
 .dt b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:26px}
-.dt small{font-size:12px;color:var(--soft);text-transform:lowercase}
+.dt small{font-size:12px;color:var(--soft)}
 .row .t{font-weight:600}
 .row .m{font-size:14px;color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--wine);white-space:nowrap}
-.tag.urg{background:color-mix(in srgb,var(--no) 16%,var(--card));color:var(--no)}
-.icon{border:1px solid var(--line);background:var(--bg);border-radius:12px;width:38px;height:38px;display:grid;place-items:center;transition:background .2s}
+.tag.urg{background:#F9ECED;color:var(--no)}
+.icon{border:1px solid var(--line);background:#fff;border-radius:12px;width:38px;height:38px;display:grid;place-items:center;transition:background .2s}
 .icon:hover{background:var(--blush)}
 .done .t{text-decoration:line-through;color:var(--soft)}
 form.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-bottom:16px}
-form.add input,form.add select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-size:16px;width:100%}
+form.add input,form.add select{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;width:100%}
+form.add input:focus,form.add select:focus{outline:2px solid var(--rose2);border-color:var(--rose)}
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow-x:auto}
-.colu{background:var(--blush);border-radius:20px;padding:12px;min-height:220px}
+.colu{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:12px;min-height:240px}
 .colu h4{margin:4px 6px 12px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
 .colu h4 span{color:var(--soft)}
-.kc{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 0 var(--line);animation:entra .4s ease}
+.kc{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 0 var(--line),0 8px 18px -14px rgba(94,43,52,.4);animation:aparece .4s ease}
 .kc b{display:block;font-weight:600;font-size:15px;line-height:1.3}
 .kc small{color:var(--soft);font-size:13px}
 .kc .mv{display:flex;gap:6px;margin-top:10px}
-.kc .mv button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px;font-size:13px}
+.kc .mv button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px;font-size:13px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .h{font-size:13px;color:var(--soft);text-align:center;padding:4px}
-.dia{min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dia{min-height:100px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .dia.fora{opacity:.35}
 .dia.hoje{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
 .dia>b{font-weight:600;font-size:14px}
-.ev{border-radius:8px;padding:2px 6px;background:var(--blush);color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px}
-.ev.c{background:color-mix(in srgb,var(--rose) 30%,var(--card));color:var(--ink)}
+.ev{border-radius:8px;padding:2px 6px;background:var(--wine);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px}
+.ev.c{background:var(--blush2);color:var(--ink)}
 .calnav{display:flex;align-items:center;gap:10px}
 .vazio{text-align:center;padding:40px 20px;color:var(--soft)}
 .vazio h3{color:var(--ink);font-size:26px;margin-bottom:8px}
-.lock{max-width:560px;margin:40px auto;text-align:center}
-.lock .mono{margin:0 auto 18px;width:64px;height:76px;font-size:30px;border-radius:32px 32px 6px 6px}
+.lock{max-width:560px;margin:60px auto;text-align:center}
+.lock svg{width:72px;height:90px;margin-bottom:18px}
 .status{font-size:13px;color:var(--soft)}
-@media(max-width:900px){.hero,.desafio,.cols2{grid-template-columns:minmax(0,1fr)}.trilha{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(5,minmax(200px,1fr))}.arch{max-height:520px;aspect-ratio:5/6}}
-@media(max-width:600px){.qcard .num{font-size:48px;right:20px;top:16px}.qcard h3{margin-top:30px}.trilha{grid-template-columns:repeat(2,minmax(0,1fr))}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add input:first-child{grid-column:1/-1}.dia{min-height:62px;padding:5px}.ev{font-size:0;height:6px;padding:0}.cal .h{font-size:12px}.seg button{padding:8px 12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:1060px){.mitos{grid-template-columns:repeat(3,minmax(0,1fr))}.nav a.lnk{display:none}}
+@media(max-width:900px){
+  .hero,.prova,.dgrid,.porque,.sobre,.desafio,.cols2{grid-template-columns:minmax(0,1fr)}
+  .palco{width:min(88%,440px)}
+  .prod.p2,.prod.p3,.prod.p4{padding-right:clamp(24px,3vw,36px);padding-bottom:110px}
+  .chip.c1{left:-6%}.chip.c2{right:-6%}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums div:nth-child(2){border-right:0}
+  .fotoarco{position:relative;top:0;max-width:420px}
+  .prod.dest,.prod.p2,.prod.p3,.prod.p4{grid-column:1/-1;grid-row:auto}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board{grid-template-columns:repeat(5,minmax(210px,1fr))}
+  .rodape .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .top .wrap{height:64px}
+  .brand small{display:none}
+  .mitos{grid-template-columns:minmax(0,1fr)}
+  .mito,.mito .in{min-height:250px}
+  .motivos{grid-template-columns:minmax(0,1fr)}
+  .nums div{margin-right:14px;padding-right:14px}
+  .chip{padding:10px 14px;font-size:12px}.chip b{font-size:20px}
+  form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add input:first-child{grid-column:1/-1}
+  .dia{min-height:62px;padding:5px}.ev{font-size:0;height:6px;padding:0}
+  .prod .ilu{width:120px;height:106px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ln>span{transform:none}.fade,[data-r]{opacity:1;transform:none}.arco{clip-path:none}}
 </style>
 
-<header class="top band" style="padding-block:12px">
+<header class="top pad" id="topo">
   <div class="wrap">
-    <div class="brand"><div class="mono">EC</div><div><b>Eduarda Caraciolo</b><small>Advogada · Direito Civil e ECA</small></div></div>
-    <div class="seg" role="tablist"><i id="pill"></i><button id="t-publico" role="tab" data-v="publico">Página pública</button><button id="t-painel" role="tab" data-v="painel">Área interna</button></div>
+    <a class="brand" href="#inicio" id="marca"></a>
+    <nav class="nav" id="nav"></nav>
   </div>
 </header>
-
 <main id="app"></main>
 
 <script>
@@ -156,95 +359,244 @@ const MESL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ago
 const diasAte = s => Math.round((parse(s) - parse(hojeISO())) / 864e5);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
-// ---------- conteúdo público ----------
-const TRILHA = [
-  ['Parte Geral', 'Pessoas, capacidade, bens e negócio jurídico'],
-  ['Obrigações', 'Modalidades, adimplemento e inadimplemento'],
-  ['Contratos', 'Teoria geral e contratos em espécie'],
-  ['Coisas', 'Posse, propriedade e usucapião'],
-  ['Família', 'Casamento, união estável, alimentos e guarda'],
-  ['Sucessões e ECA', 'Herança, testamento e proteção integral'],
+// ---------- configuração: fotos e links dos produtos ----------
+const FOTOS = { hero: '/_blob/4d23f42ebd4dfd1b285b3b4fd14179d2', sobre: '/_blob/9f463beb882f85d6fb7e39965c55d4aa', motivos: '/_blob/63f25705983786f73057220c73e0e8e2' };
+const INSTA = 'https://www.instagram.com/eduardacaraciolo/';
+const PRODUTOS = {
+  vdeCivil: { link: '' },
+  vde1fase: { link: '' },
+  vade: { link: '' },
+  marcadores: { link: '' },
+};
+const linkDe = p => (PRODUTOS[p].link || '').startsWith('https://') ? PRODUTOS[p].link : INSTA;
+
+// ---------- símbolo: monograma E + c dentro do arco ----------
+const simbolo = (cor = 'var(--wine)', acento = 'var(--rose)') => `<svg viewBox="0 0 64 80" aria-hidden="true">
+  <path d="M5 79V33a27 27 0 0 1 54 0v46" fill="none" stroke="${cor}" stroke-width="1.6"/>
+  <path d="M10 79V34a22 22 0 0 1 44 0v45" fill="none" stroke="${acento}" stroke-width=".8" opacity=".8"/>
+  <path d="M32 13.5l1.3 3.4 3.4 1.3-3.4 1.3-1.3 3.4-1.3-3.4-3.4-1.3 3.4-1.3z" fill="${acento}"/>
+  <text x="15" y="64" font-family="Gilda Display, Georgia, serif" font-size="34" fill="${cor}">E</text>
+  <text x="31" y="66" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="40" fill="${acento}">c</text>
+  <path d="M14 79h36" stroke="${cor}" stroke-width="1.6"/>
+</svg>`;
+
+// ---------- conteúdo público (dados dos posts da Eduarda) ----------
+const PECAS = [['Apelação', 8], ['Embargos de terceiro', 5], ['Agravo de instrumento', 4], ['Contestação', 4], ['Todas as outras peças', 24]];
+const ULTIMAS = [['39º', 'Contrarrazões de apelação'], ['40º', 'Divórcio consensual'], ['41º', 'Reintegração de posse'], ['45º', 'Interdição / curatela'], ['46º', 'Embargos de terceiro']];
+const MOTIVOS = [
+  ['Você já estudou Civil a faculdade inteira', 'Parte geral, obrigações, contratos, família e sucessões: você chega na 2ª fase com <b>anos de base</b>.'],
+  ['As peças se repetem', 'Do 2º ao 46º exame, a <b>apelação caiu 8 vezes</b>; os embargos de terceiro, 5; agravo de instrumento e contestação, 4 cada.'],
+  ['Os casos são do dia a dia', 'Contrato, aluguel, família, herança, indenização: você entende o problema <b>na primeira leitura</b>.'],
+  ['Serve pra advocacia toda', 'O que você treina para a prova é <b>o que chega no escritório</b> depois da carteira.'],
+  ['O Vade Mecum vira seu mapa', 'Código Civil e CPC organizados por tema: na prova você <b>consulta</b> em vez de depender só da memória.'],
+  ['A lógica das peças se repete', 'Sentença pede <b>apelação</b>; decisão interlocutória, <b>agravo de instrumento</b>; terceiro com bem constrito vai de <b>embargos de terceiro</b>.'],
+];
+const MITOS = [
+  ['Civil tem matéria demais', 'Você estuda tudo do edital, com o peso certo', 'Apelação, embargos de terceiro, agravo de instrumento e contestação somam 21 das 45 peças cobradas do 2º ao 46º exame. Essas ganham mais treino.'],
+  ['Processo Civil assusta', 'O CPC vira seu aliado', 'Endereçamento, cabimento e pedidos seguem uma estrutura que se repete de prova em prova. Com treino, vira automático.'],
+  ['Só passa quem já advoga', 'Método ganha de experiência', 'O que mais faz diferença é reconhecer o cabimento da peça antes de decorar esqueleto. Isso se aprende treinando.'],
+  ['Vou ter que decorar todos os prazos', 'O prazo está no Vade Mecum', 'Na prova você consulta a legislação. O que precisa é saber onde procurar, e isso se treina com o seu Vade.'],
+  ['Civil só cobra peça difícil', 'A campeã é a apelação', 'A peça que mais caiu foi a apelação: 8 vezes do 2º ao 46º exame. É o recurso contra sentença que você conhece desde a faculdade.'],
 ];
 const QS = [
-  { e: 3, tema: 'Sucessões', p: 'São herdeiros necessários os descendentes, os ascendentes e o cônjuge.', r: true, c: 'Certo. É o rol do art. 1.845 do Código Civil.' },
-  { e: 5, tema: 'Sucessões', p: 'A legítima dos herdeiros necessários corresponde a um terço da herança.', r: false, c: 'Errado. Pertence aos herdeiros necessários a metade dos bens da herança (art. 1.846 do CC).' },
-  { e: 0, tema: 'Parte Geral', p: 'Quem tem 17 anos é absolutamente incapaz de exercer pessoalmente os atos da vida civil.', r: false, c: 'Errado. Absolutamente incapazes são os menores de 16 (art. 3º); entre 16 e 18 a incapacidade é relativa (art. 4º, I).' },
-  { e: 1, tema: 'Prescrição', p: 'Quando a lei não fixar prazo menor, a prescrição ocorre em dez anos.', r: true, c: 'Certo. É o prazo geral do art. 205 do Código Civil.' },
-  { e: 3, tema: 'Coisas', p: 'Na usucapião extraordinária, quinze anos de posse bastam, sem exigir justo título nem boa-fé.', r: true, c: 'Certo. Art. 1.238 do CC; o prazo cai para dez anos se houver moradia habitual ou obras produtivas.' },
-  { e: 2, tema: 'Contratos', p: 'É anulável a venda de ascendente a descendente sem o consentimento expresso dos outros descendentes e do cônjuge do alienante.', r: true, c: 'Certo. Art. 496 do Código Civil; o consentimento do cônjuge é dispensado no regime da separação obrigatória.' },
-  { e: 4, tema: 'Família', p: 'Na união estável sem contrato escrito, vale o regime da separação total de bens.', r: false, c: 'Errado. Sem contrato escrito, aplica-se no que couber o regime da comunhão parcial (art. 1.725 do CC).' },
-  { e: 5, tema: 'ECA', p: 'Para o ECA, criança é a pessoa até doze anos de idade incompletos.', r: true, c: 'Certo. Art. 2º do ECA; adolescente é quem tem entre doze e dezoito anos.' },
+  { tema: 'Sucessões', p: 'São herdeiros necessários os descendentes, os ascendentes e o cônjuge.', r: true, c: 'É o rol do art. 1.845 do Código Civil.' },
+  { tema: 'Sucessões', p: 'A legítima dos herdeiros necessários corresponde a um terço da herança.', r: false, c: 'Pertence aos herdeiros necessários a metade dos bens da herança (art. 1.846 do CC).' },
+  { tema: 'Parte Geral', p: 'Quem tem 17 anos é absolutamente incapaz de exercer pessoalmente os atos da vida civil.', r: false, c: 'Absolutamente incapazes são os menores de 16 (art. 3º); entre 16 e 18 a incapacidade é relativa (art. 4º, I).' },
+  { tema: 'Prescrição', p: 'Quando a lei não fixar prazo menor, a prescrição ocorre em dez anos.', r: true, c: 'É o prazo geral do art. 205 do Código Civil.' },
+  { tema: 'Coisas', p: 'Na usucapião extraordinária, quinze anos de posse bastam, sem exigir justo título nem boa-fé.', r: true, c: 'Art. 1.238 do CC; o prazo cai para dez anos se houver moradia habitual ou obras produtivas.' },
+  { tema: 'Contratos', p: 'É anulável a venda de ascendente a descendente sem o consentimento expresso dos outros descendentes e do cônjuge do alienante.', r: true, c: 'Art. 496 do Código Civil; o consentimento do cônjuge é dispensado no regime da separação obrigatória.' },
+  { tema: 'Família', p: 'Na união estável sem contrato escrito, vale o regime da separação total de bens.', r: false, c: 'Sem contrato escrito, aplica-se no que couber o regime da comunhão parcial (art. 1.725 do CC).' },
+  { tema: 'ECA', p: 'Para o ECA, criança é a pessoa até doze anos de idade incompletos.', r: true, c: 'Art. 2º do ECA; adolescente é quem tem entre doze e dezoito anos.' },
 ];
-const SELOS = [['Primeira resposta', 1], ['Três acertos', 3], ['Trilha completa', 6]];
+const SELOS = [['Primeira resposta', (n, a) => n >= 1], ['Três acertos', (n, a) => a >= 3], ['Desafio completo', (n, a) => n >= QS.length]];
 let jogo = store.get('ec-jogo', { resp: {}, atual: 0 });
 
-function seloSVG(on) { return `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="${on ? 'var(--blush)' : 'none'}" stroke="var(--rose)" stroke-width="1.5"/><circle cx="30" cy="30" r="21" fill="none" stroke="var(--rose)" stroke-width=".8" stroke-dasharray="2 3"/><path d="M30 17l3.6 8.2 8.9.8-6.7 5.9 2 8.7L30 36l-7.8 4.6 2-8.7-6.7-5.9 8.9-.8z" fill="${on ? 'var(--wine)' : 'var(--rose2)'}"/></svg>`; }
+// ilustrações dos produtos (desenhadas em SVG, sem fotos de produto)
+const ILU = {
+  vade: `<svg viewBox="0 0 170 150"><g transform="rotate(-8 85 75)"><rect x="40" y="20" width="96" height="124" rx="8" fill="#7A3B45"/><rect x="40" y="20" width="14" height="124" rx="6" fill="#5E2B34"/><rect x="62" y="44" width="58" height="2" fill="#DDBDBF"/><text x="91" y="76" text-anchor="middle" font-family="Gilda Display,serif" font-size="17" fill="#fff">Vade</text><text x="91" y="96" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="19" fill="#DDBDBF">de Civil</text><rect x="62" y="110" width="58" height="2" fill="#DDBDBF"/></g></svg>`,
+  marcadores: `<svg viewBox="0 0 170 150"><g transform="rotate(6 85 75)"><rect x="34" y="34" width="110" height="112" rx="8" fill="#F7EEEE" stroke="#EFDCDC"/>${['#7A3B45', '#C79496', '#DDBDBF', '#2B2224', '#C79496'].map((c, i) => `<rect x="${136}" y="${44 + i * 20}" width="26" height="14" rx="4" fill="${c}"/>`).join('')}<rect x="50" y="56" width="70" height="3" rx="2" fill="#DDBDBF"/><rect x="50" y="68" width="56" height="3" rx="2" fill="#DDBDBF"/><rect x="50" y="80" width="64" height="3" rx="2" fill="#DDBDBF"/></g></svg>`,
+  vde1: `<svg viewBox="0 0 170 150">${[0, 1, 2, 3].map(i => `<g transform="translate(46 ${34 + i * 26})"><circle cx="10" cy="8" r="9" fill="${i === 2 ? '#7A3B45' : '#fff'}" stroke="#C79496"/><text x="10" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="${i === 2 ? '#fff' : '#C79496'}" font-family="Hanken Grotesk,sans-serif">${'ABCD'[i]}</text><rect x="28" y="5" width="${70 - i * 9}" height="5" rx="3" fill="#EFDCDC"/></g>`).join('')}</svg>`,
+};
 
-function archSVG(pct) {
-  // a trilha em arco: estrada sinuosa de baixo para cima, preenchida até o progresso
-  const P = [[245, 428], [165, 380], [245, 332], [165, 284], [245, 236], [165, 188]];
-  const NOMES = ['Parte Geral', 'Obrigações', 'Contratos', 'Coisas', 'Família', 'Sucessões e ECA'];
-  const LADO = [1, -1, 1, -1, 1, -1];
-  let d = `M${P[0][0]} ${P[0][1]}`;
-  for (let i = 1; i < P.length; i++) { const [x0, y0] = P[i - 1], [x1, y1] = P[i]; const my = (y0 + y1) / 2; d += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
-  const feitos = TRILHA.map((_, i) => QS.some((q, k) => q.e === i && jogo.resp[k] !== undefined));
-  return `<svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
-    <path d="${d}" fill="none" stroke="var(--rose2)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-    <path d="${d}" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 8"/>
-    <path d="${d}" fill="none" stroke="var(--wine)" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${pct} 100" style="transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)"/>
-    ${P.map(([x, y], i) => `<g transform="translate(${x} ${y})"><circle r="17" fill="${feitos[i] ? 'var(--wine)' : 'var(--card)'}" stroke="var(--wine)" stroke-width="1.5"/>
-      <text text-anchor="middle" y="5" font-family="Gilda Display, serif" font-size="15" fill="${feitos[i] ? 'var(--card)' : 'var(--wine)'}">${i + 1}</text>
-      <text text-anchor="${LADO[i] > 0 ? 'start' : 'end'}" x="${LADO[i] * 26}" y="5" font-size="14" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--blush);stroke-width:4px">${esc(NOMES[i])}</text></g>`).join('')}
-  </svg>`;
-}
 function publico() {
   const n = Object.keys(jogo.resp).length, ac = Object.entries(jogo.resp).filter(([k, v]) => v === QS[k].r).length;
-  const xp = ac * 20 + (n - ac) * 5, pct = Math.round(n / QS.length * 100);
+  const xp = ac * 20 + (n - ac) * 5;
   const q = QS[jogo.atual], resp = jogo.resp[jogo.atual];
-  return `<div class="view">
-  <section class="band"><div class="wrap hero">
+  const maxP = Math.max(...PECAS.map(p => p[1]));
+  const foto = (src, alt, cls = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" decoding="async">` : `<div class="sem">foto da Eduarda</div>`;
+  return `
+  <section class="pad" id="inicio"><div class="wrap hero">
     <div>
-      <div class="kick">OAB 2ª fase · Direito Civil</div>
-      <h1>Estude Civil com método, um passo de cada vez.</h1>
-      <p class="lead">Aulas, materiais e desafios para a prova prática de Civil, com a lei explicada sem complicar. Siga a trilha, acerte o desafio do dia e acompanhe a sua evolução.</p>
-      <a class="btn" href="#desafio">Começar o desafio</a> <a class="btn ghost" href="#trilha">Ver a trilha</a>
-      <div class="stats"><div><b>6</b>etapas na trilha</div><div><b>${n}/${QS.length}</b>desafios feitos</div><div><b>${xp}</b>pontos</div></div>
+      <div class="kick fade" style="animation-delay:.1s">OAB 2ª fase · Direito Civil</div>
+      <h1><span class="ln"><span>Civil na 2ª fase,</span></span><span class="ln"><span><em class="it">sem mistério</em></span></span><span class="ln"><span>e com método.</span></span></h1>
+      <p class="lead fade" style="animation-delay:.5s">Eu sou a <b>Eduarda Caraciolo</b>, advogada e professora de Direito Civil. Aqui você vê como é a prova prática, <b>o que mais cai</b> e os materiais que eu uso com as minhas alunas.</p>
+      <div class="ctas fade" style="animation-delay:.65s"><a class="btn" href="#produtos">Conhecer os cursos <span class="seta">→</span></a><a class="btn line" href="#dados">Ver o que mais cai</a></div>
     </div>
-    <div class="arch" aria-label="Trilha de estudo em arco">${archSVG(pct)}<div class="ring"><b>${pct}%</b><span>da trilha</span></div></div>
+    <div class="palco">
+      <div class="contorno"></div>
+      <div class="arco"><div class="marca">${simbolo('var(--rose2)', 'var(--rose2)')}</div>${foto(FOTOS.hero, 'Eduarda Caraciolo fazendo joinha', 'px')}</div>
+      <div class="chao"></div>
+      <div class="chip c1 fade" style="animation-delay:1.2s,2.2s">Peça campeã<b>Apelação · 8×</b></div>
+      <div class="chip c2 fade" style="animation-delay:1.4s,5.2s">Repescagem OAB 48<b>28/02/2027</b></div>
+    </div>
   </div></section>
 
-  <section class="band" id="desafio" style="background:var(--blush)"><div class="wrap">
-    <div class="sec-h"><div><h2>Desafio do dia</h2><p>Certo ou errado? Cada acerto vale 20 pontos; errar também ensina e vale 5.</p></div>
-      <div class="acts" style="margin:0"><button id="ant" aria-label="Anterior">←</button><button id="prox" aria-label="Próxima">→</button></div></div>
+  <div class="faixa" aria-hidden="true"><div class="rolo">${[0, 1].map(() => ['Parte Geral', 'Obrigações', 'Contratos', 'Posse e propriedade', 'Família', 'Sucessões', 'Responsabilidade civil', 'Processo Civil', 'ECA'].map(t => `<span>${t}</span>`).join('')).join('')}</div></div>
+
+  <section class="pad sec" id="prova"><div class="wrap">
+    <div class="nums" data-r>
+      <div><b data-conta="45">0</b><span>peças cobradas em Civil, do 2º ao 46º exame</span></div>
+      <div><b data-conta="8">0</b><span>vezes caiu a apelação, a peça campeã</span></div>
+      <div><b data-conta="5">0<sup>h</sup></b><span>de prova para a peça e as 4 questões</span></div>
+      <div><b>6,0</b><span>é a nota mínima para a aprovação</span></div>
+    </div>
+    <div class="prova" style="margin-top:clamp(64px,8vw,110px)">
+      <div data-r>
+        <div class="kick">Como é a prova</div>
+        <h2 class="h2">A 2ª fase em <em class="it">uma página</em></h2>
+        <p class="sub">A prova prático-profissional tem uma peça e quatro questões discursivas, todas da área que você escolheu na inscrição.</p>
+        <div class="folha" style="margin-top:34px">
+          <h3>Como os 10 pontos se dividem</h3><p>A peça vale metade da nota.</p>
+          <div class="pts"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ptsl"><div><b>5,0</b>peça profissional</div><div><b>4 × 1,25</b>questões discursivas</div></div>
+        </div>
+      </div>
+      <ol class="regras" data-r>
+        <li><span class="n">i.</span><div><b>Escolha da área na inscrição</b><span>Área, seccional e cidade não mudam depois que você envia o requerimento. Vai de Civil? Confira antes de enviar.</span></div></li>
+        <li><span class="n">ii.</span><div><b>Consulta à legislação</b><span>Você leva o seu Vade Mecum, sem anotações. Saber <em>achar</em> o artigo vale tanto quanto saber o conteúdo.</span></div></li>
+        <li><span class="n">iii.</span><div><b>Cabimento primeiro</b><span>Antes do esqueleto, reconheça a peça: a banca troca um detalhe do caso e a peça muda.</span></div></li>
+        <li><span class="n">iv.</span><div><b>Fundamento completo</b><span>A grade pontua conclusão, justificativa e fundamento legal. Citar o artigo e parar aí perde ponto.</span></div></li>
+        <li><span class="n">v.</span><div><b>Treino com correção</b><span>Escreva no tempo da prova e corrija com o padrão de resposta da FGV, ou com alguém corrigindo por você.</span></div></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="pad sec dados" id="dados"><div class="wrap">
+    <div data-r><div class="kick">Dados das provas</div><h2 class="h2">As peças que <em class="it">mais caíram</em> em Civil</h2>
+    <p class="sub">Levantamento das 45 peças cobradas do 2º ao 46º Exame de Ordem. Quatro peças concentram quase metade da prova.</p></div>
+    <div class="dgrid">
+      <div class="barras" data-r>${PECAS.map(([nome, q], i) => `<div class="barra ${i === 0 ? 'top1' : ''} ${i === 4 ? 'outras' : ''}"><span class="nome">${nome}</span><span class="q">${q}<small>${q === 1 ? 'vez' : 'vezes'}</small></span><div class="t"><i data-w="${q / maxP * 100 * (i === 4 ? .999 : 1)}"></i></div></div>`).join('')}
+        <p class="fonte">“Todas as outras” soma as demais peças cobradas no período, como contrarrazões, divórcio, reintegração de posse e curatela.</p></div>
+      <div data-r>
+        <div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="var(--blush2)"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100" data-a="${(21 / 45 * 100).toFixed(1)}"/></svg>
+          <div class="mid"><b data-conta="21">0</b><span>das 45 peças são as 4 campeãs</span></div></div>
+        <div class="ultimas"><h4>As últimas provas</h4><ol>${ULTIMAS.map(([e, t]) => `<li><b>${e}</b>${t}</li>`).join('')}</ol>
+        <p class="fonte">A variedade das últimas provas mostra por que treinar o cabimento de todas.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="civil"><div class="wrap porque">
+    <div class="fotoarco" data-r>${foto(FOTOS.motivos, 'Eduarda explicando no estúdio', 'px2')}</div>
+    <div>
+      <div data-r><div class="kick">Por que Civil</div><h2 class="h2">Seis motivos pra <em class="it">escolher Civil</em> na 2ª fase</h2></div>
+      <div class="motivos">${MOTIVOS.map(([t, d], i) => `<div class="mot" data-r><span class="n">${pad(i + 1)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="mitos" style="padding-top:0"><div class="wrap">
+    <div data-r><div class="kick">Mito ou verdade</div><h2 class="h2">Civil na 2ª fase é <em class="it">difícil?</em></h2><p class="sub">Toque em cada carta para ver o que a prova mostra de verdade.</p></div>
+    <div class="mitos">${MITOS.map(([m, t, d], i) => `<button class="mito" data-mito aria-pressed="false" data-r style="transition-delay:${i * 70}ms"><div class="in">
+      <div class="f"><small>Mito ${i + 1}</small><h3>${m}</h3><span class="vira"><i>↻</i> ver a verdade</span></div>
+      <div class="b"><small>A verdade</small><h3>${t}</h3><p>${d}</p></div></div></button>`).join('')}</div>
+  </div></section>
+
+  <section class="pad sec" id="produtos" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+    <div data-r><div class="kick">Cursos e materiais</div><h2 class="h2">Pra estudar <em class="it">comigo</em></h2></div>
+    <div class="prods">
+      <article class="prod dest" data-r>
+        <span class="tipo">2ª fase · Repescagem OAB 48</span>
+        <h3>VDE Civil</h3>
+        <p>A preparação completa para a prova prática de Civil, do edital ao dia da prova.</p>
+        <ul><li>Cronograma completo com todo o conteúdo do edital</li><li>10 simulados inéditos, 5 com correção individual</li><li>Videoaulas objetivas e atualizadas conforme o edital</li><li>Treino extra de todo o conteúdo</li><li>Aulas ao vivo exclusivas e suporte na plataforma</li></ul>
+        <div class="vai"><div class="data">Prova da repescagem<b>28/02/2027, às 13h</b></div><a class="btn" href="${esc(linkDe('vdeCivil'))}" target="_blank" rel="noopener">Quero entrar no VDE Civil <span class="seta">→</span></a></div>
+      </article>
+      <article class="prod p2" data-r><span class="tipo">1ª fase</span><h3>VDE 1ª fase</h3><p>Preparação para a prova objetiva da OAB, o primeiro passo até a 2ª fase.</p>
+        <div class="vai"><a class="lk" href="${esc(linkDe('vde1fase'))}" target="_blank" rel="noopener">Saber mais <span class="seta">→</span></a></div><div class="ilu">${ILU.vde1}</div></article>
+      <article class="prod p3" data-r><span class="tipo">Material</span><h3>Vade de Civil</h3><p>A legislação de Civil para consultar na prova prática, do jeito que a 2ª fase pede.</p>
+        <div class="vai"><a class="lk" href="${esc(linkDe('vade'))}" target="_blank" rel="noopener">Saber mais <span class="seta">→</span></a></div><div class="ilu">${ILU.vade}</div></article>
+      <article class="prod p4" data-r><span class="tipo">Material</span><h3>Marcadores</h3><p>Marcadores para o seu Vade Mecum: ache o artigo certo em segundos na hora da prova.</p>
+        <div class="vai"><a class="lk" href="${esc(linkDe('marcadores'))}" target="_blank" rel="noopener">Saber mais <span class="seta">→</span></a></div><div class="ilu">${ILU.marcadores}</div></article>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="desafio"><div class="wrap">
     <div class="desafio">
-      <div class="qcard"><div class="num">${pad(jogo.atual + 1)}</div><div class="tema">${esc(q.tema)}</div>
-        <h3>${esc(q.p)}</h3>
-        <div class="acts">${[true, false].map(v => `<button data-r="${v}" class="${resp === undefined ? '' : v === q.r ? 'ok' : resp === v ? 'no' : ''}" ${resp !== undefined ? 'disabled' : ''}>${v ? 'Certo' : 'Errado'}</button>`).join('')}</div>
-        ${resp !== undefined ? `<div class="coment"><b>${resp === q.r ? 'Você acertou.' : 'Quase.'}</b> ${esc(q.c)}</div>` : ''}
+      <div class="marca">${simbolo('var(--wine)', 'var(--wine)')}</div>
+      <div data-r>
+        <div class="kick">Desafio relâmpago</div>
+        <h2 class="h2">Certo ou <em class="it">errado?</em></h2>
+        <p class="sub">Oito afirmações de Civil e ECA. Acerto vale 20 pontos; errar também ensina e vale 5.</p>
+        <div class="placar"><div><b>${xp}</b>pontos</div><div><b>${n}/${QS.length}</b>respondidas</div><div><b>${ac}</b>acertos</div></div>
+        <div class="selos">${SELOS.map(([t, f]) => `<span class="selo ${f(n, ac) ? 'on' : ''}"><i>${f(n, ac) ? '✓' : ''}</i>${t}</span>`).join('')}</div>
+        ${n ? '<button class="btn line sm" id="zerar" style="margin-top:22px">Recomeçar</button>' : ''}
       </div>
-      <div class="side">
-        <div class="panel"><h4>Seus pontos</h4><div class="xp"><b>${xp}</b><span class="status">${ac} acerto${ac === 1 ? '' : 's'}</span></div><div class="bar"><i style="width:${Math.min(100, xp / (QS.length * 20) * 100)}%"></i></div><div class="status" style="margin-top:8px">${xp >= QS.length * 20 ? 'Nível máximo desta trilha.' : `Faltam ${QS.length * 20 - xp} para o nível Aprovada.`}</div></div>
-        <div class="panel"><h4>Selos</h4><div class="selos">${SELOS.map(([t, k], i) => `<div class="selo ${(i === 1 ? ac : n) >= k ? '' : 'off'}">${seloSVG((i === 1 ? ac : n) >= k)}${t}</div>`).join('')}</div></div>
-        <button class="btn ghost" id="zerar" style="justify-content:center">Recomeçar desafios</button>
+      <div class="qcard" data-r>
+        <div class="qtop"><span class="tema">${esc(q.tema)} · ${pad(jogo.atual + 1)}/${pad(QS.length)}</span><span class="pontos">${QS.map((_, k) => `<i class="${k === jogo.atual ? 'a' : jogo.resp[k] !== undefined ? 'f' : ''}"></i>`).join('')}</span></div>
+        <h3>${esc(q.p)}</h3>
+        <div class="acts"><button class="sb" id="ant" aria-label="Anterior">←</button>${[true, false].map(v => `<button data-resp="${v}" class="${resp === undefined ? '' : v === q.r ? 'ok' : resp === v ? 'no' : ''}" ${resp !== undefined ? 'disabled' : ''}>${v ? 'Certo' : 'Errado'}</button>`).join('')}<button class="sb" id="prox" aria-label="Próxima">→</button></div>
+        ${resp !== undefined ? `<div class="coment"><b>${resp === q.r ? 'Acertou.' : 'Quase.'}</b> ${q.r ? 'Certo' : 'Errado'}: ${esc(q.c)}</div>` : ''}
       </div>
     </div>
   </div></section>
 
-  <section class="band" id="trilha"><div class="wrap">
-    <div class="sec-h"><div><h2>A trilha de Civil</h2><p>Seis etapas, na ordem em que a matéria se constrói. Cada desafio respondido avança a etapa dele.</p></div></div>
-    <div class="trilha">${TRILHA.map(([t, d], i) => { const tot = QS.filter(q => q.e === i).length, f = QS.filter((q, k) => q.e === i && jogo.resp[k] !== undefined).length;
-      return `<div class="est"><span class="n">${pad(i + 1)}</span><b>${esc(t)}</b><small>${esc(d)}</small><small>${tot ? `${f} de ${tot} desafio${tot > 1 ? 's' : ''}` : 'Desafios em breve'}</small><div class="bar"><i style="width:${tot ? f / tot * 100 : 0}%"></i></div></div>`; }).join('')}</div>
+  <section class="pad sec" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap depo" data-r>
+    <div class="kick">Direto do direct</div>
+    <blockquote>“Na 1ª tentativa da segunda fase com Direito Civil não passei <b>por 0,30</b>… e agora na repescagem obtive a <b>tão sonhada aprovação!</b>”</blockquote>
+    <cite>Aluna do VDE Civil, aprovada na repescagem · nome preservado</cite>
   </div></section>
 
-  <footer class="band foot"><div class="wrap"><span>Eduarda Caraciolo · Advogada · Direito Civil e ECA</span><span>Seu progresso fica salvo neste navegador.</span></div></footer>
-  </div>`;
+  <section class="pad sec" id="sobre" style="padding-top:0"><div class="wrap sobre">
+    <div class="recarco" data-r><div class="marca">${simbolo('var(--rose2)', 'var(--rose2)')}</div>${foto(FOTOS.sobre, 'Eduarda Caraciolo rindo, de óculos')}</div>
+    <div data-r>
+      <div class="kick">Quem ensina</div>
+      <h2 class="h2">Prazer, <em class="it">Eduarda</em></h2>
+      <p style="margin-top:22px">Sou advogada, atuo com <b>Direito Civil e ECA</b> e ensino Civil para a 2ª fase da OAB no <b>VDE</b>, onde as alunas me chamam de prof. Duda.</p>
+      <p>Meu jeito de ensinar é o mesmo dos meus posts: a lei explicada sem complicar, os dados das provas na mesa e muito treino de peça com correção.</p>
+      <div class="assin">Eduarda Caraciolo</div>
+      <a class="btn line" href="${INSTA}" target="_blank" rel="noopener" style="margin-top:18px">Me siga no Instagram <span class="seta">→</span></a>
+    </div>
+  </div></section>`;
 }
+const rodape = () => `<footer class="rodape pad"><div class="wrap">${simbolo()}<div><b>Eduarda Caraciolo</b><small>Advogada · Direito Civil e ECA · @eduardacaraciolo</small></div>
+  <div class="lks"><a href="#dados">O que mais cai</a><a href="#produtos">Cursos</a><a href="${INSTA}" target="_blank" rel="noopener">Instagram</a><a href="#painel">Área interna</a></div></div></footer>`;
+
 function ligaPublico() {
-  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { jogo.resp[jogo.atual] = b.dataset.r === 'true'; store.set('ec-jogo', jogo); render(true); });
-  $('#ant').onclick = () => { jogo.atual = (jogo.atual + QS.length - 1) % QS.length; store.set('ec-jogo', jogo); render(true); };
-  $('#prox').onclick = () => { jogo.atual = (jogo.atual + 1) % QS.length; store.set('ec-jogo', jogo); render(true); };
-  $('#zerar').onclick = () => { jogo = { resp: {}, atual: 0 }; store.set('ec-jogo', jogo); render(true); };
+  document.querySelectorAll('[data-resp]').forEach(b => b.onclick = () => { jogo.resp[jogo.atual] = b.dataset.resp === 'true'; store.set('ec-jogo', jogo); trocaDesafio(); });
+  $('#ant').onclick = () => { jogo.atual = (jogo.atual + QS.length - 1) % QS.length; store.set('ec-jogo', jogo); trocaDesafio(); };
+  $('#prox').onclick = () => { jogo.atual = (jogo.atual + 1) % QS.length; store.set('ec-jogo', jogo); trocaDesafio(); };
+  const z = $('#zerar'); if (z) z.onclick = () => { jogo = { resp: {}, atual: 0 }; store.set('ec-jogo', jogo); trocaDesafio(); };
+  document.querySelectorAll('[data-mito]').forEach(b => b.onclick = () => { b.classList.toggle('v'); b.setAttribute('aria-pressed', b.classList.contains('v')); });
+  revela();
 }
+// redesenha só o bloco do desafio, sem mexer no resto da página
+function trocaDesafio() {
+  const tmp = document.createElement('div'); tmp.innerHTML = publico();
+  const novo = tmp.querySelector('#desafio'); novo.querySelectorAll('[data-r]').forEach(e => e.classList.add('vis'));
+  $('#desafio').replaceWith(novo); ligaPublico();
+}
+let io;
+function revela() {
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add('vis'); io.unobserve(el); anima(el); }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('[data-r]:not(.vis)').forEach(el => io.observe(el));
+}
+function anima(el) {
+  el.querySelectorAll('[data-w]').forEach((b, i) => setTimeout(() => b.style.width = b.dataset.w + '%', 120 + i * 120));
+  el.querySelectorAll('[data-a]').forEach(a => a.style.strokeDasharray = `${a.dataset.a} 100`);
+  el.querySelectorAll('[data-conta]').forEach(b => {
+    const alvo = +b.dataset.conta, suf = b.querySelector('sup')?.outerHTML || '', t0 = performance.now();
+    const passo = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(alvo * (1 - Math.pow(1 - k, 3))); b.innerHTML = v + suf; if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  });
+}
+// leve paralaxe nas fotos
+addEventListener('scroll', () => {
+  $('#topo').classList.toggle('sc', scrollY > 8);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const h = document.querySelector('.arco img'); if (h) h.style.transform = `translate(-50%, ${Math.min(scrollY, 600) * .08}px)`;
+  document.querySelectorAll('.fotoarco img').forEach(im => { const r = im.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; const q = Math.max(-1, Math.min(1, p)); im.style.transform = `translateY(${(-5 - q * 5).toFixed(2)}%)`; });
+}, { passive: true });
 
 // ---------- área interna (db) ----------
 const ETAPAS = ['Ideia', 'Roteiro', 'Gravação', 'Edição', 'Publicado'];
@@ -253,16 +605,16 @@ const FORMATOS = ['Carrossel', 'Reels', 'Stories', 'Live', 'Aula'];
 let db = null, acesso = 'carregando', prazos = [], conteudos = [], aba = store.get('ec-aba', 'geral'), mesVis = null, ouvindo = false, erro = '';
 function iniciaDB() {
   if (ouvindo || !db) return; ouvindo = true;
-  const t = setTimeout(() => { if (acesso === 'carregando') { acesso = 'erro'; erro = 'Os dados demoraram para responder.'; render(); } }, 10000);
-  db.collection('prazos').onSnapshot(s => { clearTimeout(t); prazos = s.docs.map(d => ({ id: d.id, ...d.data() })); acesso = 'ok'; render(); }, e => { clearTimeout(t); acesso = 'erro'; erro = e.message; render(); });
-  db.collection('conteudos').onSnapshot(s => { conteudos = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, () => {});
+  const t = setTimeout(() => { if (acesso === 'carregando') { acesso = 'erro'; erro = 'Os dados demoraram para responder.'; vista === 'painel' && render(); } }, 10000);
+  db.collection('prazos').onSnapshot(s => { clearTimeout(t); prazos = s.docs.map(d => ({ id: d.id, ...d.data() })); acesso = 'ok'; vista === 'painel' && render(); }, e => { clearTimeout(t); acesso = 'erro'; erro = e.message; vista === 'painel' && render(); });
+  db.collection('conteudos').onSnapshot(s => { conteudos = s.docs.map(d => ({ id: d.id, ...d.data() })); vista === 'painel' && render(); }, () => {});
 }
 const dt = s => { const d = parse(s); return `<div class="dt"><b>${pad(d.getDate())}</b><small>${MES[d.getMonth()]}</small></div>`; };
 const quando = s => { const n = diasAte(s); return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n < 0 ? `há ${-n} dia${n === -1 ? '' : 's'}` : `em ${n} dias`; };
 
 function painel() {
-  if (acesso === 'carregando') return `<div class="view band"><div class="wrap lock"><div class="mono">EC</div><h2>Abrindo a área interna…</h2><p class="status">Conferindo o seu acesso.</p></div></div>`;
-  if (acesso === 'negado' || acesso === 'erro') return `<div class="view band"><div class="wrap lock"><div class="mono">EC</div><h2>Área da Eduarda</h2><p class="status">${acesso === 'erro' ? esc(erro) + ' ' : ''}Esta parte é só para quem administra a plataforma. Entre com uma conta que tenha permissão de edição.</p></div></div>`;
+  if (acesso === 'carregando') return `<div class="interna"><div class="wrap lock">${simbolo()}<h2>Abrindo a área interna…</h2><p class="status">Conferindo o seu acesso.</p></div></div>`;
+  if (acesso === 'negado' || acesso === 'erro') return `<div class="interna"><div class="wrap lock">${simbolo()}<h2>Área da Eduarda</h2><p class="status">${acesso === 'erro' ? esc(erro) + ' ' : ''}Esta parte é só para quem administra a plataforma. Entre com uma conta que tenha permissão de edição.</p></div></div>`;
   const hoje = hojeISO();
   const abertos = prazos.filter(p => !p.feito).sort((a, b) => a.data.localeCompare(b.data));
   const semana = abertos.filter(p => diasAte(p.data) >= 0 && diasAte(p.data) <= 7).length;
@@ -296,8 +648,8 @@ function painel() {
         return `<div class="dia ${d.getMonth() !== m ? 'fora' : ''} ${s === hoje ? 'hoje' : ''}"><b>${d.getDate()}</b>${ps.map(p => `<span class="ev" title="${esc(p.titulo)}">${esc(p.titulo)}</span>`).join('')}${cs.map(c => `<span class="ev c" title="${esc(c.titulo)}">${esc(c.formato)}: ${esc(c.titulo)}</span>`).join('')}</div>`; }).join('')}</div>
       <p class="status" style="margin-top:12px">Rosé escuro: prazos e compromissos. Rosé claro: conteúdos com data prevista.</p>`;
   }
-  return `<div class="view band"><div class="wrap">
-    <div class="sec-h"><div><h2>Bom dia, Eduarda</h2><p>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>${!prazos.length && !conteudos.length ? '<button class="btn ghost" id="exemplo">Preencher com exemplos</button>' : ''}</div>
+  return `<div class="interna"><div class="wrap">
+    <div class="sec-h"><div><h2>${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'}, <em class="it">Eduarda</em></h2><p>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p></div>${!prazos.length && !conteudos.length ? '<button class="btn ghost" id="exemplo">Preencher com exemplos</button>' : ''}</div>
     <div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-aba="${k}" aria-selected="${aba === k}">${t}</button>`).join('')}</div>${corpo}</div></div>`;
 }
 function ligaPainel() {
@@ -317,30 +669,41 @@ function ligaPainel() {
   };
 }
 
-// ---------- navegação ----------
-let vista = location.hash === '#painel' ? 'painel' : 'publico';
-function pill() { const b = $('#t-' + vista), p = $('#pill'); p.style.left = b.offsetLeft + 'px'; p.style.width = b.offsetWidth + 'px'; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x.dataset.v === vista)); }
-function render(anim) {
-  const app = $('#app'), y = scrollY;
-  app.innerHTML = vista === 'publico' ? publico() : painel();
-  if (!anim) app.querySelectorAll('.view').forEach(v => v.style.animation = 'none');
-  vista === 'publico' ? ligaPublico() : ligaPainel(); pill();
-  if (!anim) scrollTo(0, y);
-}
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { vista = b.dataset.v; history.replaceState(null, '', '#' + vista); render(true); scrollTo(0, 0); if (vista === 'painel') abrePainel(); });
-addEventListener('hashchange', () => { const v = location.hash === '#painel' ? 'painel' : location.hash === '#publico' ? 'publico' : vista; if (v !== vista) { vista = v; render(true); if (v === 'painel') abrePainel(); } });
-new ResizeObserver(pill).observe(document.body);
 async function abrePainel() {
   if (acesso !== 'carregando' || ouvindo) return;
   try {
     const user = await window.claude?.use?.('user');
     const pode = user ? await user.canEdit() : false;
-    if (!pode) { acesso = 'negado'; render(); return; }
+    if (!pode) { acesso = 'negado'; if (vista === 'painel') render(); return; }
     db = await window.claude.use('db');
-    if (!db) { acesso = 'negado'; render(); return; }
+    if (!db) { acesso = 'negado'; if (vista === 'painel') render(); return; }
     iniciaDB();
-  } catch (e) { acesso = 'erro'; erro = 'Não foi possível abrir os dados.'; render(); }
+  } catch (e) { acesso = 'erro'; erro = 'Não foi possível abrir os dados.'; if (vista === 'painel') render(); }
 }
+
+// ---------- navegação ----------
+let vista = location.hash === '#painel' ? 'painel' : 'publico';
+function topo() {
+  $('#marca').innerHTML = `${simbolo()}<span><b>Eduarda Caraciolo</b><small>Direito Civil · OAB 2ª fase</small></span>`;
+  $('#nav').innerHTML = vista === 'publico'
+    ? `<a class="lnk" href="#prova">A prova</a><a class="lnk" href="#dados">O que mais cai</a><a class="lnk" href="#produtos">Cursos</a><a class="lnk" href="#desafio">Desafio</a><a class="btn sm line" href="#painel" id="irPainel">Área interna</a>`
+    : `<a class="btn sm line" href="#publico" id="irPublico">← Voltar ao site</a>`;
+}
+function render(anim) {
+  const app = $('#app'), y = scrollY;
+  topo();
+  app.innerHTML = vista === 'publico' ? publico() + rodape() : `<div class="pad">${painel()}</div>`;
+  if (vista === 'publico') ligaPublico(); else { ligaPainel(); if (!anim) app.querySelectorAll('.interna').forEach(v => v.style.animation = 'none'); }
+  if (!anim) scrollTo(0, y);
+}
+function vaiPara(v) { if (v === vista) return; vista = v; render(true); scrollTo(0, 0); if (v === 'painel') abrePainel(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const h = a.getAttribute('href');
+  if (h === '#painel') { e.preventDefault(); history.replaceState(null, '', '#painel'); vaiPara('painel'); }
+  else if (h === '#publico') { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); vaiPara('publico'); }
+  else if (vista === 'publico') { const alvo = document.getElementById(h.slice(1)); if (alvo) { e.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth' }); } }
+});
 render(true);
 if (vista === 'painel') abrePainel();
 }
