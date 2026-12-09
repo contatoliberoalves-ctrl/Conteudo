@@ -36,6 +36,7 @@ Para cada tipo de post ter cara própria, a `capa` aceita `"estilo"` (sem estilo
 
 | estilo | para | campos |
 |---|---|---|
+| `nativo` | capa "foto + texto nativo do Insta" (como o molde Carrossel Nativo) num carrossel deste molde | `foto` (do autor; também acha as de `../carrossel-nativo/fotos`), `fotoPos`, `escurecer` (0–1), `blocos` (`[{texto, cor, y, tam, largura}]`; `\n` quebra a linha; cores `branco`, `preto`, `azul`, `vermelho`, `noite`) |
 | `teses` | série "Teses que caíram na <peça>" | `rotulo` ("Teses que caíram na"/"no"), `titulo` (sigla ou nome da peça), `nome` (linha de baixo), `exames` (fichas "OAB 43"…; o carimbo JÁ CAIU conta quantas) |
 | `numero` | listas ("3 erros…") | `numero` (vazado gigante), `kicker`, `titulo`, `texto`, `tn` (px do número) |
 | `versus` | comparações | `lados` (2 textos; aceita `[[caixa]]`), `kicker`, `texto` |

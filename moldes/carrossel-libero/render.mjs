@@ -22,7 +22,7 @@ const buildDir = path.join(root, 'build');
 fs.mkdirSync(buildDir, { recursive: true });
 
 // Fotos: fotos/ deste molde; se não houver, os recortes do Carrossel Explicativo (mesmo autor).
-const pastasFoto = [path.join(root, 'fotos'), path.join(root, '..', 'carrossel-explicativo', 'fotos')];
+const pastasFoto = [path.join(root, 'fotos'), path.join(root, '..', 'carrossel-explicativo', 'fotos'), path.join(root, '..', 'carrossel-nativo', 'fotos')];
 const acharFoto = nome => pastasFoto.map(p => path.join(p, nome)).find(f => fs.existsSync(f));
 
 const launch = {};

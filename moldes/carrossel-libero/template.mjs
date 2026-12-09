@@ -116,6 +116,21 @@ const ttl = (linhas, t, px, extra = '') => `<h1 data-titulo style="${TITULO};mar
 
 // Capas alternativas ("estilo" no slide de capa), para cada tipo de post ter cara própria.
 const CAPAS = {
+  // Nativo: foto do autor em tela cheia + frases no estilo do texto nativo do Instagram (como o molde
+  // Carrossel Nativo), em 1080×1350. blocos: [{ texto ("\n" quebra), cor, y (px), tam, largura }];
+  // escurecer (0–1) vela a foto; fotoPos enquadra.
+  nativo(s, t, c) {
+    const CN = { preto: ['#000', '#fff'], branco: ['#fff', '#000'], azul: [COR.azul, '#fff'], vermelho: ['#E5322D', '#fff'], noite: ['#151B1B', '#49E3E1'] };
+    const blocos = lista(s.blocos).map(b => {
+      const [bg, fg] = CN[b.cor] || CN.preto;
+      const linhas = esc(b.texto).replace(/\*\*(.+?)\*\*/g, '$1').split('\n');
+      return `<div data-bloco style="position:absolute;left:0;right:0;top:${b.y ?? 600}px;display:flex;justify-content:center;z-index:3">
+        <div style="max-width:${b.largura || 1000}px;text-align:center;font-family:'Figtree',sans-serif;font-weight:800;font-size:${b.tam || 80}px;line-height:1.32;letter-spacing:-.005em">
+        ${linhas.map(l => `<span style="background:${bg};color:${fg};padding:.16em .48em .2em;border-radius:.34em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${l}</span>`).join('<br>')}</div></div>`;
+    }).join('');
+    return `<img data-foto src="${foto(c, s.foto)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center')}">
+      ${s.escurecer ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,${s.escurecer})"></div>` : ''}${blocos}`;
+  },
   // Votação ("qual é a melhor?"): pre, titulo e as opções em miniatura ("capas": imagens em fotos/), numeradas.
   votacao(s, t, c) {
     const cs = lista(s.capas), cols = s.colunas || Math.ceil(cs.length / 2), gap = 26, larg = s.largura || 960;
@@ -642,7 +657,7 @@ export function renderCarrossel(c) {
     if (!TEMAS[s.tema]) avisos.push(`slide ${i + 1}: tema "${s.tema}" não existe (use blue, light ou dark)`);
   });
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@500;600;700;800&family=Figtree:wght@800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;font-family:'Schibsted Grotesk',sans-serif;-webkit-font-smoothing:antialiased}</style></head><body>
 <div id="painel" style="position:relative;width:${n * 1080}px;height:1350px">
 ${slides.map((s, i) => {

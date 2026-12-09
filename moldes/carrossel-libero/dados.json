@@ -6390,5 +6390,129 @@
         "botao": "Comente #REPESCAGEM"
       }
     ]
+  },
+  {
+    "id": "polemico-recurso-especial-2fase",
+    "titulo": "Posso ser polêmico sobre a 2ª fase?",
+    "tema": "Cursos que não deram recurso especial e caiu na 2ª fase; o VDE pecou pelo excesso; CTA repescagem",
+    "pontes": [
+      {
+        "img": "balance_scale.png",
+        "entre": 3,
+        "y": 110,
+        "tam": 300,
+        "rot": -6
+      },
+      {
+        "img": "crossed_swords.png",
+        "entre": 5,
+        "y": 200,
+        "tam": 300,
+        "rot": 8
+      }
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "estilo": "nativo",
+        "foto": "libero-bracos.jpg",
+        "fotoPos": "center 30%",
+        "escurecer": 0.1,
+        "blocos": [
+          {
+            "texto": "Posso ser polêmico\nsobre a 2ª fase?",
+            "cor": "branco",
+            "y": 880,
+            "tam": 78
+          },
+          {
+            "texto": "🤐",
+            "cor": "preto",
+            "y": 1120,
+            "tam": 60
+          }
+        ],
+        "tema": "dark"
+      },
+      {
+        "tipo": "impacto",
+        "tema": "blue",
+        "kicker": "A polêmica",
+        "titulo": [
+          "Cursos que",
+          "não deram",
+          "recurso especial"
+        ],
+        "sub": "E caiu na 2ª fase."
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "Sendo justo",
+        "titulo": [
+          "O edital dá",
+          "margem pra",
+          "[[confusão]]"
+        ],
+        "palavra": "EDITAL",
+        "texto": [
+          "Concordo: o edital **não cita expressamente** o recurso especial.",
+          "Então dá pra entender a dúvida."
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "dark",
+        "kicker": "Mas a gente…",
+        "titulo": [
+          "Pecou pelo",
+          "[[excesso]]"
+        ],
+        "palavra": "EXCESSO",
+        "texto": [
+          "E deu recurso especial **no VDE** e **nas revisões**.",
+          "Na dúvida, preferimos ensinar a mais."
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "light",
+        "kicker": "E a banca?",
+        "titulo": [
+          "Inusitada e",
+          "[[arbitrária]]"
+        ],
+        "texto": [
+          "Muitas vezes, é essa a banca que você tem pela frente.",
+          "E ela **não avisa antes** o que vai cobrar."
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "dark",
+        "kicker": "Diante disso",
+        "titulo": [
+          "O que você",
+          "prefere?"
+        ],
+        "marcador": "letra",
+        "itens": [
+          "Um curso que **dá tudo** e te prepara pra **provas difíceis**",
+          "Um curso **sem isso**"
+        ]
+      },
+      {
+        "tipo": "cta",
+        "tema": "blue",
+        "centro": true,
+        "kicker": "Repescagem",
+        "titulo": [
+          "Vamos vencer",
+          "a [[OAB]]"
+        ],
+        "texto": "Comenta aí a sua resposta e vem com a gente na **repescagem**.",
+        "botao": "Comente #REPESCAGEM"
+      }
+    ]
   }
 ]
