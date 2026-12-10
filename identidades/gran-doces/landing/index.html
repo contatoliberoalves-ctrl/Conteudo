@@ -16,7 +16,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:#fff;color:var(--tx);font:17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .f{font-family:Fraunces,Georgia,serif;font-variation-settings:'SOFT' 100;letter-spacing:-.02em}
-.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,22px,env(safe-area-inset-left,0px));padding-right:max(5vw,22px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
 h2{font-weight:800;font-size:clamp(34px,4.2vw,52px);line-height:1.05}
@@ -33,7 +33,7 @@ h2{font-weight:800;font-size:clamp(34px,4.2vw,52px);line-height:1.05}
 .b-li{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .b-li:hover{box-shadow:inset 0 0 0 1.5px #fff}
 /* topo */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--li);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--li);padding-block:12px;padding-left:max(5vw,22px,env(safe-area-inset-left,0px));padding-right:max(5vw,22px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:21}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none;color:var(--vi)}
@@ -51,13 +51,9 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero h1{font-weight:800;font-size:clamp(42px,5.4vw,72px);line-height:1.02}
 .hero .lead{font-size:clamp(17px,1.5vw,19px);color:#F1D9DC;max-width:31em;margin-top:20px}
-.precos{margin-top:28px;border-top:1px solid rgba(255,255,255,.18)}
-.precos a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.18);text-decoration:none;transition:padding .25s,background .25s}
-.precos a:hover{padding-left:10px;background:rgba(255,255,255,.04)}
-.precos span{font-size:17px;font-weight:500}
-.precos small{color:#E2BFC4;font-size:14px;font-weight:400;margin-left:8px}
-.precos b{font-family:Fraunces,serif;font-weight:700;font-size:22px;color:var(--ou);white-space:nowrap}
-.precos em{font-style:normal;font-size:13px;color:#E2BFC4;font-family:'DM Sans';font-weight:500;margin-right:6px}
+.porque{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.porque li{display:flex;gap:12px;align-items:flex-start;font-size:17px;color:#fff}
+.porque li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--ou) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F0610' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .tela{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--vi3);box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
 .tela video,.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -91,7 +87,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .card .topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h3{font-weight:800;font-size:22px;line-height:1.1;color:var(--tx)}
 .card .peso{font-size:14px;color:var(--ci);white-space:nowrap}
-.card .val{font-family:Fraunces,serif;font-weight:800;font-size:30px;color:var(--vi);margin-top:8px;line-height:1}
+.card .val{font-family:Fraunces,serif;font-weight:800;font-size:30px;color:var(--vi);margin:14px 0 4px;line-height:1}
 .card .ds{font-size:15px;color:var(--ci);margin-top:8px}
 .card label{display:block;font-size:13px;font-weight:700;color:var(--ci);margin-top:14px}
 .card select{width:100%;font:inherit;font-size:16px;margin-top:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #E5D3D5;background:#fff;color:var(--tx)}
@@ -143,6 +139,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:15px;color:var(--ci)}
 .tot.g{font-size:17px;color:var(--tx);font-weight:700;margin-top:8px}
 .tot.g b{font-family:Fraunces,serif;font-size:30px;color:var(--vi);white-space:nowrap}
+.campos .end{grid-column:1/-1}
 .campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
 .campos label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--ci)}
 .campos input,.campos select{font:inherit;font-size:16px;padding:12px 13px;border-radius:12px;border:1.5px solid #E5D3D5;background:#fff;color:var(--tx);width:100%}
@@ -182,27 +179,27 @@ footer a:hover{color:#fff}
 .breve .wrap{grid-template-columns:minmax(0,1fr)}
 footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}
 .barra{display:flex}body{padding-bottom:78px}}
-@media(max-width:560px){.precos span{font-size:16px}.precos small{display:block;margin:2px 0 0}.precos em{display:block;text-align:right;margin:0}.tela .tag span{font-size:13px}.cards{grid-template-columns:minmax(0,1fr)}.campos{grid-template-columns:minmax(0,1fr)}.sacola{padding:18px}.sac span{display:none}.ctas .btn{flex:1 1 100%}.ln{grid-template-columns:minmax(0,1fr) auto}.ln .v{grid-column:1/-1;text-align:left;min-width:0;margin-top:-4px;color:var(--vi)}}
+@media(max-width:560px){.porque li{font-size:16px}.tela .tag span{font-size:13px}.cards{grid-template-columns:minmax(0,1fr)}.campos{grid-template-columns:minmax(0,1fr)}.sacola{padding:18px}.sac span{display:none}.ctas .btn{flex:1 1 100%}.ln{grid-template-columns:minmax(0,1fr) auto}.ln .v{grid-column:1/-1;text-align:left;min-width:0;margin-top:-4px;color:var(--vi)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <header class="nav"><div class="wrap">
   <a class="logo f" href="#topo"><b>Gran Dooces</b><small>CONFEITARIA</small></a>
-  <nav><a href="#cardapio">Cardápio</a><a href="#brinde">Brinde</a><a href="#empresas">Empresas</a><a href="#pedido">Pedido</a></nav>
+  <nav><a href="#cardapio">Cardápio</a><a href="#brinde">Brinde</a><a href="#empresas">Empresas</a><a href="#pedido">Encomendar</a></nav>
   <a class="btn b-vi sac" href="#pedido"><span>Sacola</span><i id="nsac">0</i></a>
 </div></header>
 
 <section class="hero band" id="topo"><div class="wrap">
   <div class="entra">
     <h1 class="f">Panetones de Natal com recheio até a última fatia</h1>
-    <p class="lead">Feitos à mão em Petrolina e Juazeiro, com cobertura caprichada e embalagem de alto padrão inclusa. É escolher, pedir pelo WhatsApp e presentear.</p>
-    <div class="precos">
-      <a href="#p-choco"><span>Chocotone Recheado<small>650 g</small></span><b><em>a partir de</em>R$ 119,99</b></a>
-      <a href="#p-dubai"><span>Panetone Dubai<small>650 g</small></span><b>R$ 129,99</b></a>
-      <a href="#p-pist"><span>Panetone de Pistache<small>650 g</small></span><b>R$ 139,99</b></a>
-      <a href="#p-mini"><span>Mini Panetone<small>200 g</small></span><b><em>a partir de</em>R$ 29,99</b></a>
-    </div>
-    <div class="ctas"><a class="btn b-ou" href="#cardapio">Escolher meu panetone</a><a class="btn b-li" id="zaph" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Falar no WhatsApp</a></div>
+    <p class="lead">Feitos à mão em Petrolina e Juazeiro, com cobertura caprichada e embalagem de alto padrão inclusa. Sob encomenda para o seu Natal: é escolher, encomendar pelo WhatsApp e presentear.</p>
+    <ul class="porque">
+      <li>Recheio generoso, do miolo até a borda</li>
+      <li>Cobertura caprichada e sabores para todo gosto</li>
+      <li>Caixa de presente de alto padrão inclusa</li>
+      <li>Mini Jesus de brinde nos panetones de 650 g</li>
+    </ul>
+    <div class="ctas"><a class="btn b-ou" href="#cardapio">Ver os sabores</a><a class="btn b-li" id="zaph" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Encomendar pelo WhatsApp</a></div>
   </div>
   <div class="tela">
     <img src="video-capa.jpg" alt="">
@@ -211,15 +208,10 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
   </div>
 </div></section>
 
-<section class="vant"><div class="wrap">
+<section class="vant band"><div class="wrap">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3.5 7 8 12 8Zm0 0s1.5-5 4.5-4.5S17 8 12 8Z"/></svg><p><b>Embalagem inclusa</b><span>Todo panetone vai na caixa de alto padrão, pronto para presentear.</span></p></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg><p><b>Brinde de Natal</b><span>Um Mini Jesus na compra de um panetone de 650 g.</span></p></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h.01M12 10h.01M16 10h.01"/></svg><p><b>Preço especial em quantidade</b><span>10% off a partir de 10 unidades. Empresas pedem orçamento.</span></p></div>
-</div></section>
-
-<section class="band" id="cardapio"><div class="wrap">
-  <div class="cab"><h2 class="f">Cardápio de Natal</h2><p>Escolha o sabor, adicione à sacola e mande tudo de uma vez pelo WhatsApp. Os valores já incluem a embalagem.</p></div>
-  <div class="cards" id="cards"></div>
 </div></section>
 
 <section class="brinde band" id="brinde"><div class="wrap">
@@ -230,6 +222,11 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
     <p>Vale para o Chocotone Recheado, o Panetone Dubai e o Panetone de Pistache. Um detalhe que deixa o presente ainda mais especial na ceia.</p>
     <div class="ctas"><a class="btn b-vi" href="#cardapio">Ver os panetones de 650 g</a></div>
   </div>
+</div></section>
+
+<section class="band" id="cardapio"><div class="wrap">
+  <div class="cab"><h2 class="f">Cardápio de Natal</h2><p>Escolha o sabor, adicione à sacola e envie sua encomenda de uma vez pelo WhatsApp. Os valores já incluem a embalagem.</p></div>
+  <div class="cards" id="cards"></div>
 </div></section>
 
 <section class="emp band" id="empresas"><div class="wrap">
@@ -247,10 +244,10 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
 
 <section class="pedido band" id="pedido"><div class="wrap">
   <div>
-    <h2 class="f">Seu pedido</h2>
-    <p class="lead">Confira a sacola, diga seu nome e envie. A mensagem chega pronta no WhatsApp da Gran Dooces, que confirma com você sabores, data e pagamento.</p>
+    <h2 class="f">Sua encomenda</h2>
+    <p class="lead">Os panetones são feitos sob encomenda. Confira a sacola, diga a data que precisa e, se for entrega, o seu endereço: a Gran Dooces simula o frete e confirma tudo com você no WhatsApp.</p>
     <div class="lista">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Desconto de 10% aplicado na hora, a partir de 10 unidades.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Entrega com frete simulado pelo seu endereço, ou retirada.</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Mini Jesus de brinde em cada panetone de 650 g.</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Atendimento direto: <span class="nw">(87) 99975-0430</span>.</span></div>
     </div>
@@ -264,13 +261,15 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
     <div class="campos">
       <label for="nome">Seu nome<input id="nome" autocomplete="name" placeholder="Nome para o pedido"></label>
       <label for="modo">Receber<select id="modo"><option>Retirada</option><option>Entrega</option><option>A combinar</option></select></label>
+      <label for="data">Para quando<input id="data" placeholder="Ex.: 23/12, de manhã"></label>
+      <label for="end" class="end" id="endl" hidden>Endereço para simular o frete<input id="end" autocomplete="street-address" placeholder="Rua, número, bairro e cidade"></label>
     </div>
-    <a class="btn b-zap" id="zap" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Enviar pedido pelo WhatsApp</a>
-    <p class="nota">Abre a conversa com a Gran Dooces. O pedido é confirmado no atendimento.</p>
+    <a class="btn b-zap" id="zap" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Enviar encomenda pelo WhatsApp</a>
+    <p class="nota">Abre a conversa com a Gran Dooces. A encomenda, o frete e o pagamento são confirmados no atendimento.</p>
   </div>
 </div></section>
 
-<section class="breve" id="breve"><div class="wrap">
+<section class="breve band" id="breve"><div class="wrap">
   <div><div class="t"><h2 class="f">Brownies e tortas</h2><span class="em">Em breve</span></div><p>A próxima fornada da Gran Dooces já está a caminho. Quer saber primeiro?</p></div>
   <a class="btn b-vi" id="avise" href="#">Me avise no WhatsApp</a>
 </div></section>
@@ -281,7 +280,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
   <div><h4>Redes</h4><a href="https://instagram.com/grandooces">Instagram @grandooces</a><p>Petrolina · Juazeiro</p></div>
 </div><div class="wrap fim"><span>Gran Dooces · Natal 2026</span><span>Valores do cardápio de Natal 2026, confirmados no atendimento.</span></div></footer>
 
-<div class="barra" id="barra"><div><b id="btot">R$ 0,00</b><small id="bqtd">0 itens</small></div><a class="btn b-zap" href="#pedido">Finalizar pedido</a></div>
+<div class="barra" id="barra"><div><b id="btot">R$ 0,00</b><small id="bqtd">0 itens</small></div><a class="btn b-zap" href="#pedido">Encomendar</a></div>
 
 <script>
 {
@@ -305,8 +304,8 @@ const cardsEl = document.getElementById('cards');
 cardsEl.innerHTML = PROD.map(p => `<article class="card" id="p-${p.id}">
   <div class="ft"><img src="img/${p.foto}.webp" alt="${esc(p.nome)}" loading="lazy"></div>
   <div class="bd"><div class="topo"><h3 class="f">${esc(p.nome)}</h3><span class="peso">${p.peso}</span></div>
-  <div class="val" data-val="${p.id}">${brl(p.op[0][1])}</div>
   <p class="ds">${esc(p.ds)}</p>
+  <div class="val" data-val="${p.id}">${brl(p.op[0][1])}</div>
   ${p.op.length > 1 ? `<label for="s-${p.id}">Recheio</label><select id="s-${p.id}" data-p="${p.id}">${p.op.map(([r], k) => `<option value="${k}">${esc(r)}</option>`).join('')}</select>` : ''}
   <div class="acao"><button class="btn b-vi add" data-add="${p.id}">Adicionar à sacola</button></div></div></article>`).join('');
 cardsEl.addEventListener('change', e => {
@@ -334,13 +333,16 @@ const itens = q => q === 1 ? '1 item' : q + ' itens';
 const msg = () => {
   const { q, sub, d, bri, tot } = contas();
   const nome = document.getElementById('nome').value.trim(), modo = document.getElementById('modo').value;
-  const L = ['Olá, Gran Dooces! Quero fazer meu pedido de Natal:', ''];
+  const L = ['Olá, Gran Dooces! Quero encomendar para o Natal:', ''];
   sacola.forEach(l => L.push(`• ${l.q}x ${l.nome}${l.rec ? ' (' + l.rec + ')' : ''}: ${brl(l.q * l.v)}`));
   L.push('');
   if (d) L.push(`Subtotal: ${brl(sub)}`, `Desconto de 10% (${q} unidades): -${brl(d)}`);
-  L.push(`Total: ${brl(tot)}`);
+  L.push(`Total: ${brl(tot)}${modo === 'Entrega' ? ' + frete' : ''}`);
   if (bri) L.push(`Brinde: ${bri} Mini Jesus`);
   L.push(`Receber: ${modo}`);
+  const data = document.getElementById('data').value.trim(), end = document.getElementById('end').value.trim();
+  if (data) L.push(`Para quando: ${data}`);
+  if (modo === 'Entrega') L.push(`Endereço (para simular o frete): ${end || 'vou informar'}`, 'Podem simular o frete para mim?');
   if (nome) L.push(`Nome: ${nome}`);
   return L.join('\n');
 };
@@ -371,7 +373,7 @@ document.getElementById('linhas').addEventListener('click', e => {
   if (b.dataset.m) { const i = +b.dataset.m; if (--sacola[i].q <= 0) sacola.splice(i, 1); }
   salva(); desenha(true);
 });
-['nome', 'modo'].forEach(id => document.getElementById(id).addEventListener('input', () => desenha()));
+['nome', 'modo', 'data', 'end'].forEach(id => document.getElementById(id).addEventListener('input', () => { document.getElementById('endl').hidden = document.getElementById('modo').value !== 'Entrega'; desenha(); }));
 document.getElementById('zaph').href = document.getElementById('zapf').href = wa('Olá, Gran Dooces! Quero encomendar panetones de Natal.');
 document.getElementById('zape').href = wa('Olá, Gran Dooces! Quero um orçamento de panetones para empresa.\nEmpresa:\nQuantidade aproximada:\nData de entrega:');
 document.getElementById('avise').href = wa('Olá, Gran Dooces! Quero ser avisado quando os brownies e as tortas chegarem.');
