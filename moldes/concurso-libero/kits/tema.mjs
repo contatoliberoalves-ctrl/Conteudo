@@ -7,6 +7,7 @@
 // tj-pb = índigo, amarelo de sol e lilás, com o sol nascente da Ponta do Seixas (onde o sol nasce primeiro nas Américas) e carimbo amarelo.
 // pc-pe = carvão, vermelho e papel de cordel, com cortes de xilogravura (a gravura do cordel nordestino) e carimbo creme.
 // seduc-sp = verde de lousa, giz rosa e papel de caderno, com a folha quadriculada com margem (o caderno de aula) e carimbo amarelo-giz.
+// sedf = concreto arroxeado, rosa de ipê e cobogó de Brasília (quartos de círculo, como nos painéis de Athos Bulcão).
 // pm-sp = asfalto noturno, azul de sirene e branco, com divisas em V (as divisas da farda) em fileiras desencontradas e carimbo branco-gelo.
 // tj-sp = café torrado, azul cobalto e pedra, com o mosaico da calçada paulista (o mapa do estado em pedra portuguesa, de Mirthes Bernardes) e carimbo caramelo.
 export const TEMAS = {
@@ -50,6 +51,12 @@ export const TEMAS = {
     realce: '#E1E9FC', zebra: '#FAF8F4', sobre: '#F4F7FF', caixa: '#A0968D', pauta: '#D6CDC0', fora: '#C7C2BE', neutro: '#EBE5DC',
     vazado: 'rgba(201,216,250,.20)', brilho: 'rgba(47,98,217,.26)',
   },
+  'sedf': { nome: 'Ipê e cobogó', textura: 'cobogo',
+    escuro: '#1D1424', escuro2: '#251A2E', escuro3: '#33243F', papel: '#F7F4F6', tinta: '#140D19',
+    cor: '#D23C8C', corForte: '#A8236A', claro: '#F8C8E1', areia: '#EEE6EA', carimbo: '#F6E9F0',
+    cinza: '#6B5F70', corpo: '#2A2030', borda: '#E4DAE1', fio: '#ECE4EA', trilho: '#EEE7EC', suave: '#E99AC4',
+    realce: '#FBE3EF', zebra: '#FBF8FA', sobre: '#FDF1F7', caixa: '#A28FA6', pauta: '#D8CCD5', fora: '#CFC4CC', neutro: '#EFE8EC',
+    vazado: 'rgba(248,200,225,.20)', brilho: 'rgba(210,60,140,.28)' },
   'pm-sp': {
     nome: 'Divisa e sirene', textura: 'divisa',
     escuro: '#121821', escuro2: '#18212D', escuro3: '#22303F', papel: '#F4F6F8', tinta: '#0C1219',
@@ -112,7 +119,11 @@ export const divisa = (cor, op = .14, lado = 96) => {
   const w = lado, h = lado * .6, v = (x, y, k = 1) => `<path d='M${(x - w * .12 * k).toFixed(1)} ${y.toFixed(1)}l${(w * .12 * k).toFixed(1)} ${(h * .16 * k).toFixed(1)}l${(w * .12 * k).toFixed(1)} ${(-h * .16 * k).toFixed(1)}'/><path d='M${(x - w * .12 * k).toFixed(1)} ${(y + h * .12).toFixed(1)}l${(w * .12 * k).toFixed(1)} ${(h * .16 * k).toFixed(1)}l${(w * .12 * k).toFixed(1)} ${(-h * .16 * k).toFixed(1)}' stroke-opacity='${op * .55}'/>`;
   return uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}' fill='none' stroke='${cor}' stroke-opacity='${op}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${v(w * .25, h * .12)}${v(w * .75, h * .62)}${v(-w * .25, h * .62)}${v(w * 1.25, h * .12)}</svg>`);
 };
-export const tex = (c, cor, op, lado) => ({ dunas, xilo, muralha, sol, mosaico, caderno, divisa }[c.textura] || dunas)(cor, op, lado);
+export const cobogo = (cor, op = .14, lado = 96) => {
+  const l = lado, m = l / 2;
+  return uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${l}' height='${l}' viewBox='0 0 ${l} ${l}' fill='none' stroke='${cor}' stroke-opacity='${op}' stroke-width='2'><rect x='1' y='1' width='${l - 2}' height='${l - 2}' stroke-opacity='${op * .45}'/><path d='M1 ${m}A${m - 1} ${m - 1} 0 0 1 ${m} 1'/><path d='M${l - 1} ${m}A${m - 1} ${m - 1} 0 0 1 ${m} ${l - 1}'/><circle cx='${m}' cy='${m}' r='${l * .09}' fill='${cor}' fill-opacity='${op * .7}' stroke='none'/></svg>`);
+};
+export const tex = (c, cor, op, lado) => ({ dunas, xilo, muralha, sol, mosaico, caderno, divisa, cobogo }[c.textura] || dunas)(cor, op, lado);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Carimbo redondo com a data da prova (mesmo desenho da Revisão em Dicas).
 export const carimbo = ({ px = 150, cor, topo, base, centro, sub, giro = -12, id = 'c' }) => `<svg width="${px}" height="${px}" viewBox="0 0 200 200" style="display:block;transform:rotate(${giro}deg)"><defs><path id="${id}a" d="M100 100m-74 0a74 74 0 1 1 148 0"/><path id="${id}b" d="M100 100m-82 0a82 82 0 0 0 164 0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="${cor}" stroke-width="5"/><circle cx="100" cy="100" r="60" fill="none" stroke="${cor}" stroke-width="2.5"/><text font-family="Sora,sans-serif" font-weight="700" font-size="15.5" letter-spacing="3" fill="${cor}"><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${esc(topo)}</textPath></text><text font-family="Sora,sans-serif" font-weight="700" font-size="15.5" letter-spacing="3" fill="${cor}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(base)}</textPath></text><text x="100" y="${sub ? 108 : 116}" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="50" fill="${cor}">${esc(centro)}</text>${sub ? `<text x="100" y="130" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="12.5" letter-spacing="2" fill="${cor}">${esc(sub)}</text>` : ''}</svg>`;
