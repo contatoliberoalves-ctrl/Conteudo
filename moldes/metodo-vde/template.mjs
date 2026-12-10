@@ -42,7 +42,7 @@ function arcos(t, lado = 'direita', y = 540, n = 6) {
 const rodape = t => `<div style="position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;align-items:center;${FONTE};font-size:24px;font-weight:500;color:${t.escuro ? 'rgba(255,255,255,.75)' : COR.cinza};z-index:6">
     <span>${PERFIS}</span><span style="font-weight:700;letter-spacing:.14em;color:${t.kicker}">MÉTODO VDE</span></div>`;
 // Número num quadradinho (degradê nas páginas claras, translúcido no degradê).
-const numero = (n, t, tam = 84) => `<span style="flex:none;width:${tam}px;height:${tam}px;border-radius:${Math.round(tam * .26)}px;background:${t.escuro ? 'rgba(255,255,255,.14)' : DEG_H};color:#fff;display:flex;align-items:center;justify-content:center;${FONTE};font-weight:700;font-size:${Math.round(tam * .4)}px">${esc(n)}</span>`;
+const numero = (n, t, tam = 84) => `<span style="flex:none;width:${tam}px;height:${tam}px;border-radius:${Math.round(tam * .26)}px;background:${t.escuro ? 'rgba(255,255,255,.14)' : DEG_H};color:#fff;display:flex;align-items:center;justify-content:center;${FONTE};font-weight:700;font-size:${Math.round(tam * .4 * Math.min(1, 3.2 / Math.max(1, String(n ?? '').length)))}px;white-space:nowrap">${esc(n)}</span>`;
 // Fonte dos dados no pé do slide (campo "nota").
 const nota = (s, t) => s.nota ? `<div style="position:absolute;left:120px;right:120px;bottom:96px;${FONTE};font-size:21px;line-height:1.35;color:${t.escuro ? 'rgba(255,255,255,.7)' : COR.cinza};z-index:5">${esc(s.nota)}</div>` : '';
 const topo = (s, t, px = 92) => `<div style="position:absolute;left:120px;right:120px;top:90px;display:flex;flex-direction:column;gap:12px;z-index:3">${kick(s.kicker, t)}${tit(s, t, px, 220)}</div>`;
@@ -182,7 +182,7 @@ const TIPOS = {
       return `<div style="position:absolute;left:${x}px;top:${y}px;width:300px;height:420px;border-radius:30px;transform:rotate(${rot}deg);transform-origin:50% 120%;
         background:${ult ? '#fff' : 'rgba(255,255,255,.1)'};border:3px solid ${ult ? '#fff' : 'rgba(201,184,255,.55)'};box-shadow:0 24px 50px rgba(10,4,40,.35);display:flex;flex-direction:column;justify-content:space-between;padding:28px 30px">
         <span style="${FONTE};font-size:20px;font-weight:700;letter-spacing:.16em;color:${ult ? COR.indigo : COR.lavanda}">PEÇA</span>
-        <span style="${TITULO};font-size:${ult ? 230 : 54}px;line-height:.9;color:${ult ? 'transparent' : '#fff'};${ult ? `background:${DEG_H};-webkit-background-clip:text;background-clip:text;` : ''}text-align:${ult ? 'center' : 'left'};${ult ? '' : 'position:absolute;left:30px;top:70px'}">${esc(c)}</span>
+        <span style="${TITULO};font-size:${ult ? 230 : Math.min(54, Math.round(170 / Math.max(1, String(c).length)))}px;line-height:.9;color:${ult ? 'transparent' : '#fff'};${ult ? `background:${DEG_H};-webkit-background-clip:text;background-clip:text;` : ''}text-align:${ult ? 'center' : 'left'};${ult ? '' : 'position:absolute;left:30px;top:70px'}">${esc(c)}</span>
         <span style="${FONTE};font-size:20px;font-weight:600;color:${ult ? COR.roxo : 'rgba(255,255,255,.7)'}">${ult ? 'OAB 48' : 'já caiu'}</span></div>`;
     };
     return `${arcos(t, 'direita', 540, 8)}
