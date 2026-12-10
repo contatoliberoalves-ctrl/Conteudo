@@ -10660,20 +10660,15 @@
       {
         "tipo": "capa",
         "tema": "blue",
-        "pre": "Aprovado ontem na Câmara",
+        "foto": "mercado-livre-van.jpg",
+        "fotoPos": "center 0%",
         "titulo": [
           "Imposto das",
-          "[[big techs]]:",
-          "o que muda?"
+          "[[big techs]]"
         ],
-        "texto": "Cide-Digital de 5%: quem paga, quanto rende e por que o Mercado Livre reagiu",
-        "objeto": {
-          "img": "money_bag.png",
-          "x": 740,
-          "y": 120,
-          "tam": 280,
-          "rot": -8
-        }
+        "texto": "O Mercado Livre ameaçou rever investimentos. Entenda a nova cobrança de 5%",
+        "semArraste": true,
+        "ts": 108
       },
       {
         "tipo": "texto",
@@ -10820,68 +10815,7 @@
         "botao": "Comente sua opinião"
       }
     ],
-    "legenda": "Imposto das big techs: o que foi aprovado ontem na Câmara.\n\nA Câmara aprovou o texto-base do PL 6155/2026, que cria a Cide-Digital: uma contribuição de 5% sobre a receita bruta das grandes plataformas digitais no Brasil. Tecnicamente não é imposto, é uma Cide, prevista no art. 149 da Constituição.\n\nO governo estima arrecadar R$ 7 bilhões em 2027. O Mercado Livre disse que pode rever investimentos e contratações no Brasil para 2027. O texto ainda vai ao Senado.\n\nE você, acha justo? Comenta aqui.\n\n#direitoconstitucional #bigtechs #direitotributario #oab #concursos"
-  },
-  {
-    "id": "cide-digital-big-techs-capa-a",
-    "titulo": "Imposto das big techs: a Cide-Digital aprovada na Câmara (capa A)",
-    "tema": "PL 6155/2026, Cide-Digital (5% sobre receita bruta de big techs), art. 149 da CF, reação do Mercado Livre, arrecadação estimada",
-    "fonte": "Agência Câmara (9/12/2026), Olhar Digital (9/12/2026), InfoMoney (9/12/2026), Reuters/Money Times (9/12/2026)",
-    "slides": [
-      {
-        "tipo": "capa",
-        "tema": "blue",
-        "estilo": "formulario",
-        "pre": "Aprovado ontem na Câmara",
-        "titulo": [
-          "Imposto das",
-          "[[big techs]]"
-        ],
-        "ts": 120,
-        "url": "camara.leg.br/pl-6155-2026",
-        "janela": "Nova cobrança: Cide-Digital",
-        "campos": [
-          {
-            "rotulo": "Quem paga",
-            "valor": "Big techs e marketplaces"
-          },
-          {
-            "rotulo": "Alíquota",
-            "valor": "5% da receita bruta no Brasil"
-          },
-          {
-            "rotulo": "Estimativa 2027",
-            "valor": "R$ 7 bilhões"
-          }
-        ],
-        "botao": "Cobrar",
-        "carimbo": [
-          "Aprovado",
-          "na Câmara"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cide-digital-big-techs-capa-b",
-    "titulo": "Imposto das big techs: a Cide-Digital aprovada na Câmara (capa B)",
-    "tema": "PL 6155/2026, Cide-Digital (5% sobre receita bruta de big techs), art. 149 da CF, reação do Mercado Livre, arrecadação estimada",
-    "fonte": "Agência Câmara (9/12/2026), Olhar Digital (9/12/2026), InfoMoney (9/12/2026), Reuters/Money Times (9/12/2026)",
-    "slides": [
-      {
-        "tipo": "capa",
-        "tema": "dark",
-        "estilo": "numero",
-        "numero": "5%",
-        "kicker": "Aprovado na Câmara",
-        "titulo": [
-          "Imposto das",
-          "[[big techs]]"
-        ],
-        "texto": "5% sobre a receita bruta: quem paga, quanto rende e por que o Mercado Livre reagiu",
-        "aneis": true,
-        "ts": 130
-      }
-    ]
+    "legenda": "Imposto das big techs: o que foi aprovado ontem na Câmara.\n\nA Câmara aprovou o texto-base do PL 6155/2026, que cria a Cide-Digital: uma contribuição de 5% sobre a receita bruta das grandes plataformas digitais no Brasil. Tecnicamente não é imposto, é uma Cide, prevista no art. 149 da Constituição.\n\nO governo estima arrecadar R$ 7 bilhões em 2027. O Mercado Livre disse que pode rever investimentos e contratações no Brasil para 2027. O texto ainda vai ao Senado.\n\nE você, acha justo? Comenta aqui.\n\nFoto: Vitorperrut555/Wikimedia Commons (CC BY-SA 4.0).\n\n#direitoconstitucional #bigtechs #direitotributario #oab #concursos",
+    "creditoFoto": "Carro do Mercado Livre, Vitorperrut555, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Carro_do_Mercado_Livre.jpg"
   }
 ]
