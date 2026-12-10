@@ -165,7 +165,7 @@ const CENAS = {
       <div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(#fff 78%,#fff0)"></div>
       <div style="position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(#fff0,#fff 34%)"></div>
       <div style="position:absolute;left:60px;right:60px;top:170px;text-align:center">${nat(s.gancho, s.ts || 70)}</div>
-      <div style="position:absolute;left:60px;right:60px;bottom:400px;text-align:center;${an('bate', .35, t0 + (s.tFim || d * .55))}">${natDestaque(s.fim, s.tf || 70)}</div>`;
+      <div style="position:absolute;left:60px;right:60px;bottom:400px;text-align:center;${an('bate', .35, t0 + (s.fFim ? d * s.fFim : s.tFim || d * .55))}">${natDestaque(s.fim, s.tf || 70)}</div>`;
   },
   // cortes: recortes da prova trocando seco (um por tempo de música), com contador
   cortes(s, t0, ev, d) {
@@ -410,26 +410,26 @@ const VIDEOS = {
     { tipo: 'flash', dur: 8, gancho: 'O nome [[João]] apareceu na prova do ENAC', n: 37, de: 'vezes', pergunta: 'Marca o [[João]] da sua turma.' }] },
   // Formatos com material real na tela e legenda nativa (v.cru tira a moldura do perfil). Sem narração.
   'print-questao-523-palavras': { n: '18', cru: 'claro', cenas: [
-    { tipo: 'rolagem', dur: 8, img: 'q66.jpg', altura: 1077, topo: 400, gancho: 'A FGV chamou isso de UMA questão', fim: '523 palavras. Você leu até o fim?', tFim: 3.6 }] },
+    { tipo: 'rolagem', dur: 8, img: 'q66.jpg', altura: 1077, topo: 400, fFim: .45, fala: 'A FGV chamou isso de uma questão. Quinhentas e vinte e três palavras. Você leu até o fim?',  gancho: 'A FGV chamou isso de UMA questão', fim: '523 palavras. Você leu até o fim?', tFim: 3.6 }] },
   'print-joao-na-prova': { n: '19', cru: 'claro', cenas: [
-    { tipo: 'cortes', dur: 8, gancho: 'Alguém avisa a FGV que existem outros nomes', itens: [
+    { tipo: 'cortes', dur: 8, gancho: 'Alguém avisa a FGV que existem outros nomes', final: 2.8, fala: 'Alguém avisa a FGV que existem outros nomes. João apareceu trinta e sete vezes na prova do ENAC.',  itens: [
       { img: 'joao-10.jpg', n: 4 }, { img: 'joao-26.jpg', n: 8 }, { img: 'joao-38.jpg', n: 11 }, { img: 'joao-42.jpg', n: 21 }, { img: 'joao-45.jpg', n: 24 }],
       total: '37x', fim: 'João no ENAC 2026.2. Marca o João da turma' }] },
   'print-cnj-nova-regra': { n: '20', cru: 'escuro', cenas: [
-    { tipo: 'noticia', dur: 8, img: 'cnj.jpg', tarja: 'ATENÇÃO, CONCURSEIRO', gancho: 'O CNJ mudou a regra do concurso de cartório', itens: ['Acabou o sorteio das vagas reservadas', 'Banca especializada obrigatória', 'Corregedoria Nacional em todas as etapas'] }] },
+    { tipo: 'noticia', dur: 8, img: 'cnj.jpg', fala: 'Atenção, concurseiro: o CNJ mudou a regra do concurso de cartório. Acabou o sorteio das vagas reservadas, a banca especializada virou obrigatória e a Corregedoria Nacional acompanha todas as etapas.',  tarja: 'ATENÇÃO, CONCURSEIRO', gancho: 'O CNJ mudou a regra do concurso de cartório', itens: ['Acabou o sorteio das vagas reservadas', 'Banca especializada obrigatória', 'Corregedoria Nacional em todas as etapas'] }] },
   // Lote de dez/2026: úteis e com fato por trás (gabarito oficial da FGV, 24/11). Prints do caderno oficial.
   'print-q35-cursos-x-fgv': { n: '21', cru: 'claro', cenas: [
-    { tipo: 'rolagem', dur: 9, img: 'of-q35.jpg', altura: 1502, topo: 400, gancho: 'Os 3 gabaritos extraoficiais marcaram A', fim: 'A FGV marcou B. E você?', tFim: 3.4 }] },
+    { tipo: 'rolagem', dur: 9, img: 'of-q35.jpg', altura: 1502, topo: 400, fFim: .52, fala: 'Nessa questão do ENAC, os três gabaritos extraoficiais marcaram a letra A. A FGV marcou B. E você?',  gancho: 'Os 3 gabaritos extraoficiais marcaram A', fim: 'A FGV marcou B. E você?', tFim: 3.4 }] },
   'print-q82-tres-respostas': { n: '22', cru: 'claro', cenas: [
-    { tipo: 'rolagem', dur: 8, img: 'of-q82.jpg', altura: 677, topo: 520, gancho: '3 cursos, 3 respostas: A, C e E', fim: 'A FGV ficou com a A. Acertou?', tFim: 3.2 }] },
+    { tipo: 'rolagem', dur: 8, img: 'of-q82.jpg', altura: 677, topo: 520, fFim: .5, fala: 'Três cursos, três respostas diferentes pra mesma questão do ENAC. A FGV ficou com a letra A. Acertou?',  gancho: '3 cursos, 3 respostas: A, C e E', fim: 'A FGV ficou com a A. Acertou?', tFim: 3.2 }] },
   'print-apenas-na-alternativa': { n: '23', cru: 'claro', cenas: [
-    { tipo: 'cortes', dur: 9, gancho: 'Viu “apenas” na alternativa? Desconfia', itens: [
+    { tipo: 'cortes', dur: 9, gancho: 'Viu “apenas” na alternativa? Desconfia', fala: 'Viu a palavra apenas na alternativa? Desconfia. No ENAC, ela apareceu em quarenta e quatro alternativas. Só seis estavam certas.',  itens: [
       { img: 'ap-82.jpg', n: 4 }, { img: 'ap-10.jpg', n: 8 }, { img: 'ap-57.jpg', n: 12 }, { img: 'ap-93.jpg', n: 16 }, { img: 'ap-86.jpg', n: 18 }],
       total: '6 de 44', fim: 'alternativas com “apenas” estavam certas. Salva pra próxima prova', final: 2.8 }] },
   'print-letra-que-mais-saiu': { n: '24', cru: 'claro', cenas: [
-    { tipo: 'rolagem', dur: 8, img: 'gab-c.jpg', altura: 556, topo: 560, gancho: 'A letra que mais saiu no ENAC 2026.2', fim: 'C: 30 vezes. E: só 10', tFim: 2.8 }] },
+    { tipo: 'rolagem', dur: 8, img: 'gab-c.jpg', altura: 556, topo: 560, fFim: .4, fala: 'A letra que mais saiu no ENAC foi a C: trinta vezes. A letra E, só dez.',  gancho: 'A letra que mais saiu no ENAC 2026.2', fim: 'C: 30 vezes. E: só 10', tFim: 2.8 }] },
   'print-datas-do-enac': { n: '25', cru: 'claro', cenas: [
-    { tipo: 'rolagem', dur: 8, img: 'datas.jpg', altura: 662, topo: 540, gancho: 'Fez o ENAC? Anota essas 3 datas', fim: '22/12 · 07/01 · 18/01. Manda pra quem fez', tFim: 2.8, tf: 60 }] },
+    { tipo: 'rolagem', dur: 8, img: 'datas.jpg', altura: 662, topo: 540, fFim: .3, fala: 'Fez o ENAC? Anota três datas: vinte e dois de dezembro, sete de janeiro e dezoito de janeiro. Manda pra quem fez a prova com você.',  gancho: 'Fez o ENAC? Anota essas 3 datas', fim: '22/12 · 07/01 · 18/01. Manda pra quem fez', tFim: 2.8, tf: 60 }] },
 };
 
 // ---------- narração ----------
@@ -512,7 +512,8 @@ async function main() {
     await page.close();
     ev.dur = total;
     fs.writeFileSync(path.join(tmp, 'eventos.json'), JSON.stringify(ev));
-    execFileSync('python3', [path.join(root, 'trilha.py'), path.join(tmp, 'eventos.json'), path.join(tmp, 'trilha.wav')], { stdio: 'inherit' });
+    if (v.cru) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', total.toFixed(3), path.join(tmp, 'trilha.wav')]);
+    else execFileSync('python3', [path.join(root, 'trilha.py'), path.join(tmp, 'eventos.json'), path.join(tmp, 'trilha.wav')], { stdio: 'inherit' });
     const base = ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, '%05d.jpg'), '-i', path.join(tmp, 'trilha.wav')];
     const fim = ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '19', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', total.toFixed(3), '-movflags', '+faststart'];
     execFileSync('ffmpeg', [...base, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', ...fim, path.join(out, `${id}${vozes.length ? '-sem-voz' : ''}.mp4`)]);
