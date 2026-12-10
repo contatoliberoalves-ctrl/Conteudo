@@ -10,7 +10,7 @@ const OUT = path.join(root, 'saida', 'festival-fatias'); fs.rmSync(OUT, { recurs
 
 const C = { vi: '#6D0F1E', vi2: '#560A17', vi3: '#3F0610', ou: '#E8CF95', ou2: '#D6B26B', cr: '#FBF1F1', tx: '#2A1216', amb: '#F2AC3E' };
 const U = f => 'file://' + path.join(root, 'fotos-natal', f);
-const EV = { dia: 'Quinta-feira', hora: 'a partir das 14h', local: 'Churrasco Grego do Thiago', end: 'Av. da Integração, 1 · Vila Eduardo · Petrolina' };
+const EV = { dia: 'Quinta, 17/12', data: '17 de dezembro', hora: 'a partir das 14h', local: 'Churrasco Grego do Thiago', end: 'Av. da Integração, 1 · Vila Eduardo · Petrolina' };
 const SAB = [['Chocolate Nobre'], ['Ninho'], ['Kinder'], ['Ninho com Nutella'], ['Pistache'], ['Dubai'], ['Kinder Bueno', 1], ['Ninho com Morango', 1]];
 
 const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,100;1,9..144,400..900,100&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ const collab = (cor = C.cr, s = 1) => `<div style="display:flex;align-items:cent
 
 // Bloco de data e hora em duas colunas.
 const quando = (s = 1, fundo = 'rgba(0,0,0,.28)', borda = C.ou) => `<div style="display:inline-grid;grid-template-columns:auto auto;border:${2 * s}px solid ${borda};border-radius:${22 * s}px;background:${fundo};overflow:hidden">
-  <div style="padding:${18 * s}px ${30 * s}px;border-right:${2 * s}px solid ${borda}"><div class="caps" style="font-size:${15 * s}px;color:${C.ou};letter-spacing:.2em">Dia</div><div class="f" style="font-weight:800;font-size:${44 * s}px;line-height:1.05;margin-top:${4 * s}px">${EV.dia}</div></div>
+  <div style="padding:${18 * s}px ${30 * s}px;border-right:${2 * s}px solid ${borda}"><div class="caps" style="font-size:${15 * s}px;color:${C.ou};letter-spacing:.2em">Quinta-feira</div><div class="f" style="font-weight:800;font-size:${44 * s}px;line-height:1.05;margin-top:${4 * s}px">${EV.data}</div></div>
   <div style="padding:${18 * s}px ${30 * s}px"><div class="caps" style="font-size:${15 * s}px;color:${C.ou};letter-spacing:.2em">A partir das</div><div class="f" style="font-weight:800;font-size:${44 * s}px;line-height:1.05;margin-top:${4 * s}px">14h</div></div></div>`;
 
 const onde = (cor = C.cr, s = 1) => `<div style="display:flex;gap:${12 * s}px;align-items:flex-start;color:${cor}">${pin(C.ou, 28 * s)}<div><div style="font-weight:700;font-size:${26 * s}px">No ${EV.local}</div><div style="font-size:${22 * s}px;opacity:.82;margin-top:${4 * s}px">${EV.end}</div></div></div>`;
@@ -112,9 +112,106 @@ const hoje = (w, h) => `<div class="pg" style="width:${w}px;height:${h}px;backgr
     <div style="margin-top:30px;display:flex;justify-content:center;text-align:left">${onde()}</div>
   </div></div>`;
 
+
+// ---------- Telas únicas (feed 1080×1350): cada uma traz o essencial sozinha ----------
+const foto = (f, pos = 'center', extra = '') => `background:url(${U(f)}) ${pos}/cover;${extra}`;
+const rodapeInfo = (cor = C.cr, fundo = C.vi3) => `<div style="position:absolute;left:0;right:0;bottom:0;background:${fundo};color:${cor};padding:28px 72px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px">
+  <div><div class="f" style="font-weight:800;font-size:34px;line-height:1.1">${EV.dia} · a partir das 14h</div><div style="font-size:21px;opacity:.85;margin-top:6px">No ${EV.local} · ${EV.end}</div></div></div>`;
+
+// A · Data gigante + foto do pistache.
+const tuData = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.vi}">
+  <div style="position:absolute;top:56px;left:72px">${collab(C.cr, .85)}</div>
+  <div style="position:absolute;right:72px;top:150px;width:420px;height:800px;border-radius:220px 220px 28px 28px;${foto('festival/pist-30.jpg', '52% 55%')}"></div>
+  <div style="position:absolute;left:72px;top:170px;width:470px">
+    <div class="caps" style="font-size:20px;color:${C.ou};letter-spacing:.3em">Próxima quinta</div>
+    <div class="tit" style="font-size:330px;line-height:.82;color:${C.ou};margin-top:26px;letter-spacing:-.05em">17</div>
+    <div class="caps" style="font-size:40px;letter-spacing:.32em;margin-top:18px">Dezembro</div>
+    <div style="width:80px;height:3px;background:${C.ou};margin:34px 0"></div>
+    <div class="f" style="font-weight:700;font-size:46px;line-height:1.1">Quinta-feira<br>a partir das 14h</div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:1000px">
+    <div class="tit" style="font-size:112px">Festival <i>de Fatias</i></div>
+    <div style="margin-top:30px">${onde()}</div></div></div>`;
+
+// B · Grade de quatro fotos com o cartão no meio.
+const tuGrade = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.vi3}">
+  <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px">
+    <div style="${foto('festival/choc-33.jpg', '50% 48%')}"></div><div style="${foto('festival/pist-30.jpg', '50% 55%')}"></div>
+    <div style="${foto('cardapio/dubai.jpg', '50% 55%')}"></div><div style="${foto('cardapio/recheio-maos.jpg', '50% 50%')}"></div></div>
+  <div style="position:absolute;inset:0;background:rgba(30,4,9,.28)"></div>
+  <div style="position:absolute;left:110px;right:110px;top:50%;transform:translateY(-50%);background:${C.vi};border-radius:36px;padding:52px 56px 50px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:2px solid rgba(232,207,149,.5)">
+    <div style="display:flex;justify-content:center">${collab(C.cr, .78)}</div>
+    <div class="tit" style="font-size:118px;margin-top:34px">Festival<br><i>de Fatias</i></div>
+    <div style="font-size:25px;color:#F3DADD;margin-top:22px;line-height:1.4">Panetone recheado em fatia, oito sabores</div>
+    <div style="margin-top:30px">${quando(.92)}</div>
+    <div style="font-size:22px;margin-top:24px;line-height:1.45"><b>No ${EV.local}</b><br><span style="opacity:.82">${EV.end}</span></div></div></div>`;
+
+// C · Ingresso com canhoto do cupom (QR).
+const tuIngresso = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.cr}">
+  <div style="position:absolute;inset:0;${foto('festival/choc-33.jpg', '50% 45%')};filter:blur(0px)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,16,.55),rgba(63,6,16,.85))"></div>
+  <div style="position:absolute;left:130px;right:130px;top:70px;bottom:70px;background:${C.cr};border-radius:30px;color:${C.tx};
+    -webkit-mask:radial-gradient(circle 34px at 0 790px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 34px at 100% 790px,#0000 98%,#000) right/51% 100% no-repeat">
+    <div style="padding:52px 60px 0;text-align:center">
+      <div style="display:flex;justify-content:center">${collab(C.vi, .74)}</div>
+      <div class="caps" style="font-size:17px;color:${C.vi};letter-spacing:.3em;margin-top:40px">Ingresso para o</div>
+      <div class="tit" style="font-size:124px;color:${C.vi};margin-top:18px">Festival<br><i style="color:${C.ou2}">de Fatias</i></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:38px;border-top:2px solid #E8D5D7;border-bottom:2px solid #E8D5D7">
+        <div style="padding:20px 0;border-right:2px solid #E8D5D7"><div class="caps" style="font-size:14px;color:#9A7F84">Quando</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:6px">Quinta, 17/12</div></div>
+        <div style="padding:20px 0"><div class="caps" style="font-size:14px;color:#9A7F84">Horário</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:6px">A partir das 14h</div></div></div>
+      <div style="font-size:22px;line-height:1.45;margin-top:22px"><b>No ${EV.local}</b><br><span style="color:#7A6266">${EV.end}</span></div>
+    </div>
+    <div style="position:absolute;left:44px;right:44px;top:788px;border-top:3px dashed #D9C2C5"></div>
+    <div style="position:absolute;left:60px;right:60px;top:836px;display:flex;align-items:center;gap:36px">
+      <img src="${U('festival/qr.png')}" style="width:320px;height:320px;image-rendering:pixelated;flex:none">
+      <div><div class="f" style="font-weight:800;font-size:50px;line-height:1.05;color:${C.vi}">Ganhe um cupom de desconto</div>
+      <div style="font-size:22px;line-height:1.4;color:#6B5458;margin-top:14px">Aponte a câmera e entre no grupo da Gran Dooces no WhatsApp.</div></div></div>
+  </div></div>`;
+
+// D · Encontro das duas marcas: preto e âmbar do Churrasco Grego em cima, vinho da Gran Dooces embaixo.
+const tuEncontro = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.vi}">
+  <div style="position:absolute;left:0;right:0;top:0;height:560px;background:#0E0B0A"></div>
+  <div style="position:absolute;left:0;right:0;top:80px;text-align:center">
+    <img src="${U('festival/churrasco-logo.png')}" style="width:120px;height:120px;border-radius:50%">
+    <div class="caps" style="font-size:24px;letter-spacing:.2em;color:${C.amb};margin-top:22px">O Churrasco Grego do Thiago recebe</div></div>
+  <div style="position:absolute;left:50%;top:560px;transform:translate(-50%,-50%);width:420px;height:420px;border-radius:50%;${foto('festival/choc-33.jpg', '50% 47%')};box-shadow:0 0 0 10px ${C.ou},0 30px 60px -20px rgba(0,0,0,.7)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:800px;text-align:center">
+    <div class="caps" style="font-size:20px;letter-spacing:.3em;color:${C.ou}">da Gran Dooces</div>
+    <div class="tit" style="font-size:120px;margin-top:14px">Festival <i>de Fatias</i></div>
+    <div style="margin-top:34px">${quando(.95)}</div>
+    <div style="font-size:22px;margin-top:24px;opacity:.88">${EV.end}</div></div></div>`;
+
+// E · Sabores tipográficos: os oito nomes como cartaz de parede.
+const tuSabores = () => {
+  const cores = [C.vi, C.ou2, C.vi, C.vi2, C.ou2, C.vi, C.vi2, C.ou2];
+  const nomes = SAB.map(([n, novo], i) => `<span style="color:${cores[i]}">${n}${novo ? '<sup class="caps" style="font:800 16px/1 DM Sans;letter-spacing:.1em;color:#fff;background:' + C.vi + ';border-radius:999px;padding:6px 9px 5px;margin-left:8px;vertical-align:28px">novo</sup>' : ''}</span>`).join('<span style="color:#D9C2C5"> · </span>');
+  return `<div class="pg" style="width:1080px;height:1350px;background:${C.cr}">
+  <div style="position:absolute;top:56px;left:72px">${collab(C.vi, .8)}</div>
+  <div style="position:absolute;left:72px;right:72px;top:190px">
+    <div class="caps" style="font-size:20px;color:${C.vi};letter-spacing:.3em">Festival de Fatias · oito sabores</div>
+    <div class="f" style="font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-.02em;margin-top:30px">${nomes}</div></div>
+  <div style="position:absolute;left:72px;right:72px;top:770px;height:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="border-radius:22px;${foto('festival/choc-33.jpg', '50% 47%')}"></div><div style="border-radius:22px;${foto('festival/pist-30.jpg', '50% 55%')}"></div><div style="border-radius:22px;${foto('cardapio/recheio-maos.jpg', '50% 50%')}"></div></div>
+  ${rodapeInfo()}</div>`;
+};
+
+// F · Foto cheia com frase curta.
+const tuFrase = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.vi3}">
+  <div style="position:absolute;inset:0;${foto('cardapio/recheio-maos.jpg', '50% 42%')}"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 20%,rgba(25,4,8,0) 42%,rgba(63,6,16,.94) 72%)"></div>
+  <div style="position:absolute;top:56px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
+  <div style="position:absolute;left:72px;right:72px;bottom:72px">
+    <div class="tit" style="font-size:112px">Próxima quinta<br>tem <i>fatia recheada</i></div>
+    <div style="font-size:28px;color:#F3DADD;margin-top:24px">Festival de Fatias da Gran Dooces · oito sabores</div>
+    <div style="display:flex;gap:16px;margin-top:30px;flex-wrap:wrap">
+      <div style="background:${C.ou};color:${C.vi3};border-radius:999px;padding:14px 24px;font-weight:800;font-size:26px">Quinta, 17/12 · 14h</div>
+      <div style="border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 22px;font-weight:700;font-size:24px">No ${EV.local}</div></div></div></div>`;
+
 const P = [
   ['feed', '1-cartaz', 1080, 1350, cartaz], ['feed', '2-sabores', 1080, 1350, sabores], ['feed', '3-cupom', 1080, 1350, cupom],
   ['stories', '1-cartaz', 1080, 1920, cartaz], ['stories', '2-sabores', 1080, 1920, sabores], ['stories', '3-cupom', 1080, 1920, cupom], ['stories', '4-e-hoje', 1080, 1920, hoje],
+  ['tela-unica', 'A-data', 1080, 1350, tuData], ['tela-unica', 'B-grade', 1080, 1350, tuGrade], ['tela-unica', 'C-ingresso', 1080, 1350, tuIngresso],
+  ['tela-unica', 'D-encontro', 1080, 1350, tuEncontro], ['tela-unica', 'E-sabores', 1080, 1350, tuSabores], ['tela-unica', 'F-frase', 1080, 1350, tuFrase],
 ];
 
 const launch = {};
