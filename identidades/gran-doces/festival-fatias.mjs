@@ -25,18 +25,23 @@ const HEAD = `<meta charset="utf-8"><link href="https://fonts.googleapis.com/css
 const pin = (cor, px = 26) => `<svg viewBox="0 0 24 24" style="width:${px}px;height:${px}px;flex:none" fill="none" stroke="${cor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>`;
 
 // Assinatura da parceria: marca Gran Dooces × logo do Churrasco Grego.
-const collab = (cor = C.cr, s = 1) => `<div style="display:flex;align-items:center;gap:${22 * s}px;color:${cor}">
-  <div style="text-align:center;line-height:1"><div class="f" style="font-weight:800;font-size:${40 * s}px;letter-spacing:-.01em">Gran Dooces</div><div class="caps" style="font-size:${12 * s}px;letter-spacing:.42em;margin-top:${6 * s}px;margin-right:-.42em">Confeitaria</div></div>
-  <div style="font-size:${30 * s}px;font-weight:400;opacity:.7">×</div>
-  <div style="display:flex;align-items:center;gap:${12 * s}px"><img src="${U('festival/churrasco-logo.png')}" style="width:${62 * s}px;height:${62 * s}px;border-radius:50%;box-shadow:0 0 0 ${2 * s}px rgba(255,255,255,.18)">
-  <div class="caps" style="font-size:${15 * s}px;letter-spacing:.1em;line-height:1.2">Churrasco Grego<br>do Thiago</div></div></div>`;
+const collab = (cor = C.cr, s = 1) => { const claro = cor !== C.cr; const tc = claro ? '#1A1210' : C.amb; return `<div style="display:flex;align-items:center;gap:${24 * s}px;color:${cor}">
+  <div style="text-align:center;line-height:1"><div class="f" style="font-weight:800;font-size:${42 * s}px;letter-spacing:-.01em">Gran Dooces</div><div class="caps" style="font-size:${12 * s}px;letter-spacing:.42em;margin-top:${6 * s}px;margin-right:-.42em">Confeitaria</div></div>
+  <div style="font-size:${34 * s}px;font-weight:400;opacity:.7">×</div>
+  <div style="display:flex;align-items:center;gap:${14 * s}px"><img src="${U('festival/churrasco-logo.png')}" style="width:${78 * s}px;height:${78 * s}px;border-radius:50%;box-shadow:0 0 0 ${3 * s}px ${C.amb}">
+  <div class="f" style="font-weight:800;font-size:${29 * s}px;line-height:1.02;color:${tc};letter-spacing:-.005em">Churrasco Grego<br>do Thiago</div></div></div>`; };
+
+// Selo do parceiro: preto e âmbar do Churrasco Grego, usado onde aparece o local.
+const thiago = (s = 1) => `<span style="display:inline-flex;align-items:center;gap:${14 * s}px;background:#0E0B0A;border:${2 * s}px solid ${C.amb};border-radius:999px;padding:${8 * s}px ${26 * s}px ${8 * s}px ${8 * s}px;text-align:left;vertical-align:middle">
+  <img src="${U('festival/churrasco-logo.png')}" style="width:${56 * s}px;height:${56 * s}px;border-radius:50%;flex:none">
+  <span style="line-height:1.05"><span class="caps" style="display:block;font-size:${13 * s}px;color:${C.amb};letter-spacing:.2em">Na casa do parceiro</span><span class="f" style="display:block;font-weight:800;font-size:${27 * s}px;color:#FFF6E8;margin-top:${5 * s}px;white-space:nowrap">Churrasco Grego do Thiago</span></span></span>`;
 
 // Bloco de data e hora em duas colunas.
 const quando = (s = 1, fundo = 'rgba(0,0,0,.28)', borda = C.ou) => `<div style="display:inline-grid;grid-template-columns:auto auto;border:${2 * s}px solid ${borda};border-radius:${22 * s}px;background:${fundo};overflow:hidden">
   <div style="padding:${18 * s}px ${30 * s}px;border-right:${2 * s}px solid ${borda}"><div class="caps" style="font-size:${15 * s}px;color:${C.ou};letter-spacing:.2em">Quinta-feira</div><div class="f" style="font-weight:800;font-size:${44 * s}px;line-height:1.05;margin-top:${4 * s}px">${EV.data}</div></div>
   <div style="padding:${18 * s}px ${30 * s}px"><div class="caps" style="font-size:${15 * s}px;color:${C.ou};letter-spacing:.2em">A partir das</div><div class="f" style="font-weight:800;font-size:${44 * s}px;line-height:1.05;margin-top:${4 * s}px">14h</div></div></div>`;
 
-const onde = (cor = C.cr, s = 1) => `<div style="display:flex;gap:${12 * s}px;align-items:flex-start;color:${cor}">${pin(C.ou, 28 * s)}<div><div style="font-weight:700;font-size:${26 * s}px">No ${EV.local}</div><div style="font-size:${22 * s}px;opacity:.82;margin-top:${4 * s}px">${EV.end}</div></div></div>`;
+const onde = (cor = C.cr, s = 1) => `<div style="color:${cor}">${thiago(s)}<div style="display:flex;gap:${8 * s}px;align-items:center;font-size:${22 * s}px;opacity:.88;margin-top:${14 * s}px">${pin(C.ou, 24 * s)}${EV.end}</div></div>`;
 
 // 1 · Cartaz: foto da fatia puxando o recheio, título grande, quando e onde.
 const cartaz = (w, h) => {
@@ -69,7 +74,7 @@ const sabores = (w, h) => {
       <div style="font-size:22px;color:#EBCDD1;margin-top:22px;line-height:1.4">Recheio generoso do miolo até a borda.</div>
     </div>
     <div style="position:absolute;left:0;right:0;bottom:0;background:${C.vi3};padding:26px 72px;display:flex;justify-content:space-between;align-items:center;gap:20px">
-      <div class="f" style="font-weight:800;font-size:32px">${EV.dia} · 14h</div><div class="caps" style="font-size:16px;color:${C.ou};letter-spacing:.14em;text-align:right">No ${EV.local}</div></div></div>`;
+      <div class="f" style="font-weight:800;font-size:32px">${EV.dia} · 14h</div>${thiago(.82)}</div></div>`;
   return `<div class="pg" style="width:${w}px;height:${h}px;background:${C.vi}">
     <img src="${U('festival/pist-30.jpg')}" style="position:absolute;left:0;top:0;width:100%;height:760px;object-fit:cover;object-position:50% 56%">
     <div style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(25,4,8,.9) 0%,rgba(25,4,8,.55) 20%,rgba(25,4,8,0) 38%,rgba(109,15,30,0) 70%,${C.vi} 100%)"></div>
@@ -78,7 +83,7 @@ const sabores = (w, h) => {
       <div class="tit" style="font-size:118px">Escolha<br><i>sua fatia</i></div>
       <div style="margin-top:40px">${lista}</div>
       <div class="f" style="font-weight:800;font-size:38px;margin-top:40px">${EV.dia} · a partir das 14h</div>
-      <div class="caps" style="font-size:18px;color:${C.ou};letter-spacing:.14em;margin-top:10px">No ${EV.local}</div>
+      <div style="margin-top:18px">${thiago(.95)}</div>
     </div></div>`;
 };
 
@@ -96,7 +101,7 @@ const cupom = (w, h) => {
       <div class="caps" style="font-size:${st ? 19 : 17}px;color:${C.vi};letter-spacing:.16em;margin-top:${st ? 22 : 18}px">Aponte a câmera do celular</div></div>
   </div>
   <div style="position:absolute;left:0;right:0;bottom:${st ? 0 : 0}px;background:${C.vi};color:${C.cr};padding:${st ? '40px 80px 250px' : '26px 72px'};display:flex;justify-content:space-between;align-items:center;gap:20px;${st ? 'flex-direction:column;text-align:center' : ''}">
-    <div class="f" style="font-weight:800;font-size:${st ? 40 : 32}px">${EV.dia} · a partir das 14h</div><div class="caps" style="font-size:${st ? 18 : 16}px;color:${C.ou};letter-spacing:.14em;${st ? '' : 'text-align:right'}">No ${EV.local}</div></div></div>`;
+    <div class="f" style="font-weight:800;font-size:${st ? 40 : 32}px">${EV.dia} · a partir das 14h</div>${thiago(st ? .95 : .8)}</div></div>`;
 };
 
 // 4 · Story do dia: É hoje.
@@ -116,7 +121,7 @@ const hoje = (w, h) => `<div class="pg" style="width:${w}px;height:${h}px;backgr
 // ---------- Telas únicas (feed 1080×1350): cada uma traz o essencial sozinha ----------
 const foto = (f, pos = 'center', extra = '') => `background:url(${U(f)}) ${pos}/cover;${extra}`;
 const rodapeInfo = (cor = C.cr, fundo = C.vi3) => `<div style="position:absolute;left:0;right:0;bottom:0;background:${fundo};color:${cor};padding:28px 72px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px">
-  <div><div class="f" style="font-weight:800;font-size:34px;line-height:1.1">${EV.dia} · a partir das 14h</div><div style="font-size:21px;opacity:.85;margin-top:6px">No ${EV.local} · ${EV.end}</div></div></div>`;
+  <div><div class="f" style="font-weight:800;font-size:34px;line-height:1.1">${EV.dia} · a partir das 14h</div><div style="font-size:21px;opacity:.85;margin-top:6px">${EV.end}</div></div>${thiago(.8)}</div>`;
 
 // A · Data gigante + foto do pistache.
 const tuData = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.vi}">
@@ -144,7 +149,7 @@ const tuGrade = () => `<div class="pg" style="width:1080px;height:1350px;backgro
     <div class="tit" style="font-size:118px;margin-top:34px">Festival<br><i>de Fatias</i></div>
     <div style="font-size:25px;color:#F3DADD;margin-top:22px;line-height:1.4">Panetone recheado em fatia, oito sabores</div>
     <div style="margin-top:30px">${quando(.92)}</div>
-    <div style="font-size:22px;margin-top:24px;line-height:1.45"><b>No ${EV.local}</b><br><span style="opacity:.82">${EV.end}</span></div></div></div>`;
+    <div style="margin-top:26px">${thiago(.88)}</div><div style="font-size:21px;margin-top:12px;opacity:.85">${EV.end}</div></div></div>`;
 
 // C · Ingresso com canhoto do cupom (QR).
 const tuIngresso = () => `<div class="pg" style="width:1080px;height:1350px;background:${C.cr}">
@@ -159,7 +164,7 @@ const tuIngresso = () => `<div class="pg" style="width:1080px;height:1350px;back
       <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:38px;border-top:2px solid #E8D5D7;border-bottom:2px solid #E8D5D7">
         <div style="padding:20px 0;border-right:2px solid #E8D5D7"><div class="caps" style="font-size:14px;color:#9A7F84">Quando</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:6px">Quinta, 17/12</div></div>
         <div style="padding:20px 0"><div class="caps" style="font-size:14px;color:#9A7F84">Horário</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:6px">A partir das 14h</div></div></div>
-      <div style="font-size:22px;line-height:1.45;margin-top:22px"><b>No ${EV.local}</b><br><span style="color:#7A6266">${EV.end}</span></div>
+      <div style="margin-top:22px">${thiago(.85)}</div><div style="font-size:20px;color:#7A6266;margin-top:10px">${EV.end}</div>
     </div>
     <div style="position:absolute;left:44px;right:44px;top:788px;border-top:3px dashed #D9C2C5"></div>
     <div style="position:absolute;left:60px;right:60px;top:836px;display:flex;align-items:center;gap:36px">
@@ -205,7 +210,7 @@ const tuFrase = () => `<div class="pg" style="width:1080px;height:1350px;backgro
     <div style="font-size:28px;color:#F3DADD;margin-top:24px">Festival de Fatias da Gran Dooces · oito sabores</div>
     <div style="display:flex;gap:16px;margin-top:30px;flex-wrap:wrap">
       <div style="background:${C.ou};color:${C.vi3};border-radius:999px;padding:14px 24px;font-weight:800;font-size:26px">Quinta, 17/12 · 14h</div>
-      <div style="border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 22px;font-weight:700;font-size:24px">No ${EV.local}</div></div></div></div>`;
+      ${thiago(.8)}</div></div></div>`;
 
 const P = [
   ['feed', '1-cartaz', 1080, 1350, cartaz], ['feed', '2-sabores', 1080, 1350, sabores], ['feed', '3-cupom', 1080, 1350, cupom],
