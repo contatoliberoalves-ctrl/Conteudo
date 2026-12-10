@@ -43,6 +43,8 @@ const rodape = t => `<div style="position:absolute;left:120px;right:120px;bottom
     <span>${PERFIS}</span><span style="font-weight:700;letter-spacing:.14em;color:${t.kicker}">MÉTODO VDE</span></div>`;
 // Número num quadradinho (degradê nas páginas claras, translúcido no degradê).
 const numero = (n, t, tam = 84) => `<span style="flex:none;width:${tam}px;height:${tam}px;border-radius:${Math.round(tam * .26)}px;background:${t.escuro ? 'rgba(255,255,255,.14)' : DEG_H};color:#fff;display:flex;align-items:center;justify-content:center;${FONTE};font-weight:700;font-size:${Math.round(tam * .4)}px">${esc(n)}</span>`;
+// Fonte dos dados no pé do slide (campo "nota").
+const nota = (s, t) => s.nota ? `<div style="position:absolute;left:120px;right:120px;bottom:96px;${FONTE};font-size:21px;line-height:1.35;color:${t.escuro ? 'rgba(255,255,255,.7)' : COR.cinza};z-index:5">${esc(s.nota)}</div>` : '';
 const topo = (s, t, px = 92) => `<div style="position:absolute;left:120px;right:120px;top:90px;display:flex;flex-direction:column;gap:12px;z-index:3">${kick(s.kicker, t)}${tit(s, t, px, 220)}</div>`;
 
 const TIPOS = {
@@ -170,6 +172,73 @@ const TIPOS = {
     return `${topo(s, t, 80)}
     <div data-fit="esqueleto" data-min="20" style="position:absolute;left:120px;right:120px;top:${s.titulo ? 270 : 180}px;bottom:120px;display:grid;grid-template-columns:repeat(${ps.length || 3},1fr);gap:28px;align-items:stretch;${FONTE};font-size:${s.corpo || 30}px;overflow:hidden;z-index:3">${ps.map(card).join('')}</div>${rodape(t)}`;
   },
+  // Capa de lançamento (variação autoral da capa): mesmo degradê e Poppins, com selo de data/horário em contorno
+  // e uma pilha de "cartas" de peça à direita (a última com "?"). Campos: kicker, titulo, texto, selo (linhas),
+  // cartas (rótulos, ex.: ["MS","ADI","AP","?"]), etiqueta (texto pequeno acima do título).
+  capaLanc(s, t) {
+    const cartas = lista(s.cartas), n = cartas.length;
+    const carta = (c, i) => {
+      const ult = i === n - 1, rot = (i - (n - 1) / 2) * 6, x = i * 105, y = Math.abs(i - (n - 1) / 2) * 22;
+      return `<div style="position:absolute;left:${x}px;top:${y}px;width:300px;height:420px;border-radius:30px;transform:rotate(${rot}deg);transform-origin:50% 120%;
+        background:${ult ? '#fff' : 'rgba(255,255,255,.1)'};border:3px solid ${ult ? '#fff' : 'rgba(201,184,255,.55)'};box-shadow:0 24px 50px rgba(10,4,40,.35);display:flex;flex-direction:column;justify-content:space-between;padding:28px 30px">
+        <span style="${FONTE};font-size:20px;font-weight:700;letter-spacing:.16em;color:${ult ? COR.indigo : COR.lavanda}">PEÇA</span>
+        <span style="${TITULO};font-size:${ult ? 230 : 54}px;line-height:.9;color:${ult ? 'transparent' : '#fff'};${ult ? `background:${DEG_H};-webkit-background-clip:text;background-clip:text;` : ''}text-align:${ult ? 'center' : 'left'};${ult ? '' : 'position:absolute;left:30px;top:70px'}">${esc(c)}</span>
+        <span style="${FONTE};font-size:20px;font-weight:600;color:${ult ? COR.roxo : 'rgba(255,255,255,.7)'}">${ult ? 'OAB 48' : 'já caiu'}</span></div>`;
+    };
+    return `${arcos(t, 'direita', 540, 8)}
+    ${s.etiqueta ? `<div style="position:absolute;left:120px;top:80px;display:flex;gap:16px;align-items:center;z-index:4"><span style="background:#fff;color:${COR.roxo};border-radius:12px;padding:10px 22px;${FONTE};font-size:24px;font-weight:700;letter-spacing:.12em">${esc(s.etiqueta)}</span></div>` : ''}
+    <div style="position:absolute;left:120px;top:150px;bottom:150px;width:1060px;display:flex;flex-direction:column;justify-content:center;gap:28px;z-index:3">
+      ${kick(s.kicker, t)}${tit(s, t, 120, 560)}${barra(t)}
+      ${s.texto ? `<div style="font-size:34px;max-width:960px">${par(s.texto, t)}</div>` : ''}
+    </div>
+    <div style="position:absolute;left:1180px;top:330px;width:640px;height:520px;z-index:3">${cartas.map(carta).join('')}</div>
+    ${s.selo ? `<div style="position:absolute;right:90px;top:70px;width:230px;height:230px;border-radius:50%;border:4px solid ${COR.lavanda};display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);z-index:5;text-align:center;${FONTE};color:#fff;background:rgba(46,5,117,.55)">
+      ${lista(s.selo).map((l, i) => `<span style="font-size:${i === 1 ? 64 : 22}px;font-weight:${i === 1 ? 800 : 700};letter-spacing:${i === 1 ? '-.02em' : '.14em'};line-height:1.05;color:${i === 1 ? '#fff' : COR.lavanda}">${esc(l)}</span>`).join('')}</div>` : ''}
+    ${rodape(t)}`;
+  },
+  // Gráfico de barras horizontais: itens = [rótulo, valor, obs]; "destaque" = quantas barras em degradê (padrão 3);
+  // "unidade" após o número; "nota" (fonte) no pé.
+  barras(s, t) {
+    const its = lista(s.itens), max = Math.max(...its.map(i => i[1])), dq = s.destaque ?? 3;
+    const linha = ([r, v, o], i) => `<div style="display:grid;grid-template-columns:${s.rotulo || 520}px 1fr;gap:30px;align-items:center">
+      <span style="text-align:right;font-weight:${i < dq ? 700 : 500};line-height:1.15;color:${t.txt}">${rico(r, t)}</span>
+      <div style="display:flex;align-items:center;gap:22px"><div style="height:1.25em;width:${Math.max(3, v / max * 78)}%;border-radius:999px;background:${i < dq ? DEG_H : t.escuro ? 'rgba(201,184,255,.55)' : COR.lavanda}"></div>
+      <span style="white-space:nowrap;font-size:.82em;font-weight:700;color:${t.escuro ? COR.lavanda : COR.indigo}">${esc(v)}${s.unidade ? ' ' + esc(s.unidade) : ''}${o ? `<span style="font-weight:400;color:${t.escuro ? t.txt : COR.cinza}"> · ${esc(o)}</span>` : ''}</span></div></div>`;
+    return `${topo(s, t)}
+    <div data-fit="barras" data-min="18" style="position:absolute;left:120px;right:120px;top:${s.titulo ? 320 : 180}px;bottom:${s.nota ? 170 : 130}px;display:flex;flex-direction:column;justify-content:center;gap:${its.length > 8 ? 16 : 24}px;${FONTE};font-size:${s.corpo || (its.length > 8 ? 30 : 34)}px;overflow:hidden;z-index:3">${its.map(linha).join('')}</div>
+    ${nota(s, t)}${rodape(t)}`;
+  },
+  // Linha do tempo dos exames: itens = [exame, peça, família]; famílias ganham cores (a "familias" lista a ordem).
+  linha(s, t) {
+    const its = lista(s.itens), fams = lista(s.familias);
+    const cor = f => [DEG_H, COR.indigo, COR.lavanda, '#8E7CF0', COR.cinza][Math.max(0, fams.indexOf(f))];
+    const claro = f => fams.indexOf(f) === 2;
+    return `${topo(s, t)}
+    <div style="position:absolute;left:120px;right:120px;top:${s.titulo ? 360 : 220}px;z-index:3;${FONTE}">
+      <div style="position:absolute;left:0;right:0;top:66px;height:6px;border-radius:3px;background:${t.escuro ? 'rgba(255,255,255,.25)' : COR.borda}"></div>
+      <div style="display:grid;grid-template-columns:repeat(${its.length},1fr);gap:14px;position:relative">
+        ${its.map(([ex, p, f]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+          <span style="font-size:28px;font-weight:700;color:${t.kicker}">${esc(ex)}</span>
+          <span style="width:30px;height:30px;border-radius:50%;background:${cor(f)};border:6px solid ${t.escuro ? COR.meio : '#fff'};box-shadow:0 0 0 2px ${t.escuro ? 'rgba(255,255,255,.3)' : COR.borda}"></span>
+          <span style="width:100%;min-height:210px;border-radius:22px;background:${f === '?' ? '#fff' : cor(f)};${f === '?' ? `border:4px dashed ${COR.roxo};` : ''}color:${claro(f) || f === '?' ? COR.roxo : '#fff'};display:flex;align-items:center;justify-content:center;padding:14px 10px;font-size:${f === '?' ? 90 : s.corpo || 26}px;font-weight:700;line-height:1.15">${rico(p, TEMAS.degrade)}</span></div>`).join('')}
+      </div>
+      ${fams.length ? `<div style="display:flex;gap:34px;justify-content:center;margin-top:46px;font-size:26px;font-weight:500;color:${t.txt}">${fams.map(f => `<span style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;border-radius:8px;background:${cor(f)}"></span>${esc(f)}</span>`).join('')}</div>` : ''}
+    </div>${nota(s, t)}${rodape(t)}`;
+  },
+  // CTA final com QR code: titulo, texto, itens (o que vem), qr (imagem em fotos/ do molde; sem ele, quadro tracejado), legendaQr.
+  qr(s, t, ctx) {
+    const img = s.qr ? `<img src="${ctx?.foto ? ctx.foto(s.qr) : s.qr}" style="width:100%;height:100%;object-fit:contain">`
+      : `<div style="width:100%;height:100%;border:5px dashed ${COR.lavanda};border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;${FONTE};font-size:30px;font-weight:600;color:${COR.roxo};padding:30px">QR code do simulado</div>`;
+    return `${arcos(t, 'esquerda', 540, 7)}
+    <div style="position:absolute;left:120px;top:130px;bottom:150px;width:1060px;display:flex;flex-direction:column;justify-content:center;gap:26px;z-index:3">
+      ${kick(s.kicker, t)}${tit(s, t, 104, 380)}${barra(t)}${s.texto ? `<div style="font-size:36px">${par(s.texto, t)}</div>` : ''}
+      ${lista(s.itens).length ? `<div style="display:flex;flex-direction:column;gap:14px;${FONTE};font-size:32px;color:#fff">${lista(s.itens).map(x => `<div style="display:flex;gap:18px;align-items:center"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#fff;color:${COR.roxo};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px">✓</span><span>${rico(x, t)}</span></div>`).join('')}</div>` : ''}
+    </div>
+    <div style="position:absolute;right:140px;top:50%;transform:translateY(-50%);width:520px;display:flex;flex-direction:column;align-items:center;gap:24px;z-index:4">
+      <div style="width:520px;height:520px;background:#fff;border-radius:40px;padding:40px;box-shadow:0 30px 60px rgba(10,4,40,.35)">${img}</div>
+      ${s.legendaQr ? `<span style="background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:14px 30px;${FONTE};font-size:26px;font-weight:600;text-align:center">${esc(s.legendaQr)}</span>` : ''}
+    </div>${rodape(t)}`;
+  },
   // Fechamento: título, texto e botão.
   fim(s, t) {
     return `${arcos(t, 'direita', 540, 7)}
@@ -180,7 +249,7 @@ const TIPOS = {
   },
 };
 
-export function renderCarrossel(c) {
+export function renderCarrossel(c, ctx) {
   const slides = lista(c.slides), avisos = [];
   slides.forEach((s, i) => {
     if (!TEMAS[s.tema]) avisos.push(`slide ${i + 1}: tema "${s.tema}" não existe (use ${Object.keys(TEMAS).join(', ')})`);
@@ -191,7 +260,7 @@ export function renderCarrossel(c) {
 <style>*{box-sizing:border-box}body{margin:0;${FONTE};-webkit-font-smoothing:antialiased}section{position:relative;width:${W}px;height:${H}px;overflow:hidden}</style></head><body>
 ${slides.map((s, i) => {
     const t = TEMAS[s.tema] || TEMAS.branco;
-    return `<section id="slide-${i + 1}" style="background:${t.bg}">${faixa(t)}${(TIPOS[s.tipo] || TIPOS.texto)(s, t)}</section>`;
+    return `<section id="slide-${i + 1}" style="background:${t.bg}">${faixa(t)}${(TIPOS[s.tipo] || TIPOS.texto)(s, t, ctx)}${['barras', 'linha', 'qr', 'capaLanc'].includes(s.tipo) ? '' : nota(s, t)}</section>`;
   }).join('\n')}
 </body></html>`;
   return { html, total: slides.length, avisos, largura: W, altura: H };

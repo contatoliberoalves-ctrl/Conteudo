@@ -2491,5 +2491,797 @@
         "botao": "Bons estudos!"
       }
     ]
+  },
+  {
+    "id": "lancamento-oab48-aula",
+    "titulo": "Última chamada pra repescagem! Qual peça vai cair na OAB 48?",
+    "tema": "Aula de lançamento extra (segunda, 14.12, 20h): peças mais cobradas, últimos 10 exames, teses, artigos e simulado extra",
+    "slides": [
+      {
+        "tipo": "capaLanc",
+        "tema": "degrade",
+        "etiqueta": "AULA DE LANÇAMENTO EXTRA",
+        "kicker": "Direito Constitucional · 2ª fase OAB",
+        "titulo": [
+          "Última chamada",
+          "pra repescagem!",
+          "Qual peça vai",
+          "cair na [[OAB 48]]?"
+        ],
+        "ts": 104,
+        "texto": "O que a FGV cobrou em 47 exames, a peça mais provável e as teses para garantir pontos.",
+        "selo": [
+          "SEGUNDA",
+          "14.12",
+          "ÀS 20H"
+        ],
+        "cartas": [
+          "MS",
+          "ADI",
+          "AP",
+          "?"
+        ]
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "Hoje",
+        "titulo": [
+          "O que você",
+          "[[leva]] desta aula"
+        ],
+        "itens": [
+          "As **peças mais cobradas** pela FGV em 47 exames",
+          "As **peças dos últimos 10 exames** e o padrão que elas mostram",
+          "A **aposta**: a peça mais provável e as que não dá para largar",
+          "As **teses e os artigos** que mais pontuam em cada uma",
+          "Um **desafio** no fim e o **simulado extra** com gabarito"
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "A prova",
+        "titulo": [
+          "Repescagem da [[OAB 48]]"
+        ],
+        "cards": [
+          {
+            "icone": "1ª",
+            "titulo": "Fase já aproveitada",
+            "texto": "Quem reprovou na 2ª fase da 47 vai direto para a prova prática."
+          },
+          {
+            "icone": "5",
+            "titulo": "Pontos na peça",
+            "texto": "A metade da nota está numa peça só."
+          },
+          {
+            "icone": "4",
+            "titulo": "Questões de 1,25",
+            "texto": "Quatro questões discursivas."
+          },
+          {
+            "icone": "6",
+            "titulo": "Pontos para ser aprovado",
+            "texto": "Errar a peça quase sempre custa a aprovação."
+          }
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "01",
+        "kicker": "Parte 1",
+        "titulo": [
+          "As peças",
+          "[[mais cobradas]]"
+        ],
+        "texto": "O que a FGV pediu na peça de Constitucional, do exame 1 ao 47."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Ranking · 47 exames",
+        "titulo": [
+          "O que mais caiu na [[peça]]"
+        ],
+        "unidade": "x",
+        "itens": [
+          [
+            "Mandado de segurança",
+            10,
+            "8 individual + 2 coletivo"
+          ],
+          [
+            "ADI",
+            9,
+            ""
+          ],
+          [
+            "Ação popular",
+            8,
+            "inclui a OAB 47"
+          ],
+          [
+            "Recurso ordinário",
+            3,
+            ""
+          ],
+          [
+            "Recurso extraordinário",
+            3,
+            ""
+          ],
+          [
+            "MI coletivo",
+            2,
+            ""
+          ],
+          [
+            "ADC",
+            2,
+            ""
+          ],
+          [
+            "ADPF",
+            2,
+            ""
+          ],
+          [
+            "Reclamação",
+            2,
+            ""
+          ],
+          [
+            "Outras",
+            1,
+            "cada: HD, ADO, ACP, apelação, procedimento comum"
+          ]
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "comparar",
+        "tema": "lavanda",
+        "kicker": "O que mudou",
+        "titulo": [
+          "Antes x [[agora]]"
+        ],
+        "lados": [
+          {
+            "rotulo": "Exames 24 a 47",
+            "titulo": "Ações e remédios",
+            "itens": [
+              "**8** de controle concentrado",
+              "**6** mandados de segurança",
+              "**6** ações populares",
+              "**2** reclamações e 1 MI coletivo",
+              "Só **1** recurso (exame 30)"
+            ]
+          },
+          {
+            "rotulo": "Exames 1 a 23",
+            "titulo": "Mais recursos",
+            "itens": [
+              "**6** recursos (RO, RE e apelação)",
+              "**6** de controle concentrado",
+              "**4** mandados de segurança (+1 opcional)",
+              "**2** ações populares",
+              "HD, ADO, ADPF, ACP e MI: 1 cada"
+            ]
+          }
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Gráfico · exames 24 a 47",
+        "titulo": [
+          "Nos últimos 24 exames, [[sem recurso]]"
+        ],
+        "unidade": "x",
+        "destaque": 3,
+        "itens": [
+          [
+            "Controle concentrado",
+            8,
+            "ADI, ADC, ADPF"
+          ],
+          [
+            "Mandado de segurança",
+            6,
+            ""
+          ],
+          [
+            "Ação popular",
+            6,
+            ""
+          ],
+          [
+            "Reclamação",
+            2,
+            ""
+          ],
+          [
+            "MI coletivo",
+            1,
+            ""
+          ],
+          [
+            "Recurso",
+            1,
+            "só no exame 30"
+          ]
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "02",
+        "kicker": "Parte 2",
+        "titulo": [
+          "Os últimos",
+          "[[10 exames]]"
+        ],
+        "texto": "Do exame 38 ao 47: o que a banca vem pedindo."
+      },
+      {
+        "tipo": "linha",
+        "tema": "branco",
+        "kicker": "Linha do tempo",
+        "titulo": [
+          "As peças dos [[últimos 10 exames]]"
+        ],
+        "familias": [
+          "Mandado de segurança",
+          "Controle concentrado",
+          "Ação popular",
+          "Outros remédios e reclamação"
+        ],
+        "itens": [
+          [
+            "38",
+            "MI coletivo",
+            "Outros remédios e reclamação"
+          ],
+          [
+            "39",
+            "MS coletivo",
+            "Mandado de segurança"
+          ],
+          [
+            "40",
+            "ADI",
+            "Controle concentrado"
+          ],
+          [
+            "41",
+            "ADC",
+            "Controle concentrado"
+          ],
+          [
+            "42",
+            "Recla­mação",
+            "Outros remédios e reclamação"
+          ],
+          [
+            "43",
+            "MS",
+            "Mandado de segurança"
+          ],
+          [
+            "44",
+            "Ação popular",
+            "Ação popular"
+          ],
+          [
+            "45",
+            "MS",
+            "Mandado de segurança"
+          ],
+          [
+            "46",
+            "ADPF",
+            "Controle concentrado"
+          ],
+          [
+            "47",
+            "Ação popular",
+            "Ação popular"
+          ]
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "barras",
+        "tema": "lavanda",
+        "kicker": "Gráfico · exames 38 a 47",
+        "titulo": [
+          "Os 10 últimos em [[números]]"
+        ],
+        "unidade": "x",
+        "itens": [
+          [
+            "Mandado de segurança",
+            3,
+            "39 (coletivo), 43 e 45"
+          ],
+          [
+            "Controle concentrado",
+            3,
+            "40 ADI, 41 ADC, 46 ADPF"
+          ],
+          [
+            "Ação popular",
+            2,
+            "44 e 47"
+          ],
+          [
+            "MI coletivo",
+            1,
+            "38"
+          ],
+          [
+            "Reclamação",
+            1,
+            "42"
+          ]
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "linha",
+        "tema": "branco",
+        "kicker": "O padrão recente",
+        "titulo": [
+          "A banca está [[revezando]]"
+        ],
+        "corpo": 34,
+        "familias": [
+          "Mandado de segurança",
+          "Controle concentrado",
+          "Ação popular"
+        ],
+        "itens": [
+          [
+            "43",
+            "MS",
+            "Mandado de segurança"
+          ],
+          [
+            "44",
+            "Ação popular",
+            "Ação popular"
+          ],
+          [
+            "45",
+            "MS",
+            "Mandado de segurança"
+          ],
+          [
+            "46",
+            "ADPF",
+            "Controle concentrado"
+          ],
+          [
+            "47",
+            "Ação popular",
+            "Ação popular"
+          ],
+          [
+            "48",
+            "?",
+            "?"
+          ]
+        ],
+        "nota": "Desde o exame 43, MS e ação popular se alternam, com o controle concentrado no meio (46). Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "03",
+        "kicker": "Parte 3",
+        "titulo": [
+          "A [[aposta]]"
+        ],
+        "texto": "O que os números sugerem para a repescagem."
+      },
+      {
+        "tipo": "lista",
+        "tema": "branco",
+        "kicker": "Como apostar",
+        "titulo": [
+          "Os critérios",
+          "da [[aposta]]"
+        ],
+        "itens": [
+          "**Frequência**: o que mais caiu nos 47 exames",
+          "**Momento recente**: o que caiu nos últimos 10 exames",
+          "**Revezamento**: MS e ação popular se alternam desde o 43",
+          "**Ciclo**: a ADI não cai desde o exame 40",
+          "**Aposta não é garantia**: estude a principal sem largar as outras duas"
+        ]
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "As candidatas",
+        "titulo": [
+          "As [[3 peças]] na mesa"
+        ],
+        "cards": [
+          {
+            "icone": "MS",
+            "titulo": "Mandado de segurança",
+            "texto": "A que mais caiu (10x). Caiu no 43 e no 45."
+          },
+          {
+            "icone": "ADI",
+            "titulo": "Controle concentrado",
+            "texto": "14 vezes somando ADI, ADC, ADPF e ADO. A ADI não cai desde o 40."
+          },
+          {
+            "icone": "AP",
+            "titulo": "Ação popular",
+            "texto": "Caiu no 44 e no 47: é a mais recente."
+          },
+          {
+            "icone": "!",
+            "titulo": "Fique de olho",
+            "texto": "MI coletivo e reclamação também caíram nos últimos 10 exames."
+          }
+        ]
+      },
+      {
+        "tipo": "texto",
+        "tema": "branco",
+        "kicker": "Nossa aposta",
+        "titulo": [
+          "Aposta principal:",
+          "[[mandado de]]",
+          "[[segurança]]"
+        ],
+        "texto": [
+          "É a peça que **mais caiu** e entrou duas vezes nos últimos cinco exames (43 e 45).",
+          "Desde o 43, a banca vem **alternando** MS e ação popular, e a última foi ação popular (47).",
+          "Logo atrás: **ADI**, que não cai desde o exame 40. Não largue a **ação popular**."
+        ]
+      },
+      {
+        "tipo": "secao",
+        "tema": "degrade",
+        "numero": "04",
+        "kicker": "Parte 4",
+        "titulo": [
+          "Teses e [[artigos]]",
+          "que mais pontuam"
+        ],
+        "texto": "Se cair, é aqui que estão os pontos."
+      },
+      {
+        "tipo": "barras",
+        "tema": "branco",
+        "kicker": "Gráfico · teses na peça",
+        "titulo": [
+          "As teses que [[mais voltam]]"
+        ],
+        "unidade": "exames",
+        "itens": [
+          [
+            "Competência privativa da União",
+            13,
+            "art. 22"
+          ],
+          [
+            "Legalidade",
+            12,
+            "art. 5º, II e art. 37"
+          ],
+          [
+            "Princípios da Administração",
+            10,
+            "art. 37, caput"
+          ],
+          [
+            "Razoabilidade e proporcionalidade",
+            6,
+            ""
+          ],
+          [
+            "Isonomia",
+            5,
+            "art. 5º, caput"
+          ],
+          [
+            "Livre iniciativa",
+            5,
+            "art. 170"
+          ],
+          [
+            "Meio ambiente",
+            4,
+            "art. 225"
+          ],
+          [
+            "Dignidade da pessoa humana",
+            4,
+            "art. 1º, III"
+          ],
+          [
+            "Liberdade de expressão",
+            4,
+            "art. 5º, IV e IX"
+          ]
+        ],
+        "rotulo": 560,
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46 (176 teses). Contagem por exame em que a tese valeu ponto."
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "Se cair mandado de segurança",
+        "titulo": [
+          "Teses que mais voltam no [[MS]]"
+        ],
+        "corpo": 30,
+        "cards": [
+          {
+            "icone": "IX",
+            "titulo": "Liberdade de expressão, sem censura prévia",
+            "texto": "art. 5º, IV e IX · exames 12, 24, 34 e 39"
+          },
+          {
+            "icone": "XVI",
+            "titulo": "Reunião: basta o prévio aviso",
+            "texto": "art. 5º, XVI · exames 12, 24 e 34"
+          },
+          {
+            "icone": "II",
+            "titulo": "Decreto não pode contrariar a lei",
+            "texto": "art. 5º, II · exames 5 e 15"
+          },
+          {
+            "icone": "⚖",
+            "titulo": "Razoabilidade e proporcionalidade",
+            "texto": "exames 2, 15 e 39"
+          },
+          {
+            "icone": "170",
+            "titulo": "Livre iniciativa",
+            "texto": "art. 170 · exames 39 e 45"
+          },
+          {
+            "icone": "22",
+            "titulo": "Lei municipal que invade a União",
+            "texto": "art. 22 · exames 43 e 45"
+          }
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "cards",
+        "tema": "branco",
+        "kicker": "Se cair ADI",
+        "titulo": [
+          "Teses que mais voltam na [[ADI]]"
+        ],
+        "corpo": 30,
+        "cards": [
+          {
+            "icone": "22",
+            "titulo": "Competência privativa da União",
+            "texto": "art. 22 · 13 exames no total"
+          },
+          {
+            "icone": "30",
+            "titulo": "Interesse local do Município",
+            "texto": "art. 30, I · exames 30, 35 e 46"
+          },
+          {
+            "icone": "2º",
+            "titulo": "Separação de Poderes",
+            "texto": "exames 13 e 20"
+          },
+          {
+            "icone": "5º",
+            "titulo": "Isonomia nas ações afirmativas",
+            "texto": "art. 5º, caput · exames 33 e 41"
+          },
+          {
+            "icone": "⚖",
+            "titulo": "Proporcionalidade",
+            "texto": "exames 13 e 17"
+          },
+          {
+            "icone": "30, V",
+            "titulo": "Transporte coletivo é interesse local",
+            "texto": "exame 35"
+          }
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "cards",
+        "tema": "lavanda",
+        "kicker": "Se cair ação popular",
+        "titulo": [
+          "Teses que mais voltam na [[ação popular]]"
+        ],
+        "ts": 78,
+        "corpo": 30,
+        "cards": [
+          {
+            "icone": "37",
+            "titulo": "Moralidade e impessoalidade",
+            "texto": "art. 37, caput · exames 6, 18, 25, 37 e 44"
+          },
+          {
+            "icone": "4.717",
+            "titulo": "Ato lesivo, desvio de finalidade, nulidade",
+            "texto": "Lei 4.717/65, art. 2º · exames 18, 31, 37 e 44"
+          },
+          {
+            "icone": "225",
+            "titulo": "Lesão ao meio ambiente",
+            "texto": "art. 225 · exames 25, 28 e 37"
+          },
+          {
+            "icone": "29",
+            "titulo": "OAB 47: vereadores e o próprio subsídio",
+            "texto": "art. 29, VI: fixado para a legislatura seguinte"
+          },
+          {
+            "icone": "5º",
+            "titulo": "Legitimidade: só o cidadão",
+            "texto": "art. 5º, LXXIII + título de eleitor"
+          },
+          {
+            "icone": "$0",
+            "titulo": "Isenção de custas, salvo má-fé",
+            "texto": "art. 5º, LXXIII"
+          }
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "tabela",
+        "tema": "branco",
+        "kicker": "Vade mecum marcado",
+        "titulo": [
+          "Os [[artigos]] de cada candidata"
+        ],
+        "corpo": 28,
+        "colunas": [
+          "Peça",
+          "Cabimento e rito",
+          "Teses que mais voltam"
+        ],
+        "linhas": [
+          [
+            "Mandado de segurança",
+            "art. 5º, LXIX (coletivo: LXX) · Lei 12.016/09, arts. 1º e 7º, III (liminar)",
+            "art. 5º, II, IV, IX e XVI · art. 170 · art. 22"
+          ],
+          [
+            "ADI",
+            "art. 102, I, “a” · art. 103 (legitimados) · Lei 9.868/99, arts. 3º e 10 (cautelar)",
+            "art. 22 · art. 30, I · art. 2º · art. 5º, caput"
+          ],
+          [
+            "Ação popular",
+            "art. 5º, LXXIII · Lei 4.717/65, arts. 1º, 2º e 5º, § 4º (liminar)",
+            "art. 37, caput · art. 225 · art. 29, VI"
+          ]
+        ],
+        "nota": "Fonte: padrões de resposta da FGV, 2ª fase de Constitucional, exames 1 a 46, e padrão de resposta do exame 47 (ação popular)."
+      },
+      {
+        "tipo": "barras",
+        "tema": "lavanda",
+        "kicker": "Gráfico · questões",
+        "titulo": [
+          "E nas [[questões]]? Os artigos"
+        ],
+        "unidade": "questões",
+        "destaque": 4,
+        "itens": [
+          [
+            "art. 5º",
+            44,
+            "direitos individuais"
+          ],
+          [
+            "art. 102",
+            19,
+            "competência do STF"
+          ],
+          [
+            "art. 103",
+            19,
+            "legitimados"
+          ],
+          [
+            "art. 22",
+            19,
+            "competência privativa da União"
+          ],
+          [
+            "art. 25",
+            10,
+            "Estados"
+          ],
+          [
+            "art. 29",
+            9,
+            "Municípios"
+          ],
+          [
+            "art. 61",
+            9,
+            "iniciativa de leis"
+          ],
+          [
+            "art. 60",
+            8,
+            "emenda constitucional"
+          ]
+        ],
+        "rotulo": 300,
+        "nota": "Fonte: gabaritos da FGV das questões discursivas de Constitucional, exames 1 a 45 (172 questões; os exames 10 e 23 não estão no levantamento)."
+      },
+      {
+        "tipo": "questao",
+        "tema": "branco",
+        "kicker": "Desafio relâmpago",
+        "titulo": [
+          "Pelos [[dados]]…"
+        ],
+        "enunciado": "Qual peça de Constitucional a FGV mais cobrou do exame 1 ao 47?",
+        "alternativas": [
+          "ADI",
+          "Mandado de segurança",
+          "Ação popular",
+          "Recurso ordinário"
+        ],
+        "correta": 1
+      },
+      {
+        "tipo": "questao",
+        "tema": "lavanda",
+        "kicker": "Gabarito",
+        "titulo": [
+          "Mandado de [[segurança]]: 10 vezes"
+        ],
+        "enunciado": "Qual peça de Constitucional a FGV mais cobrou do exame 1 ao 47?",
+        "alternativas": [
+          "ADI: 9 vezes",
+          "Mandado de segurança: 10 vezes (8 individual + 2 coletivo)",
+          "Ação popular: 8 vezes, contando a OAB 47",
+          "Recurso ordinário: 3 vezes"
+        ],
+        "correta": 1,
+        "gabarito": true
+      },
+      {
+        "tipo": "qr",
+        "tema": "degrade",
+        "kicker": "Só para alunos",
+        "titulo": [
+          "Simulado [[extra]]",
+          "com gabarito"
+        ],
+        "texto": "Uma peça e quatro questões no padrão FGV, para treinar a aposta antes da prova.",
+        "itens": [
+          "Peça no padrão da repescagem",
+          "Gabarito comentado ponto a ponto",
+          "Exclusivo para alunos do Método VDE"
+        ],
+        "legendaQr": "Aponte a câmera e pegue o seu"
+      }
+    ],
+    "legenda": "Última chamada pra repescagem! Qual peça vai cair na OAB 48?\n\nAula de lançamento extra na segunda, 14/12, às 20h. A gente abre os dados da FGV: as peças mais cobradas em 47 exames, as peças dos últimos 10 exames, as teses e os artigos que mais pontuam e a aposta para a repescagem.\n\nNo fim, alunos do Método VDE recebem um simulado extra com gabarito.\n\nAtiva o lembrete e manda pra quem vai fazer a repescagem.\n\n#oab #repescagem #segundafase #direitoconstitucional #metodovde"
   }
 ]
