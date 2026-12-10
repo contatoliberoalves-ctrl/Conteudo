@@ -1,6 +1,6 @@
 import { html, useState, useEffect, useRef, useCallback, useMemo } from '../vendor/preact-htm.mjs';
-import { sb, mensagemErro, sincronizarRelogio, agoraServidor, corrigir, calcularPontos, notasEtapas, textoGabarito, TIPOS, MODOS, LETRAS, corDoNome, iniciais, fmt } from './core.js';
-import { Icone, Marca, confete, Contador } from './ui.js';
+import { sb, mensagemErro, sincronizarRelogio, agoraServidor, corrigir, calcularPontos, notasEtapas, textoGabarito, TIPOS, MODOS, LETRAS, corDoNome, iniciais, fmt, aplicarNivel, tempoDe, fmtTempo, nomeNivel, niveisDe, semNota, palavrasGrifo } from './core.js';
+import { Icone, Marca, confete, Contador, GrifoRevelado } from './ui.js';
 import { NOME_JOGO, LEMA, Brasas, Emblema, Convocacao, tocar, preCarregar, patente, nomeSeccional } from './jogos.js';
 
 // ---------- sessão do professor ----------
@@ -65,7 +65,12 @@ export function useSalaProf(codigo) {
         sb.from('aovivo_participantes').select('id,nome,email,seccional,pontos,acertos,sequencia,melhor_sequencia,criado_em').eq('sala_id', sala.id).order('criado_em'),
         sb.from('aovivo_respostas').select('id,pergunta_id,participante_id,resposta,ms,fracao,pontos,enviada_em').eq('sala_id', sala.id),
       ]);
-      setD({ sala, perguntas: pq.data || [], participantes: pa.data || [], respostas: re.data || [], erro: '' });
+      // as atividades desta sala: as escolhidas ao abrir (na ordem), no nível e com o tempo definidos para a sala
+      const todas = pq.data || [];
+      const escolhidas = sala.perguntas ? sala.perguntas.map((id) => todas.find((q) => q.id === id)).filter(Boolean) : todas;
+      const temNiveis = !!niveisDe(escolhidas);
+      const perguntas = escolhidas.map((q) => ({ ...aplicarNivel(q, sala.nivel), tempo: tempoDe(sala, q) }));
+      setD({ sala, perguntas, temNiveis, participantes: pa.data || [], respostas: re.data || [], erro: '' });
     } finally { ocupado.current = false; }
   }, [codigo]);
   useEffect(() => {
@@ -127,7 +132,7 @@ export function useSalaProf(codigo) {
     return { aguardando: 'Abrir respostas', aberta: 'Encerrar tempo', fechada: 'Revelar gabarito', revelada: 'Mostrar ranking' }[sala.fase]
       || (sala.indice + 1 < perguntas.length ? 'Próxima pergunta' : 'Encerrar e ver pódio');
   };
-  return { ...d, pergunta, respAtual, carregar, controlar, revelar, avancar, proximoRotulo };
+  return { ...d, pergunta, respAtual, carregar, controlar, revelar, avancar, proximoRotulo };   // perguntas já vêm no nível e com o tempo da sala
 }
 
 export function urlEntrada(codigo) {
@@ -181,7 +186,8 @@ export function Tela({ codigo }) {
     const k = (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter' || e.key === 'PageDown') { e.preventDefault(); st.avancar(); }
-      else if (e.key === 't' || e.key === 'T') st.controlar('mais_tempo');
+      else if (e.key === 't' || e.key === 'T') st.controlar('mais_tempo', e.shiftKey ? -15 : 15);
+      else if (e.key === 'm' || e.key === 'M') st.controlar('mais_tempo', 60);
       else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
       else if (e.key === 'l' || e.key === 'L') st.controlar('lobby');
       else if (e.key === 'v' || e.key === 'V') vinheta();
@@ -211,15 +217,15 @@ export function Tela({ codigo }) {
           <div class="p-codigo"><span>Entre em</span><b>${sala.codigo}</b><span style="opacity:.75">· ${participantes.length} <${Icone} n="pessoas" t="22" /></span></div></div>
         ${encerrada ? html`<${Podio} participantes=${participantes} final />`
           : sala.status === 'lobby' || !pergunta ? html`<${Lobby} sala=${sala} participantes=${participantes} />`
-          : sala.fase === 'aguardando' ? html`<${Intro} key=${pergunta.id} sala=${sala} pergunta=${pergunta} total=${perguntas.length} />`
+          : sala.fase === 'aguardando' ? html`<${Intro} key=${pergunta.id} sala=${sala} pergunta=${pergunta} total=${perguntas.length} nivel=${rotuloNivel(sala, st.temNiveis)} />`
           : sala.fase === 'ranking' ? html`<${RankingTela} key=${'r' + pergunta.id} participantes=${participantes} sala=${sala} total=${perguntas.length} />`
           : html`<${PerguntaTela} key=${pergunta.id + sala.fase} st=${st} rest=${rest} />`}
         ${abertura && html`<${Convocacao} modo="tela" titulo=${sala.titulo} jaTocando aoFim=${() => setAbertura(false)} />`}
       </div>
       <div class=${`dock ${dock ? '' : 'oculto'}`}>
-        <span class="info">${rotuloFase(sala, pergunta, perguntas)}</span>
+        <span class="info">${rotuloFase(sala, pergunta, perguntas)}${st.temNiveis ? ` · ${rotuloNivel(sala, true)}` : ''}</span>
         <button class="btn btn-p" onClick=${st.avancar} disabled=${encerrada}>${st.proximoRotulo()} <kbd>espaço</kbd></button>
-        ${sala.fase === 'aberta' && html`<button class="btn btn-s" onClick=${() => st.controlar('mais_tempo')}>+15s <kbd>T</kbd></button>`}
+        ${sala.fase === 'aberta' && html`<button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', -15)}>−15s</button><button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', 15)}>+15s <kbd>T</kbd></button><button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', 60)}>+1 min <kbd>M</kbd></button>`}
         <button class="btn btn-s" onClick=${vinheta}>Vinheta <kbd>V</kbd></button>
         <button class="btn btn-s" onClick=${() => setSom(!somLigado)}>${somLigado ? 'Som ligado' : 'Som desligado'} <kbd>S</kbd></button>
         <button class="btn btn-s" onClick=${() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()}>Tela cheia <kbd>F</kbd></button>
@@ -233,6 +239,8 @@ export function rotuloFase(sala, pergunta, perguntas) {
   if (sala.status === 'lobby' || !pergunta) return 'Sala de espera';
   const f = { aguardando: 'preparando', aberta: 'respostas abertas', fechada: 'tempo encerrado', revelada: 'gabarito revelado', ranking: 'ranking' }[sala.fase];
   return `Prova ${sala.indice + 1}/${perguntas.length} · ${f}`;
+}
+export function rotuloNivel(sala, temNiveis) { return temNiveis ? `nível ${nomeNivel(sala.nivel)}` : '';
 }
 
 function Lobby({ sala, participantes }) {
@@ -256,7 +264,7 @@ function Lobby({ sala, participantes }) {
     </div>`;
 }
 
-function Intro({ sala, pergunta, total }) {
+function Intro({ sala, pergunta, total, nivel }) {
   return html`
     <div class="p-intro" style="animation:surge .6s">
       <div class="emb-fundo"><${Emblema} t=${420} /></div>
@@ -264,7 +272,9 @@ function Intro({ sala, pergunta, total }) {
       <h1>${pergunta.titulo || TIPOS[pergunta.tipo]?.nome}</h1>
       <div class="linha-flex" style="gap:16px">
         <span class="chip branco" style="font-size:26px;padding:10px 24px">${TIPOS[pergunta.tipo]?.nome}</span>
-        ${pergunta.tempo > 0 && html`<span class="chip branco" style="font-size:26px;padding:10px 24px"><${Icone} n="relogio" t="26" /> ${pergunta.tempo}s</span>`}
+        ${nivel && html`<span class="chip branco" style="font-size:26px;padding:10px 24px;text-transform:capitalize">${nivel}</span>`}
+        ${pergunta.tipo === 'etapas' && html`<span class="chip branco" style="font-size:26px;padding:10px 24px">${(pergunta.conteudo.etapas || []).length} etapas</span>`}
+        <span class="chip branco" style="font-size:26px;padding:10px 24px"><${Icone} n="relogio" t="26" /> ${pergunta.tempo > 0 ? fmtTempo(pergunta.tempo) + (pergunta.tempo >= 60 ? ' min' : ' s') : 'sem limite'}</span>
         <span class="chip branco" style="font-size:26px;padding:10px 24px"><${Icone} n="raio" t="24" /> até ${fmt(Math.round(pergunta.pontos * 1.25))} pts</span>
       </div>
     </div>`;
@@ -302,10 +312,16 @@ function PerguntaTela({ st, rest }) {
       return respAtual.reduce((s, r) => s + (notasEtapas(c, g, r.resposta)[i] || 0), 0) / n;
     });
     const muitas = (c.etapas || []).length > 4;
-    corpo = html`${!(rev && muitas) && html`<div class="p-cartao" style="padding:28px 40px"><div class=${`p-enunciado ${tamanhoTexto(c.enunciado) || 'menor'}`} style=${rev ? 'font-size:22px;max-height:170px;overflow:hidden' : muitas ? 'max-height:330px;overflow:hidden' : ''}>${c.enunciado}</div></div>`}
-      <div class=${`p-etapas ${muitas ? 'duas' : ''}`}>${(c.etapas || []).map((e, i) => html`<div class=${`p-etapa ${muitas ? 'compacta' : ''}`} style=${{ animationDelay: `${i * 80}ms` }}>
-        <span class="n">${i + 1}</span><div class="t"><b>${e.titulo}</b>${rev && html`<span>${textoGabarito(e.tipo, e, (g.etapas || [])[i])}</span>`}</div>
-        ${rev && html`<div class="medidor"><b>${Math.round(medias[i] * 100)}%</b><div><i style=${{ width: `${medias[i] * 100}%` }}></i></div></div>`}</div>`)}</div>`;
+    const iG = (c.etapas || []).findIndex((e) => e.tipo === 'grifar');
+    const iT = (c.etapas || []).findIndex((e) => e.tipo === 'texto' && (g.etapas || [])[(c.etapas || []).indexOf(e)]?.modelo);
+    const calor = rev && iG >= 0 ? calorGrifos(c.etapas[iG], respAtual.map((r) => (r.resposta?.etapas || [])[iG])) : null;
+    const curto = (e, ge) => (e.tipo === 'texto' && ge?.modelo ? 'Padrão de resposta abaixo' : e.tipo === 'grifar' ? ((ge?.trechos || []).length ? textoGabarito(e.tipo, e, ge) : 'Veja no enunciado o que a turma mais grifou') : textoGabarito(e.tipo, e, ge));
+    corpo = html`${calor ? html`<div class="p-cartao" style="padding:26px 38px"><div class="sobrelinha" style="color:var(--indigo);font-size:17px;margin-bottom:8px">Mapa de grifos da turma: quanto mais forte, mais gente marcou</div><${GrifoRevelado} c=${c.etapas[iG]} g=${g.etapas[iG]} calor=${calor} grande /></div>`
+      : !(rev && muitas) && html`<div class="p-cartao" style="padding:28px 40px"><div class=${`p-enunciado ${tamanhoTexto(c.enunciado) || 'menor'}`} style=${rev ? 'font-size:22px;max-height:170px;overflow:hidden' : muitas ? 'max-height:330px;overflow:hidden' : ''}>${c.enunciado}</div></div>`}
+      <div class=${`p-etapas ${muitas ? 'duas' : ''}`}>${(c.etapas || []).map((e, i) => { const livre = semNota(e.tipo, (g.etapas || [])[i]); return html`<div class=${`p-etapa ${muitas || calor ? 'compacta' : ''}`} style=${{ animationDelay: `${i * 80}ms` }}>
+        <span class="n">${i + 1}</span><div class="t"><b>${e.titulo}</b>${rev && html`<span>${curto(e, (g.etapas || [])[i])}</span>`}</div>
+        ${rev && !livre && html`<div class="medidor"><b>${Math.round(medias[i] * 100)}%</b><div><i style=${{ width: `${medias[i] * 100}%` }}></i></div></div>`}</div>`; })}</div>
+      ${rev && iT >= 0 && html`<div class="p-gabarito"><div class="sobrelinha">Padrão de resposta</div><div class="res longo">${g.etapas[iT].modelo}</div></div>`}`;
   } else if (q.tipo === 'ordenar') {
     corpo = html`${c.enunciado && html`<div class="p-cartao" style="padding:32px 44px"><div class="p-enunciado menor">${c.enunciado}</div></div>`}
       <div class="p-etapas">${(rev ? g.ordem : c.itens || []).map((t, i) => {
@@ -320,13 +336,14 @@ function PerguntaTela({ st, rest }) {
   const certos = respAtual.filter((r) => Number(r.fracao) >= 1).length;
   const parciais = respAtual.filter((r) => Number(r.fracao) > 0 && Number(r.fracao) < 1).length;
   const mostraGab = rev && !['ce', 'multipla', 'multi', 'etapas', 'ordenar'].includes(q.tipo);
+  const gabTxt = mostraGab ? textoGabarito(q.tipo, c, g) : '';
   const larg = rev ? 90 : 470;
   return html`
     <div class="p-pergunta">
       <div class="conteudo" style=${{ right: `${larg}px` }}>
         <div class="meta"><span class="chip" style="background:rgba(255,255,255,.2);color:#fff">${TIPOS[q.tipo]?.nome}</span><span style="color:#fff;font-size:26px;font-weight:600">${q.titulo}</span></div>
-        <div class="rolo">${corpo}
-          ${mostraGab && html`<div class="p-gabarito"><div class="sobrelinha">Gabarito</div><div class="res">${textoGabarito(q.tipo, c, g)}</div></div>`}
+        <div class=${`rolo ${rev ? 'rolavel' : ''}`}>${corpo}
+          ${mostraGab && html`<div class="p-gabarito"><div class="sobrelinha">${q.tipo === 'texto' ? 'Padrão de resposta' : 'Gabarito'}</div><div class=${`res ${gabTxt.length > 160 ? 'longo' : ''}`}>${gabTxt}</div></div>`}
           ${rev && g.comentario && !(q.tipo === 'etapas' && (c.etapas || []).length > 4) && html`<div class="p-coment">${g.comentario}</div>`}
           ${rev && html`<div class="p-taxa">
             <div><b style="color:var(--certo)">${pct(certos)}%</b><span>acertaram tudo</span></div>
@@ -341,15 +358,24 @@ function PerguntaTela({ st, rest }) {
     </div>`;
 }
 
+// fração da turma que grifou cada palavra
+function calorGrifos(etapa, respostas) {
+  const n = respostas.filter(Boolean).length || 1; const cont = {};
+  for (const r of respostas) for (const i of r?.m || []) cont[i] = (cont[i] || 0) + 1;
+  for (const i in cont) cont[i] = cont[i] / n;
+  return cont;
+}
+
 function Relogio({ rest, tempo, fase }) {
   const R = 150, C = 2 * Math.PI * R;
-  const k = fase === 'aberta' && rest != null && tempo ? rest / tempo : 0;
-  const s = fase === 'aberta' ? (rest != null ? Math.ceil(rest) : '∞') : 0;
+  const k = fase === 'aberta' && rest != null ? Math.min(1, rest / Math.max(tempo || 0, rest, 1)) : 0;
+  const s = fase === 'aberta' ? (rest != null ? fmtTempo(rest) : '∞') : 0;
+  const minutos = fase === 'aberta' && rest != null && rest >= 60;
   return html`<div class=${`relogio ${fase === 'aberta' && rest != null && rest < 6 ? 'urgente' : ''}`}>
     <svg viewBox="0 0 330 330"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#1A6DF0" /><stop offset="1" stop-color="#8B2BE2" /></linearGradient></defs>
       <circle cx="165" cy="165" r=${R} fill="none" stroke="#E7ECF7" stroke-width="18" />
       <circle cx="165" cy="165" r=${R} fill="none" stroke="url(#gr)" stroke-width="18" stroke-linecap="round" stroke-dasharray=${C} stroke-dashoffset=${C * (1 - k)} style="transition: stroke-dashoffset .25s linear" /></svg>
-    <div><div class="num">${s}</div><small>${fase === 'aberta' ? 'segundos' : 'tempo encerrado'}</small></div></div>`;
+    <div><div class=${`num ${minutos ? 'min' : ''}`}>${s}</div><small>${fase !== 'aberta' ? 'tempo encerrado' : rest == null ? 'sem limite' : minutos ? 'minutos' : 'segundos'}</small></div></div>`;
 }
 
 function RankingTela({ participantes, sala, total }) {

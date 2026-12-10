@@ -1,5 +1,8 @@
 import { html, useState, useEffect, useRef, useMemo } from '../vendor/preact-htm.mjs';
-import { LETRAS, TIPOS, carregarIndice, buscarIndice, semAcento, corrigir, notasEtapas, textoGabarito, corDoNome, iniciais, linkPlanalto } from './core.js';
+import { LETRAS, TIPOS, carregarIndice, buscarIndice, semAcento, corrigir, notasEtapas, textoGabarito, corDoNome, iniciais, linkPlanalto, paragrafosGrifo, indicesTrechos, acertosGrifo, partesTexto, semNota } from './core.js';
+
+// campo que recebe o artigo escolhido no Índice Remissivo (o último campo de artigo/fundamento aberto)
+export const alvoIndice = { fn: null };
 
 // ---------- ícones ----------
 const P = {
@@ -29,6 +32,9 @@ const P = {
   editar: 'M4 20h4L19 9l-4-4L4 16v4z',
   sair: 'M15 4h4v16h-4M10 17l5-5-5-5M15 12H3',
   ajuda: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9.1 9a3 3 0 015.8 1c0 2-3 2.5-3 4.5M12 18h.01',
+  marca: 'M4 20h5l10-10-4-4L5 16l-1 4zM13.5 7.5l3 3M3 22h18',
+  dado: 'M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
+  banco: 'M3 9l9-5 9 5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18',
 };
 export const Icone = ({ n, t = 22, c = 2.2, cls = '' }) => html`<svg class=${cls} width=${t} height=${t} viewBox="0 0 24 24" fill=${n === 'fogo' || n === 'coroa' || n === 'raio' || n === 'play' ? 'currentColor' : 'none'} stroke="currentColor" stroke-width=${c} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P[n] || ''} /></svg>`;
 
@@ -79,6 +85,7 @@ export function Responder({ tipo, c, valor, setValor, desab, aoEnviar, imediato 
           <button disabled=${desab || i === ordem.length - 1} onClick=${() => mover(i, 1)} aria-label="Descer"><${Icone} n="baixo" t="18" c="2.6" /></button></span></div>`)}</div>`;
   }
   if (tipo === 'artigo') {
+    useEffect(() => { alvoIndice.fn = (art) => setValor({ t: art }); return () => { alvoIndice.fn = null; }; }, [setValor]);
     return html`
       ${c.enunciado && html`<div class="enunciado">${c.enunciado}</div>`}
       ${c.dica && html`<p class="chip roxo" style="margin-top:12px">Dica: ${c.dica}</p>`}
@@ -86,6 +93,8 @@ export function Responder({ tipo, c, valor, setValor, desab, aoEnviar, imediato 
         <input class="inp" style="font-size:18px;font-weight:600" value=${valor?.t || ''} disabled=${desab} placeholder="Art. ..." onInput=${(e) => setValor({ t: e.target.value })} /></label>
       <p class="fraco" style="font-size:13px;margin:-4px 0 0">Use o Índice Remissivo para achar o artigo.</p>`;
   }
+  if (tipo === 'grifar') return html`<${Grifar} c=${c} valor=${valor} setValor=${setValor} desab=${desab} />`;
+  if (tipo === 'texto' && c.blocos) return html`<${Blocos} c=${c} valor=${valor} setValor=${setValor} desab=${desab} />`;
   if (tipo === 'texto') {
     return html`
       ${c.enunciado && html`<div class="enunciado">${c.enunciado}</div>`}
@@ -96,16 +105,55 @@ export function Responder({ tipo, c, valor, setValor, desab, aoEnviar, imediato 
   return html`<p>Tipo desconhecido.</p>`;
 }
 
+// Grifar: toque na primeira e na última palavra do trecho; toque num grifo para apagar.
+function Grifar({ c, valor, setValor, desab }) {
+  const [ancora, setAncora] = useState(null);
+  const pars = useMemo(() => paragrafosGrifo(c.texto), [c.texto]);
+  const m = new Set(valor?.m || []);
+  const salvar = (set) => setValor({ m: [...set].sort((a, b) => a - b) });
+  const tocar = (i) => {
+    if (desab) return;
+    if (m.has(i) && ancora == null) { let a = i, b = i; while (m.has(a - 1)) a--; while (m.has(b + 1)) b++; for (let k = a; k <= b; k++) m.delete(k); return salvar(m); }
+    if (ancora == null) return setAncora(i);
+    const [a, b] = ancora <= i ? [ancora, i] : [i, ancora];
+    if (b - a <= 40) for (let k = a; k <= b; k++) m.add(k); else m.add(i);
+    setAncora(null); salvar(m);
+  };
+  const n = (valor?.m || []).length;
+  return html`
+    ${c.enunciado && html`<p class="grifo-dica"><${Icone} n="marca" t="18" /> ${c.enunciado}</p>`}
+    <div class="grifo-barra"><span class="fraco">${ancora != null ? 'Agora toque na última palavra do trecho' : 'Toque na primeira palavra do trecho'}</span>
+      ${n > 0 && html`<button class="btn btn-chip btn-peq" disabled=${desab} onClick=${() => { setAncora(null); setValor({ m: [] }); }}>limpar</button>`}</div>
+    <div class=${`enunciado grifavel ${desab ? 'travado' : ''}`}>${pars.map((p) => html`<p>${p.map(({ i, w }) => html`<span key=${i} class=${`${m.has(i) ? 'g' : ''} ${m.has(i) && m.has(i - 1) ? 'e' : ''} ${m.has(i) && m.has(i + 1) ? 'd' : ''} ${ancora === i ? 'anc' : ''}`} onClick=${() => tocar(i)}>${w}</span>${' '}`)}</p>`)}</div>
+    <p class="fraco" style="font-size:13px;margin:8px 0 0">${n ? `${n} ${n === 1 ? 'palavra grifada' : 'palavras grifadas'}. Grife só o que decide a questão.` : 'Menos é mais: fatos decisivos e palavras do comando.'}</p>`;
+}
+
+// Resposta em blocos: resposta direta, aplicação ao caso e fundamento (o texto final junta os três).
+const BLOCOS = [['Resposta direta', 'Sim ou não? Qual é a solução?', 2], ['Aplicação ao caso', 'Que fato do enunciado justifica a resposta?', 3], ['Fundamento jurídico', 'Diploma e dispositivo (use o Índice).', 2]];
+function Blocos({ c, valor, setValor, desab }) {
+  const b = valor?.b || ['', '', ''];
+  const muda = (i, t) => { const n = [...b]; n[i] = t; setValor({ t: n.map((x) => x.trim()).filter(Boolean).join(' '), b: n }); };
+  const ref = useRef(b); ref.current = b;
+  useEffect(() => { alvoIndice.fn = (art) => { const n = [...ref.current]; n[2] = (n[2] ? n[2].replace(/\s+$/, '') + '; ' : '') + art; setValor({ t: n.map((x) => x.trim()).filter(Boolean).join(' '), b: n }); }; return () => { alvoIndice.fn = null; }; }, [setValor]);
+  return html`
+    ${c.enunciado && html`<div class="enunciado">${c.enunciado}</div>`}
+    <div class="blocos">${BLOCOS.map(([rot, ph, linhas], i) => html`<label class="campo bloco-r"><span><i>${i + 1}</i>${rot}</span>
+      <textarea class="inp" rows=${linhas} maxlength="700" value=${b[i] || ''} disabled=${desab} placeholder=${ph} onInput=${(e) => muda(i, e.target.value)}></textarea></label>`)}</div>
+    ${String(valor?.t || '').trim() && html`<div class="montada"><small>Sua resposta montada</small><p>${valor.t}</p></div>`}`;
+}
+
 function Etapas({ c, valor, setValor, desab }) {
-  const [at, setAt] = useState(0);
+  const [at, setAtual] = useState(0);
+  const topo = useRef();
+  const setAt = (i) => { setAtual(i); setTimeout(() => topo.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
   const et = c.etapas || [];
   const vals = valor?.etapas || [];
   const e = et[at];
   if (!e) return null;
   const setSub = (v) => { const n = [...vals]; n[at] = v; setValor({ etapas: n }); };
   return html`
-    <div class="enunciado caso">${c.enunciado}</div>
-    <div class="etapas-trilha">${et.map((_, i) => html`<button aria-label=${`Etapa ${i + 1}`} class=${i === at ? 'atual' : vals[i] ? 'feita' : ''} onClick=${() => setAt(i)}></button>`)}</div>
+    ${e.tipo !== 'grifar' && html`<details class="caso-d" open=${at === 0 || undefined}><summary>Enunciado <span class="fraco">(toque para abrir ou fechar)</span></summary><div class="enunciado caso">${c.enunciado}</div></details>`}
+    <div class="etapas-trilha" ref=${topo} style="scroll-margin-top:120px">${et.map((_, i) => html`<button aria-label=${`Etapa ${i + 1}`} class=${i === at ? 'atual' : vals[i] ? 'feita' : ''} onClick=${() => setAt(i)}></button>`)}</div>
     <div key=${at} style="animation: surge .35s">
       <div class="etapa-titulo"><span class="n">${at + 1}</span><div><small class="fraco">Etapa ${at + 1} de ${et.length} · ${TIPOS[e.tipo]?.nome}</small><h3>${e.titulo}</h3></div></div>
       <${Responder} tipo=${e.tipo} c=${e} valor=${vals[at]} setValor=${setSub} desab=${desab} />
@@ -138,7 +186,11 @@ export function Correcao({ tipo, c, g, valor }) {
   }
   if (tipo === 'artigo') return html`<div class="gabarito-box"><h4>Dispositivo</h4><div style="font-size:20px;font-weight:700;color:var(--certo)">${g.resposta || (g.aceitas || [])[0]}</div>
     <div class="fraco" style="font-size:14px">Você escreveu: ${valor?.t || '—'}</div>${coment(g)}</div>`;
-  if (tipo === 'texto') return html`<div class="gabarito-box"><h4>Resposta esperada</h4>${g.modelo && html`<div style="white-space:pre-wrap">${g.modelo}</div>`}
+  if (tipo === 'grifar') return html`<div class="gabarito-box"><h4>Seus grifos e os do professor</h4><${GrifoRevelado} c=${c} g=${g} valor=${valor} />${coment(g)}</div>`;
+  if (tipo === 'texto') return html`<div class="gabarito-box"><h4>${g.palavras?.length ? 'Resposta esperada' : 'Padrão de resposta'}</h4>
+    ${String(valor?.t || '').trim() && partesTexto(g, valor.t).length > 0 && html`<div class="partes-nota">${partesTexto(g, valor.t).map((p) => html`<div><span>${p.rot}</span><div class="medidor-p"><i style=${{ width: `${p.f * 100}%` }}></i></div><b>${Math.round(p.f * 100)}%</b></div>`)}</div>`}
+    ${g.modelo && html`<div class="padrao">${g.modelo}</div>`}
+    ${(g.artigos || []).length > 0 && html`<div class="linha-flex" style="margin-top:10px">${g.artigos.map((a) => html`<span class="chip roxo">${a}</span>`)}</div>`}
     ${(g.palavras || []).length > 0 && html`<div class="linha-flex" style="margin-top:10px">${g.palavras.map((p) => {
       const ok = semAcento(valor?.t || '').includes(semAcento(String(p).split('|')[0]).trim()) || String(p).split('|').some((x) => semAcento(valor?.t || '').includes(semAcento(x).trim()));
       return html`<span class=${`chip ${ok ? 'verde' : 'vermelho'}`}>${ok ? '✓' : '✗'} ${String(p).split('|')[0]}</span>`;
@@ -147,16 +199,35 @@ export function Correcao({ tipo, c, g, valor }) {
   if (tipo === 'etapas') {
     const notas = notasEtapas(c, g, valor);
     return html`<div class="gabarito-box"><h4>Etapa por etapa</h4>${(c.etapas || []).map((e, i) => {
-      const n = notas[i]; const cor = n >= 1 ? 'var(--certo)' : n > 0 ? '#e8890c' : 'var(--errado)';
+      const ge = (g.etapas || [])[i]; const livre = semNota(e.tipo, ge);
+      const n = notas[i]; const cor = livre ? 'var(--indigo)' : n >= 1 ? 'var(--certo)' : n > 0 ? '#e8890c' : 'var(--errado)';
+      const rico = e.tipo === 'grifar' || e.tipo === 'texto' || e.tipo === 'multi';
       return html`<div class="etapa-res"><span class="bol" style=${`background:${cor}`}>${i + 1}</span><div class="cresce"><b style="font-size:15px">${e.titulo}</b>
-        <div style="color:#0b7a45;font-size:14.5px;font-weight:600">${textoGabarito(e.tipo, e, (g.etapas || [])[i])}</div>
-        ${(g.etapas || [])[i]?.comentario && html`<div class="fraco" style="font-size:13.5px">${g.etapas[i].comentario}</div>`}</div>
-        <b style=${`color:${cor};font-size:14px`}>${Math.round(n * 100)}%</b></div>`;
+        ${rico ? html`<details class="det-etapa" open=${e.tipo !== 'texto' || undefined}><summary>ver correção</summary><${Correcao} tipo=${e.tipo} c=${e} g=${ge} valor=${(valor?.etapas || [])[i]} /></details>`
+          : html`<div style="color:#0b7a45;font-size:14.5px;font-weight:600">${textoGabarito(e.tipo, e, ge)}</div>
+        ${ge?.comentario && html`<div class="fraco" style="font-size:13.5px">${ge.comentario}</div>`}`}</div>
+        <b style=${`color:${cor};font-size:14px`}>${livre ? '✓' : Math.round(n * 100) + '%'}</b></div>`;
     })}${coment(g)}</div>`;
   }
   return null;
 }
-const coment = (g) => g?.comentario ? html`<div class="comentario">${g.comentario}</div>` : null;
+const coment = (g) => g?.comentario ? html`<div class="comentario" style="white-space:pre-wrap">${g.comentario}</div>` : null;
+
+// enunciado com os grifos: verde = trecho-chave que o aluno pegou; tracejado = trecho-chave que faltou; amarelo = grifo a mais.
+// "calor" (tela do professor): { indice: fração da turma que grifou }
+export function GrifoRevelado({ c, g, valor, calor, grande }) {
+  const pars = paragrafosGrifo(c.texto);
+  const chave = new Set(indicesTrechos(c.texto, g?.trechos).flat(2));
+  const m = new Set(valor?.m || []);
+  const ac = g?.trechos?.length ? acertosGrifo(c, g, valor) : [];
+  return html`<div class=${`enunciado grifavel travado revelado ${grande ? 'grande' : ''}`}>${pars.map((p) => html`<p>${p.map(({ i, w }) => {
+      const k = chave.has(i), meu = m.has(i);
+      const st = calor ? { background: `rgba(255, 196, 0, ${Math.min(0.85, (calor[i] || 0) * 0.9)})` } : null;
+      return html`<span key=${i} class=${calor ? (k ? 'chave' : '') : `${k && meu ? 'ok' : k ? 'chave' : meu ? 'g' : ''}`} style=${st}>${w}</span>${' '}`;
+    })}</p>`)}</div>
+    ${!calor && g?.trechos?.length > 0 && html`<div class="linha-flex" style="margin-top:10px">${g.trechos.map((t, i) => html`<span class=${`chip ${ac[i] ? 'verde' : 'vermelho'}`}>${ac[i] ? '✓' : '✗'} ${t}</span>`)}</div>`}
+    ${!calor && html`<p class="fraco" style="font-size:12.5px;margin:8px 0 0">${g?.trechos?.length ? 'Verde: trecho-chave que você grifou. Sublinhado: trecho-chave que faltou. Amarelo: grifo seu fora da chave.' : 'Amarelo: o que você grifou. Compare com a leitura do professor na tela.'}</p>`}`;
+}
 
 // ---------- Índice Remissivo ----------
 export function GavetaIndice({ aberto, fechar, aoUsar }) {

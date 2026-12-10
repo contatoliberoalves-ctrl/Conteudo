@@ -1,7 +1,8 @@
 import { html, useState, useEffect, useMemo } from '../vendor/preact-htm.mjs';
-import { sb, mensagemErro, TIPOS, SUBTIPOS, MODOS, LETRAS, dividir, juntar, gerarCodigo, fmt, textoGabarito, valorInicial } from './core.js';
+import { sb, mensagemErro, TIPOS, SUBTIPOS, TIPOS_SOLTOS, MODOS, NIVEIS, LETRAS, dividir, juntar, gerarCodigo, fmt, fmtTempo, textoGabarito, valorInicial, niveisDe, aplicarNivel, nomeNivel, embaralhar, semAcento } from './core.js';
+import { montarPeca, montarQuestao, TEMPO_NIVEL } from './pecas.js';
 import { Icone, Marca, Responder, Toast, useToast } from './ui.js';
-import { useSessao, Login, useSalaProf, urlEntrada, rotuloFase } from './prof.js';
+import { useSessao, Login, useSalaProf, urlEntrada, rotuloFase, rotuloNivel } from './prof.js';
 
 export const PECAS = ['Mandado de Segurança Individual', 'Mandado de Segurança Coletivo', 'Habeas Corpus', 'Habeas Data', 'Mandado de Injunção', 'Ação Popular', 'Ação Civil Pública', 'ADI', 'ADC', 'ADPF', 'ADO', 'Reclamação Constitucional', 'Recurso Extraordinário', 'Recurso Ordinário Constitucional', 'Agravo de Instrumento', 'Apelação'];
 
@@ -12,7 +13,8 @@ export function novoRascunho(tipo, modo) {
     case 'multi': return { enunciado: '', opcoes: ['', '', ''], corretas: [], comentario: '' };
     case 'ordenar': return { enunciado: '', itens: ['', '', ''], comentario: '' };
     case 'artigo': return { enunciado: '', dica: '', aceitas: [''], resposta: '', comentario: '' };
-    case 'texto': return { enunciado: '', palavras: [''], modelo: '', comentario: '' };
+    case 'texto': return { enunciado: '', palavras: [''], artigos: [], blocos: false, modelo: '', comentario: '' };
+    case 'grifar': return { enunciado: 'Marque no enunciado os fatos e as palavras do comando que decidem a questão.', texto: '', trechos: [''], comentario: '' };
     case 'etapas':
       if (modo === 'peca') return { enunciado: '', comentario: '', etapas: [
         { titulo: 'Qual é a peça cabível?', tipo: 'multipla', enunciado: '', alternativas: PECAS.slice(0, 8), correta: 0, comentario: '' },
@@ -54,9 +56,9 @@ function Painel({ ir, aba }) {
     <div class="hero"><span class="sobrelinha" style="opacity:.85">Método VDE · aulas interativas</span><h1>Jogos da Ordem</h1>
       <p>Monte desafios, transmita a tela no StreamYard e libere o gabarito para a turma em tempo real.</p></div>
     <div class="abas" style="margin-top:22px">
-      ${[['aulas', 'Aulas e desafios'], ['salas', 'Salas e resultados'], ['alunos', 'Alunos VDE'], ['ajuda', 'Como usar']].map(([k, t]) => html`<button class=${aba === k ? 'on' : ''} onClick=${() => ir(`#/admin/${k}`)}>${t}</button>`)}
+      ${[['aulas', 'Aulas e treinos'], ['salas', 'Salas e resultados'], ['banco', 'Banco de atividades'], ['alunos', 'Alunos VDE'], ['ajuda', 'Como usar']].map(([k, t]) => html`<button class=${aba === k ? 'on' : ''} onClick=${() => ir(`#/admin/${k}`)}>${t}</button>`)}
     </div>
-    ${aba === 'salas' ? html`<${Salas} ir=${ir} />` : aba === 'alunos' ? html`<${Alunos} />` : aba === 'ajuda' ? html`<${Ajuda} />` : html`<${Aulas} ir=${ir} />`}
+    ${aba === 'salas' ? html`<${Salas} ir=${ir} />` : aba === 'alunos' ? html`<${Alunos} />` : aba === 'banco' ? html`<${Banco} />` : aba === 'ajuda' ? html`<${Ajuda} />` : html`<${Aulas} ir=${ir} />`}
   </div>`;
 }
 
@@ -64,6 +66,7 @@ function Aulas({ ir }) {
   const [aulas, setAulas] = useState(null);
   const [nova, setNova] = useState(false);
   const [iniciar, setIniciar] = useState(null);
+  const [montar, setMontar] = useState(false);
   const [toast, mostrar] = useToast();
   const carregar = async () => {
     const { data, error } = await sb.from('aovivo_aulas').select('*, aovivo_perguntas(count)').order('atualizado_em', { ascending: false });
@@ -90,7 +93,12 @@ function Aulas({ ir }) {
   return html`
     <div class="linha-flex entre" style="margin-top:24px">
       <h2 style="margin:0">Suas aulas</h2>
-      <div class="linha-flex"><button class="btn btn-s" onClick=${importar}>Importar JSON</button><button class="btn btn-p" onClick=${() => setNova(!nova)}><${Icone} n="mais" t="18" /> Nova aula</button></div>
+      <div class="linha-flex"><button class="btn btn-s" onClick=${importar}>Importar JSON</button><button class="btn btn-s" onClick=${() => setNova(!nova)}><${Icone} n="mais" t="18" /> Aula em branco</button></div>
+    </div>
+    <div class="treino-atalhos">
+      <button class="atalho" onClick=${() => setMontar('peca')}><span class="ic"><${Icone} n="banco" t="26" /></span><div><b>Treino de peças</b><small>Identificar a peça em 3 níveis: simples, mediana ou completa. Você escolhe quantos casos.</small></div><${Icone} n="seta" t="20" /></button>
+      <button class="atalho" onClick=${() => setMontar('questao')}><span class="ic"><${Icone} n="marca" t="26" /></span><div><b>Treino de questões</b><small>Questões discursivas da OAB: completa (grifar, índice, construir) ou simplificada (responder).</small></div><${Icone} n="seta" t="20" /></button>
+      <button class="atalho" onClick=${() => criar('quiz')}><span class="ic"><${Icone} n="raio" t="26" /></span><div><b>Quiz relâmpago</b><small>Certo ou errado em sequência, tempo curto e bônus por velocidade.</small></div><${Icone} n="seta" t="20" /></button>
     </div>
     ${nova && html`<div class="grade-aulas" style="animation:surge .3s">${Object.entries(MODOS).map(([k, m]) => html`
       <button class="cartao" style="text-align:left;border:2px solid transparent;cursor:pointer" onClick=${() => criar(k)}>
@@ -110,7 +118,68 @@ function Aulas({ ir }) {
               <button class="btn btn-perigo btn-peq" onClick=${() => excluir(a)}><${Icone} n="lixo" t="14" /></button>
             </div></div></div>`)}</div>`}
     ${iniciar && html`<${IniciarSala} aula=${iniciar} fechar=${() => setIniciar(null)} ir=${ir} />`}
+    ${montar && html`<${MontarTreino} tipo=${montar} fechar=${() => setMontar(false)} pronto=${(a) => { setMontar(false); carregar(); setIniciar(a); }} editar=${(a) => ir(`#/admin/aula/${a.id}`)} />`}
     <${Toast} msg=${toast} />`;
+}
+
+// ---------- montar treino a partir do banco ----------
+const NOME_TREINO = { peca: 'Treino de peças', questao: 'Treino de questões' };
+function MontarTreino({ tipo, fechar, pronto, editar }) {
+  const [itens, setItens] = useState(null);
+  const [filtro, setFiltro] = useState('');
+  const [busca, setBusca] = useState('');
+  const [modo, setModo] = useState('sortear');
+  const [qtd, setQtd] = useState(tipo === 'peca' ? 5 : 2);
+  const [sel, setSel] = useState([]);
+  const [indo, setIndo] = useState(false);
+  const [titulo, setTitulo] = useState('');
+  useEffect(() => { sb.from('aovivo_banco').select('id,tipo,titulo,rotulo,dados').eq('tipo', tipo).order('id').then(({ data, error }) => { if (error) alert(mensagemErro(error)); setItens(data || []); }); }, [tipo]);
+  const rotulos = useMemo(() => { const m = new Map(); for (const i of itens || []) m.set(i.rotulo, (m.get(i.rotulo) || 0) + 1); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])); }, [itens]);
+  const lista = useMemo(() => {
+    const b = semAcento(busca).trim();
+    return (itens || []).filter((i) => (!filtro || (filtro === '__completo' ? i.dados?.completo : i.rotulo === filtro)) && (!b || semAcento(`${i.titulo} ${i.rotulo} ${i.dados?.enunciado || ''}`).includes(b)));
+  }, [itens, filtro, busca]);
+  const max = Math.min(lista.length, 30);
+  const n = modo === 'sortear' ? Math.min(qtd, max) : sel.length;
+  const alternar = (id) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
+  const criar = async (depois) => {
+    const escolhidos = modo === 'sortear' ? embaralhar(lista).slice(0, n) : sel.map((id) => itens.find((i) => i.id === id)).filter(Boolean);
+    if (!escolhidos.length) return;
+    setIndo(true);
+    try {
+      const nome = titulo.trim() || `${NOME_TREINO[tipo]} · ${escolhidos.length} ${tipo === 'peca' ? (escolhidos.length === 1 ? 'caso' : 'casos') : (escolhidos.length === 1 ? 'questão' : 'questões')}${filtro && filtro !== '__completo' ? ' · ' + filtro : ''}`;
+      const { data: a, error } = await sb.from('aovivo_aulas').insert({ titulo: nome, descricao: `Montado do banco em ${new Date().toLocaleDateString('pt-BR')}`, modo: tipo === 'peca' ? 'peca' : 'raciocinio', permitir_indice: true }).select().single();
+      if (error) throw error;
+      const qs = escolhidos.map((it, i) => { const q = tipo === 'peca' ? montarPeca(it) : montarQuestao(it); const d = dividir(q.tipo, q.r); return { aula_id: a.id, ordem: i, tipo: q.tipo, titulo: tipo === 'peca' ? `Caso ${i + 1}` : q.titulo, tempo: q.tempo, pontos: q.pontos, conteudo: d.c, gabarito: d.g }; });
+      const { error: e2 } = await sb.from('aovivo_perguntas').insert(qs); if (e2) throw e2;
+      a.aovivo_perguntas = [{ count: qs.length }];
+      depois(a);
+    } catch (e) { alert(mensagemErro(e)); }
+    setIndo(false);
+  };
+  return html`<div class="gaveta-fundo" onClick=${fechar}></div>
+    <div class="modal largo">
+      <div class="modal-cab"><div><span class="sobrelinha" style="opacity:.85">Banco de atividades</span><h2>${NOME_TREINO[tipo]}</h2></div>
+        <button class="btn btn-icone" style="background:rgba(255,255,255,.18);color:#fff" onClick=${fechar} aria-label="Fechar"><${Icone} n="fechar" t="18" /></button></div>
+      <div class="modal-corpo">
+        ${!itens ? html`<div class="vazio"><div class="pontinhos"><span></span><span></span><span></span></div></div>` : !itens.length ? html`<div class="vazio">O banco está vazio. Importe o arquivo do banco na aba <b>Banco de atividades</b>.</div>` : html`
+        <div class="seg">${[['sortear', 'Sortear do banco', 'dado'], ['escolher', 'Escolher uma a uma', 'check']].map(([k, t]) => html`<button class=${modo === k ? 'on' : ''} onClick=${() => setModo(k)}>${t}</button>`)}</div>
+        <div class="linha-flex" style="margin:14px 0 8px;gap:6px"><button class=${`btn btn-chip btn-peq ${!filtro ? 'on' : ''}`} onClick=${() => setFiltro('')}>Tudo (${itens.length})</button>
+          ${tipo === 'peca' && html`<button class=${`btn btn-chip btn-peq ${filtro === '__completo' ? 'on' : ''}`} onClick=${() => setFiltro('__completo')}>Casos completos (${itens.filter((i) => i.dados?.completo).length})</button>`}
+          ${tipo === 'peca' ? rotulos.map(([r, c]) => html`<button class=${`btn btn-chip btn-peq ${filtro === r ? 'on' : ''}`} onClick=${() => setFiltro(r)}>${r} (${c})</button>`)
+            : html`<select class="inp" style="width:auto;padding:6px 10px;font-size:14px" value=${filtro} onChange=${(e) => setFiltro(e.target.value)}><option value="">Todos os exames</option>${[...rotulos].reverse().map(([r]) => html`<option value=${r}>${r}</option>`)}</select>`}</div>
+        <div class="busca-banco"><${Icone} n="busca" t="18" /><input class="inp" placeholder=${tipo === 'peca' ? 'Buscar no caso (ex.: concurso, dados pessoais, lei municipal)…' : 'Buscar tema (ex.: medida provisória, CPI, competência)…'} value=${busca} onInput=${(e) => setBusca(e.target.value)} /></div>
+        ${modo === 'sortear' ? html`<div class="qtd-box"><div><b>Quantas ${tipo === 'peca' ? 'peças' : 'questões'} neste treino?</b><small class="fraco">${lista.length} disponíveis com este filtro</small></div>
+            <div class="passo"><button onClick=${() => setQtd(Math.max(1, Math.min(qtd, max) - 1))}>−</button><b>${Math.min(qtd, max)}</b><button onClick=${() => setQtd(Math.min(max, qtd + 1))}>+</button></div></div>`
+          : html`<div class="lista-banco">${lista.slice(0, 120).map((i) => html`<label class=${`item-b ${sel.includes(i.id) ? 'on' : ''}`} key=${i.id}><input type="checkbox" checked=${sel.includes(i.id)} onChange=${() => alternar(i.id)} />
+              <div><b>${i.titulo}</b><small>${tipo === 'peca' ? i.rotulo + (i.dados?.completo ? ' · caso completo' : '') : String(i.dados?.enunciado || '').slice(0, 150) + '…'}</small></div></label>`)}
+              ${!lista.length && html`<div class="vazio">Nada com esse filtro.</div>`}</div>`}
+        <label class="campo" style="margin-top:14px"><span>Nome do treino (opcional)</span><input class="inp" value=${titulo} placeholder=${`${NOME_TREINO[tipo]} · ${n || ''}`} onInput=${(e) => setTitulo(e.target.value)} /></label>`}
+      </div>
+      <div class="modal-pe"><span class="fraco" style="font-size:13px">${tipo === 'peca' ? 'O nível (simples, mediana, completa) e o cronômetro você escolhe ao abrir a sala.' : 'O nível (completa ou simplificada) e o cronômetro você escolhe ao abrir a sala.'}</span>
+        <div class="linha-flex"><button class="btn btn-s" disabled=${indo || !n} onClick=${() => criar(editar)}>Criar e revisar</button>
+        <button class="btn btn-p" disabled=${indo || !n} onClick=${() => criar(pronto)}>${indo ? 'Montando…' : html`Criar com ${n} e abrir sala <${Icone} n="seta" t="18" />`}</button></div></div>
+    </div>`;
 }
 
 export async function importarAula(j) {
@@ -124,26 +193,55 @@ export async function importarAula(j) {
 function IniciarSala({ aula, fechar, ir }) {
   const [exigir, setExigir] = useState(false);
   const [indo, setIndo] = useState(false);
+  const [qs, setQs] = useState(null);
+  const [nivel, setNivel] = useState(3);
+  const [qtd, setQtd] = useState(0);
+  const [sortear, setSortear] = useState(false);
+  const [tempoModo, setTempoModo] = useState('padrao');   // padrao | fixo | livre
+  const [seg, setSeg] = useState(120);
+  const [mexeu, setMexeu] = useState(false);
+  useEffect(() => { sb.from('aovivo_perguntas').select('id,tipo,tempo,conteudo').eq('aula_id', aula.id).order('ordem').order('id').then(({ data }) => { const l = data || []; setQs(l); setQtd(l.length); if (niveisDe(l)) setTempoModo('fixo'); }); }, [aula.id]);
+  const nv = qs ? niveisDe(qs) : null;
+  useEffect(() => { if (nv && !mexeu) setSeg(TEMPO_NIVEL[nv.familia][nivel]); }, [nivel, !!nv]);
   const criar = async () => {
     setIndo(true);
-    const { count } = await sb.from('aovivo_perguntas').select('id', { count: 'exact', head: true }).eq('aula_id', aula.id);
+    let ids = qs.map((q) => q.id);
+    if (sortear) ids = embaralhar(ids);
+    ids = ids.slice(0, qtd);
+    const base = { aula_id: aula.id, titulo: aula.titulo, modo: aula.modo, permitir_indice: aula.permitir_indice, vinheta: aula.vinheta !== false, exigir_lista: exigir, total: ids.length,
+      nivel: nv ? nivel : 3, perguntas: sortear || ids.length < qs.length ? ids : null, tempo_fixo: tempoModo === 'fixo' ? Math.max(5, Number(seg) || 60) : tempoModo === 'livre' ? 0 : null };
     let sala, erro;
-    for (let k = 0; k < 4 && !sala; k++) {
-      const { data, error } = await sb.from('aovivo_salas').insert({ codigo: gerarCodigo(), aula_id: aula.id, titulo: aula.titulo, modo: aula.modo, permitir_indice: aula.permitir_indice, vinheta: aula.vinheta !== false, exigir_lista: exigir, total: count || 0 }).select().single();
-      sala = data; erro = error;
-    }
+    for (let k = 0; k < 4 && !sala; k++) { const { data, error } = await sb.from('aovivo_salas').insert({ codigo: gerarCodigo(), ...base }).select().single(); sala = data; erro = error; }
     setIndo(false);
     if (!sala) return alert(mensagemErro(erro));
     window.open(`#/tela/${sala.codigo}`, `tela-${sala.codigo}`);
     ir(`#/admin/sala/${sala.codigo}`);
   };
+  const previa = qs && nv ? aplicarNivel(qs.find((q) => q.tipo === 'etapas') || qs[0], nivel) : null;
   return html`<div class="gaveta-fundo" onClick=${fechar}></div>
-    <div class="cartao" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(520px,92vw);animation:surge .3s">
-      <span class="chip">${MODOS[aula.modo]?.nome}</span><h2 style="margin:10px 0 6px">${aula.titulo}</h2>
-      <p class="suave" style="margin:0 0 16px;font-size:14px">Cria uma sala com código e QR code. A tela de transmissão abre numa janela nova: compartilhe essa janela no StreamYard.</p>
-      <label class="linha-flex" style="margin-bottom:18px;cursor:pointer"><input type="checkbox" checked=${exigir} onChange=${(e) => setExigir(e.target.checked)} />
-        <span>Só aceitar e-mails da lista de <b>Alunos VDE</b></span></label>
-      <div class="linha-flex"><button class="btn btn-p cresce" disabled=${indo} onClick=${criar}>${indo ? 'Criando…' : 'Criar sala e abrir a tela'}</button><button class="btn btn-s" onClick=${fechar}>Cancelar</button></div>
+    <div class="modal">
+      <div class="modal-cab"><div><span class="sobrelinha" style="opacity:.85">${MODOS[aula.modo]?.nome} · abrir sala ao vivo</span><h2>${aula.titulo}</h2></div>
+        <button class="btn btn-icone" style="background:rgba(255,255,255,.18);color:#fff" onClick=${fechar} aria-label="Fechar"><${Icone} n="fechar" t="18" /></button></div>
+      <div class="modal-corpo">${!qs ? html`<div class="vazio"><div class="pontinhos"><span></span><span></span><span></span></div></div>` : html`
+        ${nv && html`<div class="bloco-op"><b>Nível do treino</b>
+          <div class="niveis">${nv.niveis.map((k) => html`<button class=${nivel === k ? 'on' : ''} onClick=${() => setNivel(k)}><i>${'●'.repeat(nv.niveis.indexOf(k) + 1)}</i><b>${NIVEIS[nv.familia][k][0]}</b><small>${NIVEIS[nv.familia][k][1]}</small></button>`)}</div>
+          ${previa && html`<p class="fraco" style="font-size:13px;margin:8px 0 0">O aluno faz: ${previa.tipo === 'etapas' ? previa.conteudo.etapas.map((e) => e.titulo.toLowerCase().replace(/[?.]+$/, '')).join(' → ') : TIPOS[previa.tipo]?.nome.toLowerCase()}.</p>`}</div>`}
+        <div class="bloco-op"><div class="qtd-box" style="margin:0"><div><b>Quantas atividades vão para a aula?</b><small class="fraco">a aula tem ${qs.length}</small></div>
+          <div class="passo"><button onClick=${() => setQtd(Math.max(1, qtd - 1))}>−</button><b>${qtd}</b><button onClick=${() => setQtd(Math.min(qs.length, qtd + 1))}>+</button></div></div>
+          <label class="linha-flex" style="cursor:pointer;margin-top:10px;font-size:14px"><input type="checkbox" checked=${sortear} onChange=${(e) => setSortear(e.target.checked)} /> Sortear quais entram e a ordem</label></div>
+        <div class="bloco-op"><b><${Icone} n="relogio" t="17" /> Cronômetro</b>
+          <div class="seg" style="margin-top:8px">${[['padrao', 'Tempo de cada desafio'], ['fixo', 'Definir o tempo'], ['livre', 'Sem limite']].map(([k, t]) => html`<button class=${tempoModo === k ? 'on' : ''} onClick=${() => setTempoModo(k)}>${t}</button>`)}</div>
+          ${tempoModo === 'fixo' && html`<div class="tempo-def">
+            <div class="passo"><button onClick=${() => { setMexeu(true); setSeg(Math.max(10, seg - (seg > 120 ? 30 : 10))); }}>−</button><b>${fmtTempo(seg)}${seg < 60 ? ' s' : ' min'}</b><button onClick=${() => { setMexeu(true); setSeg(Math.min(3600, seg + (seg >= 120 ? 30 : 10))); }}>+</button></div>
+            <div class="linha-flex" style="gap:6px">${[30, 60, 120, 180, 300, 480, 600].map((t) => html`<button class=${`btn btn-chip btn-peq ${seg === t ? 'on' : ''}`} onClick=${() => { setMexeu(true); setSeg(t); }}>${t < 60 ? t + ' s' : t / 60 + ' min'}</button>`)}</div>
+            <span class="fraco" style="font-size:13px">por atividade · total previsto ${Math.round((seg * qtd) / 60)} min. Durante a aula dá para somar ou tirar tempo.</span></div>`}
+          ${tempoModo === 'padrao' && html`<p class="fraco" style="font-size:13px;margin:8px 0 0">Usa o tempo cadastrado em cada desafio (${qs.slice(0, qtd).reduce((t, q) => t + (q.tempo || 0), 0) >= 60 ? Math.round(qs.slice(0, qtd).reduce((t, q) => t + (q.tempo || 0), 0) / 60) + ' min no total' : qs.slice(0, qtd).reduce((t, q) => t + (q.tempo || 0), 0) + ' s no total'}).</p>`}
+          ${tempoModo === 'livre' && html`<p class="fraco" style="font-size:13px;margin:8px 0 0">Você encerra cada atividade quando quiser (espaço).</p>`}</div>
+        <label class="linha-flex" style="cursor:pointer;font-size:14px"><input type="checkbox" checked=${exigir} onChange=${(e) => setExigir(e.target.checked)} />
+          <span>Só aceitar e-mails da lista de <b>Alunos VDE</b></span></label>`}
+      </div>
+      <div class="modal-pe"><span class="fraco" style="font-size:13px">A tela de transmissão abre numa janela nova: compartilhe essa janela no StreamYard.</span>
+        <div class="linha-flex"><button class="btn btn-s" onClick=${fechar}>Cancelar</button><button class="btn btn-p" disabled=${indo || !qs || !qtd} onClick=${criar}>${indo ? 'Criando…' : 'Criar sala e abrir a tela'}</button></div></div>
     </div>`;
 }
 
@@ -214,7 +312,7 @@ function EditorAula({ id, ir }) {
         <div class="lista-q">${qs.map((x, i) => html`<button class=${`item-q ${i === sel ? 'on' : ''}`} onClick=${() => { setSel(i); setPrevia(false); }}>
           <span class="n">${i + 1}</span><span class="t"><small>${TIPOS[x.tipo]?.nome} · ${x.tempo}s</small><span>${x.titulo || resumoQ(x) || 'Sem título'}</span></span></button>`)}</div>
         <div class="cartao" style="margin-top:12px;padding:14px"><b style="font-size:13px">Adicionar desafio</b>
-          <div class="linha-flex" style="margin-top:8px;gap:6px">${Object.entries(TIPOS).map(([k, t]) => html`<button class="btn btn-chip btn-peq" onClick=${() => add(k)}>${t.curto}</button>`)}</div></div>
+          <div class="linha-flex" style="margin-top:8px;gap:6px">${TIPOS_SOLTOS.map((k) => html`<button class="btn btn-chip btn-peq" onClick=${() => add(k)}>${TIPOS[k].curto}</button>`)}</div></div>
       </div>
       <div>${q ? html`<div class="cartao" key=${sel}>
         <div class="linha-flex entre" style="margin-bottom:14px"><span class="chip">${sel + 1}. ${TIPOS[q.tipo]?.nome}</span>
@@ -226,7 +324,7 @@ function EditorAula({ id, ir }) {
         ${previa ? html`<${Previa} q=${q} />` : html`
         <div class="linha-flex" style="align-items:flex-start;gap:12px">
           <label class="campo cresce" style="min-width:220px"><span>Título (aparece na tela)</span><input class="inp" value=${q.titulo} placeholder="Ex.: OAB 47 · Questão 1" onInput=${(e) => mudaQ(sel, { ...q, titulo: e.target.value })} /></label>
-          <label class="campo" style="width:200px"><span>Tipo</span><select class="inp" value=${q.tipo} onChange=${(e) => confirm('Trocar o tipo apaga o conteúdo deste desafio. Continuar?') && mudaQ(sel, { ...q, tipo: e.target.value, tempo: tempoPadrao(e.target.value), r: novoRascunho(e.target.value, aula.modo) })}>${Object.entries(TIPOS).map(([k, t]) => html`<option value=${k}>${t.nome}</option>`)}</select></label>
+          <label class="campo" style="width:200px"><span>Tipo</span><select class="inp" value=${q.tipo} onChange=${(e) => confirm('Trocar o tipo apaga o conteúdo deste desafio. Continuar?') && mudaQ(sel, { ...q, tipo: e.target.value, tempo: tempoPadrao(e.target.value), r: novoRascunho(e.target.value, aula.modo) })}>${TIPOS_SOLTOS.map((k) => html`<option value=${k}>${TIPOS[k].nome}</option>`)}</select></label>
           <label class="campo" style="width:110px"><span>Tempo (s)</span><input class="inp" type="number" min="0" value=${q.tempo} onInput=${(e) => mudaQ(sel, { ...q, tempo: e.target.value })} /></label>
           <label class="campo" style="width:110px"><span>Pontos</span><input class="inp" type="number" min="0" step="100" value=${q.pontos} onInput=${(e) => mudaQ(sel, { ...q, pontos: e.target.value })} /></label>
         </div>
@@ -295,8 +393,16 @@ function EditorTipo({ tipo, r, set, sub }) {
       <${Campo} rot="Como mostrar no gabarito" v=${r.resposta} set=${m('resposta')} ph="Art. 5º, LXXIII, da CF/88" />${com}`;
     case 'texto': return html`
       <${Campo} rot=${sub ? 'Pergunta da etapa (opcional)' : 'Enunciado'} v=${r.enunciado} set=${m('enunciado')} area linhas=${sub ? 2 : 4} />
+      <label class="linha-flex" style="cursor:pointer;margin:0 0 12px;font-size:14px"><input type="checkbox" checked=${!!r.blocos} onChange=${(e) => set({ ...r, blocos: e.target.checked })} /> Construir a resposta em 3 blocos (resposta direta, aplicação ao caso, fundamento)</label>
       <${ListaEdit} rot="Palavras-chave que valem ponto (sinônimos separados por | )" itens=${r.palavras} set=${m('palavras')} ph="subsídio|subsidio" />
-      <${Campo} rot="Resposta modelo" v=${r.modelo} set=${m('modelo')} area />${com}`;
+      <${ListaEdit} rot="Artigos que devem ser citados (alternativas separadas por | )" itens=${r.artigos} set=${m('artigos')} ph="art. 62, § 1º, III" />
+      <p class="fraco" style="font-size:12px;margin:-8px 0 12px">Sem palavras-chave, a nota usa os termos em comum com a resposta modelo. Com dois ou mais artigos, citar dois já vale o fundamento inteiro.</p>
+      <${Campo} rot="Resposta modelo / padrão de resposta" v=${r.modelo} set=${m('modelo')} area linhas="5" />${com}`;
+    case 'grifar': return html`
+      <${Campo} rot="Instrução" v=${r.enunciado} set=${m('enunciado')} area linhas="2" />
+      <${Campo} rot=${sub ? 'Texto a grifar (em branco = usa o enunciado do caso)' : 'Texto a grifar'} v=${r.texto} set=${m('texto')} area linhas=${sub ? 3 : 7} />
+      <${ListaEdit} rot="Trechos-chave (copie do texto exatamente as palavras que o aluno deve grifar)" itens=${r.trechos} set=${m('trechos')} ph="medida provisória" />
+      <p class="fraco" style="font-size:12px;margin:-8px 0 12px">Sem trechos-chave a etapa não vale nota: o aluno só compara os grifos dele com o mapa da turma na tela.</p>${com}`;
     case 'etapas': {
       const et = r.etapas || [];
       const mudE = (i, e) => { const n = [...et]; n[i] = e; set({ ...r, etapas: n }); };
@@ -307,11 +413,13 @@ function EditorTipo({ tipo, r, set, sub }) {
           <div class="linha-flex" style="align-items:flex-start;gap:8px">
             <span class="chip roxo" style="margin-top:30px">Etapa ${i + 1}</span>
             <label class="campo cresce" style="min-width:200px"><span>Título da etapa</span><input class="inp" value=${e.titulo} onInput=${(ev) => mudE(i, { ...e, titulo: ev.target.value })} /></label>
-            <label class="campo" style="width:190px"><span>Tipo</span><select class="inp" value=${e.tipo} onChange=${(ev) => mudE(i, { titulo: e.titulo, tipo: ev.target.value, ...novoRascunho(ev.target.value) })}>${SUBTIPOS.map((k) => html`<option value=${k}>${TIPOS[k].nome}</option>`)}</select></label>
+            <label class="campo" style="width:190px"><span>Tipo</span><select class="inp" value=${e.tipo} onChange=${(ev) => mudE(i, { titulo: e.titulo, tipo: ev.target.value, n: e.n, x: e.x, ...novoRascunho(ev.target.value) })}>${SUBTIPOS.map((k) => html`<option value=${k}>${TIPOS[k].nome}</option>`)}</select></label>
+            <label class="campo" style="width:190px"><span>Aparece no nível</span><select class="inp" value=${`${e.n || 1}-${e.x || 3}`} onChange=${(ev) => { const [n, x] = ev.target.value.split('-').map(Number); mudE(i, { ...e, n, x }); }}>
+              <option value="1-3">todos</option><option value="2-3">mediana e completa</option><option value="3-3">só completa</option><option value="1-2">simples e mediana</option><option value="1-1">só simples</option></select></label>
             <div class="linha-flex" style="margin-top:28px;gap:4px"><button type="button" class="btn btn-s btn-icone" onClick=${() => moverE(i, -1)}><${Icone} n="cima" t="14" /></button><button type="button" class="btn btn-s btn-icone" onClick=${() => moverE(i, 1)}><${Icone} n="baixo" t="14" /></button>
             <button type="button" class="btn btn-perigo btn-icone" onClick=${() => set({ ...r, etapas: et.filter((_, k) => k !== i) })}><${Icone} n="lixo" t="14" /></button></div>
           </div>
-          <${EditorTipo} tipo=${e.tipo} r=${e} set=${(x) => mudE(i, { ...x, titulo: e.titulo, tipo: e.tipo })} sub />
+          <${EditorTipo} tipo=${e.tipo} r=${e} set=${(x) => mudE(i, { ...x, titulo: e.titulo, tipo: e.tipo, n: e.n, x: e.x })} sub />
         </div>`)}
         <div class="linha-flex" style="margin-bottom:14px"><span class="fraco" style="font-size:13px">Nova etapa:</span>${SUBTIPOS.map((k) => html`<button type="button" class="btn btn-chip btn-peq" onClick=${() => set({ ...r, etapas: [...et, { titulo: '', tipo: k, ...novoRascunho(k) }] })}>${TIPOS[k].curto}</button>`)}</div>
         <${Campo} rot="Comentário geral (aparece no fim do gabarito)" v=${r.comentario} set=${m('comentario')} area />`;
@@ -344,7 +452,7 @@ function ControleSala({ codigo, ir }) {
       <div class="linha-flex"><a class="btn btn-s" href=${`#/tela/${codigo}`} target=${`tela-${codigo}`}><${Icone} n="tela" t="16" /> Abrir tela de transmissão</a>
       <button class="btn btn-s" onClick=${() => { navigator.clipboard?.writeText(url); }}><${Icone} n="copiar" t="16" /> Copiar link dos alunos</button></div></div>
     <div class="hero" style="margin-top:16px;padding:26px 30px"><div class="linha-flex entre" style="position:relative;z-index:1">
-      <div><span class="sobrelinha" style="opacity:.85">Sala ${codigo} · ${participantes.length} alunos</span><h1 style="font-size:32px">${sala.titulo}</h1>
+      <div><span class="sobrelinha" style="opacity:.85">Sala ${codigo} · ${participantes.length} alunos${st.temNiveis ? ` · ${rotuloNivel(sala, true)}` : ''}${sala.tempo_fixo != null ? ` · ${sala.tempo_fixo ? fmtTempo(sala.tempo_fixo) + (sala.tempo_fixo < 60 ? ' s' : ' min') + ' por atividade' : 'sem limite de tempo'}` : ''}</span><h1 style="font-size:32px">${sala.titulo}</h1>
         <span class=${`fase-tag ${sala.fase === 'aberta' && sala.status === 'ativa' ? 'aberta' : ''}`}><i></i>${rotuloFase(sala, pergunta, perguntas)}</span></div>
       <div style="text-align:center"><div style="font-size:12px;opacity:.85">link dos alunos</div><div style="font-weight:600;word-break:break-all;max-width:320px;font-size:13px">${url}</div></div></div></div>
     <div class="abas" style="margin-top:18px">${[['aovivo', 'Controle ao vivo'], ['resultados', 'Resultados']].map(([k, t]) => html`<button class=${aba === k ? 'on' : ''} onClick=${() => setAba(k)}>${t}</button>`)}</div>
@@ -352,7 +460,8 @@ function ControleSala({ codigo, ir }) {
       <div>
         <button class="btn btn-p bloco grande-acao" disabled=${sala.status === 'encerrada'} onClick=${st.avancar}>${st.proximoRotulo()} <${Icone} n="seta" t="22" /></button>
         <div class="linha-flex" style="margin-top:10px">
-          ${sala.fase === 'aberta' && html`<button class="btn btn-s" onClick=${() => st.controlar('mais_tempo')}>+15 segundos</button>`}
+          ${sala.fase === 'aberta' && html`<button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', -15)}>−15 s</button><button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', 15)}>+15 s</button><button class="btn btn-s" onClick=${() => st.controlar('mais_tempo', 60)}>+1 min</button>`}
+          ${pergunta && (sala.fase === 'aberta' || sala.fase === 'fechada') && html`<button class="btn btn-s" onClick=${() => { const m = prompt('Recomeçar o cronômetro com quantos segundos? (0 = sem limite)', '60'); if (m != null && !isNaN(Number(m))) st.controlar('tempo', Math.max(0, Math.round(Number(m)))); }}><${Icone} n="relogio" t="16" /> Definir tempo</button>`}
           ${pergunta && sala.fase !== 'aguardando' && html`<button class="btn btn-s" onClick=${() => st.controlar('ir', sala.indice)}>Refazer esta pergunta</button>`}
           ${sala.status !== 'lobby' && html`<button class="btn btn-s" onClick=${() => st.controlar('lobby')}>Voltar à sala de espera</button>`}
           ${sala.status === 'encerrada' ? html`<button class="btn btn-s" onClick=${() => st.controlar('reabrir')}>Reabrir sala</button>` : html`<button class="btn btn-perigo" onClick=${() => confirm('Encerrar a aula e mostrar o pódio?') && st.controlar('encerrar')}>Encerrar aula</button>`}
@@ -414,13 +523,45 @@ function Alunos() {
   </div>`;
 }
 
+function Banco() {
+  const [cont, setCont] = useState(null);
+  const [msg, setMsg] = useState('');
+  const contar = async () => {
+    const { data, error } = await sb.from('aovivo_banco').select('tipo,materia');
+    if (error) return setMsg(mensagemErro(error));
+    const m = {}; for (const l of data || []) { const k = `${l.materia} · ${l.tipo === 'peca' ? 'casos de peças' : 'questões discursivas'}`; m[k] = (m[k] || 0) + 1; }
+    setCont(Object.entries(m).sort());
+  };
+  useEffect(() => { contar(); }, []);
+  const importar = async (ev) => {
+    const f = ev.target.files?.[0]; if (!f) return;
+    try {
+      const linhas = JSON.parse(await f.text());
+      if (!Array.isArray(linhas) || !linhas.every((l) => l.id && l.tipo && l.dados)) throw new Error('formato inesperado');
+      for (let i = 0; i < linhas.length; i += 100) { const { error } = await sb.from('aovivo_banco').upsert(linhas.slice(i, i + 100).map(({ id, tipo, materia, titulo, rotulo, dados }) => ({ id, tipo, materia: materia || 'Constitucional', titulo: titulo || '', rotulo: rotulo || '', dados }))); if (error) throw error; }
+      setMsg(`${linhas.length} atividades importadas.`); contar();
+    } catch (e) { setMsg('Não deu para importar: ' + mensagemErro(e)); }
+    ev.target.value = '';
+  };
+  return html`<div class="cartao" style="margin-top:20px">
+    <h3 style="margin:0 0 4px">Banco de atividades</h3>
+    <p class="suave" style="margin:0 0 14px;font-size:14px">É daqui que saem os treinos de peças e de questões (botões na aba Aulas e treinos). O conteúdo fica só no banco de dados, com acesso restrito ao professor: os gabaritos não vão para o site.</p>
+    <div class="linha-flex" style="margin-bottom:14px">${!cont ? html`<span class="chip">…</span>` : !cont.length ? html`<span class="chip vermelho">banco vazio</span>` : cont.map(([k, n]) => html`<span class="chip">${k}: ${n}</span>`)}</div>
+    <label class="btn btn-s" style="cursor:pointer"><${Icone} n="baixar" t="16" /> Importar arquivo do banco (.json)<input type="file" accept=".json,application/json" style="display:none" onChange=${importar} /></label>
+    <p class="fraco" style="font-size:12.5px;margin:10px 0 0">O arquivo é gerado por <code>ferramentas/montar_banco.mjs</code> a partir do pacote do Argumenta (outras matérias: passe o nome da matéria). Importar de novo atualiza as atividades com o mesmo código.</p>
+    ${msg && html`<div class="ok-msg" style="margin-top:10px">${msg}</div>`}
+  </div>`;
+}
+
 function Ajuda() {
   const passos = [
-    ['Monte a aula', 'Em Aulas e desafios, crie uma aula pelo tipo (quiz relâmpago, construção do raciocínio, peça, caça ao artigo ou mista) e adicione os desafios. Use “Prévia do aluno” para ver como fica no celular.'],
+    ['Monte a aula', 'Em Aulas e treinos, use os atalhos: Treino de peças e Treino de questões montam a aula direto do banco (você escolhe quantas atividades, sorteando ou uma a uma); Quiz relâmpago e Aula em branco são para escrever os seus desafios. Use “Prévia do aluno” para ver como fica no celular.'],
+    ['Nível, quantidade e cronômetro', 'Ao iniciar ao vivo você escolhe o nível (peças: simples, mediana ou completa; questões: simplificada ou completa), quantas atividades entram e o tempo de cada uma. A mesma aula serve para os três níveis.'],
     ['Inicie ao vivo', '“Iniciar ao vivo” cria a sala com código e abre a tela de transmissão numa janela nova. No StreamYard, compartilhe essa janela (Compartilhar tela → Janela). Aperte F para tela cheia.'],
     ['Os alunos são convocados', 'Pelo QR code ou pelo link: nome, e-mail do VDE e Seccional. Na primeira entrada toca a vinheta de convocação (7 s). Na tela, V toca a vinheta de abertura para a live e S liga/desliga os sons.'],
     ['Patentes e Seccionais', 'Cada prova gabaritada sobe a patente do aluno (Examinando(a) → … → Lenda da Ordem). O placar mostra a Disputa das Seccionais: média de pontos por examinando de cada estado.'],
-    ['Conduza com o espaço', 'Cada toque na barra de espaço (ou →) avança: abrir respostas → encerrar o tempo → revelar o gabarito → ranking → próxima pergunta. O tempo fecha sozinho quando acaba ou quando todos respondem. T dá +15 segundos.'],
+    ['Conduza com o espaço', 'Cada toque na barra de espaço (ou →) avança: abrir respostas → encerrar o tempo → revelar o gabarito → ranking → próxima pergunta. O tempo fecha sozinho quando acaba ou quando todos respondem. T dá +15 segundos, Shift+T tira 15 e M dá +1 minuto.'],
+    ['Grifos e resposta construída', 'No nível completo das questões o aluno grifa o enunciado, acha o fundamento no Índice e monta a resposta em três blocos. Ao revelar, a tela mostra o mapa de grifos da turma e o padrão de resposta; cada aluno vê a nota por etapa. A nota da resposta escrita é automática (fundamento citado e termos do padrão): orienta, não substitui a sua correção.'],
     ['Controle pelo celular', 'Se preferir não mexer na janela transmitida, abra a página de Controle (no celular ou em outra janela) e conduza por lá.'],
     ['Resultados', 'Em Salas e resultados você vê a nota de cada aluno por pergunta e baixa a planilha.'],
   ];

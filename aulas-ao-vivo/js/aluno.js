@@ -1,6 +1,6 @@
 import { html, useState, useEffect, useRef, useCallback } from '../vendor/preact-htm.mjs';
-import { sb, mensagemErro, ajustarRelogio, agoraServidor, TIPOS, MODOS, respostaPronta, valorInicial, fmt } from './core.js';
-import { Responder, Correcao, GavetaIndice, Icone, Marca, Avatar, confete, Contador, Toast, useToast } from './ui.js';
+import { sb, mensagemErro, ajustarRelogio, agoraServidor, TIPOS, MODOS, respostaPronta, valorInicial, fmt, aplicarNivel, fmtTempo, nomeNivel } from './core.js';
+import { Responder, Correcao, GavetaIndice, Icone, Marca, Avatar, confete, Contador, Toast, useToast, alvoIndice } from './ui.js';
 import { NOME_JOGO, LEMA, SECCIONAIS, nomeSeccional, Brasas, Convocacao, SeloSeccional, Emblema, patente, tocar, som, preCarregar } from './jogos.js';
 
 const chave = (cod) => `arena:${String(cod).toUpperCase()}`;
@@ -84,7 +84,9 @@ export function SalaAluno({ codigo, ir }) {
       if (String(error.message).includes('participante_invalido')) { localStorage.removeItem(chave(codigo)); ir(`#/entrar/${codigo}`); }
       return setErro(mensagemErro(error));
     }
-    setErro(''); ajustarRelogio(data.sala.agora); setEst(data);
+    setErro(''); ajustarRelogio(data.sala.agora);
+    if (data.pergunta) data.pergunta = aplicarNivel(data.pergunta, data.sala.nivel);   // etapas do nível escolhido pelo professor
+    setEst(data);
   }, [codigo]);
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export function SalaAluno({ codigo, ir }) {
 
   const { sala, pergunta } = est;
   const usar = (art) => {
-    if (pergunta?.tipo === 'artigo' && rascunhoGlobal.set) rascunhoGlobal.set({ t: art });
+    if (alvoIndice.fn && sala.fase === 'aberta' && !est.minha) { alvoIndice.fn(art); mostrar('Colocado na resposta: ' + art); }
     else { navigator.clipboard?.writeText(art); mostrar('Artigo copiado: ' + art); }
   };
   return html`
@@ -150,7 +152,7 @@ function Corpo({ est, codigo, eu, recarregar }) {
       <${Brasas} qtd=${40} />
       <div class="sobrelinha" style="color:#FFE29A">Prova ${sala.indice + 1} de ${sala.total}</div>
       <div class="medalha" style="margin-top:14px"><div>${sala.indice + 1}</div></div>
-      <span class="patente escura">${TIPOS[pergunta.tipo]?.nome}</span>
+      <span class="patente escura">${TIPOS[pergunta.tipo]?.nome}${pergunta.tipo === 'etapas' ? ` · ${(pergunta.conteudo.etapas || []).length} etapas` : ''}</span>
       <h2 style="margin:14px 0 6px">${pergunta.titulo || 'Prepare-se!'}</h2>
       <p class="suave">A prova vai abrir em instantes. Olho na tela!</p>
       <div class="pontinhos" style="margin-top:10px"><span></span><span></span><span></span></div>
@@ -200,7 +202,7 @@ function Pergunta({ est, codigo, eu, cab, recarregar }) {
   return html`
     <div style="animation:surge .4s">
       ${cab}
-      ${rest != null && html`<div class=${`barra-tempo ${rest < 6 ? 'urgente' : ''}`}><i style=${{ width: `${Math.min(100, (rest / pergunta.tempo) * 100)}%` }}></i></div>`}
+      ${rest != null && html`<div class=${`tempo-linha ${rest < 11 ? 'urgente' : ''}`}><div class="barra-tempo"><i style=${{ width: `${Math.min(100, (rest / (pergunta.tempo || rest || 1)) * 100)}%` }}></i></div><b><${Icone} n="relogio" t="15" /> ${fmtTempo(rest)}</b></div>`}
       ${pergunta.titulo && html`<h2 style="margin:0 0 10px;font-size:20px;line-height:1.3">${pergunta.titulo}</h2>`}
       <${Responder} tipo=${pergunta.tipo} c=${pergunta.conteudo} valor=${valor} setValor=${setValor} desab=${enviando || rest === 0} aoEnviar=${imediato ? enviar : null} imediato=${imediato} />
       ${erro && html`<div class="erro">${erro}</div>`}
@@ -208,7 +210,7 @@ function Pergunta({ est, codigo, eu, cab, recarregar }) {
     ${!imediato && html`<div class="rodape-fixo"><div class="dentro">
       <button class="btn btn-p btn-g bloco" disabled=${!pronto || enviando || rest === 0} onClick=${() => enviar()}>
         ${enviando ? 'Enviando…' : pergunta.tipo === 'etapas' ? html`Enviar meu raciocínio <${Icone} n="seta" t="20" />` : html`Enviar resposta <${Icone} n="seta" t="20" />`}</button></div></div>`}
-    ${rest != null && html`<p class="fraco" style="text-align:center;font-size:13px;margin-top:14px"><${Icone} n="relogio" t="14" /> ${Math.ceil(rest)}s</p>`}`;
+`;
 }
 
 function Revelado({ est, cab }) {
