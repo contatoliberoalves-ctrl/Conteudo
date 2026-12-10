@@ -331,3 +331,86 @@ Mudou pra melhor? Comenta.
 Fonte: Agência CNJ de Notícias.
 
 #concursodecartorio #cartorio #cnj #enac #resolucaocnj #direitonotarial #direitoregistral #concursopublico #tabeliao #registrador #enacemdados
+
+## Vídeo 21 · Os 3 gabaritos extraoficiais marcaram A. A FGV marcou B (`print-q35-cursos-x-fgv`)
+
+Tem uma questão do ENAC 2026.2 em que os três gabaritos extraoficiais que comparamos marcaram a mesma letra, e a FGV marcou outra.
+
+É a da Autorização Eletrônica de Viagem (Tipo 3: Q35). O pai tem a guarda unilateral e emite sozinho a autorização para a filha viajar ao exterior desacompanhada.
+
+▪ Os três extraoficiais: letra A (precisa da anuência dos dois genitores)
+▪ Gabarito preliminar da FGV: letra B (vale só com o genitor que tem a guarda)
+
+O gabarito definitivo sai em 22/12. Até lá, essa é a questão para ficar de olho.
+
+Você marcou A ou B? Comenta.
+
+Fonte: caderno e gabarito preliminar oficiais da FGV; gabaritos extraoficiais de três cursos.
+
+#enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #gabaritoenac #fgv #recursoenac #enotariado #direitonotarial #direitoregistral #enacemdados
+
+## Vídeo 22 · 3 cursos, 3 respostas (`print-q82-tres-respostas`)
+
+A menor questão do ENAC 2026.2 foi a que mais dividiu os cursos: sentença arbitral e o que o registrador deve recusar (Tipo 3: Q82).
+
+Um gabarito extraoficial marcou A, outro marcou C e outro marcou E. O gabarito preliminar da FGV ficou com a A: recusa só a sentença arbitral de usucapião.
+
+O definitivo sai em 22/12.
+
+Você acertou essa? Comenta a letra que marcou.
+
+Fonte: caderno e gabarito preliminar oficiais da FGV; gabaritos extraoficiais de três cursos.
+
+#enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #gabaritoenac #fgv #arbitragem #registrodeimoveis #direitonotarial #direitoregistral #enacemdados
+
+## Vídeo 23 · Viu "apenas" na alternativa? Desconfia (`print-apenas-na-alternativa`)
+
+Contamos no caderno do ENAC 2026.2: a palavra "apenas" aparece em 44 alternativas. Pelo gabarito preliminar da FGV, só 6 delas estão certas.
+
+O mesmo vale para as primas dela:
+▪ "somente": 29 alternativas, 3 certas
+▪ "exclusivamente": 20 alternativas, 4 certas
+▪ "independentemente": 19 alternativas, 3 certas
+▪ "sempre": 3 alternativas, nenhuma certa
+
+Não é regra, é estatística: quando a alternativa fecha a porta para qualquer exceção, quase sempre a lei tem uma.
+
+Salva pra próxima prova e manda pra quem vai fazer o ENAC.
+
+Fonte: caderno Tipo 3 e gabarito preliminar oficiais da FGV. Contagem nossa.
+
+#enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #fgv #dicadeprova #concursopublico #direitonotarial #direitoregistral #enacemdados
+
+## Vídeo 24 · A letra que mais saiu no ENAC (`print-letra-que-mais-saiu`)
+
+Gabarito preliminar oficial do ENAC 2026.2, letra por letra:
+
+▪ C: 30 questões
+▪ B: 21
+▪ D: 21
+▪ A: 18
+▪ E: 10
+
+A C saiu três vezes mais que a E. Vale para os quatro tipos de prova, porque muda a ordem das questões, não a letra.
+
+Qual letra você mais marcou? Comenta.
+
+Fonte: gabarito preliminar oficial da FGV.
+
+#enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #gabaritoenac #fgv #concursopublico #direitonotarial #direitoregistral #enacemdados
+
+## Vídeo 25 · Fez o ENAC? Anota essas 3 datas (`print-datas-do-enac`)
+
+O que ainda falta no calendário do ENAC 2026.2, pelo edital:
+
+▪ 22/12: gabarito definitivo e resultado preliminar da prova objetiva
+▪ 07/01: resultado preliminar da análise dos documentos
+▪ 18/01: resultado final e homologação
+
+A habilitação vale por 6 anos.
+
+Manda pra quem fez a prova com você.
+
+Fonte: edital do 4º ENAC (FGV). Datas prováveis: confira no site da banca.
+
+#enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #fgv #resultadoenac #concursopublico #direitonotarial #direitoregistral #enacemdados

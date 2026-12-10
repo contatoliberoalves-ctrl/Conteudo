@@ -28,6 +28,8 @@ Os vídeos de 30 a 40 s com locutor e estatística tiveram mediana de 17 views. 
 - Capa e gancho são uma frase, não título de seção.
 - Os formatos longos com narração (`numero`, `temas`, `barras`…) ficam para quando o Líbero pedir.
 
+- Print de questão: `python3 recortar_questao.py prints/<caderno oficial>.pdf <nº> [--letras A=coral,B=lima] [--marca REGEX --so-alt]` recorta a coluna da questão do caderno da FGV (baixe o caderno e o gabarito na página do exame em conhecimento.fgv.br e guarde em `prints/`). Prefira o caderno oficial ao PDF de curso, que traz a marca do curso.
+
 ## Como gerar
 
 1. Telas: edite `dados.json` (post novo no fim) e rode `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`. Confira o PNG.

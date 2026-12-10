@@ -417,6 +417,19 @@ const VIDEOS = {
       total: '37x', fim: 'João no ENAC 2026.2. Marca o João da turma' }] },
   'print-cnj-nova-regra': { n: '20', cru: 'escuro', cenas: [
     { tipo: 'noticia', dur: 8, img: 'cnj.jpg', tarja: 'ATENÇÃO, CONCURSEIRO', gancho: 'O CNJ mudou a regra do concurso de cartório', itens: ['Acabou o sorteio das vagas reservadas', 'Banca especializada obrigatória', 'Corregedoria Nacional em todas as etapas'] }] },
+  // Lote de dez/2026: úteis e com fato por trás (gabarito oficial da FGV, 24/11). Prints do caderno oficial.
+  'print-q35-cursos-x-fgv': { n: '21', cru: 'claro', cenas: [
+    { tipo: 'rolagem', dur: 9, img: 'of-q35.jpg', altura: 1502, topo: 400, gancho: 'Os 3 gabaritos extraoficiais marcaram A', fim: 'A FGV marcou B. E você?', tFim: 3.4 }] },
+  'print-q82-tres-respostas': { n: '22', cru: 'claro', cenas: [
+    { tipo: 'rolagem', dur: 8, img: 'of-q82.jpg', altura: 677, topo: 520, gancho: '3 cursos, 3 respostas: A, C e E', fim: 'A FGV ficou com a A. Acertou?', tFim: 3.2 }] },
+  'print-apenas-na-alternativa': { n: '23', cru: 'claro', cenas: [
+    { tipo: 'cortes', dur: 9, gancho: 'Viu “apenas” na alternativa? Desconfia', itens: [
+      { img: 'ap-82.jpg', n: 4 }, { img: 'ap-10.jpg', n: 8 }, { img: 'ap-57.jpg', n: 12 }, { img: 'ap-93.jpg', n: 16 }, { img: 'ap-86.jpg', n: 18 }],
+      total: '6 de 44', fim: 'alternativas com “apenas” estavam certas. Salva pra próxima prova', final: 2.8 }] },
+  'print-letra-que-mais-saiu': { n: '24', cru: 'claro', cenas: [
+    { tipo: 'rolagem', dur: 8, img: 'gab-c.jpg', altura: 556, topo: 560, gancho: 'A letra que mais saiu no ENAC 2026.2', fim: 'C: 30 vezes. E: só 10', tFim: 2.8 }] },
+  'print-datas-do-enac': { n: '25', cru: 'claro', cenas: [
+    { tipo: 'rolagem', dur: 8, img: 'datas.jpg', altura: 662, topo: 540, gancho: 'Fez o ENAC? Anota essas 3 datas', fim: '22/12 · 07/01 · 18/01. Manda pra quem fez', tFim: 2.8, tf: 60 }] },
 };
 
 // ---------- narração ----------
