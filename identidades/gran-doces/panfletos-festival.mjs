@@ -7,10 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const { chromium } = createRequire(path.join(root, '../../moldes/treino-de-pecas/package.json'))('playwright');
-const OUT = path.join(root, 'saida', 'panfletos-festival'); fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['png', 'pdf']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+// FORMATO=feed: os panfletos 11 a 15 em 4:5 para o feed do Instagram (1080×1350), sem sangria.
+const FEED = process.env.FORMATO === 'feed';
+const OUT = path.join(root, 'saida', FEED ? 'panfletos-festival-feed' : 'panfletos-festival'); fs.rmSync(OUT, { recursive: true, force: true });
+for (const d of FEED ? ['png'] : ['png', 'pdf']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 
-const W = 1540, H = 2160, M = 125; // M = sangria (31 px) + margem de segurança
+const W = 1540, H = FEED ? 1925 : 2160, M = FEED ? 90 : 125; // M = sangria (31 px) + margem de segurança
 const C = { vi: '#6D0F1E', vi2: '#560A17', vi3: '#3F0610', ou: '#E8CF95', ou2: '#C9A050', cr: '#FBF1F1', tx: '#2A1216', amb: '#F2AC3E', pr: '#0E0B0A' };
 const U = f => 'file://' + path.join(root, 'fotos-natal', f);
 const EV = { data: '17 de dezembro', end: 'Av. da Integração, 1 · Vila Eduardo · Petrolina' };
@@ -46,14 +48,14 @@ const quando = (s = 1.4, cor = C.cr, borda = C.ou, rot = C.ou) => `<div style="d
 const onde = (cor = C.cr, s = 1.4, centro = false) => `<div style="color:${cor}">${thiago(s)}<div style="display:flex;gap:${8 * s}px;align-items:center;${centro ? 'justify-content:center;' : ''}font-size:${22 * s}px;opacity:.9;margin-top:${14 * s}px">${pin(C.ou2, 24 * s)}${EV.end}</div></div>`;
 
 // Faixa do cupom (QR do grupo) no pé do panfleto. Altura 440 px.
-const RQ = 440;
+const RQ = FEED ? 330 : 440;
 const rodape = (tema = 'escuro') => {
   const esc = tema === 'escuro', fundo = esc ? C.vi3 : '#fff', cor = esc ? C.cr : C.tx, dest = esc ? C.ou : C.vi;
   return `<div style="position:absolute;left:0;right:0;bottom:0;height:${RQ}px;background:${fundo};${esc ? '' : `border-top:6px solid ${C.vi};`}color:${cor}">
-  <div style="position:absolute;left:${M}px;right:${M}px;top:50px;bottom:${M - 20}px;display:flex;align-items:center;gap:52px">
-    <div style="background:#fff;padding:18px;border-radius:22px;${esc ? '' : `border:3px solid ${C.vi};`}flex:none"><img src="${U('festival/qr.png')}" style="display:block;width:230px;height:230px;image-rendering:pixelated"></div>
-    <div><div class="f" style="font-weight:800;font-size:60px;line-height:1.02;color:${dest}">Ganhe um cupom<br>de desconto</div>
-      <div style="font-size:30px;line-height:1.35;margin-top:16px;opacity:.9">Aponte a câmera e entre no grupo<br>da Gran Dooces no WhatsApp.</div>
+  <div style="position:absolute;left:${M}px;right:${M}px;top:${FEED ? 36 : 50}px;bottom:${FEED ? 50 : M - 20}px;display:flex;align-items:center;gap:${FEED ? 44 : 52}px">
+    <div style="background:#fff;padding:${FEED ? 14 : 18}px;border-radius:22px;${esc ? '' : `border:3px solid ${C.vi};`}flex:none"><img src="${U('festival/qr.png')}" style="display:block;width:${FEED ? 200 : 230}px;height:${FEED ? 200 : 230}px;image-rendering:pixelated"></div>
+    <div><div class="f" style="font-weight:800;font-size:${FEED ? 56 : 60}px;line-height:1.02;color:${dest}">Ganhe um cupom<br>de desconto</div>
+      <div style="font-size:${FEED ? 28 : 30}px;line-height:1.35;margin-top:${FEED ? 12 : 16}px;opacity:.9">${FEED ? 'Entre no grupo da Gran Dooces<br>no WhatsApp pelo QR code.' : 'Aponte a câmera e entre no grupo<br>da Gran Dooces no WhatsApp.'}</div>
       <div class="caps" style="font-size:20px;letter-spacing:.12em;margin-top:18px;color:${esc ? C.amb : '#8A6E73'}">@grandooces · @churrascogregodothiago</div></div></div></div>`;
 };
 const HT = H - RQ; // altura útil acima do rodapé
@@ -223,13 +225,13 @@ const recheados = (cor, tam, linha) => faixa('RECHEADOS', cor, tam, 'font-weight
 // 11 · Pilha: FESTIVAL / de / FATIAS de borda a borda.
 const p11 = () => `<div class="pg" style="background:${C.vi}">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
-  <div class="ab" style="top:380px;text-align:center">
-    <div style="margin-bottom:34px">${festival(C.ou, 110)}</div>
+  <div class="ab" style="top:${FEED ? 250 : 380}px;text-align:center">
+    <div style="margin-bottom:${FEED ? 24 : 34}px">${festival(C.ou, 110)}</div>
     ${fit('Fatias de', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.cr}`)}
     ${fit('Panetone', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou};margin-top:16px`)}
-    <div style="margin-top:40px">${recheados(C.ou, 60)}</div>
-    <div style="font-size:40px;color:#F3DADD;margin-top:40px">Oito sabores · dois lançamentos</div>
-    <div style="margin-top:44px">${quando(1.35)}</div>
+    <div style="margin-top:${FEED ? 30 : 40}px">${recheados(C.ou, 60)}</div>
+    <div style="font-size:40px;color:#F3DADD;margin-top:${FEED ? 24 : 40}px">Oito sabores · dois lançamentos</div>
+    <div style="margin-top:${FEED ? 30 : 44}px">${quando(1.35)}</div>
     <div style="margin-top:36px">${onde(C.cr, 1.3, true)}</div></div>
   ${rodape()}</div>`;
 
@@ -262,14 +264,14 @@ const p13 = () => `<div class="pg" style="background:${C.cr};color:${C.tx}">
 // 14 · Branco econômico com o nome enorme.
 const p14 = () => `<div class="pg" style="background:#fff;color:${C.tx}">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab(C.vi, 1.25)}</div>
-  <div class="ab" style="top:290px;text-align:center">
+  <div class="ab" style="top:${FEED ? 210 : 290}px;text-align:center">
     <div style="margin-bottom:28px">${festival(C.ou2, 100)}</div>
     ${fit('Fatias de', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.vi}`)}
     ${fit('Panetone', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou2};margin-top:10px`)}
     <div style="margin-top:30px">${recheados(C.vi, 54, C.ou2)}</div>
-    <div style="display:flex;justify-content:center;gap:30px;margin-top:36px">${['festival/choc-33.jpg|50% 47%', 'festival/pist-30.jpg|50% 55%', 'cardapio/recheio-maos.jpg|50% 50%'].map(x => { const [f, pos] = x.split('|'); return `<div style="width:200px;height:200px;border-radius:50%;${foto(f, pos)};box-shadow:0 0 0 6px #fff,0 0 0 9px ${C.vi}"></div>`; }).join('')}</div>
-    <div style="margin-top:40px">${quando(1.3, C.vi, C.vi, '#9A7F84')}</div>
-    <div style="margin-top:30px">${thiago(1.2)}</div>
+    <div style="display:flex;justify-content:center;gap:30px;margin-top:${FEED ? 28 : 36}px">${['festival/choc-33.jpg|50% 47%', 'festival/pist-30.jpg|50% 55%', 'cardapio/recheio-maos.jpg|50% 50%'].map(x => { const [f, pos] = x.split('|'); return `<div style="width:${FEED ? 150 : 200}px;height:${FEED ? 150 : 200}px;border-radius:50%;${foto(f, pos)};box-shadow:0 0 0 6px #fff,0 0 0 9px ${C.vi}"></div>`; }).join('')}</div>
+    <div style="margin-top:${FEED ? 28 : 40}px">${quando(1.3, C.vi, C.vi, '#9A7F84')}</div>
+    <div style="margin-top:${FEED ? 22 : 30}px">${thiago(1.2)}</div>
     <div style="font-size:28px;color:#6B5458;margin-top:14px">${EV.end}</div></div>
   ${rodape('claro')}</div>`;
 
@@ -291,15 +293,16 @@ const p15 = () => `<div class="pg" style="background:${C.vi3}">
   <div class="ab" style="top:1420px;display:flex;justify-content:center">${onde(C.cr, 1.3, true)}</div>
   ${rodape()}</div>`;
 
-const P = [['01-cartaz', p01], ['02-data-17', p02], ['03-grade-de-fotos', p03], ['04-ingresso', p04], ['05-encontro-das-marcas', p05],
+let P = [['01-cartaz', p01], ['02-data-17', p02], ['03-grade-de-fotos', p03], ['04-ingresso', p04], ['05-encontro-das-marcas', p05],
   ['06-sabores', p06], ['07-proxima-quinta', p07], ['08-cardapio', p08], ['09-branco-economico', p09], ['10-quantos-sabores', p10],
   ['11-nome-em-pilha', p11], ['12-nome-sobre-a-foto', p12], ['13-nome-com-foto-no-meio', p13], ['14-nome-branco-economico', p14], ['15-nome-no-selo', p15]];
 
+if (FEED) P = P.slice(10);
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors', '--allow-file-access-from-files'] });
 const browser = await chromium.launch(launch);
-const page = await browser.newPage();
+const page = await (await browser.newContext({ deviceScaleFactor: FEED ? 1080 / W : 1 })).newPage();
 const arq = path.join(root, 'build', 'panfletos-festival.html'); fs.mkdirSync(path.dirname(arq), { recursive: true });
 const Z = (154 * 96 / 25.4) / W; // escala da arte para 154 mm
 let erro = 0;
@@ -322,14 +325,16 @@ for (const [nome, fn] of P) {
       if (Math.min(A.right, B.right) - Math.max(A.left, B.left) > 4 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 4) out.push('sobrepõe: ' + a.textContent.trim().slice(0, 20) + ' × ' + b.textContent.trim().slice(0, 20));
     }
     return out;
-  }, [W, H, 31 + 62]);
+  }, [W, H, FEED ? 60 : 31 + 62]);
   if (prob.length) { erro++; console.log('⚠', nome, prob.slice(0, 6)); }
   await page.screenshot({ path: path.join(OUT, 'png', nome + '.png') });
+  if (FEED) { console.log('✓', nome); continue; }
   await abrir(`<div style="zoom:${Z}">${fn()}</div>`);
   await aplica(FIT[nome]);
   await page.pdf({ path: path.join(OUT, 'pdf', nome + '.pdf'), width: '154mm', height: '216mm', printBackground: true });
   console.log('✓', nome);
 }
+if (!FEED) {
 await abrir(P.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join(''));
 await aplica(P.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5.pdf'), width: '154mm', height: '216mm', printBackground: true });
@@ -339,5 +344,6 @@ await abrir(NOVOS.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn(
 await aplica(NOVOS.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5-nome-em-destaque.pdf'), width: '154mm', height: '216mm', printBackground: true });
 console.log('✓ PDF dos 5 com o nome em destaque');
+}
 await browser.close();
 if (erro) process.exitCode = 1;
