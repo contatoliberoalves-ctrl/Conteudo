@@ -320,7 +320,7 @@ const PROD = [
   { id: 'choco', nome: 'Chocotone Recheado', peso: '650 g', foto: 'chocotone', ds: 'Cobertura de chocolate e recheio à sua escolha.', op: REC.map(r => [r, r === 'Chocolate Nobre' ? 119.99 : 129.99]), brinde: 1 },
   { id: 'dubai', nome: 'Panetone Dubai', peso: '650 g', foto: 'dubai', ds: 'Cobertura de chocolate com grãos de pistache e recheio de pistache.', op: [['', 129.99]], brinde: 1 },
   { id: 'pist', nome: 'Panetone de Pistache', peso: '650 g', foto: 'pistache-close', ds: 'Cobertura de pistache, grãos de pistache e recheio de pistache.', op: [['', 139.99]], brinde: 1 },
-  { id: 'mini', nome: 'Mini Panetone', peso: '200 g', foto: 'mini', ds: 'Tamanho individual, com os mesmos recheios do Chocotone ou pistache.', op: [...REC.map(r => [r, 29.99]), ['Recheio de pistache', 34.99], ['Todo de pistache', 44.99]] },
+  { id: 'mini', nome: 'Mini Panetone', peso: '130 g', foto: 'mini', ds: 'Tamanho individual, com os mesmos recheios do Chocotone ou pistache.', op: [...REC.map(r => [r, 29.99]), ['Pistache', 39.99]] },
 ];
 const sel = {}; PROD.forEach(p => sel[p.id] = 0);
 let sacola = [];
