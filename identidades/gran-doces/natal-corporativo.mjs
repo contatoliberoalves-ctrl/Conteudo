@@ -21,7 +21,7 @@ const PROD = [
   ['Chocotone Recheado', '650 g', 'Chocolate Nobre, Ninho, Kinder ou Ninho com Nutella', 'R$ 119,99 a R$ 129,99'],
   ['Panetone Dubai', '650 g', 'Chocolate com recheio e grãos de pistache', 'R$ 129,99'],
   ['Panetone de Pistache', '650 g', 'Cobertura, recheio e grãos de pistache', 'R$ 139,99'],
-  ['Mini Panetone', '130 g', 'Os mesmos recheios, em tamanho individual', 'R$ 29,99 a R$ 39,99'],
+  ['Mini Panetone', '150 g', 'Os mesmos recheios, em tamanho individual', 'R$ 29,99 a R$ 39,99'],
 ];
 
 // ---------- fotos reduzidas (PDF leve) ----------
