@@ -48,8 +48,9 @@ const quando = (s = 1.4, cor = C.cr, borda = C.ou, rot = C.ou) => `<div style="d
 const onde = (cor = C.cr, s = 1.4, centro = false) => `<div style="color:${cor}">${thiago(s)}<div style="display:flex;gap:${8 * s}px;align-items:center;${centro ? 'justify-content:center;' : ''}font-size:${22 * s}px;opacity:.9;margin-top:${14 * s}px">${pin(C.ou2, 24 * s)}${EV.end}</div></div>`;
 
 // Faixa do cupom (QR do grupo) no pé do panfleto. Altura 440 px.
-const RQ = FEED ? 330 : 440;
+const RQ = FEED ? 420 : 440;
 const rodape = (tema = 'escuro') => {
+  if (FEED) return rodapeFeed(tema);
   const esc = tema === 'escuro', fundo = esc ? C.vi3 : '#fff', cor = esc ? C.cr : C.tx, dest = esc ? C.ou : C.vi;
   return `<div style="position:absolute;left:0;right:0;bottom:0;height:${RQ}px;background:${fundo};${esc ? '' : `border-top:6px solid ${C.vi};`}color:${cor}">
   <div style="position:absolute;left:${M}px;right:${M}px;top:${FEED ? 36 : 50}px;bottom:${FEED ? 50 : M - 20}px;display:flex;align-items:center;gap:${FEED ? 44 : 52}px">
@@ -57,6 +58,19 @@ const rodape = (tema = 'escuro') => {
     <div><div class="f" style="font-weight:800;font-size:${FEED ? 56 : 60}px;line-height:1.02;color:${dest}">Ganhe um cupom<br>de desconto</div>
       <div style="font-size:${FEED ? 28 : 30}px;line-height:1.35;margin-top:${FEED ? 12 : 16}px;opacity:.9">${FEED ? 'Entre no grupo da Gran Dooces<br>no WhatsApp pelo QR code.' : 'Aponte a câmera e entre no grupo<br>da Gran Dooces no WhatsApp.'}</div>
       <div class="caps" style="font-size:20px;letter-spacing:.12em;margin-top:18px;color:${esc ? C.amb : '#8A6E73'}">@grandooces · @churrascogregodothiago</div></div></div></div>`;
+};
+// No feed: os recheios em pílulas e, embaixo, o cupom com um QR menor.
+const rodapeFeed = tema => {
+  const esc = tema === 'escuro', fundo = esc ? C.vi3 : '#fff', cor = esc ? C.cr : C.tx, dest = esc ? C.ou : C.vi;
+  const pil = SAB.map(([n, novo]) => `<span style="font-size:30px;font-weight:700;line-height:1;padding:12px 22px;border-radius:999px;white-space:nowrap;${novo ? `background:${dest};color:${esc ? C.vi3 : '#fff'}` : `border:2px solid ${esc ? 'rgba(232,207,149,.55)' : 'rgba(109,15,30,.4)'};color:${cor}`}">${n}${novo ? ' · novo' : ''}</span>`).join('');
+  return `<div style="position:absolute;left:0;right:0;bottom:0;height:${RQ}px;background:${fundo};${esc ? '' : `border-top:6px solid ${C.vi};`}color:${cor}">
+  <div style="position:absolute;left:${M}px;right:${M}px;top:30px">
+    <div class="caps" style="font-size:20px;color:${dest};letter-spacing:.3em;text-align:center">Os recheios</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px">${pil}</div></div>
+  <div style="position:absolute;left:${M}px;right:${M}px;bottom:36px;display:flex;align-items:center;justify-content:center;gap:28px;border-top:2px solid ${esc ? 'rgba(232,207,149,.3)' : 'rgba(109,15,30,.2)'};padding-top:22px">
+    <div style="background:#fff;padding:8px;border-radius:12px;${esc ? '' : `border:2px solid ${C.vi};`}flex:none"><img src="${U('festival/qr.png')}" style="display:block;width:104px;height:104px;image-rendering:pixelated"></div>
+    <div><div class="f" style="font-weight:800;font-size:42px;line-height:1.02;color:${dest}">Ganhe um cupom de desconto</div>
+      <div style="font-size:24px;margin-top:8px;opacity:.9">Entre no grupo da Gran Dooces no WhatsApp pelo QR code.</div></div></div></div>`;
 };
 const HT = H - RQ; // altura útil acima do rodapé
 
@@ -225,12 +239,12 @@ const recheados = (cor, tam, linha) => faixa('RECHEADOS', cor, tam, 'font-weight
 // 11 · Pilha: FESTIVAL / de / FATIAS de borda a borda.
 const p11 = () => `<div class="pg" style="background:${C.vi}">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
-  <div class="ab" style="top:${FEED ? 250 : 380}px;text-align:center">
+  <div class="ab" style="top:${FEED ? 240 : 380}px;text-align:center">
     <div style="margin-bottom:${FEED ? 24 : 34}px">${festival(C.ou, 110)}</div>
     ${fit('Fatias de', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.cr}`)}
     ${fit('Panetone', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou};margin-top:16px`)}
     <div style="margin-top:${FEED ? 30 : 40}px">${recheados(C.ou, 60)}</div>
-    <div style="font-size:40px;color:#F3DADD;margin-top:${FEED ? 24 : 40}px">Oito sabores · dois lançamentos</div>
+    ${FEED ? '' : `<div style="font-size:40px;color:#F3DADD;margin-top:40px">Oito sabores · dois lançamentos</div>`}
     <div style="margin-top:${FEED ? 30 : 44}px">${quando(1.35)}</div>
     <div style="margin-top:36px">${onde(C.cr, 1.3, true)}</div></div>
   ${rodape()}</div>`;
@@ -240,7 +254,7 @@ const p12 = () => `<div class="pg" style="background:${C.vi3}">
   <div style="position:absolute;left:0;right:0;top:0;height:1000px;${foto('festival/choc-33.jpg', '50% 44%')}"></div>
   <div style="position:absolute;left:0;right:0;top:0;height:1010px;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 22%,rgba(63,6,16,0) 55%,${C.vi3} 100%)"></div>
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
-  <div class="ab" style="top:560px">
+  <div class="ab" style="top:${FEED ? 470 : 560}px">
     <div style="margin-bottom:26px">${faixa('FESTIVAL', '#fff', 64, 'font-weight:800;letter-spacing:.32em;padding-left:.32em;text-shadow:0 4px 20px rgba(0,0,0,.6)', C.ou)}</div>
     ${fit('FATIAS DE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)`)}
     ${fit('PANETONE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${C.ou};margin-top:14px`)}
@@ -252,10 +266,10 @@ const p12 = () => `<div class="pg" style="background:${C.vi3}">
 // 13 · Sanduíche: FESTIVAL em cima, a foto no meio, DE FATIAS embaixo.
 const p13 = () => `<div class="pg" style="background:${C.cr};color:${C.tx}">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab(C.vi, 1.2)}</div>
-  <div class="ab" style="top:270px">
+  <div class="ab" style="top:${FEED ? 220 : 270}px">
     <div style="margin-bottom:20px">${festival(C.vi, 96, C.ou2)}</div>
     ${fit('FATIAS DE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;color:${C.vi}`)}
-    <div style="height:380px;border-radius:40px;margin:30px 0;${foto('festival/pist-30.jpg', '50% 56%')}"></div>
+    <div style="height:${FEED ? 300 : 380}px;border-radius:40px;margin:30px 0;${foto('festival/pist-30.jpg', '50% 56%')}"></div>
     ${fit('PANETONE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;color:${C.vi}`)}
     <div style="margin-top:22px">${recheados(C.vi, 56, C.ou2)}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:36px">${quando(1.2, C.vi, C.vi, '#9A7F84')}${thiago(1.1)}</div></div>
@@ -264,12 +278,12 @@ const p13 = () => `<div class="pg" style="background:${C.cr};color:${C.tx}">
 // 14 · Branco econômico com o nome enorme.
 const p14 = () => `<div class="pg" style="background:#fff;color:${C.tx}">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab(C.vi, 1.25)}</div>
-  <div class="ab" style="top:${FEED ? 210 : 290}px;text-align:center">
+  <div class="ab" style="top:${FEED ? 240 : 290}px;text-align:center">
     <div style="margin-bottom:28px">${festival(C.ou2, 100)}</div>
     ${fit('Fatias de', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.vi}`)}
     ${fit('Panetone', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou2};margin-top:10px`)}
     <div style="margin-top:30px">${recheados(C.vi, 54, C.ou2)}</div>
-    <div style="display:flex;justify-content:center;gap:30px;margin-top:${FEED ? 28 : 36}px">${['festival/choc-33.jpg|50% 47%', 'festival/pist-30.jpg|50% 55%', 'cardapio/recheio-maos.jpg|50% 50%'].map(x => { const [f, pos] = x.split('|'); return `<div style="width:${FEED ? 150 : 200}px;height:${FEED ? 150 : 200}px;border-radius:50%;${foto(f, pos)};box-shadow:0 0 0 6px #fff,0 0 0 9px ${C.vi}"></div>`; }).join('')}</div>
+    ${FEED ? '' : `<div style="display:flex;justify-content:center;gap:30px;margin-top:36px">${['festival/choc-33.jpg|50% 47%', 'festival/pist-30.jpg|50% 55%', 'cardapio/recheio-maos.jpg|50% 50%'].map(x => { const [f, pos] = x.split('|'); return `<div style="width:${FEED ? 120 : 200}px;height:${FEED ? 120 : 200}px;border-radius:50%;${foto(f, pos)};box-shadow:0 0 0 6px #fff,0 0 0 9px ${C.vi}"></div>`; }).join('')}</div>`}
     <div style="margin-top:${FEED ? 28 : 40}px">${quando(1.3, C.vi, C.vi, '#9A7F84')}</div>
     <div style="margin-top:${FEED ? 22 : 30}px">${thiago(1.2)}</div>
     <div style="font-size:28px;color:#6B5458;margin-top:14px">${EV.end}</div></div>
@@ -279,7 +293,7 @@ const p14 = () => `<div class="pg" style="background:#fff;color:${C.tx}">
 const p15 = () => `<div class="pg" style="background:${C.vi3}">
   <div style="position:absolute;inset:0;${foto('festival/choc-33.jpg', '50% 46%')}"></div>
   <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(63,6,16,.55) 0%,rgba(63,6,16,.9) 60%,${C.vi3} 85%)"></div>
-  <div style="position:absolute;left:50%;top:150px;transform:translateX(-50%);width:1180px;height:1180px">
+  <div style="position:absolute;left:50%;top:${FEED ? 120 : 150}px;transform:translateX(-50%);width:1180px;height:1180px">
     <div style="position:absolute;inset:0;border-radius:50%;background:${C.vi};box-shadow:0 0 0 10px ${C.ou},0 40px 90px -20px rgba(0,0,0,.7)"></div>
     <svg viewBox="0 0 1180 1180" style="position:absolute;inset:0"><defs><path id="aro" d="M590,590 m-500,0 a500,500 0 1,1 1000,0 a500,500 0 1,1 -1000,0"/></defs>
       <circle cx="590" cy="590" r="455" fill="none" stroke="${C.ou}" stroke-width="3" opacity=".6"/>
@@ -290,7 +304,7 @@ const p15 = () => `<div class="pg" style="background:${C.vi3}">
       ${fit('Panetone', 820, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;color:${C.ou};margin-top:10px`)}
       <div style="margin:26px 60px 0">${recheados(C.ou, 46)}</div>
       <div style="font-size:36px;color:#F3DADD;margin-top:26px">8 sabores · 2 novidades</div></div></div>
-  <div class="ab" style="top:1420px;display:flex;justify-content:center">${onde(C.cr, 1.3, true)}</div>
+  <div class="ab" style="top:${FEED ? 1340 : 1420}px;display:flex;justify-content:center">${onde(C.cr, 1.3, true)}</div>
   ${rodape()}</div>`;
 
 let P = [['01-cartaz', p01], ['02-data-17', p02], ['03-grade-de-fotos', p03], ['04-ingresso', p04], ['05-encontro-das-marcas', p05],
