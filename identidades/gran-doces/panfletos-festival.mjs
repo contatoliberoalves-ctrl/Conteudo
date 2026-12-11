@@ -307,11 +307,47 @@ const p15 = () => `<div class="pg" style="background:${C.vi3}">
   <div class="ab" style="top:${FEED ? 1340 : 1420}px;display:flex;justify-content:center">${onde(C.cr, 1.3, true)}</div>
   ${rodape()}</div>`;
 
+
+// 16–20 · Variações do 12 (foto em cima, nome gigante) com os recheios no espaço livre.
+const rech = (modo, esc = true) => {
+  const cor = esc ? C.cr : C.tx, dest = esc ? C.ou : C.vi, fraco = esc ? 'rgba(232,207,149,.55)' : 'rgba(109,15,30,.35)';
+  const tit = `<div style="margin-bottom:24px">${faixa('OS RECHEIOS', dest, 26, 'font-weight:800;letter-spacing:.34em;padding-left:.34em', fraco)}</div>`;
+  if (modo === 'pilulas') return tit + `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px">${SAB.map(([n, novo]) => `<span style="font-size:32px;font-weight:700;line-height:1;padding:15px 26px;border-radius:999px;white-space:nowrap;${novo ? `background:${dest};color:${esc ? C.vi3 : '#fff'}` : `border:2.5px solid ${fraco};color:${cor}`}">${n}${novo ? ' · novo' : ''}</span>`).join('')}</div>`;
+  if (modo === 'lista') return tit + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 60px">${SAB.map(([n, novo]) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:2px solid ${fraco}"><span class="f" style="font-weight:700;font-size:35px;color:${novo ? dest : cor}">${n}</span>${novo ? `<span class="caps" style="font-size:16px;background:${dest};color:${esc ? C.vi3 : '#fff'};padding:7px 12px;border-radius:999px">Novo</span>` : ''}</div>`).join('')}</div>`;
+  if (modo === 'linha') return tit + `<div class="f" style="text-align:center;font-weight:600;font-style:italic;font-size:46px;line-height:1.45;color:${cor}">${SAB.map(([n, novo]) => novo ? `<span style="color:${dest};font-weight:800;white-space:nowrap">${n}<sup class="caps" style="font:800 15px/1 DM Sans;letter-spacing:.12em;color:${esc ? C.vi3 : '#fff'};background:${dest};border-radius:999px;padding:6px 10px;margin-left:8px;vertical-align:22px;font-style:normal">novo</sup></span>` : n).join(`<span style="color:${fraco}"> · </span>`)}</div>`;
+  // grade 4 × 2
+  return tit + `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${SAB.map(([n, novo]) => `<div style="position:relative;display:flex;align-items:center;justify-content:center;text-align:center;height:98px;padding:0 12px;border-radius:20px;${novo ? `background:${dest};color:${esc ? C.vi3 : '#fff'}` : `background:${esc ? 'rgba(251,241,241,.08)' : '#F6EDEE'};border:2px solid ${fraco};color:${cor}`}"><span class="f" style="font-weight:800;font-size:30px;line-height:1.05">${n}</span>${novo ? `<span class="caps" style="position:absolute;top:-13px;right:12px;font-size:14px;background:${esc ? C.cr : C.vi3};color:${esc ? C.vi : '#fff'};padding:6px 10px;border-radius:999px">Novo</span>` : ''}</div>`).join('')}</div>`;
+};
+const varFoto = ({ f, pos, fundo = C.vi3, claro = false, alt = 1000, top = 520, modo = 'pilulas', centro = false, cheia = false }) => {
+  const esc = !claro, tx = esc ? '#fff' : C.vi, dest = esc ? C.ou : C.ou2;
+  const sombra = cheia ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,4,8,.75) 0%,rgba(25,4,8,.2) 18%,rgba(63,6,16,.55) 40%,rgba(63,6,16,.94) 60%,${fundo} 80%)"></div>`
+    : `<div style="position:absolute;left:0;right:0;top:0;height:${alt + 10}px;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 22%,${fundo}00 55%,${fundo} 100%)"></div>`;
+  return `<div class="pg" style="background:${fundo};color:${esc ? C.cr : C.tx}">
+  <div style="position:absolute;left:0;right:0;top:0;height:${cheia ? H : alt}px;${foto(f, pos)}"></div>${sombra}
+  <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
+  <div class="ab" style="top:${top}px;${centro ? 'text-align:center' : ''}">
+    <div style="margin-bottom:26px">${faixa('FESTIVAL', esc ? '#fff' : C.vi, 64, `font-weight:800;letter-spacing:.32em;padding-left:.32em;${esc ? 'text-shadow:0 4px 20px rgba(0,0,0,.6)' : ''}`, dest)}</div>
+    ${fit('FATIAS DE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${tx};${esc ? 'text-shadow:0 10px 40px rgba(0,0,0,.45)' : ''}`)}
+    ${fit('PANETONE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${dest};margin-top:14px`)}
+    <div style="margin-top:28px">${recheados(esc ? '#fff' : C.vi, 60, dest)}</div>
+    <div style="display:flex;justify-content:${centro ? 'center' : 'space-between'};align-items:center;gap:30px;margin-top:44px">${esc ? quando(1.12) : quando(1.12, C.vi, C.vi, '#9A7F84')}${thiago(1.08)}</div>
+    <div style="display:flex;gap:10px;align-items:center;justify-content:${centro ? 'center' : 'flex-start'};font-size:29px;opacity:.9;margin-top:18px">${pin(C.ou2, 32)}${EV.end}</div>
+    <div style="margin-top:44px">${rech(modo, esc)}</div></div>
+  ${rodape(esc ? 'escuro' : 'claro')}</div>`;
+};
+const p16 = () => varFoto({ f: 'festival/choc-33.jpg', pos: '50% 44%', modo: 'pilulas' });
+const p17 = () => varFoto({ f: 'cardapio/recheio-maos.jpg', pos: '50% 48%', fundo: C.vi, modo: 'lista', top: 470 });
+const p18 = () => varFoto({ f: 'festival/pist-30.jpg', pos: '50% 55%', fundo: '#FBF4EC', claro: true, modo: 'grade', centro: true, alt: 600, top: 530 });
+const p19 = () => varFoto({ f: 'cardapio/recheio-largo.jpg', pos: '45% 45%', modo: 'linha', centro: true });
+const p20 = () => varFoto({ f: 'cardapio/chocotone.jpg', pos: '50% 30%', cheia: true, top: 560, modo: 'grade' });
+
 let P = [['01-cartaz', p01], ['02-data-17', p02], ['03-grade-de-fotos', p03], ['04-ingresso', p04], ['05-encontro-das-marcas', p05],
   ['06-sabores', p06], ['07-proxima-quinta', p07], ['08-cardapio', p08], ['09-branco-economico', p09], ['10-quantos-sabores', p10],
-  ['11-nome-em-pilha', p11], ['12-nome-sobre-a-foto', p12], ['13-nome-com-foto-no-meio', p13], ['14-nome-branco-economico', p14], ['15-nome-no-selo', p15]];
+  ['11-nome-em-pilha', p11], ['12-nome-sobre-a-foto', p12], ['13-nome-com-foto-no-meio', p13], ['14-nome-branco-economico', p14], ['15-nome-no-selo', p15],
+  ['16-foto-recheios-pilulas', p16], ['17-foto-recheios-lista', p17], ['18-foto-recheios-claro', p18], ['19-foto-recheios-linha', p19], ['20-foto-inteira-recheios', p20]];
 
-if (FEED) P = P.slice(10);
+if (FEED) P = P.slice(10, 15);
+if (process.env.SO) P = P.filter(([n]) => n.startsWith(process.env.SO) || process.env.SO.split(',').some(x => n.startsWith(x)));
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors', '--allow-file-access-from-files'] });
@@ -353,11 +389,14 @@ await abrir(P.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</
 await aplica(P.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5.pdf'), width: '154mm', height: '216mm', printBackground: true });
 console.log('✓ PDF com todos');
-const NOVOS = P.slice(10);
+const NOVOS = P.filter(([n]) => +n.slice(0, 2) >= 11 && +n.slice(0, 2) <= 15);
 await abrir(NOVOS.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join(''));
 await aplica(NOVOS.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5-nome-em-destaque.pdf'), width: '154mm', height: '216mm', printBackground: true });
 console.log('✓ PDF dos 5 com o nome em destaque');
+const VAR = P.filter(([n]) => +n.slice(0, 2) >= 16);
+if (VAR.length) { await abrir(VAR.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join('')); await aplica(VAR.flatMap(([n]) => FIT[n]));
+await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5-foto-e-recheios.pdf'), width: '154mm', height: '216mm', printBackground: true }); console.log('✓ PDF das 5 variações com os recheios'); }
 }
 await browser.close();
 if (erro) process.exitCode = 1;
