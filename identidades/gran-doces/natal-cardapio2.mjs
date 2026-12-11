@@ -67,16 +67,16 @@ function ma() {
         <div style="font-family:Jost;font-weight:100;font-size:172px;line-height:1;letter-spacing:-.01em;color:${OU};margin-top:34px">NATAL 2026</div>
         <div style="position:relative;width:820px;height:1px;margin:26px auto 0;background:${OU}"><div style="position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:transparent">${brilho(22, OU)}</div></div>
         <div style="font-family:Jost;font-weight:400;font-size:19px;letter-spacing:.55em;margin-right:-.55em;color:${CR};margin-top:26px">PANETONES E SOBREMESAS</div></div>${rodape}`),
-    // carta (papel + foto)
-    sec(`<div style="position:absolute;left:0;top:0;bottom:0;width:600px;background:#EEE5D6"><div style="position:absolute;inset:0;background:${PAPEL}"></div></div>
-      ${fotoPag('pistache-close', '25% center').replace('inset:0', 'left:600px;right:0;top:0;bottom:0')}
-      <div style="position:absolute;left:90px;width:420px;top:300px">${brilhos([[0, 0, 34], [34, 30, 20], [-6, 44, 14]])}
-        <div style="font-family:Jost;font-weight:400;font-size:27px;line-height:1.35;letter-spacing:.04em;color:${TX};margin-top:110px">NATAL É PARA DIVIDIR À MESA E PARA PRESENTEAR QUEM A GENTE AMA.</div>
-        <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:30px 0 0">Neste cardápio estão os nossos panetones de Natal: massa macia, recheio generoso e coberturas pensadas para cada sabor. Todos chegam na embalagem de alto padrão, prontos para presentear.</p>
-        <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:22px 0 0">E, para a sobremesa, a Torta Gelada de Chocolate Marlene e os nossos brownies com cobertura.</p>
-        <p style="font-family:Jost;font-weight:300;font-size:21px;color:${TX};margin:30px 0 0">Com carinho,</p>
-        <div style="font-family:'Pinyon Script';font-size:64px;color:${TX};margin-top:6px">Gran Dooces</div>
-        <div style="margin-top:120px;margin-left:40px">${brilho(26, '#B89660')}</div></div>`),
+    // carta: foto do panetone aberto escorrendo chocolate em cima + texto no papel
+    sec(`<div style="position:absolute;inset:0;background:#EEE5D6"><div style="position:absolute;inset:0;background:${PAPEL}"></div></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:1080px;background:${F('recheio-largo')} 45% 45%/cover"></div>
+      <div style="position:absolute;left:0;right:0;top:820px;height:260px;background:linear-gradient(180deg,rgba(238,229,214,0),#EEE5D6)"></div>
+      <div style="position:absolute;left:56px;top:50px;font-family:Jost;font-weight:400;font-size:15px;letter-spacing:.42em;color:${CR}">GRAN DOOCES</div>
+      <div style="position:absolute;left:120px;right:120px;top:1040px">${brilhos([[0, 0, 30], [32, 26, 18], [-6, 40, 12]])}
+        <div style="font-family:Jost;font-weight:400;font-size:30px;line-height:1.35;letter-spacing:.04em;color:${TX};margin-top:78px">NATAL É PARA DIVIDIR À MESA E PARA PRESENTEAR QUEM A GENTE AMA.</div>
+        <p style="font-family:Jost;font-weight:300;font-size:22px;line-height:1.6;color:${TX};text-align:justify;margin:26px 0 0">Neste cardápio estão os nossos panetones de Natal: massa macia, recheio generoso e coberturas pensadas para cada sabor. Todos chegam na embalagem de alto padrão, prontos para presentear. E, para a sobremesa, a Torta Gelada de Chocolate Marlene e os nossos brownies com cobertura.</p>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:28px"><p style="font-family:Jost;font-weight:300;font-size:22px;color:${TX};margin:0">Com carinho,</p>
+        <div style="font-family:'Pinyon Script';font-size:68px;color:${TX}">Gran Dooces</div></div></div>`),
     // abertura da seção
     sec(`${fotoPag('chocotone', 'center 60%')}<div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(24,5,9,.55),rgba(24,5,9,0) 30%)"></div>${cabec.split('</div>')[0]}</div>
       <div style="position:absolute;right:22px;top:40px;writing-mode:vertical-rl;font-family:Jost;font-weight:100;font-size:232px;line-height:.86;letter-spacing:-.01em;color:${CR}">PANETONES</div>${rodape}`),
