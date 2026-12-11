@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
 """Boneco do policial: da malha do gerador de IA (GLB com textura) ao 3MF de 4 cores, uma parte por cor.
 
-    python3 boneco.py entrada/boneco.glb [--altura 230] [--frente auto|graus] [--sem-luvas] [--botas auto|mm]
-                      [--cabeca-cinza] [--sem-tarja] [--tarja-z mm] [--tarja-largura 30] [--tarja-raio amarelo|cinza]
-                      [--bracal amarelo|cinza|nao] [--bracal-giro 32]
-                      [--corte-sola mm] [--limiar 0.33] [--voxel 0.35]
+    python3 boneco.py entrada/boneco.glb [--malha entrada/soldado.3mf] [--cabeca entrada/cabeca.glb]
+                      [--altura 230] [--frente auto|graus] [--sem-luvas] [--botas auto|mm] [--cabeca-cinza]
+                      [--sem-tarja] [--tarja-z mm] [--tarja-largura 30] [--tarja-raio amarelo|cinza]
+                      [--bracal amarelo|cinza|nao] [--bracal-giro 32] [--corte-sola mm] [--limiar 0.33] [--voxel 0.35]
+                      [--cabeca-inclina graus] [--cabeca-vira graus] [--cabeca-rola graus] [--cabeca-escala 1]
+                      [--cabeca-desloca x,y,z] [--so-cabeca] [--faces 1800000] [--nome boneco]
 
-1. conserta e fecha a malha, põe na altura e aplaina a sola (script da skill bonecos-3d-impressao);
-2. fura as solas para os pinos da base (furo com teto em cone, imprime sem suporte);
-3. passa as cores da textura para a malha final e reduz a 4 filamentos: 1 preto, 2 amarelo, 3 cinza, 4 pele;
-4. limpa manchas menores do que o bico faz e aplica as regras que poupam trocas de filamento (botas inteiras
+1. conserta e fecha a malha, põe na altura e aplaina a sola (script da skill bonecos-3d-impressao) e devolve à
+   malha consertada a superfície da entrada (a reconstrução por voxels deixa degraus, que sairiam na impressão como
+   curvas de nível). Com --malha, a forma vem de outro arquivo do mesmo boneco, mais detalhado e sem cor (3MF, STL,
+   OBJ ou GLB): ele é simplificado até --faces triângulos, a entrada com textura é encaixada por cima dele (escala,
+   giro e deslocamento, depois um ajuste fino por regiões) e só empresta as cores;
+2. com --cabeca, troca a cabeça do boneco pela de outro modelo do gerador, feito só da cabeça a partir de uma foto
+   de rosto (cabeca.py): tira a cabeça antiga, põe a nova do mesmo tamanho e no mesmo lugar, com um toco de pescoço
+   por dentro da gola, e pinta pele e preto (cabelo, sobrancelhas, olhos e bigode; as zonas do rosto ficam em
+   entrada/rosto.json). --so-cabeca para aí e grava só a parte de cima, para acertar a cabeça sem esperar o resto;
+3. fura as solas para os pinos da base (furo com teto em cone, imprime sem suporte);
+4. passa as cores da textura para a malha final e reduz a 4 filamentos: 1 preto, 2 amarelo, 3 cinza, 4 pele;
+5. limpa manchas menores do que o bico faz e aplica as regras que poupam trocas de filamento (botas inteiras
    pretas, mãos de luva preta: a pele fica só na cabeça, e a cabeça fica sem os filetes cinza que a textura deixa
    no contorno do cabelo);
-5. põe nas costas do colete a tarja do RAIO (placa preta, "RAIO" e filete cinza, raio amarelo sobre o "A"), como
-   no colete de verdade, e no braço esquerdo o braçal do RAIO: painel de couro preto do ombro até acima do cotovelo,
-   com o escudo do raio e "RAIO" em relevo amarelo (o braço é achado na própria malha);
-6. transforma a pintura em sólidos, um por cor, e grava saida/boneco.3mf (uma parte por filamento), os STL de cada
+6. põe nas costas do colete a tarja do RAIO (placa preta, "RAIO" e filete cinza, raio amarelo sobre o "A"), como
+   no colete de verdade, e no braço esquerdo o braçal do RAIO: painel de couro preto na parte de cima do braço,
+   com o escudo do raio e "RAIO" em relevo amarelo, na escala real (o braço é achado na própria malha);
+7. transforma a pintura em sólidos, um por cor, e grava saida/boneco.3mf (uma parte por filamento), os STL de cada
    cor, saida/boneco.stl (uma cor só), saida/boneco.json (medidas, alertas e trocas de cor por camada, em 0,16 a 0,28 mm),
    saida/boneco-local.npz (para a prévia e a montagem) e entrada/encaixe.json (pinos, lidos pelo base.py).
+
+Os passos demorados (encaixe da --malha, conserto) ficam guardados em saida/ e só são refeitos se a entrada mudar.
 
 Eixos: x para a direita de quem olha de frente, y para trás (o boneco olha para -y), z para cima. A origem fica no
 chão, no meio entre as duas solas.
@@ -30,12 +42,14 @@ import manifold3d as m3
 import numpy as np
 from shapely import affinity
 from shapely.geometry import Polygon, box
+from scipy.spatial import cKDTree
 from shapely.ops import unary_union
 
+from cabeca import trocar_cabeca
 from comum import FILAMENTOS, secao
-from malhas import (AMARELO, CINZA, PELE, PRETO, SAIDA, apoios, carregar_colorido, classificar, componentes, de_manifold,
-                    furo, girar_xy, gravar_peca, limpar, para_manifold, passar_cores, preparar, separar_cores, suavizar,
-                    trocas_por_camada, vizinhanca)
+from malhas import (AMARELO, CINZA, PELE, PRETO, SAIDA, apoios, arquivo, assentar, carregar_colorido, carregar_malha,
+                    classificar, componentes, de_manifold, encaixar, furo, girar_xy, gravar_peca, guardado, limpar,
+                    para_manifold, passar_cores, preparar, separar_cores, suavizar, trocas_por_camada, vizinhanca)
 
 AQUI = Path(__file__).parent
 PINO_D, PINO_H, FOLGA_FURO = 6.0, 10.0, 0.5
@@ -201,7 +215,7 @@ def desenho_bracal(alt_escudo, alt_letra, largura):
                              if q["tipo"] == "letra" and q["caixa"][1] + q["caixa"][3] > y0 + 0.78 * (y1 - y0)])
         k = alt_escudo / (y1 - y0)
         ponta = min(cima.exterior.coords, key=lambda c: -c[1])                  # bico de baixo do pedaço de cima
-        emenda = LineString([(ponta[0], ponta[1] - 12), (baixo.centroid.x + 6, baixo.bounds[1] + 8)]).buffer(0.62 / k)
+        emenda = LineString([(ponta[0], ponta[1] - 12), (baixo.centroid.x + 6, baixo.bounds[1] + 8)]).buffer(0.55 / k)
         raio = unary_union([cima, baixo, emenda])
         leva = lambda g: affinity.scale(affinity.translate(g, -(x0 + x1) / 2, -(y0 + y1) / 2), k, -k, origin=(0, 0))
         aro, raio = leva(aro), leva(raio)
@@ -210,8 +224,8 @@ def desenho_bracal(alt_escudo, alt_letra, largura):
         aro = Polygon([(-0.78 * h, h), (0.78 * h, h), (0.78 * h, 0.0), (0.0, -h), (-0.78 * h, 0.0)]).buffer(-0.12 * h).buffer(0.12 * h)
         raio = affinity.scale(Polygon([(0.10, 1.0), (0.58, 1.0), (0.20, 0.13), (0.50, 0.13), (-0.36, -1.0), (-0.06, -0.12), (-0.42, -0.12)]),
                               0.55 * h, 0.62 * h, origin=(0, 0))
-    filete = aro.difference(aro.buffer(-1.0))
-    raio = raio.buffer(0.12).intersection(aro.buffer(-1.6))
+    filete = aro.difference(aro.buffer(-FILETE_ESCUDO))
+    raio = raio.buffer(0.10).intersection(aro.buffer(-FILETE_ESCUDO - 0.55))
     prop = FontProperties(fname=str(AQUI / "fontes" / "Montserrat-800.ttf"))
     tam = alt_letra * 10 / TextPath((0, 0), "H", size=10, prop=prop).get_extents().height
     letras = _texto(prop, "RAIO", tam)
@@ -224,8 +238,10 @@ def desenho_bracal(alt_escudo, alt_letra, largura):
                                                      letra_mm=round(y1 - y0, 1), nome_mm=round(x1 - x0, 1))
 
 
-# medidas ao longo do braço (mm, num boneco de 230 mm), contadas para baixo a partir da altura do ombro
-BRACAL = dict(z_ombro=175.5, topo=-1.5, pe=30.5, meia_largura=11.6, escudo=(2.0, 17.5), faixa=(21.5, 28.5))
+# medidas ao longo do braço (mm, num boneco de 230 mm), contadas para baixo a partir da altura do ombro. É a escala
+# real do braçal no boneco: escudo com uns 9 cm de altura numa pessoa de 1,75 m
+BRACAL = dict(z_ombro=175.5, topo=-1.2, pe=23.0, meia_largura=8.7, escudo=(1.6, 13.2), faixa=(16.2, 21.5))
+FILETE_ESCUDO = 0.85            # largura do aro do escudo: duas passadas do bico de 0,4 mm
 
 
 def ancora_bracal(m, altura, giro=32.0):
@@ -303,10 +319,10 @@ def solidos_bracal(b, saliencia=0.35, fundura=1.1, espessura=4.0):
         return s
 
     ml, topo, pe = b["meia_largura"], b["topo"], b["pe"]
-    couro = box(-ml, -(pe - topo) / 2, ml, (pe - topo) / 2).buffer(-2.0).buffer(2.0)
+    couro = box(-ml, -(pe - topo) / 2, ml, (pe - topo) / 2).buffer(-1.6).buffer(1.6)
     painel = enrolar(couro, (topo + pe) / 2, -espessura, 0.0, 0.6)
-    vinco = enrolar(box(-ml + 1.6, -0.4, ml - 1.6, 0.4), (b["escudo"][1] + b["faixa"][0]) / 2, -0.4, 0.6, 0.5)
-    escudo, letras, info = desenho_bracal(b["escudo"][1] - b["escudo"][0], 0.74 * (b["faixa"][1] - b["faixa"][0]), 2 * ml - 4.4)
+    vinco = enrolar(box(-ml + 1.3, -0.35, ml - 1.3, 0.35), (b["escudo"][1] + b["faixa"][0]) / 2, -0.4, 0.6, 0.5)
+    escudo, letras, info = desenho_bracal(b["escudo"][1] - b["escudo"][0], 0.74 * (b["faixa"][1] - b["faixa"][0]), 2 * ml - 3.4)
     emblema = enrolar(escudo, sum(b["escudo"]) / 2, -fundura, saliencia, 0.4) + enrolar(letras, sum(b["faixa"]) / 2, -fundura, saliencia, 0.4)
     info.update(saliencia_mm=saliencia, raio_do_braco_mm=round(b["raio"], 1), raio_do_painel_mm=[round(b["r0"] + b["r1"] * x, 1) for x in (topo, pe)],
                 ombro_mm=[round(float(x), 1) for x in b["a"]], eixo=[round(float(x), 3) for x in b["eixo"]],
@@ -323,6 +339,17 @@ def pintar_bracal(pts, b):
 
 
 # ---------------------------------------------------------------- principal
+def pintar(corpo, v0, f0, lab0, luvas, botas, cabeca_cinza):
+    """Cores da malha de origem (v0, f0, lab0) passadas para a malha pronta, limpas e com as regras do boneco.
+    Devolve (cor de cada face, resumo das regras, altura onde começa o rosto)."""
+    adj, w_adj = vizinhanca(corpo)
+    lab = passar_cores(v0, f0, lab0, corpo)
+    lab = limpar(suavizar(lab, adj, w_adj), adj, w_adj, corpo.area_faces)
+    lab, info, z_rosto = regras(lab, corpo, adj, w_adj, luvas, botas, cabeca_cinza)
+    rosto = (corpo.triangles_center[:, 2] > z_rosto).astype(float) if z_rosto else None
+    return limpar(lab, adj, w_adj, corpo.area_faces, fino=rosto), info, z_rosto
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("entrada")
@@ -342,6 +369,19 @@ def main():
     ap.add_argument("--limiar", type=float, default=0.0, help="luminância que separa preto de cinza (0 = automático)")
     ap.add_argument("--voxel", type=float, default=0.35, help="resolução da reconstrução se a malha vier aberta")
     ap.add_argument("--passo", type=float, default=0.3, help="grade (mm) que separa as cores em sólidos")
+    ap.add_argument("--malha", help="forma mais detalhada do mesmo boneco, sem cor (3MF, STL, OBJ ou GLB): a peça sai "
+                                    "dela e as cores vêm da entrada, encaixada por cima")
+    ap.add_argument("--faces", type=int, default=1_800_000, help="triângulos da --malha depois de simplificada")
+    ap.add_argument("--nome", default="boneco", help="nome dos arquivos de saída (para guardar uma variação ao lado)")
+    ap.add_argument("--cabeca", help="GLB com textura só da cabeça (de uma foto de rosto): entra no lugar da cabeça do boneco")
+    ap.add_argument("--rosto", default=str(AQUI / "entrada" / "rosto.json"),
+                    help="zonas escuras do rosto da --cabeca (sobrancelhas, olhos, bigode) e a inclinação em que foram marcadas")
+    ap.add_argument("--cabeca-inclina", type=float, default=None, help="graus que abaixam o queixo da cabeça nova (padrão: a do --rosto)")
+    ap.add_argument("--cabeca-vira", type=float, default=0.0, help="graus que viram a cabeça nova para o lado")
+    ap.add_argument("--cabeca-rola", type=float, default=0.0, help="graus que deitam a cabeça nova para o ombro")
+    ap.add_argument("--cabeca-escala", type=float, default=1.0, help="tamanho da cabeça nova (1 = largura da cabeça do boneco)")
+    ap.add_argument("--cabeca-desloca", default="0,0,0", help="x,y,z em mm para acertar a cabeça nova no lugar")
+    ap.add_argument("--so-cabeca", action="store_true", help="para depois de trocar a cabeça e grava só saida/<nome>-cabeca.npz (ensaio rápido)")
     a = ap.parse_args()
     SAIDA.mkdir(exist_ok=True)
 
@@ -361,7 +401,29 @@ def main():
     if giro:
         v0 = girar_xy(v0, giro)
 
-    m, rel, (k, desl) = preparar(v0, f0, a.altura + a.corte_sola, SAIDA / "boneco-prep", a.voxel)
+    # forma de outro arquivo (mais detalhada, sem cor): a entrada com textura é encaixada nela e só empresta as cores
+    forma_v, forma_f, info_forma = v0, f0, None
+    if a.malha:
+        assert tem_cor, "--malha só faz sentido com uma entrada com textura: as cores vêm dela"
+        v0 = (v0 - np.r_[(v0.min(0) + v0.max(0))[:2] / 2, v0[:, 2].min()]) * (a.altura / float(np.ptp(v0[:, 2])))     # em mm
+
+        def encaixe():
+            vg, fg = carregar_malha(a.malha, a.faces)
+            s, r, t, _ = encaixar(vg, v0)
+            vg = s * vg @ r.T + t
+            v1 = assentar(v0, vg)
+            arv = cKDTree(vg)
+            am = np.random.default_rng(1).choice(len(v0), min(len(v0), 60_000), replace=False)
+            d0, d1 = arv.query(v0[am], workers=-1)[0], arv.query(v1[am], workers=-1)[0]
+            return dict(vg=vg, fg=fg, v1=v1, medidas=np.array([np.median(d0), np.percentile(d0, 95), np.median(d1), np.percentile(d1, 95)]))
+
+        g = guardado("boneco-forma", [arquivo(a.entrada), arquivo(a.malha), a.faces, giro, a.altura, 1], encaixe)
+        forma_v, forma_f, v0 = g["vg"], g["fg"], g["v1"]
+        d = [round(float(x), 2) for x in g["medidas"]]
+        info_forma = dict(malha=Path(a.malha).name, faces=int(len(forma_f)),
+                          distancia_das_cores_mm=dict(encaixada=dict(mediana=d[0], p95=d[1]), assentada=dict(mediana=d[2], p95=d[3])))
+
+    m, rel, (k, desl) = preparar(forma_v, forma_f, a.altura + a.corte_sola, SAIDA / "boneco-prep", a.voxel)
     v0 = v0 * k + desl
     if a.corte_sola > 0:                                # sola arredondada: corta mais um pouco para apoiar numa área maior
         m = de_manifold(para_manifold(m).trim_by_plane((0.0, 0.0, 1.0), a.corte_sola).translate((0, 0, -a.corte_sola)))
@@ -379,6 +441,18 @@ def main():
 
     solido = para_manifold(m)
     assert solido.status() == m3.Error.NoError, "malha pronta não é um sólido válido"
+    info_cabeca = None
+    if a.cabeca:                                        # cabeça de outro modelo (rosto da foto) no lugar da que veio
+        assert tem_cor, "--cabeca precisa de uma entrada com textura: é pela cor que a cabeça do boneco é achada"
+        solido, v0, f0, lab0, info_cabeca = trocar_cabeca(
+            solido, v0, f0, lab0, a.cabeca, a.altura, rosto=a.rosto, inclina=a.cabeca_inclina, escala=a.cabeca_escala,
+            desloca=[float(x) for x in a.cabeca_desloca.split(",")], vira=a.cabeca_vira, rola=a.cabeca_rola, passo=a.passo)
+        if a.so_cabeca:
+            topo = de_manifold(solido.trim_by_plane((0.0, 0.0, 1.0), 0.72 * a.altura))
+            lab, _, _ = pintar(topo, v0, f0, lab0, not a.sem_luvas, "0", a.cabeca_cinza)
+            np.savez_compressed(SAIDA / f"{a.nome}-cabeca.npz", v=topo.vertices, f=topo.faces, fil=lab)
+            print(json.dumps(info_cabeca, ensure_ascii=False, indent=1))
+            return
     for x, y, d, h, _ in pinos:
         solido -= furo(x, y, d, h, FOLGA_FURO)
 
@@ -399,14 +473,9 @@ def main():
     corpo = de_manifold(solido)                         # uma cor só: furado e com a placa da tarja
 
     # cores na superfície
-    adj, w_adj = vizinhanca(corpo)
     cz = corpo.triangles_center
     if tem_cor:
-        lab = passar_cores(v0, f0, lab0, corpo)
-        lab = limpar(suavizar(lab, adj, w_adj), adj, w_adj, corpo.area_faces)
-        lab, info_regras, z_rosto = regras(lab, corpo, adj, w_adj, not a.sem_luvas, a.botas, a.cabeca_cinza)
-        rosto = (cz[:, 2] > z_rosto).astype(float) if z_rosto else None
-        lab = limpar(lab, adj, w_adj, corpo.area_faces, fino=rosto)
+        lab, info_regras, z_rosto = pintar(corpo, v0, f0, lab0, not a.sem_luvas, a.botas, a.cabeca_cinza)
     else:
         lab, info_regras = np.full(len(corpo.faces), PRETO), {"aviso": "malha sem textura: tudo preto, falta pintar"}
     for x, y, d, h, _ in pinos:                         # dentro dos furos é sempre preto
@@ -422,7 +491,7 @@ def main():
     # onde nenhuma pele aparece: ela começa logo abaixo de onde o pescoço sai da gola
     pisos = {PELE: z_rosto - 0.6} if tem_cor and z_rosto and not a.sem_luvas else None
     partes = separar_cores(solido, corpo, lab, FUNDURA, a.passo, embutidos, pisos)
-    gravar_peca("boneco", "Boneco", partes, corpo)
+    gravar_peca(a.nome, "Boneco", partes, corpo)
     enc_arq = AQUI / "entrada" / "encaixe.json"
     enc = json.loads(enc_arq.read_text()) if enc_arq.exists() else {}
     enc["boneco"] = dict(solas=[[[round(x, 2), round(y, 2)] for x, y in q.simplify(0.15).exterior.coords[:-1]] for q in solas],
@@ -430,19 +499,19 @@ def main():
     enc_arq.write_text(json.dumps(enc))
     area = corpo.area_faces
     caixa = corpo.bounds[1] - corpo.bounds[0]
-    info = dict(entrada=str(a.entrada), altura_mm=round(float(caixa[2]), 1), caixa_mm=[round(float(c), 1) for c in caixa],
+    info = dict(entrada=str(a.entrada), forma=info_forma, altura_mm=round(float(caixa[2]), 1), caixa_mm=[round(float(c), 1) for c in caixa],
                 faces=int(len(corpo.faces)), volume_cm3=round(solido.volume() / 1000, 1),
                 giro_frente=giro, limiar_cinza=corte, textura=tem_cor,
                 area_pintada_cm2={FILAMENTOS[c - 1]: round(float(area[lab == c].sum()) / 100, 1) for c in (1, 2, 3, 4)},
                 volume_por_cor_cm3={FILAMENTOS[c - 1]: round(p.volume() / 1000, 1) for c, p in sorted(partes.items())},
-                regras=info_regras, tarja=info_tarja, bracal=info_bracal,
+                regras=info_regras, cabeca=info_cabeca, tarja=info_tarja, bracal=info_bracal,
                 pinos=[dict(x=round(p[0], 1), y=round(p[1], 1), diametro=p[2], altura=p[3], raio_livre=p[4]) for p in pinos],
                 furo=dict(folga_no_diametro=FOLGA_FURO, fundura=PINO_H + 0.8), apoio_das_solas_mm2=contato,
                 trocas=trocas_por_camada(partes),
                 trocas_noutras_camadas={str(c): trocas_por_camada(partes, c)["trocas"] for c in (0.16, 0.24, 0.28)}, preparo=rel)
-    (SAIDA / "boneco.json").write_text(json.dumps(info, indent=1, ensure_ascii=False))
-    print(json.dumps({c: info[c] for c in ("altura_mm", "caixa_mm", "faces", "volume_cm3", "giro_frente", "limiar_cinza",
-                                           "area_pintada_cm2", "volume_por_cor_cm3", "regras", "tarja", "bracal", "pinos",
+    (SAIDA / f"{a.nome}.json").write_text(json.dumps(info, indent=1, ensure_ascii=False))
+    print(json.dumps({c: info[c] for c in ("forma", "altura_mm", "caixa_mm", "faces", "volume_cm3", "giro_frente", "limiar_cinza",
+                                           "area_pintada_cm2", "volume_por_cor_cm3", "regras", "cabeca", "tarja", "bracal", "pinos",
                                            "apoio_das_solas_mm2", "trocas", "trocas_noutras_camadas")}, ensure_ascii=False, indent=1))
     print("alertas do preparo:", rel.get("alertas"))
 

@@ -1,7 +1,8 @@
 """Da malha do gerador de IA (GLB com textura) à peça de impressão em cores: funções comuns ao boneco e à moto.
 
 1. `carregar_colorido`: malha + cor de cada face (textura, cor de vértice ou material), já com z para cima;
-2. `preparar`: conserto, escala e apoio plano pelo script da skill bonecos-3d-impressao;
+2. `preparar`: conserto, escala e apoio plano pelo script da skill bonecos-3d-impressao; `devolver_detalhe` põe de
+   volta na malha consertada a superfície da entrada (a reconstrução por voxels deixa degraus);
 3. `classificar` / `passar_cores` / `suavizar` / `limpar`: reduz as cores a 4 filamentos e tira manchas que o bico não faz;
 4. `volumes_por_cor`: transforma a pintura da superfície em sólidos, um por cor (3MF de várias partes: abre em qualquer
    fatiador, sem depender de pintura);
@@ -89,28 +90,270 @@ def girar_xy(v, graus):
     return np.c_[c * v[:, 0] - s * v[:, 1], s * v[:, 0] + c * v[:, 1], v[:, 2]]
 
 
-def preparar(v, f, altura, pasta, voxel=0.35):
+def ler_3mf(caminho):
+    """Vértices e faces de um 3MF de um objeto só (leitura direta do XML: dá conta de milhões de triângulos)."""
+    import zipfile
+    with zipfile.ZipFile(caminho) as z:
+        nome = next(n for n in z.namelist() if n.lower().endswith(".model"))
+        linhas = z.read(nome).split(b"\n")
+    lv = [l for l in linhas if b"<vertex " in l]
+    lf = [l for l in linhas if b"<triangle " in l]
+    cab = b" ".join(l for l in linhas[:2000] if b"<vertex " not in l)
+    assert lv and lf and cab.count(b"<object ") == 1 and lv[0].index(b"x=") < lv[0].index(b"y=") < lv[0].index(b"z="), \
+        "3MF fora do formato simples (um objeto, um vértice por linha): abra e exporte de novo"
+    v = np.loadtxt((l.decode() for l in lv), delimiter='"', usecols=(1, 3, 5), dtype=float, ndmin=2)
+    f = np.loadtxt((l.decode() for l in lf), delimiter='"', usecols=(1, 3, 5), dtype=np.int64, ndmin=2)
+    return v, f
+
+
+def carregar_malha(caminho, faces=1_800_000):
+    """Só a forma de um arquivo sem cor (3MF, STL, OBJ, GLB), com z para cima: a maior peça, simplificada até
+    `faces` triângulos (o que passa disso é mais fino do que o bico imprime e só pesa no fatiador)."""
+    if str(caminho).lower().endswith(".3mf"):
+        v, f = ler_3mf(caminho)
+    else:
+        v, f, _, _ = carregar_colorido(caminho)
+    if len(f) > faces:
+        import fast_simplification
+        v, f = fast_simplification.simplify(np.asarray(v, np.float32), np.asarray(f, np.int32), target_count=int(faces), agg=5)
+    m = trimesh.Trimesh(np.asarray(v, float), np.asarray(f, np.int64), process=True)
+    rot = trimesh.graph.connected_component_labels(m.face_adjacency, node_count=len(m.faces))
+    maior = rot == np.bincount(rot).argmax()
+    if not maior.all():                                 # lascas que a simplificação solta
+        m.update_faces(maior)
+        m.remove_unreferenced_vertices()
+    return np.asarray(m.vertices, float), np.asarray(m.faces, np.int64)
+
+
+# ---------------------------------------------------------------- encaixe de uma malha na outra (mesma peça)
+def _semelhanca(p, q, escala=True):
+    """(s, R, t) que melhor leva os pontos p aos pontos q: q ~ s * R p + t (Umeyama)."""
+    mp, mq = p.mean(0), q.mean(0)
+    u, sg, vt = np.linalg.svd((p - mp).T @ (q - mq))
+    d = np.diag([1.0, 1.0, np.sign(np.linalg.det(vt.T @ u.T))])
+    r = vt.T @ d @ u.T
+    s = float(np.trace(np.diag(sg) @ d) / ((p - mp) ** 2).sum()) if escala else 1.0
+    return s, r, mq - s * r @ mp
+
+
+def encaixar(v_de, v_para, voltas=90, semente=0):
+    """Leva a malha `v_de` para cima da `v_para` (a mesma peça em duas versões, as duas em pé, `v_para` em mm):
+    escala, giro e deslocamento por pares de pontos mais próximos, a partir do melhor dos quatro giros de 90° em
+    torno de z. Devolve (s, R, t), com v_para ~ s * v_de @ R.T + t, e a distância mediana que sobrou."""
+    rng = np.random.default_rng(semente)
+    alvo = v_para[rng.choice(len(v_para), min(len(v_para), 400_000), replace=False)]
+    arv = cKDTree(alvo)
+    am = v_de[rng.choice(len(v_de), min(len(v_de), 30_000), replace=False)]
+
+    def inicio(giro):
+        a = np.radians(giro)
+        r = np.array([[np.cos(a), -np.sin(a), 0.0], [np.sin(a), np.cos(a), 0.0], [0.0, 0.0, 1.0]])
+        s = float(np.ptp(v_para[:, 2]) / np.ptp(v_de[:, 2]))
+        p = s * v_de @ r.T
+        t = np.r_[(v_para.min(0) + v_para.max(0))[:2] / 2, v_para[:, 2].min()] - np.r_[(p.min(0) + p.max(0))[:2] / 2, p[:, 2].min()]
+        return s, r, t
+
+    def rodar(s, r, t, n):
+        med = np.inf
+        for _ in range(n):
+            p = s * am @ r.T + t
+            d, i = arv.query(p, workers=-1)
+            perto = d < np.percentile(d, 80)
+            s2, r2, t2 = _semelhanca(p[perto], alvo[i[perto]])
+            s, r, t = s2 * s, r2 @ r, s2 * r2 @ t + t2
+            if abs(med - np.median(d)) < 1e-4:
+                break
+            med = float(np.median(d))
+        return s, r, t, med
+
+    melhor = min((rodar(*inicio(g), 12) for g in (0.0, 90.0, 180.0, 270.0)), key=lambda q: q[3])
+    return rodar(*melhor[:3], voltas)
+
+
+def assentar(v, alvo, passos=(24.0, 10.0), voltas=12, semente=0):
+    """Ajuste fino por regiões de uma malha já encaixada (medidas em mm): cada nó de uma grade encaixa (giro e
+    deslocamento) os pontos de `v` à sua volta na malha `alvo`, e cada ponto segue a média dos nós vizinhos. Serve
+    para as partes que mudam um pouco de lugar entre duas versões da mesma peça (braço, arma, bolsos). Devolve `v`
+    assentada."""
+    rng = np.random.default_rng(semente)
+    alvo = alvo[rng.choice(len(alvo), min(len(alvo), 600_000), replace=False)]
+    arv = cKDTree(alvo)
+    v = np.asarray(v, float).copy()
+    for passo in passos:
+        am = v[rng.choice(len(v), min(len(v), 300_000), replace=False)]
+        arv_am = cKDTree(am)
+        cel = np.floor(am / passo).astype(np.int64)
+        _, inv, cont = np.unique(cel, axis=0, return_inverse=True, return_counts=True)
+        inv = inv.ravel()
+        nos = np.stack([np.bincount(inv, weights=am[:, k]) / cont for k in range(3)], 1)[cont >= 40]
+        rs, ts = np.tile(np.eye(3), (len(nos), 1, 1)), np.zeros((len(nos), 3))
+        for j, viz in enumerate(arv_am.query_ball_point(nos, 1.15 * passo)):
+            p0 = am[viz]
+            if len(p0) < 80:
+                continue
+            r, t = np.eye(3), np.zeros(3)
+            for _ in range(voltas):
+                p = p0 @ r.T + t
+                d, i = arv.query(p)
+                perto = d < np.percentile(d, 75)
+                _, r2, t2 = _semelhanca(p[perto], alvo[i[perto]], escala=False)
+                r, t = r2 @ r, r2 @ t + t2
+            if np.linalg.norm(nos[j] @ r.T + t - nos[j]) < 0.5 * passo:     # encaixe que foge para longe não vale
+                rs[j], ts[j] = r, t
+        arv_nos = cKDTree(nos)
+        for a in range(0, len(v), 200_000):             # em lotes, para não estourar a memória
+            p = v[a:a + 200_000]
+            d, i = arv_nos.query(p, k=min(8, len(nos)), workers=-1)
+            w = np.exp(-0.5 * (d / (0.6 * passo)) ** 2) + 1e-12
+            novo = np.einsum("nkij,nj->nki", rs[i], p) + ts[i]
+            v[a:a + 200_000] = (novo * w[:, :, None]).sum(1) / w.sum(1, keepdims=True)
+    return v
+
+
+def arquivo(caminho):
+    """Identidade de um arquivo de entrada (nome, tamanho e data), para as chaves do que fica guardado."""
+    e = Path(caminho).stat()
+    return [Path(caminho).name, e.st_size, e.st_mtime_ns]
+
+
+def guardado(nome, chave, calcular):
+    """Resultado de um passo demorado (dicionário de arrays), guardado em saida/cache/<nome>.npz enquanto a `chave`
+    (o que entra na conta) não muda."""
+    arq = SAIDA / "cache" / f"{nome}.npz"
+    chave = json.dumps(chave, sort_keys=True, default=str)
+    if arq.exists():
+        with np.load(arq) as z:
+            if str(z["chave"]) == chave:
+                return {k: z[k] for k in z.files if k != "chave"}
+    r = calcular()
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(arq, chave=np.array(chave), **r)
+    return r
+
+
+def normais_de_vertice(v, f):
+    """Normal de cada vértice: soma das normais das faces vizinhas, pesadas pela área."""
+    nf = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    n = np.zeros_like(v)
+    for j in range(3):
+        for c in range(3):
+            n[:, c] += np.bincount(f[:, j], nf[:, c], len(v))
+    return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-30)
+
+
+def devolver_detalhe(m, v, f, k, desl, passo, voltas=3):
+    """A reconstrução por voxels fecha a malha, mas troca a superfície por degraus de até meio voxel (curvas de nível
+    que aparecem na peça impressa) e arredonda os cantos. Aqui cada vértice da malha pronta volta para a superfície de
+    entrada: anda pela própria normal até o plano do ponto mais próximo dela (sem escorregar de lado, os triângulos
+    continuam do mesmo tamanho). Fica como está quem está a mais de 1,7 voxel da entrada (buraco fechado, fresta
+    soldada), quem cairia numa casca virada para o outro lado, a face plana do apoio e todo triângulo que viraria.
+    Devolve os vértices novos, a transformação exata (escala, deslocamento) da entrada para a pronta e as medidas."""
+    import igl
+    p0 = np.asarray(m.vertices, float)
+    fm = np.asarray(m.faces, np.int64)
+    V = np.ascontiguousarray(v, float)
+    F = np.ascontiguousarray(f, np.int64)
+    nF = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    nF /= np.linalg.norm(nF, axis=1, keepdims=True) + 1e-30
+    chao = float(p0[:, 2].min())
+
+    # a skill muda a escala e centra pela caixa, que a reconstrução mexe: casa de novo, ponto a ponto (sem giro)
+    am = np.random.default_rng(0).choice(len(p0), min(len(p0), 250_000), replace=False)
+    am = am[p0[am, 2] > chao + 3 * passo]
+    for _ in range(5):
+        d2, _, c = igl.point_mesh_squared_distance((p0[am] - desl) / k, V, F)
+        ok = np.sqrt(d2) * k < passo
+        cm, pm = c[ok].mean(0), p0[am][ok].mean(0)
+        k = float(((c[ok] - cm) * (p0[am][ok] - pm)).sum() / ((c[ok] - cm) ** 2).sum())
+        desl = pm - k * cm
+    Vp = V * k + desl
+
+    def distancia(p):
+        d2, fi, c = igl.point_mesh_squared_distance(p, Vp, F)
+        return np.sqrt(d2), fi, c
+
+    lim0, lim1 = 1.0 * passo, 1.7 * passo
+    solto = p0[:, 2] > chao + 1e-3                      # a face do apoio fica plana
+    p = p0.copy()
+    antes = None
+    for _ in range(voltas):
+        n = normais_de_vertice(p, fm)
+        d, fi, c = distancia(p)
+        if antes is None:
+            antes = d
+        w = np.clip((lim1 - d) / (lim1 - lim0), 0.0, 1.0) * solto
+        w[(nF[fi] * n).sum(1) < 0.0] = 0.0              # o ponto mais próximo é de uma casca virada para o outro lado
+        p += n * (w * ((c - p) * n).sum(1))[:, None]
+        p[:, 2] = np.maximum(p[:, 2], chao)
+
+    def normal_e_area(q):
+        x = np.cross(q[fm[:, 1]] - q[fm[:, 0]], q[fm[:, 2]] - q[fm[:, 0]])
+        a = np.linalg.norm(x, axis=1)
+        return x / (a[:, None] + 1e-30), a / 2
+
+    n0, a0 = normal_e_area(p0)
+    voltou = np.zeros(len(p), bool)
+    for _ in range(6):                                  # triângulo que virou ou sumiu: os vértices dele voltam
+        n1, a1 = normal_e_area(p)
+        ruim = ((n0 * n1).sum(1) < 0.2) | (a1 < 0.05 * a0)
+        if not ruim.any():
+            break
+        q = np.unique(fm[ruim])
+        voltou[q] = True
+        p[q] = p0[q]
+    depois = distancia(p)[0]
+    anda = np.linalg.norm(p - p0, axis=1)
+    info = dict(passo_mm=passo,
+                distancia_da_entrada_mm=dict(antes=dict(mediana=round(float(np.median(antes)), 3), p99=round(float(np.percentile(antes, 99)), 3)),
+                                            depois=dict(mediana=round(float(np.median(depois)), 3), p99=round(float(np.percentile(depois, 99)), 3))),
+                andou_mm=dict(mediana=round(float(np.median(anda)), 3), p99=round(float(np.percentile(anda, 99)), 3), maximo=round(float(anda.max()), 3)),
+                vertices_parados_pct=round(100.0 * float(np.mean(anda < 1e-6)), 2), vertices_que_voltaram=int(voltou.sum()))
+    return p, (k, desl), info
+
+
+def preparar(v, f, altura, pasta, voxel=0.35, fino=True):
     """Conserto, escala e apoio plano pelo script da skill. Recebe a malha já em pé (z para cima) e devolve a malha
-    pronta, o relatório da skill e a transformação (escala e deslocamento) que leva a malha de entrada à pronta."""
+    pronta, o relatório da skill e a transformação (escala e deslocamento) que leva a malha de entrada à pronta.
+    Quando a skill reconstrói a malha por voxels, `devolver_detalhe` tira os degraus que ela deixa (`fino=False` não).
+    Com a mesma malha de entrada, reaproveita o que já está na pasta."""
+    import hashlib
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     ext = v.max(0) - v.min(0)
     assert ext[2] >= ext[1] * 0.87, "gire a malha antes: o script da skill deitaria uma peça mais funda que alta"
-    bruto = trimesh.Trimesh(v, f, process=True)
-    entrada = pasta / "entrada.stl"
-    bruto.export(entrada)
-    cmd = [sys.executable, "-I", str(SKILL), str(entrada), "--altura", str(altura), "--camada", str(CAMADA), "--saida", str(pasta)]
-    if not bruto.is_watertight or len(bruto.split(only_watertight=False)) > 1:
-        cmd += ["--voxel", str(voxel)]             # malha aberta ou em pedaços: reconstrói fechada, mais fino que o padrão
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode != 0:
-        sys.exit("preparar_boneco.py falhou:\n" + r.stdout[-1500:] + r.stderr[-1500:])
+    chave = (hashlib.sha1(np.ascontiguousarray(v, float).tobytes() + np.ascontiguousarray(f, np.int64).tobytes()).hexdigest()
+             + f"|{altura}|{voxel}|{CAMADA}|{SKILL.stat().st_mtime_ns}")
+    marca = pasta / "chave.json"
+    feito = json.loads(marca.read_text()) if marca.exists() else {}
+    if feito.get("chave") != chave or not (pasta / "boneco.stl").exists() or not (pasta / "relatorio.json").exists():
+        bruto = trimesh.Trimesh(v, f, process=True)
+        entrada = pasta / "entrada.stl"
+        bruto.export(entrada)
+        cmd = [sys.executable, "-I", str(SKILL), str(entrada), "--altura", str(altura), "--camada", str(CAMADA), "--saida", str(pasta)]
+        if not bruto.is_watertight or len(bruto.split(only_watertight=False)) > 1:
+            cmd += ["--voxel", str(voxel)]         # malha aberta ou em pedaços: reconstrói fechada, mais fino que o padrão
+        marca.unlink(missing_ok=True)
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit("preparar_boneco.py falhou:\n" + r.stdout[-1500:] + r.stderr[-1500:])
+        feito = dict(chave=chave, voxel="--voxel" in cmd)
+        marca.write_text(json.dumps(feito))
     rel = json.loads((pasta / "relatorio.json").read_text())
-    rel["reconstruida_voxel"] = "--voxel" in cmd
+    rel["reconstruida_voxel"] = feito["voxel"]
     m = trimesh.load(pasta / "boneco.stl", force="mesh", process=True)
     # a pronta tem a mesma forma da entrada (só perdeu a fatia do apoio): casa as caixas em x, y e o topo em z
     k = float(np.mean(m.extents[:2] / ext[:2]))
     desl = np.r_[m.bounds.mean(0)[:2], m.bounds[1][2]] - np.r_[(v.min(0) + v.max(0))[:2] / 2, v[:, 2].max()] * k
+    if feito["voxel"] and fino:                         # a reconstrução deixa degraus: devolve a superfície da entrada
+        guarda = pasta / "fina.npz"
+        z = np.load(guarda, allow_pickle=False) if guarda.exists() else None
+        if z is None or str(z["chave"]) != chave + "|fina1" or len(z["v"]) != len(m.vertices):
+            p, (k, desl), info = devolver_detalhe(m, v, f, k, desl, voxel)
+            np.savez(guarda, chave=chave + "|fina1", v=p, k=k, desl=desl, info=json.dumps(info))
+            z = np.load(guarda, allow_pickle=False)
+        m = trimesh.Trimesh(z["v"], m.faces, process=False)
+        k, desl = float(z["k"]), z["desl"]
+        rel["detalhe_devolvido"] = json.loads(str(z["info"]))
     return m, rel, (k, desl)
 
 

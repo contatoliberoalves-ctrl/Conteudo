@@ -125,6 +125,10 @@ if __name__ == "__main__":
                   dict(nome="peito", titulo="Peito e fuzil", az=-10, el=6, largura=L, altura=A, fov=16, caixa=perto(-50, 52, -40, 22, 104, 192)),
                   dict(nome="pernas", titulo="Pernas e coturnos", az=-24, el=10, largura=L, altura=A, fov=16, caixa=perto(-44, 44, -36, 24, 0, 104)),
                   dict(nome="cima", titulo="De cima", az=0, el=90, largura=L, altura=A)]
+        cabeca = perto(-19, 23, -27, 21, 186, 232)
+        vistas += [dict(nome=f"rosto-{n}", titulo=t, az=az, el=el, largura=L, altura=A, fov=14, caixa=cabeca) for n, t, az, el in (
+            ("frente", "Rosto de frente", 0, 0), ("34e", "Rosto 3/4 (lado do coldre)", -38, 4), ("34d", "Rosto 3/4 (lado do braçal)", 38, 4),
+            ("perfil-e", "Perfil (lado do coldre)", -90, 0), ("perfil-d", "Perfil (lado do braçal)", 90, 0), ("nuca", "Nuca e gola", 180, 6))]
         print(folha("boneco", vistas, 6, "Boneco do policial: peça pronta para imprimir, nas 4 cores", SAIDA / "vistas-boneco.jpg",
                     cena=cena_peca("boneco")))
     elif so_base:
