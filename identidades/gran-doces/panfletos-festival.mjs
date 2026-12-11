@@ -49,11 +49,11 @@ const onde = (cor = C.cr, s = 1.4, centro = false) => `<div style="color:${cor}"
 
 // Faixa do cupom (QR do grupo) no pé do panfleto. Altura 440 px.
 const RQ = FEED ? 420 : 440;
-const rodape = (tema = 'escuro') => {
+const rodape = (tema = 'escuro', centro = false) => {
   if (FEED) return rodapeFeed(tema);
   const esc = tema === 'escuro', fundo = esc ? C.vi3 : '#fff', cor = esc ? C.cr : C.tx, dest = esc ? C.ou : C.vi;
   return `<div style="position:absolute;left:0;right:0;bottom:0;height:${RQ}px;background:${fundo};${esc ? '' : `border-top:6px solid ${C.vi};`}color:${cor}">
-  <div style="position:absolute;left:${M}px;right:${M}px;top:${FEED ? 36 : 50}px;bottom:${FEED ? 50 : M - 20}px;display:flex;align-items:center;gap:${FEED ? 44 : 52}px">
+  <div style="position:absolute;left:${M}px;right:${M}px;top:${FEED ? 36 : 50}px;bottom:${FEED ? 50 : M - 20}px;display:flex;align-items:center;${centro ? 'justify-content:center;' : ''}gap:${FEED ? 44 : 52}px">
     <div style="background:#fff;padding:${FEED ? 14 : 18}px;border-radius:22px;${esc ? '' : `border:3px solid ${C.vi};`}flex:none"><img src="${U('festival/qr.png')}" style="display:block;width:${FEED ? 200 : 230}px;height:${FEED ? 200 : 230}px;image-rendering:pixelated"></div>
     <div><div class="f" style="font-weight:800;font-size:${FEED ? 56 : 60}px;line-height:1.02;color:${dest}">Ganhe um cupom<br>de desconto</div>
       <div style="font-size:${FEED ? 28 : 30}px;line-height:1.35;margin-top:${FEED ? 12 : 16}px;opacity:.9">${FEED ? 'Entre no grupo da Gran Dooces<br>no WhatsApp pelo QR code.' : 'Aponte a câmera e entre no grupo<br>da Gran Dooces no WhatsApp.'}</div>
@@ -333,7 +333,7 @@ const varFoto = ({ f, pos, fundo = C.vi3, claro = false, alt = 1000, top = 520, 
     <div style="display:flex;justify-content:${centro ? 'center' : 'space-between'};align-items:center;gap:30px;margin-top:44px">${esc ? quando(1.12) : quando(1.12, C.vi, C.vi, '#9A7F84')}${thiago(1.08)}</div>
     <div style="display:flex;gap:10px;align-items:center;justify-content:${centro ? 'center' : 'flex-start'};font-size:29px;opacity:.9;margin-top:18px">${pin(C.ou2, 32)}${EV.end}</div>
     <div style="margin-top:44px">${rech(modo, esc)}</div></div>
-  ${rodape(esc ? 'escuro' : 'claro')}</div>`;
+  ${rodape(esc ? 'escuro' : 'claro', true)}</div>`;
 };
 const p16 = () => varFoto({ f: 'festival/choc-33.jpg', pos: '50% 44%', modo: 'pilulas' });
 const p17 = () => varFoto({ f: 'cardapio/recheio-maos.jpg', pos: '50% 48%', fundo: C.vi, modo: 'lista', top: 470 });
@@ -397,6 +397,19 @@ console.log('✓ PDF dos 5 com o nome em destaque');
 const VAR = P.filter(([n]) => +n.slice(0, 2) >= 16);
 if (VAR.length) { await abrir(VAR.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join('')); await aplica(VAR.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5-foto-e-recheios.pdf'), width: '154mm', height: '216mm', printBackground: true }); console.log('✓ PDF das 5 variações com os recheios'); }
+}
+// A4 com 4 panfletos (2 × 2, sem sangria, com marcas de corte), só do 16.
+const A4 = P.find(([n]) => n.startsWith('16'));
+if (!FEED && A4) {
+  const SG = 31, TW = W - 2 * SG, TH = H - 2 * SG; // área final sem sangria
+  const PX = 96 / 25.4, cw = 105 * PX, ch = 148.5 * PX, zc = Math.min(cw / TW, ch / TH);
+  const ox = (cw - TW * zc) / 2, oy = (ch - TH * zc) / 2;
+  const cel = (x, y) => `<div style="position:absolute;left:${x * cw + ox}px;top:${y * ch + oy}px;width:${TW * zc}px;height:${TH * zc}px;overflow:hidden"><div style="zoom:${zc};margin:-${SG}px 0 0 -${SG}px">${A4[1]()}</div></div>`;
+  const corte = `<div style="position:absolute;left:${cw}px;top:0;bottom:0;border-left:.5px dashed #999"></div><div style="position:absolute;top:${ch}px;left:0;right:0;border-top:.5px dashed #999"></div>`;
+  await abrir(`<style>@page{size:210mm 297mm;margin:0}</style><div style="position:relative;width:${210 * PX}px;height:${297 * PX}px;overflow:hidden;background:#fff">${cel(0, 0)}${cel(1, 0)}${cel(0, 1)}${cel(1, 1)}${corte}</div>`);
+  await aplica([...FIT[A4[0]], ...FIT[A4[0]], ...FIT[A4[0]], ...FIT[A4[0]]]);
+  await page.pdf({ path: path.join(OUT, 'Panfleto-Festival-16-4-por-folha-A4.pdf'), width: '210mm', height: '297mm', printBackground: true, pageRanges: '1' });
+  console.log('✓ A4 com 4');
 }
 await browser.close();
 if (erro) process.exitCode = 1;
