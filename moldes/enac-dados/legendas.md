@@ -414,3 +414,45 @@ Manda pra quem fez a prova com você.
 Fonte: edital do 4º ENAC (FGV). Datas prováveis: confira no site da banca.
 
 #enac #enac2026 #examenacionaldoscartorios #concursodecartorio #cartorio #fgv #resultadoenac #concursopublico #direitonotarial #direitoregistral #enacemdados
+
+# Série "Cartório explica" (vídeos com imagem filmada, `videos-broll.mjs`)
+
+## Cartório não passa de pai pra filho (`cartorio-nao-e-heranca`)
+
+Cartório não é herança. Desde a Constituição de 1988, só vira titular quem passa em concurso público de provas e títulos (art. 236, § 3º).
+
+O caminho hoje:
+1. Ser bacharel em Direito (ou ter 10 anos de exercício em serviço notarial ou de registro)
+2. Passar no ENAC, o Exame Nacional dos Cartórios
+3. Passar no concurso do Tribunal de Justiça do estado
+4. Escolher a serventia pela ordem de classificação
+
+Manda pra quem ainda acha que cartório passa de pai pra filho.
+
+#cartorio #concursodecartorio #enac #tabeliao #registrador #direitonotarial #direitoregistral #concursopublico #direito #mitoouverdade #enacemdados
+
+## Você pode mudar de nome sem juiz (`mudar-de-nome-sem-juiz`)
+
+Desde 2022, quem tem mais de 18 anos pode trocar o prenome direto no cartório de registro civil, sem processo e sem precisar dizer o motivo (Lei 6.015/73, art. 56).
+
+O que você precisa saber:
+▪ O pedido é pessoal, no cartório de registro civil
+▪ Sem juiz, só vale uma vez; para desfazer, aí depende de sentença
+▪ Se houver suspeita de fraude ou má-fé, o oficial pode recusar
+▪ Também dá para incluir sobrenome da família (art. 57)
+
+Salva e manda pra quem sempre quis mudar de nome.
+
+#cartorio #registrocivil #mudancadenome #lei14382 #direitocivil #direitoregistral #seusdireitos #concursodecartorio #enac #enacemdados
+
+## Só o contrato não faz de você o dono (`so-contrato-nao-e-dono`)
+
+Comprou imóvel e ficou só com o contrato? Pela lei, a propriedade só passa para o seu nome com o registro na matrícula, no cartório de registro de imóveis (Código Civil, art. 1.245). Até lá, quem vendeu continua constando como dono.
+
+O caminho certo:
+1. Escritura pública no tabelionato de notas (obrigatória para imóveis acima de 30 salários mínimos; no financiamento bancário, o contrato do banco já vale como escritura)
+2. Registro na matrícula do imóvel
+
+Manda pra quem comprou casa e guardou o contrato na gaveta.
+
+#cartorio #registrodeimoveis #escritura #matricula #contratodegaveta #direitoimobiliario #comprarimovel #seusdireitos #concursodecartorio #enacemdados
