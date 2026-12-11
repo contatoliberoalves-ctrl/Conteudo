@@ -12,7 +12,7 @@ import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const { chromium } = createRequire(path.join(root, '../../moldes/treino-de-pecas/package.json'))('playwright');
 const OUT = path.join(root, 'saida', 'cardapio-natal-v2'); fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
-const F = n => `url(file://${path.join(root, 'fotos-natal', 'cardapio', n + '.jpg')})`;
+const F = n => `url(file://${path.join(root, 'fotos-natal', process.env.LEVE ? 'cardapio-leve' : 'cardapio', n + '.jpg')})`;
 
 // ---------- conteúdo ----------
 const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
