@@ -43,9 +43,13 @@ const quando = (s = 1, fundo = 'rgba(0,0,0,.28)', borda = C.ou) => `<div style="
 
 const onde = (cor = C.cr, s = 1) => `<div style="color:${cor}">${thiago(s)}<div style="display:flex;gap:${8 * s}px;align-items:center;font-size:${22 * s}px;opacity:.88;margin-top:${14 * s}px">${pin(C.ou, 24 * s)}${EV.end}</div></div>`;
 
+// Recheios em pílulas (rodapé dos stories); as novidades vêm preenchidas.
+const recheios = (centro = false) => `<div><div class="caps" style="font-size:19px;color:${C.ou};letter-spacing:.3em;${centro ? 'text-align:center;' : ''}">Os recheios</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;${centro ? 'justify-content:center;' : ''}">${SAB.map(([n, novo]) => `<span style="font-size:25px;font-weight:700;line-height:1;padding:13px 22px;border-radius:999px;white-space:nowrap;${novo ? `background:${C.ou};color:${C.vi3}` : `border:2px solid rgba(232,207,149,.6);color:${C.cr}`}">${n}${novo ? ' · novo' : ''}</span>`).join('')}</div></div>`;
+
 // 1 · Cartaz: foto da fatia puxando o recheio, título grande, quando e onde.
 const cartaz = (w, h) => {
-  const st = h > 1500, base = st ? 250 : 70;
+  const st = h > 1500, base = st ? 400 : 70;
   return `<div class="pg" style="width:${w}px;height:${h}px;background:${C.vi3}">
   <img src="${U(st ? 'cardapio/recheio-close.jpg' : 'festival/choc-33.jpg')}" style="position:absolute;left:0;top:0;width:100%;height:${st ? 1240 : 860}px;object-fit:cover;object-position:50% ${st ? 30 : 47}%">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,4,8,.82) 0%,rgba(25,4,8,0) ${st ? 20 : 18}%,rgba(63,6,16,0) ${st ? 44 : 36}%,${C.vi3} ${st ? 66 : 63}%)"></div>
@@ -56,7 +60,8 @@ const cartaz = (w, h) => {
     <div style="font-size:28px;line-height:1.4;margin-top:24px;color:#F3DADD;max-width:880px">Oito sabores da Gran Dooces, em fatia, com duas novidades: <b style="color:#fff">Kinder Bueno</b> e <b style="color:#fff">Ninho com Morango</b>.</div>
     <div style="margin-top:34px">${quando()}</div>
     <div style="margin-top:28px">${onde()}</div>
-  </div></div>`;
+  </div>
+  ${st ? `<div style="position:absolute;left:72px;right:72px;bottom:110px">${recheios()}</div>` : ''}</div>`;
 };
 
 // 2 · Sabores: lista com as duas novidades marcadas e a foto do pistache.
@@ -109,13 +114,14 @@ const hoje = (w, h) => `<div class="pg" style="width:${w}px;height:${h}px;backgr
   <img src="${U('festival/choc-33.jpg')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%">
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,4,8,.85) 0%,rgba(25,4,8,0) 22%,rgba(63,6,16,0) 48%,${C.vi3} 74%)"></div>
   <div style="position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
-  <div style="position:absolute;left:80px;right:80px;bottom:260px;text-align:center">
+  <div style="position:absolute;left:80px;right:80px;bottom:400px;text-align:center">
     <div class="tit" style="font-size:230px">É <i>hoje</i></div>
     <div class="f" style="font-weight:700;font-size:62px;margin-top:20px">Festival de Fatias</div>
     <div style="font-size:30px;color:#F3DADD;margin-top:16px">Oito sabores de panetone recheado, em fatia.</div>
     <div style="margin-top:36px">${quando()}</div>
     <div style="margin-top:30px;display:flex;justify-content:center;text-align:left">${onde()}</div>
-  </div></div>`;
+  </div>
+  <div style="position:absolute;left:60px;right:60px;bottom:110px">${recheios(true)}</div></div>`;
 
 
 // ---------- Telas únicas (feed 1080×1350): cada uma traz o essencial sozinha ----------
