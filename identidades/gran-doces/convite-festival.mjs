@@ -15,6 +15,7 @@ const C = { vi: '#6D0F1E', vi2: '#560A17', vi3: '#3F0610', ou: '#E8CF95', ou2: '
 const U = f => 'file://' + path.join(root, 'fotos-natal', f);
 const EV = { data: '17 de dezembro', end: 'Av. da Integração, 1', bairro: 'Vila Eduardo · Petrolina (PE)' };
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Churrasco Grego do Thiago, Av. da Integração, 1, Vila Eduardo, Petrolina - PE');
+const WAZE = 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent('Av. da Integração, 1, Vila Eduardo, Petrolina - PE');
 const GRUPO = 'https://chat.whatsapp.com/K1C1LWXIkTL3kM7kHTBxHR';
 const LOCAL = fs.existsSync(path.join(root, 'fotos-natal/festival/local.jpg'));
 const SAB = ['Chocolate Nobre', 'Ninho', 'Kinder', 'Ninho com Nutella', 'Pistache', 'Dubai', 'Kinder Bueno', 'Ninho com Morango'];
@@ -81,9 +82,27 @@ const pagina2 = () => {
     <div style="position:absolute;left:378px;bottom:-22px;width:44px;height:44px;border-radius:50%;background:${C.vi3}"></div></div>`;
 
   const imgLocal = LOCAL
-    ? `<div style="height:430px;border-radius:26px;${foto('festival/local.jpg')}"></div>`
-    : `<div style="height:430px;border-radius:26px;background:${C.pr};border:3px solid ${C.amb};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#FFF6E8">
-        ${logoT(190)}<div class="f" style="font-weight:800;font-size:52px;line-height:1">Churrasco Grego do Thiago</div></div>`;
+    ? `<div style="height:640px;border-radius:26px;${foto('festival/local.jpg', '50% 42%')};box-shadow:0 24px 50px -24px rgba(0,0,0,.55)"></div>`
+    : `<div style="height:640px;border-radius:26px;background:${C.pr};border:3px solid ${C.amb};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#FFF6E8;text-align:center">
+        ${logoT(170)}<div class="f" style="font-weight:800;font-size:44px;line-height:1.05">Churrasco Grego<br>do Thiago</div></div>`;
+  const botao = (url, nome, cor, ico) => `<a href="${url}" style="display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:18px;background:${cor};color:#fff;margin-top:14px">
+    ${ico}<div style="flex:1"><div class="caps" style="font-size:15px;opacity:.85;letter-spacing:.18em">Abrir no</div><div class="f" style="font-weight:800;font-size:36px;line-height:1.05">${nome}</div></div><div style="font-size:34px">→</div></a>`;
+  const icoPin = `<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>`;
+  const icoCarro = `<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M5 11h14"/></svg>`;
+  const detalhes = `<div style="display:grid;grid-template-columns:420px 1fr;gap:44px;margin-top:30px">
+      ${imgLocal}
+      <div>
+        <div class="caps" style="font-size:16px;color:#9A7F84">Endereço</div>
+        <div class="f" style="font-weight:800;font-size:46px;color:${C.vi};line-height:1.08;margin-top:6px">${EV.end}</div>
+        <div style="font-size:28px;color:#5A4448;margin-top:6px">${EV.bairro}</div>
+        <div style="display:flex;gap:36px;margin-top:26px;padding-top:22px;border-top:2px solid rgba(109,15,30,.15)">
+          <div><div class="caps" style="font-size:16px;color:#9A7F84">Quando</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:4px">Quinta, 17/12</div></div>
+          <div><div class="caps" style="font-size:16px;color:#9A7F84">Horário</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:4px">A partir das 14h</div></div></div>
+        <div class="caps" style="font-size:16px;color:#9A7F84;margin-top:30px">Como chegar · toque para abrir</div>
+        ${botao(MAPS, 'Google Maps', '#1A73E8', icoPin)}
+        ${botao(WAZE, 'Waze', '#0B9ED9', icoCarro)}
+      </div></div>
+      <div style="font-size:24px;line-height:1.45;color:#5A4448;margin-top:30px"><b style="color:${C.vi}">8 sabores:</b> ${SAB.slice(0, 6).join(', ')} e as novidades <b style="color:${C.vi}">${SAB[6]}</b> e <b style="color:${C.vi}">${SAB[7]}</b>.</div>`;
 
   return `<div class="pg" style="background:${C.vi3};color:${C.cr}">
   <div style="position:absolute;left:${M}px;right:${M}px;top:${M - 10}px">
@@ -94,20 +113,8 @@ const pagina2 = () => {
     <div style="position:absolute;left:${M}px;right:${M}px;top:56px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="caps" style="font-size:20px;color:${C.ou2};letter-spacing:.3em">O local</div>
         <div class="f" style="font-weight:900;font-size:66px;line-height:1;color:${C.vi};margin-top:10px">Na casa do parceiro</div></div></div>
-      <div style="margin-top:28px">${imgLocal}</div>
-      <div style="display:grid;grid-template-columns:1fr auto;gap:44px;margin-top:34px;align-items:center">
-        <div>
-          <div class="f" style="font-weight:800;font-size:44px;color:${C.vi};line-height:1.1">${EV.end}</div>
-          <div style="font-size:30px;color:#5A4448;margin-top:6px">${EV.bairro}</div>
-          <div style="display:flex;gap:40px;margin-top:24px">
-            <div><div class="caps" style="font-size:16px;color:#9A7F84">Quando</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:4px">Quinta, 17/12</div></div>
-            <div><div class="caps" style="font-size:16px;color:#9A7F84">Horário</div><div class="f" style="font-weight:800;font-size:34px;color:${C.vi};margin-top:4px">A partir das 14h</div></div></div>
-          <div style="font-size:23px;line-height:1.45;color:#5A4448;margin-top:22px"><b style="color:${C.vi}">8 sabores:</b> ${SAB.slice(0, 6).join(', ')} e as novidades <b style="color:${C.vi}">${SAB[6]}</b> e <b style="color:${C.vi}">${SAB[7]}</b>.</div>
-        </div>
-        <a href="${MAPS}" style="display:block;text-align:center"><div style="background:#fff;border:3px solid ${C.vi};border-radius:22px;padding:16px">${qr(MAPS, 200, C.vi3)}</div>
-          <div class="caps" style="font-size:17px;color:${C.vi};margin-top:12px;letter-spacing:.16em">Como chegar</div></a>
-      </div>
-      <a href="${GRUPO}" style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px;padding:22px 30px;border-radius:20px;background:${C.vi};color:${C.cr}">
+      ${detalhes}
+      <a href="${GRUPO}" style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:26px;padding:22px 30px;border-radius:20px;background:${C.vi};color:${C.cr}">
         <div style="font-size:25px;line-height:1.3">Entre no grupo da <b>Gran Dooces</b> no WhatsApp para novidades e sabores do dia.</div>
         <div class="caps" style="font-size:18px;color:${C.ou};white-space:nowrap">Toque aqui →</div></a>
     </div>
