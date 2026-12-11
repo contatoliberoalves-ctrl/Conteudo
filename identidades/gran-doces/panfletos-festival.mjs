@@ -210,8 +210,79 @@ const p10 = () => {
   ${rodape()}</div>`;
 };
 
+
+// ---------- 11 a 15: o nome "Festival de Fatias" como protagonista ----------
+// .fit = linha que cresce até ocupar a largura indicada em data-w (ajustada no navegador antes de gerar).
+const fit = (txt, w, estilo = '') => `<div class="fit" data-w="${w}" style="white-space:nowrap;line-height:.86;${estilo}"><span style="display:inline-block">${txt}</span></div>`;
+const L = W - 2 * M; // largura útil
+
+// 11 · Pilha: FESTIVAL / de / FATIAS de borda a borda.
+const p11 = () => `<div class="pg" style="background:${C.vi}">
+  <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
+  <div class="ab" style="top:380px;text-align:center">
+    ${fit('Festival', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.cr}`)}
+    <div style="display:flex;align-items:center;gap:36px;margin:26px 0 18px"><div style="flex:1;height:4px;background:${C.ou}"></div><div class="f" style="font-style:italic;font-weight:700;font-size:110px;color:${C.ou};line-height:1">de</div><div style="flex:1;height:4px;background:${C.ou}"></div></div>
+    ${fit('Fatias', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou}`)}
+    <div style="font-size:42px;color:#F3DADD;margin-top:50px">Panetone recheado em fatia · oito sabores</div>
+    <div style="margin-top:44px">${quando(1.35)}</div>
+    <div style="margin-top:36px">${onde(C.cr, 1.3, true)}</div></div>
+  ${rodape()}</div>`;
+
+// 12 · Foto em cima e o nome gigante entrando nela.
+const p12 = () => `<div class="pg" style="background:${C.vi3}">
+  <div style="position:absolute;left:0;right:0;top:0;height:1000px;${foto('festival/choc-33.jpg', '50% 44%')}"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:1010px;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 22%,rgba(63,6,16,0) 55%,${C.vi3} 100%)"></div>
+  <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
+  <div class="ab" style="top:640px">
+    ${fit('FESTIVAL', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)`)}
+    ${fit('DE FATIAS', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${C.ou};margin-top:14px`)}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:56px">${quando(1.25)}<div style="font-size:36px;line-height:1.3;color:#F3DADD;text-align:right">Panetone recheado<br>em fatia · 8 sabores</div></div>
+    <div style="margin-top:36px">${onde()}</div></div>
+  ${rodape()}</div>`;
+
+// 13 · Sanduíche: FESTIVAL em cima, a foto no meio, DE FATIAS embaixo.
+const p13 = () => `<div class="pg" style="background:${C.cr};color:${C.tx}">
+  <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab(C.vi, 1.2)}</div>
+  <div class="ab" style="top:300px">
+    ${fit('FESTIVAL', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;color:${C.vi}`)}
+    <div style="height:500px;border-radius:40px;margin:30px 0;${foto('festival/pist-30.jpg', '50% 56%')}"></div>
+    ${fit('DE FATIAS', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;color:${C.vi}`)}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:44px">${quando(1.2, C.vi, C.vi, '#9A7F84')}${thiago(1.1)}</div></div>
+  ${rodape()}</div>`;
+
+// 14 · Branco econômico com o nome enorme.
+const p14 = () => `<div class="pg" style="background:#fff;color:${C.tx}">
+  <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab(C.vi, 1.25)}</div>
+  <div class="ab" style="top:360px;text-align:center">
+    ${fit('Festival', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.02em;color:${C.vi}`)}
+    ${fit('de Fatias', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;letter-spacing:-.02em;color:${C.ou2};margin-top:10px`)}
+    <div style="display:flex;justify-content:center;gap:30px;margin-top:56px">${['festival/choc-33.jpg|50% 47%', 'festival/pist-30.jpg|50% 55%', 'cardapio/recheio-maos.jpg|50% 50%'].map(x => { const [f, pos] = x.split('|'); return `<div style="width:250px;height:250px;border-radius:50%;${foto(f, pos)};box-shadow:0 0 0 6px #fff,0 0 0 9px ${C.vi}"></div>`; }).join('')}</div>
+    <div style="font-size:38px;color:#6B5458;margin-top:44px">Panetone recheado em fatia · oito sabores</div>
+    <div style="margin-top:36px">${quando(1.3, C.vi, C.vi, '#9A7F84')}</div>
+    <div style="margin-top:30px">${thiago(1.2)}</div>
+    <div style="font-size:28px;color:#6B5458;margin-top:14px">${EV.end}</div></div>
+  ${rodape('claro')}</div>`;
+
+// 15 · Selo: o nome dentro de um emblema redondo, com as marcas escritas na volta.
+const p15 = () => `<div class="pg" style="background:${C.vi3}">
+  <div style="position:absolute;inset:0;${foto('festival/choc-33.jpg', '50% 46%')}"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(63,6,16,.55) 0%,rgba(63,6,16,.9) 60%,${C.vi3} 85%)"></div>
+  <div style="position:absolute;left:50%;top:150px;transform:translateX(-50%);width:1180px;height:1180px">
+    <div style="position:absolute;inset:0;border-radius:50%;background:${C.vi};box-shadow:0 0 0 10px ${C.ou},0 40px 90px -20px rgba(0,0,0,.7)"></div>
+    <svg viewBox="0 0 1180 1180" style="position:absolute;inset:0"><defs><path id="aro" d="M590,590 m-500,0 a500,500 0 1,1 1000,0 a500,500 0 1,1 -1000,0"/></defs>
+      <circle cx="590" cy="590" r="455" fill="none" stroke="${C.ou}" stroke-width="3" opacity=".6"/>
+      <text fill="${C.ou}" font-family="DM Sans" font-weight="800" font-size="46" letter-spacing="10"><textPath href="#aro" startOffset="0">GRAN DOOCES × CHURRASCO GREGO DO THIAGO · QUINTA, 17 DE DEZEMBRO · A PARTIR DAS 14H ·</textPath></text></svg>
+    <div style="position:absolute;left:150px;right:150px;top:300px;text-align:center">
+      <div class="caps" style="font-size:30px;color:${C.ou};letter-spacing:.3em">Fatias de panetone recheado</div>
+      ${fit('Festival', 880, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;color:${C.cr};margin-top:30px`)}
+      ${fit('de Fatias', 880, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:800;font-style:italic;color:${C.ou};margin-top:8px`)}
+      <div style="font-size:38px;color:#F3DADD;margin-top:30px">8 sabores · 2 novidades</div></div></div>
+  <div class="ab" style="top:1420px;display:flex;justify-content:center">${onde(C.cr, 1.3, true)}</div>
+  ${rodape()}</div>`;
+
 const P = [['01-cartaz', p01], ['02-data-17', p02], ['03-grade-de-fotos', p03], ['04-ingresso', p04], ['05-encontro-das-marcas', p05],
-  ['06-sabores', p06], ['07-proxima-quinta', p07], ['08-cardapio', p08], ['09-branco-economico', p09], ['10-quantos-sabores', p10]];
+  ['06-sabores', p06], ['07-proxima-quinta', p07], ['08-cardapio', p08], ['09-branco-economico', p09], ['10-quantos-sabores', p10],
+  ['11-nome-em-pilha', p11], ['12-nome-sobre-a-foto', p12], ['13-nome-com-foto-no-meio', p13], ['14-nome-branco-economico', p14], ['15-nome-no-selo', p15]];
 
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
@@ -221,10 +292,14 @@ const page = await browser.newPage();
 const arq = path.join(root, 'build', 'panfletos-festival.html'); fs.mkdirSync(path.dirname(arq), { recursive: true });
 const Z = (154 * 96 / 25.4) / W; // escala da arte para 154 mm
 let erro = 0;
+const FIT = {};
+const ajusta = () => page.evaluate(() => [...document.querySelectorAll('.fit')].map(d => { const sp = d.firstElementChild; d.style.fontSize = '100px'; const px = Math.floor(100 * +d.dataset.w / sp.getBoundingClientRect().width * 10) / 10; d.style.fontSize = px + 'px'; return px; }));
+const aplica = tam => page.evaluate(t => [...document.querySelectorAll('.fit')].forEach((d, i) => { d.style.fontSize = t[i] + 'px'; }), tam);
 const abrir = async html => { fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}</head><body>${html}</body></html>`); await page.goto('file://' + arq, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready); };
 await page.setViewportSize({ width: W, height: H });
 for (const [nome, fn] of P) {
   await abrir(fn());
+  FIT[nome] = await ajusta();
   // Texto fora da área segura (sangria + 6 mm) ou um bloco de texto em cima de outro.
   const prob = await page.evaluate(([W, H, m]) => {
     const els = [...document.querySelectorAll('.pg *')].filter(e => e.children.length === 0 && e.textContent.trim());
@@ -240,11 +315,18 @@ for (const [nome, fn] of P) {
   if (prob.length) { erro++; console.log('⚠', nome, prob.slice(0, 6)); }
   await page.screenshot({ path: path.join(OUT, 'png', nome + '.png') });
   await abrir(`<div style="zoom:${Z}">${fn()}</div>`);
+  await aplica(FIT[nome]);
   await page.pdf({ path: path.join(OUT, 'pdf', nome + '.pdf'), width: '154mm', height: '216mm', printBackground: true });
   console.log('✓', nome);
 }
 await abrir(P.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join(''));
+await aplica(P.flatMap(([n]) => FIT[n]));
 await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5.pdf'), width: '154mm', height: '216mm', printBackground: true });
-console.log('✓ PDF com os 10');
+console.log('✓ PDF com todos');
+const NOVOS = P.slice(10);
+await abrir(NOVOS.map(([, fn]) => `<div style="zoom:${Z};break-after:page">${fn()}</div>`).join(''));
+await aplica(NOVOS.flatMap(([n]) => FIT[n]));
+await page.pdf({ path: path.join(OUT, 'Panfletos-Festival-de-Fatias-A5-nome-em-destaque.pdf'), width: '154mm', height: '216mm', printBackground: true });
+console.log('✓ PDF dos 5 com o nome em destaque');
 await browser.close();
 if (erro) process.exitCode = 1;
