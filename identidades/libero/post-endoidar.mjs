@@ -20,9 +20,9 @@ const cartao = `<div style="position:absolute;right:70px;top:860px;width:500px;h
     <div><div style="${BS};font-size:96px;line-height:.82;letter-spacing:.02em">OAB</div>
       <div style="font-size:15px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:10px;opacity:.9">Carteira de advogado</div></div>
     <div style="width:118px;height:140px;border-radius:14px;background:#F4E9DD;overflow:hidden;border:4px solid #fff;flex:none"><img src="${B(BONECO)}" style="width:250px;margin:-6px 0 0 -66px;display:block"></div></div>
-  <div style="position:absolute;left:34px;bottom:28px;font-size:14px;letter-spacing:.14em;text-transform:uppercase"><div style="opacity:.7;font-weight:700">Nome</div><div style="font-size:26px;letter-spacing:.02em;font-weight:800;text-transform:none;margin-top:2px">Líbero Filho</div></div>
+  <div style="position:absolute;left:34px;bottom:28px;font-size:14px;letter-spacing:.14em;text-transform:uppercase"><div style="opacity:.7;font-weight:700">Nome</div><div style="font-size:26px;letter-spacing:.02em;font-weight:800;text-transform:none;margin-top:2px">Pirado da Silva</div></div>
 </div>
-<div style="position:absolute;right:96px;top:1132px;transform:rotate(-8deg);border:6px solid ${C.azul};outline:2px solid ${C.azul};outline-offset:5px;color:${C.azul};background:#fff;padding:8px 22px 4px;text-align:center">
+<div style="position:absolute;right:80px;top:1172px;transform:rotate(-8deg);border:6px solid ${C.azul};outline:2px solid ${C.azul};outline-offset:5px;color:${C.azul};background:#fff;padding:8px 22px 4px;text-align:center">
   <div style="font-size:15px;font-weight:800;letter-spacing:.24em">SANIDADE</div><div style="${BS};font-size:52px;line-height:.9">Dispensada</div></div>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8">
@@ -33,11 +33,10 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   <div style="position:absolute;right:-130px;bottom:-140px;width:300px;height:300px;border:46px solid ${C.azulClaro};border-radius:50%;opacity:.55"></div>
   <div style="position:absolute;left:84px;top:84px;display:flex;align-items:center;gap:16px">
     <span style="background:${C.azul};color:#fff;font-size:26px;font-weight:700;padding:7px 16px">@liberofilho</span>
-    <span style="font-size:22px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:${C.azul}">Nota mental</span></div>
+</div>
   <h1 style="position:absolute;left:84px;top:170px;${BS};font-size:128px;line-height:1;letter-spacing:.005em;color:${C.navy}">
     Se o medo<br>era <span style="background:${C.vermelho};color:#fff;padding:0 16px;display:inline-block;transform:rotate(-2deg);line-height:.92">endoidar,</span><br>
     <span style="color:${C.azul}">não há mais</span><br><span style="color:${C.azul}">o que temer.</span></h1>
-  <div style="position:absolute;right:96px;top:760px;font-family:Caveat;font-size:50px;color:${C.navy};transform:rotate(-3deg)">— Líbero</div>
   <img src="${B(BONECO)}" style="position:absolute;left:50px;bottom:-30px;height:640px;z-index:2">
   ${cartao}
 </div></body></html>`;
