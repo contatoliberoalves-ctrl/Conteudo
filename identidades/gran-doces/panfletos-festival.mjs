@@ -3,6 +3,7 @@
 // Saída: saida/panfletos-festival/ (PNG de cada um, PDF de cada um e um PDF com os 10).
 // Uso: CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node panfletos-festival.mjs
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -318,16 +319,41 @@ const rech = (modo, esc = true) => {
   // grade 4 × 2
   return tit + `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${SAB.map(([n, novo]) => `<div style="position:relative;display:flex;align-items:center;justify-content:center;text-align:center;height:98px;padding:0 12px;border-radius:20px;${novo ? `background:${dest};color:${esc ? C.vi3 : '#fff'}` : `background:${esc ? 'rgba(251,241,241,.08)' : '#F6EDEE'};border:2px solid ${fraco};color:${cor}`}"><span class="f" style="font-weight:800;font-size:30px;line-height:1.05">${n}</span>${novo ? `<span class="caps" style="position:absolute;top:-13px;right:12px;font-size:14px;background:${esc ? C.cr : C.vi3};color:${esc ? C.vi : '#fff'};padding:6px 10px;border-radius:999px">Novo</span>` : ''}</div>`).join('')}</div>`;
 };
+// Foto + degradê já misturados num JPG (degradê transparente sobre foto sai rosado em alguns leitores de PDF).
+const fundoJpg = (f, pos, h, cor, cheia) => {
+  const out = path.join(root, 'build', `fundo-${path.basename(f, '.jpg')}-${h}-${cor.slice(1)}${cheia ? '-c' : ''}.jpg`);
+  const py = `import sys
+from PIL import Image, ImageOps
+W,H=${W},${h}
+im=ImageOps.exif_transpose(Image.open(sys.argv[1])).convert('RGB')
+px,py=[float(v.strip('%'))/100 for v in sys.argv[2].split()]
+k=max(W/im.width,H/im.height);im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
+x=round((im.width-W)*px);y=round((im.height-H)*py);im=im.crop((x,y,x+W,y+H))
+cor=tuple(int(sys.argv[3][i:i+2],16) for i in (1,3,5));esc=(25,4,8);vi3=(63,6,16)
+cheia=sys.argv[5]=='1'
+st=[(0,esc,.75),(.18,esc,.2),(.40,vi3,.55),(.60,vi3,.94),(.80,cor,1),(1,cor,1)] if cheia else [(0,esc,.8),(.22,esc,0),(.55,cor,0),(1,cor,1)]
+ov=Image.new('RGB',(W,H));m=Image.new('L',(W,H))
+from PIL import ImageDraw
+d1=ImageDraw.Draw(ov);d2=ImageDraw.Draw(m)
+for yy in range(H):
+  t=yy/(H-1)
+  for i in range(len(st)-1):
+    a,b=st[i],st[i+1]
+    if a[0]<=t<=b[0]:
+      u=(t-a[0])/((b[0]-a[0]) or 1);c=tuple(round(a[1][j]+(b[1][j]-a[1][j])*u) for j in range(3));al=a[2]+(b[2]-a[2])*u;break
+  d1.line([(0,yy),(W,yy)],fill=c);d2.line([(0,yy),(W,yy)],fill=round(al*255))
+im.paste(ov,(0,0),m);im.save(sys.argv[4],quality=90)`;
+  if (!fs.existsSync(out)) { fs.mkdirSync(path.dirname(out), { recursive: true }); execFileSync('python3', ['-c', py, path.join(root, 'fotos-natal', f), pos, cor, out, cheia ? '1' : '0']); }
+  return 'file://' + out;
+};
 const varFoto = ({ f, pos, fundo = C.vi3, claro = false, alt = 1000, top = 520, modo = 'pilulas', centro = false, cheia = false }) => {
   const esc = !claro, tx = esc ? '#fff' : C.vi, dest = esc ? C.ou : C.ou2;
-  const sombra = cheia ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,4,8,.75) 0%,rgba(25,4,8,.2) 18%,rgba(63,6,16,.55) 40%,rgba(63,6,16,.94) 60%,${fundo} 80%)"></div>`
-    : `<div style="position:absolute;left:0;right:0;top:0;height:${alt + 10}px;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 22%,${fundo}00 55%,${fundo} 100%)"></div>`;
   return `<div class="pg" style="background:${fundo};color:${esc ? C.cr : C.tx}">
-  <div style="position:absolute;left:0;right:0;top:0;height:${cheia ? H : alt}px;${foto(f, pos)}"></div>${sombra}
+  <img src="${fundoJpg(f, pos, cheia ? H : alt + 10, fundo, cheia)}" style="position:absolute;left:0;top:0;width:${W}px;height:${cheia ? H : alt + 10}px;display:block">
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
   <div class="ab" style="top:${top}px;${centro ? 'text-align:center' : ''}">
-    <div style="margin-bottom:26px">${faixa('FESTIVAL', esc ? '#fff' : C.vi, 64, `font-weight:800;letter-spacing:.32em;padding-left:.32em;${esc ? 'text-shadow:0 4px 20px rgba(0,0,0,.6)' : ''}`, dest)}</div>
-    ${fit('FATIAS DE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${tx};${esc ? 'text-shadow:0 10px 40px rgba(0,0,0,.45)' : ''}`)}
+    <div style="margin-bottom:26px">${faixa('FESTIVAL', esc ? '#fff' : C.vi, 64, `font-weight:800;letter-spacing:.32em;padding-left:.32em`, dest)}</div>
+    ${fit('FATIAS DE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${tx}`)}
     ${fit('PANETONE', L, `font-family:Fraunces;font-variation-settings:'SOFT' 100;font-weight:900;letter-spacing:-.01em;color:${dest};margin-top:14px`)}
     <div style="margin-top:28px">${recheados(esc ? '#fff' : C.vi, 60, dest)}</div>
     <div style="display:flex;justify-content:${centro ? 'center' : 'space-between'};align-items:center;gap:30px;margin-top:44px">${esc ? quando(1.12) : quando(1.12, C.vi, C.vi, '#9A7F84')}${thiago(1.08)}</div>
