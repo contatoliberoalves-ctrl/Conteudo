@@ -456,3 +456,48 @@ O caminho certo:
 Manda pra quem comprou casa e guardou o contrato na gaveta.
 
 #cartorio #registrodeimoveis #escritura #matricula #contratodegaveta #direitoimobiliario #comprarimovel #seusdireitos #concursodecartorio #enacemdados
+
+# Série para quem estuda para concurso de cartório (`videos-broll.mjs`)
+
+## 3 pegadinhas que derrubam quem estuda pra cartório (`pegadinhas-de-cartorio`)
+
+3 pegadinhas de Notarial e Registral. As três caíram no ENAC 2026.2:
+
+1. Título prescrito pode ser protestado? O tabelião de protesto não analisa prescrição nem caducidade (Lei 9.492/97, art. 9º).
+2. A dúvida registral faz coisa julgada? Não. A decisão é administrativa e não impede a ação judicial (Lei 6.015/73, art. 204).
+3. Ata notarial de usucapião: qualquer tabelião lavra? Só o do município onde fica o imóvel (Código Nacional de Normas, art. 402).
+
+Salva pra revisar e manda pra quem estuda com você.
+
+#concursodecartorio #cartorio #enac #direitonotarial #direitoregistral #protesto #registrodeimoveis #usucapiaoextrajudicial #pegadinhadeprova #concursopublico #enacemdados
+
+## A prova oral não elimina mais (`prova-oral-nao-elimina`)
+
+O CNJ mudou a regra dos concursos de cartório em agosto de 2026. O que muda no seu plano de estudo:
+
+▪ A prova oral passa a ser só classificatória
+▪ A discursiva pesa mais na nota final
+▪ Os títulos pesam menos
+▪ O concurso tem prazo máximo de 365 dias
+
+Na prática: mais treino de discursiva desde já.
+
+Manda pra quem tem pavor de prova oral.
+
+Fonte: resolução do CNJ que substituiu a Resolução 81/2009. Vale para os concursos abertos pela regra nova; confira o edital do seu.
+
+#concursodecartorio #cartorio #enac #cnj #provaoral #provadiscursiva #direitonotarial #direitoregistral #concursopublico #enacemdados
+
+## Vai começar a estudar pra cartório? (`por-onde-comecar-cartorio`)
+
+Não comece pelo Código Civil. 60% da prova do ENAC é uma matéria só: Notarial e Registral.
+
+A ordem que eu seguiria:
+1. Lei 8.935/94, a lei dos notários e registradores
+2. Lei 6.015/73, a Lei de Registros Públicos
+3. Lei 9.492/97, a lei do protesto
+4. Código Nacional de Normas do CNJ (Provimento 149/2023)
+
+Salva essa ordem e manda pra quem tá começando.
+
+#concursodecartorio #cartorio #enac #comoestudar #direitonotarial #direitoregistral #lei8935 #lei6015 #concurseiro #concursopublico #enacemdados

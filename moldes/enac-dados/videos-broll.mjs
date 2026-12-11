@@ -24,7 +24,35 @@ const LIMA = '#C6FF3D', AMARELO = '#FFE600';
 // cena: fala (o que o locutor diz; números em algarismos), clip (nº do arquivo em broll/), ss (segundo inicial),
 // cx (0 a 1, onde cortar na horizontal; padrão .5), passo (número do passo), fonte (base legal no rodapé),
 // forte (palavras que ficam em lima na legenda)
+// Público: quem estuda para concurso de cartório (não o cidadão). Os vídeos "Mito de cartório", "Registro civil"
+// e "Registro de imóveis", mais abaixo, foram reprovados por parecerem post institucional de cartório.
 const VIDEOS = {
+  'pegadinhas-de-cartorio': { tema: 'Concurso de cartório', rotulo: 'pegadinha', cenas: [
+    { fala: '3 pegadinhas que derrubam quem estuda pra cartório.', clip: '50111', ss: 1, forte: ['pegadinhas'] },
+    { fala: 'Uma: título prescrito pode ser protestado? O tabelião não analisa prescrição.', clip: '38512', ss: 1, passo: 1, fonte: 'Lei 9.492/97, art. 9º', forte: ['não'] },
+    { fala: 'Duas: a dúvida registral faz coisa julgada? Não. Ela é administrativa.', clip: '24632', ss: 1, passo: 2, fonte: 'Lei 6.015/73, art. 204', forte: ['Não', 'administrativa'] },
+    { fala: 'Três: ata de usucapião, qualquer tabelião lavra? Só o do município do imóvel.', clip: '30461', ss: 1, passo: 3, fonte: 'Código Nacional de Normas, art. 402', forte: ['Só', 'município'] },
+    { fala: 'As três caíram na última prova da FGV.', clip: '34170', ss: 2, forte: ['caíram'] },
+    { fala: 'Salva e manda pra quem estuda com você.', clip: '4761', ss: 2, forte: ['Salva'], fim: true },
+  ] },
+  'prova-oral-nao-elimina': { tema: 'Concurso de cartório', cenas: [
+    { fala: 'O concurso de cartório mudou. E a prova oral não elimina mais ninguém.', clip: '46533', ss: 3, forte: ['não', 'elimina'] },
+    { fala: 'Pela nova regra do CNJ, a oral só classifica.', clip: '23115', ss: 2, fonte: 'Nova resolução do CNJ, ago/2026', forte: ['classifica'] },
+    { fala: 'A discursiva passa a pesar mais na nota final.', clip: '34170', ss: 5, forte: ['discursiva'] },
+    { fala: 'Os títulos pesam menos.', clip: '24632', ss: 3, forte: ['menos'] },
+    { fala: 'E o concurso inteiro tem prazo: 365 dias.', clip: '50111', ss: 3, forte: ['365'] },
+    { fala: 'Ou seja: seu plano de estudo precisa de mais discursiva.', clip: '4761', ss: 5, forte: ['discursiva'] },
+    { fala: 'Manda pra quem tem pavor de prova oral.', clip: '23222', ss: 2, forte: ['pavor'], fim: true },
+  ] },
+  'por-onde-comecar-cartorio': { tema: 'Concurso de cartório', rotulo: 'comece por', cenas: [
+    { fala: 'Vai começar a estudar pra cartório? Não comece pelo Código Civil.', clip: '48607', ss: 1, forte: ['Não'] },
+    { fala: '60% da prova do ENAC é uma matéria só: Notarial e Registral.', clip: '50111', ss: 6, fonte: 'Edital do ENAC 2026.2', forte: ['60%'] },
+    { fala: 'Então comece por aqui. Um: Lei 8.935, a lei dos cartórios.', clip: '34170', ss: 8, passo: 1, forte: ['8.935,'] },
+    { fala: 'Dois: Lei 6.015, a de registros públicos.', clip: '24632', ss: 5, passo: 2, forte: ['6.015,'] },
+    { fala: 'Três: Lei 9.492, a do protesto.', clip: '38512', ss: 4, passo: 3, forte: ['9.492,'] },
+    { fala: 'E quatro: o Código Nacional de Normas do CNJ.', clip: '4761', ss: 8, passo: 4, forte: ['Código', 'Nacional'] },
+    { fala: 'Salva essa ordem e manda pra quem tá começando.', clip: '50128', ss: 2, forte: ['Salva'], fim: true },
+  ] },
   'cartorio-nao-e-heranca': { tema: 'Mito de cartório', cenas: [
     { fala: 'Cartório não passa de pai pra filho.', clip: '7761', ss: 6, forte: ['não'] },
     { fala: 'Desde 1988, só existe um jeito de virar dono: concurso público.', clip: '14734', ss: 2, fonte: 'Constituição, art. 236, § 3º', forte: ['concurso', 'público'] },
@@ -103,7 +131,7 @@ function montar(v) {
   const cenas = v.cenas.map(c => {
     const n = narrar(c.fala), dur = n.dur + .16, ini = t; t += dur;
     const forte = (c.forte || []).map(x => x.toLowerCase());
-    const bl = blocos(n.palavras).map(b => ({ ini: ini + b[0].ini, pal: b.map(p => ({ t: p.t, ini: ini + p.ini, forte: forte.includes(p.t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')) })) }));
+    const bl = blocos(n.palavras).map(b => ({ ini: ini + b[0].ini, pal: b.map(p => ({ t: p.t, ini: ini + p.ini, forte: forte.map(x => x.replace(/[^\p{L}\p{N}]/gu, '')).includes(p.t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')) })) }));
     return { ...c, ini, dur, mp3: n.mp3, blocos: bl };
   });
   return { cenas, total: t };
@@ -135,7 +163,7 @@ window.desenha = t => {
   document.getElementById('bar').style.width = (t / M.total * 100) + '%';
   document.getElementById('flash').style.opacity = c.ini > 0 && k < .1 ? .55 * (1 - k / .1) : 0;
   const pe = Math.min(1, k / .18), z = .6 + .4 * (1 - Math.pow(1 - pe, 3));
-  document.getElementById('passo').innerHTML = c.passo ? '<div class="passo" style="transform:scale(' + z + ');opacity:' + pe + '"><b>' + c.passo + '</b><span>passo ' + c.passo + '</span></div>' : '';
+  document.getElementById('passo').innerHTML = c.passo ? '<div class="passo" style="transform:scale(' + z + ');opacity:' + pe + '"><b>' + c.passo + '</b><span>' + (M.rotulo || 'passo') + ' ' + c.passo + '</span></div>' : '';
   document.getElementById('fonte').innerHTML = c.fonte && k > .25 ? '<div class="fonte">' + esc(c.fonte) + '</div>' : '';
   const todos = M.cenas.flatMap(x => x.blocos), b = todos.filter(x => t >= x.ini - .04).pop();
   const leg = document.getElementById('leg');
@@ -171,7 +199,7 @@ async function main() {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'lista.txt'), '-c', 'copy', path.join(tmp, 'fundo.mp4')]);
     // camada de legenda, quadro a quadro, com fundo transparente
     const page = await browser.newPage({ viewport: { width: W, height: H } });
-    await page.setContent(pagina(v, { total: m.total, cenas: m.cenas.map(({ ini, dur, passo, fonte, blocos }) => ({ ini, dur, passo, fonte, blocos })) }));
+    await page.setContent(pagina(v, { total: m.total, rotulo: v.rotulo, cenas: m.cenas.map(({ ini, dur, passo, fonte, blocos }) => ({ ini, dur, passo, fonte, blocos })) }));
     await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(600);
     const n = Math.round(m.total * FPS);
     if (process.env.PREVIA) {
