@@ -27,6 +27,7 @@ const PROD = {
 const EMB = 'Embalagem de alto padrão inclusa';
 // Sobremesas (enviadas pela Gran Dooces em 11/12/2026; ainda sem foto).
 const TORTA = { nome: 'Torta Gelada de Chocolate Marlene', peso: '1,8 kg', tag: 'Não leva trigo', desc: 'Especial para quem quer uma explosão de sabores chocolatudos e dividir em família no Natal.', preco: 'R$ 209,00' };
+const TORTA_F = { nome: 'Torta Marlene', peso: '1,8 kg', linha: '1,8 kg · Não leva trigo', desc: 'Torta gelada de chocolate, sem trigo. Uma explosão de sabores chocolatudos para dividir em família no Natal.', vm: 'Torta gelada de chocolate. Especial para quem quer uma explosão de sabores chocolatudos e dividir em família no Natal.', preco: 'R$ 209,00', frase: 'Explosão de chocolate para a família.' };
 const BROWNIE = { nome: 'Brownie com cobertura', desc: 'Massa de chocolate. Cobertura à escolha:', sabores: ['Chocolate', 'Ninho', 'Nutella', 'Kinder Bueno'], un: 'R$ 19,99', cx: 'R$ 69,99', cxNome: 'Caixinha decorada com 4 sabores' };
 
 const MAT = JSON.parse(execFileSync('python3', ['-c', `import qrcode,json
@@ -53,7 +54,7 @@ function ma() {
         <div style="font-family:Jost;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:.04em;text-transform:uppercase;color:${CR}">${p.nome.replace(' ', '<br>')}</div>
         <div style="font-family:Jost;font-style:italic;font-weight:300;font-size:22px;line-height:1.38;color:${CR};opacity:.92;margin-top:14px">${p.desc}</div>
         <div style="font-family:Jost;font-weight:400;font-size:30px;letter-spacing:.04em;color:${OU};margin-top:18px">${p.preco}${p.preco2 ? `<div style="font-size:24px;margin-top:4px">${p.preco2}</div>` : ''}</div>
-        <div style="font-family:Jost;font-weight:300;font-size:17px;color:${CR};opacity:.85;margin-top:6px">(${p.peso}) · ${EMB.toLowerCase()}</div></div></div>`;
+        <div style="font-family:Jost;font-weight:300;font-size:17px;color:${CR};opacity:.85;margin-top:6px">${p.linha ? p.linha.toLowerCase() : `(${p.peso}) · ${EMB.toLowerCase()}`}</div></div></div>`;
   const arco = (n, pos, css) => `<div style="position:absolute;${css};border-radius:999px 999px 0 0;background:${F(n)} ${pos}/cover;box-shadow:0 18px 40px rgba(0,0,0,.35)"></div>`;
   const brilhos = pts => pts.map(([x, y, s, o]) => `<div style="position:absolute;left:${x}px;top:${y}px;opacity:${o ?? .8}">${brilho(s, OU)}</div>`).join('');
   const papel = h => `<section style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#EEE5D6;page-break-after:always">
@@ -103,7 +104,9 @@ function ma() {
         <div style="position:absolute;left:0;top:34px;bottom:4px;width:1px;background:linear-gradient(${OU},${OU}00)"></div><div style="padding-left:24px">
         <div style="font-family:Jost;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:.04em;color:${CR}">BRINDE<br>DE NATAL</div>
         <div style="font-family:Jost;font-style:italic;font-weight:300;font-size:22px;line-height:1.38;color:${CR};margin-top:14px">Na compra de um panetone de 650 g, você ganha um Mini Jesus.</div></div></div>${rodape}`),
-    // sobremesas: torta Marlene + brownies (papel, sem foto)
+    // torta Marlene: foto inteira + detalhe em arco
+    sec(`${fotoPag('torta-3', 'center 70%')}${sombra(30, 14, 56, 26, .7)}${cabec}${bloco(TORTA_F, 'left:84px;top:140px', 460)}${rodape}`),
+    // sobremesas: torta Marlene + brownies (papel)
     papel(`<div style="position:absolute;right:40px;top:46px;writing-mode:vertical-rl;font-family:Jost;font-weight:200;font-size:26px;letter-spacing:.16em;color:#B89660">NATAL 2026</div>
       <div style="position:absolute;left:56px;top:50px;font-family:Jost;font-weight:400;font-size:15px;letter-spacing:.42em;color:${TX}">GRAN DOOCES</div>
       <div style="position:absolute;left:120px;right:130px;top:150px;font-family:Jost;color:${TX}">
@@ -157,7 +160,7 @@ function vm() {
   const foto = (n, pos, h = 1340) => `<div style="position:absolute;left:0;right:0;top:0;height:${h}px;background:${F(n)} ${pos}/cover"></div>`;
   const produto = (p, n, pos) => sec(`${foto(n, pos)}${logo(CR, p.frase.toUpperCase().replace(/\.$/, ''))}${painel(1210, `<div style="position:absolute;left:84px;right:84px;top:150px">
       <div style="font-family:'Libre Caslon Text';font-weight:700;font-size:74px;line-height:1.05;color:${VE}">${p.nome}</div>
-      <div style="${caps(22, OU, .32)};margin-top:20px">${p.peso} · ${EMB}</div>
+      <div style="${caps(22, OU, .32)};margin-top:20px">${p.linha || `${p.peso} · ${EMB}`}</div>
       <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:31px;line-height:1.45;color:${TX};margin-top:22px">${p.vm || p.desc}</div>
       ${p.lista ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:18px;${caps(19, TX, .14)}">${RECHEIOS.replace(' ou ', ', ').split(', ').map(x => `<div>· ${x}</div>`).join('')}</div>` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;margin-top:30px"><div style="${caps(44, VE, .1, 700)}">${p.preco}</div>${p.preco2 ? `<div style="${caps(28, VE, .12, 700)}">${p.preco2}</div>` : ''}</div></div>`)}`);
@@ -172,6 +175,7 @@ function vm() {
     produto(PROD.dubai, 'dubai', 'center 66%'),
     produto(PROD.pist, 'pistache', 'center 78%'),
     produto(PROD.mini, 'mini', '30% 82%'),
+    produto(TORTA_F, 'torta-2', 'center 60%'),
     sec(`<div style="position:absolute;inset:0;background:#EFE5D3"></div><div style="position:absolute;inset:0;background:${PAPEL}"></div>
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(255,250,238,.6),rgba(140,110,70,.14))"></div>
       <div style="position:absolute;left:0;right:0;top:100px;text-align:center"><div style="font-family:'Pinyon Script';font-size:76px;line-height:1;color:${VE}">Gran Dooces</div>
