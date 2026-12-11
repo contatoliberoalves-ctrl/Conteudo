@@ -22,7 +22,7 @@ const PROD = {
   choco: { nome: 'Chocotone Recheado', peso: '650 g', desc: `Cobertura de chocolate. Recheio à escolha: ${RECHEIOS}.`, vm: 'Cobertura de chocolate. Escolha o recheio:', lista: 1, preco: 'Chocolate Nobre R$ 119,99', preco2: 'Ninho, Kinder ou Ninho com Nutella R$ 129,99', frase: 'Recheio até a última fatia.' },
   dubai: { nome: 'Panetone Dubai', peso: '650 g', desc: 'Cobertura de chocolate com grãos de pistache e recheio de pistache.', preco: 'R$ 129,99', frase: 'Chocolate e pistache na mesma fatia.' },
   pist: { nome: 'Panetone de Pistache', peso: '650 g', desc: 'Cobertura de pistache com grãos de pistache e recheio de pistache.', preco: 'R$ 139,99', frase: 'Para quem ama pistache.' },
-  mini: { nome: 'Mini Panetone', peso: '200 g', desc: 'Os mesmos quatro recheios do Chocotone, em tamanho individual.', vm: 'Tamanho individual, com os mesmos recheios:', lista: 1, preco: 'R$ 29,99', preco2: 'Pistache R$ 39,99', frase: 'Um presente para cada pessoa.' },
+  mini: { nome: 'Mini Panetone', peso: '200 g', desc: 'Os mesmos quatro recheios do Chocotone, em tamanho individual.', vm: 'Tamanho individual, com os mesmos recheios:', lista: 1, preco: 'R$ 29,99', preco2: 'Recheio de pistache R$ 34,99<br>Todo de pistache R$ 44,99', frase: 'Um presente para cada pessoa.' },
 };
 const EMB = 'Embalagem de alto padrão inclusa';
 
@@ -106,7 +106,7 @@ function ma() {
         <div style="display:flex;justify-content:center">${brilho(30, '#B89660')}</div>
         <div style="font-weight:400;font-size:34px;letter-spacing:.08em;text-align:center;margin-top:22px">INFORMAÇÕES E PEDIDOS</div>
         <div style="margin-top:56px;border-top:1px solid #B8966088">
-          ${[['Chocotone · Chocolate Nobre', '650 g', 'R$ 119,99'], ['Chocotone · Ninho, Kinder ou Ninho c/ Nutella', '650 g', 'R$ 129,99'], ['Panetone Dubai', '650 g', 'R$ 129,99'], ['Panetone de Pistache', '650 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 39,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088">
+          ${[['Chocotone · Chocolate Nobre', '650 g', 'R$ 119,99'], ['Chocotone · Ninho, Kinder ou Ninho c/ Nutella', '650 g', 'R$ 129,99'], ['Panetone Dubai', '650 g', 'R$ 129,99'], ['Panetone de Pistache', '650 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini · recheio de pistache', '200 g', 'R$ 34,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 44,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088">
             <div style="font-weight:400;font-size:25px">${n}</div><div style="font-weight:300;font-size:19px;opacity:.7;margin-left:14px">${g}</div><div style="flex:1"></div><div style="font-weight:500;font-size:26px">${v}</div></div>`).join('')}
         </div>
         ${[['Embalagem de alto padrão', 'inclusa em todos os valores.'], ['10% de desconto', 'a partir de 10 unidades.'], ['Brinde', 'um Mini Jesus na compra de um panetone de 650 g.'], ['Em breve', 'tortas e outras delícias de Natal.']].map(([t, d]) => `<div style="position:relative;margin-top:26px;padding-left:40px;font-size:22px;line-height:1.4"><div style="position:absolute;left:0;top:3px">${brilho(20, '#B89660')}</div><b style="font-weight:500">${t}</b> <span style="font-weight:300">${d}</span></div>`).join('')}
