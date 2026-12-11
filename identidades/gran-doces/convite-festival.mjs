@@ -45,7 +45,7 @@ const capa = () => {
   return `<div class="pg" style="background:${C.vi}">
   <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,${C.vi} 0%,${C.vi3} 100%)"></div>
   <div style="position:absolute;inset:${M - 40}px;border:2px solid rgba(232,207,149,.55);border-radius:34px"></div>
-  <div style="position:absolute;left:${M}px;right:${M}px;top:${M}px;bottom:${M}px;background:${C.pa};border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)">
+  <div style="position:absolute;left:${M}px;right:${M}px;top:${M}px;bottom:${M}px;background:${C.pa};border-radius:24px;overflow:hidden">
     <div style="position:absolute;left:60px;right:60px;top:56px;height:470px;border-radius:999px 999px 26px 26px;${foto('festival/choc-33.jpg', '50% 46%')};box-shadow:0 0 0 8px ${C.pa},0 0 0 10px ${C.ou2}"></div>
     <div style="position:absolute;left:0;right:0;top:496px;display:flex;justify-content:center"><div class="caps" style="background:${C.vi};color:${C.ou};font-size:22px;letter-spacing:.34em;padding:18px 40px 18px 46px;border-radius:999px;box-shadow:0 0 0 6px ${C.pa}">Você é nosso convidado</div></div>
     <div style="position:absolute;left:60px;right:60px;top:600px;text-align:center">
@@ -68,7 +68,7 @@ const capa = () => {
 
 // ---------- Página 2 · cupom e local ----------
 const pagina2 = () => {
-  const cupom = `<div style="position:relative;background:${C.pa};border-radius:30px;display:grid;grid-template-columns:400px 1fr;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)">
+  const cupom = `<div style="position:relative;background:${C.pa};border-radius:30px;display:grid;grid-template-columns:400px 1fr;overflow:hidden">
     <div style="background:${C.vi};color:${C.cr};padding:44px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center;border-right:4px dashed ${C.pa}">
       <div class="caps" style="font-size:20px;color:${C.ou};letter-spacing:.3em">Cupom</div>
       <div class="f" style="font-weight:900;font-size:170px;line-height:.9;color:${C.ou};margin-top:10px">15<span style="font-size:96px">%</span></div>
@@ -82,7 +82,7 @@ const pagina2 = () => {
     <div style="position:absolute;left:378px;bottom:-22px;width:44px;height:44px;border-radius:50%;background:${C.vi3}"></div></div>`;
 
   const imgLocal = LOCAL
-    ? `<div style="height:640px;border-radius:26px;${foto('festival/local.jpg', '50% 42%')};box-shadow:0 24px 50px -24px rgba(0,0,0,.55)"></div>`
+    ? `<img src="${U('festival/local.jpg')}" style="display:block;width:420px;height:640px;object-fit:cover;object-position:50% 42%;border-radius:26px">`
     : `<div style="height:640px;border-radius:26px;background:${C.pr};border:3px solid ${C.amb};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#FFF6E8;text-align:center">
         ${logoT(170)}<div class="f" style="font-weight:800;font-size:44px;line-height:1.05">Churrasco Grego<br>do Thiago</div></div>`;
   const botao = (url, nome, cor, ico) => `<a href="${url}" style="display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:18px;background:${cor};color:#fff;margin-top:14px">
