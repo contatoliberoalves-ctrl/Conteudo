@@ -56,6 +56,14 @@ Comando no ambiente em nuvem: o `render.mjs` acha sozinho o `headless_shell` em 
 
 Limites que cabem: gancho até ~14 caracteres por linha para ficar enorme (passa disso, a fonte diminui). Na capa com foto, quebre o título em 3 ou 4 linhas de até ~18 caracteres, sem separar palavras que andam juntas ("quem não"); `documentos` até ~170 caracteres por folha; `linha` até 4 marcos com texto de 1–2 linhas; cartas `titulo` até ~12 caracteres.
 
+## Formato curto (padrão a partir de dez. 2026)
+
+Pedido do dono para viralizar mais: `"ritmo": "curto"` no roteiro. Reel de **30 a 40 s** (soma das `fala` entre 370 e 450 caracteres), 7 ou 8 cenas, **uma frase curta por cena** (a cena dura 2–3 s; com `ritmo` curto os mínimos caem: frase e pausa 2,2 s, foto 2,6 s, placar 5 s). Regras:
+- Abra no fato mais chocante, sem data nem contexto ("Seis dias antes da eleição, a Justiça tirou Silvio Santos da corrida"). O contexto vem na 2ª cena.
+- Algo muda na tela a cada 2–3 s: alterne frase, pausa, placar e uma cena `foto` com a mesma foto da capa (ou outra) perto do fim.
+- Evite `documentos` e `linha` (pedem 5 s ou mais de leitura).
+- Fim: pergunta curta com resposta em uma palavra ("Sim ou não?").
+
 ## Vídeos longos do YouTube (até 4 min)
 
 Cada tema tem uma versão longa em `roteiros/<id>-longo.json` (`"longo": true`, fora do `dados.json`): mesmo gancho com foto, 4 ou 5 capítulos (`{"tipo":"capitulo","numero":N,"titulo":"...","fala":"Capítulo N. Título."}`), cenas `foto` (`imagem`, `data?`, `texto`, `afasta?`) e a `pergunta` com pedido de inscrição no fim. O dono pediu **no máximo 4 minutos**: a soma das `fala` fica entre 2.700 e 3.000 caracteres (dá ~3min20–3min35; o piloto das Diretas, com 3.622, deu 4min20).

@@ -59,12 +59,16 @@ function palavrasEstimadas(fala, durSeg) {
   return ws.map((w, i) => { const d = (fim0 - ini0) * pesos[i] / soma; const r = { w, ini: t, fim: t + d }; t += d; return r; });
 }
 
+// "ritmo": "curto" no roteiro: cenas de 2–3 s, para Reels de ~35 s com algo mudando na tela o tempo todo
+const MINIMO_CURTO = { capitulo: 2.2, foto: 2.6, gancho: 2.4, frase: 2.2, placar: 5, cedula: 6, documentos: 5, cartas: 4.5, pausa: 2.2, linha: 4.5, pergunta: 3.5 };
 const MINIMO = { capitulo: 2.6, foto: 4, gancho: 3, frase: 3.5, placar: 7, cedula: 7, documentos: 7, cartas: 6, pausa: 3.5, linha: 6, pergunta: 4.5 };
 
 function preparar(id) {
   const r = JSON.parse(fs.readFileSync(path.join(AQUI, "roteiros", id + ".json"), "utf8"));
   const usarVoz = !semVoz && r.voz !== false;
   let inicio = 0, comVoz = false;
+  const curto = r.ritmo === "curto";
+  const MIN = curto ? MINIMO_CURTO : MINIMO, sobra = curto ? 0.2 : 0.45;
   const cenas = r.cenas.map((c, n) => {
     const fala = c.fala ?? "";
     const vozJson = path.join(AQUI, "public/voz", id, `${n + 1}.json`);
@@ -72,12 +76,12 @@ function preparar(id) {
     if (usarVoz && fala && fs.existsSync(vozJson)) {
       const v = JSON.parse(fs.readFileSync(vozJson, "utf8"));
       palavras = palavrasDaVoz(v.alignment);
-      durSeg = Math.max(c.seg ?? 0, v.duracao + 0.45, MINIMO[c.tipo] ?? 3);
+      durSeg = Math.max(c.seg ?? 0, v.duracao + sobra, MIN[c.tipo] ?? 3);
       audio = `voz/${id}/${n + 1}.mp3`;
       comVoz = true;
     } else {
       const nPal = fala.split(/\s+/).filter(Boolean).length;
-      durSeg = Math.max(c.seg ?? 0, nPal / cfg.palavrasPorSegundoSemVoz + 1.0, MINIMO[c.tipo] ?? 3);
+      durSeg = Math.max(c.seg ?? 0, nPal / cfg.palavrasPorSegundoSemVoz + (curto ? 0.6 : 1.0), MIN[c.tipo] ?? 3);
       palavras = fala ? palavrasEstimadas(fala, durSeg) : [];
     }
     if (c.tipo === "cedula" && c.vencedor != null && c.revelaEm == null) durSeg += c.contagem === false ? 2.2 : 4.6; // 3-2-1 e resultado depois da fala

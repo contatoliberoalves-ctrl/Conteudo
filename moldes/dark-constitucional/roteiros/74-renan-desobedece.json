@@ -11,27 +11,35 @@
         "credito": "Renan Calheiros · Senado Federal (CC BY)",
         "foco": "50% 25%"
       },
-      "fala": "Em dois mil e dezesseis, um ministro do Supremo mandou afastar o presidente do Senado. E o Senado se recusou a cumprir."
+      "fala": "Um ministro do Supremo mandou afastar o presidente do Senado. E o Senado não cumpriu."
     },
     {
       "tipo": "frase",
-      "data": "1º de dezembro de 2016",
-      "texto": "Renan vira\n**réu.**",
-      "nota": "O STF recebe denúncia por peculato.",
-      "fala": "Primeiro de dezembro. O Supremo recebe uma denúncia contra Renan Calheiros, presidente do Senado, por peculato. Ele vira réu."
+      "data": "Dezembro de 2016",
+      "texto": "Renan Calheiros\nvira **réu.**",
+      "fala": "Dezembro de dois mil e dezesseis. Renan Calheiros vira réu no Supremo."
     },
     {
       "tipo": "frase",
-      "data": "5 de dezembro",
-      "texto": "Liminar: fora da\n**presidência.**",
+      "texto": "Liminar:\n**fora.**",
       "nota": "Ministro Marco Aurélio: réu não pode estar na linha de sucessão.",
-      "fala": "Quatro dias depois, o ministro Marco Aurélio dá uma liminar: réu não pode ficar na linha de sucessão da Presidência da República. Renan tem que sair."
+      "fala": "O ministro Marco Aurélio manda tirar ele da presidência do Senado."
+    },
+    {
+      "tipo": "foto",
+      "imagem": {
+        "arquivo": "imagens/renan-calheiros.jpg",
+        "credito": "Renan Calheiros · Senado Federal (CC BY)",
+        "foco": "50% 25%"
+      },
+      "data": "A notificação",
+      "texto": "Ele não **assinou.**",
+      "fala": "Renan nem assinou a notificação."
     },
     {
       "tipo": "frase",
       "texto": "A Mesa\n**não cumpriu.**",
-      "nota": "Renan não assinou a notificação. O Senado esperou o plenário do STF.",
-      "fala": "E o Senado? Renan não assinou a notificação do oficial de Justiça. E a Mesa decidiu não cumprir e esperar o plenário do Supremo."
+      "fala": "E a Mesa do Senado decidiu não cumprir."
     },
     {
       "tipo": "placar",
@@ -41,12 +49,12 @@
       "rotuloA": "Fica",
       "rotuloB": "Sai",
       "carimbo": "Renan fica",
-      "fala": "Dois dias depois, o plenário decidiu, por seis a três: Renan ficava na presidência do Senado. Só não podia assumir a Presidência da República."
+      "fala": "Dois dias depois, o plenário recuou. Seis a três: Renan ficou."
     },
     {
       "tipo": "pergunta",
       "texto": "O Senado podia\nignorar a\n**ordem?**",
-      "fala": "E pra você: o Senado podia ignorar a ordem? Responde sim ou não."
+      "fala": "O Senado podia ignorar a ordem? Sim ou não?"
     }
   ],
   "legenda": "O STF mandou afastar o presidente do Senado do Brasil. O Senado não cumpriu.\n\nEm 1º de dezembro de 2016, o STF recebeu denúncia contra Renan Calheiros por peculato. Em 5 de dezembro, o ministro Marco Aurélio, numa liminar na ADPF 402, determinou o afastamento dele da presidência do Senado, por entender que réu não pode estar na linha de sucessão da Presidência. Renan não assinou a notificação, e a Mesa do Senado decidiu aguardar o plenário. Em 7 de dezembro, o STF decidiu por 6 a 3 que ele permaneceria na presidência do Senado, mas sem poder substituir o presidente da República.\n\nO Senado podia ignorar a ordem?",
@@ -62,5 +70,6 @@
     "politica",
     "direitoconstitucional",
     "oab"
-  ]
+  ],
+  "ritmo": "curto"
 }

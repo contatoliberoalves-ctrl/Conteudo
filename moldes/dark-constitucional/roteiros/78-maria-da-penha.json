@@ -11,39 +11,45 @@
         "credito": "Maria da Penha, 2018 · Cesar Itiberê (CC BY)",
         "foco": "50% 25%"
       },
-      "fala": "O Brasil foi responsabilizado pela OEA por ignorar o caso de uma mulher. Hoje, o nome dela está numa das leis mais conhecidas do país."
+      "fala": "O Brasil foi responsabilizado lá fora por ignorar o caso de uma mulher."
     },
     {
       "tipo": "frase",
       "data": "Fortaleza, 1983",
       "texto": "Um tiro.\nE **paraplégica.**",
-      "nota": "Meses depois, uma nova tentativa de assassinato.",
-      "fala": "Fortaleza, mil novecentos e oitenta e três. Maria da Penha Maia Fernandes leva um tiro do marido enquanto dorme e fica paraplégica. Meses depois, ele tenta matá-la de novo."
+      "fala": "Mil novecentos e oitenta e três. O marido atira em Maria da Penha enquanto ela dorme."
+    },
+    {
+      "tipo": "frase",
+      "texto": "Ele tentou\nde **novo.**",
+      "fala": "Ela fica paraplégica. E ele tenta matá-la de novo."
     },
     {
       "tipo": "frase",
       "texto": "Anos sem\n**prisão.**",
-      "nota": "Ele foi julgado duas vezes, e os recursos adiaram a pena.",
-      "fala": "O processo se arrastou. Foi julgado duas vezes, mas os recursos seguravam a pena. Ela levou o caso pra fora do Brasil."
+      "fala": "Os recursos seguravam a pena, ano após ano."
     },
     {
       "tipo": "frase",
       "data": "2001",
       "texto": "OEA: Brasil\n**omisso.**",
-      "nota": "Comissão Interamericana de Direitos Humanos.",
-      "fala": "Em dois mil e um, a Comissão Interamericana de Direitos Humanos, da OEA, responsabilizou o Brasil por negligência e omissão diante da violência doméstica. No ano seguinte, ele foi preso: dezenove anos depois do crime."
+      "fala": "Em dois mil e um, a OEA responsabiliza o Brasil por omissão."
     },
     {
-      "tipo": "frase",
+      "tipo": "foto",
+      "imagem": {
+        "arquivo": "imagens/maria-da-penha.jpg",
+        "credito": "Maria da Penha, 2018 · Cesar Itiberê (CC BY)",
+        "foco": "50% 25%"
+      },
       "data": "7 de agosto de 2006",
-      "texto": "Lei Maria\nda **Penha.**",
-      "nota": "Lei 11.340/2006.",
-      "fala": "Em dois mil e seis, veio a Lei onze mil, trezentos e quarenta. A Lei Maria da Penha."
+      "texto": "Lei Maria da **Penha.**",
+      "fala": "Em dois mil e seis, nasce a Lei Maria da Penha."
     },
     {
       "tipo": "pergunta",
       "texto": "A lei funciona\nna **prática?**",
-      "fala": "E pra você: a Lei Maria da Penha funciona na prática? Responde sim ou não."
+      "fala": "Ela funciona na prática? Responde sim ou não."
     }
   ],
   "legenda": "O Brasil foi responsabilizado pela OEA por causa de uma mulher.\n\nEm 1983, em Fortaleza, Maria da Penha Maia Fernandes levou um tiro do marido enquanto dormia e ficou paraplégica; meses depois, ele tentou matá-la de novo. O processo se arrastou por anos. Em 2001, a Comissão Interamericana de Direitos Humanos, da OEA, responsabilizou o Brasil por negligência e omissão em relação à violência doméstica (Caso 12.051). O agressor foi preso em 2002, 19 anos depois do crime. Em 2006, foi sancionada a Lei 11.340, a Lei Maria da Penha.\n\nA lei funciona na prática?",
@@ -59,5 +65,6 @@
     "oea",
     "direitoconstitucional",
     "oab"
-  ]
+  ],
+  "ritmo": "curto"
 }

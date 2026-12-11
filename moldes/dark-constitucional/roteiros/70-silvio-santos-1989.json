@@ -5,43 +5,52 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "texto": "Silvio Santos\nfoi candidato a\n**presidente.**",
+      "texto": "Seis dias antes\nda eleição, ele\nfoi **barrado.**",
       "imagem": {
         "arquivo": "imagens/silvio-santos.jpg",
         "credito": "Silvio Santos · Palácio do Planalto (CC BY)",
         "foco": "50% 22%"
       },
-      "fala": "Em mil novecentos e oitenta e nove, Silvio Santos entrou na corrida pra presidente do Brasil. E a Justiça tirou ele da disputa em nove dias."
+      "fala": "Seis dias antes da eleição, a Justiça tirou Silvio Santos da corrida pra presidente."
     },
     {
       "tipo": "frase",
-      "data": "Fim de outubro de 1989",
-      "texto": "Faltavam\n**duas semanas.**",
-      "nota": "Pelo pequeno PMB, no lugar do candidato Armando Corrêa.",
-      "fala": "Faltavam duas semanas pro primeiro turno. Silvio entrou pelo pequeno PMB, no lugar do candidato do partido."
+      "data": "Outubro de 1989",
+      "texto": "Entrou faltando\n**duas semanas.**",
+      "fala": "Ele entrou na disputa faltando só duas semanas."
     },
     {
       "tipo": "frase",
-      "texto": "Nas pesquisas,\nentre os\n**primeiros.**",
-      "nota": "A primeira eleição direta para presidente desde 1960.",
-      "fala": "As pesquisas logo colocaram o apresentador entre os primeiros. Era a primeira eleição direta pra presidente em vinte e nove anos."
+      "texto": "Nas pesquisas,\nentre os **primeiros.**",
+      "fala": "E logo apareceu entre os primeiros nas pesquisas."
     },
     {
       "tipo": "pausa",
-      "texto": "O TSE ia\n**deixar?**",
-      "fala": "Mas a candidatura foi parar no Tribunal Superior Eleitoral."
+      "texto": "O que deu\n**errado?**",
+      "fala": "Então, o que deu errado?"
     },
     {
       "tipo": "frase",
       "data": "9 de novembro de 1989",
       "texto": "Registro\n**cassado.**",
-      "nota": "O TSE apontou que o partido não cumpria as exigências legais para lançar candidato.",
-      "fala": "Nove de novembro, seis dias antes da eleição. O TSE cassou o registro: o partido não cumpria as exigências da lei pra lançar candidato. Silvio estava fora. E Fernando Collor venceu no segundo turno."
+      "nota": "O partido não cumpria as exigências da lei para lançar candidato.",
+      "fala": "O TSE cassou o registro: o partido dele não cumpria as exigências da lei."
+    },
+    {
+      "tipo": "foto",
+      "imagem": {
+        "arquivo": "imagens/silvio-santos.jpg",
+        "credito": "Silvio Santos · Palácio do Planalto (CC BY)",
+        "foco": "50% 22%"
+      },
+      "data": "15 de novembro",
+      "texto": "Silvio **fora.**",
+      "fala": "Silvio ficou fora. E Collor venceu a eleição."
     },
     {
       "tipo": "pergunta",
       "texto": "Silvio teria\n**ganhado?**",
-      "fala": "E pra você: se não tivesse sido barrado, Silvio Santos teria ganhado? Responde sim ou não."
+      "fala": "Se não fosse barrado, ele ganhava? Responde sim ou não."
     }
   ],
   "legenda": "Silvio Santos foi candidato a presidente do Brasil. Por 9 dias.\n\nNo fim de outubro de 1989, a cerca de duas semanas do primeiro turno da primeira eleição direta para presidente desde 1960, Silvio Santos entrou na disputa pelo PMB, no lugar do candidato Armando Corrêa, e logo apareceu entre os primeiros nas pesquisas. Em 9 de novembro, o TSE cassou o registro da candidatura, por irregularidades do partido em relação às exigências legais para lançar candidato. Fernando Collor venceu a eleição no segundo turno.\n\nSilvio teria ganhado?",
@@ -55,5 +64,6 @@
     "historiadobrasil",
     "tse",
     "curiosidades"
-  ]
+  ],
+  "ritmo": "curto"
 }
