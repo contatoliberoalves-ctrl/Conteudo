@@ -2,6 +2,7 @@
 """Folha de vistas da peça montada (base + boneco + moto) a partir dos modelos 3D de verdade.
 
     python3 previa.py sem-moto      # ou com-moto; grava saida/vistas-<versão>.jpg
+    python3 previa.py boneco        # só o boneco, com o rosto, o braçal e a tarja de perto; grava saida/vistas-boneco.jpg
 
 Usa o Chromium do Playwright (vistas.js / vistas.html). No ambiente em nuvem:
     CHROMIUM_PATH=/opt/pw-browsers/chromium (não precisa) e o proxy de HTTPS_PROXY para baixar o three.js.
@@ -49,6 +50,21 @@ def cena_glb(versao, caminho, so_base=False):
     cena.export(caminho)
 
 
+def cena_peca(prefixo):
+    """Cena só com uma peça pronta (saida/<prefixo>-local.npz), nos eixos dela: devolve a função que grava o GLB."""
+    def grava(caminho):
+        d = np.load(SAIDA / f"{prefixo}-local.npz")
+        cena = trimesh.Scene()
+        for k, cor in enumerate(FILAMENTOS, 1):
+            faces = d["f"][d["fil"] == k]
+            if len(faces):
+                nome, m = malha_cor(f"{prefixo}_{cor}", d["v"], faces, cor)
+                m.remove_unreferenced_vertices()
+                cena.add_geometry(m, node_name=nome, geom_name=nome)
+        cena.export(caminho)
+    return grava
+
+
 def fonte(tam, negrito=True):
     for f in ([AQUI / "fontes" / "Montserrat-800.ttf"] if negrito else []) + [
             Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")]:
@@ -57,11 +73,12 @@ def fonte(tam, negrito=True):
     return ImageFont.load_default()
 
 
-def folha(versao, vistas, colunas, titulo, saida, so_base=False, opcoes=None):
+def folha(versao, vistas, colunas, titulo, saida, so_base=False, opcoes=None, cena=None):
+    """`cena`: função que grava o GLB (para folhas de outra peça); sem ela, a cena é a base + as peças montadas."""
     pasta = SAIDA / "vistas" / versao
     pasta.mkdir(parents=True, exist_ok=True)
     glb = pasta / "cena.glb"
-    cena_glb(versao, glb, so_base)
+    cena(glb) if cena else cena_glb(versao, glb, so_base)
     cfg = pasta / "vistas.json"
     cfg.write_text(json.dumps({"opcoes": opcoes or {}, "superamostra": 2, "vistas": vistas}))
     r = subprocess.run(["node", str(AQUI / "vistas.js"), str(glb), str(pasta), str(cfg)], capture_output=True, text=True)
@@ -89,7 +106,28 @@ def folha(versao, vistas, colunas, titulo, saida, so_base=False, opcoes=None):
 if __name__ == "__main__":
     versao = sys.argv[1] if len(sys.argv) > 1 else "sem-moto"
     so_base = "--base" in sys.argv
-    if so_base:
+    if versao == "boneco":
+        def perto(x0, x1, y0, y1, z0, z1):              # caixa nos eixos da cena: x, z da peça, -y da peça
+            return [[x0, z0, -y1], [x1, z1, -y0]]
+
+        L, A = 560, 760
+        vistas = [dict(nome="frente", titulo="Frente", az=0, el=4, largura=L, altura=A),
+                  dict(nome="f34e", titulo="3/4 (lado do coldre)", az=-38, el=8, largura=L, altura=A),
+                  dict(nome="f34d", titulo="3/4 (lado do braçal)", az=38, el=8, largura=L, altura=A),
+                  dict(nome="lado-d", titulo="Lado do braçal", az=90, el=4, largura=L, altura=A),
+                  dict(nome="costas", titulo="Costas", az=180, el=4, largura=L, altura=A),
+                  dict(nome="lado-e", titulo="Lado do coldre", az=-90, el=4, largura=L, altura=A),
+                  dict(nome="rosto", titulo="Rosto", az=-10, el=4, largura=L, altura=A, fov=14, caixa=perto(-17, 17, -20, 18, 192, 231)),
+                  dict(nome="bracal", titulo="Braçal do RAIO (braço esquerdo)", az=58, el=4, largura=L, altura=A, fov=14,
+                       caixa=perto(24, 56, -18, 18, 138, 184)),
+                  dict(nome="tarja", titulo="Tarja do RAIO nas costas", az=180, el=4, largura=L, altura=A, fov=14,
+                       caixa=perto(-30, 30, -4, 30, 140, 190)),
+                  dict(nome="peito", titulo="Peito e fuzil", az=-10, el=6, largura=L, altura=A, fov=16, caixa=perto(-50, 52, -40, 22, 104, 192)),
+                  dict(nome="pernas", titulo="Pernas e coturnos", az=-24, el=10, largura=L, altura=A, fov=16, caixa=perto(-44, 44, -36, 24, 0, 104)),
+                  dict(nome="cima", titulo="De cima", az=0, el=90, largura=L, altura=A)]
+        print(folha("boneco", vistas, 6, "Boneco do policial: peça pronta para imprimir, nas 4 cores", SAIDA / "vistas-boneco.jpg",
+                    cena=cena_peca("boneco")))
+    elif so_base:
         info = json.loads((SAIDA / f"base-{versao}.json").read_text())
 
         def perto(peca, folga, alt):

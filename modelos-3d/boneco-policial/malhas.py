@@ -336,10 +336,14 @@ def furo(x, y, d, h, folga=0.5):
 
 
 # ---------------------------------------------------------------- uma parte por filamento
-def separar_cores(solido, corpo, lab, fundura, passo=0.3, embutidos=None):
+def separar_cores(solido, corpo, lab, fundura, passo=0.3, embutidos=None, pisos=None):
     """Corta o sólido da peça em partes, uma por filamento: {cor: Manifold}. `corpo` é a malha do sólido com a
-    pintura `lab` (cor de cada face); `embutidos` = {cor: Manifold} entra por cima da pintura (letras, emblemas)."""
+    pintura `lab` (cor de cada face); `embutidos` = {cor: Manifold} entra por cima da pintura (letras, emblemas);
+    `pisos` = {cor: z} corta o volume da cor abaixo dessa altura (o que sobra volta para o miolo)."""
     vols = volumes_por_cor(corpo, lab, fundura, passo)
+    for cor, z in (pisos or {}).items():
+        if cor in vols:
+            vols[cor] = vols[cor].trim_by_plane((0.0, 0.0, 1.0), float(z))
     partes, resto = {}, solido
     for cor in (PELE, AMARELO, CINZA):
         if cor in vols:
