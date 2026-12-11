@@ -25,6 +25,9 @@ const PROD = {
   mini: { nome: 'Mini Panetone', peso: '200 g', desc: 'Os mesmos quatro recheios do Chocotone, em tamanho individual.', vm: 'Tamanho individual, com os mesmos recheios:', lista: 1, preco: 'R$ 29,99', preco2: 'Recheio de pistache R$ 34,99<br>Todo de pistache R$ 44,99', frase: 'Um presente para cada pessoa.' },
 };
 const EMB = 'Embalagem de alto padrão inclusa';
+// Sobremesas (enviadas pela Gran Dooces em 11/12/2026; ainda sem foto).
+const TORTA = { nome: 'Torta Gelada de Chocolate Marlene', peso: '1,8 kg', tag: 'Não leva trigo', desc: 'Especial para quem quer uma explosão de sabores chocolatudos e dividir em família no Natal.', preco: 'R$ 209,00' };
+const BROWNIE = { nome: 'Brownie com cobertura', desc: 'Massa de chocolate. Cobertura à escolha:', sabores: ['Chocolate', 'Ninho', 'Nutella', 'Kinder Bueno'], un: 'R$ 19,99', cx: 'R$ 69,99', cxNome: 'Caixinha decorada com 4 sabores' };
 
 const MAT = JSON.parse(execFileSync('python3', ['-c', `import qrcode,json
 q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=0);q.add_data(${JSON.stringify(URL_WA)});q.make(fit=True)
@@ -62,14 +65,14 @@ function ma() {
         <div style="font-family:Jost;font-weight:400;font-size:20px;letter-spacing:.55em;margin-right:-.55em;color:${CR}">GRAN DOOCES</div>
         <div style="font-family:Jost;font-weight:100;font-size:172px;line-height:1;letter-spacing:-.01em;color:${OU};margin-top:34px">NATAL 2026</div>
         <div style="position:relative;width:820px;height:1px;margin:26px auto 0;background:${OU}"><div style="position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:transparent">${brilho(22, OU)}</div></div>
-        <div style="font-family:Jost;font-weight:400;font-size:19px;letter-spacing:.55em;margin-right:-.55em;color:${CR};margin-top:26px">CARDÁPIO DE PANETONES</div></div>${rodape}`),
+        <div style="font-family:Jost;font-weight:400;font-size:19px;letter-spacing:.55em;margin-right:-.55em;color:${CR};margin-top:26px">PANETONES E SOBREMESAS</div></div>${rodape}`),
     // carta (papel + foto)
     sec(`<div style="position:absolute;left:0;top:0;bottom:0;width:600px;background:#EEE5D6"><div style="position:absolute;inset:0;background:${PAPEL}"></div></div>
       ${fotoPag('pistache-close', '25% center').replace('inset:0', 'left:600px;right:0;top:0;bottom:0')}
       <div style="position:absolute;left:90px;width:420px;top:300px">${brilhos([[0, 0, 34], [34, 30, 20], [-6, 44, 14]])}
         <div style="font-family:Jost;font-weight:400;font-size:27px;line-height:1.35;letter-spacing:.04em;color:${TX};margin-top:110px">NATAL É PARA DIVIDIR À MESA E PARA PRESENTEAR QUEM A GENTE AMA.</div>
         <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:30px 0 0">Neste cardápio estão os nossos panetones de Natal: massa macia, recheio generoso e coberturas pensadas para cada sabor. Todos chegam na embalagem de alto padrão, prontos para presentear.</p>
-        <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:22px 0 0">Em breve, tortas e outras delícias de Natal.</p>
+        <p style="font-family:Jost;font-weight:300;font-size:21px;line-height:1.6;color:${TX};text-align:justify;margin:22px 0 0">E, para a sobremesa, a Torta Gelada de Chocolate Marlene e os nossos brownies com cobertura.</p>
         <p style="font-family:Jost;font-weight:300;font-size:21px;color:${TX};margin:30px 0 0">Com carinho,</p>
         <div style="font-family:'Pinyon Script';font-size:64px;color:${TX};margin-top:6px">Gran Dooces</div>
         <div style="margin-top:120px;margin-left:40px">${brilho(26, '#B89660')}</div></div>`),
@@ -100,16 +103,34 @@ function ma() {
         <div style="position:absolute;left:0;top:34px;bottom:4px;width:1px;background:linear-gradient(${OU},${OU}00)"></div><div style="padding-left:24px">
         <div style="font-family:Jost;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:.04em;color:${CR}">BRINDE<br>DE NATAL</div>
         <div style="font-family:Jost;font-style:italic;font-weight:300;font-size:22px;line-height:1.38;color:${CR};margin-top:14px">Na compra de um panetone de 650 g, você ganha um Mini Jesus.</div></div></div>${rodape}`),
+    // sobremesas: torta Marlene + brownies (papel, sem foto)
+    papel(`<div style="position:absolute;right:40px;top:46px;writing-mode:vertical-rl;font-family:Jost;font-weight:200;font-size:26px;letter-spacing:.16em;color:#B89660">NATAL 2026</div>
+      <div style="position:absolute;left:56px;top:50px;font-family:Jost;font-weight:400;font-size:15px;letter-spacing:.42em;color:${TX}">GRAN DOOCES</div>
+      <div style="position:absolute;left:120px;right:130px;top:150px;font-family:Jost;color:${TX}">
+        <div style="font-weight:100;font-size:150px;line-height:.9;letter-spacing:-.01em;color:#8A6A3A">SOBREMESAS</div>
+        <div style="position:relative;height:1px;background:#B89660;margin-top:34px"><div style="position:absolute;left:0;top:-11px">${brilho(22, '#B89660')}</div></div>
+        <div style="margin-top:70px;display:flex;justify-content:space-between;align-items:flex-start;gap:30px">
+          <div style="font-weight:300;font-size:44px;line-height:1.08;letter-spacing:.03em;text-transform:uppercase">Torta Gelada<br>de Chocolate<br><span style="font-weight:500">Marlene</span></div>
+          <div style="text-align:right;flex:none"><div style="font-weight:500;font-size:44px">${TORTA.preco}</div><div style="font-weight:300;font-size:20px;opacity:.75;margin-top:4px">${TORTA.peso}</div></div></div>
+        <div style="display:inline-block;margin-top:24px;padding:9px 20px;border:1px solid #B89660;border-radius:999px;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:#8A6A3A">${TORTA.tag}</div>
+        <div style="font-style:italic;font-weight:300;font-size:27px;line-height:1.45;margin-top:22px;max-width:760px">${TORTA.desc}</div>
+        <div style="height:1px;background:#B8966088;margin-top:70px"></div>
+        <div style="margin-top:60px;font-weight:300;font-size:44px;line-height:1.08;letter-spacing:.03em;text-transform:uppercase">Brownie<br><span style="font-weight:500">com cobertura</span></div>
+        <div style="font-style:italic;font-weight:300;font-size:27px;line-height:1.45;margin-top:18px">${BROWNIE.desc}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">${BROWNIE.sabores.map(x => `<span style="padding:10px 22px;border:1px solid #B89660;border-radius:999px;font-size:21px;letter-spacing:.12em;text-transform:uppercase">${x}</span>`).join('')}</div>
+        <div style="margin-top:44px;border-top:1px solid #B8966088">
+          ${[['Brownie · unidade', BROWNIE.un], [BROWNIE.cxNome, BROWNIE.cx]].map(([n, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088"><div style="font-weight:400;font-size:25px">${n}</div><div style="flex:1"></div><div style="font-weight:500;font-size:28px">${v}</div></div>`).join('')}</div>
+        <div style="display:flex;justify-content:center;margin-top:60px">${brilho(26, '#B89660')}</div></div>`),
     // informações e pedidos: resumo de preços + condições + QR
     papel(`<div style="position:absolute;right:40px;top:46px;writing-mode:vertical-rl;font-family:Jost;font-weight:200;font-size:26px;letter-spacing:.16em;color:#B89660">NATAL 2026</div>
       <div style="position:absolute;left:150px;right:150px;top:120px;font-family:Jost;color:${TX}">
         <div style="display:flex;justify-content:center">${brilho(30, '#B89660')}</div>
         <div style="font-weight:400;font-size:34px;letter-spacing:.08em;text-align:center;margin-top:22px">INFORMAÇÕES E PEDIDOS</div>
         <div style="margin-top:56px;border-top:1px solid #B8966088">
-          ${[['Chocotone · Chocolate Nobre', '650 g', 'R$ 119,99'], ['Chocotone · Ninho, Kinder ou Ninho c/ Nutella', '650 g', 'R$ 129,99'], ['Panetone Dubai', '650 g', 'R$ 129,99'], ['Panetone de Pistache', '650 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini · recheio de pistache', '200 g', 'R$ 34,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 44,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:20px 0;border-bottom:1px solid #B8966088">
+          ${[['Chocotone · Chocolate Nobre', '650 g', 'R$ 119,99'], ['Chocotone · Ninho, Kinder ou Ninho c/ Nutella', '650 g', 'R$ 129,99'], ['Panetone Dubai', '650 g', 'R$ 129,99'], ['Panetone de Pistache', '650 g', 'R$ 139,99'], ['Mini Panetone', '200 g', 'R$ 29,99'], ['Mini · recheio de pistache', '200 g', 'R$ 34,99'], ['Mini Panetone de Pistache', '200 g', 'R$ 44,99'], ['Torta Gelada Marlene', '1,8 kg', 'R$ 209,00'], ['Brownie com cobertura', 'unidade', 'R$ 19,99'], ['Caixinha com 4 brownies', '4 sabores', 'R$ 69,99']].map(([n, g, v]) => `<div style="display:flex;align-items:baseline;padding:14px 0;border-bottom:1px solid #B8966088">
             <div style="font-weight:400;font-size:25px">${n}</div><div style="font-weight:300;font-size:19px;opacity:.7;margin-left:14px">${g}</div><div style="flex:1"></div><div style="font-weight:500;font-size:26px">${v}</div></div>`).join('')}
         </div>
-        ${[['Embalagem de alto padrão', 'inclusa em todos os valores.'], ['10% de desconto', 'a partir de 10 unidades.'], ['Brinde', 'um Mini Jesus na compra de um panetone de 650 g.'], ['Em breve', 'tortas e outras delícias de Natal.']].map(([t, d]) => `<div style="position:relative;margin-top:26px;padding-left:40px;font-size:22px;line-height:1.4"><div style="position:absolute;left:0;top:3px">${brilho(20, '#B89660')}</div><b style="font-weight:500">${t}</b> <span style="font-weight:300">${d}</span></div>`).join('')}
+        ${[['Embalagem de alto padrão', 'inclusa em todos os valores.'], ['10% de desconto', 'a partir de 10 unidades.'], ['Brinde', 'um Mini Jesus na compra de um panetone de 650 g.'], ['Torta Marlene', 'não leva trigo.']].map(([t, d]) => `<div style="position:relative;margin-top:18px;padding-left:40px;font-size:22px;line-height:1.4"><div style="position:absolute;left:0;top:3px">${brilho(20, '#B89660')}</div><b style="font-weight:500">${t}</b> <span style="font-weight:300">${d}</span></div>`).join('')}
         <div style="display:flex;gap:44px;align-items:center;margin-top:60px">
           <a href="${URL_WA}" style="display:block;padding:16px;border:1px solid #B89660;background:#F8F2E8">${qr(240, TX)}</a>
           <div style="font-weight:300;font-size:22px;line-height:1.7">Encomendas pelo WhatsApp<br><a href="${URL_WA}" style="font-weight:500;font-size:34px;color:${TX};text-decoration:none">${WHATS}</a><br>Instagram ${INSTA}<br><span style="font-size:18px;opacity:.75">Aponte a câmera para o código.</span></div></div>
@@ -145,12 +166,28 @@ function vm() {
       <div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div style="font-family:'Pinyon Script';font-size:92px;line-height:1;color:${CR}">Gran Dooces</div>
         <div style="width:240px;height:1px;background:${OU};margin:22px auto 0"></div>
         <div style="${caps(34, CR, .22)};margin-top:44px">Cardápio de</div><div style="${caps(118, CR, .06)};line-height:1;margin-top:6px">Natal</div>
-        <div style="${caps(18, '#E6D3AE', .4)};margin-top:22px">Panetones · 2026</div></div>
+        <div style="${caps(18, '#E6D3AE', .4)};margin-top:22px">Panetones e sobremesas · 2026</div></div>
       <div style="position:absolute;left:0;right:0;bottom:90px;text-align:center;${caps(16, CR, .4)}">Encomendas: ${WHATS} · ${INSTA}</div>`),
     produto(PROD.choco, 'chocotone', 'center 72%'),
     produto(PROD.dubai, 'dubai', 'center 66%'),
     produto(PROD.pist, 'pistache', 'center 78%'),
     produto(PROD.mini, 'mini', '30% 82%'),
+    sec(`<div style="position:absolute;inset:0;background:#EFE5D3"></div><div style="position:absolute;inset:0;background:${PAPEL}"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(255,250,238,.6),rgba(140,110,70,.14))"></div>
+      <div style="position:absolute;left:0;right:0;top:100px;text-align:center"><div style="font-family:'Pinyon Script';font-size:76px;line-height:1;color:${VE}">Gran Dooces</div>
+        <div style="width:220px;height:1px;background:${OU};margin:18px auto 0"></div><div style="${caps(20, OU, .4)};margin-top:22px">Sobremesas de Natal</div></div>
+      <div style="position:absolute;left:84px;right:84px;top:360px">
+        <div style="font-family:'Libre Caslon Text';font-weight:700;font-size:70px;line-height:1.05;color:${VE}">Torta Gelada de Chocolate Marlene</div>
+        <div style="${caps(22, OU, .32)};margin-top:22px">${TORTA.peso} · ${TORTA.tag}</div>
+        <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:32px;line-height:1.45;color:${TX};margin-top:22px">${TORTA.desc}</div>
+        <div style="${caps(48, VE, .1, 700)};margin-top:28px">${TORTA.preco}</div>
+        <svg style="display:block;margin:70px 0 0" width="912" height="60"><path d="M0 30 C 200 0, 420 10, 560 34 S 820 60, 912 14" fill="none" stroke="${OU}" stroke-width="1.6"/></svg>
+        <div style="font-family:'Libre Caslon Text';font-weight:700;font-size:70px;line-height:1.05;color:${VE};margin-top:50px">Brownie com cobertura</div>
+        <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:32px;line-height:1.45;color:${TX};margin-top:20px">${BROWNIE.desc}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:18px;${caps(22, TX, .14)}">${BROWNIE.sabores.map(x => `<div>· ${x}</div>`).join('')}</div>
+        <div style="margin-top:34px;border-top:1px solid ${OU}">${[['Unidade', BROWNIE.un], [BROWNIE.cxNome, BROWNIE.cx]].map(([n, v]) => `<div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid ${OU}"><div style="${caps(22, TX, .14)}">${n}</div><div style="${caps(34, VE, .08, 700)};white-space:nowrap">${v}</div></div>`).join('')}</div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:150px;clip-path:path('M0 60 C 300 10, 700 100, 1080 30 L1080 200 L0 200 Z');background:${VE}">
+        <div style="position:absolute;left:0;right:0;bottom:40px;text-align:center;${caps(14, '#D9C79E', .4)}">Gran Dooces · Natal 2026</div></div>`),
     sec(`${foto('mini-caixa', 'center 62%')}${logo(CR, 'PRONTO PARA PRESENTEAR')}${painel(1210, `<div style="position:absolute;left:84px;right:84px;top:150px">
       <div style="font-family:'Libre Caslon Text';font-weight:700;font-size:64px;line-height:1.05;color:${VE}">Embalagem de alto padrão</div>
       <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:30px;line-height:1.45;color:${TX};margin-top:20px">Todos os valores já incluem a embalagem.</div>
@@ -172,7 +209,7 @@ function vm() {
         <svg width="64" height="64" viewBox="0 0 24 24"><path fill="${VE}" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
         <div style="text-align:left"><div style="font-family:'Libre Caslon Text';font-size:30px;color:${VE}">Encomendas por WhatsApp</div><div style="font-family:'Libre Caslon Text';font-weight:700;font-size:40px;color:${VE};margin-top:4px">${WHATS}</div></div></a>
       <div style="position:absolute;left:130px;right:130px;top:1370px;${caps(21, TX, .1)};line-height:2">
-        <div>· ${EMB} em todos</div><div>· 10% de desconto a partir de 10 unidades</div><div>· Em breve: tortas e outras delícias de Natal</div><div>· Instagram ${INSTA}</div></div>
+        <div>· ${EMB} em todos</div><div>· 10% de desconto a partir de 10 unidades</div><div>· Torta Marlene e brownies: veja a página de sobremesas</div><div>· Instagram ${INSTA}</div></div>
       <div style="position:absolute;left:0;right:0;bottom:0;height:150px;clip-path:path('M0 60 C 300 10, 700 100, 1080 30 L1080 200 L0 200 Z');background:${VE}">
         <div style="position:absolute;left:0;right:0;bottom:40px;text-align:center;${caps(14, '#D9C79E', .4)}">Gran Dooces · Natal 2026</div></div>`),
   ] };
