@@ -1,0 +1,266 @@
+{
+  "id": "processo-civil",
+  "nome": "Processo Civil",
+  "arquivo": "Revisao-Gabaritada-Processo-Civil",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Processo", "Civil"],
+    "ts": 120,
+    "sub": "Da petição inicial aos recursos: **o que mais cai na 1ª fase**, com linha do tempo, tabela dos recursos, dicas numeradas e questões comentadas.",
+    "chips": ["9 capítulos", "Linha do tempo", "Tabela dos recursos", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções e atualização legislativa. Os artigos citados são do Código de Processo Civil (CPC), salvo indicação. Prazos processuais contam-se em dias úteis (art. 219). As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Linha do tempo e petição inicial", "sub": "O caminho do processo de conhecimento e o que o juiz faz ao receber a **petição inicial**."},
+    {"tipo": "linha", "titulo": "O caminho do procedimento comum", "fases": [
+      {"nome": "Postulação", "passos": ["Petição inicial (art. 319)", "Emenda, indeferimento ou improcedência liminar", "Citação", "Audiência de conciliação ou mediação (art. 334)", "Contestação (15 dias)", "Réplica (15 dias)"]},
+      {"nome": "Saneamento e instrução", "passos": ["Saneamento e organização (art. 357)", "Provas", "Audiência de instrução e julgamento"]},
+      {"nome": "Decisão e recursos", "passos": ["Sentença", "Embargos de declaração", "Apelação e contrarrazões", "Acórdão", "Recurso especial ou extraordinário"]},
+      {"nome": "Satisfação", "passos": ["Trânsito em julgado", "Cumprimento de sentença"]}
+    ]},
+    {"tipo": "tabela", "titulo": "O que o juiz pode fazer com a inicial", "cab": ["Situação", "Providência"], "larguras": ["1.3fr", "2fr"], "linhas": [
+      ["Falta requisito ou documento indispensável", "Manda **emendar em 15 dias**, indicando com precisão o que corrigir (art. 321)"],
+      ["Vício grave ou emenda não feita", "**Indeferimento** da inicial: extinção sem resolução do mérito (art. 330). Cabe **apelação**, com retratação em **5 dias** (art. 331)"],
+      ["Pedido contrário a súmula, repetitivo ou IRDR, ou prescrição e decadência", "**Improcedência liminar** do pedido, sem citar o réu (art. 332). Apelação, com retratação em 5 dias"],
+      ["Inicial em ordem", "Designa a **audiência de conciliação ou mediação** e manda citar o réu (art. 334)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O não comparecimento **injustificado** do autor ou do réu à audiência de conciliação é **ato atentatório à dignidade da justiça**, punido com multa de **até 2%** da vantagem econômica pretendida ou do valor da causa, revertida à União ou ao Estado (art. 334, § 8º).",
+      "Pode haver mais de uma sessão de conciliação ou mediação, desde que não exceda **2 meses** da primeira (art. 334, § 2º).",
+      "Na **cumulação** de pedidos, o valor da causa é a **soma** de todos. Nos pedidos **alternativos**, é o de **maior valor** (art. 292, VI e VII)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Emenda da inicial: **15 dias**.",
+      "Indeferimento e improcedência liminar: **apelação**, com retratação em **5 dias**.",
+      "Faltou à conciliação sem justificar: multa de até **2%**.",
+      "Cumulação: **soma**; alternativos: o **maior**."
+    ]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Atos, prazos e comunicação", "sub": "Citação, intimação, contagem de prazos, preclusão e as prerrogativas da **Fazenda Pública**."},
+    {"tipo": "tabela", "titulo": "Quando começa o prazo (art. 231)", "cab": ["Forma de citação ou intimação", "Início do prazo"], "larguras": ["1.4fr", "2fr"], "linhas": [
+      ["Por meio eletrônico (forma preferencial desde a Lei 14.195/21)", "**5º dia útil** seguinte à confirmação do recebimento"],
+      ["Pelo correio", "Data da **juntada aos autos do aviso de recebimento**"],
+      ["Por oficial de justiça", "Data da **juntada do mandado** cumprido"],
+      ["Por edital", "Dia útil seguinte ao fim da **dilação** fixada pelo juiz"],
+      ["Em cartório (escrivão ou chefe de secretaria)", "Data da ocorrência da citação ou intimação"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "**Não cabe citação pelo correio** quando o citando for **incapaz**, nas ações de estado, quando for pessoa de direito público, quando residir em local não atendido pelo correio ou quando o autor justificadamente pedir outra forma (art. 247).",
+      "A intimação da **União, Estados, DF, Municípios** e de suas autarquias e fundações de direito público é feita perante o órgão de **Advocacia Pública** responsável pela sua representação judicial (art. 269, § 3º).",
+      "A **Fazenda Pública** tem **prazo em dobro** para todas as suas manifestações, contado da **intimação pessoal** (art. 183). O mesmo vale para o MP e a Defensoria.",
+      "Os atos **meramente ordinatórios**, como a juntada e a vista obrigatória, **independem de despacho**: o servidor pratica de ofício e o juiz revê quando necessário (art. 203, § 4º).",
+      "A parte deve alegar a **nulidade** na **primeira oportunidade** em que falar nos autos, sob pena de preclusão, salvo nulidade que o juiz deva conhecer de ofício ou justo impedimento (art. 278).",
+      "A **gratuidade da justiça** abrange o **exame de DNA** e outros exames essenciais (art. 98, § 1º, V)."
+    ]},
+    {"tipo": "tabela", "titulo": "Espécies de preclusão", "cab": ["Espécie", "Quando ocorre"], "larguras": ["1fr", "2.2fr"], "linhas": [
+      ["Temporal", "O ato não foi praticado **no prazo**"],
+      ["Consumativa", "O ato **já foi praticado** e não pode ser repetido"],
+      ["Lógica", "O ato pretendido é **incompatível** com outro já praticado (ex.: aceitou a sentença e depois recorre)"]
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Citação eletrônica: prazo do **5º dia útil** após a confirmação.",
+      "Correio e oficial: da **juntada** do AR ou do mandado.",
+      "Incapaz **não** é citado pelo correio.",
+      "Fazenda, MP e Defensoria: **prazo em dobro**.",
+      "Preclusão: **temporal, consumativa e lógica**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Em ação de cobrança contra o Município Alfa, o juiz determinou a intimação da Procuradoria para contestar. Sobre o prazo de contestação do Município, assinale a afirmativa correta."], "opcoes": [
+      "15 dias úteis, contados da publicação no diário oficial.",
+      "30 dias úteis, contados da intimação pessoal.",
+      "15 dias corridos, contados da juntada do mandado.",
+      "60 dias, pois a Fazenda tem prazo em quádruplo para contestar."
+    ], "gabarito": "B", "comentario": "A Fazenda Pública tem **prazo em dobro** para todas as manifestações (art. 183): 15 x 2 = **30 dias úteis**, contados da **intimação pessoal**. O prazo em quádruplo para contestar existia no CPC de 1973."},
+
+    {"tipo": "secao", "n": 3, "titulo": "Defesa do réu e revelia", "sub": "Contestação, reconvenção e os efeitos (e as **exceções**) da revelia."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Contestação", "texto": "Resposta do réu em **15 dias**. Antes do mérito, alega as **preliminares** do art. 337 (incompetência, inépcia, litispendência, coisa julgada, ilegitimidade, entre outras). Vale o **princípio da eventualidade**: toda a defesa vai de uma vez.", "ref": "arts. 335 a 342"},
+      {"titulo": "Reconvenção", "texto": "Ação do réu contra o autor **na própria contestação**. É **autônoma**: a desistência da ação principal não impede o prosseguimento da reconvenção.", "ref": "art. 343"}
+    ]},
+    {"tipo": "comparar", "titulo": "Revelia: efeito e exceções", "lados": [
+      {"nome": "Efeito principal", "sub": "art. 344", "itens": ["Réu não contesta: presumem-se **verdadeiras** as alegações de fato do autor", "Os prazos contra o revel **sem advogado** correm da **publicação** do ato decisório no órgão oficial (art. 346)", "O revel pode intervir **em qualquer fase**, recebendo o processo no estado em que se encontra"]},
+      {"nome": "Não há presunção quando", "sub": "art. 345", "itens": ["Havendo **litisconsórcio passivo**, algum réu **contestar**", "O litígio versar sobre **direitos indisponíveis**", "Faltar à inicial **instrumento indispensável** à prova do ato", "As alegações forem **inverossímeis** ou contraditórias com a prova dos autos"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **confissão judicial** faz prova contra o confitente, mas **não prejudica os litisconsortes** (art. 391).",
+      "A **ata notarial** atesta a existência e o modo de existir de um fato e é lavrada pelo **tabelião** (art. 384). Serve, por exemplo, para registrar conteúdo de sites e conversas."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Contestação: **15 dias**, toda a defesa de uma vez.",
+      "Reconvenção é **autônoma**.",
+      "Revelia: fatos presumidos verdadeiros, salvo as **4 exceções** do art. 345.",
+      "Confissão **não** prejudica litisconsorte."
+    ]},
+
+    {"tipo": "secao", "n": 4, "titulo": "Sujeitos do processo e intervenção de terceiros", "sub": "Juiz (impedimento x suspeição), **litisconsórcio** e as formas de terceiros entrarem no processo."},
+    {"tipo": "comparar", "titulo": "Impedimento x suspeição do juiz", "lados": [
+      {"nome": "Impedimento", "sub": "art. 144 · objetivo", "itens": ["Hipóteses **taxativas** na lei, sem depender de intenção", "Ex.: atuou como advogado, perito ou MP no processo; parente é parte ou advogado", "Pode fundamentar **ação rescisória**"]},
+      {"nome": "Suspeição", "sub": "art. 145 · subjetivo", "itens": ["**Vínculo pessoal** com as partes", "Amigo íntimo ou inimigo; credor ou devedor; aconselhou a parte", "**Interessado no julgamento** do processo em favor de qualquer das partes"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Intervenção de terceiros", "cab": ["Forma", "Para que serve", "Quem pede"], "larguras": [".9fr", "2fr", "1fr"], "linhas": [
+      ["Assistência", "Terceiro com **interesse jurídico** ajuda uma das partes. Cabe em qualquer procedimento e grau, mas o assistente recebe o processo **no estado em que está** (arts. 119 a 124)", "O próprio terceiro"],
+      ["Denunciação da lide", "Trazer quem tem **obrigação de indenizar em regresso** (alienante na evicção; quem deve indenizar por lei ou contrato) (art. 125)", "**Autor** (na inicial) ou **réu** (na contestação)"],
+      ["Chamamento ao processo", "Trazer os **demais devedores solidários** e o **afiançado**, para responderem juntos (art. 130)", "Só o **réu**, na contestação"],
+      ["Desconsideração da personalidade jurídica", "Incidente para atingir bens dos sócios (ou da empresa, na inversa) (arts. 133 a 137)", "Parte ou MP"],
+      ["Amicus curiae", "Contribuir com posição institucional, técnica ou acadêmica em causa relevante (art. 138). Não recorre, salvo **embargos de declaração** e decisão do IRDR", "De ofício ou a pedido"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O assistente precisa demonstrar **interesse jurídico** em que a sentença seja favorável a uma das partes; interesse só econômico não basta.",
+      "O assistente é considerado **litisconsorte** da parte principal (**assistência litisconsorcial**) sempre que a sentença influir na relação jurídica entre ele e o adversário do assistido (art. 124).",
+      "A denunciação da lide **não é obrigatória**: se não for feita ou for indeferida, o direito de regresso pode ser exercido em **ação autônoma** (art. 125, § 1º).",
+      "No chamamento ao processo, o réu pede a citação na contestação, e ela deve ser feita em **30 dias** (ou 2 meses, se o chamado morar em outra comarca), sob pena de ficar sem efeito (art. 131).",
+      "O **fiador** réu que quer trazer o **afiançado** usa o **chamamento ao processo** (art. 130, I).",
+      "Litisconsortes com **advogados diferentes, de escritórios distintos**, têm **prazo em dobro**, salvo em **processo eletrônico** (art. 229)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Denunciação** = direito de **regresso** (o terceiro me reembolsa). **Chamamento** = **solidariedade** (o terceiro deve junto comigo ao autor). E chamamento é **só do réu**."]},
+    {"tipo": "resumo", "itens": [
+      "Interesse no julgamento a favor de uma parte: **suspeição** (art. 145).",
+      "Regresso: **denunciação**. Devedor solidário ou afiançado: **chamamento**.",
+      "Assistente recebe o processo **no estado em que está**.",
+      "Prazo em dobro de litisconsortes: **não** vale no processo eletrônico."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Carla foi demandada para pagar dívida de que é fiadora, sem benefício de ordem. Ela quer que o devedor principal também responda no mesmo processo. A intervenção adequada é:"], "opcoes": [
+      "denunciação da lide.",
+      "chamamento ao processo.",
+      "assistência simples.",
+      "oposição."
+    ], "gabarito": "B", "comentario": "O fiador réu traz o **afiançado** pelo **chamamento ao processo** (art. 130, I). A denunciação é para quem deve **indenizar em regresso**. A oposição deixou de ser intervenção de terceiro no CPC de 2015 (virou procedimento especial)."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Competência", "sub": "Absoluta x relativa, conexão, continência e prevenção."},
+    {"tipo": "comparar", "titulo": "Incompetência absoluta x relativa", "lados": [
+      {"nome": "Absoluta", "sub": "matéria, pessoa, função", "itens": ["Regra de **ordem pública**, que as partes não podem mudar", "Pode ser alegada **a qualquer tempo** e grau e **reconhecida de ofício** (art. 64, § 1º)", "Pode fundamentar **ação rescisória**"]},
+      {"nome": "Relativa", "sub": "território e valor", "itens": ["Pode ser alterada por **eleição de foro** ou pela inércia", "Alegada em **preliminar de contestação**", "Não alegada no prazo: **prorroga-se** a competência (art. 65)"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "Há **continência** entre duas ou mais ações quando houver **identidade de partes e de causa de pedir**, mas o pedido de uma, por ser mais amplo, abrange o das demais (art. 56).",
+      "A **prevenção** entre ações conexas propostas em juízos distintos é definida pelo **registro ou distribuição da petição inicial** (art. 59).",
+      "A ação de **acidente do trabalho** é da **Justiça comum estadual**, inclusive em 2ª instância, ainda que seja parte a autarquia seguradora (Súmula 501 do STF).",
+      "É possível expedir **carta arbitral** para que órgão do Judiciário pratique ou determine o cumprimento de ato pedido por juízo arbitral, inclusive tutela provisória (art. 237, IV). A **carta de ordem** é entre graus de jurisdição diferentes (do tribunal para o juiz)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Absoluta: **de ofício, a qualquer tempo**.",
+      "Relativa: na **contestação**, senão **prorroga**.",
+      "Continência: mesmas partes e causa de pedir, pedido **mais amplo**.",
+      "Prevenção: **registro ou distribuição** da inicial."
+    ]},
+
+    {"tipo": "secao", "n": 6, "titulo": "Tutela provisória", "sub": "Urgência (antecipada ou cautelar) e evidência. Saiba os requisitos e a **estabilização**."},
+    {"tipo": "comparar", "titulo": "Tutela de urgência x tutela da evidência", "lados": [
+      {"nome": "Urgência", "sub": "arts. 300 a 310", "itens": ["**Probabilidade do direito** + **perigo de dano** ou risco ao resultado útil do processo", "Pode ser **antecipada** (satisfativa) ou **cautelar** (assegura)", "O juiz pode exigir **caução** para ressarcir danos do réu (art. 300, § 1º)", "Não se concede antecipada com **perigo de irreversibilidade**"]},
+      {"nome": "Evidência", "sub": "art. 311", "itens": ["**Dispensa** o perigo de dano", "Abuso do direito de defesa ou propósito protelatório", "Fatos provados **só por documentos** + tese em **repetitivos** ou **súmula vinculante**", "Pedido reipersecutório com contrato de depósito; prova documental sem contraprova"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "Na urgência **contemporânea à propositura**, a inicial pode se limitar ao requerimento da **tutela antecipada** e à indicação do pedido final. Concedida, o autor deve **aditar a inicial em 15 dias** ou em prazo maior fixado pelo juiz (art. 303).",
+      "A tutela antecipada antecedente **se estabiliza** se o réu **não interpuser recurso** contra a decisão que a concedeu; o processo é extinto, e qualquer parte pode rever a decisão em ação própria em até **2 anos** (art. 304).",
+      "Se o juiz entender que a **cautelar antecedente** tem natureza **antecipada**, aplica a fungibilidade e a aprecia como tal (art. 305, parágrafo único)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A tutela da evidência é concedida **independentemente de perigo de dano**, quando as alegações de fato puderem ser comprovadas **apenas documentalmente** e houver **tese firmada em casos repetitivos ou em súmula vinculante** (art. 311, II)."]},
+    {"tipo": "resumo", "itens": [
+      "Urgência: **probabilidade + perigo**. Evidência: **sem perigo**.",
+      "Antecipada antecedente: aditar em **15 dias**.",
+      "Sem recurso do réu: a tutela **se estabiliza** (revisão em 2 anos).",
+      "Cautelar e antecipada são **fungíveis**."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Pronunciamentos, sentença e extinção", "sub": "Despacho, decisão interlocutória e sentença; quando o processo termina **com ou sem** resolução do mérito."},
+    {"tipo": "tabela", "titulo": "Pronunciamentos do juiz (art. 203)", "cab": ["Pronunciamento", "O que é", "Recurso"], "larguras": ["1fr", "2fr", "1fr"], "linhas": [
+      ["Despacho", "Impulsiona o processo, sem conteúdo decisório", "**Irrecorrível**"],
+      ["Decisão interlocutória", "Tem natureza decisória, mas **não põe fim** à fase de conhecimento nem à execução", "Agravo de instrumento, nas hipóteses do art. 1.015"],
+      ["Sentença", "**Põe fim** à fase cognitiva do procedimento comum ou extingue a execução (arts. 485 e 487)", "**Apelação**"]
+    ]},
+    {"tipo": "comparar", "titulo": "Extinção do processo", "lados": [
+      {"nome": "Sem resolução do mérito", "sub": "art. 485", "itens": ["Indeferimento da inicial", "**Abandono** (exige intimação pessoal do autor para agir em **5 dias**)", "Falta de pressupostos processuais", "**Perempção, litispendência ou coisa julgada**", "Falta de legitimidade ou interesse", "**Desistência homologada**"]},
+      {"nome": "Com resolução do mérito", "sub": "art. 487", "itens": ["Acolhe ou rejeita o pedido", "Reconhece **prescrição ou decadência**", "Homologa **reconhecimento** do pedido, **transação** ou **renúncia** à pretensão"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **homologação de transação** é sentença **de mérito** (art. 487, III, b).",
+      "As condições da ação são a **legitimidade** e o **interesse de agir** (art. 17).",
+      "A **autocomposição judicial** pode envolver sujeito estranho ao processo e versar sobre relação jurídica não deduzida em juízo (art. 515, § 2º).",
+      "A **sentença arbitral** brasileira **não se sujeita a recurso nem a homologação** judicial (Lei 9.307/96, art. 18) e é **título executivo judicial** (art. 515, VII). A **estrangeira** precisa de homologação do **STJ**.",
+      "O processo se suspende por **convenção das partes**, por no máximo 6 meses (art. 313, II).",
+      "A **restauração de autos** pode ser promovida **de ofício** pelo juiz: é exceção à inércia da jurisdição (art. 712)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["Para extinguir o processo por **abandono**, o CPC exige **prévia intimação pessoal** do autor para promover os atos que lhe cabem, no prazo de **5 dias** (art. 485, § 1º)."]},
+    {"tipo": "resumo", "itens": [
+      "Despacho: **irrecorrível**. Interlocutória: **agravo**. Sentença: **apelação**.",
+      "Abandono: intimação **pessoal**, 5 dias.",
+      "Transação homologada: **mérito**.",
+      "Sentença arbitral: sem recurso e sem homologação; estrangeira, **STJ** homologa."
+    ]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Execução e cumprimento de sentença", "sub": "Título executivo, prazos para pagar e para se defender, penhora e embargos de terceiro."},
+    {"tipo": "comparar", "titulo": "Cumprimento de sentença x execução de título extrajudicial", "lados": [
+      {"nome": "Cumprimento de sentença", "sub": "título judicial", "itens": ["Intimação para pagar em **15 dias**", "Não pagando: **multa de 10%** + **honorários de 10%** (art. 523, § 1º)", "Defesa: **impugnação** em 15 dias, sem penhora prévia (art. 525)"]},
+      {"nome": "Execução extrajudicial", "sub": "cheque, nota promissória, contrato com 2 testemunhas...", "itens": ["Citação para pagar em **3 dias** (art. 829)", "Pagando em 3 dias, os honorários caem **pela metade** (art. 827, § 1º)", "Defesa: **embargos à execução** em 15 dias, sem garantia do juízo (art. 915)"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A execução funda-se sempre em título de obrigação **certa, líquida e exigível** (art. 783).",
+      "O juiz pode, **de ofício e a qualquer tempo**, intimar o executado para **indicar bens** penhoráveis (art. 772, III, e art. 774, V).",
+      "Quem alega **excesso de execução** deve indicar desde logo o **valor que entende correto**, com demonstrativo, sob pena de não ser conhecida a alegação (arts. 525, § 4º, e 917, § 3º).",
+      "A penhora pode ser substituída por **fiança bancária** ou **seguro garantia judicial**, em valor não inferior ao débito **acrescido de 30%** (art. 848, parágrafo único).",
+      "Cabem **embargos de terceiro** para quem, não sendo parte, sofre constrição ou ameaça de constrição sobre bens que possua: proprietário, inclusive fiduciário, ou possuidor (art. 674).",
+      "O débito alimentar que autoriza a **prisão civil** compreende as **3 prestações anteriores ao ajuizamento** da execução e as que vencerem no curso do processo (art. 528, § 7º).",
+      "Na **ação monitória**, admite-se a reconvenção, mas é **vedada a reconvenção à reconvenção** (art. 702, § 6º). Cabe ação rescisória da decisão que constitui o título executivo na monitória (art. 701, § 3º).",
+      "Havendo **dúvida sobre quem deve receber**, o devedor requer o depósito e a citação dos possíveis titulares, que provarão o seu direito (art. 547)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Sentença: pagar em **15 dias**, senão **10% + 10%**.",
+      "Título extrajudicial: **3 dias**; pagou, honorários pela **metade**.",
+      "Impugnação e embargos: **15 dias**.",
+      "Prisão civil: **3 últimas** prestações + as que vencerem.",
+      "Substituir penhora por fiança ou seguro: débito **+ 30%**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Intimado para cumprir sentença que o condenou a pagar R$ 100.000,00, Rafael não paga nem se manifesta em 15 dias úteis. O valor executado passa a ser:"], "opcoes": [
+      "R$ 100.000,00, pois multa só cabe na execução extrajudicial.",
+      "R$ 110.000,00, apenas com a multa de 10%.",
+      "R$ 120.000,00, com multa de 10% e honorários de 10%.",
+      "R$ 105.000,00, com honorários reduzidos à metade."
+    ], "gabarito": "C", "comentario": "Não havendo pagamento voluntário em 15 dias, o débito é acrescido de **multa de 10%** e de **honorários de 10%** (art. 523, § 1º). A redução dos honorários à metade é da execução extrajudicial, se pagar em 3 dias."},
+
+    {"tipo": "secao", "n": 9, "titulo": "Recursos", "sub": "Qual recurso cabe contra cada decisão, os **prazos** e os **requisitos de admissibilidade**."},
+    {"tipo": "tabela", "titulo": "Decisão x recurso", "cab": ["Decisão", "Recurso cabível"], "larguras": ["1.2fr", "2fr"], "linhas": [
+      ["Decisão interlocutória (hipóteses do art. 1.015)", "**Agravo de instrumento**, dirigido direto ao tribunal. O rol é de **taxatividade mitigada**: cabe também em urgência (STJ, Tema 988)"],
+      ["Sentença", "**Apelação** (art. 1.009). Interlocutória não agravável é impugnada na apelação ou nas contrarrazões"],
+      ["Decisão monocrática do relator", "**Agravo interno** (art. 1.021)"],
+      ["Acórdão de TJ ou TRF que contraria lei federal ou diverge de outro tribunal", "**Recurso especial** ao STJ (art. 105, III, da CF)"],
+      ["Acórdão que contraria a Constituição", "**Recurso extraordinário** ao STF (art. 102, III, da CF)"],
+      ["Decisão que inadmite REsp ou RE", "**Agravo em recurso especial ou extraordinário** (art. 1.042)"],
+      ["Qualquer decisão obscura, contraditória, omissa ou com erro material", "**Embargos de declaração** (art. 1.022)"]
+    ]},
+    {"tipo": "tabela", "titulo": "Prazos dos recursos (art. 1.003, § 5º)", "cab": ["Recurso", "Prazo"], "larguras": ["2.4fr", "1fr"], "linhas": [
+      ["Apelação, agravo de instrumento, agravo interno, recurso ordinário, recurso especial, recurso extraordinário, agravo em REsp ou RE, embargos de divergência", "**15 dias úteis**"],
+      ["Embargos de declaração", "**5 dias úteis**"],
+      ["Contrarrazões", "Mesmo prazo do recurso"]
+    ]},
+    {"tipo": "mnemonico", "titulo": "Requisitos de admissibilidade: [[7 filtros]]", "itens": [
+      ["1", "Cabimento", "o recurso certo para a decisão"],
+      ["2", "Legitimidade", "partes, MP e terceiro prejudicado"],
+      ["3", "Interesse", "só recorre quem sucumbiu"],
+      ["4", "Tempestividade", "dentro do prazo"],
+      ["5", "Preparo", "custas pagas, sob pena de deserção"],
+      ["6", "Sem fato impeditivo", "desistência, renúncia ou aquiescência"],
+      ["7", "Regularidade formal", "razões, pedido e forma"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Os **embargos de declaração interrompem** o prazo para os demais recursos e **não têm efeito suspensivo** (art. 1.026).",
+      "Na apelação não se pode **alterar a causa de pedir** com fatos novos; questões de fato não propostas só podem ser suscitadas se a parte provar que deixou de fazê-lo por **força maior** (art. 1.014).",
+      "Cabe apelação **só sobre os honorários** fixados na sentença; se o recurso for exclusivamente sobre o valor dos honorários do advogado, está sujeito a **preparo**, salvo se o advogado também tiver direito à gratuidade (art. 99, § 5º).",
+      "Se a sentença transitada em julgado **não fixou honorários**, cabe **ação autônoma** para defini-los e cobrá-los (art. 85, § 18).",
+      "Os honorários vão de **10% a 20%**, e os **honorários recursais** somados não podem ultrapassar esse teto na fase de conhecimento (art. 85, §§ 2º e 11).",
+      "No recurso especial por **dissídio jurisprudencial**, o recorrente prova a divergência com certidão, cópia ou citação do repositório oficial e mostra a semelhança entre os casos (art. 1.029, § 1º)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["No processo civil, **todos os recursos têm 15 dias**, menos os **embargos de declaração** (5 dias). Isso é diferente do processo penal, em que apelação e RESE têm 5 dias."]},
+    {"tipo": "resumo", "itens": [
+      "Interlocutória: **agravo de instrumento** (rol do art. 1.015, mitigado).",
+      "Sentença: **apelação**. Monocrática: **agravo interno**.",
+      "Prazo: **15 dias úteis**; embargos de declaração: **5**.",
+      "Embargos de declaração **interrompem** o prazo.",
+      "Admissibilidade: **7 filtros**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Contra decisão monocrática do relator que negou provimento à sua apelação no Tribunal de Justiça, Sandra deseja recorrer. O recurso cabível e o prazo são:"], "opcoes": [
+      "recurso especial, em 15 dias úteis.",
+      "agravo interno, em 15 dias úteis.",
+      "agravo de instrumento, em 10 dias.",
+      "embargos infringentes, em 15 dias."
+    ], "gabarito": "B", "comentario": "Contra **decisão monocrática do relator** cabe **agravo interno** para o órgão colegiado (art. 1.021), em **15 dias úteis**. Os embargos infringentes não existem mais no CPC de 2015 (foram substituídos pela técnica do art. 942)."}
+  ]
+}
