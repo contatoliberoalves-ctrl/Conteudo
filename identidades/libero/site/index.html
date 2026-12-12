@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Líbero Filho</title>
+<meta name="claude:search" content="Site pessoal de professor de Direito para OAB e concursos, com nome gigante e assinatura, cartões grandes de cursos, mentoria, produtos em abas, podcast e grupos do WhatsApp. Fundo branco com azul elétrico e blocos azul-marinho, bonecos 3D do professor como coleção. Parecido com um site de atleta ou criador: página de links completa.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Líbero Filho: professor de Direito para OAB e concursos. Método VDE, cursos, materiais, PodConst e grupos.">
+<meta name="theme-color" content="#0B4FD8">
+<meta property="og:title" content="Líbero Filho">
+<meta property="og:description" content="Professor de Direito para OAB e concursos. Método VDE, cursos, materiais e grupos.">
+<meta property="og:image" content="img/libero-bracos2.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B4FD8'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='30' font-weight='900' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* VOICE site pessoal de professor: confiante, leve, bem-humorado, falando com "você"
+   IDEA o "mundo do Líbero": nome gigante com assinatura, projetos como cartões grandes, bonecos como coleção
+   COLOUR fundo branco; azul elétrico #0B4FD8 para ação e destaque; navy #14213A para blocos escuros; gelo #EEF3FF para seções de respiro
+   TYPE Big Shoulders Display (títulos em caixa alta) + Schibsted Grotesk (texto) + assinatura manuscrita
+   LAYOUT celular primeiro; cartões em grade; uma ideia por seção */
+:root{color-scheme:light;--bl:#0B4FD8;--bl2:#2A6BFF;--nv:#14213A;--nv2:#0C1528;--sky:#8FB0FF;--ice:#EEF3FF;--li:#DCE5F7;--tx:#0E1626;--ci:#5B6578;--zap:#1FA855}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{background:#fff;color:var(--tx);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.d{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+.ass{font-family:'Mrs Saint Delafield',cursive;font-weight:400;text-transform:none;letter-spacing:0}
+.band{padding-block:clamp(64px,8vw,120px);padding-left:max(4.5vw,20px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--bl)}
+.kick::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+h2.d{font-size:clamp(52px,7.5vw,112px);font-weight:900;color:var(--nv);margin-top:14px}
+h2.d em{font-style:normal;color:var(--bl)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ci);max-width:34em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 'Schibsted Grotesk',sans-serif;padding:17px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.b-bl{background:var(--bl);color:#fff}.b-bl:hover{background:var(--bl2)}
+.b-nv{background:var(--nv);color:#fff}.b-nv:hover{background:#1F2F52}
+.b-ln{background:#fff;color:var(--nv);box-shadow:inset 0 0 0 1.5px var(--li)}.b-ln:hover{box-shadow:inset 0 0 0 1.5px var(--bl);color:var(--bl)}
+.b-wh{background:#fff;color:var(--nv)}.b-wh:hover{background:var(--ice)}
+.b-gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}.b-gh:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.b-zap{background:var(--zap);color:#fff}.b-zap:hover{background:#1A9549}
+.btn.off{background:var(--ice);color:var(--ci);box-shadow:none;pointer-events:none}
+/* topo flutuante */
+.nav{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;width:min(1240px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(220,229,247,.9);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 18px 40px -28px rgba(20,33,58,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav.esconde{transform:translate(-50%,-140%)}
+.mono{width:46px;height:46px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;text-decoration:none;font-family:'Big Shoulders Display';font-weight:900;font-size:21px;letter-spacing:.02em;flex:none;transition:transform .4s}
+.mono:hover{transform:rotate(-12deg)}
+.nav nav{display:flex;gap:4px}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ci);padding:10px 14px;border-radius:999px;transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav a.on{background:var(--ice);color:var(--bl)}
+.nav .btn{padding:13px 20px;font-size:15px}
+.menu{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--nv);color:#fff;cursor:pointer;place-items:center}
+.menu svg{width:20px;height:20px}
+.gaveta{position:fixed;inset:0;z-index:39;background:#fff;padding:110px 24px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.gaveta.on{transform:none}
+.gaveta a{font-family:'Big Shoulders Display';font-weight:900;font-size:52px;text-transform:uppercase;line-height:1.05;color:var(--nv);text-decoration:none}
+.gaveta a:hover{color:var(--bl)}
+/* hero */
+.hero{padding-top:clamp(120px,13vw,170px);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.nome{font-size:clamp(84px,17.5vw,272px);font-weight:900;color:var(--nv);line-height:.8;position:relative;z-index:1}
+.nome span{display:block}
+.nome span:last-child{color:var(--bl);margin-left:clamp(0px,9vw,140px)}
+.nome .ass{position:absolute;left:clamp(150px,34vw,520px);top:42%;font-size:clamp(70px,11vw,170px);color:var(--bl);transform:rotate(-8deg);pointer-events:none;z-index:3;text-shadow:0 0 0 #fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:end;margin-top:clamp(-60px,-4vw,-20px)}
+.hfoto{position:relative;z-index:2;border-radius:clamp(26px,3vw,40px) clamp(26px,3vw,40px) 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--ice)}
+.hfoto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hfoto:hover img{transform:scale(1.08)}
+.hl{padding-bottom:36px}
+.hl p{font-size:clamp(17px,1.4vw,19px);color:var(--ci);max-width:22em}
+.hl p b{color:var(--tx)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:14px;font-weight:600;color:var(--nv);background:var(--ice);border-radius:999px;padding:8px 13px}
+.hr{padding-bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hr .btn{width:100%}
+.prox{display:flex;align-items:center;gap:14px;background:var(--nv);color:#fff;border-radius:22px;padding:14px 16px 14px 14px;width:100%;text-decoration:none;transition:transform .25s}
+.prox:hover{transform:translateY(-3px)}
+.prox img{width:58px;height:58px;object-fit:contain;flex:none;background:rgba(255,255,255,.08);border-radius:16px;padding:4px}
+.prox small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.prox b{display:block;font-size:17px;line-height:1.2;margin-top:3px}
+.prox i{margin-left:auto;font-style:normal;font-size:22px;color:var(--sky)}
+.boneco-h{position:absolute;right:max(4.5vw,20px);top:clamp(120px,13vw,170px);width:clamp(90px,10vw,150px);z-index:3;animation:boia 4s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(20,33,58,.18))}
+@keyframes boia{50%{transform:translateY(-12px) rotate(3deg)}}
+/* faixa */
+.fita{background:var(--bl);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap;transform:rotate(-1.2deg);margin:-6px -10px 0;position:relative;z-index:4}
+.fita div{display:inline-flex;animation:corre 34s linear infinite}
+.fita span{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(26px,3vw,38px);text-transform:uppercase;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.fita span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--sky)}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
+.mosaico figure{margin:0;border-radius:28px;overflow:hidden;background:var(--ice);position:relative}
+.mosaico figure:nth-child(1){aspect-ratio:3/4}
+.mosaico figure:nth-child(2){aspect-ratio:3/4;margin-top:60px}
+.mosaico figure:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mosaico figure:hover img{transform:scale(1.06)}
+.mosaico figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--nv);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
+.fatos{list-style:none;padding:0;margin-top:28px;display:grid;gap:10px}
+.fatos li{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--li);padding-top:14px}
+.fatos li b{font-family:'Big Shoulders Display';font-weight:900;font-size:26px;color:var(--bl);line-height:1;min-width:38px}
+.fatos li span{color:var(--ci)}
+.fatos li span strong{color:var(--tx)}
+/* VDE */
+.vde{background:var(--nv);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.vde::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-300px;top:-380px;background:radial-gradient(circle,rgba(42,107,255,.55),transparent 65%);z-index:-1}
+.vde .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.vde .kick{color:var(--sky)}
+.vde h2.d{color:#fff}
+.vde h2.d em{color:var(--sky)}
+.vde .lead{color:#C6D2EC}
+.letras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.letras div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;transition:background .3s,transform .3s}
+.letras div:hover{background:rgba(255,255,255,.11);transform:translateY(-4px)}
+.letras b{font-family:'Big Shoulders Display';font-size:56px;font-weight:900;line-height:.9;color:var(--sky)}
+.letras span{display:block;font-size:15px;color:#DCE4F5;margin-top:8px}
+.vde .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.vcard{position:relative;border-radius:34px;background:linear-gradient(160deg,var(--bl2),var(--bl) 50%,#0838A0);padding:28px 28px 0;overflow:hidden;min-height:480px;display:flex;flex-direction:column}
+.vcard small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#D6E2FF}
+.vcard h3{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(44px,4vw,60px);line-height:.9;text-transform:uppercase;margin-top:10px}
+.vcard p{color:#E2EAFF;margin-top:10px;max-width:18em}
+.vcard img{margin:auto auto 0;width:min(72%,300px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vcard:hover img{transform:translateY(-10px) rotate(-3deg)}
+/* cursos */
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.cab .lead{margin-top:0;max-width:26em}
+.cursos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.curso{position:relative;border-radius:30px;background:var(--ice);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-height:440px;padding:24px 24px 0;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;transform-style:preserve-3d}
+.curso:hover{box-shadow:0 34px 60px -40px rgba(11,79,216,.6)}
+.curso .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.curso .num{font-family:'Big Shoulders Display';font-weight:900;font-size:22px;color:var(--bl);background:#fff;border-radius:999px;padding:6px 12px;line-height:1}
+.curso .seta{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--nv);transition:background .3s,color .3s,transform .4s}
+.curso:hover .seta{background:var(--bl);color:#fff;transform:rotate(-45deg)}
+.curso .seta svg{width:20px;height:20px}
+.curso h3{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(38px,3.2vw,48px);line-height:.9;text-transform:uppercase;color:var(--nv);margin-top:18px}
+.curso p{color:var(--ci);margin-top:10px;font-size:16px}
+.curso .ig{font-size:14px;font-weight:700;color:var(--bl);margin-top:8px}
+.curso img{margin:auto auto 0;height:270px;width:auto;max-width:80%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 20px rgba(20,33,58,.18))}
+.curso:hover img{transform:translateY(-12px) scale(1.04)}
+.curso.escuro{background:var(--nv)}
+.curso.escuro h3{color:#fff}.curso.escuro p{color:#C6D2EC}.curso.escuro .ig{color:var(--sky)}
+.curso.azul{background:var(--bl)}
+.curso.azul h3{color:#fff}.curso.azul p{color:#DCE6FF}.curso.azul .ig{color:#fff}.curso.azul .num{color:var(--bl)}
+.curso .breve{position:absolute;right:24px;bottom:22px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fff;color:var(--ci);padding:6px 10px;border-radius:999px}
+/* coleção de bonecos */
+.colecao{background:var(--ice);overflow:hidden}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(4.5vw,20px) 24px;margin:40px calc(-1 * max(4.5vw,20px)) 0;scrollbar-width:none;cursor:grab}
+.trilho::-webkit-scrollbar{display:none}
+.trilho.arrasta{cursor:grabbing;scroll-snap-type:none}
+.bon{flex:none;width:clamp(200px,20vw,250px);scroll-snap-align:start;background:#fff;border-radius:28px;padding:20px 18px 18px;text-align:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bon:hover{transform:translateY(-8px)}
+.bon img{height:220px;width:auto;margin:0 auto;object-fit:contain;pointer-events:none;user-select:none;transition:transform .5s}
+.bon:hover img{transform:scale(1.06) rotate(-3deg)}
+.bon b{display:block;font-family:'Big Shoulders Display';font-weight:900;font-size:26px;text-transform:uppercase;color:var(--nv);margin-top:12px;line-height:1}
+.bon span{display:block;font-size:14px;color:var(--ci);margin-top:4px}
+.setas{display:flex;gap:10px}
+.setas button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--nv);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.setas button:hover{background:var(--bl);color:#fff}
+.setas svg{width:20px;height:20px}
+/* produtos */
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-top:34px;background:var(--ice);padding:6px;border-radius:999px;width:max-content;max-width:100%}
+.abas button{font:600 15px 'Schibsted Grotesk',sans-serif;border:0;background:transparent;color:var(--ci);padding:11px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.abas button[aria-selected=true]{background:var(--nv);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.prod{border:1px solid var(--li);border-radius:26px;padding:20px;display:flex;flex-direction:column;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;animation:surge .5s cubic-bezier(.2,.7,.2,1) both}
+.prod:hover{transform:translateY(-5px);box-shadow:0 28px 50px -36px rgba(11,79,216,.55);border-color:#C5D4F3}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}}
+.prod .ic{height:150px;border-radius:18px;background:var(--ice);display:grid;place-items:center;overflow:hidden}
+.prod .ic img{height:136px;width:auto;object-fit:contain;transition:transform .5s}
+.prod:hover .ic img{transform:scale(1.07)}
+.prod .cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bl);margin-top:16px}
+.prod h3{font-size:20px;line-height:1.2;margin-top:6px;color:var(--nv)}
+.prod p{font-size:15px;color:var(--ci);margin-top:6px}
+.prod .btn{margin-top:auto;width:100%;padding:14px 18px;font-size:15px}
+.prod .sp{flex:1;min-height:16px}
+/* PodConst */
+.pod .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.podcard{border-radius:34px;background:var(--ice);aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center}
+.podcard img{width:62%;filter:drop-shadow(0 26px 30px rgba(20,33,58,.22));transition:transform .6s}
+.podcard:hover img{transform:scale(1.05)}
+.onda{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:5px;height:60px;align-items:center}
+.onda i{width:6px;border-radius:3px;background:var(--bl);animation:onda 1.1s ease-in-out infinite}
+@keyframes onda{50%{transform:scaleY(.35)}}
+.pod .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* grupos */
+.grupos{background:var(--nv);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.grupos::after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;left:-260px;bottom:-360px;background:radial-gradient(circle,rgba(42,107,255,.45),transparent 65%);z-index:-1}
+.grupos .kick{color:var(--sky)}
+.grupos h2.d{color:#fff}
+.grupos h2.d em{color:var(--sky)}
+.grupos .lead{color:#C6D2EC}
+.glista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.grupo{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:18px 18px 18px 20px;text-decoration:none;transition:background .3s,transform .3s}
+.grupo:hover{background:rgba(255,255,255,.11);transform:translateY(-3px)}
+.grupo .gi{flex:none;width:56px;height:56px;border-radius:18px;background:var(--bl);display:grid;place-items:center}
+.grupo .gi svg{width:28px;height:28px;color:#fff}
+.grupo b{display:block;font-size:19px;line-height:1.2}
+.grupo span{display:block;color:#C6D2EC;font-size:15px;margin-top:3px}
+.grupo .ent{margin-left:auto;flex:none;background:#fff;color:var(--nv);font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px}
+.grupo.off .ent{background:rgba(255,255,255,.1);color:#C6D2EC}
+.ghelp{display:flex;align-items:center;gap:18px;margin-top:26px}
+.ghelp img{width:90px;flex:none}
+.ghelp p{color:#C6D2EC;max-width:36em}
+/* perfis */
+.perfis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.perfil{display:flex;align-items:center;gap:12px;border:1px solid var(--li);border-radius:20px;padding:14px 16px;text-decoration:none;transition:border-color .25s,transform .25s,background .25s}
+.perfil:hover{border-color:var(--bl);transform:translateY(-3px);background:var(--ice)}
+.perfil svg{flex:none;width:26px;height:26px;color:var(--bl)}
+.perfil b{display:block;font-size:15px;line-height:1.2;word-break:break-word}
+.perfil span{display:block;font-size:13px;color:var(--ci)}
+/* rodapé */
+footer{background:var(--bl);color:#fff;overflow:hidden;position:relative;padding-bottom:0}
+footer .topo{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+footer h3{font-family:'Big Shoulders Display';font-weight:900;font-size:clamp(40px,5vw,72px);line-height:.9;text-transform:uppercase;max-width:9em}
+footer nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 40px}
+footer nav a{text-decoration:none;color:#E2EAFF;font-weight:600}
+footer nav a:hover{color:#fff}
+.gigante{font-family:'Big Shoulders Display';font-weight:900;text-transform:uppercase;font-size:clamp(90px,23vw,370px);line-height:.78;letter-spacing:-.01em;margin-top:clamp(40px,6vw,80px);white-space:nowrap;color:#fff;position:relative;user-select:none}
+.gigante .ass{position:absolute;right:4%;top:-10%;font-size:.42em;color:var(--nv);transform:rotate(-8deg);text-transform:none}
+.gigante img{position:absolute;right:24%;bottom:0;height:78%;width:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.25))}
+.base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#D6E2FF;border-top:1px solid rgba(255,255,255,.25);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px));margin-top:-2px;position:relative;background:var(--bl)}
+.rev{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.on{opacity:1;transform:none}
+.entra>*{animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}
+.entra>*:nth-child(2){animation-delay:.1s}.entra>*:nth-child(3){animation-delay:.2s}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}}
+.nome .ass{animation:escreve 1.6s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes escreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:1080px){.cursos{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.perfis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.nav nav{display:none}.menu{display:grid}.nav .btn{display:none}
+.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hfoto{grid-column:1/-1;grid-row:1;max-width:520px;width:100%;margin:0 auto;aspect-ratio:4/4.4}.hl,.hr{padding-bottom:0}.hgrid{padding-bottom:40px}
+.sobre .wrap,.vde .wrap,.pod .wrap{grid-template-columns:minmax(0,1fr)}
+.glista{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+.hgrid{grid-template-columns:minmax(0,1fr);margin-top:18px}
+.nome span:last-child{margin-left:0}
+.nome .ass{left:auto;right:0;top:auto;bottom:-24px}
+.boneco-h{display:none}
+.cursos,.prods,.perfis{grid-template-columns:minmax(0,1fr)}
+.curso{min-height:400px}
+.letras b{font-size:52px}
+.abas{width:100%}.abas button{flex:1;padding:11px 10px}
+.vcard{min-height:420px}
+.gigante img{right:6%}
+.nome{font-size:31vw}.nome .ass{font-size:22vw;bottom:-14px}
+.grupo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 16px}.grupo .ent{grid-column:2;justify-self:start;margin-left:0}
+.gigante{font-size:33vw}.gigante .ass{top:-30%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="mono" href="#topo" aria-label="Início">LF</a>
+  <nav id="links"><a href="#sobre">Sobre</a><a href="#vde">Método VDE</a><a href="#cursos">Cursos</a><a href="#produtos">Produtos</a><a href="#podconst">PodConst</a><a href="#grupos">Grupos</a></nav>
+  <a class="btn b-bl" href="#grupos">Entrar nos grupos</a>
+  <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
+<div class="gaveta" id="gaveta"><a href="#sobre">Sobre</a><a href="#vde">Método VDE</a><a href="#cursos">Cursos</a><a href="#produtos">Produtos</a><a href="#podconst">PodConst</a><a href="#grupos">Grupos</a><a href="#perfis">Perfis</a></div>
+
+<section class="hero band" id="topo"><div class="wrap">
+  <h1 class="nome d entra"><span>Líbero</span><span>Filho</span><i class="ass" aria-hidden="true">Líbero</i></h1>
+  <img class="boneco-h" src="img/b-38_bem_vindo.webp" alt="">
+  <div class="hgrid">
+    <div class="hl entra">
+      <p><b>Professor de Direito para OAB e concursos.</b> Aqui ficam os meus cursos, a mentoria, os materiais e os grupos, tudo num lugar só.</p>
+      <div class="tags"><span>Constitucional</span><span>Ética na OAB</span><span>2ª fase</span><span>Concursos</span></div>
+    </div>
+    <div class="hfoto"><img src="img/libero-bracos2.webp" alt="Líbero Filho de terno azul, sorrindo"></div>
+    <div class="hr entra">
+      <a class="prox" href="#vde"><img src="img/b-29_aprovado.webp" alt=""><div><small>Mentoria</small><b>Método VDE · 2ª fase da OAB</b></div><i>→</i></a>
+      <a class="btn b-bl" href="#cursos">Ver os cursos</a>
+      <a class="btn b-ln" href="#grupos">Grupos gratuitos</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="fita" aria-hidden="true"><div id="fita"></div></div>
+
+<section class="sobre band" id="sobre"><div class="wrap">
+  <div class="mosaico rev">
+    <figure><img src="img/libero-mesa.webp" alt="Líbero na mesa com o notebook" loading="lazy"><figcaption>Dia de aula</figcaption></figure>
+    <figure><img src="img/libero-panela.webp" alt="Líbero de avental, com uma panela na cabeça" loading="lazy"><figcaption>Fora das aulas</figcaption></figure>
+    <figure><img src="img/libero-tv-aula.webp" alt="Líbero dando aula na TV" loading="lazy" style="object-position:50% 45%"><figcaption>Ao vivo</figcaption></figure>
+  </div>
+  <div class="rev">
+    <span class="kick">Sobre mim</span>
+    <h2 class="d">Prazer, <em>Líbero</em></h2>
+    <p class="lead" id="bio"></p>
+    <ul class="fatos" id="fatos"></ul>
+  </div>
+</div></section>
+
+<section class="vde band" id="vde"><div class="wrap">
+  <div class="rev">
+    <span class="kick">Mentoria · com Natália Valença</span>
+    <h2 class="d">Método <em>VDE</em></h2>
+    <p class="lead" id="vdeTxt"></p>
+    <div class="letras" id="letras"></div>
+    <div class="ctas"><a class="btn b-wh" id="vdeLink" href="#">Quero a mentoria</a><a class="btn b-gh" href="https://instagram.com/nataliavalenca" target="_blank" rel="noopener">@nataliavalenca</a></div>
+  </div>
+  <div class="vcard rev"><small>Mentoria Método VDE</small><h3>Da peça ao aprovado</h3><p>Treino de peças no ritmo da prova da FGV.</p><img src="img/b-30_podio.webp" alt=""></div>
+</div></section>
+
+<section class="band" id="cursos"><div class="wrap">
+  <div class="cab rev"><div><span class="kick">Cursos e projetos</span><h2 class="d">Onde eu <em>ensino</em></h2></div><p class="lead">Cada projeto tem um foco. Escolha o seu momento: OAB 1ª fase, 2ª fase, discursivas, concursos ou a prática da advocacia.</p></div>
+  <div class="cursos" id="listaCursos"></div>
+</div></section>
+
+<section class="colecao band" id="bonecos"><div class="wrap">
+  <div class="cab rev"><div><span class="kick">Coleção</span><h2 class="d">O Líbero <em>de bolso</em></h2></div><div class="setas"><button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="prx" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="trilho" id="trilho"></div>
+</div></section>
+
+<section class="band" id="produtos"><div class="wrap">
+  <div class="cab rev"><div><span class="kick">Produtos e outras coisas</span><h2 class="d">Pra levar <em>com você</em></h2></div><p class="lead">Materiais em PDF, cadernos de treino e o que mais for saindo por aqui.</p></div>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div class="prods" id="listaProds"></div>
+</div></section>
+
+<section class="pod band" id="podconst" style="padding-top:0"><div class="wrap">
+  <div class="podcard rev"><img src="img/b-37_podcast.webp" alt="Boneco do Líbero com microfone"><div class="onda" id="onda"></div></div>
+  <div class="rev">
+    <span class="kick">Podcast</span>
+    <h2 class="d">Pod<em>Const</em></h2>
+    <p class="lead">O podcast do Líbero com a Natália Valença: Direito Constitucional, OAB e bastidores da aprovação, numa conversa sem enrolação.</p>
+    <div class="ctas"><a class="btn b-bl" id="podLink" href="#">Ouvir o PodConst</a></div>
+  </div>
+</div></section>
+
+<section class="grupos band" id="grupos"><div class="wrap">
+  <div class="rev"><span class="kick">Comunidade</span><h2 class="d">Entra no <em>grupo</em></h2><p class="lead">Avisos de aula, materiais gratuitos, revisões e novidades chegam primeiro nos grupos. Escolha o seu.</p></div>
+  <div class="glista" id="listaGrupos"></div>
+  <div class="ghelp rev"><img src="img/b-07_atencao.webp" alt=""><p>Os grupos são só de avisos, para não lotar o seu celular. Dúvida sobre qual escolher? Entra no da sua prova.</p></div>
+</div></section>
+
+<section class="band" id="perfis"><div class="wrap">
+  <div class="rev"><span class="kick">Instagram</span><h2 class="d">Me acha <em>por aí</em></h2></div>
+  <div class="perfis" id="listaPerfis"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="topo"><h3>Bora estudar junto?</h3><nav><a href="#sobre">Sobre</a><a href="#vde">Método VDE</a><a href="#cursos">Cursos</a><a href="#produtos">Produtos</a><a href="#podconst">PodConst</a><a href="#grupos">Grupos</a></nav></div>
+  <div class="gigante" aria-hidden="true">Líbero<i class="ass">Líbero</i><img src="img/b-02_comemorando.webp" alt=""></div>
+</div><div class="base"><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%"><span>© Líbero Filho</span><a href="https://instagram.com/liberofilho" style="color:#fff;text-decoration:none">@liberofilho</a></div></div></footer>
+
+<script>
+{
+/* ====== CONTEÚDO: edite aqui. Link vazio ('') mostra "Em breve". ====== */
+const SITE = {
+  bio: 'Sou professor de Direito e ajudo quem está na reta da OAB e dos concursos a estudar com método, sem decoreba e com bom humor. Meus projetos nasceram do mesmo jeito: explicar o difícil de um jeito que fique na cabeça.',
+  fatos: [
+    ['01', '<strong>Direito Constitucional</strong> para a OAB, da 1ª fase à peça da 2ª fase.'],
+    ['02', '<strong>Ética na OAB</strong> e <strong>concursos públicos</strong>, com perfis e materiais próprios.'],
+    ['03', '<strong>Mentoria Método VDE</strong> e <strong>PodConst</strong>, ao lado da Natália Valença.'],
+    ['04', '<strong>Titular de cartório</strong> do Registro Civil das Pessoas Naturais em Curral Queimado, Petrolina.'],
+  ],
+  vde: 'A mentoria da 2ª fase da OAB do Líbero e da Natália Valença: treino de peças no estilo FGV, checklist próprio e gabaritos, para você chegar à prova sabendo exatamente o que escrever.',
+  vdeLetras: [['01', 'Casos no estilo da FGV para treinar a peça'], ['02', 'Checklist VDE para não esquecer nada'], ['03', 'Gabaritos para conferir cada treino']],
+  vdeLink: '',
+  podLink: '',
+  cursos: [
+    { nome: 'Constitucional com Líbero', txt: 'Direito Constitucional para a OAB, com reforço, revisões e questões comentadas.', ig: '@constitucionalgabaritado', img: '27_constitucional', link: '', cor: '' },
+    { nome: 'Ética Gabaritada', txt: 'Ética na OAB: o Estatuto e o Código de Ética do jeito que a banca cobra.', ig: '@eticagabaritadanaoba', img: '26_etica', link: '', cor: 'azul' },
+    { nome: 'Concurso com Líbero', txt: 'Plataforma de concursos públicos, com mapas do edital e coleções em PDF.', ig: '@concursocomlibero', img: '28_concurso', link: '', cor: 'escuro' },
+    { nome: 'Argumenta com Líbero', txt: 'Provas discursivas: estrutura, argumentação e treino de respostas.', ig: '', img: '19_anotando', link: '', cor: 'escuro' },
+    { nome: 'PratFlix', txt: 'A advocacia na prática, com professores que vivem o dia a dia da profissão.', ig: '', img: '36_documentos', link: '', cor: '' },
+    { nome: 'Método VDE', txt: 'Mentoria da 2ª fase da OAB com a Natália Valença: peças, teses e treino.', ig: '@nataliavalenca', img: '29_aprovado', link: '#vde', cor: 'azul' },
+  ],
+  produtos: [
+    { cat: 'Materiais', nome: 'Todas as teses já cobradas', txt: 'PDF com as teses da 2ª fase organizadas por matéria.', img: '21_mapa_mental', link: '' },
+    { cat: 'Materiais', nome: 'Packs de Concursos', txt: 'Coleções de 5 PDFs por concurso, começando pela Polícia Penal PE.', img: '36_documentos', link: '' },
+    { cat: 'Mentoria', nome: 'Caderno de treino VDE', txt: 'Casos no estilo FGV, checklist em branco e gabaritos.', img: '19_anotando', link: '' },
+    { cat: 'Mentoria', nome: 'Playbook VDE', txt: 'O passo a passo do Método VDE para a peça.', img: '15_revisao', link: '' },
+    { cat: 'Outros', nome: 'Aulas ao vivo', txt: 'Revisões e lives antes das provas. Os avisos saem nos grupos.', img: '23_cronometro', link: '#grupos' },
+    { cat: 'Outros', nome: 'PodConst', txt: 'Episódios do podcast com a Natália Valença.', img: '37_podcast', link: '#podconst' },
+  ],
+  grupos: [
+    { nome: 'OAB · 1ª fase', txt: 'Revisões, questões e avisos para a prova objetiva.', link: '' },
+    { nome: 'OAB · 2ª fase Constitucional', txt: 'Peças, teses e o Método VDE.', link: '' },
+    { nome: 'Concursos', txt: 'Editais, mapas e materiais do Concurso com Líbero.', link: '' },
+    { nome: 'Ética na OAB', txt: 'Dicas rápidas de Ética para não perder ponto fácil.', link: '' },
+  ],
+  perfis: [
+    ['@liberofilho', 'Perfil pessoal'], ['@constitucionalgabaritado', 'Constitucional'], ['@eticagabaritadanaoba', 'Ética na OAB'], ['@concursocomlibero', 'Concursos'],
+  ],
+  bonecos: [['01_professor_livro', 'Professor', 'Aula começando'], ['09_ideia', 'Ideia', 'Caiu a ficha'], ['13_pegadinha', 'Pegadinha', 'Olho na banca'], ['16_estudando', 'Estudando', 'Modo foco'], ['22_quiz', 'Quiz', 'Certo ou errado?'], ['25_oab', 'OAB', 'A carteira vem'], ['17_cafe', 'Café', 'Combustível'], ['24_meta', 'Meta', 'Bateu a meta'], ['08_duvida', 'Dúvida', 'Oi?'], ['39_segredo', 'Segredo', 'Macete do dia'], ['31_cartorio', 'Cartório', 'Registro civil'], ['40_memorizacao', 'Memorização', 'Fixou']],
+};
+/* ====================================================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ext = l => l && !l.startsWith('#') ? ' target="_blank" rel="noopener"' : '';
+const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const $ = id => document.getElementById(id);
+
+$('fita').innerHTML = (t => t + t)(['OAB 1ª fase', '2ª fase', 'Método VDE', 'Constitucional', 'Ética', 'Concursos', 'Discursivas', 'PodConst'].map(x => `<span>${x}</span>`).join(''));
+$('bio').textContent = SITE.bio;
+$('fatos').innerHTML = SITE.fatos.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('');
+$('vdeTxt').textContent = SITE.vde;
+$('letras').innerHTML = SITE.vdeLetras.map(([l, t]) => `<div><b>${l}</b><span>${esc(t)}</span></div>`).join('');
+const liga = (el, l, txt) => { if (l) { el.href = l; if (!l.startsWith('#')) { el.target = '_blank'; el.rel = 'noopener'; } } else { el.classList.add('off'); el.textContent = txt + ' · em breve'; el.removeAttribute('href'); } };
+liga($('vdeLink'), SITE.vdeLink, 'Mentoria');
+liga($('podLink'), SITE.podLink, 'PodConst');
+
+$('listaCursos').innerHTML = SITE.cursos.map((c, i) => `<a class="curso rev ${c.cor}" ${c.link ? `href="${esc(c.link)}"${ext(c.link)}` : ''}>
+  <div class="tp"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="seta">${seta}</span></div>
+  <h3>${esc(c.nome)}</h3><p>${esc(c.txt)}</p>${c.ig ? `<span class="ig">${esc(c.ig)}</span>` : ''}
+  <img src="img/b-${c.img}.webp" alt="" loading="lazy">${c.link ? '' : '<span class="breve">Link em breve</span>'}</a>`).join('');
+
+$('trilho').innerHTML = SITE.bonecos.map(([f, n, t]) => `<div class="bon"><img src="img/b-${f}.webp" alt="Boneco do Líbero: ${esc(n)}" loading="lazy" draggable="false"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+const tr = $('trilho');
+$('ant').onclick = () => tr.scrollBy({ left: -tr.clientWidth * .7, behavior: 'smooth' });
+$('prx').onclick = () => tr.scrollBy({ left: tr.clientWidth * .7, behavior: 'smooth' });
+let dx = null, sl = 0;
+tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dx = e.clientX; sl = tr.scrollLeft; tr.classList.add('arrasta'); });
+addEventListener('pointermove', e => { if (dx === null) return; tr.scrollLeft = sl - (e.clientX - dx); });
+addEventListener('pointerup', () => { dx = null; tr.classList.remove('arrasta'); });
+
+const cats = ['Todos', ...new Set(SITE.produtos.map(p => p.cat))];
+let aba = 'Todos';
+const desenhaProds = () => {
+  $('abas').innerHTML = cats.map(c => `<button role="tab" aria-selected="${c === aba}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('listaProds').innerHTML = SITE.produtos.filter(p => aba === 'Todos' || p.cat === aba).map((p, i) => `<article class="prod" style="animation-delay:${i * 60}ms">
+    <div class="ic"><img src="img/b-${p.img}.webp" alt="" loading="lazy"></div>
+    <span class="cat">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.txt)}</p><div class="sp"></div>
+    ${p.link ? `<a class="btn b-nv" href="${esc(p.link)}"${ext(p.link)}>Quero esse</a>` : '<span class="btn off">Em breve</span>'}</article>`).join('');
+};
+$('abas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aba = b.dataset.c; desenhaProds(); });
+desenhaProds();
+
+const zapIc = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>';
+$('listaGrupos').innerHTML = SITE.grupos.map(g => `<a class="grupo rev${g.link ? '' : ' off'}" ${g.link ? `href="${esc(g.link)}" target="_blank" rel="noopener"` : ''}><span class="gi">${zapIc}</span><div><b>${esc(g.nome)}</b><span>${esc(g.txt)}</span></div><span class="ent">${g.link ? 'Entrar' : 'Em breve'}</span></a>`).join('');
+
+const igIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+$('listaPerfis').innerHTML = SITE.perfis.map(([h, t]) => `<a class="perfil rev" href="https://instagram.com/${esc(h.slice(1))}" target="_blank" rel="noopener">${igIc}<div><b>${esc(h)}</b><span>${esc(t)}</span></div></a>`).join('');
+
+$('onda').innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="height:${20 + Math.round(Math.abs(Math.sin(i * 1.7)) * 40)}px;animation-delay:${(i % 7) * .12}s"></i>`).join('');
+
+// menu do celular
+const menu = $('menu'), gav = $('gaveta');
+const abre = on => { gav.classList.toggle('on', on); menu.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
+menu.onclick = () => abre(!gav.classList.contains('on'));
+gav.addEventListener('click', e => { if (e.target.closest('a')) abre(false); });
+
+// topo some ao descer e volta ao subir
+let ult = 0; const nav = $('nav');
+addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('esconde', y > ult && y > 400 && !gav.classList.contains('on')); ult = y; }, { passive: true });
+
+// link ativo
+const secs = ['sobre', 'vde', 'cursos', 'produtos', 'podconst', 'grupos'].map($);
+const links = [...document.querySelectorAll('#links a')];
+const io2 = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => io2.observe(s));
+
+// inclinação dos cartões de curso
+if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.curso').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+
+// revelar ao rolar
+const els = document.querySelectorAll('.rev');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+} else els.forEach(el => el.classList.add('on'));
+}
+</script>
+</body>
+</html>
