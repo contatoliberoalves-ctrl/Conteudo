@@ -1,0 +1,730 @@
+{
+  "id": "outras-disciplinas",
+  "nome": "Outras disciplinas",
+  "arquivo": "Revisao-Gabaritada-Outras-Disciplinas",
+  "capa": {
+    "pre": "Cinco matérias",
+    "titulo": [
+      "Outras",
+      "disciplinas"
+    ],
+    "ts": 120,
+    "sub": "As cinco matérias de menor peso que somam **muitos pontos** na 1ª fase, revisadas com tabelas, dicas numeradas, casos que já caíram e questões comentadas.",
+    "chips": [
+      "5 matérias",
+      "ECA",
+      "CDC",
+      "Questões comentadas"
+    ]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções e atualização. Artigos: ECA (Lei 8.069/90), CDC (Lei 8.078/90), LINDB, Lei de Migração (Lei 13.445/17), Lei 6.938/81 e Lei 9.985/00 (SNUC). As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {
+      "tipo": "secao",
+      "n": 1,
+      "titulo": "Estatuto da Criança e do Adolescente",
+      "sub": "Direitos fundamentais, viagem, medidas socioeducativas, família substituta, adoção e crimes. Criança: **até 12 anos incompletos**; adolescente: **de 12 a 18**."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Idade e trabalho (art. 7º, XXXIII, da CF)",
+      "cab": [
+        "Idade",
+        "Pode trabalhar?"
+      ],
+      "larguras": [
+        "1fr",
+        "2.2fr"
+      ],
+      "linhas": [
+        [
+          "Menor de 14 anos",
+          "**Nenhum trabalho**"
+        ],
+        [
+          "De 14 a 16 anos",
+          "Só como **aprendiz**, com direitos trabalhistas e previdenciários assegurados"
+        ],
+        [
+          "De 16 a 18 anos",
+          "Pode trabalhar, mas **nunca** em trabalho **noturno, perigoso ou insalubre**"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Casos de suspeita ou confirmação de **castigo físico, tratamento cruel, maus-tratos** ou violência psicológica contra criança ou adolescente são **obrigatoriamente comunicados ao Conselho Tutelar** da localidade (art. 13).",
+        "O direito ao **respeito** abrange a inviolabilidade da integridade física, psíquica e moral, incluindo a preservação da **imagem**, da identidade, da autonomia, dos valores, ideias e **crenças** (art. 17).",
+        "A criança e o adolescente têm direito a serem criados **no seio de sua família** e, excepcionalmente, em família substituta (art. 19).",
+        "A gestante ou mãe que manifeste interesse em **entregar o filho para adoção** é encaminhada, sem constrangimento, à **Justiça da Infância e da Juventude** (art. 19-A).",
+        "Crianças e adolescentes em acolhimento podem participar de **programa de apadrinhamento**, que cria vínculos externos à instituição para convivência familiar e comunitária (art. 19-B)."
+      ]
+    },
+    {
+      "tipo": "jacaiu",
+      "texto": [
+        "Aluna de escola sem uniforme obrigatório passou a usar **lenço branco** na cabeça por 30 dias, por preceito de seu culto afro-brasileiro. Colegas reclamaram. Orientação correta: **permitir o acesso regular** da aluna, pelo direito à **crença e culto religioso**.",
+        "Jornal publicou o **nome completo e a foto sem tarja** de adolescente morto em confronto com a polícia. O jornal **agiu com abuso** do direito de informar e deve **indenizar** (arts. 17, 18, 143 e 247)."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Viagem de criança e adolescente (art. 83)",
+      "texto": [
+        "Menor de **16 anos** **não pode** viajar para fora da comarca onde reside **desacompanhado dos pais ou responsável** sem **autorização judicial**. A autorização é dispensada quando: (1) a viagem for para **comarca contígua** na mesma unidade da Federação ou na mesma região metropolitana; ou (2) ele estiver acompanhado de **ascendente ou colateral maior, até o 3º grau**, com parentesco comprovado, ou de **pessoa maior expressamente autorizada** pelo pai, mãe ou responsável."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Medidas socioeducativas (art. 112)",
+      "cab": [
+        "Medida",
+        "Regras"
+      ],
+      "larguras": [
+        ".9fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "Advertência",
+          "Admoestação verbal, reduzida a termo e assinada"
+        ],
+        [
+          "Obrigação de reparar o dano",
+          "Restituir a coisa, ressarcir ou compensar o prejuízo da vítima; se impossível, é substituída por outra"
+        ],
+        [
+          "Prestação de serviços à comunidade",
+          "Tarefas gratuitas por **até 6 meses**, no máximo **8 horas semanais**, sem prejudicar a escola ou o trabalho"
+        ],
+        [
+          "Liberdade assistida",
+          "Acompanhamento por orientador, pelo prazo **mínimo de 6 meses**"
+        ],
+        [
+          "Semiliberdade",
+          "Desde o início ou como transição; permite atividades externas **sem autorização judicial**"
+        ],
+        [
+          "Internação",
+          "Privação de liberdade regida por **brevidade, excepcionalidade** e respeito à condição de pessoa em desenvolvimento. **Máximo de 3 anos**, reavaliação a cada **6 meses**, liberação compulsória aos **21 anos**"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Para a **criança** que pratica ato infracional, aplicam-se só **medidas de proteção** (art. 105). Medidas socioeducativas são para **adolescentes**.",
+        "A internação só cabe em ato com **grave ameaça ou violência**, **reiteração** de infrações graves ou **descumprimento reiterado** e injustificável de medida anterior (art. 122).",
+        "O ato infracional análogo ao **tráfico de drogas**, por si só, **não** leva obrigatoriamente à internação (**Súmula 492 do STJ**).",
+        "Em nenhuma hipótese se admite **trabalho forçado** como medida.",
+        "O adolescente internado tem direito a **visitas, ao menos semanais**. O juiz pode suspendê-las temporariamente, inclusive as dos pais, se houver motivos sérios de prejuízo ao adolescente (art. 124, § 2º)."
+      ]
+    },
+    {
+      "tipo": "jacaiu",
+      "texto": [
+        "Wilson, 13 anos, furtou doces e os jogou no bueiro durante a fuga. Além das medidas socioeducativas, a autoridade pode determinar que ele **compense o prejuízo** da vítima, **desde que não configure trabalho forçado**."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Família substituta: guarda, tutela e adoção",
+      "lados": [
+        {
+          "nome": "Guarda e tutela",
+          "itens": [
+            "**Guarda**: regulariza a posse de fato; obriga à assistência material, moral e educacional; **não** suspende nem extingue o poder familiar",
+            "**Tutela**: amparo e administração dos bens do menor na falta dos pais; pressupõe **perda ou suspensão** do poder familiar"
+          ]
+        },
+        {
+          "nome": "Adoção",
+          "itens": [
+            "Cria **vínculo de filiação** por sentença; é **irrevogável**",
+            "Exige a **perda do poder familiar** dos pais biológicos",
+            "Adotante com **18 anos** ou mais e **16 anos** mais velho que o adotando"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A **morte dos adotantes não restabelece** o poder familiar dos pais naturais (art. 49).",
+        "O adotado tem direito de conhecer sua **origem biológica** e acesso irrestrito ao processo após os **18 anos**; antes disso, também pode ter acesso, com orientação jurídica e psicológica (art. 48).",
+        "Os pais que consentiram com a entrega podem **se arrepender** em **10 dias** contados da sentença de extinção do poder familiar (art. 166, § 5º).",
+        "Na adoção internacional, os **brasileiros residentes no exterior** têm preferência sobre os estrangeiros (art. 51, § 2º)."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Crimes do ECA mais cobrados",
+      "cab": [
+        "Crime",
+        "Pena"
+      ],
+      "larguras": [
+        "2.4fr",
+        "1fr"
+      ],
+      "linhas": [
+        [
+          "Apreender criança ou adolescente sem flagrante nem ordem escrita do juiz (art. 230)",
+          "Detenção de 6 meses a 2 anos"
+        ],
+        [
+          "Submeter criança ou adolescente sob sua guarda a **vexame ou constrangimento** (art. 232)",
+          "Detenção de 6 meses a 2 anos"
+        ],
+        [
+          "Prometer ou entregar filho ou pupilo a terceiro **mediante paga** (art. 238)",
+          "Reclusão de 1 a 4 anos e multa"
+        ],
+        [
+          "Enviar criança ou adolescente ao **exterior** sem as formalidades legais ou para lucro (art. 239)",
+          "Reclusão de 4 a 6 anos e multa"
+        ],
+        [
+          "**Produzir** ou registrar cena de sexo explícito ou pornográfica com criança ou adolescente (art. 240)",
+          "Reclusão de 4 a 8 anos e multa"
+        ],
+        [
+          "**Vender ou expor à venda** esse material (art. 241)",
+          "Reclusão de 4 a 8 anos e multa"
+        ],
+        [
+          "**Adquirir, possuir ou armazenar** esse material (art. 241-B)",
+          "Reclusão de 1 a 4 anos e multa"
+        ],
+        [
+          "**Simular** a participação de criança ou adolescente em cena pornográfica (art. 241-C)",
+          "Reclusão de 1 a 3 anos e multa"
+        ],
+        [
+          "Vender ou fornecer **bebida alcoólica** a criança ou adolescente (art. 243)",
+          "Detenção de 2 a 4 anos e multa"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "**Corromper ou facilitar a corrupção** de menor de 18 anos, praticando infração com ele ou induzindo-o a praticá-la, é crime, inclusive por meios eletrônicos (art. 244-B).",
+        "É **infração administrativa** o médico, enfermeiro ou dirigente de estabelecimento de saúde deixar de encaminhar à Justiça o caso de gestante interessada em entregar o filho para adoção (art. 258-B)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Menor de 16 fora da comarca, sozinho: **autorização judicial**, salvo comarca contígua ou acompanhado de parente até o 3º grau ou pessoa autorizada.",
+        "Criança: **medidas de proteção**. Adolescente: **socioeducativas**.",
+        "Internação: **até 3 anos**, reavaliação a cada **6 meses**, liberação aos **21**.",
+        "Tráfico, por si só, **não** leva à internação (Súmula 492 STJ).",
+        "Morte dos adotantes **não** devolve o poder familiar aos pais biológicos."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Lia, 14 anos, quer viajar de ônibus de Recife para Salvador com a avó materna, que leva documentos que comprovam o parentesco. Os pais não irão. Sobre a viagem, é correto afirmar que:"
+      ],
+      "opcoes": [
+        "depende de autorização judicial, pois os pais não estarão presentes.",
+        "é dispensada a autorização judicial, pois Lia estará acompanhada de ascendente com parentesco comprovado.",
+        "só é possível com autorização escrita do Conselho Tutelar.",
+        "é proibida para menores de 16 anos em viagens interestaduais."
+      ],
+      "gabarito": "B",
+      "comentario": "Pelo art. 83, § 1º, b, do ECA, a autorização judicial é dispensada se o menor de 16 anos estiver acompanhado de **ascendente** ou colateral maior até o 3º grau, **comprovado documentalmente** o parentesco."
+    },
+    {
+      "tipo": "secao",
+      "n": 2,
+      "titulo": "Direito do Consumidor",
+      "sub": "Relação de consumo, responsabilidade por **fato e vício**, prazos, publicidade e cláusulas abusivas."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Os sujeitos da relação de consumo",
+      "lados": [
+        {
+          "nome": "Consumidor (art. 2º)",
+          "itens": [
+            "Pessoa **física ou jurídica** que adquire ou utiliza produto ou serviço como **destinatário final**",
+            "Equipara-se a **coletividade** de pessoas que intervenha nas relações de consumo e as **vítimas** do evento (art. 17)",
+            "O STJ adota o **finalismo mitigado**: admite PJ consumidora se **vulnerável**"
+          ]
+        },
+        {
+          "nome": "Fornecedor (art. 3º)",
+          "itens": [
+            "Pessoa física ou jurídica, **pública ou privada**, nacional ou estrangeira, e **entes despersonalizados**",
+            "Que desenvolve atividade de produção, montagem, criação, importação, distribuição ou comercialização de produtos ou prestação de serviços",
+            "Não precisa de registro na Junta Comercial"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Fato x vício do produto ou serviço",
+      "lados": [
+        {
+          "nome": "Fato (defeito)",
+          "sub": "arts. 12 a 17 · acidente de consumo",
+          "itens": [
+            "Problema de **segurança** que causa **dano externo** ao consumidor",
+            "Fabricante, produtor, construtor e importador respondem **objetivamente**",
+            "O **comerciante** só responde se o fabricante não puder ser identificado ou se não conservou bem os perecíveis (art. 13)",
+            "Prescrição: **5 anos** do conhecimento do dano e da autoria (art. 27)"
+          ]
+        },
+        {
+          "nome": "Vício",
+          "sub": "arts. 18 a 25 · inadequação",
+          "itens": [
+            "Produto ou serviço **inadequado** ao fim a que se destina (qualidade ou quantidade)",
+            "**Todos** da cadeia respondem **solidariamente**, inclusive o comerciante",
+            "Não sanado em **30 dias**: troca, devolução do dinheiro ou abatimento do preço (art. 18, § 1º)",
+            "Decadência: **30 dias** (não duráveis) e **90 dias** (duráveis) (art. 26)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A responsabilidade pessoal dos **profissionais liberais** é apurada mediante **culpa** (art. 14, § 4º).",
+        "O fornecedor de serviços não responde se provar que o **defeito inexiste** ou a **culpa exclusiva** do consumidor ou de terceiro (art. 14, § 3º).",
+        "O produto não é defeituoso só porque outro de melhor qualidade foi lançado; o serviço não é defeituoso pela adoção de novas técnicas.",
+        "Havendo **mais de um autor** da ofensa, todos respondem **solidariamente** (art. 7º, parágrafo único). Ex.: o site de viagens e o hotel que cancelou a reserva confirmada.",
+        "A **franqueadora** responde solidariamente com a franqueada perante o consumidor, e no acidente de consumo é **vedada a denunciação da lide** (art. 88).",
+        "O **fornecedor imediato** responde sozinho quando faz a **pesagem ou medição** com instrumento não aferido pelos padrões oficiais (art. 19, § 2º).",
+        "O **direito de arrependimento** dispensa motivação e é exercido em **7 dias** da assinatura ou do recebimento, nas compras **fora do estabelecimento** (internet, telefone, domicílio) (art. 49).",
+        "No **vício oculto**, o prazo decadencial começa quando o defeito **ficar evidenciado** (art. 26, § 3º).",
+        "Cabe a **inversão do ônus da prova** a favor do consumidor quando, a critério do juiz, a alegação for **verossímil** ou ele for **hipossuficiente** (art. 6º, VIII)."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Publicidade enganosa x abusiva (art. 37)",
+      "lados": [
+        {
+          "nome": "Enganosa",
+          "itens": [
+            "Induz o consumidor a **erro** sobre o produto ou serviço",
+            "**Comissiva**: informa algo falso",
+            "**Omissiva**: deixa de informar **dado essencial**"
+          ]
+        },
+        {
+          "nome": "Abusiva",
+          "itens": [
+            "**Discriminatória**, que incite à **violência** ou explore o **medo** ou a superstição",
+            "Que se aproveite da deficiência de julgamento e experiência da **criança**",
+            "Que desrespeite valores **ambientais** ou induza a comportamento perigoso à saúde ou segurança"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "É abusiva a cláusula que restringe a responsabilidade da instituição financeira por **roubo, furto ou extravio** de bem entregue em **penhor civil**, ainda que redigida de forma clara (**Súmula 638 do STJ**).",
+        "A carência do plano de saúde para **urgência ou emergência** é abusiva se passar de **24 horas** da contratação (**Súmula 597 do STJ**).",
+        "O plano de saúde não pode negar cirurgia plástica **reparadora ou funcional** com indicação médica; só se excluem as puramente **estéticas** (STJ).",
+        "Segundo o STJ, **não há relação de consumo** entre o **condômino** e o **condomínio**."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Fato: **segurança**, comerciante responde só em hipóteses do art. 13; prescrição **5 anos**.",
+        "Vício: **inadequação**, todos solidários; decadência **30/90 dias**.",
+        "Profissional liberal: **culpa**.",
+        "Arrependimento: **7 dias**, compra fora do estabelecimento.",
+        "Carência para urgência: no máximo **24h** (Súmula 597 STJ)."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Marcos comprou uma geladeira que, após 2 meses, deixou de gelar. Levou-a à assistência técnica, que não resolveu o problema em 30 dias. Marcos pode exigir:"
+      ],
+      "opcoes": [
+        "apenas o conserto, pois o fabricante tem prazo indeterminado.",
+        "à sua escolha, a substituição do produto, a restituição do valor pago ou o abatimento proporcional do preço.",
+        "somente indenização por danos morais.",
+        "nada, pois o prazo decadencial de 30 dias já passou."
+      ],
+      "gabarito": "B",
+      "comentario": "Não sanado o vício em **30 dias**, o consumidor escolhe entre **substituição**, **restituição** da quantia paga ou **abatimento** do preço (art. 18, § 1º). Para produto **durável**, o prazo para reclamar é de **90 dias**."
+    },
+    {
+      "tipo": "secao",
+      "n": 3,
+      "titulo": "Direitos Humanos",
+      "sub": "Sistemas de proteção, tribunais internacionais, hierarquia dos tratados e as convenções que mais caem."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Os sistemas de proteção",
+      "lados": [
+        {
+          "nome": "Sistema global (ONU)",
+          "itens": [
+            "A **ONU** e seus organismos (OMS, OIT, UNESCO...)",
+            "Base: **Declaração Universal** (1948) + **Pacto dos Direitos Civis e Políticos** e **Pacto dos Direitos Econômicos, Sociais e Culturais** (1966): a **Carta Internacional de Direitos Humanos**",
+            "Mecanismos gerais e **temáticos**"
+          ]
+        },
+        {
+          "nome": "Sistemas regionais",
+          "itens": [
+            "**Interamericano** (OEA): Comissão e Corte Interamericanas",
+            "**Europeu**: Tribunal Europeu dos Direitos Humanos, permanente, sem comissão como a interamericana",
+            "**Africano** (União Africana)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Corte Internacional de Justiça x Tribunal Penal Internacional",
+      "lados": [
+        {
+          "nome": "CIJ",
+          "itens": [
+            "**Principal órgão judicial da ONU**, sede em Haia",
+            "Julga **Estados**; também emite pareceres consultivos",
+            "Sem competência criminal",
+            "Todos os membros da ONU são partes do seu Estatuto"
+          ]
+        },
+        {
+          "nome": "TPI",
+          "itens": [
+            "Criado pelo **Estatuto de Roma**, sede em Haia; **independente** da ONU",
+            "Julga **indivíduos**",
+            "Genocídio, crimes contra a humanidade, crimes de guerra e agressão",
+            "**Complementar**: só atua se o Estado não puder ou não quiser julgar"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Hierarquia dos tratados de direitos humanos no Brasil",
+      "texto": [
+        "Aprovados pelo rito do art. 5º, § 3º, da CF (**3/5**, em **2 turnos**, em cada Casa), equivalem a **emendas constitucionais** (ex.: Convenção sobre os Direitos das Pessoas com Deficiência e o **Tratado de Marraqueche**, que facilita o acesso a obras publicadas às pessoas cegas ou com deficiência visual). Aprovados pelo rito comum, têm status **supralegal** (abaixo da CF, acima das leis), segundo o STF. Por isso é ilícita a **prisão do depositário infiel** (**SV 25**)."
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Na Corte Interamericana, **só os Estados-Partes e a Comissão** podem submeter um caso (art. 61 da Convenção Americana). Indivíduos peticionam à **Comissão**.",
+        "**Controle de convencionalidade** é verificar a compatibilidade das leis internas com os tratados de direitos humanos ratificados pelo país.",
+        "A **Declaração e Programa de Ação de Viena** (1993) afirma que os direitos humanos são **universais, indivisíveis, interdependentes e inter-relacionados**.",
+        "O **refugiado** pode exercer atividade remunerada no Brasil mesmo com o processo de refúgio pendente, e os efeitos da condição se estendem ao cônjuge, ascendentes, descendentes e dependentes que estejam no território nacional (Lei 9.474/97).",
+        "Pela **Convenção 169 da OIT**, os povos indígenas e tribais devem ser **consultados** antes de qualquer programa de prospecção ou exploração de recursos em suas terras.",
+        "A Convenção Americana garante **indenização** a quem for condenado por **erro judiciário** em sentença transitada em julgado e proíbe a **expulsão coletiva** de estrangeiros.",
+        "É obrigatório o estudo da **história da África** e da população negra no Brasil nos ensinos fundamental e médio, públicos e privados (Estatuto da Igualdade Racial e LDB).",
+        "O ensino fundamental é ministrado em **língua portuguesa**, assegurado às comunidades **indígenas** o uso de suas línguas maternas (art. 210, § 2º, da CF).",
+        "O **Conselho Nacional dos Direitos Humanos** recebe representações e denúncias de violações e apura responsabilidades (Lei 12.986/14)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "CIJ: órgão da ONU, julga **Estados**. TPI: independente, julga **pessoas**, é **complementar**.",
+        "Tratado de DH com **3/5 e 2 turnos**: emenda. Sem isso: **supralegal**.",
+        "Corte IDH: casos só de **Estados e Comissão**.",
+        "Depositário infiel: prisão **ilícita** (SV 25)."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 4,
+      "titulo": "Direito Internacional",
+      "sub": "LINDB (qual lei se aplica), cooperação jurídica internacional, migração e as medidas de retirada compulsória."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Qual lei se aplica? (LINDB, arts. 7º a 17)",
+      "cab": [
+        "Relação jurídica",
+        "Lei aplicável"
+      ],
+      "larguras": [
+        "1.2fr",
+        "2fr"
+      ],
+      "linhas": [
+        [
+          "Começo e fim da personalidade, nome, capacidade e direitos de família",
+          "Lei do **domicílio** da pessoa"
+        ],
+        [
+          "Casamento realizado no Brasil",
+          "Lei **brasileira** quanto aos impedimentos dirimentes e às formalidades"
+        ],
+        [
+          "Regime de bens",
+          "Lei do **domicílio dos nubentes**; se diferentes, a do **primeiro domicílio conjugal**"
+        ],
+        [
+          "Bens imóveis e móveis",
+          "Lei do país onde estiverem **situados**"
+        ],
+        [
+          "Bens móveis em trânsito",
+          "Lei do **domicílio do proprietário**"
+        ],
+        [
+          "Penhor",
+          "Lei do domicílio de quem tem a **posse** da coisa empenhada"
+        ],
+        [
+          "Obrigações",
+          "Lei do país em que se **constituírem**; contrato entre ausentes: lugar onde **reside o proponente**"
+        ],
+        [
+          "Sucessão",
+          "Lei do **último domicílio do falecido**, mas os bens de estrangeiro situados no Brasil seguem a lei **brasileira** se for mais favorável ao cônjuge ou filhos brasileiros"
+        ],
+        [
+          "Pessoas jurídicas",
+          "Lei do Estado em que se **constituírem**"
+        ],
+        [
+          "Prova de fatos ocorridos no exterior",
+          "Lei do lugar, quanto ao ônus e aos meios, sem admitir prova que a lei brasileira desconheça"
+        ]
+      ]
+    },
+    {
+      "tipo": "jacaiu",
+      "texto": [
+        "Luiz, domiciliado na **Espanha**, e Daniela, domiciliada no **Brasil**, casam-se na França e fixam o **primeiro domicílio conjugal na Espanha**. O regime de bens segue a **lei espanhola** (art. 7º, § 4º)."
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A **homologação de sentença estrangeira** e o **exequatur** às cartas rogatórias são do **STJ** (art. 105, I, i, da CF); o exequatur é concedido pelo **Presidente do STJ**.",
+        "A sentença estrangeira de **divórcio consensual** produz efeitos no Brasil **independentemente de homologação** pelo STJ (CPC, art. 961, § 5º).",
+        "Quando o ato não admite **auxílio direto**, a comunicação entre juízes de países diferentes é feita por **carta rogatória**.",
+        "O Brasil aderiu à **Convenção da Apostila de Haia**: entre países signatários, documentos públicos estrangeiros dispensam a legalização consular e basta a **apostila**.",
+        "O direito estrangeiro **não se aplica** quando ofender a **soberania nacional, a ordem pública e os bons costumes** (art. 17 da LINDB).",
+        "Há **fraude à lei** quando a parte manipula o elemento de conexão para escapar da lei que seria aplicável.",
+        "Bens de **Estado estrangeiro** só podem ser penhorados se **não estiverem vinculados** às atividades de sua representação diplomática.",
+        "A **residência particular** do agente diplomático tem a mesma inviolabilidade dos locais da missão (Convenção de Viena de 1961).",
+        "No **Mercosul**, a instância final de solução de controvérsias é o **Tribunal Permanente de Revisão** (Protocolo de Olivos, 2002). Pelo **Protocolo de Las Leñas**, a sentença que não puder ter eficácia total pode ter **eficácia parcial**."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Retirada compulsória (Lei 13.445/17)",
+      "cab": [
+        "Medida",
+        "Quando"
+      ],
+      "larguras": [
+        ".8fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "Repatriação",
+          "Devolução, na **fronteira**, de quem foi impedido de entrar"
+        ],
+        [
+          "Deportação",
+          "Retirada de quem está em **situação migratória irregular** (ex.: entrou com visto de visita e trabalha com remuneração). Procedimento **administrativo**"
+        ],
+        [
+          "Expulsão",
+          "Retirada de quem cometeu **crime** (genocídio, crimes contra a humanidade, de guerra ou agressão, ou crime comum doloso com pena privativa de liberdade transitada em julgado), com impedimento de reingresso"
+        ],
+        [
+          "Extradição",
+          "Entrega a **outro Estado** que a pede para processar ou executar pena. Julgada pelo **STF**. **Brasileiro nato nunca**; naturalizado, só por crime comum **antes da naturalização** ou **tráfico de drogas** (art. 5º, LI, da CF)"
+        ]
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Asilo x refúgio",
+      "lados": [
+        {
+          "nome": "Asilo",
+          "itens": [
+            "Perseguição **política**",
+            "**Territorial** (dentro do país) ou **diplomático** (provisório, na embaixada, até o asilado sair em segurança)",
+            "Ato **discricionário** do Estado"
+          ]
+        },
+        {
+          "nome": "Refúgio",
+          "itens": [
+            "Fundado temor de perseguição por **raça, religião, nacionalidade, grupo social ou opinião política**, ou grave violação de direitos humanos",
+            "Regido pela Convenção de 1951 e pela **Lei 9.474/97**",
+            "Reconhecido pelo **CONARE**"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A Lei de Migração tem como princípios a **universalidade e indivisibilidade** dos direitos humanos, o **repúdio à xenofobia** e ao racismo, a **não criminalização da migração**, a promoção da regularização documental e a **acolhida humanitária** (art. 3º).",
+        "O **visto temporário de acolhida humanitária** pode ser concedido ao apátrida ou nacional de país em grave instabilidade, conflito armado, calamidade, desastre ambiental ou grave violação de direitos humanos.",
+        "O migrante tem acesso a **saúde, assistência social e previdência**, sem discriminação pela nacionalidade ou condição migratória (art. 4º, VIII).",
+        "**Residente fronteiriço** é o nacional de país limítrofe ou apátrida que mantém residência habitual em município fronteiriço de país vizinho."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Capacidade: lei do **domicílio**. Bens: lei da **situação**. Sucessão: **último domicílio**.",
+        "Homologação e exequatur: **STJ**. Divórcio consensual estrangeiro: **sem homologação**.",
+        "Irregular: **deportação**. Crime: **expulsão**. Pedido de outro país: **extradição** (STF).",
+        "Nato **nunca** é extraditado."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Pierre, francês, ingressou no Brasil com visto de visita e passou a trabalhar com remuneração como garçom. A medida de retirada compulsória cabível é a:"
+      ],
+      "opcoes": [
+        "extradição.",
+        "expulsão.",
+        "deportação.",
+        "repatriação."
+      ],
+      "gabarito": "C",
+      "comentario": "Exercer atividade remunerada com **visto de visita** é **situação migratória irregular**, que leva à **deportação**, procedimento administrativo de retirada compulsória (Lei 13.445/17, art. 50)."
+    },
+    {
+      "tipo": "secao",
+      "n": 5,
+      "titulo": "Direito Ambiental",
+      "sub": "Princípios, competência, **responsabilidade** (civil, penal e administrativa), licenciamento e unidades de conservação."
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Ubiquidade",
+          "texto": "O meio ambiente deve ser considerado em **toda** atividade, sem limite de espaço ou tempo, por ser direito difuso."
+        },
+        {
+          "titulo": "Desenvolvimento sustentável",
+          "texto": "Progresso econômico com uso racional dos recursos, garantindo o direito das **gerações futuras** (solidariedade intergeracional)."
+        },
+        {
+          "titulo": "Poluidor-pagador",
+          "texto": "**Não** é pagar para poluir: impõe ao poluidor a obrigação de **recuperar ou indenizar** o dano, e ao usuário a contribuição pelo uso econômico dos recursos.",
+          "ref": "Lei 6.938/81, art. 4º, VII"
+        },
+        {
+          "titulo": "Prevenção e precaução",
+          "texto": "Antecipar e evitar o dano, com instrumentos como o **EIA**, o zoneamento e as sanções administrativas."
+        }
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Prevenção x precaução",
+      "lados": [
+        {
+          "nome": "Prevenção",
+          "itens": [
+            "Risco **certo e conhecido**",
+            "Há **certeza científica** sobre o dano",
+            "Ex.: exigir EIA/RIMA de atividade sabidamente poluidora"
+          ]
+        },
+        {
+          "nome": "Precaução",
+          "itens": [
+            "Risco **incerto**",
+            "**Não há certeza científica**, mas há base razoável de dano",
+            "Na dúvida, protege-se o meio ambiente (in dubio pro natura)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A competência para **legislar** sobre proteção do meio ambiente é **concorrente** (União, Estados e DF, art. 24, VI): a União faz **normas gerais**, os Estados suplementam e, sem lei federal, exercem competência plena. Os **Municípios** legislam sobre interesse local. A competência **administrativa** (proteger, fiscalizar) é **comum** a todos os entes (art. 23, VI e VII; LC 140/11).",
+        "A responsabilidade civil ambiental é **objetiva** e regida pelo **risco integral** (STJ): o poluidor **não** pode invocar caso fortuito, força maior ou fato de terceiro.",
+        "A reparação do dano ambiental é **imprescritível** (STF, RE 654.833, Tema 999).",
+        "Há **tríplice responsabilidade**: civil, penal e administrativa, independentes (art. 225, § 3º, da CF). A **pessoa jurídica** responde também **penalmente** (Lei 9.605/98), e o STF dispensa a dupla imputação com a pessoa física.",
+        "Destruir floresta de **preservação permanente** é crime contra a flora (Lei 9.605/98, art. 38).",
+        "A responsabilidade civil por **danos nucleares** independe de culpa (art. 21, XXIII, d, da CF).",
+        "Quem explora **recursos minerais** deve recuperar o meio ambiente degradado (art. 225, § 2º, da CF).",
+        "A perícia produzida no inquérito civil ou no juízo cível pode ser **aproveitada no processo penal**, com contraditório (Lei 9.605/98, art. 19, parágrafo único).",
+        "A intervenção ou supressão de vegetação nativa em **APP** só ocorre por **utilidade pública, interesse social ou baixo impacto ambiental** (Código Florestal, art. 8º).",
+        "As despesas do **EIA/RIMA** correm por conta do **empreendedor**. Se houver pedido de **audiência pública** e ela não for realizada, a **licença não terá validade** (Resolução CONAMA 9/87).",
+        "O proprietário pode instituir **servidão ambiental**, por instrumento público ou particular ou termo administrativo, limitando o uso do imóvel para preservar recursos ambientais (Lei 6.938/81, art. 9º-A)."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Unidades de conservação (Lei 9.985/00)",
+      "cab": [
+        "Grupo",
+        "Unidades"
+      ],
+      "larguras": [
+        ".9fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "Proteção integral (uso indireto)",
+          "**Estação Ecológica** (preservação e pesquisa); **Reserva Biológica** (posse e domínio públicos, visitação só educacional); **Parque Nacional** (ecossistemas relevantes e beleza cênica, turismo ecológico); **Monumento Natural** (sítios raros, pode ter áreas particulares); **Refúgio de Vida Silvestre**"
+        ],
+        [
+          "Uso sustentável",
+          "**Área de Proteção Ambiental** (extensa, com ocupação humana); **Área de Relevante Interesse Ecológico** (pequena, pouca ocupação); **Floresta Nacional**; **Reserva Extrativista**; **Reserva de Fauna**; **Reserva de Desenvolvimento Sustentável**; **RPPN**"
+        ]
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Legislar: **concorrente**. Proteger e fiscalizar: **comum**.",
+        "Responsabilidade civil: **objetiva**, **risco integral**, **imprescritível**.",
+        "Pessoa jurídica responde **penalmente** por crime ambiental.",
+        "Prevenção: risco **certo**. Precaução: risco **incerto**.",
+        "Proteção integral: **5** unidades. Uso sustentável: **7**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Uma barragem de rejeitos rompeu após chuvas extraordinárias, causando grave dano ambiental. A mineradora alega força maior para afastar o dever de indenizar. Segundo o STJ, a alegação:"
+      ],
+      "opcoes": [
+        "deve ser acolhida, pois a força maior exclui o nexo causal.",
+        "não afasta a responsabilidade, pois o dano ambiental é regido pela teoria do risco integral.",
+        "só afasta a responsabilidade penal, mantida a civil.",
+        "transfere a responsabilidade ao Estado, que licenciou a barragem."
+      ],
+      "gabarito": "B",
+      "comentario": "A responsabilidade civil ambiental é **objetiva** e informada pela **teoria do risco integral**: o poluidor **não** pode invocar excludentes como **caso fortuito ou força maior** (STJ)."
+    }
+  ]
+}
