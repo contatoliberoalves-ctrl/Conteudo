@@ -1,0 +1,280 @@
+{
+  "id": "penal",
+  "nome": "Penal",
+  "arquivo": "Revisao-Gabaritada-Penal",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Penal"],
+    "ts": 200,
+    "sub": "Princípios, lei penal, teoria do crime, erro, excludentes, concursos e crimes em espécie: **o que mais cai na 1ª fase**, com tabelas, dicas numeradas e questões comentadas.",
+    "chips": ["10 capítulos", "Teoria do crime", "Concurso de crimes", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções e atualização legislativa. Os artigos citados são do Código Penal (CP), salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Princípios do Direito Penal", "sub": "Os limites ao poder de punir. Na prova, eles aparecem resolvendo casos concretos: **furar a orelha do bebê é lesão corporal?**"},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Reserva legal", "texto": "Crime e pena só podem ser criados por **lei em sentido estrito** (ordinária ou complementar). **Medida provisória não cria tipo penal** (art. 62, § 1º, I, b, da CF).", "ref": "art. 1º do CP; art. 5º, XXXIX, da CF"},
+      {"titulo": "Anterioridade", "texto": "Não há crime sem **lei anterior** que o defina, nem pena sem **prévia cominação** legal.", "ref": "art. 1º do CP"},
+      {"titulo": "Insignificância", "texto": "Lesão irrelevante ao bem jurídico não justifica o Direito Penal. Exclui a **tipicidade material**.", "ref": "construção do STF"},
+      {"titulo": "Adequação social", "texto": "Conduta que se encaixa no tipo, mas é **socialmente aceita**, não é típica.", "ref": "doutrina"},
+      {"titulo": "Especialidade", "texto": "No conflito aparente de normas, a **lei especial** prevalece sobre a geral.", "ref": "art. 12 do CP"},
+      {"titulo": "Extraterritorialidade", "texto": "Permite aplicar a lei brasileira a crimes cometidos **no exterior**, nos casos do art. 7º.", "ref": "art. 7º do CP"}
+    ]},
+    {"tipo": "mnemonico", "titulo": "Insignificância (STF): [[MARI]]", "itens": [
+      ["M", "Mínima ofensividade", "da conduta do agente"],
+      ["A", "Ausência de periculosidade", "social da ação"],
+      ["R", "Reduzidíssimo grau", "de reprovabilidade do comportamento"],
+      ["I", "Inexpressividade", "da lesão jurídica provocada"]
+    ]},
+    {"tipo": "jacaiu", "texto": ["A mãe que autoriza a enfermeira da maternidade a **furar a orelha** da filha recém-nascida **não comete lesão corporal**, pelo princípio da **adequação social**.", "Há ofensa à **reserva legal** na criação de tipo penal por **medida provisória**: o Presidente não pode criar crime por MP."]},
+    {"tipo": "resumo", "itens": [
+      "Crime só por **lei em sentido estrito**; MP **nunca**.",
+      "Insignificância exclui a **tipicidade material** (requisitos **MARI**).",
+      "Adequação social: conduta aceita **não é típica**.",
+      "Lei especial prevalece sobre a geral."
+    ]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Lei penal no tempo e no espaço", "sub": "**Quando** e **onde** o crime foi praticado, qual lei se aplica e quando a lei brasileira alcança fatos no exterior."},
+    {"tipo": "mnemonico", "titulo": "Tempo e lugar do crime: [[LUTA]]", "itens": [
+      ["LU", "Lugar: Ubiquidade", "onde ocorreu a ação ou omissão, no todo ou em parte, **ou** onde se produziu ou deveria se produzir o resultado (art. 6º)"],
+      ["TA", "Tempo: Atividade", "considera-se praticado o crime no momento da **ação ou omissão**, ainda que outro seja o do resultado (art. 4º)"]
+    ]},
+    {"tipo": "tabela", "titulo": "Sucessão de leis penais", "cab": ["Situação", "Efeito"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Abolitio criminis", "A lei nova deixa de considerar o fato crime: cessam a execução e os **efeitos penais** da sentença (os efeitos civis permanecem) (art. 2º)"],
+      ["Novatio legis in mellius", "Lei posterior mais benéfica **retroage**, mesmo depois do trânsito em julgado (art. 2º, parágrafo único)"],
+      ["Novatio legis in pejus", "Lei mais grave **não retroage** (art. 5º, XL, da CF)"],
+      ["Leis temporária e excepcional", "**Ultra-ativas**: aplicam-se aos fatos praticados durante sua vigência, mesmo depois de terminada (art. 3º)"],
+      ["Crime continuado ou permanente", "Aplica-se a lei mais grave se sua vigência é **anterior à cessação** da continuidade ou da permanência (**Súmula 711 do STF**)"]
+    ]},
+    {"tipo": "texto", "titulo": "Territorialidade (art. 5º)", "texto": ["Aplica-se a lei brasileira ao crime cometido no **território nacional**. Por extensão, também são território: embarcações e aeronaves **públicas ou a serviço do governo** brasileiro, onde estiverem; e embarcações e aeronaves brasileiras **mercantes ou privadas** no **alto-mar** ou no espaço aéreo correspondente. A lei brasileira também alcança crimes a bordo de aeronaves ou embarcações **estrangeiras privadas** em pouso ou voo no Brasil, ou em porto ou mar territorial brasileiro."]},
+    {"tipo": "comparar", "titulo": "Extraterritorialidade (art. 7º)", "lados": [
+      {"nome": "Incondicionada", "sub": "inciso I · aplica-se a lei brasileira sempre", "itens": ["Contra a **vida ou a liberdade do Presidente** da República", "Contra o patrimônio ou a fé pública da União, Estados, DF, Municípios e entidades da administração indireta", "Contra a **administração pública**, por quem está a seu serviço", "**Genocídio**, quando o agente for brasileiro ou domiciliado no Brasil"]},
+      {"nome": "Condicionada", "sub": "inciso II · depende das condições do § 2º", "itens": ["Crimes que o Brasil se obrigou a reprimir por **tratado**", "Praticados por **brasileiro**", "Praticados em aeronaves ou embarcações brasileiras privadas no exterior, se **lá não forem julgados**", "Condições: entrar no Brasil, dupla tipicidade, extradição admitida, não ter sido absolvido nem cumprido pena lá, punibilidade não extinta"]}
+    ]},
+    {"tipo": "pegadinha", "texto": ["Crime **permanente** iniciado sob a lei antiga e ainda em curso quando entra a lei mais grave: aplica-se a **lei mais grave** (Súmula 711). Não é retroatividade: o crime ainda estava sendo praticado."]},
+    {"tipo": "resumo", "itens": [
+      "Tempo: **atividade**. Lugar: **ubiquidade** (LUTA).",
+      "Lei mais benéfica **retroage**; mais grave **não**.",
+      "Temporária e excepcional: **ultra-ativas**.",
+      "Permanente e continuado: lei vigente antes da cessação, ainda que mais grave (Súmula 711)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Durante um sequestro que durou 20 dias, entrou em vigor lei que aumentou a pena do crime de extorsão mediante sequestro. A vítima foi libertada depois disso. Qual lei se aplica?"], "opcoes": [
+      "A lei anterior, pois a lei mais grave não retroage.",
+      "A lei nova, pois o crime é permanente e sua vigência é anterior à cessação da permanência.",
+      "A lei mais benéfica ao réu, em qualquer caso.",
+      "O juiz combina as duas leis, aplicando a parte mais favorável de cada uma."
+    ], "gabarito": "B", "comentario": "No crime **permanente**, a consumação se prolonga. Se a lei mais grave entra em vigor antes de cessar a permanência, ela se aplica (**Súmula 711 do STF**)."},
+
+    {"tipo": "secao", "n": 3, "titulo": "Fato típico e classificação dos crimes", "sub": "Conduta, resultado, nexo causal e tipicidade. E as classificações que a banca cobra: **omissivo próprio x impróprio**, permanente, habitual e continuado."},
+    {"tipo": "comparar", "titulo": "Omissivo próprio x omissivo impróprio", "lados": [
+      {"nome": "Omissivo próprio", "sub": "a omissão está descrita no próprio tipo", "itens": ["O tipo pune o **simples não fazer**", "Qualquer pessoa pode praticar", "Ex.: **omissão de socorro** (art. 135)", "Não admite tentativa"]},
+      {"nome": "Omissivo impróprio", "sub": "comissivo por omissão · art. 13, § 2º", "itens": ["Quem tinha o **dever de agir** (garantidor) responde pelo **resultado**", "Garantidor: dever legal de cuidado, quem assumiu a responsabilidade ou quem criou o risco", "Ex.: mãe que deixa de alimentar o filho, que morre: **homicídio**"]}
+    ]},
+    {"tipo": "jacaiu", "titulo": "O caso da diretora do orfanato", "texto": ["Odete, diretora de orfanato municipal, viu uma recreadora praticar ato libidinoso com uma criança de 9 anos e **não interveio** para não se complicar. Odete responde por **estupro de vulnerável** (art. 217-A), por omissão imprópria: como **garantidora** (art. 13, § 2º), tinha o dever de agir para evitar o resultado."]},
+    {"tipo": "tabela", "titulo": "Crime permanente x habitual x continuado", "cab": ["Classificação", "O que é", "Exemplo"], "larguras": [".9fr", "2fr", "1.3fr"], "linhas": [
+      ["Permanente", "**Uma só conduta** cuja consumação **se prolonga** no tempo, enquanto o agente quiser", "Sequestro e cárcere privado (art. 148)"],
+      ["Habitual", "Exige **reiteração** de atos para existir o crime; um ato isolado não é crime", "Curandeirismo (art. 284); exercício ilegal da medicina (art. 282)"],
+      ["Continuado", "**Vários crimes** da mesma espécie, em condições semelhantes de tempo, lugar e modo, reunidos por **ficção legal** (art. 71)", "Empregada que leva uma peça do faqueiro por dia até completar o jogo"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "**Crime plurissubsistente** é aquele cuja conduta pode ser dividida em **vários atos**, por isso admite tentativa.",
+      "**Crime de circulação** é o praticado com o uso de automóvel, sem ser necessariamente crime de trânsito.",
+      "**Crime vago** não tem sujeito passivo determinado: atinge a coletividade. Crime de **dupla subjetividade passiva** tem duas vítimas necessárias.",
+      "No **crime omissivo por comissão**, alguém age para impedir que o garantidor atue. Ex.: um desafeto tranca o médico na sala, e o paciente morre: responde o desafeto; o médico não.",
+      "O resultado só é imputável a quem lhe **deu causa**: considera-se causa a ação ou omissão sem a qual o resultado não teria ocorrido (art. 13).",
+      "No crime culposo, o agente **viola o dever objetivo de cuidado** por imprudência, negligência ou imperícia (art. 18, II)."
+    ]},
+    {"tipo": "comparar", "titulo": "Dolo eventual x culpa consciente", "lados": [
+      {"nome": "Dolo eventual", "itens": ["Prevê o resultado", "**Assume o risco** de produzi-lo: tanto faz", "Ex.: quer lesionar, mas aceita que a vítima possa morrer"]},
+      {"nome": "Culpa consciente", "itens": ["Prevê o resultado", "**Confia sinceramente** que ele não vai ocorrer, por sua habilidade", "Na **culpa inconsciente**, nem prevê o resultado, embora previsível"]}
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Omissivo próprio: omissão **no tipo** (omissão de socorro).",
+      "Omissivo impróprio: **garantidor** responde pelo resultado (art. 13, § 2º).",
+      "Permanente: **uma conduta** que se prolonga. Continuado: **vários crimes** reunidos.",
+      "Dolo eventual: **assume o risco**. Culpa consciente: **acredita que evita**."
+    ]},
+
+    {"tipo": "secao", "n": 4, "titulo": "Caminho do crime (iter criminis)", "sub": "Cogitação, preparação, execução e consumação. E o que acontece quando o agente **para no meio** ou **volta atrás**."},
+    {"tipo": "linha", "titulo": "As etapas do crime", "fases": [
+      {"nome": "Não puníveis", "passos": ["Cogitação", "Atos preparatórios (em regra)"]},
+      {"nome": "Puníveis", "passos": ["Início da execução", "Tentativa (se interrompida)", "Consumação"]},
+      {"nome": "Depois", "passos": ["Exaurimento", "Arrependimento posterior"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Tentativa e institutos vizinhos", "cab": ["Instituto", "O que acontece", "Consequência"], "larguras": [".9fr", "1.7fr", "1.4fr"], "linhas": [
+      ["Tentativa (art. 14, II)", "Iniciada a execução, não se consuma por **circunstâncias alheias** à vontade do agente", "Pena do consumado **reduzida de 1/3 a 2/3**"],
+      ["Desistência voluntária (art. 15)", "O agente **para a execução** por vontade própria", "Responde só pelos **atos já praticados**"],
+      ["Arrependimento eficaz (art. 15)", "Esgotada a execução, o agente **impede o resultado**", "Responde só pelos **atos já praticados**"],
+      ["Arrependimento posterior (art. 16)", "Crime **sem violência ou grave ameaça**; repara o dano ou restitui a coisa **até o recebimento da denúncia**, por ato voluntário", "Pena **reduzida de 1/3 a 2/3**"],
+      ["Crime impossível (art. 17)", "**Ineficácia absoluta do meio** ou **impropriedade absoluta do objeto** impedem a consumação", "**Não se pune** nem a tentativa"]
+    ]},
+    {"tipo": "pegadinha", "texto": ["Desistência voluntária e arrependimento eficaz são **ponte de ouro**: o agente responde só pelo que já fez (ex.: lesão corporal, não homicídio tentado). Arrependimento **posterior** é **ponte de prata**: o crime já se consumou, só reduz a pena."]},
+    {"tipo": "resumo", "itens": [
+      "Tentativa: reduz **1/3 a 2/3**.",
+      "Desistiu ou impediu o resultado: responde só pelos **atos praticados**.",
+      "Reparou o dano até o **recebimento da denúncia**, sem violência: reduz **1/3 a 2/3**.",
+      "Meio absolutamente ineficaz (arma de brinquedo para matar): **crime impossível**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Fábio envenenou a bebida de Gustavo com intenção de matá-lo. Arrependido, levou Gustavo ao hospital e forneceu o antídoto, salvando-lhe a vida. Gustavo ficou com lesões leves. Fábio responde por:"], "opcoes": [
+      "homicídio tentado.",
+      "lesão corporal, pelo arrependimento eficaz.",
+      "nenhum crime, por crime impossível.",
+      "homicídio tentado com pena reduzida pelo arrependimento posterior."
+    ], "gabarito": "B", "comentario": "Esgotada a execução, Fábio **impediu o resultado**: é **arrependimento eficaz** (art. 15), e ele responde só pelos **atos já praticados**, isto é, pela lesão corporal."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Erro", "sub": "Erro de tipo (essencial e acidental) e erro de proibição. A pergunta-chave: **o agente sabia o que estava fazendo?**"},
+    {"tipo": "tabela", "titulo": "Erro de tipo essencial (art. 20)", "cab": ["Espécie", "Exemplo", "Consequência"], "larguras": [".9fr", "1.7fr", "1.3fr"], "linhas": [
+      ["Inevitável (escusável)", "Atira num arbusto achando que é um animal e fere pessoa escondida; qualquer pessoa prudente erraria", "Exclui **dolo e culpa**: fato atípico"],
+      ["Evitável (inescusável)", "Com um mínimo de cuidado, teria percebido o erro", "Exclui o **dolo**, mas pune a **culpa**, se houver tipo culposo"]
+    ]},
+    {"tipo": "tabela", "titulo": "Erro de tipo acidental (não exclui o crime)", "cab": ["Espécie", "O que é", "Consequência"], "larguras": ["1fr", "1.8fr", "1.4fr"], "linhas": [
+      ["Sobre a pessoa (art. 20, § 3º)", "**Confunde** a vítima: quer matar A e mata B achando que era A", "Responde como se tivesse atingido a **vítima pretendida**"],
+      ["Sobre o objeto", "Confunde a **coisa** visada (quer furtar ouro e leva bijuteria)", "Irrelevante: responde pelo crime"],
+      ["Na execução: aberratio ictus (art. 73)", "Erro no **golpe**: mira em A, acerta B por falha na execução", "Responde como se atingisse A; atingindo os dois, **concurso formal**"],
+      ["Resultado diverso: aberratio criminis (art. 74)", "Atinge **bem jurídico diferente**: joga tijolo no carro de B e acerta a cabeça de C", "Responde por **culpa** pelo resultado produzido, se houver tipo culposo"],
+      ["Sobre o nexo causal", "O resultado ocorre por **causa diversa** da pretendida (joga a vítima, que julgava morta, no mar e ela morre afogada)", "Responde pelo **crime pretendido**"]
+    ]},
+    {"tipo": "comparar", "titulo": "Erro de tipo x erro de proibição", "lados": [
+      {"nome": "Erro de tipo", "sub": "art. 20", "itens": ["Erra sobre a **realidade** (o que está fazendo)", "Ex.: leva a mala alheia achando que é a sua", "Exclui o **dolo**"]},
+      {"nome": "Erro de proibição", "sub": "art. 21", "itens": ["Sabe o que faz, mas acha que é **permitido**", "Inevitável: **isenta de pena** (exclui a culpabilidade)", "Evitável: **reduz a pena de 1/6 a 1/3**"]}
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Erro de tipo inevitável: **sem crime**. Evitável: **culpa**, se prevista.",
+      "Erro sobre a pessoa: considera a **vítima pretendida**.",
+      "Aberratio criminis (coisa → pessoa): responde por **culpa**.",
+      "Erro de proibição inevitável: **isenta de pena**; evitável: **reduz 1/6 a 1/3**."
+    ]},
+
+    {"tipo": "secao", "n": 6, "titulo": "Ilicitude: as excludentes", "sub": "O fato é típico, mas **não é contrário ao Direito**: estado de necessidade, legítima defesa, estrito cumprimento do dever legal, exercício regular de direito (art. 23)."},
+    {"tipo": "comparar", "titulo": "Estado de necessidade x legítima defesa", "lados": [
+      {"nome": "Estado de necessidade", "sub": "art. 24", "itens": ["**Perigo atual**, que o agente **não provocou** por sua vontade nem podia evitar", "Salvar direito **próprio ou alheio**", "Sacrifício do bem ameaçado **não razoavelmente exigível** (ponderação)", "**Não** pode alegar quem tem **dever legal** de enfrentar o perigo (ex.: bombeiro)"]},
+      {"nome": "Legítima defesa", "sub": "art. 25", "itens": ["**Injusta agressão**, atual ou iminente", "A direito **próprio ou de outrem**", "Uso **moderado** dos **meios necessários**", "Também o agente de segurança que repele agressão a vítima mantida refém (art. 25, parágrafo único)"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **legítima defesa de terceiro** não depende da autorização dele quando o bem defendido é **indisponível** (ex.: a vida).",
+      "O **consentimento do ofendido** é causa **supralegal** de exclusão da ilicitude, desde que o bem seja **disponível** e o ofendido **capaz** de consentir, de forma livre e consciente, antes ou durante a conduta.",
+      "Há **excesso** punível em qualquer excludente: **doloso**, quando o agente quer ultrapassar os limites, ou **culposo**, quando ultrapassa por falta de cuidado (art. 23, parágrafo único)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Estado de necessidade: **perigo** atual não provocado.",
+      "Legítima defesa: **agressão injusta**, atual ou iminente, com **moderação**.",
+      "Bombeiro **não** alega estado de necessidade para fugir do perigo.",
+      "Excesso doloso ou culposo **é punido**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Durante um naufrágio, Hugo empurra Ivan para ficar com a única boia disponível, e Ivan morre afogado. Hugo não provocou o naufrágio. Sobre a conduta de Hugo, é correto afirmar que:"], "opcoes": [
+      "agiu em legítima defesa, pois Ivan disputava a boia.",
+      "agiu em estado de necessidade, que exclui a ilicitude.",
+      "praticou homicídio doloso, pois a vida de Ivan vale o mesmo que a sua.",
+      "agiu em exercício regular de direito."
+    ], "gabarito": "B", "comentario": "Não há **agressão injusta** de Ivan, e sim um **perigo atual** que Hugo não provocou. Diante de bens de igual valor (vida x vida), é **estado de necessidade** (art. 24), que exclui a ilicitude."},
+
+    {"tipo": "secao", "n": 7, "titulo": "Culpabilidade", "sub": "Imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa. Atenção às **coações** e à **embriaguez**."},
+    {"tipo": "comparar", "titulo": "Coação física x coação moral irresistível", "lados": [
+      {"nome": "Coação física irresistível", "itens": ["Força física externa impede o controle dos movimentos", "Não há **conduta** voluntária", "Exclui a **tipicidade** (fato atípico)"]},
+      {"nome": "Coação moral irresistível", "itens": ["**Ameaça** obriga a agir para evitar o mal prometido", "Há conduta, mas não se exige outro comportamento", "Exclui a **culpabilidade**; só o **coator** responde (art. 22)"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Embriaguez (art. 28)", "cab": ["Espécie", "Consequência"], "larguras": ["1.4fr", "2fr"], "linhas": [
+      ["Voluntária ou culposa", "**Não exclui** a imputabilidade (actio libera in causa)"],
+      ["Acidental completa (caso fortuito ou força maior)", "**Isenta de pena**: o agente era inteiramente incapaz de entender o caráter ilícito"],
+      ["Acidental incompleta", "**Reduz a pena** de 1/3 a 2/3"],
+      ["Preordenada", "Embriaga-se para cometer o crime: **agravante** (art. 61, II, l)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **embriaguez acidental** ocorre quando a pessoa ingere a substância **sem saber** do seu efeito ou é **obrigada** a ingeri-la. Se completa, afasta a culpabilidade.",
+      "São **inimputáveis** os menores de 18 anos (art. 27) e quem, por doença mental, era inteiramente incapaz de entender o caráter ilícito do fato ao tempo da ação (art. 26)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Coação **física**: exclui a **tipicidade**. Coação **moral**: exclui a **culpabilidade**.",
+      "Embriaguez voluntária **não** isenta.",
+      "Embriaguez acidental completa: **isenta de pena**."
+    ]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Concurso de pessoas", "sub": "Autoria, coautoria e participação. O Código adota a **teoria monista**: todos respondem pelo mesmo crime, na medida da culpabilidade."},
+    {"tipo": "mnemonico", "titulo": "Requisitos do concurso: [[PRLI]]", "itens": [
+      ["P", "Pluralidade", "de agentes e de condutas"],
+      ["R", "Relevância causal", "de cada conduta"],
+      ["L", "Liame subjetivo", "vontade de participar do crime do outro"],
+      ["I", "Identidade", "de infração penal para todos"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O CP adota, como regra, a **teoria monista** (art. 29): quem concorre para o crime incide nas penas a ele cominadas, **na medida de sua culpabilidade**. Há exceções pluralistas, como aborto com consentimento (arts. 124 e 126) e corrupção passiva e ativa.",
+      "Na **coautoria**, duas ou mais pessoas executam juntas o crime: todos são autores.",
+      "Na **participação**, o partícipe não executa: **induz ou instiga** (participação moral) ou **auxilia materialmente**, fornecendo meios, armas ou informações (cumplicidade).",
+      "**Participação de menor importância**: pena reduzida de **1/6 a 1/3** (art. 29, § 1º). Quem quis participar de crime **menos grave** responde pela pena deste (§ 2º).",
+      "**Não existe participação dolosa em crime culposo**.",
+      "As circunstâncias e condições de **caráter pessoal** não se comunicam, **salvo quando elementares** do crime (art. 30)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Requisitos: **PRLI**.",
+      "Teoria **monista**, com exceções pluralistas.",
+      "Menor importância: reduz **1/6 a 1/3**.",
+      "Elementar pessoal **se comunica** (ex.: funcionário público no peculato)."
+    ]},
+
+    {"tipo": "secao", "n": 9, "titulo": "Concurso de crimes, penas e extinção da punibilidade", "sub": "Como se calcula a pena quando há **vários crimes**, as espécies de pena e as causas que extinguem a punibilidade."},
+    {"tipo": "tabela", "titulo": "Concurso de crimes", "cab": ["Espécie", "Situação", "Pena"], "larguras": ["1fr", "1.6fr", "1.6fr"], "linhas": [
+      ["Material (art. 69)", "**Duas ou mais condutas**, dois ou mais crimes", "Penas **somadas** (cúmulo material)"],
+      ["Formal próprio (art. 70)", "**Uma conduta**, dois ou mais crimes, sem desígnios autônomos", "A pena **mais grave** (ou uma delas, se iguais) **aumentada de 1/6 até a metade**"],
+      ["Formal impróprio (art. 70, parte final)", "Uma conduta, mas com **desígnios autônomos** (quis os vários resultados)", "Penas **somadas**"],
+      ["Crime continuado (art. 71)", "Vários crimes da **mesma espécie**, em condições semelhantes de tempo, lugar e modo", "Uma pena **aumentada de 1/6 a 2/3**; no continuado específico (violência contra vítimas diferentes), **até o triplo**"]
+    ], "nota": "O concurso pode ser **homogêneo** (crimes iguais) ou **heterogêneo** (crimes diferentes). O formal nunca pode resultar em pena maior que a soma (concurso material benéfico)."},
+    {"tipo": "dica", "itens": [
+      "No Brasil, a continuidade delitiva é analisada pelos **requisitos objetivos** do art. 71 (tempo, lugar, modo de execução), embora o STJ exija também **unidade de desígnios**.",
+      "**Penas privativas de liberdade**: reclusão, detenção (e prisão simples nas contravenções).",
+      "**Penas restritivas de direitos** (art. 43): prestação pecuniária, perda de bens e valores, prestação de serviços à comunidade, interdição temporária de direitos e limitação de fim de semana.",
+      "A **prestação pecuniária** é o pagamento em dinheiro à vítima, a seus dependentes ou a entidade pública ou privada com destinação social.",
+      "Cabe substituir a prisão por restritiva de direitos quando a pena **não passa de 4 anos** e o crime é **sem violência ou grave ameaça**, ou se o crime for **culposo**, qualquer que seja a pena; o réu não pode ser reincidente em crime doloso (art. 44).",
+      "O **perdão judicial** extingue a punibilidade nos casos previstos em lei, quando as consequências do crime atingem o próprio agente de forma tão grave que a pena se torna desnecessária (art. 121, § 5º). A sentença é **declaratória** (Súmula 18 do STJ).",
+      "A **perempção** é sanção ao querelante **negligente** na ação penal privada (art. 60 do CPP).",
+      "No concurso de crimes, a extinção da punibilidade incide sobre a **pena de cada crime, isoladamente** (art. 119)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Material e formal impróprio: **soma**.",
+      "Formal próprio: **1/6 até a metade**.",
+      "Continuado: **1/6 a 2/3**; específico: **até o triplo**.",
+      "Restritiva de direitos: pena até **4 anos**, sem violência (ou culposo).",
+      "Prescrição no concurso: **cada crime isoladamente**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Joana, dirigindo com imprudência, atropelou e feriu três pedestres numa única manobra. Sobre o concurso de crimes e a pena, é correto afirmar que há:"], "opcoes": [
+      "concurso material, com soma das três penas.",
+      "concurso formal próprio, aplicando-se uma só pena aumentada de 1/6 até a metade.",
+      "crime continuado, com aumento de 1/6 a 2/3.",
+      "concurso formal impróprio, com soma das penas."
+    ], "gabarito": "B", "comentario": "Uma só **conduta** (culposa, sem desígnios autônomos) com vários resultados: **concurso formal próprio** (art. 70), com a pena mais grave aumentada de **1/6 até a metade**."},
+
+    {"tipo": "secao", "n": 10, "titulo": "Crimes em espécie", "sub": "Os tipos penais que mais aparecem, com o **verbo** e o artigo para não confundir na hora da prova."},
+    {"tipo": "tabela", "titulo": "Código Penal", "cab": ["Crime", "Conduta (núcleo do tipo)"], "larguras": ["1fr", "2.4fr"], "linhas": [
+      ["Homicídio (art. 121)", "**Matar** alguém"],
+      ["Lesão corporal (art. 129)", "**Ofender** a integridade corporal ou a saúde de outrem"],
+      ["Furto (art. 155)", "**Subtrair**, para si ou para outrem, coisa alheia móvel, **sem violência**"],
+      ["Roubo (art. 157)", "Subtrair coisa alheia móvel mediante **grave ameaça ou violência** a pessoa"],
+      ["Apropriação indébita (art. 168)", "**Apropriar-se** de coisa alheia móvel de que **já tem a posse** ou detenção"],
+      ["Estelionato (art. 171)", "**Obter vantagem ilícita**, em prejuízo alheio, induzindo ou mantendo alguém em **erro** por fraude"],
+      ["Estupro (art. 213)", "**Constranger** alguém, com violência ou grave ameaça, a ter conjunção carnal ou praticar outro ato libidinoso"],
+      ["Falsificação de documento público (art. 297)", "**Falsificar** ou alterar documento público verdadeiro"],
+      ["Peculato (art. 312)", "Funcionário **apropria-se** ou **desvia** dinheiro ou bem de que tem a posse em razão do cargo"],
+      ["Concussão (art. 316)", "Funcionário **exige** vantagem indevida em razão da função"],
+      ["Corrupção passiva (art. 317)", "Funcionário **solicita ou recebe** vantagem indevida, ou aceita a promessa dela"],
+      ["Corrupção ativa (art. 333)", "Particular **oferece ou promete** vantagem indevida a funcionário"],
+      ["Descaminho e contrabando (arts. 334 e 334-A)", "Iludir o pagamento de tributo na entrada ou saída de mercadoria **permitida** (descaminho); importar ou exportar mercadoria **proibida** (contrabando)"]
+    ]},
+    {"tipo": "pegadinha", "rotulo": "Exige, solicita ou oferece?", "texto": ["**Exigir** vantagem: **concussão**. **Solicitar ou receber**: **corrupção passiva**. **Oferecer ou prometer** (o particular): **corrupção ativa**. Furto x apropriação indébita: no furto o agente **tira** a coisa; na apropriação, **já tinha a posse** e decide não devolver."]},
+    {"tipo": "tabela", "titulo": "Legislação especial", "cab": ["Crime", "Lei e conduta"], "larguras": ["1fr", "2.4fr"], "linhas": [
+      ["Tráfico de drogas", "Lei 11.343/06, art. 33: importar, exportar, produzir, vender, ter em depósito, transportar ou fornecer drogas sem autorização"],
+      ["Lavagem de dinheiro", "Lei 9.613/98: **ocultar ou dissimular** a natureza, origem, localização ou propriedade de bens provenientes de infração penal"],
+      ["Racismo", "Lei 7.716/89: discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional. A **injúria racial** foi equiparada ao racismo (Lei 14.532/23)"],
+      ["Tortura", "Lei 9.455/97: constranger alguém com violência ou grave ameaça, causando sofrimento físico ou mental, para obter informação, provocar crime ou por discriminação, ou como castigo"],
+      ["Crimes ambientais", "Lei 9.605/98: condutas lesivas à fauna, flora e ao meio ambiente, inclusive praticadas por **pessoa jurídica**"],
+      ["Crimes de trânsito", "Lei 9.503/97: conduzir com capacidade alterada por álcool (art. 306), racha (art. 308), homicídio e lesão culposos na direção (arts. 302 e 303)"],
+      ["Crimes contra a ordem tributária", "Lei 8.137/90: suprimir ou reduzir tributo mediante fraude"],
+      ["Terrorismo", "Lei 13.260/16: atos de violência por razões de xenofobia, discriminação ou preconceito, para provocar **terror social ou generalizado**"],
+      ["Corrupção eleitoral", "Código Eleitoral, art. 299: dar, oferecer ou prometer vantagem para obter voto (compra de votos)"]
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Furto: **sem** violência. Roubo: **com** violência ou grave ameaça.",
+      "Concussão **exige**; corrupção passiva **solicita**; corrupção ativa **oferece**.",
+      "Apropriação indébita: já tinha a **posse**.",
+      "Injúria racial hoje é **equiparada ao racismo**."
+    ]}
+  ]
+}

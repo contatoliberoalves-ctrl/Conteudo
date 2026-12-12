@@ -268,7 +268,7 @@ function partir(b){ // move linhas (.r) até caber; devolve o resto (ou null)
   const todas=[...rows.children]; const resto=b.cloneNode(true); const rr=resto.querySelector('.rows'); rr.innerHTML='';
   const t=resto.querySelector('.tab-t,.res-s'); if(t) t.innerHTML+=' <span style="font-size:.6em;opacity:.7">(continuação)</span>';
   while(rows.children.length && !cabe()){ rr.insertBefore(rows.lastElementChild, rr.firstChild); }
-  if(!rows.children.length){ return 'tudo'; }
+  if(!rows.children.length){ while(rr.children.length) rows.appendChild(rr.firstElementChild); return 'tudo'; }
   return rr.children.length? resto : null;
 }
 nova();
