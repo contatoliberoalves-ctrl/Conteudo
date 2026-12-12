@@ -1,0 +1,754 @@
+{
+  "id": "novas-disciplinas",
+  "nome": "Novas disciplinas",
+  "arquivo": "Revisao-Gabaritada-Novas-Disciplinas",
+  "capa": {
+    "pre": "Três matérias",
+    "titulo": [
+      "Novas",
+      "disciplinas"
+    ],
+    "ts": 120,
+    "sub": "As três matérias que entraram na 1ª fase a partir do Exame 38, revisadas com tabelas, dicas numeradas e questões comentadas.",
+    "chips": [
+      "3 matérias",
+      "Direitos políticos",
+      "Benefícios",
+      "Orçamento"
+    ]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções. Artigos: Constituição Federal (CF), Código Eleitoral, Lei 9.504/97, LC 64/90, Lei 8.213/91, EC 103/19, Lei 4.320/64 e LC 101/00 (LRF). As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {
+      "tipo": "secao",
+      "n": 1,
+      "titulo": "Direito Eleitoral: direitos políticos",
+      "sub": "Anualidade eleitoral, capacidade ativa e passiva, **inelegibilidades** e perda ou suspensão dos direitos políticos."
+    },
+    {
+      "tipo": "lei",
+      "ref": "Art. 16 da CF · anualidade eleitoral",
+      "texto": "A lei que alterar o processo eleitoral entrará em vigor na data de sua publicação, não se aplicando à eleição que ocorra até um ano da data de sua vigência.",
+      "traducao": "a lei vale desde a publicação, mas só se aplica às eleições que acontecerem **mais de 1 ano** depois dela."
+    },
+    {
+      "tipo": "jacaiu",
+      "texto": [
+        "Faltando **um ano e meio** para as eleições, foi promulgada lei que altera o processo eleitoral. Partidos alegaram que ela não poderia valer na eleição seguinte. A aplicação é **constitucional**: o intervalo entre a vigência e a eleição respeita o prazo de **1 ano** do art. 16."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Direitos políticos positivos x negativos",
+      "lados": [
+        {
+          "nome": "Positivos",
+          "itens": [
+            "Direito de **sufrágio**",
+            "**Capacidade ativa**: votar",
+            "**Capacidade passiva**: ser votado (condições de elegibilidade)"
+          ]
+        },
+        {
+          "nome": "Negativos",
+          "itens": [
+            "Restrições à participação política",
+            "**Inelegibilidades**",
+            "**Perda e suspensão** dos direitos políticos"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Alistamento e voto (art. 14, § 1º)",
+      "cab": [
+        "Situação",
+        "Regra"
+      ],
+      "larguras": [
+        "1.4fr",
+        "2fr"
+      ],
+      "linhas": [
+        [
+          "Alfabetizados de **18 a 70 anos**",
+          "Alistamento e voto **obrigatórios**"
+        ],
+        [
+          "**16 e 17 anos**, **analfabetos** e **maiores de 70**",
+          "Alistamento e voto **facultativos**"
+        ],
+        [
+          "**Estrangeiros** e **conscritos** (durante o serviço militar obrigatório)",
+          "**Inalistáveis**: não votam nem são votados"
+        ]
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Condições de elegibilidade (art. 14, § 3º)",
+      "cab": [
+        "Condição",
+        "Detalhe"
+      ],
+      "larguras": [
+        "1fr",
+        "2fr"
+      ],
+      "linhas": [
+        [
+          "Nacionalidade brasileira",
+          "Nato ou naturalizado (alguns cargos são privativos de nato, art. 12, § 3º)"
+        ],
+        [
+          "Pleno exercício dos direitos políticos",
+          "Sem perda ou suspensão"
+        ],
+        [
+          "Alistamento e domicílio eleitoral",
+          "Domicílio na **circunscrição** há pelo menos 6 meses"
+        ],
+        [
+          "Filiação partidária",
+          "Pelo menos **6 meses** antes da eleição (Lei 9.504/97, art. 9º). **Não há candidatura avulsa**"
+        ],
+        [
+          "Idade mínima",
+          "**35** (Presidente, Vice e Senador), **30** (Governador e Vice), **21** (deputados, Prefeito, Vice e juiz de paz), **18** (Vereador)"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "São **inelegíveis** os **inalistáveis** e os **analfabetos** (art. 14, § 4º). Atenção: o analfabeto **pode votar**, mas **não pode ser votado**.",
+        "**Inelegibilidade reflexa**: são inelegíveis, no território de jurisdição do titular, o **cônjuge** e os **parentes consanguíneos ou afins até o 2º grau** ou por adoção do Presidente, Governador ou Prefeito, ou de quem os substituiu nos 6 meses anteriores ao pleito, **salvo** se já titular de mandato eletivo e candidato à **reeleição** (art. 14, § 7º).",
+        "A inelegibilidade impede a candidatura e pode decorrer de condenação criminal, rejeição de contas, entre outras hipóteses da **LC 64/90** (Lei da Ficha Limpa).",
+        "É inelegível quem **renunciou ao mandato** para escapar de processo de cassação (LC 64/90, art. 1º, I, k)."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Perda x suspensão dos direitos políticos (art. 15)",
+      "lados": [
+        {
+          "nome": "Perda",
+          "sub": "privação definitiva",
+          "itens": [
+            "**Cancelamento da naturalização** por sentença transitada em julgado",
+            "Perda da nacionalidade brasileira",
+            "**Recusa** de cumprir obrigação a todos imposta ou prestação alternativa (classificada pela doutrina majoritária como perda)"
+          ]
+        },
+        {
+          "nome": "Suspensão",
+          "sub": "privação temporária",
+          "itens": [
+            "**Incapacidade civil absoluta**",
+            "**Condenação criminal transitada em julgado**, enquanto durarem seus efeitos",
+            "**Improbidade administrativa** (art. 37, § 4º)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "A CF **veda a cassação** de direitos políticos (art. 15, caput). Só existem **perda** e **suspensão**, nas hipóteses do art. 15. Se a alternativa falar em cassação de direitos políticos, desconfie."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Lei eleitoral nova: só para eleição **mais de 1 ano** depois.",
+        "Inalistáveis: **estrangeiros e conscritos**. Inelegíveis: inalistáveis e **analfabetos**.",
+        "Reflexa: cônjuge e parentes **até o 2º grau**, salvo reeleição.",
+        "Cancelou naturalização: **perda**. Condenação criminal: **suspensão**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "João, analfabeto, 40 anos, quer se candidatar a vereador. Sobre sua situação, é correto afirmar que ele:"
+      ],
+      "opcoes": [
+        "não pode votar nem ser votado, pois é inalistável.",
+        "pode votar, de forma facultativa, mas é inelegível.",
+        "pode votar e ser votado, desde que filiado a partido.",
+        "é obrigado a votar e pode se candidatar a vereador."
+      ],
+      "gabarito": "B",
+      "comentario": "Para o analfabeto, alistamento e voto são **facultativos** (art. 14, § 1º, II, a), mas ele é **inelegível** (art. 14, § 4º)."
+    },
+    {
+      "tipo": "secao",
+      "n": 2,
+      "titulo": "Direito Eleitoral: partidos, eleições e crimes",
+      "sub": "Partidos e federações, sistemas eleitorais, regras do dia da eleição e os crimes eleitorais mais cobrados."
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Princípios dos partidos",
+          "texto": "Resguardar a **soberania nacional**, o **regime democrático**, o **pluripartidarismo** e os direitos fundamentais da pessoa humana.",
+          "ref": "art. 17 da CF"
+        },
+        {
+          "titulo": "Preceitos",
+          "texto": "**Caráter nacional**; proibição de receber recursos de entidade ou governo **estrangeiro**; **prestação de contas** à Justiça Eleitoral; funcionamento parlamentar de acordo com a lei.",
+          "ref": "art. 17, I a IV"
+        },
+        {
+          "titulo": "Registro",
+          "texto": "Adquirem personalidade jurídica no **registro civil** e registram o estatuto no **TSE**.",
+          "ref": "art. 17, § 2º"
+        },
+        {
+          "titulo": "Imunidade",
+          "texto": "Partidos e suas fundações têm **imunidade de impostos** sobre patrimônio, renda e serviços.",
+          "ref": "art. 150, VI, c"
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Dois ou mais partidos podem formar uma **federação**, que, depois de registrada no TSE, atua como **uma única agremiação**. Os partidos **preservam identidade e autonomia**, mas devem permanecer na federação por **pelo menos 4 anos**; quem sair antes fica impedido, entre outras consequências, de celebrar coligação nas **duas eleições seguintes** (Lei 14.208/21).",
+        "Os partidos devem destinar **no mínimo 30%** dos recursos do fundo partidário e do fundo eleitoral às **candidaturas femininas** (art. 17, § 8º, da CF, com a EC 117/22).",
+        "A **cláusula de barreira** (EC 97/17) exige desempenho mínimo nas eleições para a Câmara para o partido ter acesso ao **fundo partidário** e ao tempo de **rádio e TV**.",
+        "As **coligações** só são permitidas nas eleições **majoritárias** (art. 17, § 1º)."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Sistema majoritário x proporcional",
+      "lados": [
+        {
+          "nome": "Majoritário",
+          "itens": [
+            "Vence o **mais votado**",
+            "**Presidente, Governador, Prefeito e Senador**",
+            "**Maioria absoluta** com 2º turno: Presidente, Governador e Prefeito de Município com **mais de 200 mil eleitores**"
+          ]
+        },
+        {
+          "nome": "Proporcional",
+          "itens": [
+            "Vagas distribuídas conforme os votos do **partido** (quociente eleitoral e partidário)",
+            "**Deputados federais, estaduais e distritais e vereadores**",
+            "Um candidato **menos votado** pode ser eleito pela votação do partido"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Para concorrer a **outros cargos**, Presidente, Governadores e Prefeitos devem **renunciar até 6 meses** antes do pleito (desincompatibilização, art. 14, § 6º). Para a **reeleição**, não precisam.",
+        "O STF vedou o **prefeito itinerante**: a terceira eleição consecutiva para prefeito é proibida **mesmo em outro Município** (RE 637.485).",
+        "Nenhum eleitor pode ser **preso** desde **5 dias antes até 48 horas depois** da eleição, salvo em **flagrante delito**, por sentença criminal condenatória por crime inafiançável ou por desrespeito a salvo-conduto (art. 236 do Código Eleitoral).",
+        "O eleitor pode **justificar a ausência** em até **60 dias** após a eleição.",
+        "O **voto em trânsito** permite votar fora do domicílio eleitoral nas eleições gerais, em capitais e municípios com mais de 100 mil eleitores.",
+        "É vedado o **financiamento de campanhas por empresas** (STF, ADI 4650) e a propaganda eleitoral em **bens públicos e bens de uso comum** (Lei 9.504/97, art. 37).",
+        "O voto é **direto, secreto, universal e periódico** (cláusula pétrea), além de livre e personalíssimo. Candidatos eleitos podem ser cassados por **abuso de poder econômico ou político**."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Crimes eleitorais mais cobrados",
+      "cab": [
+        "Crime",
+        "Conduta",
+        "Pena"
+      ],
+      "larguras": [
+        ".9fr",
+        "2fr",
+        "1.1fr"
+      ],
+      "linhas": [
+        [
+          "Corrupção eleitoral (CE, art. 299)",
+          "**Dar, oferecer, prometer, solicitar ou receber** vantagem para obter ou dar voto, ainda que a oferta não seja aceita",
+          "Reclusão de até 4 anos e multa"
+        ],
+        [
+          "Coação eleitoral (CE, art. 301)",
+          "Usar **violência ou grave ameaça** para coagir alguém a votar ou não votar em alguém",
+          "Reclusão de até 4 anos e multa"
+        ],
+        [
+          "Concentração de eleitores (CE, art. 302)",
+          "Promover, no dia da eleição, concentração de eleitores para impedir ou fraudar o voto, inclusive com **transporte e alimento gratuitos**",
+          "Reclusão de 4 a 6 anos e multa"
+        ],
+        [
+          "Violação do sigilo do voto (CE, art. 312)",
+          "Violar ou tentar violar o sigilo do voto",
+          "Detenção de até 2 anos"
+        ],
+        [
+          "Fatos inverídicos (CE, art. 323)",
+          "Divulgar na propaganda fatos que sabe **inverídicos** sobre partidos ou candidatos, capazes de influenciar o eleitorado",
+          "Detenção de 2 meses a 1 ano ou multa"
+        ],
+        [
+          "Denunciação caluniosa eleitoral (CE, art. 326-A)",
+          "Dar causa a investigação ou processo contra alguém que sabe inocente, **com finalidade eleitoral**",
+          "Reclusão de 2 a 8 anos e multa"
+        ],
+        [
+          "Boca de urna (Lei 9.504/97, art. 39, § 5º)",
+          "No dia da eleição: alto-falantes, comício ou carreata, **arregimentação de eleitor** ou propaganda de boca de urna",
+          "Detenção de 6 meses a 1 ano"
+        ]
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Federação: **4 anos** no mínimo, atua como partido único.",
+        "Majoritário: Executivo e **Senado**; proporcional: deputados e **vereadores**.",
+        "Desincompatibilização: **6 meses** para outro cargo; reeleição não precisa.",
+        "Eleitor não é preso de **5 dias antes a 48h depois**, salvo flagrante.",
+        "Empresa **não** financia campanha (ADI 4650)."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 3,
+      "titulo": "Direito Previdenciário: seguridade e segurados",
+      "sub": "O tripé da seguridade, os princípios do art. 194 e **quem é segurado e dependente** no RGPS."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O tripé da seguridade social (art. 194 da CF)",
+      "texto": [
+        "A seguridade social é o conjunto de ações do Poder Público e da sociedade para assegurar os direitos à **saúde** (universal, sem contribuição), à **assistência social** (a quem dela precisar, **sem contribuição**) e à **previdência social** (de caráter **contributivo** e filiação obrigatória)."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Princípios da seguridade (art. 194, parágrafo único)",
+      "cab": [
+        "Princípio",
+        "O que significa"
+      ],
+      "larguras": [
+        "1.2fr",
+        "2fr"
+      ],
+      "linhas": [
+        [
+          "Universalidade da cobertura e do atendimento",
+          "Proteger todos os riscos sociais (cobertura) e todas as pessoas (atendimento). Estrangeiros residentes têm direito ao **BPC** (STF, RE 587.970)"
+        ],
+        [
+          "Uniformidade e equivalência urbano e rural",
+          "Os **mesmos benefícios** para urbanos e rurais, com valores equivalentes"
+        ],
+        [
+          "Seletividade e distributividade",
+          "Priorizar as prestações **essenciais** e distribuir renda"
+        ],
+        [
+          "Irredutibilidade do valor dos benefícios",
+          "O benefício não pode ser **reduzido** nominalmente"
+        ],
+        [
+          "Equidade na forma de participação no custeio",
+          "Contribui mais quem pode mais"
+        ],
+        [
+          "Diversidade da base de financiamento",
+          "Várias fontes de custeio (empregadores, trabalhadores, receitas de concursos de prognósticos...)"
+        ],
+        [
+          "Caráter democrático e descentralizado",
+          "Gestão com participação de **trabalhadores, empregadores, aposentados e governo**"
+        ]
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Segurados do RGPS",
+      "lados": [
+        {
+          "nome": "Obrigatórios",
+          "sub": "art. 11 da Lei 8.213/91",
+          "itens": [
+            "**Empregado**",
+            "**Empregado doméstico**",
+            "**Contribuinte individual** (autônomos, empresários)",
+            "**Trabalhador avulso**",
+            "**Segurado especial** (produtor rural em regime de economia familiar, pescador artesanal)"
+          ]
+        },
+        {
+          "nome": "Facultativos",
+          "sub": "art. 13",
+          "itens": [
+            "Maior de **16 anos**",
+            "Que **não exerce atividade remunerada** que o filie obrigatoriamente",
+            "Ex.: dona de casa, estudante",
+            "**Vedado** a quem participa de regime próprio (art. 201, § 5º, da CF)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Dependentes (art. 16 da Lei 8.213/91)",
+      "cab": [
+        "Classe",
+        "Quem",
+        "Dependência econômica"
+      ],
+      "larguras": [
+        ".5fr",
+        "2fr",
+        "1.2fr"
+      ],
+      "linhas": [
+        [
+          "1ª",
+          "**Cônjuge**, **companheiro** e **filho menor de 21 anos** ou inválido ou com deficiência intelectual, mental ou grave",
+          "**Presumida**"
+        ],
+        [
+          "2ª",
+          "**Pais**",
+          "Precisa ser **comprovada**"
+        ],
+        [
+          "3ª",
+          "**Irmão menor de 21 anos** ou inválido ou com deficiência intelectual, mental ou grave",
+          "Precisa ser **comprovada**"
+        ]
+      ],
+      "nota": "A existência de dependente de uma classe **exclui** os das classes seguintes."
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Quem exerce **mais de uma atividade** remunerada sujeita ao RGPS é filiado obrigatoriamente **em relação a cada uma** delas (art. 11, § 2º).",
+        "Só se admitem critérios diferenciados de aposentadoria para segurados **com deficiência** (com avaliação biopsicossocial) e para quem trabalha com **efetiva exposição a agentes nocivos** à saúde, vedada a caracterização por categoria profissional (art. 201, § 1º, da CF).",
+        "A competência para legislar sobre **previdência social** é **concorrente** entre União, Estados e DF (art. 24, XII, da CF)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Seguridade: **saúde + assistência + previdência**; só a previdência exige contribuição.",
+        "Obrigatórios: empregado, doméstico, contribuinte individual, avulso e **segurado especial**.",
+        "Facultativo: **16 anos**, sem atividade remunerada; vedado a quem tem regime próprio.",
+        "Dependentes: classe 1 com dependência **presumida**; uma classe **exclui** as seguintes."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 4,
+      "titulo": "Direito Previdenciário: benefícios",
+      "sub": "As aposentadorias depois da **EC 103/19**, os benefícios por incapacidade, os de proteção à família e o BPC."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Aposentadoria por idade no RGPS (EC 103/19)",
+      "cab": [
+        "Segurado",
+        "Idade mínima",
+        "Tempo mínimo"
+      ],
+      "linhas": [
+        [
+          "Urbano: homem",
+          "**65 anos**",
+          "20 anos de contribuição (15 para quem já era filiado antes da EC 103/19)"
+        ],
+        [
+          "Urbana: mulher",
+          "**62 anos**",
+          "15 anos de contribuição"
+        ],
+        [
+          "Rural: homem",
+          "**60 anos**",
+          "15 anos de atividade rural"
+        ],
+        [
+          "Rural: mulher",
+          "**55 anos**",
+          "15 anos de atividade rural"
+        ]
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Benefícios do RGPS",
+      "cab": [
+        "Grupo",
+        "Benefícios"
+      ],
+      "larguras": [
+        "1fr",
+        "2.3fr"
+      ],
+      "linhas": [
+        [
+          "Por incapacidade",
+          "**Auxílio por incapacidade temporária** (antigo auxílio-doença), **auxílio-acidente** e **aposentadoria por incapacidade permanente** (antiga aposentadoria por invalidez)"
+        ],
+        [
+          "Proteção à família",
+          "**Pensão por morte**, **auxílio-reclusão**, **salário-maternidade** e **salário-família**"
+        ],
+        [
+          "Programáveis",
+          "Aposentadoria **programada** (por idade e tempo de contribuição), do **professor**, **especial** (agentes nocivos) e da **pessoa com deficiência**"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A **aposentadoria por incapacidade permanente** exige incapacidade **total e permanente** para o trabalho, com qualidade de segurado **anterior** à incapacidade, e é paga enquanto durar a incapacidade.",
+        "A **carência** é o número mínimo de contribuições mensais para ter direito ao benefício: **12** para os benefícios por incapacidade (dispensada em acidente de qualquer natureza) e **180** para a aposentadoria programada (arts. 25 e 26 da Lei 8.213/91).",
+        "O **salário de benefício** é a base de cálculo da renda mensal. Desde a EC 103/19, é a média de **100% dos salários de contribuição** desde julho de 1994, e o benefício é de **60% da média + 2%** por ano que exceder 20 anos de contribuição (homem) ou 15 (mulher).",
+        "Nenhum benefício que substitua o salário de contribuição pode ser **inferior ao salário mínimo** (art. 201, § 2º, da CF).",
+        "O **salário-família** é pago ao segurado de **baixa renda** com filhos de até **14 anos** ou inválidos.",
+        "O **auxílio-reclusão** é pago aos **dependentes** do segurado de **baixa renda** preso em **regime fechado**.",
+        "O **BPC** (Benefício de Prestação Continuada) é **assistencial**, não previdenciário: **um salário mínimo** à pessoa com deficiência ou ao idoso que comprove não ter meios de se manter (art. 203, V, da CF). **Não exige contribuição** e não gera 13º nem pensão.",
+        "A **previdência complementar** é facultativa e autônoma em relação ao RGPS, oferecida por entidades **abertas** (bancos e seguradoras) ou **fechadas** (fundos de pensão).",
+        "Para servidores, lei complementar de cada ente pode fixar idade e tempo diferenciados na aposentadoria **especial** por exposição a agentes nocivos (art. 40, § 4º-C, da CF)."
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "**BPC não é aposentadoria** nem benefício previdenciário: é **assistência social**. Não exige contribuição, mas exige **miserabilidade**. E não deixa **pensão por morte**."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Idade urbana: **65 (H) / 62 (M)**. Rural: **60 (H) / 55 (M)**.",
+        "Carência: **12** (incapacidade) e **180** (aposentadoria).",
+        "Cálculo: **60% da média + 2%** por ano a mais.",
+        "Benefício substitutivo: nunca **abaixo do salário mínimo**.",
+        "BPC: **assistencial**, 1 salário mínimo, sem contribuição."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Maria, 56 anos, trabalhadora rural em regime de economia familiar há 20 anos, procura o INSS para se aposentar. Sobre o pedido, é correto afirmar que ela:"
+      ],
+      "opcoes": [
+        "não tem direito, pois a idade mínima da mulher é 62 anos.",
+        "tem direito à aposentadoria por idade rural, pois a idade mínima da trabalhadora rural é 55 anos.",
+        "só terá direito aos 60 anos.",
+        "tem direito apenas ao BPC."
+      ],
+      "gabarito": "B",
+      "comentario": "A aposentadoria por idade do trabalhador rural exige **60 anos (homem)** e **55 anos (mulher)**, com 15 anos de atividade rural (art. 201, § 7º, II, da CF). Maria preenche os requisitos."
+    },
+    {
+      "tipo": "secao",
+      "n": 5,
+      "titulo": "Direito Financeiro: orçamento",
+      "sub": "As três leis orçamentárias (**PPA, LDO e LOA**), os princípios e as vedações constitucionais."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "As leis orçamentárias (art. 165 da CF)",
+      "cab": [
+        "Lei",
+        "Prazo",
+        "Conteúdo"
+      ],
+      "larguras": [
+        ".5fr",
+        ".7fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "PPA",
+          "**4 anos**",
+          "**Diretrizes, objetivos e metas** da administração para as **despesas de capital** e as relativas aos programas de **duração continuada**. Nenhum investimento que ultrapasse um exercício pode começar sem estar no PPA"
+        ],
+        [
+          "LDO",
+          "**1 ano**",
+          "**Metas e prioridades** da administração; **orienta a elaboração da LOA**; dispõe sobre **alterações na legislação tributária**; estabelece a política das agências oficiais de fomento"
+        ],
+        [
+          "LOA",
+          "**1 ano**",
+          "**Estima a receita e fixa a despesa**: orçamento **fiscal**, orçamento de **investimento** das estatais e orçamento da **seguridade social**"
+        ]
+      ],
+      "nota": "A iniciativa das três leis é **privativa do chefe do Poder Executivo** (art. 165, caput)."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Princípios orçamentários",
+      "cab": [
+        "Princípio",
+        "O que significa"
+      ],
+      "larguras": [
+        ".9fr",
+        "2.3fr"
+      ],
+      "linhas": [
+        [
+          "Legalidade",
+          "Receitas, despesas e operações financeiras dependem de **lei**"
+        ],
+        [
+          "Unidade",
+          "Um **único orçamento** para cada ente federativo, reunindo os dos Poderes"
+        ],
+        [
+          "Universalidade",
+          "Todas as receitas e despesas devem constar do orçamento"
+        ],
+        [
+          "Anualidade",
+          "O orçamento vale por **um exercício financeiro**"
+        ],
+        [
+          "Exclusividade",
+          "A LOA **não conterá matéria estranha** à previsão da receita e à fixação da despesa, salvo autorização para **créditos suplementares** e **operações de crédito** (art. 165, § 8º)"
+        ],
+        [
+          "Não afetação",
+          "É vedado vincular a receita de **impostos** a órgão, fundo ou despesa, salvo exceções constitucionais (art. 167, IV)"
+        ],
+        [
+          "Economicidade",
+          "Melhor resultado com o **menor custo** (art. 70)"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "O **orçamento público** é instrumento de planejamento: **estima** as receitas e **fixa** as despesas para o exercício.",
+        "A competência para legislar sobre **direito financeiro** é **concorrente** entre União, Estados e DF (art. 24, I): a União faz **normas gerais**, os Estados suplementam e, sem lei federal, exercem competência plena.",
+        "Todos os entes federados têm **autonomia financeira** e elaboram seus próprios orçamentos.",
+        "O **Judiciário** elabora sua proposta orçamentária dentro dos limites da LDO (art. 99). Nos Estados, a proposta do Legislativo cabe à **Mesa da Assembleia** e a do Judiciário ao **Tribunal de Justiça**.",
+        "**Créditos adicionais**: **suplementares** (reforçam dotação existente), **especiais** (despesa sem dotação específica) e **extraordinários** (despesas **imprevisíveis e urgentes**, como guerra, comoção interna ou calamidade, abertos por **medida provisória**) (art. 167, § 3º)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "PPA: **4 anos**, metas de capital. LDO: **metas e prioridades**, orienta a LOA. LOA: **receita e despesa** do ano.",
+        "Iniciativa: **privativa do Executivo**.",
+        "Exclusividade: LOA só com receita e despesa (salvo créditos suplementares e operações de crédito).",
+        "Crédito extraordinário: **imprevisível e urgente**, por **MP**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "O projeto de LOA do Município Alfa incluiu um artigo que altera o regime jurídico dos servidores municipais. O dispositivo:"
+      ],
+      "opcoes": [
+        "é válido, pois a LOA pode tratar de qualquer matéria financeira.",
+        "viola o princípio da exclusividade orçamentária.",
+        "viola apenas o princípio da anualidade.",
+        "é válido se aprovado por maioria absoluta."
+      ],
+      "gabarito": "B",
+      "comentario": "Pelo **princípio da exclusividade** (art. 165, § 8º), a LOA não pode conter dispositivo estranho à **previsão da receita e à fixação da despesa**, salvo autorização para créditos suplementares e operações de crédito."
+    },
+    {
+      "tipo": "secao",
+      "n": 6,
+      "titulo": "Direito Financeiro: receita, despesa e responsabilidade fiscal",
+      "sub": "Classificações da receita e da despesa e os pontos centrais da **Lei de Responsabilidade Fiscal**."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Receitas originárias x derivadas",
+      "lados": [
+        {
+          "nome": "Originárias",
+          "itens": [
+            "Vêm da exploração do **patrimônio do próprio Estado**",
+            "Regime de direito **privado**",
+            "Ex.: aluguéis de imóveis públicos, preços públicos, dividendos de estatais"
+          ]
+        },
+        {
+          "nome": "Derivadas",
+          "itens": [
+            "Vêm do **patrimônio dos particulares**, por imposição",
+            "Regime de direito **público**",
+            "Ex.: **tributos** e multas"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Classificações da despesa",
+      "cab": [
+        "Critério",
+        "Espécies"
+      ],
+      "larguras": [
+        "1fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "Categoria econômica (Lei 4.320/64)",
+          "**Correntes** (custeio da máquina, pessoal, juros) e **de capital** (investimentos, inversões financeiras, amortização da dívida)"
+        ],
+        [
+          "Periodicidade",
+          "**Ordinárias** (rotina, ex.: pessoal), **extraordinárias** (imprevisíveis e urgentes, ex.: guerra) e **especiais** (previsíveis, mas sem data certa, ex.: sentença judicial)"
+        ],
+        [
+          "Competência",
+          "Federais, estaduais, distritais e municipais"
+        ],
+        [
+          "Extensão",
+          "**Internas** (no território do ente) e **externas** (fora do país, em moeda estrangeira)"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "As **entradas compensatórias** (ex.: cauções e depósitos em garantia) não são receita pública, porque não acrescem o patrimônio do ente: entram com previsão de saída.",
+        "A **LRF** (LC 101/00) fixa regras de endividamento, gastos com pessoal e **transparência**. Limite de despesa com pessoal: **50%** da receita corrente líquida na **União** e **60%** nos **Estados e Municípios** (art. 19).",
+        "**Renúncia de receita** (isenção, remissão, anistia, subsídio) exige **estimativa do impacto orçamentário-financeiro** e medidas de **compensação** ou demonstração de que não afeta as metas fiscais (LRF, art. 14).",
+        "Os **convênios** são instrumentos de cooperação entre entes públicos, ou entre eles e entidades privadas, para atividades de interesse comum.",
+        "A **contribuição de melhoria** é tributo, ou seja, **receita derivada**, e não despesa.",
+        "Os pagamentos da Fazenda por sentença judicial seguem a **ordem cronológica dos precatórios** (art. 100 da CF)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Originária: **patrimônio do Estado**. Derivada: **tributos**.",
+        "Despesa corrente: **custeio**. De capital: **investimento**.",
+        "Caução **não é receita** (entrada compensatória).",
+        "LRF: pessoal até **50%** (União) e **60%** (Estados e Municípios) da RCL.",
+        "Renúncia de receita: **impacto + compensação**."
+      ]
+    }
+  ]
+}
