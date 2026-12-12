@@ -1,6 +1,16 @@
-<title>Gran Dooces Natal</title>
-<meta name="claude:search" content="Página de vendas de Natal da confeitaria Gran Dooces: vídeo dos panetones sendo abertos, cardápio com preços (Chocotone Recheado, Panetone Dubai, Panetone de Pistache e Mini Panetone), brinde Mini Jesus, condições para empresas e sacola que envia o pedido pronto pelo WhatsApp. Visual vinho e branco com detalhes dourados; Torta Gelada Marlene de chocolate (valor pelo WhatsApp); brownies em breve.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gran Dooces · Panetones de Natal sob encomenda</title>
+<meta name="description" content="Panetones de Natal recheados da Gran Dooces, sob encomenda em Petrolina e Juazeiro. Chocotone, Dubai, Pistache, Mini e Torta Gelada Marlene. Embalagem inclusa e brinde Mini Jesus.">
+<meta name="theme-color" content="#6D0F1E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gran Dooces · Panetones de Natal">
+<meta property="og:description" content="Panetones de Natal recheados da Gran Dooces, sob encomenda em Petrolina e Juazeiro. Chocotone, Dubai, Pistache, Mini e Torta Gelada Marlene. Embalagem inclusa e brinde Mini Jesus.">
+<meta property="og:image" content="video-capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236D0F1E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23E8CF95' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,100&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -174,6 +184,15 @@ footer h4{font-size:14px;color:var(--ou);margin-bottom:10px}
 footer p,footer a{color:#F1D9DC;font-size:16px;text-decoration:none;display:block;line-height:1.85}
 footer a:hover{color:#fff}
 .fim{border-top:1px solid rgba(255,255,255,.18);margin-top:36px;padding-top:18px;font-size:14px;color:#E2BFC4;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* festival */
+.fest{background:var(--vi3);color:#fff;padding-block:22px;position:relative;overflow:hidden}
+.fest .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.fest .fi{width:86px;height:86px;border-radius:18px;overflow:hidden;flex:none}
+.fest .fi img{width:100%;height:100%;object-fit:cover}
+.fest small{display:block;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ou)}
+.fest b{display:block;font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin-top:4px}
+.fest span{display:block;color:#E2BFC4;font-size:15px;margin-top:4px}
+@media(max-width:760px){.fest .wrap{grid-template-columns:auto minmax(0,1fr)}.fest .btn{grid-column:1/-1}.fest .fi{width:68px;height:68px}}
 /* barra do celular */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-top:1px solid var(--li);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -12px 30px -16px rgba(86,10,23,.35);transform:translateY(110%);transition:transform .35s}
 .barra.on{transform:none}
@@ -196,9 +215,11 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
+</head>
+<body>
 <header class="nav"><div class="wrap">
   <a class="logo f" href="#topo"><b>Gran Dooces</b><small>CONFEITARIA</small></a>
-  <nav><a href="#cardapio">Cardápio</a><a href="#brinde">Brinde</a><a href="#torta">Torta</a><a href="#empresas">Empresas</a><a href="#pedido">Encomendar</a></nav>
+  <nav><a href="festival.html">Festival 17/12</a><a href="#cardapio">Cardápio</a><a href="#brinde">Brinde</a><a href="#torta">Torta</a><a href="#empresas">Empresas</a><a href="#pedido">Encomendar</a></nav>
   <a class="btn b-vi sac" href="#pedido"><span>Sacola</span><i id="nsac">0</i></a>
 </div></header>
 
@@ -219,6 +240,12 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:
     <video id="vid" src="video.mp4" poster="video-capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Panetones da Gran Dooces sendo abertos, com recheio de chocolate e de pistache"></video>
     <div class="tag"><span><b>Brinde: Mini Jesus</b>em cada panetone de 650 g</span></div>
   </div>
+</div></section>
+
+<section class="fest band" id="festival"><div class="wrap">
+  <div class="fi"><img src="img/fest-choc.webp" alt=""></div>
+  <div><small>Quinta, 17/12 · a partir das 14h</small><b>Festival de Fatias de Panetone Recheados</b><span>Oito sabores em fatia, no Churrasco Grego do Thiago · Vila Eduardo, Petrolina</span></div>
+  <a class="btn b-ou" href="festival.html">Ver o festival</a>
 </div></section>
 
 <section class="vant band"><div class="wrap">
@@ -412,3 +439,6 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAtt
 desenha();
 }
 </script>
+
+</body>
+</html>
