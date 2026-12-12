@@ -143,6 +143,30 @@ const CAPAS = {
           <span style="position:absolute;left:-14px;top:-14px;width:54px;height:54px;border-radius:50%;background:${COR.vermelho};color:#fff;display:flex;align-items:center;justify-content:center;${TITULO};font-size:34px;line-height:1">${i + 1}</span></div>`).join('')}</div>
       ${pe(t)}`;
   },
+  // Raio-X da prova: título no alto e grade "tema × exame" (células com quantas questões caíram),
+  // com o total por linha e um selo vermelho. Campos: pre, titulo, texto, colunas (["OAB 43"…]),
+  // linhas ([{tema, v: [1, 0, 2…]}]), selo (linhas do selo), ts.
+  raiox(s, t) {
+    const cols = lista(s.colunas), ls = lista(s.linhas);
+    const max = Math.max(1, ...ls.flatMap(l => l.v));
+    const celula = n => n
+      ? `<div style="height:64px;display:flex;align-items:center;justify-content:center;background:${n >= max ? COR.vermelho : COR.azul};opacity:${n >= max ? 1 : .55 + .45 * n / max};${TITULO};font-size:44px;color:#fff">${n}</div>`
+      : `<div style="height:64px;border:3px dashed rgba(255,255,255,.22);box-sizing:border-box"></div>`;
+    const grade = `<div style="display:grid;grid-template-columns:330px repeat(${cols.length},1fr) 78px;gap:10px;align-items:center">
+        <div></div>${cols.map(c => `<div style="text-align:center;font-size:24px;font-weight:800;letter-spacing:.08em;color:${COR.azulClaro}">${esc(c)}</div>`).join('')}<div style="text-align:center;font-size:22px;font-weight:800;letter-spacing:.08em;color:${COR.azulClaro}">TOTAL</div>
+        ${ls.map(l => `<div style="font-size:31px;font-weight:700;line-height:1.05;color:#fff">${esc(l.tema)}</div>${l.v.map(celula).join('')}<div style="text-align:center;${TITULO};font-size:54px;color:#fff">${l.v.reduce((a, b) => a + b, 0)}</div>`).join('')}
+      </div>`;
+    return `<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(143,176,255,.06) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(143,176,255,.06) 0 2px,transparent 2px 54px)"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:14px;background:${COR.vermelho}"></div>
+      <div data-area style="position:absolute;left:90px;right:90px;top:110px;display:flex;flex-direction:column;align-items:flex-start;gap:22px;z-index:3">
+        ${s.pre ? `<span style="display:flex;align-items:center;gap:14px;background:#fff;color:${COR.navy};font-size:30px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px"><i style="width:18px;height:18px;border-radius:50%;background:${COR.vermelho}"></i>${esc(s.pre)}</span>` : ''}
+        ${ttl(s.titulo, TEMAS.dark, s.ts || 150, ';line-height:.9')}
+        ${s.texto ? `<div data-corpo style="font-size:40px;font-weight:600;line-height:1.2;color:#E4E8F0">${rico(lista(s.texto)[0], TEMAS.dark)}</div>` : ''}
+      </div>
+      ${s.selo ? `<div data-objeto style="position:absolute;right:60px;top:${s.seloY || 300}px;width:180px;height:180px;border-radius:50%;background:${COR.vermelho};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:4;text-align:center">${lista(s.selo).map((l, i) => `<div style="${i === 0 ? `${TITULO};font-size:84px;line-height:.85` : 'font-size:21px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.15'}">${esc(l)}</div>`).join('')}</div>` : ''}
+      <div style="position:absolute;left:90px;right:90px;bottom:${s.base || 170}px;padding:30px 30px 26px;background:rgba(10,18,32,.72);border:2px solid rgba(143,176,255,.25);z-index:3">${grade}</div>
+      ${pe(t, true)}`;
+  },
   // "Teses que caíram na <peça>": sigla gigante, nome por extenso, fichas dos exames e carimbo JÁ CAIU.
   teses(s, t) {
     const exames = lista(s.exames);
