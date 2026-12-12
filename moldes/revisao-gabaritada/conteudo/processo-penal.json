@@ -1,0 +1,320 @@
+{
+  "id": "processo-penal",
+  "nome": "Processo Penal",
+  "arquivo": "Revisao-Gabaritada-Processo-Penal",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Processo", "Penal"],
+    "ts": 120,
+    "sub": "Do inquérito aos recursos: **o que mais cai na 1ª fase**, explicado com tabelas, linha do tempo, dicas numeradas e questões comentadas.",
+    "chips": ["9 capítulos", "Linha do tempo", "Tabela dos recursos", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original. Os artigos citados são do Código de Processo Penal (CPP), salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Linha do tempo do processo penal", "sub": "Antes de decorar regra solta, entenda **onde cada ato fica** no caminho do processo. A banca adora perguntar o que vem antes e o que vem depois."},
+    {"tipo": "linha", "titulo": "O caminho completo (procedimento comum ordinário)", "fases": [
+      {"nome": "Investigação", "passos": ["Notícia do crime", "Inquérito policial (ou outra peça informativa)", "Relatório", "Denúncia (MP) ou queixa-crime (ofendido)"]},
+      {"nome": "1ª instância", "passos": ["Recebimento da denúncia", "Citação pessoal", "Resposta à acusação (10 dias)", "Absolvição sumária?", "Audiência de instrução e julgamento", "Alegações finais orais ou memoriais", "Sentença"]},
+      {"nome": "2ª instância", "passos": ["Apelação", "Recebimento do recurso", "Contrarrazões", "Acórdão"]},
+      {"nome": "Depois", "passos": ["Trânsito em julgado", "Execução penal", "Agravo em execução", "Revisão criminal e habeas corpus"]}
+    ]},
+    {"tipo": "texto", "titulo": "Lendo a linha do tempo", "texto": [
+      "O processo penal começa, na maioria das vezes, com uma **fase extrajudicial** (o inquérito), em que a polícia junta elementos de autoria e materialidade. Com esses elementos, o titular da ação oferece a **denúncia** (crimes de ação pública, pelo Ministério Público) ou a **queixa-crime** (crimes de ação privada, pelo ofendido).",
+      "Recebida a inicial, o réu é **citado** e apresenta **resposta à acusação** em 10 dias (art. 396). Só depois o juiz analisa se é caso de **absolvição sumária** (art. 397). Não sendo, segue para a **audiência de instrução e julgamento**, em que o interrogatório é o **último ato** da instrução (art. 400)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["Na audiência do procedimento comum, o **interrogatório do réu é o último ato** da instrução, depois das testemunhas de acusação e de defesa e dos esclarecimentos dos peritos (art. 400). Se a alternativa colocar o interrogatório no começo, está errada."]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Inquérito policial", "sub": "Procedimento administrativo, escrito e inquisitivo. Serve para **apurar autoria e materialidade** e dar justa causa à ação penal."},
+    {"tipo": "mnemonico", "titulo": "O inquérito [[é idoso]]", "itens": [
+      ["E", "Escrito", "todas as peças são reduzidas a escrito (art. 9º)"],
+      ["I", "Inquisitivo", "não há contraditório nem ampla defesa plenos"],
+      ["D", "Dispensável", "a denúncia pode se apoiar em outras peças (art. 39, § 5º)"],
+      ["O", "Oficial", "conduzido por órgão oficial: a polícia judiciária"],
+      ["S", "Sigiloso", "sigilo necessário à elucidação do fato (art. 20)"],
+      ["O", "Oficioso", "na ação pública incondicionada, é instaurado de ofício"]
+    ]},
+    {"tipo": "tabela", "titulo": "Como o inquérito começa (art. 5º)", "cab": ["Espécie de ação", "Forma de instauração"], "larguras": ["1fr", "1.6fr"], "linhas": [
+      ["Ação penal pública incondicionada", "De ofício, por **portaria** da autoridade policial; requisição do MP; requerimento do ofendido; ou **auto de prisão em flagrante**"],
+      ["Ação penal pública condicionada", "Depende de **representação** do ofendido ou de **requisição do Ministro da Justiça**, conforme o crime (art. 5º, § 4º)"],
+      ["Ação penal privada", "Depende de **requerimento** de quem pode oferecer a queixa (art. 5º, § 5º)"],
+      ["Investigado com foro por prerrogativa", "A investigação é supervisionada pelo **tribunal competente** para julgá-lo"]
+    ]},
+    {"tipo": "tabela", "titulo": "Prazos para concluir o inquérito", "cab": ["Lei", "Indiciado preso", "Indiciado solto"], "linhas": [
+      ["CPP (regra geral, art. 10)", "10 dias", "30 dias (prorrogável)"],
+      ["Justiça Federal (Lei 5.010/66)", "15 dias + 15", "30 dias"],
+      ["Lei de Drogas (art. 51)", "30 dias (pode duplicar)", "90 dias (pode duplicar)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Não é possível instaurar inquérito com base **exclusiva** em denúncia anônima. A polícia deve fazer **diligências preliminares** para checar a informação antes de abrir o procedimento.",
+      "Pelo princípio **nemo tenetur se detegere**, o investigado não é obrigado a produzir prova contra si mesmo. Ele pode ficar em silêncio, e o silêncio não pode ser usado contra ele.",
+      "Quem é **civilmente identificado** não será submetido à identificação criminal, salvo nas hipóteses previstas em lei (art. 5º, LVIII, CF).",
+      "A **autoridade policial não pode mandar arquivar** os autos de inquérito (art. 17). Quem decide pelo arquivamento é o Ministério Público.",
+      "Pelo art. 28 (Lei 13.964/2019), o MP que arquiva o inquérito **comunica a vítima, o investigado e a autoridade policial** e envia os autos à **instância de revisão** do próprio MP. O STF, ao julgar o pacote anticrime, exigiu também a comunicação ao juiz, que pode provocar essa revisão se vir ilegalidade.",
+      "É direito do defensor ter **acesso amplo aos elementos de prova já documentados** no procedimento investigatório que digam respeito ao direito de defesa (**Súmula Vinculante 14**). Diligências em andamento ainda podem ficar em sigilo.",
+      "A ação penal pode ser proposta com base em peças informativas que não sejam o inquérito, como o relatório de uma **CPI** ou um procedimento investigatório do MP (**PIC**). O inquérito é dispensável."
+    ]},
+    {"tipo": "lei", "ref": "Súmula 524 do STF", "texto": "Arquivado o inquérito policial, por despacho do juiz, a requerimento do promotor de justiça, não pode a ação penal ser iniciada, sem novas provas.", "traducao": "o arquivamento por falta de provas faz **coisa julgada formal**: só se reabre com **prova nova** (art. 18). Já o arquivamento por atipicidade ou extinção da punibilidade faz coisa julgada material."},
+    {"tipo": "jacaiu", "texto": ["O inquérito policial **não pode ser instaurado de imediato com base em denúncia anônima isolada**: exige diligências preliminares para confirmar as informações.", "O **desarquivamento** só pode ocorrer quando surgirem **novas provas**, porque o despacho de arquivamento por falta de base não faz coisa julgada material."]},
+    {"tipo": "resumo", "itens": [
+      "Inquérito é **dispensável**, escrito, sigiloso e inquisitivo.",
+      "Delegado **não arquiva** inquérito; o MP arquiva e submete à revisão.",
+      "Prazo do CPP: **10 dias preso, 30 dias solto**.",
+      "Arquivou por falta de provas? Só reabre com **prova nova** (Súmula 524 STF).",
+      "Advogado tem acesso ao que **já está documentado** (SV 14)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Após receber uma ligação anônima informando que Joaquim guardava armas em casa, o delegado de polícia instaurou imediatamente inquérito policial e, semanas depois, sem encontrar provas, determinou o arquivamento dos autos. Sobre o caso, assinale a afirmativa correta."], "opcoes": [
+      "O delegado agiu corretamente nas duas condutas, pois o inquérito é oficioso.",
+      "A instauração foi irregular, pois exigia diligências preliminares, e o delegado não podia arquivar os autos.",
+      "A instauração foi regular, mas o arquivamento depende de homologação do juiz a pedido da defesa.",
+      "As duas condutas são válidas se houver posterior ratificação pelo Ministério Público."
+    ], "gabarito": "B", "comentario": "Denúncia anônima isolada não autoriza a instauração imediata do inquérito, que exige diligências preliminares. E a autoridade policial **nunca** pode mandar arquivar autos de inquérito (art. 17)."},
+
+    {"tipo": "secao", "n": 3, "titulo": "Sujeitos do processo", "sub": "Juiz, Ministério Público, acusado, defensor, assistente de acusação e auxiliares da justiça. O ponto mais cobrado: **impedimento x suspeição**."},
+    {"tipo": "comparar", "titulo": "Impedimento x suspeição do juiz", "lados": [
+      {"nome": "Impedimento", "sub": "art. 252 · critério objetivo, ligado ao processo", "itens": [
+        "Cônjuge ou parente (até o 3º grau) funcionou como defensor, advogado, MP, delegado, auxiliar da justiça ou perito",
+        "O próprio juiz desempenhou alguma dessas funções ou foi **testemunha**",
+        "Funcionou como juiz de **outra instância**, decidindo a questão",
+        "Ele, o cônjuge ou parente até o 3º grau é **parte ou interessado** no feito"
+      ]},
+      {"nome": "Suspeição", "sub": "art. 254 · critério subjetivo, ligado às partes", "itens": [
+        "**Amigo íntimo ou inimigo capital** de qualquer das partes",
+        "Ele, cônjuge, ascendente ou descendente responde a processo por **fato análogo**",
+        "Ele ou parentes sustentam demanda que será julgada por uma das partes",
+        "**Aconselhou** qualquer das partes",
+        "**Credor, devedor, tutor ou curador** de qualquer das partes",
+        "**Sócio, acionista ou administrador** de sociedade interessada"
+      ]}
+    ]},
+    {"tipo": "pegadinha", "rotulo": "Truque para não confundir", "texto": ["**Impedimento** fala de quem já atuou **no processo** (como advogado, perito, testemunha, juiz de outra instância). **Suspeição** fala da **relação pessoal** com as partes (amizade, inimizade, conselho, dívida, sociedade). Amigo íntimo é sempre **suspeição**."]},
+    {"tipo": "dica", "itens": [
+      "O juiz dar-se-á por suspeito se for **amigo íntimo ou inimigo capital** de qualquer das partes (art. 254, I).",
+      "O assistente de acusação só se habilita na **ação penal pública** (art. 268). Na ação privada, o ofendido já é o próprio autor da queixa.",
+      "O assistente pode **arrazoar os recursos** interpostos pelo Ministério Público (art. 271).",
+      "Nas alegações orais, o assistente fala por **10 minutos** depois do MP, e o tempo da defesa é prorrogado por igual período (art. 403, § 2º)."
+    ]},
+    {"tipo": "cartoes", "colunas": 3, "itens": [
+      {"titulo": "Juiz", "texto": "Conduz o processo com imparcialidade. Com o pacote anticrime, a fase de investigação passou a contar com o juiz das garantias (art. 3º-B).", "ref": "arts. 251 a 256"},
+      {"titulo": "Ministério Público", "texto": "Titular privativo da ação penal pública (art. 129, I, CF). Também está sujeito a impedimento e suspeição.", "ref": "arts. 257 e 258"},
+      {"titulo": "Acusado e defensor", "texto": "Nenhum acusado será processado ou julgado sem defensor, ainda que ausente ou foragido.", "ref": "arts. 259 a 267"}
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Já atuou no processo = **impedimento** (art. 252).",
+      "Relação pessoal com a parte = **suspeição** (art. 254).",
+      "Assistente de acusação: só na **ação pública**.",
+      "Assistente fala **10 minutos** depois do MP; a defesa ganha o mesmo tempo a mais."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O juiz Paulo recebe ação penal em que o réu é seu amigo íntimo desde a infância. Em outro processo, percebe que atuou, anos antes, como perito no mesmo caso. As situações configuram, respectivamente:"], "opcoes": [
+      "impedimento e suspeição.",
+      "suspeição e impedimento.",
+      "suspeição nas duas hipóteses.",
+      "impedimento nas duas hipóteses."
+    ], "gabarito": "B", "comentario": "Amizade íntima com a parte é hipótese de **suspeição** (art. 254, I). Ter atuado como perito no mesmo processo é hipótese de **impedimento** (art. 252, II)."},
+
+    {"tipo": "secao", "n": 4, "titulo": "Ação penal", "sub": "O instrumento para levar à Justiça a discussão sobre a responsabilidade criminal. Saiba **quem propõe**, **em que prazo** e **com quais princípios**."},
+    {"tipo": "tabela", "titulo": "As espécies de ação penal", "cab": ["Espécie", "Quem propõe", "Precisa de quê?"], "larguras": ["1.1fr", "1fr", "1.4fr"], "linhas": [
+      ["Pública incondicionada", "Ministério Público (denúncia)", "Nada: o MP age sem autorização da vítima"],
+      ["Pública condicionada", "Ministério Público (denúncia)", "**Representação** do ofendido ou **requisição** do Ministro da Justiça"],
+      ["Privada exclusiva", "Ofendido ou representante legal (queixa)", "Iniciativa da vítima, no prazo decadencial"],
+      ["Privada subsidiária da pública", "Ofendido (queixa)", "**Inércia do MP** no prazo legal (art. 29; art. 5º, LIX, CF)"]
+    ]},
+    {"tipo": "comparar", "titulo": "Princípios: ação pública x ação privada", "lados": [
+      {"nome": "Ação pública", "itens": ["**Obrigatoriedade**: havendo justa causa, o MP deve denunciar (mitigada pelo ANPP e pela transação penal)", "**Indisponibilidade**: o MP não pode desistir da ação (art. 42)", "**Oficialidade**: proposta por órgão oficial", "**Intranscendência**: só atinge os autores do fato"]},
+      {"nome": "Ação privada", "itens": ["**Oportunidade**: a vítima decide se processa", "**Disponibilidade**: cabe perdão e perempção", "**Indivisibilidade**: a queixa contra um obriga ao processo de todos (art. 48)", "**Intranscendência**: só atinge os autores do fato"]}
+    ]},
+    {"tipo": "texto", "titulo": "Condições da ação", "texto": ["Para a ação ser admitida, o juiz verifica: **legitimidade de parte** (MP na ação pública; ofendido ou representante na privada), **interesse de agir** e **justa causa**, isto é, lastro mínimo de autoria e materialidade (art. 395, III). A doutrina tradicional também cita a **possibilidade jurídica do pedido**: o fato precisa ser típico."]},
+    {"tipo": "tabela", "titulo": "Prazo para oferecer a denúncia", "cab": ["Lei", "Réu preso", "Réu solto"], "linhas": [
+      ["CPP (art. 46)", "5 dias", "15 dias"],
+      ["Lei de Drogas (art. 54)", "10 dias", "10 dias"]
+    ], "nota": "Na queixa-crime, o prazo é **decadencial de 6 meses**, contado do dia em que o ofendido soube quem é o autor do crime (art. 38)."},
+    {"tipo": "dica", "itens": [
+      "O Ministério Público **não pode desistir** da ação penal (art. 42) nem do recurso que tenha interposto (art. 576).",
+      "A representação é **irretratável depois de oferecida a denúncia** (art. 25). Antes disso, a vítima pode se retratar.",
+      "Na **Lei Maria da Penha**, a renúncia à representação só é admitida **perante o juiz, em audiência** designada para esse fim, **antes do recebimento** da denúncia (art. 16 da Lei 11.340/06).",
+      "A renúncia do representante legal do menor que completou 18 anos não tira deste o direito de queixa, nem a renúncia do último exclui o direito do primeiro (art. 50, parágrafo único).",
+      "A denúncia ou queixa conterá a **exposição do fato criminoso** com todas as circunstâncias, a **qualificação** do acusado, a **classificação do crime** e, quando necessário, o **rol de testemunhas** (art. 41).",
+      "Não se admite a chamada **denúncia alternativa** (duas acusações diversas pelo mesmo fato, para o juiz escolher). Isso não impede a desclassificação futura do crime.",
+      "A queixa contra qualquer dos autores **obriga ao processo de todos**, e o MP zela pela indivisibilidade (art. 48).",
+      "A **ação civil ex delicto** busca a reparação do dano causado pelo crime. A sentença absolutória não impede a ação civil, salvo se reconhecer **categoricamente a inexistência material do fato** (arts. 63 a 67)."
+    ]},
+    {"tipo": "lei", "ref": "Art. 28-A do CPP · Acordo de não persecução penal (ANPP)", "texto": "Não sendo caso de arquivamento e tendo o investigado confessado formal e circunstancialmente a prática de infração penal sem violência ou grave ameaça e com pena mínima inferior a 4 (quatro) anos, o Ministério Público poderá propor acordo de não persecução penal (...)", "traducao": "é um acordo **antes da denúncia**. Requisitos-chave: **confissão**, crime **sem violência ou grave ameaça** e **pena mínima menor que 4 anos**. A decisão que recusa homologar o acordo desafia **RESE** (art. 581, XXV)."},
+    {"tipo": "resumo", "itens": [
+      "MP **não desiste** da ação nem do recurso.",
+      "Representação: retratável **até o oferecimento** da denúncia.",
+      "Maria da Penha: renúncia **em audiência, antes do recebimento**.",
+      "Denúncia: **5 dias** preso, **15 dias** solto. Queixa: **6 meses** de decadência.",
+      "ANPP: confissão + sem violência + pena mínima **menor que 4 anos**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Maria, vítima de ameaça no âmbito doméstico, ofereceu representação. Após o oferecimento da denúncia, mas antes do seu recebimento, procurou o cartório da vara dizendo que desejava desistir. Assinale a opção correta."], "opcoes": [
+      "A renúncia é impossível, pois a representação é irretratável após o oferecimento da denúncia em qualquer crime.",
+      "A renúncia pode ser feita no cartório, por simples petição, até a sentença.",
+      "A renúncia é possível, mas deve ser feita perante o juiz, em audiência designada para esse fim, antes do recebimento da denúncia.",
+      "A renúncia depende de concordância do Ministério Público e do agressor."
+    ], "gabarito": "C", "comentario": "A regra geral do art. 25 do CPP (irretratável depois de oferecida a denúncia) cede à regra especial do **art. 16 da Lei Maria da Penha**: renúncia só **perante o juiz, em audiência**, e **antes do recebimento** da denúncia."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Competência", "sub": "Qual juiz vai julgar? Siga a ordem: **prerrogativa de função**, **natureza da infração**, **lugar** e, por fim, os critérios de desempate."},
+    {"tipo": "tabela", "titulo": "Critérios principais", "cab": ["Critério", "Regra"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Prerrogativa de função", "Ocupantes de certos cargos são julgados por tribunais (ex.: STF, STJ, TJ)."],
+      ["Natureza da infração", "Definida pelas leis de organização judiciária, salvo a competência privativa do **Tribunal do Júri** (crimes dolosos contra a vida)."],
+      ["Lugar da infração", "Regra: lugar em que se **consumar** a infração; na tentativa, onde foi praticado o **último ato de execução** (art. 70)."]
+    ]},
+    {"tipo": "tabela", "titulo": "Critérios subsidiários e de desempate", "cab": ["Critério", "Quando usar"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Domicílio do réu", "Não se sabe o lugar da infração (art. 72). Mais de uma residência: **prevenção**. Sem residência certa: o juiz que primeiro tomar conhecimento do fato."],
+      ["Ação privada exclusiva", "O querelante pode preferir o **foro do domicílio do réu**, mesmo sabendo o lugar da infração (art. 73)."],
+      ["Distribuição", "Mais de um juiz igualmente competente na mesma circunscrição (art. 75)."],
+      ["Prevenção", "Entre juízes igualmente competentes, fica o que **antecedeu os outros** em algum ato do processo, ainda que antes da denúncia (art. 83)."],
+      ["Conexão", "Infrações ligadas entre si: praticadas ao mesmo tempo por várias pessoas, umas para facilitar ou ocultar outras, ou quando a prova de uma influi na outra (art. 76)."],
+      ["Continência", "Duas ou mais pessoas acusadas pela **mesma infração**, ou concurso formal, erro na execução e resultado diverso do pretendido (art. 77)."]
+    ]},
+    {"tipo": "texto", "titulo": "Conexão e continência: quem atrai quem? (art. 78)", "texto": [
+      "1. Júri x jurisdição comum: **prevalece o júri**.",
+      "2. Jurisdições da mesma categoria: prevalece o lugar da infração com **pena mais grave**; se as penas forem iguais, o lugar com **maior número de infrações**; nos demais casos, a **prevenção**.",
+      "3. Jurisdições de categorias diferentes: prevalece a **mais graduada**.",
+      "4. Jurisdição comum x especial (eleitoral, militar): **prevalece a especial**."
+    ]},
+    {"tipo": "dica", "itens": [
+      "Compete à **Justiça Federal** julgar crimes políticos e infrações praticadas contra bens, serviços ou interesse da União, suas autarquias ou empresas públicas, **excluídas as contravenções** (art. 109, IV, CF). Contravenção vai sempre para a Justiça Estadual, mesmo contra a União.",
+      "Compete à Justiça Federal julgar crimes **contra funcionário público federal**, quando relacionados ao exercício da função (**Súmula 147 do STJ**).",
+      "Também são da Justiça Federal os crimes de **ingresso ou permanência irregular de estrangeiro**, a execução de carta rogatória após o exequatur e de sentença estrangeira após a homologação, e as causas de nacionalidade e naturalização (art. 109, X, CF).",
+      "Havendo conexão entre crime federal e estadual, a Justiça Federal julga os dois (**Súmula 122 do STJ**).",
+      "Crime praticado **fora do território brasileiro**: competente o juízo da capital do Estado onde o acusado residiu por último; se nunca residiu no Brasil, o juízo da **capital da República** (art. 88)."
+    ]},
+    {"tipo": "lei", "ref": "Súmula Vinculante 45", "texto": "A competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função estabelecido exclusivamente pela Constituição Estadual.", "traducao": "se o foro especial está só na **Constituição Estadual**, quem comete crime doloso contra a vida vai a **júri**. Se o foro está na **Constituição Federal** (ex.: deputado federal no STF), prevalece o foro."},
+    {"tipo": "jacaiu", "texto": ["A Súmula Vinculante 45: o júri prevalece sobre o foro por prerrogativa **previsto apenas na Constituição Estadual**."]},
+    {"tipo": "resumo", "itens": [
+      "Regra: lugar da **consumação**; tentativa: **último ato de execução**.",
+      "Júri x comum: **júri**. Comum x especial: **especial**.",
+      "Mesma categoria: **pena mais grave**, depois **número de infrações**, depois **prevenção**.",
+      "Contravenção contra a União: **Justiça Estadual**.",
+      "Foro só na Constituição Estadual não afasta o **júri** (SV 45)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Um vereador, cuja Constituição Estadual prevê foro no Tribunal de Justiça, pratica homicídio doloso. Ao mesmo tempo, outro cidadão comete contravenção penal em detrimento de bem da União. Quem julga cada caso?"], "opcoes": [
+      "Tribunal de Justiça e Justiça Federal.",
+      "Tribunal do Júri e Justiça Estadual.",
+      "Tribunal do Júri e Justiça Federal.",
+      "Tribunal de Justiça e Justiça Estadual."
+    ], "gabarito": "B", "comentario": "Pela **SV 45**, o júri prevalece sobre foro previsto só na Constituição Estadual. E as **contravenções** estão excluídas da competência da Justiça Federal (art. 109, IV, CF), indo para a Justiça Estadual."},
+
+    {"tipo": "secao", "n": 6, "titulo": "Questões e processos incidentes", "sub": "Tudo que surge **no meio do caminho** e precisa ser resolvido antes da sentença: prejudiciais, exceções, restituição, medidas assecuratórias e insanidade."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Questões prejudiciais", "texto": "Dúvida sobre outro tema (ex.: estado civil) de que depende a existência do crime. Sobre estado civil, o processo penal **fica suspenso** até a decisão do juízo cível.", "ref": "arts. 92 a 94"},
+      {"titulo": "Exceções", "texto": "Suspeição, incompetência de juízo, litispendência, ilegitimidade de parte e coisa julgada.", "ref": "art. 95"},
+      {"titulo": "Restituição de coisas apreendidas", "texto": "Sem dúvida sobre o direito do reclamante, o delegado ou o juiz devolve por termo nos autos. Havendo dúvida, autua-se em apartado e o requerente tem **5 dias** para provar; aí só o **juiz criminal** decide.", "ref": "art. 120"},
+      {"titulo": "Medidas assecuratórias", "texto": "Sequestro de bens adquiridos com o proveito do crime, hipoteca legal e arresto, para garantir a reparação do dano e as custas.", "ref": "arts. 125 a 144-A"}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A arguição de **suspeição precede qualquer outra** exceção, salvo quando fundada em motivo superveniente (art. 96).",
+      "A **litispendência** ocorre quando há duas ações penais idênticas em curso (mesmo réu, mesmo fato).",
+      "Arguida a suspeição do **órgão do MP**, o juiz decide **sem recurso**, depois de ouvi-lo, podendo admitir provas em **3 dias** (art. 104).",
+      "Se o acusado era **inimputável ao tempo do crime**, o processo segue com curador e, provada a autoria de fato típico e ilícito, aplica-se **medida de segurança**: é a chamada **absolvição imprópria** (art. 386, parágrafo único, III).",
+      "Se a doença mental surgir **depois** da infração, o processo fica **suspenso** até o acusado se restabelecer (art. 152)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A arguição de **suspeição precederá a de litispendência**, salvo quando aquela for fundada em motivo superveniente."]},
+    {"tipo": "resumo", "itens": [
+      "Ordem das exceções: **suspeição primeiro** (salvo motivo superveniente).",
+      "Suspeição do MP: o juiz decide **sem recurso**.",
+      "Restituição duvidosa: **5 dias** para provar; decide o **juiz criminal**.",
+      "Inimputável ao tempo do crime: **absolvição imprópria** com medida de segurança.",
+      "Doença mental superveniente: processo **suspenso**."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Provas", "sub": "Quem prova o quê, o que o juiz pode usar para condenar e quais provas são **proibidas**."},
+    {"tipo": "comparar", "titulo": "Ônus da prova (art. 156)", "lados": [
+      {"nome": "Acusação", "itens": ["Fatos **constitutivos** da pretensão punitiva", "Tipicidade da conduta, **autoria** e **materialidade**", "Dolo ou culpa"]},
+      {"nome": "Defesa", "itens": ["Fatos **extintivos, impeditivos ou modificativos**", "Excludentes de ilicitude ou de culpabilidade", "Álibi alegado"]}
+    ]},
+    {"tipo": "lei", "ref": "Art. 155 do CPP", "texto": "O juiz formará sua convicção pela livre apreciação da prova produzida em contraditório judicial, não podendo fundamentar sua decisão exclusivamente nos elementos informativos colhidos na investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas.", "traducao": "o inquérito sozinho **não condena**. Só valem sem contraditório judicial as provas **cautelares, não repetíveis e antecipadas** (ex.: perícia em lesão que desaparece)."},
+    {"tipo": "comparar", "titulo": "Provas ilegais (proibidas)", "lados": [
+      {"nome": "Ilícitas", "sub": "violam norma de direito material ou a Constituição", "itens": ["Confissão obtida sob tortura", "Interceptação telefônica sem ordem judicial", "Busca domiciliar ilegal", "São **inadmissíveis** e devem ser **desentranhadas** (art. 157)"]},
+      {"nome": "Ilegítimas", "sub": "violam norma de natureza processual", "itens": ["Laudo assinado por um só perito não oficial", "Documento juntado fora do prazo legal no júri", "Geram **nulidade** do ato, conforme as regras processuais"]}
+    ]},
+    {"tipo": "texto", "titulo": "Provas derivadas: a teoria dos frutos da árvore envenenada", "texto": ["São inadmissíveis também as provas **derivadas** das ilícitas, salvo quando não houver nexo de causalidade entre elas ou quando puderem ser obtidas por uma **fonte independente** (art. 157, § 1º). A doutrina e o STF também aceitam a **descoberta inevitável**."]},
+    {"tipo": "dica", "itens": [
+      "Se várias pessoas forem chamadas a fazer o **reconhecimento**, cada uma fará a prova **em separado**, sem comunicação entre elas (art. 228).",
+      "A prova da alegação incumbe a quem a fizer, mas o juiz pode, **de ofício**, determinar diligências para dirimir dúvida sobre ponto relevante, no curso da instrução ou antes da sentença (art. 156, II).",
+      "O acusado que comparece em juízo será qualificado e **interrogado na presença de seu defensor**, constituído ou nomeado (art. 185).",
+      "Quando a infração deixar vestígios, é indispensável o **exame de corpo de delito**, que **não pode ser suprido pela confissão** (art. 158).",
+      "O juiz absolve o réu, indicando a causa na parte dispositiva, se reconhecer que **não existe prova suficiente** para a condenação (art. 386, VII)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["O juiz **não pode fundamentar a condenação exclusivamente** nos elementos informativos colhidos na investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas (art. 155)."]},
+    {"tipo": "resumo", "itens": [
+      "Acusação prova **autoria e materialidade**; defesa prova as **excludentes** que alegar.",
+      "Inquérito sozinho **não condena** (art. 155).",
+      "Prova ilícita: **desentranhada**; derivadas também, salvo **fonte independente**.",
+      "Crime com vestígio: **corpo de delito**, que a confissão **não supre**.",
+      "Reconhecimento por várias pessoas: **cada uma separada**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Em processo por roubo, a única prova da autoria é o depoimento de uma testemunha prestado na delegacia, que não foi ouvida em juízo. O juiz condena o réu com base nesse depoimento. A sentença está:"], "opcoes": [
+      "correta, pois vigora o livre convencimento motivado.",
+      "correta, desde que o réu tenha confessado na delegacia.",
+      "incorreta, pois o juiz não pode fundamentar a condenação exclusivamente em elementos colhidos na investigação.",
+      "incorreta, pois o depoimento de testemunha nunca serve como prova."
+    ], "gabarito": "C", "comentario": "O art. 155 proíbe condenar **exclusivamente** com base em elementos informativos do inquérito. O depoimento precisava ser repetido em **contraditório judicial**."},
+
+    {"tipo": "secao", "n": 8, "titulo": "Prisões, prazos e nulidades", "sub": "As dicas finais que mais derrubam candidato: **prisão preventiva**, flagrante, contagem de prazo e nulidades."},
+    {"tipo": "tabela", "titulo": "Espécies de flagrante (art. 302)", "cab": ["Espécie", "Situação"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Próprio", "Está cometendo a infração ou **acaba de cometê-la**."],
+      ["Impróprio", "É **perseguido logo após**, em situação que faça presumir ser o autor."],
+      ["Presumido", "É **encontrado logo depois** com instrumentos, armas ou objetos que façam presumir ser o autor."],
+      ["Diferido (ação controlada)", "A polícia **retarda** a intervenção para agir no momento mais eficaz à prova (Lei 12.850/13 e Lei de Drogas)."],
+      ["Preparado", "A polícia provoca o crime e impede a consumação: **não há crime** (Súmula 145 do STF)."]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Em qualquer fase da investigação ou do processo cabe **prisão preventiva** decretada pelo juiz, **a requerimento** do MP, do querelante ou do assistente, ou por **representação** da autoridade policial (art. 311). Desde o pacote anticrime, o juiz **não decreta de ofício**.",
+      "Em até **24 horas** após a prisão, o auto de prisão em flagrante vai ao juiz e, se o autuado não indicar advogado, cópia integral vai à **Defensoria Pública** (art. 306, § 1º).",
+      "No processo penal, os prazos contam-se **da data da intimação**, e não da juntada aos autos do mandado ou da carta precatória (**Súmula 710 do STF**).",
+      "Não é nula a **citação por edital** que indica o dispositivo da lei penal, embora não transcreva a denúncia nem resuma os fatos (**Súmula 366 do STF**).",
+      "É nulo o julgamento de recurso criminal em 2ª instância **sem prévia intimação ou publicação da pauta**, salvo em habeas corpus (**Súmula 431 do STF**).",
+      "Se, encerrada a instrução, surgir prova de elemento ou circunstância **não contida na acusação**, o MP deve **aditar** a denúncia ou queixa em **5 dias** (art. 384, mutatio libelli).",
+      "O acusado citado por edital que **não comparece nem constitui advogado** tem o processo e o curso da prescrição **suspensos**, podendo o juiz antecipar provas urgentes e, se for o caso, decretar a preventiva (art. 366).",
+      "Há nulidade por **incompetência, suspeição ou suborno do juiz** e por **ilegitimidade de parte**, entre outras hipóteses (art. 564).",
+      "Os atos nulos não sanados serão **renovados ou retificados**, e a nulidade atinge os atos que dele dependam; o juiz declara a quais atos ela se estende (art. 573)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Emendatio libelli** (art. 383): o fato descrito é o mesmo, só muda a **classificação jurídica**. O juiz faz sozinho, sem aditamento. **Mutatio libelli** (art. 384): surge **fato novo** na instrução. Exige **aditamento do MP** em 5 dias."]},
+    {"tipo": "lei", "ref": "Súmula 523 do STF", "texto": "No processo penal, a falta da defesa constitui nulidade absoluta, mas a sua deficiência só o anulará se houver prova de prejuízo para o réu.", "traducao": "**sem defesa**: nulidade absoluta. **Defesa fraca**: só anula se provar prejuízo (pas de nullité sans grief, art. 563)."},
+    {"tipo": "resumo", "itens": [
+      "Preventiva: só a **requerimento ou representação**, nunca de ofício.",
+      "Flagrante preparado: **não há crime** (Súmula 145 STF).",
+      "Prazo conta da **intimação** (Súmula 710 STF).",
+      "Emendatio: muda a **classificação**. Mutatio: **fato novo**, aditamento em 5 dias.",
+      "Falta de defesa: nulidade **absoluta**; deficiência: só com **prejuízo**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O réu foi intimado da sentença condenatória pessoalmente em 3 de março. O mandado cumprido só foi juntado aos autos em 10 de março. O prazo para apelar começou a correr:"], "opcoes": [
+      "da juntada do mandado aos autos.",
+      "da data da intimação.",
+      "da publicação da sentença no diário oficial.",
+      "do primeiro dia útil após a juntada."
+    ], "gabarito": "B", "comentario": "No processo penal, os prazos correm **da data da intimação**, e não da juntada do mandado (**Súmula 710 do STF**). É diferente do processo civil."},
+
+    {"tipo": "secao", "n": 9, "titulo": "Recursos", "sub": "A tabela que você precisa ter na cabeça no dia da prova: **cabimento e prazo** de cada recurso."},
+    {"tipo": "tabela", "titulo": "Tabela dos recursos", "cab": ["Recurso", "Cabimento", "Prazo"], "larguras": ["1fr", "2.3fr", "1fr"], "linhas": [
+      ["Recurso em sentido estrito (RESE)", "Decisões listadas no **art. 581**: não receber a denúncia ou queixa; concluir pela incompetência; julgar procedentes as exceções, salvo a de suspeição; **pronunciar** o réu; decisões sobre fiança, preventiva, liberdade provisória e relaxamento do flagrante; decretar a prescrição ou extinguir a punibilidade; conceder ou negar habeas corpus; anular o processo; denegar a apelação ou julgá-la deserta; recusar homologação do **ANPP**, entre outras.", "**5 dias** para interpor (art. 586) e **2 dias** para as razões (art. 588)"],
+      ["Apelação", "Sentenças definitivas de **condenação ou absolvição** do juiz singular; decisões definitivas ou com força de definitivas não previstas no art. 581; decisões do **júri** quando houver nulidade posterior à pronúncia, sentença contrária à lei ou aos jurados, erro na pena ou decisão dos jurados **manifestamente contrária à prova dos autos** (art. 593).", "**5 dias** para interpor e **8 dias** para as razões (art. 600). No JECrim, **10 dias** com as razões."],
+      ["Embargos infringentes e de nulidade", "Acórdão de 2ª instância (TJ ou TRF) **não unânime e desfavorável ao réu** (art. 609, parágrafo único).", "**10 dias**, com as razões"],
+      ["Embargos de declaração", "Sanar **ambiguidade, obscuridade, contradição ou omissão** da sentença ou do acórdão (arts. 382 e 619).", "**2 dias** (CPP); **5 dias** no JECrim"],
+      ["Agravo em execução", "Decisões do juiz da **execução penal** (ex.: saída temporária, progressão) (art. 197 da LEP).", "**5 dias** (Súmula 700 do STF)"],
+      ["Carta testemunhável", "Decisão que **não recebe** o recurso ou que obsta seu seguimento (art. 639).", "**48 horas** (art. 640)"],
+      ["Revisão criminal", "Ação contra sentença condenatória **transitada em julgado**, nas hipóteses do art. 621.", "**A qualquer tempo** (art. 622)"]
+    ]},
+    {"tipo": "pegadinha", "rotulo": "Pronúncia x impronúncia", "texto": ["Da **pronúncia** cabe **RESE** (art. 581, IV). Da **impronúncia** e da **absolvição sumária** no júri cabe **apelação** (art. 416). A banca troca os dois o tempo todo."]},
+    {"tipo": "mnemonico", "titulo": "Prazos de recurso: [[5 · 2 · 8 · 10]]", "itens": [
+      ["5", "dias para interpor", "RESE, apelação e agravo em execução"],
+      ["2", "dias de razões no RESE", "e também os embargos de declaração no CPP"],
+      ["8", "dias de razões na apelação", "art. 600"],
+      ["10", "dias", "embargos infringentes e apelação no JECrim"]
+    ]},
+    {"tipo": "resumo", "itens": [
+      "RESE: **5 + 2**. Apelação: **5 + 8**.",
+      "Pronúncia: **RESE**. Impronúncia e absolvição sumária: **apelação**.",
+      "Embargos infringentes: acórdão **não unânime contra o réu**, **10 dias**.",
+      "Agravo em execução: **5 dias** (Súmula 700 STF).",
+      "Revisão criminal: **a qualquer tempo**, só para condenação transitada."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["No procedimento do júri, o juiz impronunciou o acusado. Inconformado, o Ministério Público deseja recorrer. O recurso cabível e o prazo de interposição são:"], "opcoes": [
+      "recurso em sentido estrito, em 5 dias.",
+      "apelação, em 5 dias.",
+      "recurso em sentido estrito, em 2 dias.",
+      "apelação, em 15 dias."
+    ], "gabarito": "B", "comentario": "Contra a **impronúncia** cabe **apelação** (art. 416), no prazo de **5 dias** (art. 593). O RESE é o recurso contra a **pronúncia** (art. 581, IV)."}
+  ]
+}
