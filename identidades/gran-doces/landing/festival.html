@@ -113,16 +113,20 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .como .cab{text-align:center;max-width:720px;margin:0 auto}
 .como h2{color:var(--vi);margin-top:12px}
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:p}
-.passo{background:#fff;border:1px solid var(--li);border-radius:22px;padding:26px 24px;position:relative}
-.passo::before{counter-increment:p;content:counter(p);font-family:Fraunces,serif;font-weight:900;font-size:64px;line-height:1;color:var(--ou);position:absolute;right:20px;top:14px}
-.passo svg{width:34px;height:34px;color:var(--vi)}
-.passo h3{font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:800;font-size:23px;margin-top:16px;line-height:1.15}
+.passo{background:#fff;border:1px solid var(--li);border-radius:22px;padding:0 24px 26px;position:relative;overflow:hidden}
+.passo .pf{margin:0 -24px 20px;aspect-ratio:16/10;overflow:hidden;background:var(--vi3)}
+.passo .pf img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.passo:hover .pf img{transform:scale(1.05)}
+.passo::before{counter-increment:p;content:counter(p);font-family:Fraunces,serif;font-weight:900;font-size:28px;line-height:1;color:var(--vi3);background:var(--ou);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;position:absolute;left:18px;top:18px;z-index:1;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.passo svg{display:none}
+.passo h3{font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:800;font-size:23px;line-height:1.15}
 .passo p{color:var(--ci);margin-top:8px;font-size:16px}
 /* local */
 .local{background:var(--pr);color:#fff}
 .local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .local .ft{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:640px}
 .local .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.local .ft .lg{position:absolute;right:16px;top:16px;width:64px;height:64px;border-radius:16px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
 .local .ft span{position:absolute;left:16px;bottom:16px;background:var(--amb);color:var(--pr);font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
 .local .kick{color:var(--amb)}
 .local h2{margin-top:12px}
@@ -270,14 +274,14 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 <section class="como band" id="como"><div class="wrap">
   <div class="cab rev"><span class="kick">Como funciona</span><h2 class="f">Três passos até a sua fatia</h2></div>
   <div class="passos">
-    <div class="passo rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7S10.5 2 7.5 2.5 7 7 12 7Zm0 0s1.5-5 4.5-4.5S17 7 12 7Z"/></svg><h3>Entre no grupo e ganhe o cupom</h3><p>Entre no grupo da Gran Dooces no WhatsApp pelo botão ou pelo QR code e receba o seu cupom de desconto.</p></div>
-    <div class="passo rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Vá ao Churrasco Grego do Thiago</h3><p>Quinta-feira, 17 de dezembro, a partir das 14h, na Av. da Integração, 1, Vila Eduardo.</p></div>
-    <div class="passo rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4z"/><path d="M8 13c1.5 1 3 1 4 0s2.5-1 4 0"/></svg><h3>Escolha a sua fatia</h3><p>Escolha entre os oito sabores e mostre o cupom na hora de pagar.</p></div>
+    <div class="passo rev"><div class="pf"><img src="img/fest-pist2.webp" alt="Panetone de pistache aberto" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7S10.5 2 7.5 2.5 7 7 12 7Zm0 0s1.5-5 4.5-4.5S17 7 12 7Z"/></svg><h3>Entre no grupo e ganhe o cupom</h3><p>Entre no grupo da Gran Dooces no WhatsApp pelo botão ou pelo QR code e receba o seu cupom de desconto.</p></div>
+    <div class="passo rev"><div class="pf"><img src="img/fest-local-wide.webp" alt="Fachada do Churrasco Grego do Thiago à noite" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Vá ao Churrasco Grego do Thiago</h3><p>Quinta-feira, 17 de dezembro, a partir das 14h, na Av. da Integração, 1, Vila Eduardo.</p></div>
+    <div class="passo rev"><div class="pf"><img src="img/fest-largo.webp" alt="Fatia de panetone de chocolate puxando o recheio" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4z"/><path d="M8 13c1.5 1 3 1 4 0s2.5-1 4 0"/></svg><h3>Escolha a sua fatia</h3><p>Escolha entre os oito sabores e mostre o cupom na hora de pagar.</p></div>
   </div>
 </div></section>
 
 <section class="local band" id="local"><div class="wrap">
-  <div class="ft rev"><img src="img/fest-local.webp" alt="Fachada do Churrasco Grego do Thiago à noite, com mesas na frente" loading="lazy"><span>Churrasco Grego do Thiago</span></div>
+  <div class="ft rev"><img src="img/fest-local.webp" alt="Fachada do Churrasco Grego do Thiago à noite, com mesas na frente"><img class="lg" src="img/fest-churrasco.webp" alt=""><span>Churrasco Grego do Thiago</span></div>
   <div class="rev">
     <span class="kick">Onde vai ser</span>
     <h2 class="f">No <em>Churrasco Grego do Thiago</em></h2>
