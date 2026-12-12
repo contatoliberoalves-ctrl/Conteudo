@@ -1,0 +1,207 @@
+{
+  "id": "trabalho",
+  "nome": "Trabalho",
+  "arquivo": "Revisao-Gabaritada-Trabalho",
+  "capa": {
+    "pre": "Direito do",
+    "titulo": ["Trabalho"],
+    "ts": 150,
+    "sub": "Relação de emprego, jornada, férias, salário, suspensão, extinção e terceirização: **o que mais cai na 1ª fase**, com tabelas, dicas e questões comentadas.",
+    "chips": ["8 capítulos", "Jornada e intervalos", "Suspensão x interrupção", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções e a Reforma Trabalhista (Lei 13.467/17). Os artigos citados são da CLT, salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Relação de trabalho e relação de emprego", "sub": "Todo emprego é trabalho, mas nem todo trabalho é emprego. Os **requisitos do vínculo** decidem a questão."},
+    {"tipo": "mnemonico", "titulo": "Requisitos do emprego (arts. 2º e 3º): [[SHOPP]]", "itens": [
+      ["S", "Subordinação", "o empregador dirige a forma de prestar o serviço"],
+      ["H", "Habitualidade", "não eventualidade: trabalho com sentido de permanência"],
+      ["O", "Onerosidade", "trabalho mediante salário"],
+      ["P", "Pessoalidade", "o empregado não pode se fazer substituir livremente"],
+      ["P", "Pessoa física", "empregado é sempre pessoa natural"]
+    ]},
+    {"tipo": "tabela", "titulo": "Outras relações de trabalho", "cab": ["Trabalhador", "Característica"], "larguras": [".8fr", "2.4fr"], "linhas": [
+      ["Autônomo", "Ampla liberdade na forma e na execução do serviço: **sem subordinação** (art. 442-B)"],
+      ["Avulso", "Presta serviço a vários tomadores, com intermediação do sindicato ou do órgão gestor de mão de obra. Tem **igualdade de direitos** com o empregado permanente (art. 7º, XXXIV, da CF)"],
+      ["Estagiário", "Ato educativo supervisionado, para quem está matriculado em ensino regular. **Não gera vínculo** se cumpridos os requisitos da Lei 11.788/08"],
+      ["Cooperado", "Sócio de cooperativa de trabalho, que pode ser constituída com no mínimo **7 sócios** (Lei 12.690/12)"],
+      ["Militar", "Pode ser reconhecido como empregado de empresa privada, se presentes os requisitos, ainda que sofra punição disciplinar (Súmula 386 do TST)"]
+    ]},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Empregado doméstico", "texto": "Presta serviço contínuo, subordinado, oneroso e pessoal, de **finalidade não lucrativa**, à pessoa ou à família, no âmbito residencial, **por mais de 2 dias por semana**. É **proibido para menores de 18 anos**. O registro do horário é **obrigatório**, por qualquer meio idôneo. Admite escala **12x36** por acordo escrito individual.", "ref": "LC 150/15, arts. 1º, 10 e 12"},
+      {"titulo": "Empregado rural", "texto": "Trabalho noturno: **21h às 5h na lavoura** e **20h às 4h na pecuária**, com adicional de **25%** e **sem hora noturna reduzida**.", "ref": "Lei 5.889/73, art. 7º"}
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Emprego: **SHOPP**.",
+      "Autônomo: **sem subordinação**.",
+      "Doméstico: **mais de 2 dias** por semana; **proibido** para menor de 18.",
+      "Rural: noturno **21h-5h** (lavoura) e **20h-4h** (pecuária), 25%, sem hora reduzida."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Rosa faz faxina na casa da família Souza todas as segundas e quintas-feiras, há três anos, recebendo por dia trabalhado. Sobre a relação, é correto afirmar que Rosa:"], "opcoes": [
+      "é empregada doméstica, pois trabalha com habitualidade há três anos.",
+      "é diarista, sem vínculo doméstico, pois trabalha apenas 2 dias por semana.",
+      "é empregada urbana regida pela CLT.",
+      "é trabalhadora avulsa."
+    ], "gabarito": "B", "comentario": "A LC 150/15 exige trabalho **por mais de 2 dias por semana** para caracterizar o vínculo doméstico. Com 2 dias, Rosa é **diarista**."},
+
+    {"tipo": "secao", "n": 2, "titulo": "Contrato de trabalho", "sub": "Prazo, experiência, intermitente, sucessão de empregadores e alterações do contrato."},
+    {"tipo": "dica", "itens": [
+      "O contrato por **prazo indeterminado** é a regra: as partes não fixam a duração nem o termo final.",
+      "O **contrato de experiência** dura no **máximo 90 dias** (art. 445, parágrafo único), admitida uma prorrogação dentro desse limite. Não confunda: o empregador **não pode exigir do candidato** experiência prévia **superior a 6 meses** no mesmo tipo de atividade (art. 442-A).",
+      "O **contrato intermitente** é celebrado **por escrito** e deve conter o **valor da hora**, que não pode ser inferior ao valor horário do salário mínimo nem ao pago aos demais empregados da mesma função (art. 452-A).",
+      "Norma do **regulamento da empresa** que exige sindicância prévia para aplicar suspensão **incorpora-se ao contrato**. Cláusulas regulamentares que revoguem ou alterem vantagens só atingem os **admitidos depois** da mudança (Súmula 51, I, do TST).",
+      "Se a negociação coletiva **reduzir salário ou jornada**, deve prever **proteção contra dispensa imotivada** durante a vigência do instrumento (art. 611-A, § 3º)."
+    ]},
+    {"tipo": "jacaiu", "titulo": "Sucessão de empregadores", "texto": ["Caracterizada a sucessão (arts. 10 e 448), as obrigações trabalhistas, **inclusive as da época da empresa sucedida**, são de responsabilidade do **sucessor** (art. 448-A). A sucedida só responde **solidariamente** se houver **fraude** na transferência.", "Requisitos: o estabelecimento passa de um titular para outro e a prestação de serviços **não sofre interrupção**. A mudança do empregador **não afeta** os contratos de trabalho."]},
+    {"tipo": "resumo", "itens": [
+      "Experiência: **máximo 90 dias**.",
+      "Exigir do candidato experiência de mais de **6 meses**: proibido.",
+      "Intermitente: **escrito**, com valor da hora.",
+      "Sucessão: responde o **sucessor**; a sucedida, só com **fraude**."
+    ]},
+
+    {"tipo": "secao", "n": 3, "titulo": "Jornada de trabalho", "sub": "Limites, trabalho noturno, horas extras e o que **não conta** como tempo à disposição."},
+    {"tipo": "tabela", "titulo": "Trabalho noturno", "cab": ["Trabalhador", "Horário", "Adicional", "Hora reduzida?"], "larguras": ["1fr", "1.3fr", ".8fr", "1fr"], "linhas": [
+      ["Urbano e doméstico", "22h às 5h", "**20%**", "Sim: **52min30s**"],
+      ["Rural (lavoura)", "21h às 5h", "**25%**", "Não"],
+      ["Rural (pecuária)", "20h às 4h", "**25%**", "Não"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A duração normal é de **8 horas diárias e 44 semanais** (art. 7º, XIII, da CF). A hora extra vale **no mínimo 50%** a mais.",
+      "**Jornada** é o tempo à disposição do empregador; **horário** é a marcação do início e do fim do trabalho.",
+      "O **tempo de deslocamento** de casa até o trabalho **não integra a jornada**, mesmo em local de difícil acesso ou sem transporte público: as horas in itinere acabaram com a Reforma (art. 58, § 2º).",
+      "Não é tempo à disposição o período em que o empregado fica na empresa por escolha própria, para práticas religiosas, descanso, lazer, estudo, alimentação, higiene ou troca de roupa sem obrigatoriedade (art. 4º, § 2º).",
+      "São **proibidos ao menor de 18 anos** o trabalho **noturno, perigoso e insalubre** (art. 7º, XXXIII, da CF).",
+      "O adicional noturno pode ser **suprimido** se o empregado passar para o turno diurno (Súmula 265 do TST)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Jornada: **8h/dia, 44h/semana**; extra: **+50%**.",
+      "Noturno urbano: **22h-5h**, 20%, hora de 52min30s.",
+      "Deslocamento casa-trabalho: **não conta** (fim das horas in itinere).",
+      "Menor de 18: nada de noturno, perigoso ou insalubre."
+    ]},
+
+    {"tipo": "secao", "n": 4, "titulo": "Repouso e férias", "sub": "Intervalos intrajornada e interjornada, descanso semanal e as regras de férias."},
+    {"tipo": "tabela", "titulo": "Intervalos", "cab": ["Intervalo", "Regra"], "larguras": ["1fr", "2.3fr"], "linhas": [
+      ["Intrajornada (art. 71)", "Jornada **acima de 6h**: de **1h a 2h**. De **4h a 6h**: **15 minutos**. Não é computado na jornada"],
+      ["Redução do intrajornada", "Por ato do Ministério do Trabalho, se houver **refeitório** adequado e os empregados **não** fizerem horas extras (§ 3º); ou por negociação coletiva, até **30 minutos** (art. 611-A, III)"],
+      ["Supressão do intrajornada", "Paga-se **só o período suprimido**, com acréscimo de 50%, de natureza **indenizatória** (§ 4º)"],
+      ["Interjornada (art. 66)", "**11 horas** entre o fim de uma jornada e o início da outra"],
+      ["Descanso semanal (art. 67)", "**24 horas** consecutivas, preferencialmente aos domingos"]
+    ]},
+    {"tipo": "tabela", "titulo": "Faltas injustificadas e dias de férias (art. 130)", "cab": ["Faltas no período aquisitivo", "Dias de férias"], "linhas": [
+      ["Até 5", "30 dias"],
+      ["6 a 14", "24 dias"],
+      ["15 a 23", "18 dias"],
+      ["24 a 32", "12 dias"],
+      ["Mais de 32", "Perde o direito"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "As **férias** são hipótese de **interrupção** do contrato: o empregado recebe a remuneração com acréscimo de **1/3** (art. 7º, XVII, da CF).",
+      "As férias podem ser **fracionadas em até 3 períodos**, se o empregado concordar: um com **pelo menos 14 dias** e os outros com **pelo menos 5 dias** cada (art. 134, § 1º).",
+      "Férias concedidas fora dos 12 meses seguintes ao período aquisitivo são pagas **em dobro** (art. 137).",
+      "O empregado pode converter **1/3 das férias** em **abono pecuniário** (art. 143).",
+      "A coincidência das férias com as **férias escolares** é obrigatória só para o empregado **menor de 18 anos estudante** (art. 136, § 2º)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Mais de 6h: intervalo de **1h a 2h**; de 4h a 6h: **15 min**.",
+      "Interjornada: **11h**. DSR: **24h**.",
+      "Intervalo suprimido: paga **só o tempo suprimido** + 50%, indenizatório.",
+      "Férias: 3 períodos (**14 + 5 + 5** no mínimo); fora do prazo, **em dobro**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Paulo trabalha 8 horas por dia e só consegue usufruir 40 minutos de intervalo para refeição. Sobre o intervalo não concedido, ele tem direito a:"], "opcoes": [
+      "1 hora inteira de horas extras, com natureza salarial.",
+      "20 minutos acrescidos de 50%, com natureza indenizatória.",
+      "nada, pois o intervalo pode ser livremente reduzido pelo empregador.",
+      "1 hora acrescida de 100%, com reflexos em todas as verbas."
+    ], "gabarito": "B", "comentario": "Após a Reforma, a supressão do intervalo gera o pagamento **apenas do período suprimido** (20 minutos), com **50%**, e natureza **indenizatória** (art. 71, § 4º)."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Salário e remuneração", "sub": "O que integra o salário, adicionais de **insalubridade, periculosidade** e transferência, e as verbas que **não** são salário."},
+    {"tipo": "comparar", "titulo": "Integra x não integra o salário (art. 457)", "lados": [
+      {"nome": "Integra", "itens": ["Importância fixa estipulada", "**Gratificações legais**", "**Comissões** pagas pelo empregador", "Adicionais de insalubridade e periculosidade, enquanto pagos"]},
+      {"nome": "Não integra (mesmo habitual)", "itens": ["**Ajuda de custo**", "**Auxílio-alimentação** (vedado o pagamento em dinheiro)", "**Diárias** para viagem", "**Prêmios** e **abonos**", "**Educação** e **assistência médica**, hospitalar e odontológica (art. 458, § 2º)"]}
+    ]},
+    {"tipo": "comparar", "titulo": "Insalubridade x periculosidade", "lados": [
+      {"nome": "Insalubridade", "sub": "art. 192 · risco à saúde", "itens": ["Agentes nocivos acima dos limites fixados pelo Ministério do Trabalho", "**10%, 20% ou 40%**, conforme o grau", "Calculado sobre o **salário mínimo**", "**Cessa** quando o risco é eliminado"]},
+      {"nome": "Periculosidade", "sub": "art. 193 · risco à vida", "itens": ["Inflamáveis, explosivos, **energia elétrica**, roubos e violência na segurança, **motocicleta**, radiação ionizante", "**30%** sobre o **salário-base**", "Exposição **permanente ou intermitente**", "Se houver as duas, o empregado **escolhe** um adicional"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "É possível **reduzir o salário** por convenção ou acordo coletivo (art. 7º, VI, da CF).",
+      "O **substituto** recebe o salário do substituído enquanto durar a substituição não eventual, inclusive nas férias (Súmula 159 do TST).",
+      "A **gratificação de função** não se incorpora ao salário quando o empregado deixa o cargo de confiança, qualquer que seja o tempo na função (art. 468, § 2º).",
+      "A **transferência provisória** gera **adicional de 25%** (art. 469, § 3º). A **definitiva** não gera. Transferido para local mais distante, o empregado recebe o acréscimo da despesa com transporte (Súmula 29 do TST).",
+      "Para o **mensalista**, o repouso semanal já está incluído no salário do mês.",
+      "**Tripulantes** que permanecem a bordo durante o abastecimento da aeronave **não** têm direito ao adicional de periculosidade (Súmula 447 do TST)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["Assistência **médica, hospitalar e odontológica**, prestada diretamente ou por seguro-saúde, **não é salário**.", "Integram o salário as **comissões e gratificações legais**. Não integram, ainda que habituais: **ajuda de custo, auxílio-alimentação, prêmios, abonos e diárias** para viagem."]},
+    {"tipo": "resumo", "itens": [
+      "Prêmio, abono, diária, ajuda de custo e auxílio-alimentação: **não** são salário.",
+      "Insalubridade: **10/20/40%** do salário mínimo. Periculosidade: **30%** do salário-base.",
+      "Transferência **provisória**: +25%.",
+      "Gratificação de função **não** se incorpora."
+    ]},
+
+    {"tipo": "secao", "n": 6, "titulo": "Suspensão e interrupção do contrato", "sub": "Nos dois casos o contrato continua vivo. A diferença está no **salário** e na **contagem do tempo de serviço**."},
+    {"tipo": "comparar", "titulo": "Suspensão x interrupção", "lados": [
+      {"nome": "Suspensão", "sub": "sem trabalho, sem salário, sem tempo de serviço", "itens": ["Afastamento por doença ou acidente **após o 15º dia** (benefício do INSS)", "**Aposentadoria por incapacidade permanente** (art. 475)", "**Suspensão disciplinar**", "Licença **não remunerada**", "**Greve** (salvo acordo ou decisão que determine o pagamento)", "**Falta injustificada**"]},
+      {"nome": "Interrupção", "sub": "sem trabalho, mas com salário e tempo de serviço", "itens": ["**Férias**", "Descanso semanal e **feriados**", "**Primeiros 15 dias** de afastamento por doença ou acidente", "**Licença-maternidade** e licença-paternidade", "**Faltas justificadas** (art. 473)"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A suspensão do contrato pelo auxílio por incapacidade ou pela aposentadoria por invalidez **não impede** o curso da **prescrição quinquenal** (OJ 375 da SDI-1 do TST).",
+      "Na suspensão, em regra, o empregador **não recolhe FGTS**. Exceções: afastamento por **acidente de trabalho** e para **serviço militar** (Lei 8.036/90, art. 15, § 5º).",
+      "A gestante tem **estabilidade** mesmo que a gravidez seja confirmada durante o **aviso prévio**, trabalhado ou indenizado (art. 391-A)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["Doença: os **15 primeiros dias** são **interrupção** (o empregador paga); **a partir do 16º**, **suspensão** (o INSS paga). Acidente de trabalho é suspensão especial: o empregador continua depositando o **FGTS**."]},
+    {"tipo": "resumo", "itens": [
+      "Suspensão: **sem salário**. Interrupção: **com salário**.",
+      "Doença: 15 dias de interrupção; depois, **suspensão**.",
+      "FGTS na suspensão: só **acidente de trabalho** e **serviço militar**.",
+      "Greve: **suspensão**."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Estabilidades e extinção do contrato", "sub": "As garantias de emprego mais cobradas e as verbas de cada forma de rescisão."},
+    {"tipo": "tabela", "titulo": "Verbas rescisórias", "cab": ["Modalidade", "Principais direitos"], "larguras": ["1fr", "2.4fr"], "linhas": [
+      ["Dispensa sem justa causa", "Aviso prévio, saldo de salário, 13º e férias proporcionais + 1/3, **multa de 40% do FGTS**, saque do FGTS e seguro-desemprego"],
+      ["Pedido de demissão", "Saldo de salário, 13º e férias proporcionais + 1/3. **Sem** multa, **sem saque** do FGTS e sem seguro-desemprego"],
+      ["Justa causa (art. 482)", "Saldo de salário e férias **vencidas** + 1/3. Sem 13º e férias proporcionais, sem saque do FGTS"],
+      ["Acordo (art. 484-A)", "**Metade** do aviso prévio indenizado e da **multa (20%)**, demais verbas integrais, saque de **80%** do FGTS, **sem** seguro-desemprego"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A estabilidade do **dirigente sindical** começa com o **registro da candidatura** e, se eleito, vai até **1 ano após o fim do mandato** (art. 543, § 3º). Não há estabilidade se o registro ocorrer **durante o aviso prévio** (Súmula 369, V, do TST). A dispensa por falta grave exige **inquérito judicial**.",
+      "Não se pode sacar o FGTS quando o empregado dá causa à extinção: **pedido de demissão** ou **justa causa**.",
+      "Na paralisação do trabalho por **ato exclusivo do poder público** (factum principis), a indenização (multa de 40% do FGTS) fica a cargo do **governo responsável**; as demais verbas são do empregador (art. 486).",
+      "O **Plano de Demissão Voluntária** previsto em convenção ou acordo coletivo dá **quitação plena e irrevogável**, salvo disposição em contrário (art. 477-B).",
+      "A mudança do regime **celetista para estatutário** extingue o contrato de trabalho, e a **prescrição bienal** corre a partir da mudança (Súmula 382 do TST).",
+      "Prescrição trabalhista: **5 anos**, até o limite de **2 anos** após a extinção do contrato (art. 7º, XXIX, da CF)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Sem justa causa: multa de **40%** e saque. Acordo: **20%** e saque de **80%**.",
+      "Dirigente sindical: do registro até **1 ano** após o mandato; registro no aviso prévio **não** gera estabilidade.",
+      "Prescrição: **5 anos**, ajuizando em até **2 anos** do fim do contrato."
+    ]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Terceirização, grupo econômico e dicas finais", "sub": "Quem responde pelas dívidas trabalhistas quando há mais de uma empresa envolvida."},
+    {"tipo": "dica", "itens": [
+      "Empresas sob **direção, controle ou administração** de outra, ou que integrem **grupo econômico**, respondem **solidariamente** pelas obrigações trabalhistas (art. 2º, § 2º). A **mera identidade de sócios** não caracteriza grupo econômico (§ 3º).",
+      "Na **terceirização**, lícita inclusive na atividade-fim, a empresa contratante responde **subsidiariamente** pelas obrigações trabalhistas do período em que recebeu os serviços (Lei 6.019/74, art. 5º-A, § 5º).",
+      "A **Administração Pública** contratante só responde subsidiariamente se houver prova de **falha na fiscalização** do contrato, e o ônus dessa prova é do **trabalhador** (STF, Temas 246 e 1.118).",
+      "Considera-se **acidente de trabalho** o que ocorre no exercício do trabalho a serviço da empresa, ainda que fora da sede (Lei 8.213/91, art. 19).",
+      "A **transferência** que exige mudança de domicílio depende da **anuência** do empregado. Exceções: cargo de confiança ou contrato com cláusula de transferência, havendo **real necessidade** do serviço, e **extinção do estabelecimento** (art. 469).",
+      "A licença-paternidade é de **5 dias** (art. 10, § 1º, do ADCT), ampliável em mais 15 dias na Empresa Cidadã. O STF reconheceu a omissão do Congresso em regulamentá-la (ADO 20): confira se houve lei nova antes da prova.",
+      "A licença-maternidade da **adotante** é de **120 dias**, qualquer que seja a idade da criança (art. 392-A).",
+      "Pode ser **aprendiz** quem tem entre **14 e 24 anos** (sem limite de idade para pessoa com deficiência) (art. 428).",
+      "A **invenção** pertence exclusivamente ao empregador quando decorre de contrato que tenha por objeto a pesquisa ou a atividade inventiva (Lei 9.279/96, art. 88)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Grupo econômico: **solidária**. Terceirização: **subsidiária**.",
+      "Administração Pública: só com prova de **falha na fiscalização**, a cargo do trabalhador.",
+      "Aprendiz: **14 a 24 anos**.",
+      "Transferência com mudança de domicílio: precisa de **anuência**, salvo exceções."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Joana trabalhou como vigilante terceirizada em uma empresa privada. A prestadora faliu sem pagar as verbas rescisórias. Sobre a responsabilidade da empresa tomadora, é correto afirmar que ela responde:"], "opcoes": [
+      "solidariamente, pois a terceirização da atividade-meio é ilícita.",
+      "subsidiariamente, pelas obrigações do período em que recebeu os serviços.",
+      "não responde, pois não era a empregadora de Joana.",
+      "integralmente, como se fosse a empregadora direta."
+    ], "gabarito": "B", "comentario": "A terceirização é lícita, e a tomadora responde **subsidiariamente** pelas obrigações trabalhistas referentes ao **período da prestação de serviços** (Lei 6.019/74, art. 5º-A, § 5º)."}
+  ]
+}

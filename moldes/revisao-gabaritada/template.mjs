@@ -138,7 +138,7 @@ b{font-weight:700}mark{background:linear-gradient(transparent 52%,${COR.menta} 5
 .cap-marca .m2{${T};font-size:48px;color:#fff}
 .cap-ed{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${COR.mata};background:${COR.menta};padding:7px 12px;border-radius:4px;margin-top:6px}
 .cap-foto{position:absolute;right:-150px;bottom:0;height:600px;z-index:3;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
-.cap-meio{position:absolute;left:56px;top:540px;width:440px;z-index:6}
+.cap-meio{position:absolute;left:56px;top:540px;width:470px;z-index:6}
 .cap-pre{${T};font-size:30px;color:${COR.menta};letter-spacing:.14em;margin-bottom:6px}
 .capa h1{${T};line-height:.86;margin:0;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.25)}
 .capa h1 .ult{color:${COR.menta}}
@@ -271,6 +271,7 @@ function partir(b){ // move linhas (.r) até caber; devolve o resto (ou null)
   if(!rows.children.length){ while(rr.children.length) rows.appendChild(rr.firstElementChild); return 'tudo'; }
   return rr.children.length? resto : null;
 }
+document.querySelectorAll('.capa h1').forEach(h=>{ h.style.whiteSpace='nowrap'; h.style.display='inline-block'; let fs=parseFloat(getComputedStyle(h).fontSize); while(h.getBoundingClientRect().width>460&&fs>56){ fs-=2; h.style.fontSize=fs+'px'; } h.style.display='block'; });
 nova();
 const blocos=[...fonte.children];
 for(let i=0;i<blocos.length;i++){

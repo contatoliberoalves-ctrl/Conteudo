@@ -1,0 +1,184 @@
+{
+  "id": "processo-trabalho",
+  "nome": "Processo do Trabalho",
+  "arquivo": "Revisao-Gabaritada-Processo-do-Trabalho",
+  "capa": {
+    "pre": "Processo do",
+    "titulo": ["Trabalho"],
+    "ts": 150,
+    "sub": "Custas, depósito recursal, competência, audiência, ritos, recursos, acordos e execução: **o que mais cai na 1ª fase**, com tabelas e questões comentadas.",
+    "chips": ["8 capítulos", "Audiência", "Ritos e recursos", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com a Reforma Trabalhista (Lei 13.467/17). Os artigos citados são da CLT, salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Custas, honorários e depósito recursal", "sub": "Quanto custa recorrer na Justiça do Trabalho e **quem está isento**."},
+    {"tipo": "tabela", "titulo": "Quem está isento ou paga menos", "cab": ["Isentos de custas (art. 790-A)", "Isentos de depósito recursal", "Depósito pela metade (art. 899, § 9º)"], "linhas": [
+      ["Beneficiários da **justiça gratuita**", "Beneficiários da **justiça gratuita** (art. 899, § 10)", "Entidades **sem fins lucrativos**"],
+      ["**União, Estados, DF, Municípios**, autarquias e fundações públicas (não as estatais)", "Entidades **filantrópicas** (art. 899, § 10)", "**Empregadores domésticos**"],
+      ["**Ministério Público do Trabalho**", "Empresas em **recuperação judicial** (art. 899, § 10)", "**MEI, microempresas** e **empresas de pequeno porte**"],
+      ["Não alcança **conselhos de fiscalização profissional** (OAB, CREA)", "Entes públicos e **massa falida** (Súmula 86 do TST)", ""]
+    ]},
+    {"tipo": "dica", "itens": [
+      "As custas no processo de conhecimento são de **2%**, com mínimo de **R$ 10,64** e máximo de **4 vezes o teto dos benefícios do RGPS** (art. 789).",
+      "Havendo **acordo**, as custas são divididas **em partes iguais**, salvo ajuste em contrário (art. 789, § 3º).",
+      "O **sindicato** que intervém no processo responde **solidariamente** pelas custas do empregado que não obteve gratuidade (art. 790, § 1º).",
+      "Os **honorários de sucumbência** vão de **5% a 15%** (art. 791-A).",
+      "O juiz pode conceder a **gratuidade de ofício** a quem recebe salário igual ou inferior a **40% do teto do RGPS** ou comprova insuficiência de recursos (art. 790, §§ 3º e 4º).",
+      "O **depósito recursal** é exigido só do **empregador** e só quando há **condenação em pecúnia**: não cabe em ação declaratória, constitutiva ou de obrigação de fazer (Súmula 161 do TST).",
+      "Se o preparo (custas ou depósito) for **insuficiente**, só há deserção se o recorrente, intimado, não complementar em **5 dias** (OJ 140 da SDI-1 do TST).",
+      "A **ação rescisória** exige **depósito prévio de 20%** do valor da causa, salvo prova de miserabilidade (art. 836)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["Ação rescisória: **depósito prévio de 20%** do valor da causa, **salvo prova de miserabilidade** do autor.", "Recolhimento insuficiente das custas ou do depósito recursal: só há **deserção** se, concedido o prazo de **5 dias**, o recorrente não complementar."]},
+    {"tipo": "resumo", "itens": [
+      "Custas: **2%** (mín. R$ 10,64; máx. 4 tetos do RGPS).",
+      "Honorários: **5% a 15%**.",
+      "Depósito recursal: só do **empregador** e só com **condenação em dinheiro**.",
+      "Preparo insuficiente: **5 dias** para completar.",
+      "Rescisória trabalhista: depósito de **20%**."
+    ]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Competência", "sub": "O que a Justiça do Trabalho julga (art. 114 da CF) e **onde** a ação deve ser proposta (art. 651)."},
+    {"tipo": "comparar", "titulo": "Justiça do Trabalho x outras Justiças", "lados": [
+      {"nome": "Justiça do Trabalho julga", "itens": ["Ações da **relação de trabalho**", "Ações sobre o **direito de greve**", "**Penalidades administrativas** impostas aos empregadores pela fiscalização do trabalho", "Ações de **indenização** por dano moral ou material decorrente da relação de trabalho"]},
+      {"nome": "Não julga", "itens": ["**Autorização de trabalho artístico** de criança e adolescente: Justiça comum (STF, ADI 5326)", "Benefícios **previdenciários**: Justiça Federal", "**Complementação de aposentadoria** contra entidade privada de previdência: Justiça comum (STF, Tema 190)", "Servidores **estatutários**"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Competência territorial (art. 651)", "cab": ["Situação", "Foro competente"], "larguras": ["1.2fr", "2fr"], "linhas": [
+      ["Regra geral", "Local da **prestação do serviço**, ainda que o empregado tenha sido contratado em outro lugar ou no exterior"],
+      ["Agente ou viajante comercial", "Vara da localidade da **agência ou filial** a que o empregado esteja subordinado; na falta, a do **domicílio** do empregado ou a mais próxima"],
+      ["Conflito ocorrido no **exterior**", "Competência brasileira, desde que o empregado seja **brasileiro** e não haja convenção internacional em contrário"],
+      ["Empregador que atua **fora do lugar** do contrato", "Foro da **celebração do contrato** ou da **prestação dos serviços**, à escolha do empregado"]
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Greve e multas da fiscalização: **Justiça do Trabalho**.",
+      "Trabalho artístico infantil: **Justiça comum** (ADI 5326).",
+      "Previdência complementar privada: **Justiça comum** (Tema 190).",
+      "Foro: local da **prestação do serviço**."
+    ]},
+
+    {"tipo": "secao", "n": 3, "titulo": "Audiência", "sub": "Quem precisa comparecer, o que acontece com a **ausência** de cada parte e quem pode representá-las."},
+    {"tipo": "tabela", "titulo": "Ausência na audiência (art. 844)", "cab": ["Quem falta", "Consequência"], "larguras": ["1fr", "2.3fr"], "linhas": [
+      ["**Reclamante**, na audiência inicial", "**Arquivamento**. Paga as **custas**, mesmo com gratuidade, salvo se provar em **15 dias** motivo legalmente justificável (§ 2º)"],
+      ["**Reclamado**", "**Revelia** e **confissão** quanto à matéria de fato. Se o **advogado** estiver presente, a contestação e os documentos são aceitos (§ 5º)"],
+      ["**Ambos**", "**Arquivamento**"],
+      ["Reclamante na audiência de **prosseguimento** (depois da contestação)", "**Confissão** quanto à matéria de fato (Súmula 74 do TST), não arquivamento"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Recebida a reclamação, em **48 horas** a secretaria notifica o reclamado para a audiência, que será a primeira desimpedida **depois de 5 dias** (art. 841).",
+      "O **preposto não precisa ser empregado** do reclamado (art. 843, § 3º), mas deve ter conhecimento dos fatos.",
+      "É válido o **mandato registrado na ata de audiência** (apud acta), a pedido do advogado e com anuência da parte, com poderes para o foro em geral (art. 791, § 3º).",
+      "Os dissídios individuais e coletivos são **sempre sujeitos à conciliação**, inclusive depois de encerrado o juízo conciliatório (art. 764)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["Nas reclamações **plúrimas** e nas **ações de cumprimento**, os empregados podem fazer-se representar pelo **sindicato** (art. 843).", "O empregador pode ser substituído pelo gerente ou outro **preposto** que tenha conhecimento do fato, **sem precisar ser empregado**.", "Se o empregado não puder comparecer por **doença ou outro motivo poderoso, comprovado**, pode ser representado por **outro empregado da mesma profissão** ou pelo **sindicato**, apenas para evitar o arquivamento (art. 843, § 2º)."]},
+    {"tipo": "resumo", "itens": [
+      "Reclamante falta: **arquivamento** + custas (salvo justificativa em 15 dias).",
+      "Reclamado falta: **revelia e confissão**; advogado presente salva a contestação.",
+      "Preposto **não precisa** ser empregado.",
+      "Notificação: audiência depois de **5 dias**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Na audiência inicial, o reclamado não compareceu, mas seu advogado estava presente com a contestação e documentos. O juiz deve:"], "opcoes": [
+      "decretar a revelia e recusar a contestação, pois a presença do réu é obrigatória.",
+      "aceitar a contestação e os documentos, pois o advogado está presente.",
+      "arquivar a reclamação.",
+      "adiar a audiência e multar o reclamado."
+    ], "gabarito": "B", "comentario": "Após a Reforma, ainda que ausente o reclamado, **presente o advogado**, serão aceitos a **contestação e os documentos** (art. 844, § 5º). Os efeitos da confissão quanto aos fatos podem ser afastados pela prova documental."},
+
+    {"tipo": "secao", "n": 4, "titulo": "Ação trabalhista e ritos", "sub": "Jus postulandi, reclamação plúrima e os três ritos: **sumário, sumaríssimo e ordinário**."},
+    {"tipo": "tabela", "titulo": "Os ritos", "cab": ["Rito", "Valor da causa", "Pontos-chave"], "larguras": [".8fr", "1.2fr", "2.2fr"], "linhas": [
+      ["Sumário (Lei 5.584/70)", "Até **2 salários mínimos**", "Não cabe recurso da sentença, **salvo matéria constitucional** (recurso extraordinário ao STF)"],
+      ["Sumaríssimo (art. 852-A)", "Até **40 salários mínimos**", "Não se aplica à **administração direta, autárquica e fundacional**. Pedido **certo ou determinado** com valor; sem **citação por edital**; até **2 testemunhas**. Recurso de revista só por contrariedade a **súmula do TST**, **súmula vinculante** ou violação direta da **CF**"],
+      ["Ordinário", "Acima de **40 salários mínimos**", "Até **3 testemunhas** por parte (6 no inquérito para apuração de falta grave)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O **jus postulandi** (a parte atuar sem advogado) vale só nas **Varas do Trabalho e nos TRTs**. Não alcança ação rescisória, ação cautelar, mandado de segurança e recursos de competência do **TST** (Súmula 425 do TST).",
+      "Não cabe **reclamação plúrima** sem identidade de matéria.",
+      "O rito é norma de **ordem pública**: as partes não escolhem o procedimento que preferem.",
+      "No sumaríssimo, se o reclamante não fizer pedido certo e indicar o valor, a reclamação é **arquivada** e ele é condenado nas custas (art. 852-B, § 1º).",
+      "O **ônus da prova** é do reclamante quanto ao fato constitutivo e do reclamado quanto aos fatos impeditivos, modificativos ou extintivos (art. 818)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Sumário: até **2 SM**; sumaríssimo: até **40 SM**; ordinário: acima disso.",
+      "Testemunhas: **2** (sumaríssimo), **3** (ordinário), **6** (inquérito).",
+      "Sumaríssimo: **sem** administração direta, autárquica e fundacional.",
+      "Jus postulandi: só **Varas e TRTs**."
+    ]},
+
+    {"tipo": "secao", "n": 5, "titulo": "Recursos", "sub": "Prazo de **8 dias**, irrecorribilidade das interlocutórias e o recurso certo para cada decisão."},
+    {"tipo": "tabela", "titulo": "Recursos trabalhistas", "cab": ["Recurso", "Cabimento"], "larguras": [".9fr", "2.4fr"], "linhas": [
+      ["Recurso ordinário (art. 895)", "Contra **sentenças** das Varas e decisões dos TRTs em competência originária, com ou sem resolução do mérito"],
+      ["Recurso de revista (art. 896)", "Contra acórdãos dos **TRTs** em recurso ordinário, para o **TST**, para uniformizar a jurisprudência"],
+      ["Agravo de petição (art. 897, a)", "Contra **decisões do juiz na execução**, inclusive em embargos à execução, à penhora, à arrematação e à adjudicação. Não cabe contra interlocutórias da execução"],
+      ["Agravo de instrumento (art. 897, b)", "Só para **destrancar** recurso que teve o seguimento negado. Não serve para atacar interlocutórias, como no CPC"],
+      ["Agravo interno", "Contra **decisão monocrática** nos tribunais"],
+      ["Embargos de declaração (art. 897-A)", "Omissão, contradição, obscuridade e manifesto equívoco no exame dos pressupostos do recurso. Prazo de **5 dias**"]
+    ], "nota": "Prazo geral dos recursos trabalhistas: **8 dias** (Lei 5.584/70, art. 6º), salvo os embargos de declaração (5 dias)."},
+    {"tipo": "dica", "itens": [
+      "As **decisões interlocutórias são irrecorríveis** de imediato (art. 893, § 1º). Exceções (Súmula 214 do TST): decisão de TRT contrária a súmula ou OJ do TST; decisão suscetível de recurso para o mesmo tribunal; e decisão que acolhe **exceção de incompetência territorial** remetendo os autos a TRT diverso.",
+      "Contra a **tutela provisória** concedida **antes da sentença** cabe **mandado de segurança**, pois não há recurso próprio; concedida **na sentença**, ataca-se por **recurso ordinário** (Súmula 414 do TST).",
+      "A juntada de documentos na fase recursal só se justifica se provado o **justo impedimento** ou se o documento se referir a **fato posterior** à sentença (Súmula 8 do TST).",
+      "Pressupostos **intrínsecos**: cabimento, legitimidade e interesse. **Extrínsecos**: preparo, tempestividade, regularidade de representação e formal, inexistência de fato impeditivo.",
+      "O pagamento da **multa por litigância de má-fé** não é pressuposto para recorrer (OJ 409 da SDI-1 do TST).",
+      "O **erro material** pode ser corrigido de ofício ou a requerimento por simples petição, sem embargos de declaração (art. 897-A, § 1º)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Agravo de instrumento** no processo do trabalho **só destranca recurso**. Se a alternativa disser que ele cabe contra decisão interlocutória (como no processo civil), está errada."]},
+    {"tipo": "resumo", "itens": [
+      "Prazo: **8 dias**; embargos de declaração: **5**.",
+      "Sentença: **RO**. Acórdão do TRT: **RR**. Execução: **agravo de petição**.",
+      "Agravo de instrumento: só para **destrancar**.",
+      "Interlocutória: **irrecorrível**, salvo Súmula 214. Tutela antes da sentença: **MS**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O juiz da Vara do Trabalho julgou improcedentes os embargos à execução apresentados pela empresa executada. O recurso cabível e o prazo são:"], "opcoes": [
+      "recurso ordinário, em 8 dias.",
+      "agravo de petição, em 8 dias.",
+      "agravo de instrumento, em 15 dias.",
+      "recurso de revista, em 8 dias."
+    ], "gabarito": "B", "comentario": "Das decisões do juiz na **execução**, inclusive nos embargos à execução, cabe **agravo de petição** (art. 897, a), no prazo de **8 dias**."},
+
+    {"tipo": "secao", "n": 6, "titulo": "Acordo", "sub": "Acordo judicial, homologação de **acordo extrajudicial** e seus efeitos."},
+    {"tipo": "dica", "itens": [
+      "O **acordo judicial** homologado vale como **decisão irrecorrível** e transita em julgado na data da homologação, salvo para a **Previdência Social** quanto às contribuições (art. 831, parágrafo único). Só pode ser desconstituído por **ação rescisória** (Súmula 259 do TST).",
+      "A homologação de acordo é **faculdade do juiz**: não há direito líquido e certo que permita mandado de segurança contra a recusa (Súmula 418 do TST).",
+      "O processo de **homologação de acordo extrajudicial** começa por **petição conjunta**, com as partes obrigatoriamente representadas por **advogado**, e **não** podem ter advogado comum (art. 855-B).",
+      "A petição de homologação de acordo extrajudicial **suspende a prescrição** só quanto aos **direitos nela especificados** (art. 855-E).",
+      "Da decisão que **nega a homologação** do acordo extrajudicial cabe **recurso ordinário**."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Acordo homologado: **irrecorrível**, desconstituído só por **rescisória**.",
+      "Homologar é **faculdade** do juiz (sem MS).",
+      "Acordo extrajudicial: petição **conjunta**, **advogados distintos**.",
+      "Negou a homologação: **recurso ordinário**."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Execução", "sub": "Liquidação, garantia do juízo, embargos e os títulos executivos trabalhistas."},
+    {"tipo": "linha", "titulo": "O caminho da execução trabalhista", "fases": [
+      {"nome": "Liquidação", "passos": ["Cálculos", "Prazo comum de 8 dias para as partes impugnarem (art. 879, § 2º)", "Homologação da conta"]},
+      {"nome": "Execução", "passos": ["Citação por mandado para pagar em 48h (art. 880)", "Pagamento ou garantia do juízo (art. 882)", "Embargos à execução em 5 dias (art. 884)", "Agravo de petição"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "O executado pode **garantir a execução** por depósito atualizado, **seguro-garantia judicial** ou nomeação de bens à penhora (art. 882).",
+      "A garantia do juízo **não é exigida** das **entidades filantrópicas** e de quem compõe ou compôs sua diretoria (art. 884, § 6º).",
+      "A **Lei de Execução Fiscal** (Lei 6.830/80) é fonte subsidiária da execução trabalhista (art. 889).",
+      "O **termo de ajustamento de conduta** firmado perante o **MPT** é **título executivo extrajudicial** e não depende de homologação judicial (art. 876).",
+      "O **incidente de desconsideração da personalidade jurídica** cabe no processo do trabalho, na fase de **conhecimento ou de execução** (art. 855-A).",
+      "A **sentença normativa** não é executada: o meio é a **ação de cumprimento**, que **dispensa o trânsito em julgado** da sentença normativa (Súmula 246 do TST)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Liquidação: prazo comum de **8 dias**.",
+      "Citação para pagar em **48 horas**; embargos em **5 dias** após a garantia.",
+      "TAC do MPT: **título extrajudicial**.",
+      "Sentença normativa: **ação de cumprimento**, sem esperar o trânsito."
+    ]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Procedimentos especiais e dicas finais", "sub": "Inquérito para apuração de falta grave e outros detalhes que caem."},
+    {"tipo": "dica", "itens": [
+      "O **dirigente sindical** só pode ser dispensado por **falta grave** apurada em **inquérito judicial**, ação de iniciativa exclusiva do **empregador**, proposta em até **30 dias** da suspensão do empregado (art. 853).",
+      "No inquérito para apuração de falta grave, cada parte pode ouvir até **6 testemunhas** (art. 821).",
+      "Devem ser invalidados os depoimentos de testemunhas que **ouviram o depoimento umas das outras** (art. 824).",
+      "Compete à Justiça do Trabalho julgar as ações relativas às **penalidades administrativas** impostas pela fiscalização do trabalho (art. 114, VII, da CF)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Falta grave do estável: **inquérito judicial**, pelo empregador, em **30 dias**.",
+      "Inquérito: até **6 testemunhas**.",
+      "Testemunha não pode ouvir o depoimento da outra."
+    ]}
+  ]
+}
