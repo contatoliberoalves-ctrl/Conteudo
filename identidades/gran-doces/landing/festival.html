@@ -97,9 +97,16 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .quadro h3{font-family:'DM Sans';font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ou);text-align:center}
 .quadro h3 b{display:block;font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-size:clamp(30px,3vw,40px);letter-spacing:-.02em;text-transform:none;color:#fff;margin-top:6px}
 .quadro ol{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.quadro li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 14px;font-weight:700;font-size:16px;line-height:1.2;transition:background .2s,transform .2s}
+.quadro li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 16px 13px 12px;gap:10px;font-weight:700;font-size:16px;line-height:1.2;transition:background .2s,transform .2s}
 .quadro li:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
 .quadro li i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Fraunces,serif;font-size:15px;background:rgba(232,207,149,.18);color:var(--ou)}
+.quadro li u{text-decoration:none;margin-left:auto;font-family:Fraunces,serif;font-weight:800;font-size:17px;color:var(--ou);white-space:nowrap}
+.quadro li.novo u{color:var(--vi)}
+.precos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.precos div{background:#fff;color:var(--vi3);border-radius:16px;padding:14px 12px;text-align:center}
+.precos b{display:block;font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:900;font-size:clamp(34px,3.4vw,44px);line-height:1;color:var(--vi);letter-spacing:-.03em}
+.precos b small{font-size:.5em;vertical-align:.7em;margin-right:3px}
+.precos span{display:block;font-size:14px;font-weight:700;margin-top:6px;color:var(--ci)}
 .quadro li.novo{background:var(--ou);color:var(--vi3);border-color:var(--ou)}
 .quadro li.novo i{background:var(--vi);color:#fff}
 .quadro li{position:relative}.quadro li em{position:absolute;top:-9px;right:12px;font-style:normal;font-size:10.5px;letter-spacing:.14em;background:var(--vi);color:#fff;padding:3px 8px;border-radius:999px;box-shadow:0 0 0 2px var(--ou)}
@@ -232,7 +239,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A partir das 14h</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Vila Eduardo, Petrolina</span>
     </div>
-    <p class="lead">Os panetones recheados da Gran Dooces, agora em fatia. Oito sabores, duas novidades, no Churrasco Grego do Thiago.</p>
+    <p class="lead">Os panetones recheados da Gran Dooces, agora em fatia. Oito sabores, duas novidades, no Churrasco Grego do Thiago. A fatia sai por R$ 25 com qualquer recheio; pistache ou Dubai, R$ 29.</p>
     <div class="ctas">
       <a class="btn b-zap" data-grupo href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Entrar no grupo e ganhar cupom</a>
       <a class="btn b-li" href="#local">Como chegar</a>
@@ -248,7 +255,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   <div class="palco">
     <div class="ft"><img src="img/fest-choc.webp" alt="Panetone de chocolate aberto ao meio, com o recheio escorrendo"></div>
     <div class="p2"><img src="img/fest-pist.webp" alt="Panetone de pistache aberto ao meio, com recheio de pistache"></div>
-    <div class="selo"><span><b>8</b>sabores<br>em fatia</span></div>
+    <div class="selo"><span>fatia<b>R$ 25</b>8 sabores</span></div>
   </div>
 </div></section>
 
@@ -266,6 +273,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   </div>
   <div class="quadro rev">
     <h3>Cardápio do festival<b>Fatias recheadas</b></h3>
+    <div class="precos"><div><b><small>R$</small>25</b><span>a fatia, qualquer recheio</span></div><div><b><small>R$</small>29</b><span>Pistache ou Dubai</span></div></div>
     <ol id="quadro"></ol>
     <p class="ob">Sabores sujeitos à disponibilidade no dia.</p>
   </div>
@@ -276,7 +284,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   <div class="passos">
     <div class="passo rev"><div class="pf"><img src="img/fest-pist2.webp" alt="Panetone de pistache aberto" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7S10.5 2 7.5 2.5 7 7 12 7Zm0 0s1.5-5 4.5-4.5S17 7 12 7Z"/></svg><h3>Entre no grupo e ganhe o cupom</h3><p>Entre no grupo da Gran Dooces no WhatsApp pelo botão ou pelo QR code e receba o seu cupom de desconto.</p></div>
     <div class="passo rev"><div class="pf"><img src="img/fest-local-wide.webp" alt="Fachada do Churrasco Grego do Thiago à noite" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Vá ao Churrasco Grego do Thiago</h3><p>Quinta-feira, 17 de dezembro, a partir das 14h, na Av. da Integração, 1, Vila Eduardo.</p></div>
-    <div class="passo rev"><div class="pf"><img src="img/fest-largo.webp" alt="Fatia de panetone de chocolate puxando o recheio" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4z"/><path d="M8 13c1.5 1 3 1 4 0s2.5-1 4 0"/></svg><h3>Escolha a sua fatia</h3><p>Escolha entre os oito sabores e mostre o cupom na hora de pagar.</p></div>
+    <div class="passo rev"><div class="pf"><img src="img/fest-largo.webp" alt="Fatia de panetone de chocolate puxando o recheio" loading="lazy"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L12 4z"/><path d="M8 13c1.5 1 3 1 4 0s2.5-1 4 0"/></svg><h3>Escolha a sua fatia</h3><p>Fatia a R$ 25 com qualquer recheio (pistache ou Dubai, R$ 29). Mostre o cupom na hora de pagar.</p></div>
   </div>
 </div></section>
 
@@ -324,6 +332,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   <div class="rev"><span class="kick">Dúvidas</span><h2 class="f">Perguntas rápidas</h2><p class="lead">Ficou alguma dúvida? Fale com a Gran Dooces no WhatsApp <span style="white-space:nowrap">(87) 99975-0430</span>.</p><div class="ctas"><a class="btn b-vi" id="duvida" href="#">Tirar dúvida no WhatsApp</a></div></div>
   <div class="rev">
     <details open><summary>Quando e onde é o festival?</summary><p>Quinta-feira, 17 de dezembro, a partir das 14h, no Churrasco Grego do Thiago: Av. da Integração, 1, Vila Eduardo, Petrolina.</p></details>
+    <details><summary>Quanto custa a fatia?</summary><p>R$ 25 com qualquer recheio. As fatias de pistache ou Dubai saem por R$ 29.</p></details>
     <details><summary>Quais sabores vão ter?</summary><p>Chocolate Nobre, Ninho, Kinder, Ninho com Nutella, Pistache e Dubai, mais as duas novidades: Kinder Bueno e Ninho com Morango.</p></details>
     <details><summary>Como ganho o cupom de desconto?</summary><p>Entre no grupo da Gran Dooces no WhatsApp pelo botão desta página ou pelo QR code. O cupom é enviado no grupo.</p></details>
     <details><summary>Dá para encomendar o panetone inteiro?</summary><p>Sim. Os panetones de Natal estão no cardápio do site, com caixa de presente inclusa e Mini Jesus de brinde nos de 650 g.</p></details>
@@ -341,7 +350,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
   <nav><a href="index.html">Panetones de Natal</a><a href="https://instagram.com/grandooces">Instagram @grandooces</a><a id="zapf" href="#">WhatsApp (87) 99975-0430</a></nav>
 </div></footer>
 
-<div class="barra"><div><b>Festival de Fatias</b><small>Quinta 17/12 · a partir das 14h</small></div><a class="btn b-zap" data-grupo href="#">Ganhar cupom</a></div>
+<div class="barra"><div><b>Fatias a R$ 25</b><small>Quinta 17/12 · a partir das 14h</small></div><a class="btn b-zap" data-grupo href="#">Ganhar cupom</a></div>
 
 <script>
 {
@@ -352,12 +361,12 @@ const END = 'Churrasco Grego do Thiago, Av. da Integração, 1, Vila Eduardo, Pe
 document.querySelectorAll('[data-grupo]').forEach(a => { a.href = GRUPO; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(END);
 document.getElementById('waze').href = 'https://waze.com/ul?navigate=yes&q=' + encodeURIComponent('Av. da Integração, 1, Vila Eduardo, Petrolina - PE');
-document.getElementById('agenda').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Festival de Fatias · Gran Dooces') + '&dates=20261217T170000Z/20261217T210000Z&details=' + encodeURIComponent('Fatias de panetone recheado, oito sabores. A partir das 14h. Cupom no grupo: ' + GRUPO) + '&location=' + encodeURIComponent(END);
+document.getElementById('agenda').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Festival de Fatias · Gran Dooces') + '&dates=20261217T170000Z/20261217T210000Z&details=' + encodeURIComponent('Fatias de panetone recheado, oito sabores: R$ 25 (pistache ou Dubai, R$ 29). A partir das 14h. Cupom no grupo: ' + GRUPO) + '&location=' + encodeURIComponent(END);
 document.getElementById('duvida').href = wa('Olá, Gran Dooces! Tenho uma dúvida sobre o Festival de Fatias do dia 17/12.');
 document.getElementById('zapf').href = wa('Olá, Gran Dooces!');
 
-const SAB = [['Chocolate Nobre'], ['Ninho'], ['Kinder'], ['Ninho com Nutella'], ['Pistache'], ['Dubai'], ['Kinder Bueno', 1], ['Ninho com Morango', 1]];
-document.getElementById('quadro').innerHTML = SAB.map(([n, novo], i) => `<li${novo ? ' class="novo"' : ''}><i>${i + 1}</i>${n}${novo ? '<em>NOVO</em>' : ''}</li>`).join('');
+const SAB = [['Chocolate Nobre', 0, 25], ['Ninho', 0, 25], ['Kinder', 0, 25], ['Ninho com Nutella', 0, 25], ['Pistache', 0, 29], ['Dubai', 0, 29], ['Kinder Bueno', 1, 25], ['Ninho com Morango', 1, 25]];
+document.getElementById('quadro').innerHTML = SAB.map(([n, novo, v], i) => `<li${novo ? ' class="novo"' : ''}><i>${i + 1}</i>${n}<u>R$ ${v}</u>${novo ? '<em>NOVO</em>' : ''}</li>`).join('');
 const fita = SAB.map(([n, novo]) => `<span>${novo ? 'Novo: ' : ''}${n}</span>`).join('');
 document.getElementById('fita').innerHTML = fita + fita;
 
