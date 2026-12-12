@@ -1,0 +1,383 @@
+<title>Aulas de Inglês Online</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aulas particulares de inglês online com o Teacher Anderson: ao vivo, individuais e com foco em conversação. Planos a partir de R$ 220 por mês.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@1,7..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: a página é um bilhete de viagem. Mesma identidade do app English Journey (azul-marinho, vermelho,
+   dourado e papel creme, letra de placa nos títulos); os planos são dois cartões de embarque e o app entra
+   como um adicional que muda o preço na hora. Visual fixo (claro), todas as cores definidas aqui. */
+:root {
+  --navy: #0B2347; --navy-2: #143A6E; --red: #D7263D; --red-2: #B51C31; --gold: #E3A92F; --gold-2: #C98D17;
+  --paper: #F5EFE0; --paper-2: #ECE3CD; --card: #FFFCF4; --ink: #101D36; --muted: #5C6781; --line: #D9CFB8; --ok: #1B8A5C;
+  --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --ui: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Literata', Georgia, serif; --mono: 'Courier Prime', ui-monospace, monospace;
+  --r: 6px; --sombra: 4px 5px 0 var(--paper-2); --curva: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy) }
+img { max-width: 100%; display: block }
+a { color: inherit }
+button { font: inherit; color: inherit; cursor: pointer }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: .005em; text-wrap: balance }
+h1 { font-size: clamp(52px, 8.2vw, 116px) }
+h2 { font-size: clamp(40px, 5.4vw, 72px) }
+h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.02 }
+em { font-style: normal; color: var(--red) }
+.escuro em { color: var(--gold) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px }
+.miolo { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+@media (min-width: 760px) { .miolo { padding-left: max(36px, env(safe-area-inset-left, 0px)); padding-right: max(36px, env(safe-area-inset-right, 0px)) } }
+.secao { padding-block: clamp(64px, 9vw, 116px) }
+.escuro { background: var(--navy); color: #fff }
+.olho { font-family: var(--mono); font-weight: 700; font-size: 13.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 12px }
+.olho::before { content: ""; width: 34px; height: 3px; background: currentColor }
+.escuro .olho { color: var(--gold) }
+.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 56ch }
+.escuro .lead { color: #C9D6EC }
+.cab { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 52px); max-width: 820px }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: var(--r); font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; transition: transform .15s, box-shadow .15s, filter .2s }
+.btn.verm { background: var(--red); color: #fff; box-shadow: 0 5px 0 var(--red-2) }
+.btn.ouro { background: var(--gold); color: var(--navy); box-shadow: 0 5px 0 var(--gold-2) }
+.btn.linha { background: transparent; color: inherit; box-shadow: inset 0 0 0 2.5px currentColor }
+.btn:hover { filter: brightness(1.06) }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 transparent }
+.btn.linha:active { box-shadow: inset 0 0 0 2.5px currentColor }
+.mov .rv { transform: translateY(30px); transition: transform .9s var(--curva) }
+.mov .rv.in { transform: none }
+
+/* topo */
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold) }
+.topo .miolo { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 64px }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; line-height: 1 }
+.marca img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--navy), 0 0 0 4px var(--red) }
+.marca small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .18em; color: #9FB3D3; margin-top: 3px }
+.topo nav { display: none; gap: 26px; font-size: 14.5px; font-weight: 600 }
+.topo nav a { text-decoration: none; color: #C9D6EC }
+.topo nav a:hover { color: #fff }
+@media (min-width: 900px) { .topo nav { display: flex } }
+.topo .btn { min-height: 42px; font-size: 17px; padding: 0 16px; box-shadow: 0 3px 0 var(--red-2); white-space: nowrap }
+.marca span { white-space: nowrap }
+@media (max-width: 420px) { .marca { font-size: 18px } .marca small { display: none } }
+.hero .olho { color: var(--gold) }
+.hero .lead { color: #C9D6EC }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(44px, 6vw, 84px) clamp(56px, 7vw, 96px); isolation: isolate }
+.hero::before { content: ""; position: absolute; inset: -10%; z-index: -2; background: url(img/rota.webp) center / cover; opacity: .12; filter: saturate(.3); animation: deriva 60s linear infinite alternate }
+@keyframes deriva { to { transform: translate(-3%, -2%) scale(1.06) } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--navy) 30%, #0B234700 85%) }
+.hero .miolo { display: grid; gap: 48px; align-items: center }
+@media (min-width: 980px) { .hero .miolo { grid-template-columns: 1.15fr .85fr } }
+.hero-txt { display: grid; gap: 24px; min-width: 0 }
+.hero h1 .l { display: block; overflow: hidden; padding-bottom: .05em; margin-bottom: -.05em }
+.hero h1 .l span { display: inline-block }
+.mov .hero h1 .l span { animation: sobe 1s var(--curva) both }
+.mov .hero h1 .l:nth-child(2) span { animation-delay: .1s } .mov .hero h1 .l:nth-child(3) span { animation-delay: .2s }
+@keyframes sobe { from { transform: translateY(108%) } }
+.selos { display: flex; flex-wrap: wrap; gap: 10px }
+.selo-h { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .05em; text-transform: uppercase; padding: 7px 14px 5px; border: 2px solid #ffffff55; border-radius: var(--r) }
+.botoes { display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+.preco-h { font-size: 15px; color: #C9D6EC }
+.preco-h b { color: #fff; font-size: 18px }
+/* bilhete do hero */
+.bilhete { position: relative; background: var(--card); color: var(--ink); border-radius: 10px; box-shadow: 0 30px 60px -24px #000a, 0 0 0 2px var(--navy); transform: rotate(2deg); overflow: hidden; max-width: 440px; justify-self: center; width: 100% }
+.mov .bilhete { animation: pousa 1.2s var(--curva) .3s both }
+@keyframes pousa { from { translate: 0 50px; rotate: 6deg } }
+.bilhete .foto { position: relative; height: 210px; background: url(img/nyc.webp) center / cover }
+.bilhete .foto span { position: absolute; left: 0; top: 16px; background: var(--red); color: #fff; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 18px 4px 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%) }
+.bilhete .corpo { padding: 20px 22px 22px; display: grid; gap: 16px }
+.rota-b { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-family: var(--display); font-weight: 800; font-size: 54px; line-height: 1; color: var(--navy) }
+.rota-b small { display: block; font-family: var(--ui); font-weight: 500; font-size: 12.5px; color: var(--muted); letter-spacing: 0; text-transform: none; margin-top: 4px }
+.rota-b i { position: relative; height: 3px; background: repeating-linear-gradient(90deg, var(--red) 0 8px, transparent 8px 15px) }
+.rota-b i::after { content: ""; position: absolute; top: -11px; left: 0; width: 26px; height: 26px; background: var(--red); clip-path: polygon(0 35%, 55% 35%, 35% 0, 50% 0, 85% 35%, 100% 35%, 100% 65%, 85% 65%, 50% 100%, 35% 100%, 55% 65%, 0 65%); animation: voa 3.6s ease-in-out infinite }
+@keyframes voa { 0% { left: 0 } 100% { left: calc(100% - 26px) } }
+.dados { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; border-top: 2px dashed var(--line); padding-top: 16px }
+.dados dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+.dados dd { margin: 0; font-family: var(--mono); font-weight: 700; font-size: 15px; text-transform: uppercase }
+.prof-b { display: flex; gap: 12px; align-items: center; border-top: 2px dashed var(--line); padding-top: 16px; font-weight: 700 }
+.prof-b img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold) }
+.prof-b small { display: block; font-weight: 500; color: var(--muted); font-size: 13px }
+/* faixa de frases */
+.faixa { background: var(--red); color: #fff; overflow: hidden; padding-block: 14px; border-block: 4px solid var(--navy) }
+.faixa div { display: flex; gap: 40px; width: max-content; font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; animation: corre 50s linear infinite }
+.faixa span::after { content: "✈"; margin-left: 40px; color: var(--gold) }
+@keyframes corre { to { transform: translateX(-50%) } }
+
+/* incluso */
+.incluso { display: grid; gap: 14px }
+@media (min-width: 760px) { .incluso { grid-template-columns: repeat(6, 1fr) } .incluso article { grid-column: span 2 } .incluso article:nth-child(4), .incluso article:nth-child(5) { grid-column: span 3 } }
+.incluso article { background: var(--card); border: 1.5px solid var(--line); border-top: 6px solid var(--c); border-radius: var(--r); box-shadow: var(--sombra); padding: 22px; display: grid; gap: 10px; align-content: start; transition: transform .3s var(--curva) }
+.incluso article:hover { transform: translate(-2px, -4px) }
+.incluso .n { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .16em; color: var(--c) }
+.incluso p { color: var(--muted); font-size: 15.5px }
+/* habilidades */
+.habs { display: grid; gap: 28px; align-items: center }
+@media (min-width: 900px) { .habs { grid-template-columns: .9fr 1.1fr; gap: 64px } }
+.barras { display: grid; gap: 16px }
+.barra { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; font-family: var(--display); font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: .04em }
+.barra i { display: block; height: 16px; border-radius: 3px; background: #ffffff1c; overflow: hidden }
+.barra i::after { content: ""; display: block; height: 100%; width: var(--w); background: var(--c); transform-origin: left; transition: transform 1.2s var(--curva) }
+.mov .barras:not(.in) .barra i::after { transform: scaleX(0) }
+.nota-h { font-family: var(--serif); font-style: italic; font-size: 19px; color: #C9D6EC; border-left: 3px solid var(--gold); padding-left: 16px; margin-top: 8px }
+
+/* planos */
+.app-sw { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: var(--r); padding: 18px 22px; margin-bottom: 20px; box-shadow: var(--sombra) }
+.app-sw b { font-family: var(--display); font-size: 26px; text-transform: uppercase; letter-spacing: .03em; display: block; line-height: 1.05 }
+.app-sw small { color: #C9D6EC; font-size: 14.5px }
+.chave { position: relative; display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; color: #fff; font-weight: 700; font-size: 15px; min-height: 44px }
+.chave i { position: relative; width: 66px; height: 36px; border-radius: 999px; background: #ffffff2b; transition: background .3s; flex: none }
+.chave i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: transform .35s var(--curva) }
+.chave[aria-pressed="true"] i { background: var(--gold) }
+.chave[aria-pressed="true"] i::after { transform: translateX(30px) }
+.planos { display: grid; gap: 20px }
+@media (min-width: 860px) { .planos { grid-template-columns: 1fr 1fr } }
+.plano { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 var(--paper-2); display: grid; overflow: hidden; min-width: 0 }
+.plano.dest { box-shadow: 6px 7px 0 var(--gold) }
+.plano header { background: var(--navy); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.plano.dest header { background: var(--red) }
+.plano header b { font-family: var(--display); font-size: 30px; text-transform: uppercase; letter-spacing: .03em; line-height: 1 }
+.plano header span { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid #ffffff88; border-radius: 4px; padding: 4px 8px; white-space: nowrap }
+.plano .dentro { padding: 22px; display: grid; gap: 18px }
+.valor { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; font-family: var(--display); font-weight: 800; color: var(--navy); line-height: .85 }
+.valor .rs { font-size: 30px; padding-bottom: 8px }
+.valor .n { font-size: clamp(78px, 9vw, 104px); font-variant-numeric: tabular-nums }
+.valor .c { font-size: 34px; padding-bottom: 30px; font-variant-numeric: tabular-nums }
+.valor small { font-family: var(--ui); font-weight: 600; font-size: 15px; color: var(--muted); padding-bottom: 10px }
+.conta { font-family: var(--mono); font-size: 13.5px; color: var(--muted); min-height: 22px }
+.conta b { color: var(--ok) }
+.plano ul { list-style: none; margin: 0; padding: 16px 0 0; display: grid; gap: 9px; border-top: 2px dashed var(--line); font-size: 15.5px }
+.plano li { display: grid; grid-template-columns: 24px 1fr; gap: 6px }
+.plano li::before { content: "✓"; color: var(--ok); font-weight: 800 }
+.plano li.app { color: var(--muted); transition: color .3s }
+.plano li.app::before { content: "+"; color: var(--muted) }
+.com-app .plano li.app { color: var(--ink); font-weight: 600 }
+.com-app .plano li.app::before { content: "✓"; color: var(--gold-2) }
+.plano .btn { width: 100% }
+.obs-p { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 80ch }
+
+/* app */
+.app-g { display: grid; gap: 40px; align-items: center }
+@media (min-width: 960px) { .app-g { grid-template-columns: 1fr 1fr; gap: 56px } }
+.fones { position: relative; height: clamp(420px, 60vw, 600px); min-width: 0 }
+.fone { position: absolute; width: clamp(180px, 28vw, 270px); aspect-ratio: 390 / 800; border-radius: 30px; background: #0A0F1C; padding: 8px; box-shadow: 0 30px 60px -24px #000c, 0 0 0 2px #2A3550; transition: transform .6s var(--curva) }
+.fone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 23px }
+.fone.f1 { left: 4%; top: 8%; transform: rotate(-7deg) }
+.fone.f2 { left: 50%; top: 0; transform: translateX(-50%); z-index: 2 }
+.fone.f3 { right: 4%; top: 10%; transform: rotate(7deg) }
+.fones:hover .f1 { transform: rotate(-10deg) translate(-10px, -6px) } .fones:hover .f3 { transform: rotate(10deg) translate(10px, -6px) }
+.app-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid #ffffff2b }
+.app-l li { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ffffff2b }
+.app-l li b { display: block; font-family: var(--display); font-size: 24px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.05 }
+.app-l li span { color: #C9D6EC; font-size: 15px }
+.app-l .num { font-family: var(--mono); font-weight: 700; color: var(--gold); font-size: 15px; padding-top: 5px }
+.preco-app { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 44px; color: var(--gold); line-height: 1 }
+.preco-app small { font-family: var(--ui); font-size: 15px; font-weight: 600; color: #C9D6EC }
+
+/* passos */
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: p }
+@media (min-width: 860px) { .passos { grid-template-columns: repeat(4, 1fr) } }
+.passos li { counter-increment: p; position: relative; padding: 22px 20px 22px 0; border-top: 3px solid var(--ink); display: grid; gap: 8px; align-content: start }
+.passos li::before { content: counter(p, decimal-leading-zero); font-family: var(--display); font-weight: 800; font-size: 54px; line-height: .9; color: var(--red) }
+.passos b { font-family: var(--display); font-size: 25px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.05 }
+.passos span { color: var(--muted); font-size: 15px }
+
+/* professor e faq */
+.prof-g { display: grid; gap: 28px; align-items: center; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 6px 7px 0 var(--paper-2); padding: clamp(22px, 3vw, 40px) }
+@media (min-width: 760px) { .prof-g { grid-template-columns: auto 1fr } }
+.prof-g img { width: clamp(140px, 18vw, 200px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--card), 0 0 0 9px var(--red), 0 0 0 13px var(--gold) }
+.prof-g q { display: block; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; quotes: "“" "”"; margin-top: 14px }
+.faq-g { display: grid; gap: 36px }
+@media (min-width: 900px) { .faq-g { grid-template-columns: .7fr 1.3fr; gap: 72px } .faq-g .cab { position: sticky; top: 100px; align-self: start } }
+.faq { border-top: 2px solid var(--ink) }
+.faq details { border-bottom: 1px solid var(--line) }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 0; font-weight: 700; font-size: 17px; min-height: 58px }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; font-family: var(--display); font-weight: 800; font-size: 32px; color: var(--red); line-height: 1; transition: transform .3s; flex: none }
+.faq details[open] summary::after { transform: rotate(45deg) }
+.faq p { padding: 0 0 20px; color: var(--muted); max-width: 64ch }
+
+/* final */
+.final { position: relative; overflow: hidden; isolation: isolate }
+.final::before { content: ""; position: absolute; inset: -10%; z-index: -1; background: url(img/rota.webp) center / cover; opacity: .1; filter: saturate(.3) }
+.final .miolo { display: grid; gap: 26px; justify-items: start }
+.final h2 { font-size: clamp(48px, 7.6vw, 112px) }
+.pedido { width: min(100%, 640px); background: #ffffff10; border: 1.5px solid #ffffff33; border-radius: var(--r); padding: 18px; display: grid; gap: 12px }
+.pedido pre { margin: 0; white-space: pre-wrap; font-family: var(--mono); font-size: 14.5px; color: #fff; overflow-wrap: anywhere }
+.pedido p { font-size: 14px; color: #C9D6EC }
+footer { background: #071730; color: #8FA3C4; font-size: 13px; padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)) }
+footer .miolo { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } .mov .rv { transform: none } }
+</style>
+
+<header class="topo"><div class="miolo">
+  <a class="marca" href="#inicio"><img src="img/anderson.webp" alt="" width="40" height="40"><span>Teacher Anderson<small>INGLÊS ONLINE</small></span></a>
+  <nav aria-label="Seções"><a href="#incluso">O que inclui</a><a href="#planos">Planos</a><a href="#app">O app</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn verm" href="#planos">Ver planos</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="miolo">
+  <div class="hero-txt">
+    <span class="olho">Aulas particulares de inglês online</span>
+    <h1><span class="l"><span>Inglês para</span></span><span class="l"><span>conversar</span></span><span class="l"><span><em style="color:var(--gold)">de verdade.</em></span></span></h1>
+    <p class="lead">Aulas ao vivo, individuais e personalizadas, focadas no que realmente faz diferença na comunicação.</p>
+    <div class="selos"><span class="selo-h">Ao vivo no Google Meet</span><span class="selo-h">40 min por aula</span><span class="selo-h">Só você e o professor</span></div>
+    <div class="botoes"><a class="btn verm" href="#planos">Escolher meu plano →</a><span class="preco-h">a partir de <b>R$ 220</b> por mês</span></div>
+  </div>
+  <div class="bilhete" aria-label="Resumo da aula">
+    <div class="foto"><span>Cartão de embarque</span></div>
+    <div class="corpo">
+      <div class="rota-b"><span>PT<small>onde você está</small></span><i aria-hidden="true"></i><span style="text-align:right">EN<small>aonde você vai</small></span></div>
+      <dl class="dados"><div><dt>Formato</dt><dd>Aula individual</dd></div><div><dt>Onde</dt><dd>Google Meet</dd></div><div><dt>Duração</dt><dd>40 minutos</dd></div><div><dt>Foco</dt><dd>Conversação</dd></div></dl>
+      <div class="prof-b"><img src="img/anderson.webp" alt="Teacher Anderson" width="52" height="52"><span>Teacher Anderson<small>Aulas individuais online</small></span></div>
+    </div>
+  </div>
+</div></section>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+
+<section class="secao" id="incluso"><div class="miolo">
+  <div class="cab rv"><span class="olho">O que está incluso</span><h2>Tudo o que entra <em>em cada plano.</em></h2></div>
+  <div class="incluso">
+    <article class="rv" style="--c:#D7263D"><span class="n">01</span><h3>Aulas ao vivo</h3><p>Pelo Google Meet, de onde você estiver. Só precisa de internet e de um lugar tranquilo.</p></article>
+    <article class="rv" style="--c:#1E4E8C"><span class="n">02</span><h3>40 minutos por aula</h3><p>Com possibilidade de extensão quando for necessário para concluir o conteúdo.</p></article>
+    <article class="rv" style="--c:#C98D17"><span class="n">03</span><h3>Foco em conversação</h3><p>Sem deixar de desenvolver as quatro habilidades do idioma: fala, escuta, leitura e escrita.</p></article>
+    <article class="rv" style="--c:#1B8A5C"><span class="n">04</span><h3>Material didático exclusivo</h3><p>Disponibilizado durante as aulas e enviado antes para quem prefere acompanhar no digital ou imprimir.</p></article>
+    <article class="rv" style="--c:#6C4BD8"><span class="n">05</span><h3>Acompanhamento individual</h3><p>Aulas adaptadas ao seu nível e aos seus objetivos, no seu ritmo.</p></article>
+  </div>
+</div></section>
+
+<section class="secao escuro"><div class="miolo habs">
+  <div class="cab rv" style="margin:0"><span class="olho">Como você aprende</span><h2>Falar primeiro. <em>O resto vem junto.</em></h2><p class="lead">A conversa é o centro da aula. As outras habilidades entram para sustentar o que você fala.</p></div>
+  <div><div class="barras" id="barras">
+    <div class="barra" style="--c:#E3A92F;--w:100%"><span>Fala</span><i></i></div>
+    <div class="barra" style="--c:#fff;--w:78%"><span>Escuta</span><i></i></div>
+    <div class="barra" style="--c:#fff;--w:62%"><span>Leitura</span><i></i></div>
+    <div class="barra" style="--c:#fff;--w:62%"><span>Escrita</span><i></i></div>
+  </div><p class="nota-h">As barras ilustram a prioridade nas aulas, não uma medição.</p></div>
+</div></section>
+
+<section class="secao" id="planos"><div class="miolo">
+  <div class="cab rv"><span class="olho">Investimento mensal</span><h2>Dois planos. <em>Um adicional.</em></h2><p class="lead">Escolha quantas aulas por semana e decida se quer levar junto o app de estudos.</p></div>
+  <div class="app-sw rv"><div><b>Incluir o app English Journey</b><small>Estude entre as aulas: jornada, missões, treino e progresso. + R$ 49,99 por mês.</small></div>
+    <button class="chave" type="button" id="chave" aria-pressed="false"><i aria-hidden="true"></i><span id="chave-t">Sem o app</span></button></div>
+  <div class="planos" id="planos-g">
+    <article class="plano rv"><header><b>1 aula por semana</b><span>4 aulas / mês</span></header><div class="dentro">
+      <div><div class="valor"><span class="rs">R$</span><span class="n" data-base="220">220</span><span class="c">,00</span><small>por mês</small></div><p class="conta" data-conta="220" data-aulas="4"></p></div>
+      <ul><li>4 aulas ao vivo de 40 minutos</li><li>Material didático exclusivo</li><li>Acompanhamento individual</li><li class="app">App English Journey</li></ul>
+      <a class="btn linha" href="#contato" data-plano="1 aula por semana">Quero este plano</a></div></article>
+    <article class="plano dest rv"><header><b>2 aulas por semana</b><span>8 aulas / mês</span></header><div class="dentro">
+      <div><div class="valor"><span class="rs">R$</span><span class="n" data-base="420">420</span><span class="c">,00</span><small>por mês</small></div><p class="conta" data-conta="420" data-aulas="8"></p></div>
+      <ul><li>8 aulas ao vivo de 40 minutos</li><li>Material didático exclusivo</li><li>Acompanhamento individual</li><li class="app">App English Journey</li></ul>
+      <a class="btn verm" href="#contato" data-plano="2 aulas por semana">Quero este plano</a></div></article>
+  </div>
+  <p class="obs-p">Valores mensais. O app é opcional e pode ser somado a qualquer um dos dois planos.</p>
+</div></section>
+
+<section class="secao escuro" id="app"><div class="miolo app-g">
+  <div class="fones rv" aria-label="Telas do app English Journey">
+    <div class="fone f1"><img src="img/app-missoes.webp" alt="Tela de missões do app" loading="lazy"></div>
+    <div class="fone f3"><img src="img/app-progresso.webp" alt="Tela de progresso do app" loading="lazy"></div>
+    <div class="fone f2"><img src="img/app-jornada.webp" alt="Mapa da jornada no app" loading="lazy"></div>
+  </div>
+  <div style="display:grid;gap:22px;min-width:0">
+    <div class="cab rv" style="margin:0"><span class="olho">O adicional</span><h2>O app <em>English Journey.</em></h2><p class="lead">A aula acontece uma ou duas vezes por semana. O app é o que mantém o inglês na sua rotina nos outros dias.</p></div>
+    <ul class="app-l rv">
+      <li><span class="num">01</span><div><b>Uma viagem do Rio aos Estados Unidos</b><span>Cada lição é uma parada num mapa ilustrado, com carimbos no passaporte.</span></div></li>
+      <li><span class="num">02</span><div><b>Lições curtas com o porquê</b><span>Errou? A explicação aparece e a questão volta para você treinar.</span></div></li>
+      <li><span class="num">03</span><div><b>Foco no que você precisa</b><span>Verbo to be, passado, horas, perguntas e outros fundamentos, um por vez.</span></div></li>
+      <li><span class="num">04</span><div><b>Textos e diálogos para ouvir</b><span>No lento, no normal ou no rápido.</span></div></li>
+      <li><span class="num">05</span><div><b>Seu progresso à vista</b><span>Onde você está bem, o que precisa melhorar e as palavras que já aprendeu.</span></div></li>
+    </ul>
+    <div class="botoes rv"><span class="preco-app">+ R$ 49,99<small>por mês, junto com as aulas</small></span><a class="btn ouro" href="#planos" id="quero-app">Incluir no meu plano</a></div>
+  </div>
+</div></section>
+
+<section class="secao"><div class="miolo">
+  <div class="cab rv"><span class="olho">Como começar</span><h2>Quatro passos <em>até a primeira aula.</em></h2></div>
+  <ol class="passos">
+    <li class="rv"><b>Escolha o plano</b><span>Uma ou duas aulas por semana, com ou sem o app.</span></li>
+    <li class="rv"><b>Fale com o professor</b><span>Conte seu nível e o que você quer alcançar com o inglês.</span></li>
+    <li class="rv"><b>Combine os horários</b><span>Os dias e horários das aulas são acertados direto com ele.</span></li>
+    <li class="rv"><b>Entre no Meet</b><span>Na hora marcada, é só abrir o link e começar a conversar.</span></li>
+  </ol>
+</div></section>
+
+<section class="secao" style="padding-top:0"><div class="miolo">
+  <div class="prof-g rv"><img src="img/anderson.webp" alt="Teacher Anderson" width="200" height="200"><div><span class="olho">Seu professor</span><h2 style="margin-top:12px">Teacher Anderson</h2><q>Aprenda inglês com aulas personalizadas, dinâmicas e focadas no que realmente faz diferença na comunicação.</q></div></div>
+</div></section>
+
+<section class="secao" id="duvidas" style="background:var(--paper-2)"><div class="miolo faq-g">
+  <div class="cab rv" style="margin:0"><span class="olho">Dúvidas</span><h2>Antes de <em>embarcar.</em></h2></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="secao escuro final" id="contato"><div class="miolo">
+  <span class="olho">Próxima parada</span>
+  <h2>Sua primeira <em>aula.</em></h2>
+  <p class="lead">Escolha o plano acima e mande a mensagem abaixo para o professor. Ele responde para combinar os horários.</p>
+  <div class="pedido"><pre id="msg"></pre><div class="botoes" id="acoes"></div><p id="estado" aria-live="polite"></p></div>
+</div></section>
+</main>
+<footer><div class="miolo"><span>Teacher Anderson · Aulas particulares de inglês online</span><span>Valores mensais. App English Journey opcional.</span></div></footer>
+
+<script>
+// Contato do professor. Com o WhatsApp preenchido (só números, com DDI e DDD, ex.: 5587999999999),
+// o botão abre a conversa com a mensagem escrita. Sem ele, o visitante copia a mensagem.
+const CONTATO = { whatsapp: '', instagram: '' };
+const APP = 49.99;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calmo) document.documentElement.classList.add('mov');
+const brl = n => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv, #barras').forEach(x => io.observe(x));
+
+const FRASES = ['Nice to meet you', 'How was your weekend?', 'Can I have the bill, please?', 'Where is gate twelve?', "I'd like a window seat", 'See you on Monday', 'What do you do?', 'Could you repeat that?'];
+$('#faixa').innerHTML = [...FRASES, ...FRASES].map(f => `<span>${f}</span>`).join('');
+
+/* planos: o app soma R$ 49,99 */
+let comApp = false, plano = '';
+function anima(el, de, para) { if (calmo) { pinta(el, para); return; } const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 600); pinta(el, de + (para - de) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); else pinta(el, para); }; requestAnimationFrame(f); }
+function pinta(el, v) { const [i, c] = brl(v).split(','); el.textContent = i; el.nextElementSibling.textContent = ',' + c; }
+function atualiza(animar) {
+  $('#chave').setAttribute('aria-pressed', comApp); $('#chave-t').textContent = comApp ? 'Com o app' : 'Sem o app'; $('#planos-g').classList.toggle('com-app', comApp);
+  $$('.valor .n').forEach(n => { const base = +n.dataset.base; const de = base + (comApp ? 0 : APP), para = base + (comApp ? APP : 0); animar ? anima(n, de, para) : pinta(n, para); });
+  $$('[data-conta]').forEach(p => { const base = +p.dataset.conta, a = +p.dataset.aulas; p.innerHTML = comApp ? `R$ ${brl(base)} das aulas <b>+ R$ ${brl(APP)} do app</b>` : `R$ ${brl(base / a)} por aula`; });
+  mensagem();
+}
+$('#chave').onclick = () => { comApp = !comApp; atualiza(true); };
+$('#quero-app').onclick = () => { if (!comApp) { comApp = true; atualiza(true); } };
+$$('[data-plano]').forEach(b => b.addEventListener('click', () => { plano = b.dataset.plano; mensagem(); }));
+
+function mensagem() {
+  const base = plano.startsWith('2') ? 420 : 220; const total = base + (comApp ? APP : 0);
+  const txt = plano ? `Olá, Teacher Anderson! Quero começar as aulas de inglês.\nPlano: ${plano}${comApp ? ' + app English Journey' : ''} (R$ ${brl(total)} por mês).\nMeu nível: \nMelhores dias e horários: ` : 'Olá, Teacher Anderson! Quero saber mais sobre as aulas de inglês.\nMeu nível: \nMelhores dias e horários: ';
+  $('#msg').textContent = txt; const box = $('#acoes'); box.innerHTML = '';
+  if (CONTATO.whatsapp) { const a = document.createElement('a'); a.className = 'btn ouro'; a.href = `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(txt)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Enviar pelo WhatsApp →'; a.onclick = () => { $('#estado').textContent = 'Abrimos o WhatsApp com a mensagem escrita. Ela só é enviada quando você tocar em enviar por lá.'; }; box.append(a); }
+  const c = document.createElement('button'); c.type = 'button'; c.className = CONTATO.whatsapp ? 'btn linha' : 'btn ouro'; c.textContent = 'Copiar mensagem';
+  c.onclick = () => { const ok = () => { c.textContent = 'Mensagem copiada ✓'; $('#estado').textContent = 'Mensagem copiada. Cole na conversa com o professor para enviar.'; }; const falha = () => { const r = document.createRange(); r.selectNodeContents($('#msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#estado').textContent = 'Não deu para copiar sozinho. O texto ficou selecionado: copie e envie ao professor.'; }; try { navigator.clipboard.writeText(txt).then(ok, falha); } catch { falha(); } };
+  box.append(c);
+  if (CONTATO.instagram) { const a = document.createElement('a'); a.className = 'btn linha'; a.href = `https://instagram.com/${CONTATO.instagram}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `@${CONTATO.instagram}`; box.append(a); }
+  $('#estado').textContent = plano ? `Plano escolhido: ${plano}${comApp ? ' com o app' : ''}. A mensagem ainda não foi enviada.` : 'Escolha um plano para a mensagem sair completa.';
+}
+atualiza(false);
+
+const FAQ = [
+  ['Como são as aulas?', 'Ao vivo, pelo Google Meet, só você e o professor. Cada aula tem 40 minutos e pode ser estendida quando for preciso para concluir o conteúdo.'],
+  ['Preciso já saber inglês?', 'As aulas são adaptadas ao seu nível e aos seus objetivos. Conte ao professor de onde você está partindo.'],
+  ['As aulas são só de conversação?', 'A conversação é o foco principal, mas as quatro habilidades são trabalhadas: fala, escuta, leitura e escrita.'],
+  ['Como recebo o material?', 'O material é exclusivo e aparece durante a aula. Quem preferir recebe antes, para acompanhar no digital ou imprimir.'],
+  ['Qual a diferença entre os planos?', 'A quantidade de aulas: uma por semana (4 por mês, R$ 220,00) ou duas por semana (8 por mês, R$ 420,00). O conteúdo e o acompanhamento são os mesmos.'],
+  ['O que é o app English Journey?', 'Um app de estudos para usar entre as aulas, com lições curtas, missões, treino por assunto, textos para ouvir e o seu progresso. É opcional e custa R$ 49,99 por mês junto com qualquer plano.'],
+  ['Como eu contrato?', 'Escolha o plano nesta página e mande a mensagem para o professor. Ele combina com você os dias, os horários e a forma de pagamento.'],
+];
+$('#faq').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+</script>
