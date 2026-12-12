@@ -1,0 +1,760 @@
+{
+  "id": "civil",
+  "nome": "Civil",
+  "arquivo": "Revisao-Gabaritada-Civil",
+  "capa": {
+    "pre": "Direito",
+    "titulo": [
+      "Civil"
+    ],
+    "ts": 200,
+    "sub": "Pessoas, negócio jurídico, obrigações, contratos, posse, família e sucessões: **o que mais cai na 1ª fase**, com tabelas, dicas numeradas e questões comentadas.",
+    "chips": [
+      "9 capítulos",
+      "Defeitos do negócio",
+      "Usucapião",
+      "Questões comentadas"
+    ]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original. Os artigos citados são do Código Civil (CC), salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {
+      "tipo": "secao",
+      "n": 1,
+      "titulo": "Pessoa natural",
+      "sub": "Personalidade, **capacidade**, emancipação, direitos da personalidade e morte. Base de quase todas as questões de Civil."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Capacidade de direito x capacidade de fato",
+      "lados": [
+        {
+          "nome": "De direito (de gozo)",
+          "itens": [
+            "Aptidão para ser **titular** de direitos e deveres",
+            "**Toda pessoa** tem (art. 1º)",
+            "Começa com o **nascimento com vida**, a lei põe a salvo os direitos do nascituro (art. 2º)"
+          ]
+        },
+        {
+          "nome": "De fato (de exercício)",
+          "itens": [
+            "Aptidão para praticar **sozinho** os atos da vida civil",
+            "Falta aos **incapazes**, que são representados ou assistidos",
+            "A incapacidade existe para **proteger** quem não tem discernimento"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Quem é incapaz (arts. 3º e 4º)",
+      "cab": [
+        "Situação",
+        "Incapacidade",
+        "Como atua"
+      ],
+      "larguras": [
+        "2fr",
+        "1fr",
+        "1fr"
+      ],
+      "linhas": [
+        [
+          "Menores de 16 anos",
+          "Absoluta",
+          "**Representado**"
+        ],
+        [
+          "Maiores de 16 e menores de 18 anos",
+          "Relativa",
+          "**Assistido**"
+        ],
+        [
+          "Ébrios habituais e viciados em tóxico",
+          "Relativa",
+          "**Assistido**"
+        ],
+        [
+          "Quem, por causa transitória ou permanente, não pode exprimir sua vontade",
+          "Relativa",
+          "**Assistido**"
+        ],
+        [
+          "Pródigos",
+          "Relativa",
+          "**Assistido**"
+        ]
+      ],
+      "nota": "Desde o Estatuto da Pessoa com Deficiência (Lei 13.146/15), o **único absolutamente incapaz** é o menor de 16 anos. A deficiência, por si só, não afeta a capacidade civil."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Emancipação: espécies (art. 5º, parágrafo único)",
+      "cab": [
+        "Espécie",
+        "Como acontece"
+      ],
+      "larguras": [
+        "1fr",
+        "2.4fr"
+      ],
+      "linhas": [
+        [
+          "Voluntária",
+          "Concedida pelos **pais**, ou por um deles na falta do outro, por **instrumento público**, **sem homologação judicial**, se o menor tiver **16 anos completos**"
+        ],
+        [
+          "Judicial",
+          "Por **sentença**, ouvido o tutor, se o menor estiver sob **tutela** e tiver 16 anos completos"
+        ],
+        [
+          "Legal",
+          "**Casamento**; **emprego público efetivo**; **colação de grau** em curso superior; **estabelecimento civil ou comercial** ou **relação de emprego** que dê ao menor com 16 anos **economia própria**"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "O **pseudônimo** adotado para atividades lícitas goza da **mesma proteção que o nome** (art. 19). Ex.: nomes artísticos e pseudônimos literários.",
+        "É válida a disposição **gratuita** do próprio corpo, no todo ou em parte, para depois da morte, com objetivo **científico ou altruístico**. A disposição pode ser **revogada a qualquer tempo** (art. 14).",
+        "Segundo o STF, é **inexigível o consentimento** da pessoa biografada para obras biográficas literárias ou audiovisuais (ADI 4815). Se houver abuso, cabe indenização depois da publicação.",
+        "Em caso de ofensa a direito da personalidade de **pessoa falecida**, têm legitimidade o **cônjuge sobrevivente** ou qualquer **parente em linha reta, ou colateral até o 4º grau** (art. 12, parágrafo único)."
+      ]
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Comoriência",
+          "texto": "Duas ou mais pessoas morrem na **mesma ocasião** e não se sabe quem morreu primeiro: **presume-se a morte simultânea**. Importa para a herança: comorientes não herdam um do outro.",
+          "ref": "art. 8º"
+        },
+        {
+          "titulo": "Morte presumida sem ausência",
+          "texto": "Quando for **extremamente provável** a morte de quem estava em **perigo de vida**, ou quando o desaparecido em campanha ou feito prisioneiro não for encontrado até **2 anos após o fim da guerra**.",
+          "ref": "art. 7º"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Absolutamente incapaz: **só o menor de 16 anos**.",
+        "Emancipação pelos pais: **instrumento público**, sem juiz. Tutelado: **sentença**, ouvido o tutor.",
+        "Pseudônimo lícito tem a **proteção do nome**.",
+        "Biografia **não** precisa de autorização do biografado (STF).",
+        "Comoriência: presume-se **morte simultânea**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Lucas, com 16 anos, está sob tutela desde a morte dos pais. Ele deseja ser emancipado para abrir um pequeno negócio. Assinale a forma correta de emancipação."
+      ],
+      "opcoes": [
+        "Por instrumento público lavrado pelo tutor, sem necessidade de juiz.",
+        "Por sentença judicial, ouvido o tutor.",
+        "Automaticamente, com a abertura do negócio, independentemente de economia própria.",
+        "Somente aos 17 anos, por decisão do Ministério Público."
+      ],
+      "gabarito": "B",
+      "comentario": "A emancipação por instrumento público é exclusiva dos **pais**. O menor sob **tutela** só é emancipado por **sentença**, ouvido o tutor (art. 5º, parágrafo único, I). A emancipação legal pelo estabelecimento exige **economia própria**."
+    },
+    {
+      "tipo": "secao",
+      "n": 2,
+      "titulo": "Pessoa jurídica",
+      "sub": "Associações, fundações, sociedades e a **desconsideração da personalidade jurídica**."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Desconsideração da personalidade jurídica",
+      "lados": [
+        {
+          "nome": "Teoria maior",
+          "sub": "Código Civil (art. 50)",
+          "itens": [
+            "Exige **abuso da personalidade**",
+            "Caracterizado por **desvio de finalidade** ou **confusão patrimonial**",
+            "Mais prejuízo ao credor"
+          ]
+        },
+        {
+          "nome": "Teoria menor",
+          "sub": "CDC (art. 28, § 5º) e Direito Ambiental",
+          "itens": [
+            "Basta o **prejuízo do credor**",
+            "A personalidade é obstáculo ao ressarcimento",
+            "Não exige prova de abuso"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "As **associações** não têm **fins econômicos**: não podem distribuir sobras ou lucros entre os associados (art. 53). Podem ter resultado positivo, desde que revertido para a **própria associação**.",
+        "A desconsideração busca coibir o uso abusivo da pessoa jurídica: atinge o **patrimônio pessoal** dos sócios ou administradores beneficiados pelo abuso.",
+        "Na **desconsideração inversa**, atinge-se o patrimônio da **pessoa jurídica** por dívida do **sócio**, que escondeu bens na empresa (art. 50, § 3º)."
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "A mera **existência de grupo econômico** ou a simples **insolvência** da empresa **não** autorizam, sozinhas, a desconsideração no Código Civil (art. 50, § 4º). É preciso provar o **abuso**. No CDC, basta o prejuízo."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "CC: **teoria maior** (desvio de finalidade ou confusão patrimonial).",
+        "CDC: **teoria menor** (basta o prejuízo).",
+        "Inversa: dívida do **sócio** alcança bens da **empresa**.",
+        "Associação **não** distribui lucro aos associados."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 3,
+      "titulo": "Negócio jurídico",
+      "sub": "Requisitos de validade, **defeitos** (erro, dolo, coação, estado de perigo, lesão, fraude) e **invalidade**. Tema campeão de pegadinhas."
+    },
+    {
+      "tipo": "lei",
+      "ref": "Art. 104 do CC",
+      "texto": "A validade do negócio jurídico requer: I - agente capaz; II - objeto lícito, possível, determinado ou determinável; III - forma prescrita ou não defesa em lei.",
+      "traducao": "**quem** faz (capaz), **o quê** (objeto lícito e possível) e **como** (forma da lei). Falhou algum, o negócio é inválido."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Defeitos do negócio jurídico (todos anuláveis)",
+      "cab": [
+        "Defeito",
+        "O que é",
+        "Exemplo"
+      ],
+      "larguras": [
+        ".8fr",
+        "2fr",
+        "1.6fr"
+      ],
+      "linhas": [
+        [
+          "Erro",
+          "A **própria pessoa se engana** sobre elemento essencial do negócio (art. 138)",
+          "Compra um quadro achando que é original"
+        ],
+        [
+          "Dolo",
+          "A **outra parte (ou terceiro) engana** de propósito para obter vantagem (art. 145)",
+          "Vendedor adultera o hodômetro do carro"
+        ],
+        [
+          "Coação",
+          "**Ameaça** de dano grave à pessoa, à família ou aos bens que vicia a vontade (art. 151)",
+          "Assina sob ameaça de agressão"
+        ],
+        [
+          "Estado de perigo",
+          "Assume obrigação **excessivamente onerosa** para **salvar a si ou alguém da família** de grave dano **conhecido** pela outra parte (art. 156)",
+          "Cheque-caução exigido para atendimento de emergência"
+        ],
+        [
+          "Lesão",
+          "Por **premente necessidade** ou **inexperiência**, obriga-se a prestação **manifestamente desproporcional** (art. 157)",
+          "Vende o imóvel por um terço do valor para pagar dívida"
+        ],
+        [
+          "Fraude contra credores",
+          "Devedor **insolvente** se desfaz de bens, prejudicando os credores (art. 158)",
+          "Doa todos os bens ao filho já devendo"
+        ]
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Lesão x estado de perigo",
+      "lados": [
+        {
+          "nome": "Lesão",
+          "itens": [
+            "Risco **patrimonial**",
+            "Premente necessidade ou **inexperiência**",
+            "Prestação **manifestamente desproporcional**",
+            "**Não** exige que a outra parte saiba"
+          ]
+        },
+        {
+          "nome": "Estado de perigo",
+          "itens": [
+            "Risco **pessoal**: salvar a si ou alguém da família",
+            "Grave dano **conhecido pela outra parte**",
+            "Obrigação **excessivamente onerosa**",
+            "Requisitos **cumulativos**"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "A **simulação** é vício social que torna o negócio **nulo** (art. 167): pode ser alegada a qualquer tempo, por qualquer interessado, e o juiz deve declará-la de ofício. Subsiste o negócio dissimulado, se válido na substância e na forma.",
+        "No **dolo**, alguém usa artifício para enganar o outro e obter benefício. No **erro**, a pessoa se engana sozinha.",
+        "O erro pode ser **essencial** (sem ele, o negócio não seria feito: anula), **acidental** (detalhe secundário: não anula, pode gerar abatimento) ou **sobre a pessoa**.",
+        "O **falso motivo** só vicia o negócio quando é **expresso como razão determinante** (art. 140).",
+        "A **condição** é evento **futuro e incerto**. **Suspensiva**: o negócio só produz efeitos quando ela acontece. **Resolutiva**: acontecendo, o negócio se extingue (arts. 121, 125 e 127).",
+        "É de **4 anos** o prazo decadencial para anular o negócio (art. 178), contado: na **coação**, do dia em que **cessar**; no **erro, dolo, fraude contra credores, estado de perigo ou lesão**, do dia em que se **realizou o negócio**; nos atos de **incapazes**, do dia em que **cessar a incapacidade**."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Nulo x anulável",
+      "lados": [
+        {
+          "nome": "Nulo",
+          "itens": [
+            "Absolutamente incapaz sem representação, objeto ilícito, forma não observada, **simulação** (arts. 166 e 167)",
+            "**Não convalesce** com o tempo e **não pode ser confirmado**",
+            "Qualquer interessado ou o MP alega; o juiz **declara de ofício**"
+          ]
+        },
+        {
+          "nome": "Anulável",
+          "itens": [
+            "Relativamente incapaz sem assistência e **defeitos do negócio** (art. 171)",
+            "Pode ser **confirmado** pelas partes",
+            "Só os interessados alegam, no prazo decadencial; o juiz **não** pronuncia de ofício"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Erro: **eu me engano**. Dolo: **me enganam**.",
+        "Lesão: risco **patrimonial**. Estado de perigo: risco **pessoal**, conhecido pela outra parte.",
+        "Simulação: **nulidade**; os demais defeitos: **anulabilidade**.",
+        "Anular: **4 anos**; coação conta de quando **cessar**.",
+        "Nulo não se confirma; anulável **pode ser confirmado**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Para conseguir dinheiro rápido e pagar uma dívida urgente, Ana, sem nenhuma experiência no mercado, vendeu seu apartamento por menos da metade do valor de mercado a Bruno, que não sabia da situação dela. O negócio é:"
+      ],
+      "opcoes": [
+        "nulo, por simulação.",
+        "anulável, por estado de perigo.",
+        "anulável, por lesão, mesmo que Bruno não conhecesse a necessidade de Ana.",
+        "válido, pois Bruno agiu de boa-fé."
+      ],
+      "gabarito": "C",
+      "comentario": "Premente necessidade ou inexperiência + prestação **manifestamente desproporcional** = **lesão** (art. 157), que **não exige** o conhecimento da outra parte. O estado de perigo exige risco **pessoal** conhecido pela outra parte."
+    },
+    {
+      "tipo": "secao",
+      "n": 4,
+      "titulo": "Prescrição e decadência",
+      "sub": "Prescrição extingue a **pretensão**; decadência extingue o próprio **direito potestativo**. Saiba os prazos e quando não correm."
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Prescrição x decadência",
+      "lados": [
+        {
+          "nome": "Prescrição",
+          "itens": [
+            "Atinge a **pretensão** (direito de exigir)",
+            "Prazos **não podem ser alterados** pelas partes (art. 192)",
+            "Admite **impedimento, suspensão e interrupção**",
+            "Prazo geral: **10 anos** (art. 205). Reparação civil: **3 anos** (art. 206, § 3º, V)"
+          ]
+        },
+        {
+          "nome": "Decadência",
+          "itens": [
+            "Atinge o **direito potestativo**",
+            "**Legal** ou **convencional** (art. 211)",
+            "Em regra, **não** se suspende nem se interrompe (art. 207)",
+            "Ex.: 4 anos para anular negócio (art. 178)"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Não corre a prescrição **entre cônjuges na constância da sociedade conjugal** (art. 197, I). O mesmo vale entre ascendentes e descendentes durante o poder familiar e entre tutelados e tutores.",
+        "Os **prazos prescricionais não podem ser alterados** por acordo das partes (art. 192). Já a **decadência convencional** pode ser ajustada pelas partes (art. 211).",
+        "Contra os **absolutamente incapazes** (menores de 16) **não corre** prescrição nem decadência (arts. 198, I, e 208)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Prescrição: perde a **pretensão**. Decadência: perde o **direito**.",
+        "Partes **não alteram** prazo prescricional.",
+        "Entre cônjuges, na constância do casamento: **não corre**.",
+        "Contra menor de 16: **não corre** prescrição nem decadência.",
+        "Geral: **10 anos**. Reparação civil: **3 anos**."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 5,
+      "titulo": "Obrigações",
+      "sub": "Modalidades (dar, fazer, alternativas, solidárias), **pagamento** e suas formas especiais, e **inadimplemento**."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Obrigação alternativa: e se o objeto se perder? (arts. 253 a 256)",
+      "cab": [
+        "Situação",
+        "Consequência"
+      ],
+      "larguras": [
+        "1.4fr",
+        "1.6fr"
+      ],
+      "linhas": [
+        [
+          "Perde-se **uma** das prestações (sem culpa)",
+          "A obrigação **concentra-se na restante**"
+        ],
+        [
+          "Perdem-se **ambas** sem culpa do devedor",
+          "A obrigação **se extingue**"
+        ],
+        [
+          "Escolha do **devedor**; uma se perde **com culpa**",
+          "Concentra-se na **restante**"
+        ],
+        [
+          "Escolha do **devedor**; ambas se perdem **com culpa**",
+          "Paga o valor da **última que se impossibilitou** + perdas e danos"
+        ],
+        [
+          "Escolha do **credor**; uma se perde com culpa do devedor",
+          "Credor escolhe: a **restante** ou o **equivalente** + perdas e danos"
+        ],
+        [
+          "Escolha do **credor**; ambas se perdem com culpa do devedor",
+          "Credor pede o valor de **qualquer delas** + perdas e danos"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Na obrigação alternativa, a **escolha cabe ao devedor**, se nada se estipulou, mas ele não pode obrigar o credor a receber **parte em uma prestação e parte em outra** (art. 252).",
+        "Na obrigação de **dar coisa certa**, se a coisa se perder **sem culpa** do devedor antes da tradição, a obrigação se **resolve** para ambas as partes. **Com culpa**, o devedor responde pelo **equivalente mais perdas e danos** (art. 234).",
+        "O devedor **exonerado da solidariedade** pelo credor ainda participa do **rateio da quota do devedor insolvente** (art. 284). Ex.: dívida de R$ 6.000 com 3 devedores; um exonerado, um insolvente. Quem paga tudo cobra do exonerado R$ 2.000 (quota dele) + R$ 1.000 (metade da quota do insolvente).",
+        "Na solidariedade passiva, se o objeto se perde por culpa de **um** devedor, todos continuam obrigados pelo **equivalente**, mas pelas **perdas e danos** só responde o **culpado** (art. 279).",
+        "Havendo **dúvida sobre quem é o credor** legítimo (ex.: o locador morreu), o devedor deve fazer **consignação em pagamento** (art. 335, IV). A morte do credor não suspende o prazo nem desobriga o devedor.",
+        "**Imputação do pagamento**: quem tem dois ou mais débitos **líquidos e vencidos**, da mesma natureza, com o mesmo credor, indica qual está pagando (art. 352).",
+        "Na **dação em pagamento**, o credor aceita receber **prestação diversa** da combinada (art. 356).",
+        "O devedor **em mora** responde pela impossibilidade da prestação **mesmo por caso fortuito ou força maior**, salvo se provar ausência de culpa ou que o dano ocorreria de qualquer modo (art. 399).",
+        "Na **promessa de fato de terceiro**, quem prometeu responde por perdas e danos se o terceiro não cumprir (art. 439). Não responde se o terceiro for seu **cônjuge** e a indenização puder recair sobre os bens dele, nem se o terceiro **se obrigou** e depois não cumpriu (art. 440)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Alternativa: escolha do **devedor**, salvo ajuste; nada de **meio a meio**.",
+        "Perdeu a coisa certa sem culpa: **resolve**; com culpa: **equivalente + perdas e danos**.",
+        "Exonerado da solidariedade **ainda rateia** a quota do insolvente.",
+        "Dúvida sobre o credor: **consignação**.",
+        "Devedor em mora responde até por **caso fortuito**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Carlos deve entregar a Diana o cavalo Trovão ou o cavalo Relâmpago, à escolha dele. Antes da entrega, Trovão morre atingido por um raio, sem culpa de ninguém. Assinale a consequência."
+      ],
+      "opcoes": [
+        "A obrigação se extingue para ambas as partes.",
+        "A obrigação concentra-se em Relâmpago.",
+        "Diana pode exigir o valor de Trovão mais perdas e danos.",
+        "Carlos pode entregar metade do valor de cada cavalo."
+      ],
+      "gabarito": "B",
+      "comentario": "Na obrigação alternativa, se **uma** das prestações se torna impossível sem culpa, o débito **subsiste quanto à outra** (art. 253). Só se extingue se **ambas** se perderem sem culpa."
+    },
+    {
+      "tipo": "secao",
+      "n": 6,
+      "titulo": "Contratos",
+      "sub": "Formação, princípios, revisão por **onerosidade excessiva** e os contratos em espécie mais cobrados."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Formação do contrato entre ausentes",
+      "texto": [
+        "O Brasil adota, como regra, a **teoria da agnição na modalidade expedição**: o contrato entre ausentes se forma quando a **aceitação é expedida** (art. 434). Exceções (aí vale a recepção): se a **retratação** chegar antes ou junto com a aceitação; se o proponente se comprometeu a **esperar a resposta**; ou se a aceitação **não chegar no prazo** convencionado.",
+        "Contrato por **telefone** é considerado **entre presentes** (art. 428, I)."
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Nos **contratos de adesão**, cláusulas ambíguas ou contraditórias são interpretadas da forma **mais favorável ao aderente** (art. 423).",
+        "Cabe **resolução por onerosidade excessiva** quando, por acontecimentos **extraordinários e imprevisíveis**, a prestação de uma parte se torna excessivamente onerosa, com extrema vantagem para a outra. Só se aplica a contratos de **execução continuada ou diferida** (art. 478).",
+        "**Execução continuada**: cumprida por atos reiterados (ex.: aluguel mensal). **Execução diferida**: cumprida em um só ato, mas no futuro.",
+        "A **boa-fé objetiva** (art. 422) vale também nas fases **pré e pós-contratual** (Enunciados 25 e 170 do CJF).",
+        "Se o credor concede **moratória** ao devedor **sem consentimento do fiador**, este fica **desobrigado**, ainda que solidário (art. 838, I).",
+        "O **mandato em causa própria** é **irrevogável** e não se extingue pela morte de nenhuma das partes (art. 685).",
+        "Negócio concluído diretamente entre as partes não gera remuneração ao **corretor**, salvo **corretagem com exclusividade** ajustada por escrito, caso em que ele recebe integralmente, a não ser que se prove sua inércia (art. 726).",
+        "Na **empreitada** com fornecimento de materiais, os riscos correm por conta do **empreiteiro** até a entrega; se o dono da obra estiver **em mora de receber**, os riscos passam para ele (art. 611).",
+        "O **mútuo feito a menor** sem autorização de quem tem sua guarda **não pode ser reavido** do mutuário nem dos fiadores (art. 588), salvo: **ratificação**; empréstimo para **alimentos habituais**; menor com **bens do seu trabalho**; empréstimo **revertido em benefício** do menor; ou obtido **maliciosamente** (art. 589).",
+        "É lícita a **compra e venda entre cônjuges** quanto aos bens **excluídos da comunhão** (art. 499)."
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "Onerosidade excessiva **não** se aplica a contrato de **execução instantânea** (pago e entregue na hora). E o fato precisa ser **imprevisível e extraordinário**: inflação comum não serve."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Entre ausentes: forma-se na **expedição** da aceitação.",
+        "Adesão: dúvida se resolve **a favor do aderente**.",
+        "Onerosidade excessiva: só **continuada ou diferida**.",
+        "Moratória sem o fiador: fiador **desobrigado**.",
+        "Mandato em causa própria: **irrevogável**."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 7,
+      "titulo": "Responsabilidade civil",
+      "sub": "Quando surge o dever de indenizar: **ato ilícito**, abuso de direito, responsabilidade objetiva e culpa concorrente."
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Ato ilícito",
+          "texto": "Quem, por ação ou omissão voluntária, negligência ou imprudência, viola direito e causa dano a outrem, ainda que só moral.",
+          "ref": "art. 186"
+        },
+        {
+          "titulo": "Abuso de direito",
+          "texto": "Também é ilícito exercer um direito excedendo os limites do seu **fim econômico ou social**, da **boa-fé** ou dos **bons costumes**.",
+          "ref": "art. 187"
+        },
+        {
+          "titulo": "Responsabilidade objetiva",
+          "texto": "Há dever de indenizar **independentemente de culpa** nos casos previstos em lei ou quando a atividade normalmente desenvolvida implicar **risco** para os direitos de outrem.",
+          "ref": "art. 927, parágrafo único"
+        },
+        {
+          "titulo": "Por fato de terceiro",
+          "texto": "Pais pelos filhos menores, tutores, empregadores por seus empregados, entre outros, respondem **ainda que sem culpa** sua.",
+          "ref": "arts. 932 e 933"
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Quando a vítima **concorre culposamente** para o dano, a indenização é fixada considerando a gravidade da culpa dela em confronto com a do autor (art. 945)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Ilícito: ação ou omissão + culpa + dano + nexo (art. 186).",
+        "Abuso de direito **é ato ilícito** (art. 187).",
+        "Atividade de risco: responsabilidade **objetiva**.",
+        "Culpa concorrente: indenização **reduzida** na medida da culpa."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 8,
+      "titulo": "Posse e propriedade",
+      "sub": "Proteção da posse, faculdades do proprietário e as **espécies de usucapião**, com os prazos que mais caem."
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "O possuidor **turbado ou esbulhado** pode se manter ou se restituir **por sua própria força**, desde que o faça **logo**, e os atos de defesa não podem ir além do **indispensável** (art. 1.210, § 1º).",
+        "O **constituto possessório** é a cláusula pela qual quem possuía em nome próprio passa a possuir em **nome alheio** (ex.: vende a casa e continua morando nela como locatário). A tradição é **ficta** (art. 1.267, parágrafo único)."
+      ]
+    },
+    {
+      "tipo": "mnemonico",
+      "titulo": "Faculdades do proprietário: [[GRUD]]",
+      "itens": [
+        [
+          "G",
+          "Gozar",
+          "ou fruir: tirar os frutos"
+        ],
+        [
+          "R",
+          "Reaver",
+          "de quem injustamente a possua"
+        ],
+        [
+          "U",
+          "Usar",
+          "servir-se da coisa"
+        ],
+        [
+          "D",
+          "Dispor",
+          "vender, doar, gravar"
+        ]
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Espécies de usucapião de imóvel",
+      "cab": [
+        "Espécie",
+        "Prazo",
+        "Requisitos principais"
+      ],
+      "larguras": [
+        "1fr",
+        ".7fr",
+        "2.2fr"
+      ],
+      "linhas": [
+        [
+          "Extraordinária",
+          "15 anos",
+          "Posse mansa e pacífica, **sem justo título nem boa-fé**. Cai para **10 anos** se houver moradia habitual ou obras produtivas (art. 1.238)"
+        ],
+        [
+          "Ordinária",
+          "10 anos",
+          "**Justo título e boa-fé**. Cai para **5 anos** se adquirido onerosamente, com registro depois cancelado, e houver moradia ou investimentos (art. 1.242)"
+        ],
+        [
+          "Especial urbana",
+          "5 anos",
+          "Área urbana de **até 250 m²**, para **moradia**, sem ser dono de outro imóvel (art. 183 da CF; art. 1.240)"
+        ],
+        [
+          "Especial rural",
+          "5 anos",
+          "Área rural de **até 50 hectares**, tornada **produtiva** pelo trabalho, com moradia, sem ser dono de outro imóvel (art. 191 da CF; art. 1.239)"
+        ],
+        [
+          "Familiar",
+          "2 anos",
+          "Imóvel urbano de **até 250 m²** dividido com ex-cônjuge ou companheiro que **abandonou o lar**; posse direta e exclusiva, para moradia (art. 1.240-A)"
+        ],
+        [
+          "Coletiva",
+          "5 anos",
+          "Núcleo urbano informal ocupado coletivamente, em que a área por possuidor seja **inferior a 250 m²** (Estatuto da Cidade, art. 10)"
+        ]
+      ],
+      "nota": "Imóveis **públicos** não são adquiridos por usucapião (arts. 183, § 3º, e 191, parágrafo único, da CF)."
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Desforço imediato: **logo** e sem exagero.",
+        "Proprietário: **GRUD** (gozar, reaver, usar, dispor).",
+        "Usucapião: **15** (extraordinária), **10** (ordinária), **5** (especiais), **2** (familiar).",
+        "Bem público **não** se usucape."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Rita mora há 3 anos, de forma exclusiva e sem oposição, no apartamento urbano de 90 m² que dividia com o marido, que abandonou o lar e nunca mais deu notícias. Ela não tem outro imóvel. Rita:"
+      ],
+      "opcoes": [
+        "não pode usucapir, pois o prazo mínimo é de 5 anos.",
+        "pode adquirir por usucapião familiar, pois já cumpriu o prazo de 2 anos.",
+        "só pode usucapir após 10 anos, por usucapião ordinária.",
+        "não pode usucapir bem do qual é coproprietária."
+      ],
+      "gabarito": "B",
+      "comentario": "A **usucapião familiar** (art. 1.240-A) exige **2 anos** de posse direta e exclusiva, imóvel urbano de **até 250 m²** dividido com ex-cônjuge que **abandonou o lar** e não ser proprietária de outro imóvel."
+    },
+    {
+      "tipo": "secao",
+      "n": 9,
+      "titulo": "Família e sucessões",
+      "sub": "Poder familiar, casamento, pacto antenupcial, união estável e as diferenças entre **renúncia** e **exclusão** da herança."
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "**Homicídio e feminicídio** contra o outro titular do poder familiar são hipóteses de **perda do poder familiar** (art. 1.638, parágrafo único). A perda atinge os **filhos menores**, porque os maiores já não estão sob poder familiar.",
+        "O **reconhecimento de filho é irrevogável**, mesmo quando feito em **testamento** (art. 1.610).",
+        "O pai ou a mãe que se casa de novo **não perde o poder familiar**, e o novo cônjuge **não pode interferir** nele (art. 1.636).",
+        "O **pacto antenupcial** é **nulo** se não for feito por **escritura pública** e **ineficaz** se não lhe seguir o **casamento** (art. 1.653).",
+        "A **união estável** é a convivência **pública, contínua e duradoura**, com o objetivo de **constituir família**, sem exigência de formalização (art. 1.723).",
+        "**Alienação parental** é a interferência na formação psicológica da criança, promovida por um dos pais ou responsáveis, para que repudie o outro ou para prejudicar o vínculo com ele (Lei 12.318/10).",
+        "O poder familiar é **irrenunciável, inalienável, indelegável e imprescritível**: é nula qualquer transação para os pais abrirem mão dele."
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Renúncia x exclusão da herança",
+      "lados": [
+        {
+          "nome": "Renúncia",
+          "sub": "ato do herdeiro",
+          "itens": [
+            "O renunciante é tratado como se **nunca tivesse sido herdeiro**",
+            "Seus descendentes **não herdam por representação** (art. 1.811)",
+            "Só herdam por direito próprio, se for o caso"
+          ]
+        },
+        {
+          "nome": "Exclusão (indignidade)",
+          "sub": "sanção por sentença",
+          "itens": [
+            "O excluído é tratado **como se morto fosse**",
+            "Seus descendentes **herdam por representação** (art. 1.816)",
+            "Os efeitos são **pessoais**"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Reconhecimento de filho: **irrevogável**, até em testamento.",
+        "Pacto antenupcial: **escritura pública** (validade) + **casamento** (eficácia).",
+        "Novo casamento **não** tira o poder familiar.",
+        "Renúncia: descendentes **não** representam. Exclusão: descendentes **representam**."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Mário e Júlia celebraram pacto antenupcial por escritura pública, mas desistiram do casamento e passaram a viver em união estável. Sobre o pacto, é correto afirmar que ele é:"
+      ],
+      "opcoes": [
+        "nulo, pois não houve casamento.",
+        "válido e eficaz, regendo a união estável.",
+        "válido, mas ineficaz, pois não lhe seguiu o casamento.",
+        "anulável, no prazo de 4 anos."
+      ],
+      "gabarito": "C",
+      "comentario": "Feito por **escritura pública**, o pacto é **válido**; mas, sem o **casamento**, é **ineficaz** (art. 1.653). Para a união estável, o caminho é o **contrato de convivência**."
+    }
+  ]
+}

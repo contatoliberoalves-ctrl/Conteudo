@@ -1,0 +1,281 @@
+{
+  "id": "constitucional",
+  "nome": "Constitucional",
+  "arquivo": "Revisao-Gabaritada-Constitucional",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Constitu-", "cional"],
+    "ts": 112,
+    "sub": "Remédios, controle de constitucionalidade, art. 5º, processo legislativo e Poderes: **o que mais cai na 1ª fase**, com tabelas, dicas numeradas e questões comentadas.",
+    "chips": ["8 capítulos", "Remédios", "Controle", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original. Os artigos citados são da Constituição Federal de 1988 (CF), salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Remédios constitucionais", "sub": "Ações para proteger direitos fundamentais. Para cada uma, saiba **para que serve** e **quem pode propor**. É o tema que mais aparece na prova."},
+    {"tipo": "tabela", "titulo": "Os remédios lado a lado", "cab": ["Ação", "Para que serve", "Quem propõe"], "larguras": [".7fr", "2fr", "1.6fr"], "linhas": [
+      ["Habeas corpus", "Proteger a **liberdade de locomoção** contra prisão ilegal ou ameaça por ilegalidade ou abuso de poder (art. 5º, LXVIII). É **gratuito**.", "**Qualquer pessoa**, inclusive pessoa jurídica (em favor de pessoa física), sem advogado"],
+      ["Habeas data", "Conhecer, retificar ou complementar **informações pessoais** em bancos de dados públicos ou de caráter público (art. 5º, LXXII). Exige **recusa** prévia da autoridade.", "O **titular** da informação (os herdeiros, na falta dele)"],
+      ["Mandado de segurança", "Proteger **direito líquido e certo** não amparado por HC ou HD (art. 5º, LXIX). Sem dilação probatória; prazo decadencial de **120 dias** (Lei 12.016/09, art. 23).", "Pessoa física ou jurídica, órgãos com capacidade processual e entes despersonalizados"],
+      ["MS coletivo", "Mesma finalidade, na defesa de direitos de um grupo (art. 5º, LXX).", "**Partido** com representação no Congresso; **sindicato**, entidade de classe ou **associação** em funcionamento há pelo menos 1 ano"],
+      ["Mandado de injunção", "Suprir a **falta de norma regulamentadora** que torne inviável o exercício de direitos e liberdades constitucionais (art. 5º, LXXI).", "Individual: qualquer pessoa. Coletivo: MP, partido, sindicato, entidade de classe, associação (1 ano) e Defensoria (Lei 13.300/16)"],
+      ["Ação popular", "Anular ato lesivo ao **patrimônio público**, à **moralidade administrativa**, ao **meio ambiente** e ao patrimônio histórico e cultural (art. 5º, LXXIII). Autor isento de custas, salvo má-fé.", "Só o **cidadão** (prova com título de eleitor). Pessoa jurídica **não** pode (Súmula 365 do STF)"],
+      ["Ação civil pública", "Proteger patrimônio público e social, meio ambiente e interesses **difusos e coletivos** (art. 129, III; Lei 7.347/85).", "MP, Defensoria, União, Estados, DF, Municípios, entidades da administração indireta e associações com 1 ano"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Por meio de **habeas data** só se pedem informações relativas ao **próprio impetrante**, nunca de terceiros.",
+      "A existência de dúvida sobre **matéria de direito** não impede o mandado de segurança. O que precisa ser certo são os **fatos**, provados de plano.",
+      "O habeas corpus pode ser impetrado por pessoa jurídica **em favor de pessoa física**, mas a pessoa jurídica não pode ser paciente. **Animais** também não podem ser pacientes de HC.",
+      "No MS coletivo, o requisito de **1 ano de funcionamento** vale para a associação, e não para o partido político nem para o sindicato."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Ação popular** é só do **cidadão** (eleitor). Pessoa jurídica, MP e associação **não** propõem ação popular. Se a alternativa disser que uma associação ajuizou ação popular, está errada: o caminho dela é a **ação civil pública**."]},
+    {"tipo": "resumo", "itens": [
+      "Liberdade de locomoção: **HC**. Informação pessoal: **HD** (com recusa prévia).",
+      "Direito líquido e certo: **MS**, em **120 dias**.",
+      "Falta de norma regulamentadora: **mandado de injunção**.",
+      "Ato lesivo ao patrimônio e à moralidade: **ação popular**, só por **cidadão**.",
+      "Associação no MS coletivo e no MI coletivo: **1 ano** de funcionamento."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["A Associação dos Moradores do Bairro Azul, constituída há três anos, pretende anular contrato firmado pelo Município sem licitação, que considera lesivo ao patrimônio público. Assinale a medida cabível à associação."], "opcoes": [
+      "Ação popular, pois a lesão ao patrimônio público é seu objeto típico.",
+      "Mandado de injunção coletivo, pois há omissão do Município.",
+      "Ação civil pública, pois a associação não tem legitimidade para a ação popular.",
+      "Habeas data, para conhecer as informações do contrato."
+    ], "gabarito": "C", "comentario": "Ação popular é privativa do **cidadão**, e pessoa jurídica não pode propô-la (**Súmula 365 do STF**). A associação constituída há mais de 1 ano é legitimada para a **ação civil pública** (Lei 7.347/85, art. 5º)."},
+
+    {"tipo": "secao", "n": 2, "titulo": "Controle de constitucionalidade", "sub": "Verifica se leis e atos normativos estão de acordo com a Constituição. Entenda os **tipos de vício**, as **ações** do controle concentrado e **quem pode propor**."},
+    {"tipo": "comparar", "titulo": "Os dois tipos de inconstitucionalidade", "lados": [
+      {"nome": "Formal", "sub": "vício no modo de fazer a norma", "itens": ["Desrespeita o **processo legislativo** ou a **competência**", "Ex.: matéria reservada a lei complementar tratada por lei ordinária", "Ex.: lei de iniciativa privativa do Presidente proposta por parlamentar"]},
+      {"nome": "Material", "sub": "vício no conteúdo da norma", "itens": ["O **conteúdo** contraria valores e regras da Constituição", "Ex.: lei que restringe direito fundamental sem justificativa", "Ex.: lei estadual que reserva concurso a quem nasceu no Estado (art. 19, III)"]}
+    ]},
+    {"tipo": "tabela", "titulo": "As ações do controle concentrado (STF)", "cab": ["Ação", "Objeto", "Pontos-chave"], "larguras": [".7fr", "1.5fr", "1.8fr"], "linhas": [
+      ["ADI", "Lei ou ato normativo **federal ou estadual** posterior à CF", "Efeitos **erga omnes**, **vinculantes** e, em regra, **ex tunc**. Não cabe desistência."],
+      ["ADC", "Lei ou ato normativo **federal**", "Exige **controvérsia judicial relevante**. Deferida a cautelar, os processos sobre a lei ficam **suspensos** (Lei 9.868/99, art. 21)."],
+      ["ADO", "**Omissão** do poder público em tornar efetiva norma constitucional", "Declarada a omissão, dá-se ciência ao Poder competente; ao órgão administrativo, prazo de 30 dias."],
+      ["ADPF", "Ato do poder público que lese **preceito fundamental**, inclusive lei **municipal** e norma **anterior à CF**", "**Subsidiária**: não cabe se houver outro meio eficaz para sanar a lesão (Lei 9.882/99, art. 4º, § 1º)."]
+    ]},
+    {"tipo": "mnemonico", "titulo": "Legitimados do art. 103: [[3 · 3 · 3]]", "itens": [
+      ["3", "Mesas", "do Senado, da Câmara dos Deputados e de Assembleia Legislativa (ou Câmara Legislativa do DF)"],
+      ["3", "Pessoas", "Presidente da República, Procurador-Geral da República e Governador"],
+      ["3", "Entidades", "partido político com representação no Congresso, Conselho Federal da OAB e confederação sindical ou entidade de classe nacional"],
+      ["!", "Especiais", "Mesa de Assembleia, Governador e confederação ou entidade de classe precisam de **pertinência temática**"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "**Súmula vinculante não pode ser objeto de ADI**. O caminho é o procedimento de revisão ou cancelamento da própria súmula.",
+      "No controle concentrado é **vedada a desistência** da ação proposta.",
+      "Viola a **cláusula de reserva de plenário** (art. 97) a decisão de órgão fracionário que, embora não declare expressamente a inconstitucionalidade, **afasta a incidência** da lei (**Súmula Vinculante 10**).",
+      "Só pelo voto da **maioria absoluta** dos membros do tribunal ou do órgão especial pode ser declarada a inconstitucionalidade (art. 97). Não é preciso submeter ao plenário se já houver pronunciamento dele ou do **plenário do STF** sobre a questão (CPC, art. 949, parágrafo único).",
+      "O **Poder Legislativo**, na função de legislar, **não fica vinculado** à decisão do controle concentrado: pode editar nova lei com o mesmo conteúdo.",
+      "Na **declaração parcial de inconstitucionalidade sem redução de texto**, o STF afasta uma interpretação da norma sem mexer no texto (Lei 9.868/99, art. 28, parágrafo único).",
+      "O STF **não fica preso ao pedido** da inicial no controle abstrato e pode, por exemplo, fazer **interpretação conforme** mesmo que o autor tenha pedido a invalidade da norma.",
+      "Os legitimados para a ADPF são **os mesmos da ADI**.",
+      "O STF admite **mandado de segurança de parlamentar** contra a tramitação de PEC que viole o devido processo legislativo (controle preventivo, MS 24.642).",
+      "Cabe ADI contra **decreto autônomo** com conteúdo normativo, mas não contra decreto que apenas **regulamenta lei** (aí a ofensa é à lei, crise de legalidade).",
+      "O **partido político** propõe ADI pelo seu **Diretório Nacional**, ainda que o ato seja estadual ou municipal. A **perda superveniente de representação** no Congresso não prejudica a ação já proposta.",
+      "**Partido político** e **confederação sindical ou entidade de classe** precisam de **advogado** para propor ADI. Os demais legitimados têm capacidade postulatória própria.",
+      "Na **inconstitucionalidade por arrastamento**, o STF declara inválidos outros dispositivos dependentes do que foi impugnado, mesmo sem pedido.",
+      "**Normas constitucionais originárias** não podem ser objeto de controle de constitucionalidade. Só as emendas podem.",
+      "A **modulação dos efeitos** exige **2/3** dos ministros do STF, por razões de segurança jurídica ou excepcional interesse social (Lei 9.868/99, art. 27)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["**Princípio da subsidiariedade** da ADPF: quando houver outro meio capaz de sanar a lesão, não cabe ADPF."]},
+    {"tipo": "resumo", "itens": [
+      "Formal: vício no **procedimento ou competência**. Material: vício no **conteúdo**.",
+      "ADI: lei **federal ou estadual**. ADC: só **federal**. ADPF: inclusive **municipal** e **pré-constitucional**.",
+      "Legitimados: **3 mesas, 3 pessoas, 3 entidades**; especiais precisam de **pertinência temática**.",
+      "Reserva de plenário: **maioria absoluta**; afastar a lei sem declarar também viola (**SV 10**).",
+      "Modulação dos efeitos: **2/3** do STF."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O Governador do Estado Alfa deseja questionar no STF uma lei do Município Beta, editada em 1985, que considera violar preceito fundamental. Sobre o caso, assinale a afirmativa correta."], "opcoes": [
+      "Cabe ADI, pois o Governador é legitimado universal.",
+      "Cabe ADPF, desde que demonstrada a pertinência temática e a inexistência de outro meio eficaz.",
+      "Cabe ADC, pois a lei é anterior à Constituição.",
+      "Não cabe nenhuma ação no STF contra lei municipal."
+    ], "gabarito": "B", "comentario": "Lei **municipal** e **anterior à CF** não pode ser objeto de ADI nem de ADC, mas pode ser objeto de **ADPF**, que é **subsidiária**. O Governador é legitimado **especial**: precisa demonstrar **pertinência temática**."},
+
+    {"tipo": "secao", "n": 3, "titulo": "Direitos e garantias individuais", "sub": "Não precisa decorar o art. 5º inteiro. Aqui está o **filtro dos incisos mais cobrados** nas últimas provas, com o que a banca costuma trocar."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Casa é asilo inviolável", "texto": "Ninguém entra sem consentimento do morador, salvo **flagrante delito, desastre ou para prestar socorro** (a qualquer hora) ou, **durante o dia**, por determinação judicial.", "ref": "art. 5º, XI"},
+      {"titulo": "Direito de reunião", "texto": "Reunião pacífica, sem armas, em local aberto ao público, **independentemente de autorização**. Exige só **prévio aviso** e não pode frustrar outra reunião já convocada para o local.", "ref": "art. 5º, XVI"},
+      {"titulo": "Associações", "texto": "Liberdade plena para fins lícitos, **vedada a paramilitar**. Criação independe de autorização. **Dissolução compulsória** só por decisão judicial **transitada em julgado**; suspensão, por decisão judicial.", "ref": "art. 5º, XVII a XIX"},
+      {"titulo": "Intimidade e imagem", "texto": "São invioláveis a intimidade, a vida privada, a honra e a imagem, assegurada **indenização por dano material ou moral**.", "ref": "art. 5º, X"},
+      {"titulo": "Direito à informação", "texto": "Todos recebem dos órgãos públicos informações de interesse particular, coletivo ou geral, ressalvadas as **sigilosas** por segurança da sociedade e do Estado.", "ref": "art. 5º, XXXIII"},
+      {"titulo": "Juiz natural", "texto": "**Não haverá juízo ou tribunal de exceção**. Também é assegurada a assistência religiosa nas entidades de internação coletiva.", "ref": "art. 5º, XXXVII e VII"}
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Dissolver** associação: decisão judicial **com trânsito em julgado**. **Suspender** atividades: basta **decisão judicial**. E reunião precisa de **aviso**, nunca de **autorização**."]},
+    {"tipo": "dica", "itens": [
+      "Segundo o STF, a falta de **notificação formal** não torna, por si só, a reunião ilegal: o aviso prévio é cumprido por qualquer informação que permita ao poder público se organizar (Tema 855 da repercussão geral).",
+      "O Brasil reconhece a **eficácia horizontal** dos direitos fundamentais: eles também se aplicam às relações entre particulares.",
+      "A obrigatoriedade da **vacinação** não significa vacinação **forçada**: é imposta por medidas indiretas, como restrições a atividades (STF, ADI 6586).",
+      "Não se pode opor **direito adquirido** a uma **nova Constituição**, que é o fundamento de validade de toda a ordem jurídica. Mas uma **emenda** não pode ferir direito adquirido."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Casa: flagrante, desastre e socorro **a qualquer hora**; ordem judicial **só de dia**.",
+      "Reunião: **aviso prévio**, sem autorização.",
+      "Associação: dissolver só com **trânsito em julgado**.",
+      "Direitos fundamentais valem entre particulares (**eficácia horizontal**).",
+      "Direito adquirido **não** vale contra a nova Constituição."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Às 23h, policiais com mandado judicial de busca e apreensão ingressaram na casa de Pedro, sem o consentimento dele e sem situação de flagrante. A diligência foi:"], "opcoes": [
+      "lícita, pois havia ordem judicial.",
+      "ilícita, pois a ordem judicial só autoriza o ingresso durante o dia.",
+      "lícita, desde que acompanhada por duas testemunhas.",
+      "ilícita, pois o ingresso em domicílio nunca depende de ordem judicial."
+    ], "gabarito": "B", "comentario": "Pelo art. 5º, XI, o ingresso por **determinação judicial** só pode ocorrer **durante o dia**. À noite, só com consentimento ou em flagrante, desastre ou para prestar socorro."},
+
+    {"tipo": "secao", "n": 4, "titulo": "Processo legislativo e emendas", "sub": "Quem pode propor, quais leis o Presidente inicia, como funcionam a medida provisória, a sanção, o veto e a **emenda à Constituição**."},
+    {"tipo": "tabela", "titulo": "Iniciativa privativa do Presidente (art. 61, § 1º)", "cab": ["Tema", "Exemplos"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Forças Armadas", "Fixação ou modificação dos efetivos"],
+      ["Cargos e remuneração", "**Criação de cargos**, funções ou empregos na administração direta e autárquica e **aumento da remuneração**"],
+      ["Servidores", "Regime jurídico dos servidores públicos da União e dos Territórios"],
+      ["Órgãos", "Criação e **extinção de Ministérios** e órgãos da administração pública"],
+      ["MP e Defensoria", "Organização do MP e da Defensoria Pública da União e normas gerais para os dos Estados e do DF"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "É inconstitucional lei de **iniciativa parlamentar** que crie órgão público ou trate da organização administrativa do Executivo.",
+      "A **sanção** do chefe do Executivo **não convalida** o vício de iniciativa (jurisprudência pacífica do STF).",
+      "Não há **hierarquia** entre lei complementar e lei ordinária: as duas retiram validade da Constituição. A diferença está na **matéria** e no **quórum** (maioria absoluta para a complementar).",
+      "Projetos de iniciativa do **Presidente, do STF e dos Tribunais Superiores** começam a tramitar na **Câmara dos Deputados** (art. 64).",
+      "O Presidente pode editar **medida provisória contrária a súmula vinculante**, pois exerce função legislativa, que a súmula não vincula.",
+      "Medida provisória **rejeitada ou que perdeu a eficácia** não pode ser **reeditada na mesma sessão legislativa** (art. 62, § 10).",
+      "O Judiciário só controla os requisitos de **relevância e urgência** da medida provisória em caso excepcional, quando a falta deles for evidente.",
+      "Não se admite **novo veto** em lei já sancionada e publicada: a sanção gera **preclusão**.",
+      "Súmula vinculante: o STF aprova, revisa ou cancela por **2/3 dos membros**, de ofício ou por provocação, após **reiteradas decisões** sobre matéria constitucional (art. 103-A). Contra ato que a contrarie cabe **reclamação** ao STF."
+    ]},
+    {"tipo": "tabela", "titulo": "Emenda à Constituição (art. 60)", "cab": ["Ponto", "Regra"], "larguras": ["1fr", "2.2fr"], "linhas": [
+      ["Quem propõe", "**1/3** dos deputados ou dos senadores; o **Presidente da República**; **mais da metade das Assembleias Legislativas**, cada uma pela maioria relativa"],
+      ["Votação", "Em **cada Casa**, em **2 turnos**, com **3/5** dos votos dos membros em ambos"],
+      ["Promulgação", "Pelas **Mesas da Câmara e do Senado**. **Não há sanção nem veto**"],
+      ["Limite circunstancial", "Não se emenda a CF na vigência de **intervenção federal, estado de defesa ou estado de sítio**"],
+      ["Cláusulas pétreas", "Não se admite PEC tendente a abolir: **forma federativa**, **voto direto, secreto, universal e periódico**, **separação dos Poderes** e **direitos e garantias individuais**"],
+      ["Rejeição", "Matéria de PEC rejeitada ou prejudicada não pode ser reapresentada na **mesma sessão legislativa**"]
+    ]},
+    {"tipo": "mnemonico", "titulo": "Cláusulas pétreas: [[FO · VO · SE · DI]]", "itens": [
+      ["FO", "Forma federativa", "de Estado"],
+      ["VO", "Voto", "direto, secreto, universal e periódico"],
+      ["SE", "Separação", "dos Poderes"],
+      ["DI", "Direitos", "e garantias individuais"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Não se admite PEC que torne **mais rígido** o próprio procedimento de emenda, engessando a reforma. O modelo do art. 60 é de observância obrigatória pelos Estados.",
+      "O art. 60, § 4º, impede emendas que **suprimam** direitos e garantias individuais."
+    ]},
+    {"tipo": "pegadinha", "texto": ["A cláusula pétrea é o voto **direto, secreto, universal e periódico**. O **voto obrigatório não é** cláusula pétrea: uma emenda poderia torná-lo facultativo."]},
+    {"tipo": "resumo", "itens": [
+      "Criar cargo, Ministério ou mexer em remuneração do Executivo: **iniciativa do Presidente**.",
+      "Sanção **não convalida** vício de iniciativa.",
+      "MP rejeitada: **sem reedição** na mesma sessão legislativa.",
+      "PEC: **2 turnos**, **3/5**, em cada Casa; promulgada pelas **Mesas**.",
+      "Cláusulas pétreas: **FO-VO-SE-DI**. Voto obrigatório **não** é pétreo."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Um deputado federal apresenta projeto de lei que cria o Ministério da Juventude. O projeto é aprovado e o Presidente da República o sanciona. A lei é:"], "opcoes": [
+      "constitucional, pois a sanção supriu o vício de iniciativa.",
+      "inconstitucional por vício formal, pois a criação de Ministério é de iniciativa privativa do Presidente, e a sanção não convalida o vício.",
+      "inconstitucional por vício material, pois o tema é reservado a lei complementar.",
+      "constitucional, pois qualquer parlamentar pode propor lei sobre organização administrativa."
+    ], "gabarito": "B", "comentario": "Criar e extinguir Ministérios é de **iniciativa privativa do Presidente** (art. 61, § 1º, II, e). O vício é **formal** e a **sanção não o convalida**, conforme o STF."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Poder Legislativo: imunidades e CPI", "sub": "As garantias dos parlamentares e os poderes das **comissões parlamentares de inquérito**."},
+    {"tipo": "comparar", "titulo": "Imunidade material x imunidade formal", "lados": [
+      {"nome": "Material", "sub": "art. 53, caput · inviolabilidade", "itens": ["Deputados e senadores são **invioláveis, civil e penalmente**, por **opiniões, palavras e votos**", "Só vale se houver **relação com o mandato**", "Atentar contra a democracia e o Estado de Direito **não** é exercício do mandato (STF)"]},
+      {"nome": "Formal", "sub": "art. 53, §§ 2º e 3º · prisão e processo", "itens": ["Desde a diplomação, só podem ser **presos em flagrante de crime inafiançável**", "Os autos vão em **24 horas** à Casa, que decide sobre a prisão pela **maioria de seus membros**", "A Casa pode **sustar o andamento** de ação penal por crime cometido **após a diplomação**"]}
+    ]},
+    {"tipo": "lei", "ref": "STF, Inq 2.134 (2006)", "texto": "A imunidade material prevista no art. 53, caput, da Constituição não é absoluta, pois somente se verifica nos casos em que a conduta possa ter alguma relação com o exercício do mandato parlamentar.", "traducao": "falou como **jornalista**, fora do mandato e além da simples opinião, **não** está protegido pela imunidade."},
+    {"tipo": "tabela", "titulo": "CPI: o que pode e o que não pode (art. 58, § 3º)", "cab": ["Pode", "Não pode (reserva de jurisdição)"], "linhas": [
+      ["Quebrar sigilo **bancário, fiscal e de dados telefônicos**, de forma fundamentada", "Decretar **interceptação telefônica**"],
+      ["Ouvir testemunhas e investigados, requisitar documentos e perícias", "Determinar **busca e apreensão domiciliar**"],
+      ["Mandar suas conclusões ao **Ministério Público**", "Decretar **prisão**, salvo em flagrante"],
+      ["Ser criada com **1/3** dos membros, **fato determinado** e **prazo certo**", "Condenar ou aplicar pena: CPI **investiga**, não julga"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "É inconstitucional condicionar a instalação de CPI à **votação do plenário**: cumpridos os requisitos (1/3, fato determinado e prazo certo), a instalação é **direito da minoria**.",
+      "As **Constituições Estaduais** podem prever CPI nas Assembleias, com base na autonomia dos Estados e no princípio da simetria."
+    ]},
+    {"tipo": "jacaiu", "texto": ["**Imunidade formal ou processual**: são as regras específicas sobre a **prisão** e o **processo criminal** do parlamentar (art. 53, §§ 2º a 5º)."]},
+    {"tipo": "resumo", "itens": [
+      "Imunidade material: opiniões, palavras e votos **ligados ao mandato**.",
+      "Prisão de parlamentar: só **flagrante de crime inafiançável**; a Casa decide em **24 horas**.",
+      "CPI: **1/3**, **fato determinado**, **prazo certo**; instalação não depende do plenário.",
+      "CPI **não** intercepta telefone, **não** faz busca domiciliar e **não** prende (salvo flagrante)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Uma CPI da Câmara dos Deputados determinou, por decisão fundamentada, a quebra do sigilo bancário de um investigado e a interceptação de suas comunicações telefônicas. Sobre as medidas, é correto afirmar que:"], "opcoes": [
+      "as duas são válidas, pois a CPI tem poderes de investigação próprios das autoridades judiciais.",
+      "as duas são inválidas, pois CPI não pode quebrar nenhum sigilo.",
+      "a quebra do sigilo bancário é válida, mas a interceptação telefônica depende de ordem judicial.",
+      "a interceptação é válida, mas a quebra de sigilo bancário depende de ordem judicial."
+    ], "gabarito": "C", "comentario": "A CPI pode quebrar sigilos **bancário, fiscal e de dados**, fundamentadamente. A **interceptação telefônica** está sob **reserva de jurisdição** (art. 5º, XII) e só pode ser decretada por juiz."},
+
+    {"tipo": "secao", "n": 6, "titulo": "Poder Executivo", "sub": "O Presidente da República: **competências**, responsabilidade, veto e as regras que a banca mais cobra."},
+    {"tipo": "tabela", "titulo": "Sanção e veto (art. 66)", "cab": ["Situação", "Regra"], "larguras": ["1fr", "2fr"], "linhas": [
+      ["Prazo para sancionar ou vetar", "**15 dias úteis** do recebimento do projeto"],
+      ["Silêncio do Presidente", "Importa **sanção tácita**"],
+      ["Motivos do veto", "Inconstitucionalidade (**veto jurídico**) ou contrariedade ao interesse público (**veto político**); pode ser total ou parcial (artigo, parágrafo, inciso ou alínea inteiros)"],
+      ["Derrubada do veto", "Em **sessão conjunta**, em 30 dias, pela **maioria absoluta** de deputados e senadores"]
+    ]},
+    {"tipo": "comparar", "titulo": "Presidente: crimes comuns x crimes de responsabilidade (art. 86)", "lados": [
+      {"nome": "Infrações penais comuns", "itens": ["Autorização de **2/3 da Câmara**", "Julgamento pelo **STF**", "Só é preso após **sentença condenatória**", "Não responde, durante o mandato, por atos **estranhos às funções**"]},
+      {"nome": "Crimes de responsabilidade", "itens": ["Autorização de **2/3 da Câmara**", "Julgamento pelo **Senado Federal**, presidido pelo presidente do STF", "Condenação por **2/3 do Senado**", "Pena: perda do cargo e inabilitação por 8 anos"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **convocação do chefe do Executivo** pelo Legislativo é incompatível com a separação dos Poderes. Por simetria, Assembleias também não podem convocar o Governador.",
+      "Compete ao Presidente **celebrar tratados**, convenções e atos internacionais, sujeitos a **referendo do Congresso** (art. 84, VIII). Ao Congresso cabe **resolver definitivamente** sobre eles (art. 49, I).",
+      "Câmara e Senado reúnem-se em **sessão conjunta** para receber o **compromisso** do Presidente e do Vice (art. 57, § 3º, III).",
+      "Compete ao **STF** julgar, nas infrações penais comuns, o Presidente, o Vice, os membros do Congresso, seus próprios Ministros e o Procurador-Geral da República (art. 102, I, b).",
+      "O Congresso não pode, de forma abstrata e genérica, **autorizar a distribuição de medicamento** sem registro: isso invade a função do Executivo (separação dos Poderes)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A discussão e a votação dos projetos de lei de iniciativa do **Presidente da República, do STF e dos Tribunais Superiores** começam na **Câmara dos Deputados**."]},
+    {"tipo": "resumo", "itens": [
+      "Veto em **15 dias úteis**; silêncio = **sanção tácita**.",
+      "Veto derrubado por **maioria absoluta**, em sessão conjunta.",
+      "Crime comum do Presidente: **STF**. Crime de responsabilidade: **Senado**. Os dois exigem **2/3 da Câmara**.",
+      "Legislativo **não convoca** o chefe do Executivo."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Organização do Estado e outros temas", "sub": "Estados, Tribunais de Contas, precatórios, direitos políticos e as dicas soltas que **sempre voltam** na prova."},
+    {"tipo": "dica", "itens": [
+      "Os **Estados** organizam-se pelas Constituições e leis que adotarem, observados os princípios da CF (art. 25). As **normas de reprodução obrigatória** entram compulsoriamente na Constituição Estadual.",
+      "É inconstitucional norma estadual que limita o ingresso em carreira pública aos **naturais daquele Estado** (art. 19, III: vedado criar distinções entre brasileiros).",
+      "Estados e DF têm competência para legislar sobre **regras de postagem de boletos** de serviços (proteção do consumidor).",
+      "Compete ao **Congresso Nacional** dispor sobre os **bens de domínio da União** (art. 48, V).",
+      "As decisões dos **Tribunais de Contas** que imputem multa têm eficácia de **título executivo** (art. 71, § 3º), e a execução cabe ao **ente público beneficiário**, não ao próprio tribunal.",
+      "O TCU tem **poderes implícitos** decorrentes de suas competências expressas, como sustar atos irregulares (art. 71, IX).",
+      "Os pagamentos da Fazenda Pública por sentença judicial seguem a **ordem cronológica dos precatórios**, proibida a designação de casos ou pessoas (art. 100).",
+      "É vedada a **vinculação de receita de impostos** a órgão, fundo ou despesa, ressalvadas as exceções constitucionais (art. 167, IV).",
+      "O **incidente de deslocamento de competência** (federalização) por grave violação de direitos humanos é suscitado pelo **Procurador-Geral da República** perante o **STJ** (art. 109, § 5º). O Presidente da República não pode suscitá-lo.",
+      "Na **inelegibilidade reflexa** de parentes do Governador, a circunscrição atingida é o **território do Estado** (art. 14, § 7º).",
+      "A ausência do **título de eleitor** no momento da votação não impede, por si só, o voto, se o eleitor apresentar documento oficial com foto (STF, ADI 4467).",
+      "Lei declarada inconstitucional **não gera direito adquirido**: o direito só se incorpora ao patrimônio quando instituído por lei válida."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Estado não pode privilegiar quem **nasceu nele** em concurso.",
+      "Multa do Tribunal de Contas: título executivo, executado pelo **ente beneficiário**.",
+      "Precatórios: **ordem cronológica**.",
+      "Federalização: **PGR** suscita no **STJ**.",
+      "Impostos **não** se vinculam a despesas, salvo exceções da CF."
+    ]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Ordem social e partidos políticos", "sub": "Saúde, assistência social, educação, desporto e a **autonomia dos partidos**."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Saúde", "texto": "Direito de todos e dever do Estado, com acesso **universal e igualitário**, inclusive para estrangeiros, sobretudo em urgência. Instituições privadas participam do SUS de forma **complementar**, por contrato ou convênio, com preferência às filantrópicas e sem fins lucrativos.", "ref": "arts. 196 e 199, § 1º"},
+      {"titulo": "Assistência social", "texto": "Prestada a quem precisar, **independentemente de contribuição**. Garante **um salário mínimo** à pessoa com deficiência e ao idoso que comprovem não ter meios de se manter.", "ref": "art. 203"},
+      {"titulo": "Educação", "texto": "O ensino público em estabelecimentos oficiais é **gratuito**.", "ref": "art. 206, IV"},
+      {"titulo": "Desporto", "texto": "O Judiciário só admite ações sobre disciplina e competições desportivas **depois de esgotadas as instâncias da Justiça Desportiva**, que tem **60 dias** para decidir.", "ref": "art. 217, §§ 1º e 2º"}
+    ]},
+    {"tipo": "dica", "itens": [
+      "As decisões da **Justiça Desportiva** têm natureza **administrativa**, não jurisdicional.",
+      "Os partidos têm **autonomia** para definir estrutura interna, órgãos e coligações nas eleições **majoritárias**, sendo **vedadas as coligações nas eleições proporcionais** (art. 17, § 1º, com a EC 97/2017).",
+      "O partido político é **legitimado universal** para o controle concentrado: não precisa demonstrar pertinência temática."
+    ]},
+    {"tipo": "jacaiu", "texto": ["O Poder Judiciário só admite ações relativas à disciplina e às competições desportivas **após esgotarem-se as instâncias da Justiça Desportiva**."]},
+    {"tipo": "resumo", "itens": [
+      "Assistência social: **sem contribuição**; saúde: **universal**.",
+      "SUS: privados de forma **complementar**, preferência para filantrópicas.",
+      "Desporto: esgotar a **Justiça Desportiva** (60 dias) antes do Judiciário.",
+      "Coligação: só nas eleições **majoritárias**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Um clube de futebol, punido com perda de pontos pelo tribunal desportivo, ajuizou ação na Justiça comum no dia seguinte, sem recorrer às demais instâncias desportivas. A ação:"], "opcoes": [
+      "deve ser recebida, pois nenhuma lesão pode ser excluída da apreciação do Judiciário.",
+      "deve ser extinta, pois a CF exige o esgotamento das instâncias da Justiça Desportiva.",
+      "deve ser remetida ao STF, competente para causas desportivas.",
+      "só pode ser julgada após 180 dias da decisão desportiva."
+    ], "gabarito": "B", "comentario": "O art. 217, § 1º, é exceção expressa à inafastabilidade: ações sobre disciplina e competições desportivas só são admitidas **após esgotadas as instâncias da Justiça Desportiva**, que tem **60 dias** para decidir (§ 2º)."}
+  ]
+}
