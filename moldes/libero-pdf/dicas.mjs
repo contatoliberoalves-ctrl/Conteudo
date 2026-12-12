@@ -23,7 +23,7 @@ function capa(p) {
       <p style="${TEXTO};font-size:24px;font-weight:700;line-height:1.35;color:#fff;margin-top:30px;max-width:560px">${esc(c.sub)}</p>
     </div>
     <div style="position:absolute;left:${M}px;right:${M}px;bottom:170px;display:flex;gap:28px;z-index:3">
-      ${num(total, 'dicas')}${num(p.disciplinas.length, 'disciplinas')}${num(edicoes, 'edições do ENAM')}
+      ${c.numeros ? c.numeros.map(([n, r]) => num(n, esc(r))).join('') : num(total, 'dicas') + num(p.disciplinas.length, 'disciplinas') + num(edicoes, 'edições do ENAM')}
     </div>
     <div style="position:absolute;left:${M}px;right:${M}px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3">
       <span style="${TITULO};font-size:46px;line-height:1;color:#fff;text-transform:none">${esc(c.autor)}</span>
@@ -48,17 +48,17 @@ function mapa(p) {
     ${anel(640, 930, 300, 38)}
     <div style="position:absolute;left:${M}px;right:${M}px;top:66px;z-index:3">
       <div style="${TEXTO};font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${COR.azul}">Mapa da revisão</div>
-      <div style="${TITULO};font-size:70px;line-height:.92;color:${COR.azul};margin-top:8px">As ${p.disciplinas.reduce((t, d) => t + d.dicas.length, 0)} <span style="background:${COR.azul};color:#fff;padding:0 .12em">dicas</span></div>
-      <p style="${TEXTO};font-size:14px;line-height:1.45;color:${COR.navy};margin-top:14px;max-width:600px">Cada dica traz o ponto que a banca cobra, uma explicação curta, a fonte e as questões do ENAM em que o tema caiu. Clique no tema para ir direto à página.</p>
+      <div style="${TITULO};font-size:70px;line-height:.92;color:${COR.azul};margin-top:8px">As ${p.disciplinas.reduce((t, d) => t + d.dicas.length, 0)} <span style="background:${COR.azul};color:#fff;padding:0 .12em">${esc(p.palavra || 'dicas')}</span></div>
+      <p style="${TEXTO};font-size:14px;line-height:1.45;color:${COR.navy};margin-top:14px;max-width:600px">${esc(p.mapaTexto || 'Cada dica traz o ponto que a banca cobra, uma explicação curta, a fonte e as questões do ENAM em que o tema caiu. Clique no tema para ir direto à página.')}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px">${p.disciplinas.map(col).join('')}</div>
-      <div style="margin-top:22px;border:2px dashed #C9CFDB;border-radius:14px;padding:12px 16px;background:#fff;${TEXTO};font-size:12px;line-height:1.45;color:${COR.navy}"><b style="font-weight:800">Como ler:</b> no selo azul, a fonte (lei, tratado, resolução ou precedente); no selo vermelho, a edição e o número da questão. ${esc(p.fonte)}</div>
+      ${p.comoLer === false ? '' : `<div style="margin-top:22px;border:2px dashed #C9CFDB;border-radius:14px;padding:12px 16px;background:#fff;${TEXTO};font-size:12px;line-height:1.45;color:${COR.navy}"><b style="font-weight:800">Como ler:</b> ${esc(p.comoLer || 'no selo azul, a fonte (lei, tratado, resolução ou precedente); no selo vermelho, a edição e o número da questão.')} ${esc(p.fonte)}</div>`}
     </div>
     <div class="rodape"></div>
     ${textura(false)}
   </section>`;
 }
 
-function abertura(d, i) {
+function abertura(d, i, p) {
   return `<div class="bloco" data-sec="${esc(d.nome)}" data-alvo="d-${d.id}" data-junto="1" style="margin-bottom:16px">
     <div id="d-${d.id}" style="position:relative;overflow:hidden;background:${gradAzul};border-radius:18px;padding:26px 30px 24px;color:#fff">
       <div style="position:absolute;right:-110px;top:-120px;width:230px;height:230px;border:34px solid ${COR.vermelho};border-radius:50%"></div>
@@ -67,19 +67,19 @@ function abertura(d, i) {
         <span style="${TITULO};font-size:46px;line-height:.92;max-width:460px">${esc(d.nome)}</span>
       </div>
       <p style="position:relative;${TEXTO};font-size:13.5px;line-height:1.45;color:${COR.off};margin-top:14px;max-width:560px">${esc(d.descricao)}</p>
-      <div style="position:relative;display:flex;gap:8px;margin-top:14px">${chip(`${d.dicas.length} dicas`, '#fff', COR.azul)}${chip('dica · explicação · fonte', COR.navyFundo, '#fff')}</div>
+      <div style="position:relative;display:flex;gap:8px;margin-top:14px">${chip(`${d.dicas.length} ${p.palavra || 'dicas'}`, '#fff', COR.azul)}${chip(p.chipAbertura || 'dica · explicação · fonte', COR.navyFundo, '#fff')}</div>
     </div>
   </div>`;
 }
 
-function cartao(d, x) {
+function cartao(d, x, p) {
   return `<div class="bloco" data-sec="${esc(d.nome)}" data-alvo="d-${d.id}-${x.n}" id="d-${d.id}-${x.n}" style="display:grid;grid-template-columns:74px 1fr;gap:14px;padding:16px 0;border-bottom:2px dashed #D5DAE4">
     <div style="${TITULO};font-size:62px;line-height:.82;color:transparent;-webkit-text-stroke:2px ${COR.azul}">${dois(x.n)}</div>
     <div>
       <div style="${TEXTO};font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${COR.vermelho}">${esc(x.tema)}</div>
       <p style="${TEXTO};font-size:16px;font-weight:800;line-height:1.32;color:${COR.navy};margin-top:5px">${esc(x.dica)}</p>
       <div style="margin-top:10px;background:#fff;border-left:4px solid ${COR.azul};border-radius:0 10px 10px 0;padding:10px 14px">
-        <div style="${TEXTO};font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${COR.azul};margin-bottom:3px">Explicação</div>
+        <div style="${TEXTO};font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${COR.azul};margin-bottom:3px">${esc(p.rotuloExplicacao || 'Explicação')}</div>
         <p style="${TEXTO};font-size:13px;font-weight:500;line-height:1.5;color:${COR.navy}">${esc(x.explicacao)}</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${chip(x.fonte, '#E4ECFF', COR.azul)}${x.enam ? chip(x.enam, '#FFE6E3', COR.vermelho) : ''}</div>
@@ -93,14 +93,14 @@ function cta(c) {
     <div style="position:absolute;left:${M}px;right:${M}px;top:50%;transform:translateY(-55%);text-align:center;z-index:3">
       <div style="${TITULO};font-size:130px;line-height:.95;color:#fff">${linhas(c.titulo, COR.navyFundo)}</div>
       <p style="${TEXTO};font-size:20px;font-weight:500;line-height:1.45;color:${COR.off};margin:30px auto 0;max-width:520px">${rico(c.texto, COR.navyFundo)}</p>
-      <div style="display:inline-block;margin-top:44px;background:#fff;color:${COR.azul};border-radius:999px;padding:14px 34px;${TITULO};font-size:40px;line-height:1;text-transform:none">Seguir ${PERFIL}</div>
+      <div style="display:inline-block;margin-top:44px;background:#fff;color:${COR.azul};border-radius:999px;padding:14px 34px;${TITULO};font-size:40px;line-height:1;text-transform:none">${esc(c.botao || 'Seguir ' + PERFIL)}</div>
     </div>
     ${textura(true)}
   </section>`;
 }
 
 export function renderDicas(p) {
-  const blocos = p.disciplinas.map((d, i) => abertura(d, i) + d.dicas.map(x => cartao(d, x)).join('')).join('');
+  const blocos = p.disciplinas.map((d, i) => abertura(d, i, p) + d.dicas.map(x => cartao(d, x, p)).join('')).join('');
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet">
 <style>@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}body{margin:0;${TEXTO};-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 p{margin:0}.pagina{position:relative;width:${W}px;height:${H}px;overflow:hidden;break-after:page}
