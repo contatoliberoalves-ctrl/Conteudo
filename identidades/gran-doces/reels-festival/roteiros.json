@@ -1,0 +1,54 @@
+[
+  {
+    "id": "01-petrolina",
+    "voz": "pt-BR-FranciscaNeural", "rate": "+6%", "pitch": "+0Hz",
+    "nomeVoz": "Francisca",
+    "cenas": [
+      { "tipo": "gancho", "fala": "Petrolina, anota aí!", "grande": "Petrolina,", "sub": "anota aí", "bg": ["video", 0.4], "legenda": false },
+      { "tipo": "titulo", "fala": "Quinta-feira, dia 17, tem Festival de Fatias de panetone recheado da Gran Dúces!", "bg": ["video", 2.6] },
+      { "tipo": "sabores", "fala": "São oito sabores, com duas novidades: Kínder Bueno e Ninho com Morango.", "bg": ["foto", "fest-largo", "zoom"] },
+      { "tipo": "preco", "fala": "A fatia sai por vinte e cinco reais.", "bg": ["video", 10.2] },
+      { "tipo": "local", "fala": "É no Churrasco Grego do Thiago, a partir das duas da tarde.", "bg": ["foto", "fest-local", "zoom"] },
+      { "tipo": "cta", "fala": "Entra no grupo e garante o seu cupom de desconto!", "bg": ["video", 13.5] }
+    ]
+  },
+  {
+    "id": "02-juazeiro",
+    "voz": "pt-BR-AntonioNeural", "rate": "+8%", "pitch": "+0Hz",
+    "nomeVoz": "Antonio",
+    "cenas": [
+      { "tipo": "gancho", "fala": "Juazeiro, atravessa a ponte que vale a pena!", "grande": "Juazeiro,", "sub": "atravessa a ponte", "bg": ["video", 10.0], "legenda": false },
+      { "tipo": "titulo", "fala": "Nessa quinta, dia 17, a Gran Dúces faz o Festival de Fatias em Petrolina.", "bg": ["foto", "fest-pist", "zoom"] },
+      { "tipo": "sabores", "fala": "Panetone recheado até a última fatia: chocolate nobre, ninho com nutéla, pistache, Dubai...", "bg": ["video", 2.4] },
+      { "tipo": "preco", "fala": "A partir de vinte e cinco reais a fatia.", "bg": ["foto", "fest-pist2", "zoom"] },
+      { "tipo": "local", "fala": "No Churrasco Grego do Thiago, na Vila Eduardo, a partir das catorze horas.", "bg": ["foto", "fest-local", "zoom"] },
+      { "tipo": "cta", "fala": "Entra no grupo, pega o seu cupom e chama quem vai com você!", "bg": ["video", 5.0] }
+    ]
+  },
+  {
+    "id": "03-vale-sao-francisco",
+    "voz": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%", "pitch": "+0Hz",
+    "nomeVoz": "Thalita",
+    "cenas": [
+      { "tipo": "gancho", "fala": "Vale do São Francisco, o Natal chegou em fatias!", "grande": "Vale do São Francisco,", "sub": "o Natal chegou em fatias", "bg": ["video", 6.0], "legenda": false },
+      { "tipo": "titulo", "fala": "Quinta-feira, 17 de dezembro, tem Festival de Fatias da Gran Dúces com o Churrasco Grego do Thiago.", "bg": ["foto", "fest-choc", "zoom"] },
+      { "tipo": "sabores", "fala": "Oito sabores pra provar: Kínder, Ninho, Pistache, Dubai e as novidades Kínder Bueno e Ninho com Morango.", "bg": ["video", 11.0] },
+      { "tipo": "preco", "fala": "Fatia a vinte e cinco. Pistache e Dubai, vinte e nove.", "bg": ["foto", "fest-largo", "zoom"] },
+      { "tipo": "local", "fala": "Avenida da Integração, número um, Vila Eduardo, a partir das duas da tarde.", "bg": ["foto", "fest-local", "zoom"] },
+      { "tipo": "cta", "fala": "Entra no grupo e ganha o seu cupom de desconto!", "bg": ["video", 15.5] }
+    ]
+  },
+  {
+    "id": "04-petrolina-juazeiro",
+    "voz": "pt-BR-AntonioNeural", "rate": "-4%", "pitch": "-9Hz",
+    "nomeVoz": "Antonio (grave, mais lento)",
+    "cenas": [
+      { "tipo": "gancho", "fala": "Petrolina e Juazeiro... olha esse recheio.", "grande": "Petrolina e Juazeiro,", "sub": "olha esse recheio", "bg": ["video", 1.8], "legenda": false },
+      { "tipo": "sensorial", "fala": "É assim, do miolo até a borda.", "bg": ["video", 11.6] },
+      { "tipo": "titulo", "fala": "Nessa quinta, dia 17, a partir das duas da tarde, é o Festival de Fatias da Gran Dúces.", "bg": ["foto", "fest-choc", "zoom"] },
+      { "tipo": "local", "fala": "No Churrasco Grego do Thiago.", "bg": ["foto", "fest-local", "zoom"] },
+      { "tipo": "preco", "fala": "Oito sabores, duas novidades, fatia a partir de vinte e cinco reais.", "bg": ["video", 14.0] },
+      { "tipo": "cta", "fala": "Entra no grupo do WhatsApp, garante o seu cupom, e te esperamos lá!", "bg": ["video", 3.6] }
+    ]
+  }
+]
