@@ -1,0 +1,231 @@
+{
+  "id": "tributario",
+  "nome": "Tributário",
+  "arquivo": "Revisao-Gabaritada-Tributario",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Tribu-", "tário"],
+    "ts": 140,
+    "sub": "Tributo, competência, princípios, imunidades, responsabilidade e crédito tributário: **o que mais cai na 1ª fase**, com tabelas, súmulas e questões comentadas.",
+    "chips": ["8 capítulos", "Anterioridades", "Súmulas vinculantes", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, com correções. Os artigos citados são da Constituição Federal (CF) e do Código Tributário Nacional (CTN). A reforma tributária (EC 132/23) está em transição até 2033: confira no edital da sua prova qual legislação é cobrada. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Tributo e espécies tributárias", "sub": "O conceito do art. 3º do CTN e as **cinco espécies** de tributo reconhecidas pelo STF."},
+    {"tipo": "lei", "ref": "Art. 3º do CTN", "texto": "Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada.", "traducao": "é pago em **dinheiro**, é **obrigatório**, **não é multa** (não pune ato ilícito), nasce da **lei** e é cobrado por atividade **vinculada** (o fiscal não escolhe se cobra)."},
+    {"tipo": "tabela", "titulo": "As cinco espécies tributárias", "cab": ["Espécie", "Fato gerador", "Exemplo"], "larguras": [".9fr", "2fr", "1.2fr"], "linhas": [
+      ["Imposto", "**Não vinculado**: situação do contribuinte, sem contraprestação estatal específica (art. 16 do CTN)", "IR, ICMS, IPTU"],
+      ["Taxa", "**Vinculada**: exercício do **poder de polícia** ou serviço público **específico e divisível**, usado ou posto à disposição (art. 145, II)", "Taxa de coleta de lixo domiciliar"],
+      ["Contribuição de melhoria", "**Valorização imobiliária** decorrente de obra pública (art. 145, III)", "Pavimentação que valoriza o imóvel"],
+      ["Empréstimo compulsório", "Despesas de **guerra externa**, **calamidade pública** ou **investimento público urgente e relevante**; instituído por **lei complementar** e **restituível** (art. 148)", "Empréstimo sobre combustíveis (1986)"],
+      ["Contribuições especiais", "Sociais, de intervenção no domínio econômico (**CIDE**), de interesse de categorias e de iluminação pública (**COSIP**) (arts. 149, 149-A e 195)", "COFINS, CIDE-Combustíveis"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O tributo **não tem caráter punitivo**: não se destina a punir, e sim a financiar o Estado. Por isso **multa não é tributo**.",
+      "A taxa **não pode ter base de cálculo própria de imposto** (art. 145, § 2º), mas é constitucional usar **um ou mais elementos** da base de um imposto, desde que não haja identidade integral (**SV 29**).",
+      "O **serviço de iluminação pública não pode ser remunerado por taxa** (**SV 41**), porque não é específico e divisível. Por isso existe a **COSIP**, contribuição dos Municípios e do DF.",
+      "A taxa cobrada **só** pela coleta, remoção e tratamento de lixo de imóveis é constitucional (**SV 19**)."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A taxa **não pode** ter base de cálculo ou fato gerador idênticos aos de imposto, **nem ser calculada em função do capital das empresas** (art. 77, parágrafo único, do CTN)."]},
+    {"tipo": "resumo", "itens": [
+      "Tributo: dinheiro, compulsório, **não é sanção**, previsto em lei, cobrança vinculada.",
+      "Imposto: **não vinculado**. Taxa: **vinculada** (polícia ou serviço específico e divisível).",
+      "Empréstimo compulsório: **lei complementar** e **restituível**.",
+      "Iluminação pública: **COSIP**, nunca taxa (SV 41)."
+    ]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Competência tributária", "sub": "Quem pode criar cada tributo. A competência é **indelegável**; o que se delega é a **capacidade tributária ativa** (arrecadar e fiscalizar)."},
+    {"tipo": "tabela", "titulo": "Impostos de cada ente", "cab": ["Ente", "Impostos"], "larguras": [".7fr", "2.5fr"], "linhas": [
+      ["União (art. 153)", "Importação (II), exportação (IE), renda (IR), produtos industrializados (IPI), operações financeiras (IOF), propriedade territorial rural (ITR) e grandes fortunas (IGF, ainda não criado)"],
+      ["Estados e DF (art. 155)", "Transmissão causa mortis e doação (ITCMD), circulação de mercadorias e serviços de transporte interestadual e intermunicipal e de comunicação (ICMS) e propriedade de veículos automotores (IPVA)"],
+      ["Municípios e DF (art. 156)", "Propriedade predial e territorial urbana (IPTU), transmissão onerosa inter vivos de imóveis (ITBI) e serviços de qualquer natureza não compreendidos no ICMS (ISS)"]
+    ]},
+    {"tipo": "tabela", "titulo": "Tipos de competência", "cab": ["Tipo", "O que é"], "larguras": [".9fr", "2.3fr"], "linhas": [
+      ["Privativa", "Os impostos atribuídos a cada ente nos arts. 153, 155 e 156"],
+      ["Comum", "**Taxas** e **contribuição de melhoria**: todos os entes, conforme suas atribuições"],
+      ["Cumulativa", "O **DF** cobra impostos estaduais e municipais; a **União**, nos Territórios, cobra os estaduais (e os municipais, se não houver Municípios)"],
+      ["Residual", "Só a **União**, por **lei complementar**, impostos **não cumulativos** e com fato gerador ou base diferentes dos já previstos (art. 154, I)"],
+      ["Extraordinária", "Só a **União**, impostos em caso de **guerra externa** ou sua iminência, por lei ordinária (art. 154, II)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "As **contribuições especiais** são, em regra, da **União**. Exceções: a contribuição dos servidores para o **regime próprio de previdência** (todos os entes, art. 149, § 1º) e a **COSIP** (Municípios e DF, art. 149-A).",
+      "A competência tributária pode ser alterada por **emenda constitucional**, respeitadas as cláusulas pétreas, como a forma federativa.",
+      "A competência sofre **limitações constitucionais**, como a **imunidade recíproca**, que impede os entes de cobrarem impostos sobre o patrimônio, a renda e os serviços uns dos outros."
+    ]},
+    {"tipo": "jacaiu", "texto": ["União, Estados, DF e Municípios instituirão, por **lei**, contribuições para custeio do **regime próprio de previdência**, cobradas dos servidores ativos, aposentados e pensionistas, que podem ter **alíquotas progressivas** (art. 149, § 1º)."]},
+    {"tipo": "resumo", "itens": [
+      "Taxa e contribuição de melhoria: competência **comum**.",
+      "Residual: **União**, **lei complementar**, não cumulativo.",
+      "Guerra: imposto **extraordinário** da União.",
+      "DF: competência **cumulativa** (estaduais + municipais).",
+      "COSIP: **Municípios e DF**."
+    ]},
+
+    {"tipo": "secao", "n": 3, "titulo": "Princípios tributários", "sub": "As limitações ao poder de tributar. A estrela da prova é a **anterioridade** e suas exceções."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Legalidade", "texto": "Só a **lei** cria ou aumenta tributo. Exceção: o Executivo pode **alterar alíquotas** de II, IE, IPI e IOF, nos limites da lei.", "ref": "art. 150, I, e 153, § 1º"},
+      {"titulo": "Irretroatividade", "texto": "Não se cobra tributo sobre fatos ocorridos **antes** da lei que o criou ou aumentou.", "ref": "art. 150, III, a"},
+      {"titulo": "Isonomia", "texto": "Proibido tratamento desigual entre contribuintes em situação equivalente.", "ref": "art. 150, II"},
+      {"titulo": "Vedação ao confisco", "texto": "O tributo não pode ser tão pesado que inviabilize a atividade ou absorva o patrimônio. O STF aplica também às **multas**.", "ref": "art. 150, IV"},
+      {"titulo": "Capacidade contributiva", "texto": "Sempre que possível, os impostos são graduados conforme a capacidade econômica do contribuinte.", "ref": "art. 145, § 1º"},
+      {"titulo": "Seletividade", "texto": "Alíquotas maiores para produtos **supérfluos** e menores para os **essenciais**: obrigatória no IPI, facultativa no ICMS.", "ref": "arts. 153, § 3º, e 155, § 2º, III"}
+    ]},
+    {"tipo": "texto", "titulo": "As duas anterioridades", "texto": ["**Anterioridade anual** (de exercício): a lei que cria ou aumenta tributo só produz efeitos no **exercício financeiro seguinte** (art. 150, III, b). **Anterioridade nonagesimal** (noventena): só produz efeitos depois de **90 dias** da publicação (art. 150, III, c). Em regra, as duas se aplicam **juntas**: vale a que terminar por último."]},
+    {"tipo": "tabela", "titulo": "Exceções às anterioridades (art. 150, § 1º)", "cab": ["Situação", "Tributos"], "larguras": ["1.1fr", "2.2fr"], "linhas": [
+      ["Exceção às duas (cobra na hora)", "**II, IE, IOF**, imposto **extraordinário de guerra** e **empréstimo compulsório** de guerra ou calamidade"],
+      ["Só respeita a noventena", "**IPI**, **contribuições da seguridade social** (art. 195, § 6º), restabelecimento de alíquotas do **ICMS** e da **CIDE** sobre **combustíveis**"],
+      ["Só respeita a anual", "**IR** e a fixação da **base de cálculo** do **IPTU** e do **IPVA**"],
+      ["Respeita as duas (regra)", "Todos os demais tributos"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A norma que apenas **altera o prazo de recolhimento** do tributo **não se sujeita à anterioridade** (**SV 50**).",
+      "A **repartição das receitas tributárias** distribui parte do que é arrecadado por um ente aos outros (arts. 157 a 162). Não confunda com competência: quem cria o tributo continua sendo o ente competente."
+    ]},
+    {"tipo": "pegadinha", "texto": ["Aumento da **base de cálculo do IPTU** feito por lei publicada em **dezembro** vale em **1º de janeiro**: só respeita a anterioridade **anual**, não a noventena. Já o aumento da **alíquota** do IPTU respeita **as duas**."]},
+    {"tipo": "resumo", "itens": [
+      "Exceção às duas: **II, IE, IOF**, guerra e empréstimo compulsório de guerra ou calamidade.",
+      "Só 90 dias: **IPI**, **contribuições sociais**, ICMS e CIDE **combustíveis**.",
+      "Só anual: **IR** e **base de cálculo** do IPTU e do IPVA.",
+      "Mudar prazo de recolhimento: **sem** anterioridade (SV 50)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Lei federal publicada em 10 de novembro de 2026 aumentou a alíquota do IPI sobre certos produtos. A partir de quando o aumento pode ser cobrado?"], "opcoes": [
+      "Imediatamente, pois o IPI é exceção às duas anterioridades.",
+      "A partir de 1º de janeiro de 2027.",
+      "Após 90 dias da publicação, ou seja, a partir de fevereiro de 2027.",
+      "Somente em 2028."
+    ], "gabarito": "C", "comentario": "O IPI é exceção apenas à anterioridade **anual**, mas respeita a **noventena** (art. 150, § 1º). Logo, só pode ser cobrado **90 dias após a publicação**."},
+
+    {"tipo": "secao", "n": 4, "titulo": "Imunidades tributárias", "sub": "Limitações **constitucionais** ao poder de tributar. Não confunda com **isenção**, que vem da lei."},
+    {"tipo": "comparar", "titulo": "Imunidade x isenção", "lados": [
+      {"nome": "Imunidade", "itens": ["Prevista na **Constituição**", "**Retira a competência**: o ente nem pode tributar", "As do art. 150, VI, valem só para **impostos**"]},
+      {"nome": "Isenção", "itens": ["Prevista em **lei** do ente competente", "O tributo **existe**, mas o pagamento é **dispensado**", "É causa de **exclusão** do crédito tributário (art. 175 do CTN)"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Imunidades de impostos (art. 150, VI)", "cab": ["Alínea", "Quem ou o que é imune", "Detalhe"], "larguras": [".5fr", "1.8fr", "1.8fr"], "linhas": [
+      ["a", "**Recíproca**: patrimônio, renda e serviços dos entes federados entre si", "Estende-se a **autarquias e fundações** públicas e a estatais que prestam serviço público essencial sem concorrência"],
+      ["b", "**Templos de qualquer culto** e entidades religiosas", "Abrange o patrimônio, a renda e os serviços ligados às finalidades essenciais"],
+      ["c", "**Partidos** e suas fundações, **sindicatos de trabalhadores**, instituições de **educação** e de **assistência social** sem fins lucrativos", "Atendidos os requisitos da lei complementar (art. 14 do CTN)"],
+      ["d", "**Livros, jornais, periódicos** e o **papel** destinado à impressão", "Inclui o **livro eletrônico** e os suportes exclusivos para lê-lo (**SV 57**)"],
+      ["e", "**Fonogramas e videofonogramas musicais** produzidos no Brasil com obras de autores brasileiros", "Salvo a etapa de replicação industrial de mídias ópticas"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Imóvel de entidade imune (art. 150, VI, c) **alugado a terceiros** continua imune ao IPTU, desde que os aluguéis sejam aplicados nas finalidades da entidade (**SV 52**).",
+      "Sindicato **patronal** não tem a imunidade da alínea c: ela é só dos sindicatos de **trabalhadores**."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A imunidade do art. 150, VI, d, aplica-se à importação e comercialização do **livro eletrônico (e-book)** e dos suportes exclusivamente usados para fixá-lo, como os **leitores de livros eletrônicos (e-readers)**, ainda que tenham funcionalidades acessórias (SV 57)."]},
+    {"tipo": "resumo", "itens": [
+      "Imunidade: **Constituição**; isenção: **lei**.",
+      "Imunidades do art. 150, VI: só **impostos** (taxas continuam).",
+      "E-book e e-reader: **imunes** (SV 57).",
+      "Imóvel de entidade imune alugado: segue imune, se a renda vai para a finalidade (SV 52)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Um templo religioso recebeu do Município a cobrança de IPTU sobre seu imóvel e de taxa de coleta de lixo domiciliar. Sobre as cobranças, é correto afirmar que:"], "opcoes": [
+      "as duas são indevidas, pois o templo é imune a todos os tributos.",
+      "o IPTU é indevido, pela imunidade, mas a taxa é devida, pois a imunidade alcança só impostos.",
+      "as duas são devidas, pois a imunidade dos templos foi revogada.",
+      "o IPTU é devido e a taxa é indevida."
+    ], "gabarito": "B", "comentario": "A imunidade dos templos (art. 150, VI, b) alcança apenas **impostos**. A **taxa** de coleta de lixo domiciliar continua devida (e é constitucional, conforme a SV 19)."},
+
+    {"tipo": "secao", "n": 5, "titulo": "Obrigação e responsabilidade tributária", "sub": "Obrigação principal e acessória, fato gerador e quem responde pelo tributo além do contribuinte."},
+    {"tipo": "comparar", "titulo": "Obrigação principal x acessória (art. 113)", "lados": [
+      {"nome": "Principal", "itens": ["Pagar **tributo** ou **penalidade pecuniária**", "Surge com o **fato gerador**", "Extingue-se junto com o crédito"]},
+      {"nome": "Acessória", "itens": ["Deveres **instrumentais**: emitir nota, entregar declaração, escriturar livros", "Descumprida, **converte-se em principal** quanto à multa (§ 3º)", "Existe até para quem é imune ou isento"]}
+    ]},
+    {"tipo": "comparar", "titulo": "Sujeitos passivos (art. 121)", "lados": [
+      {"nome": "Contribuinte", "itens": ["Tem **relação pessoal e direta** com o fato gerador", "Ex.: o dono do imóvel no IPTU"]},
+      {"nome": "Responsável", "itens": ["Não é contribuinte, mas a **lei** o obriga a pagar", "Por **substituição** (antes do fato gerador) ou por **transferência** (depois)"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Principais hipóteses de responsabilidade", "cab": ["Hipótese", "Regra"], "larguras": ["1fr", "2.2fr"], "linhas": [
+      ["Substituição tributária", "A lei põe um terceiro no lugar do contribuinte **desde o início** (ex.: ICMS-ST cobrado do fabricante pela cadeia toda)"],
+      ["Adquirente de imóvel (art. 130)", "Os impostos sobre o imóvel **sub-rogam-se** no adquirente, salvo se a escritura trouxer **prova de quitação**. Na arrematação em hasta pública, sub-rogam-se no preço"],
+      ["Fundo de comércio (art. 133)", "Quem adquire e continua a atividade responde **integralmente** se o alienante parar, e **subsidiariamente** se ele continuar ou recomeçar em 6 meses"],
+      ["Terceiros (art. 134)", "Pais pelos tributos dos filhos menores, tutores, administradores de bens de terceiros, tabeliães pelos atos que praticarem: respondem quando for **impossível** cobrar do contribuinte"],
+      ["Atos com excesso de poderes (art. 135)", "Diretores, gerentes e representantes respondem **pessoalmente** por créditos resultantes de atos com **excesso de poderes** ou **infração de lei**, contrato ou estatuto"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O simples **inadimplemento** do tributo **não gera**, por si só, responsabilidade do sócio-gerente (**Súmula 430 do STJ**).",
+      "A **dissolução irregular** da empresa (deixar de funcionar no domicílio fiscal sem comunicar) **presume-se** e permite redirecionar a execução ao sócio-gerente (**Súmula 435 do STJ**).",
+      "Na **solidariedade** tributária **não há benefício de ordem** (art. 124, parágrafo único): o fisco cobra de qualquer um."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Acessória descumprida vira **principal** (multa).",
+      "Substituição: **antes** do fato gerador. Transferência: **depois**.",
+      "Comprou imóvel sem certidão de quitação: **responde** pelos impostos.",
+      "Não pagar tributo, sozinho, **não** responsabiliza o sócio (Súmula 430 STJ)."
+    ]},
+
+    {"tipo": "secao", "n": 6, "titulo": "Crédito tributário", "sub": "Lançamento, **decadência x prescrição** e as causas de **suspensão, extinção e exclusão** do crédito."},
+    {"tipo": "tabela", "titulo": "Modalidades de lançamento", "cab": ["Modalidade", "Como funciona", "Exemplos"], "larguras": [".9fr", "2fr", "1fr"], "linhas": [
+      ["De ofício (art. 149)", "A autoridade apura o valor e **notifica** o contribuinte, sem participação dele", "IPTU, IPVA"],
+      ["Por declaração (art. 147)", "O contribuinte **declara** os fatos e a autoridade faz o lançamento", "ITCMD em alguns Estados, tributos aduaneiros"],
+      ["Por homologação (art. 150)", "O contribuinte **apura e paga** antes; o fisco tem **5 anos** para homologar", "ICMS, ISS, IPI, IR"]
+    ], "nota": "O lançamento aplica a **lei material** vigente na data do **fato gerador** e a **lei procedimental** vigente na data do **lançamento** (art. 144)."},
+    {"tipo": "comparar", "titulo": "Decadência x prescrição", "lados": [
+      {"nome": "Decadência", "sub": "perda do direito de lançar", "itens": ["**5 anos** contados do 1º dia do exercício seguinte ao que o lançamento poderia ter sido feito (art. 173, I)", "Na homologação com pagamento, **5 anos do fato gerador** (art. 150, § 4º)", "Corre **antes** do lançamento"]},
+      {"nome": "Prescrição", "sub": "perda do direito de cobrar", "itens": ["**5 anos** da **constituição definitiva** do crédito (art. 174)", "Interrompida pelo **despacho do juiz que ordena a citação** na execução fiscal", "Corre **depois** do lançamento"]}
+    ]},
+    {"tipo": "mnemonico", "titulo": "Suspensão do crédito (art. 151): [[MO-DE-RE-CO-PA]]", "itens": [
+      ["MO", "Moratória", "prorrogação do prazo de pagamento"],
+      ["DE", "Depósito", "do montante **integral**"],
+      ["RE", "Reclamações e recursos", "administrativos"],
+      ["CO", "Concessão de liminar", "em MS ou de tutela em outras ações"],
+      ["PA", "Parcelamento", "do débito"]
+    ]},
+    {"tipo": "comparar", "titulo": "Extinção x exclusão do crédito", "lados": [
+      {"nome": "Extinção (art. 156)", "itens": ["**Pagamento**, compensação, transação, **remissão** (perdão da dívida)", "**Prescrição e decadência**", "Conversão do depósito em renda, consignação, decisão administrativa ou judicial definitiva", "**Dação em pagamento** de bens **imóveis**"]},
+      {"nome": "Exclusão (art. 175)", "itens": ["**Isenção**: dispensa legal do tributo", "**Anistia**: perdão das **infrações** (multas) anteriores à lei", "Impede que o crédito seja constituído"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "O crédito inscrito em **dívida ativa** goza de presunção relativa de **certeza e liquidez** (art. 204).",
+      "É inconstitucional exigir **depósito prévio** para admitir **ação judicial** que discuta crédito tributário (**SV 28**) ou **recurso administrativo** (**SV 21**).",
+      "Não se tipifica **crime material contra a ordem tributária** (Lei 8.137/90, art. 1º, I a IV) antes do **lançamento definitivo** do tributo (**SV 24**).",
+      "Na **execução fiscal** (Lei 6.830/80), o executado é citado para pagar ou garantir a execução em **5 dias** e opõe **embargos em 30 dias** contados da garantia (arts. 8º e 16)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Remissão** perdoa o **crédito** (tributo e multa) e **extingue**. **Anistia** perdoa só as **infrações** (multas) e **exclui**. **Isenção** dispensa o **tributo** e **exclui**."]},
+    {"tipo": "resumo", "itens": [
+      "Homologação: ICMS, ISS, IPI, IR. De ofício: **IPTU, IPVA**.",
+      "Decadência: **5 anos** para lançar. Prescrição: **5 anos** para cobrar.",
+      "Suspensão: **MO-DE-RE-CO-PA**.",
+      "Isenção e anistia: **exclusão**. Remissão: **extinção**.",
+      "Crime tributário material só depois do **lançamento definitivo** (SV 24)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Lei municipal perdoou as multas por atraso no pagamento do IPTU dos anos anteriores, mantendo a cobrança do imposto. O benefício concedido é:"], "opcoes": [
+      "remissão, causa de extinção do crédito.",
+      "isenção, causa de exclusão do crédito.",
+      "anistia, causa de exclusão do crédito.",
+      "moratória, causa de suspensão do crédito."
+    ], "gabarito": "C", "comentario": "Perdoar apenas as **infrações** (multas) anteriores à lei, mantendo o tributo, é **anistia** (art. 180 do CTN), causa de **exclusão** do crédito (art. 175, II)."},
+
+    {"tipo": "secao", "n": 7, "titulo": "Reforma tributária em 1 página", "sub": "O que a **EC 132/23** muda no sistema de tributos sobre o consumo. A transição vai de 2026 a 2033."},
+    {"tipo": "cartoes", "colunas": 3, "itens": [
+      {"titulo": "CBS", "texto": "Contribuição sobre bens e serviços, da **União**. Substitui **PIS e COFINS**.", "ref": "art. 195, V, da CF"},
+      {"titulo": "IBS", "texto": "Imposto sobre bens e serviços, de competência **compartilhada** entre **Estados, DF e Municípios**. Substitui **ICMS e ISS**.", "ref": "art. 156-A da CF"},
+      {"titulo": "Imposto Seletivo", "texto": "Da **União**, sobre bens e serviços **prejudiciais à saúde ou ao meio ambiente**.", "ref": "art. 153, VIII, da CF"}
+    ]},
+    {"tipo": "texto", "texto": ["Durante a transição, os tributos antigos e os novos convivem. Enquanto o **ICMS** e o **ISS** existirem, as regras de competência, imunidade e anterioridade vistas neste material continuam valendo para eles. A EC 132/23 também tornou o **ITCMD progressivo** e passou a permitir a cobrança de **IPVA** sobre aeronaves e embarcações."]},
+    {"tipo": "pegadinha", "rotulo": "Atenção ao edital", "texto": ["A 1ª fase cobra a legislação indicada no edital do exame. Se a sua prova ainda não incluir a reforma, foque no sistema atual (ICMS, ISS, IPI, PIS e COFINS)."]},
+
+    {"tipo": "secao", "n": 8, "titulo": "Súmulas vinculantes que caem", "sub": "Leia uma vez por semana até a prova: são questões quase certas."},
+    {"tipo": "tabela", "titulo": "Súmulas vinculantes de Direito Tributário", "cab": ["Súmula", "O que diz"], "larguras": [".6fr", "2.6fr"], "linhas": [
+      ["SV 12", "A cobrança de **taxa de matrícula** nas universidades públicas viola o art. 206, IV, da CF"],
+      ["SV 19", "A taxa cobrada exclusivamente pela **coleta, remoção e tratamento de lixo** de imóveis não viola o art. 145, II, da CF"],
+      ["SV 21", "É inconstitucional exigir **depósito ou arrolamento prévios** para admitir **recurso administrativo**"],
+      ["SV 24", "Não se tipifica crime material contra a ordem tributária antes do **lançamento definitivo** do tributo"],
+      ["SV 28", "É inconstitucional exigir **depósito prévio** para admitir **ação judicial** que discuta crédito tributário"],
+      ["SV 29", "É constitucional usar no cálculo da **taxa** um ou mais elementos da base de cálculo de imposto, sem identidade integral"],
+      ["SV 31", "É inconstitucional o **ISS** sobre **locação de bens móveis**"],
+      ["SV 32", "O **ICMS** não incide sobre a alienação de **salvados de sinistro** pelas seguradoras"],
+      ["SV 41", "O serviço de **iluminação pública** não pode ser remunerado mediante **taxa**"],
+      ["SV 48", "Na entrada de mercadoria importada, é legítima a cobrança do ICMS no **desembaraço aduaneiro**"],
+      ["SV 50", "Norma que altera o **prazo de recolhimento** não se sujeita à **anterioridade**"],
+      ["SV 52", "Imóvel de entidade imune **alugado a terceiros** segue imune ao IPTU, se os aluguéis forem aplicados nas suas finalidades"],
+      ["SV 57", "A imunidade dos livros alcança o **livro eletrônico** e os **leitores** exclusivos"]
+    ]},
+    {"tipo": "resumo", "titulo": "As cinco que mais aparecem", "itens": [
+      "**SV 41**: iluminação pública não é taxa.",
+      "**SV 50**: prazo de recolhimento sem anterioridade.",
+      "**SV 52**: imóvel imune alugado continua imune.",
+      "**SV 24**: crime tributário material só após o lançamento.",
+      "**SV 28 e SV 21**: nada de depósito prévio para discutir o tributo."
+    ]}
+  ]
+}
