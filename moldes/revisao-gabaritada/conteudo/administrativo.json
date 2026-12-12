@@ -1,0 +1,270 @@
+{
+  "id": "administrativo",
+  "nome": "Administrativo",
+  "arquivo": "Revisao-Gabaritada-Administrativo",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Adminis-", "trativo"],
+    "ts": 116,
+    "sub": "Atos, poderes, agentes, bens, improbidade, responsabilidade do Estado, concessões, desapropriação e licitações: **o que mais cai na 1ª fase**, com tabelas, dicas e questões comentadas.",
+    "chips": ["9 capítulos", "Improbidade", "Desapropriação", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, atualizado com a Lei 14.133/21 (licitações), a Lei 14.230/21 (improbidade) e a jurisprudência do STF. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Atos administrativos", "sub": "Elementos, atributos, **anulação x revogação**, convalidação, delegação e a teoria dos motivos determinantes."},
+    {"tipo": "mnemonico", "titulo": "Elementos do ato: [[COM FI FOR MOB]]", "itens": [
+      ["COM", "Competência", "quem pode praticar o ato"],
+      ["FI", "Finalidade", "o interesse público que a lei quer atingir"],
+      ["FOR", "Forma", "como o ato se exterioriza"],
+      ["MO", "Motivo", "as razões de fato e de direito"],
+      ["B", "oBjeto", "o efeito jurídico imediato do ato"]
+    ]},
+    {"tipo": "mnemonico", "titulo": "Atributos do ato: [[PATI]]", "itens": [
+      ["P", "Presunção", "de legitimidade e de veracidade"],
+      ["A", "Autoexecutoriedade", "executa sem precisar do Judiciário"],
+      ["T", "Tipicidade", "corresponde a figuras definidas em lei"],
+      ["I", "Imperatividade", "impõe-se ao particular, independentemente da concordância"]
+    ]},
+    {"tipo": "comparar", "titulo": "Anulação x revogação (Súmula 473 do STF)", "lados": [
+      {"nome": "Anulação", "itens": ["Ato **ilegal**", "Feita pela Administração ou pelo **Judiciário**", "Efeitos **ex tunc** (retroagem)", "Prazo de **5 anos** para atos favoráveis ao destinatário, salvo **má-fé** (Lei 9.784/99, art. 54)"]},
+      {"nome": "Revogação", "itens": ["Ato **válido**, mas inconveniente ou inoportuno", "Feita só pela **própria Administração**", "Efeitos **ex nunc** (daqui para frente)", "Só cabe sobre atos **discricionários**; não atinge direito adquirido"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "O Judiciário, em regra, **não analisa o mérito** (conveniência e oportunidade) do ato discricionário: só pode invalidá-lo por **ilegalidade**.",
+      "**Convalidação** é o aproveitamento de ato com **vício sanável**, em regra nos elementos **competência** (salvo exclusiva) e **forma** (salvo essencial), desde que não haja lesão ao interesse público nem prejuízo a terceiros (Lei 9.784/99, art. 55).",
+      "O prazo de 5 anos para anular atos favoráveis **não se aplica se houver má-fé**. Se o processo de anulação for **instaurado dentro dos 5 anos**, a anulação é possível mesmo que concluída depois.",
+      "**Não há discricionariedade no ato disciplinar** quanto ao enquadramento: o controle judicial é amplo e pode rever a penalidade imposta em processo disciplinar.",
+      "A **remoção de servidor com finalidade punitiva** é ilegal: configura **desvio de finalidade**.",
+      "A competência é **irrenunciável**, mas pode ser **delegada ou avocada** nos casos permitidos em lei.",
+      "**Abuso de poder** é gênero: **excesso de poder** (o agente vai além da sua competência) e **desvio de poder ou de finalidade** (pratica o ato com fim diverso do previsto em lei)."
+    ]},
+    {"tipo": "mnemonico", "titulo": "O que não se delega: [[CE · NO · RA]]", "itens": [
+      ["CE", "Competência Exclusiva", "matérias exclusivas do órgão ou autoridade"],
+      ["NO", "atos NOrmativos", "edição de atos de caráter normativo"],
+      ["RA", "Recurso Administrativo", "a decisão de recursos"]
+    ]},
+    {"tipo": "jacaiu", "titulo": "Teoria dos motivos determinantes", "texto": ["A Administração demite um servidor alegando **cortes orçamentários**. Depois se descobre que **não havia déficit** e outro servidor foi colocado no lugar no dia seguinte. O ato é **nulo**: os motivos declarados **vinculam** a Administração, e se forem falsos ou inexistentes, o ato cai, mesmo que fosse discricionário."]},
+    {"tipo": "resumo", "itens": [
+      "Elementos: **COM FI FOR MOB**. Atributos: **PATI**.",
+      "Anulação: ilegal, **ex tunc**, 5 anos (salvo má-fé). Revogação: válido, **ex nunc**.",
+      "Convalida-se vício de **competência** (não exclusiva) e **forma** (não essencial).",
+      "Não se delega: **CE-NO-RA**.",
+      "Motivo declarado **vincula** o ato."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O Secretário Municipal de Saúde exonerou ocupante de cargo em comissão afirmando, no ato, que o fazia por \"abandono reiterado do serviço\". Provou-se depois que o servidor nunca faltou. Sobre o ato, é correto afirmar que:"], "opcoes": [
+      "é válido, pois o cargo em comissão é de livre exoneração e dispensa motivação.",
+      "é nulo, pois, uma vez declarado, o motivo vincula a Administração e se mostrou falso.",
+      "pode ser apenas revogado, com efeitos ex nunc.",
+      "é válido, pois o Judiciário não pode examinar atos discricionários."
+    ], "gabarito": "B", "comentario": "A exoneração **ad nutum** não exige motivação, mas, se a autoridade **declara** um motivo, fica vinculada a ele (**teoria dos motivos determinantes**). Motivo falso torna o ato **nulo**."},
+
+    {"tipo": "secao", "n": 2, "titulo": "Poderes administrativos", "sub": "Hierárquico, disciplinar, normativo e de polícia. Atenção à **delegação do poder de polícia**."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Hierárquico", "texto": "Escalona órgãos e agentes no plano **vertical**: dar ordens, fiscalizar, delegar, avocar e rever atos dos subordinados.", "ref": "organização interna"},
+      {"titulo": "Disciplinar", "texto": "Apurar infrações e aplicar **penalidades** a servidores e a particulares com **vínculo especial** com a Administração (ex.: contratados).", "ref": "vínculo específico"},
+      {"titulo": "Normativo (regulamentar)", "texto": "Editar atos normativos para **fiel execução da lei**: decretos, regulamentos, instruções, resoluções, portarias.", "ref": "art. 84, IV, da CF"},
+      {"titulo": "De polícia", "texto": "Limitar ou condicionar o exercício de **liberdades e da propriedade** em favor do interesse público, nos limites da lei. Pode gerar cobrança de **taxa**.", "ref": "art. 78 do CTN"}
+    ]},
+    {"tipo": "mnemonico", "titulo": "Atributos do poder de polícia: [[DAC]]", "itens": [
+      ["D", "Discricionariedade", "margem de escolha na forma de agir, em regra"],
+      ["A", "Autoexecutoriedade", "age sem ordem judicial prévia"],
+      ["C", "Coercibilidade", "impõe-se, inclusive com uso moderado da força"]
+    ]},
+    {"tipo": "lei", "ref": "STF, Tema 532 da repercussão geral", "texto": "É constitucional a delegação do poder de polícia, por meio de lei, a pessoas jurídicas de direito privado integrantes da Administração Pública indireta de capital social majoritariamente público que prestem exclusivamente serviço público de atuação própria do Estado e em regime não concorrencial.", "traducao": "empresa pública ou sociedade de economia mista que presta serviço público **sem concorrência** pode, por lei, **fiscalizar e aplicar multa** (ex.: empresa de trânsito). O que **não se delega** a elas é a criação das normas (a **legislação** de polícia)."},
+    {"tipo": "resumo", "itens": [
+      "Hierárquico: **vertical**, interno. Disciplinar: pune quem tem **vínculo especial**.",
+      "Poder de polícia: **DAC**; pode gerar **taxa**.",
+      "Delegação a estatal de direito privado: sim, por **lei**, se presta serviço público **sem concorrência** (Tema 532)."
+    ]},
+
+    {"tipo": "secao", "n": 3, "titulo": "Agentes públicos", "sub": "Concurso, formas de **provimento**, estabilidade e as súmulas vinculantes que caem sempre."},
+    {"tipo": "tabela", "titulo": "Formas de provimento (Lei 8.112/90, art. 8º)", "cab": ["Forma", "O que é"], "larguras": [".8fr", "2.4fr"], "linhas": [
+      ["Nomeação", "Provimento **originário**, após aprovação em **concurso** (para cargo efetivo). É inconstitucional prover cargo de outra carreira sem concurso (**SV 43**)"],
+      ["Promoção", "Passagem para cargo de **maior grau** dentro da mesma carreira (ascensão vertical)"],
+      ["Readaptação", "Servidor com **limitação física ou mental**, verificada em inspeção médica, vai para cargo de atribuições **afins**, respeitada a escolaridade e a equivalência de vencimentos. Se a incapacidade for total, é aposentado"],
+      ["Reversão", "**Retorno do aposentado** à atividade, de ofício (cessada a invalidez) ou a pedido"],
+      ["Aproveitamento", "Retorno **obrigatório** do servidor em **disponibilidade** a cargo de atribuições e vencimentos compatíveis"],
+      ["Reintegração", "Retorno do servidor estável ao cargo quando **invalidada a sua demissão**, com ressarcimento das vantagens"],
+      ["Recondução", "Retorno do servidor estável ao cargo anterior por **inabilitação em estágio probatório** em outro cargo ou por **reintegração do anterior ocupante**"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O concurso pode ser de **provas** ou de **provas e títulos**, nunca **só de títulos**. A validade é de **até 2 anos**, prorrogável **uma vez, por igual período** (art. 37, III, da CF).",
+      "O **limite de idade** no concurso só é legítimo quando justificado pela natureza das atribuições do cargo (Súmula 683 do STF).",
+      "O **exame psicotécnico** só pode ser exigido se houver previsão **em lei**, com critérios objetivos e direito a recurso (**SV 44**).",
+      "A **estabilidade** é adquirida após **3 anos** de efetivo exercício em cargo efetivo e aprovação em **avaliação especial de desempenho** (art. 41 da CF). O regime de **emprego público** é incompatível com essa estabilidade.",
+      "O **auxílio-alimentação** é exclusivo dos servidores **ativos**: não se estende aos inativos (**SV 55**).",
+      "É possível aplicar a **demissão** por ato de improbidade em **processo administrativo disciplinar**, independentemente de condenação na ação judicial de improbidade (Súmula 651 do STJ)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Concurso: **2 anos + 2**, uma prorrogação.",
+      "Psicotécnico: só com **lei** (SV 44).",
+      "Estabilidade: **3 anos** + avaliação especial.",
+      "Volta do aposentado: **reversão**. Demissão anulada: **reintegração**. Volta ao cargo anterior: **recondução**."
+    ]},
+
+    {"tipo": "secao", "n": 4, "titulo": "Bens públicos", "sub": "Classificação, regime jurídico (**imprescritíveis, impenhoráveis, inalienáveis**) e formas de uso por particulares."},
+    {"tipo": "tabela", "titulo": "Classificação dos bens públicos (art. 99 do CC)", "cab": ["Espécie", "Exemplos", "Alienação"], "larguras": ["1fr", "1.6fr", "1.4fr"], "linhas": [
+      ["Uso comum do povo", "Rios, mares, ruas, praças", "**Inalienáveis** enquanto afetados"],
+      ["Uso especial", "Prédios de repartições, escolas, hospitais públicos", "**Inalienáveis** enquanto afetados"],
+      ["Dominicais", "Terras devolutas, prédios desocupados sem destinação", "**Podem ser alienados**, observada a lei"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Os bens públicos são **imprescritíveis** (não sofrem usucapião), **impenhoráveis** e **relativamente inalienáveis**: os de uso comum e especial só podem ser alienados depois de **desafetados**.",
+      "A **autorização de uso** de bem público é ato **unilateral, discricionário e precário**, que atende a interesse predominantemente **particular** (ex.: fechar a rua para uma festa).",
+      "A **permissão de uso** também é unilateral, discricionária e precária, mas com interesse público e particular equilibrados. A **concessão de uso** é **contrato**, com prazo e mais estabilidade."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A **ocupação indevida de bem público** configura **mera detenção**, de natureza precária, que não gera direito de retenção nem indenização por acessões e benfeitorias.", "O bem de **uso comum** só pode ser alienado se houver **prévia desafetação** e forem seguidas as regras da lei de licitações."]},
+    {"tipo": "resumo", "itens": [
+      "Bem público: **imprescritível, impenhorável**, alienável só depois de **desafetado**.",
+      "Ocupação irregular: **detenção**, sem indenização por benfeitorias.",
+      "Autorização: interesse **particular**, precária. Concessão de uso: **contrato**."
+    ]},
+
+    {"tipo": "secao", "n": 5, "titulo": "Improbidade administrativa", "sub": "A Lei 8.429/92 com a reforma da **Lei 14.230/21**: só há improbidade com **dolo**, novas penas e prescrição."},
+    {"tipo": "tabela", "titulo": "Espécies e sanções (arts. 9º a 12)", "cab": ["Espécie", "Exige", "Principais sanções"], "larguras": [".9fr", "1.4fr", "2fr"], "linhas": [
+      ["Enriquecimento ilícito (art. 9º)", "Vantagem patrimonial **indevida** em razão do cargo, com **acréscimo patrimonial**", "Perda dos bens acrescidos, perda da função, suspensão dos direitos políticos **até 14 anos**, multa igual ao acréscimo e proibição de contratar **até 14 anos**"],
+      ["Prejuízo ao erário (art. 10)", "Perda patrimonial **efetiva e comprovada**: desvio, apropriação, malbaratamento ou dilapidação", "Perda da função, suspensão dos direitos políticos **até 12 anos**, multa igual ao dano e proibição de contratar **até 12 anos**"],
+      ["Atentado aos princípios (art. 11)", "Conduta dolosa nas hipóteses **taxativas** do art. 11 (honestidade, imparcialidade, legalidade)", "Multa de **até 24 vezes** a remuneração e proibição de contratar **até 4 anos**"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "Para fins de improbidade, é **agente público** o agente político, o servidor e todo aquele que exerce, ainda que **transitoriamente ou sem remuneração**, mandato, cargo, emprego ou função (art. 2º).",
+      "Desde a Lei 14.230/21, só há improbidade com **dolo**: não se pune mais a improbidade **culposa** (negligência, imprudência ou imperícia).",
+      "A ação de improbidade **prescreve em 8 anos**, contados da **ocorrência do fato** (ou, nas infrações permanentes, do dia em que cessou a permanência) (art. 23).",
+      "A ação pode ser proposta pelo **Ministério Público** e pela **pessoa jurídica lesada**: o STF declarou inconstitucional a exclusividade do MP criada pela reforma (ADIs 7042 e 7043).",
+      "A posse e o exercício do cargo dependem da apresentação da **declaração de imposto de renda**, que fica arquivada no setor de pessoal (art. 13)."
+    ]},
+    {"tipo": "comparar", "titulo": "Lei de Improbidade x Lei Anticorrupção", "lados": [
+      {"nome": "Improbidade", "sub": "Lei 8.429/92", "itens": ["Pune o **agente público** (e o particular que induz, concorre ou se beneficia)", "Responsabilidade **subjetiva**, com **dolo**", "Sanções judiciais"]},
+      {"nome": "Anticorrupção", "sub": "Lei 12.846/13", "itens": ["Pune a **pessoa jurídica** por atos contra a Administração, nacional ou estrangeira", "Responsabilidade **objetiva**", "Sanções administrativas e judiciais; permite **acordo de leniência**"]}
+    ]},
+    {"tipo": "pegadinha", "texto": ["No atentado aos **princípios** (art. 11) **não há** perda da função nem suspensão dos direitos políticos: só **multa** (até 24 vezes a remuneração) e **proibição de contratar** (até 4 anos)."]},
+    {"tipo": "resumo", "itens": [
+      "Improbidade só com **dolo**.",
+      "Direitos políticos: **14** (enriquecimento), **12** (prejuízo), **nenhum** (princípios).",
+      "Prescrição: **8 anos** do fato.",
+      "Legitimados: **MP e pessoa jurídica lesada** (STF).",
+      "Anticorrupção: **pessoa jurídica**, responsabilidade **objetiva**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Servidor municipal, por descuido, deixou de cobrar tributo devido por uma empresa, causando prejuízo ao Município. Sobre a responsabilização por improbidade, é correto afirmar que:"], "opcoes": [
+      "responde por ato de improbidade que causa prejuízo ao erário, na modalidade culposa.",
+      "não responde por improbidade, pois a lei atual exige dolo.",
+      "responde por atentado aos princípios, com perda da função.",
+      "responde por enriquecimento ilícito, pois houve vantagem para a empresa."
+    ], "gabarito": "B", "comentario": "Com a Lei 14.230/21, **não existe mais improbidade culposa**: todas as espécies exigem **dolo**. O descuido pode gerar outras responsabilidades (administrativa, civil), mas não improbidade."},
+
+    {"tipo": "secao", "n": 6, "titulo": "Responsabilidade civil do Estado", "sub": "Responsabilidade **objetiva** (art. 37, § 6º, da CF), excludentes e os temas de repercussão geral mais cobrados."},
+    {"tipo": "lei", "ref": "Art. 37, § 6º, da CF", "texto": "As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.", "traducao": "o Estado responde **sem precisar provar culpa** (teoria do **risco administrativo**). Depois, pode cobrar do agente em **regresso**, mas aí só se ele agiu com **dolo ou culpa**."},
+    {"tipo": "comparar", "titulo": "Estatais: quem responde objetivamente?", "lados": [
+      {"nome": "Prestadora de serviço público", "itens": ["Empresa pública, sociedade de economia mista ou **concessionária**", "Responsabilidade **objetiva**", "Vale também para **não usuários** do serviço (STF)"]},
+      {"nome": "Exploradora de atividade econômica", "itens": ["Empresa pública ou sociedade de economia mista que atua no mercado", "Regime **privado**", "Responsabilidade **subjetiva** (regra do Código Civil)"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "A responsabilidade objetiva é **excluída** por **culpa exclusiva da vítima**, **caso fortuito ou força maior** e **fato exclusivo de terceiro**. A culpa **concorrente** da vítima apenas **atenua** a indenização.",
+      "O Estado responde pela **morte de detento** quando descumpre o seu dever específico de proteção (art. 5º, XLIX, da CF; STF, Tema 592).",
+      "O **Estado responde objetivamente** pelos atos dos **tabeliães e registradores** que causem dano a terceiros, com **regresso** contra o responsável em caso de **dolo ou culpa** (STF, Tema 777). A responsabilidade pessoal do notário e do registrador é **subjetiva** (Lei 8.935/94, art. 22).",
+      "Nas **omissões genéricas**, a doutrina e a jurisprudência costumam exigir a demonstração da **falha do serviço** (culpa anônima)."
+    ]},
+    {"tipo": "jacaiu", "titulo": "Crime cometido por preso foragido", "texto": ["O Estado só responde pelo dano causado por foragido quando houver **nexo causal direto** entre a fuga e o dano (STF, Tema 362). Ex.: José, **durante a fuga**, rende Luiza e leva o carro dela para escapar: o dano decorre **diretamente** da fuga, e há responsabilidade. Um crime praticado meses depois da fuga, sem ligação com ela, **não** gera responsabilidade do Estado."]},
+    {"tipo": "resumo", "itens": [
+      "Estado: responsabilidade **objetiva**; agente: **regresso** com dolo ou culpa.",
+      "Excludentes: culpa **exclusiva** da vítima, caso fortuito e força maior, fato de terceiro.",
+      "Estatal exploradora de atividade econômica: responsabilidade **subjetiva**.",
+      "Cartório: o **Estado** responde objetivamente; notário, **subjetivamente** (Tema 777).",
+      "Foragido: só com **nexo direto** com a fuga."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Serviços públicos, concessões e PPPs", "sub": "Concessão comum, parceria público-privada e as formas de **extinção** da concessão."},
+    {"tipo": "tabela", "titulo": "Concessão comum x PPP", "cab": ["Ponto", "Concessão comum (Lei 8.987/95)", "PPP (Lei 11.079/04)"], "larguras": [".8fr", "1.4fr", "1.6fr"], "linhas": [
+      ["Remuneração", "**Tarifa** paga pelo usuário", "**Patrocinada**: tarifa + contraprestação pública. **Administrativa**: contraprestação **integral** do poder público"],
+      ["Riscos", "Por **conta e risco** da concessionária", "**Repartição** de riscos, inclusive caso fortuito, força maior, fato do príncipe e álea econômica extraordinária"],
+      ["Limites", "Sem valor mínimo", "Valor do contrato de pelo menos **R$ 10 milhões**; prazo de **5 a 35 anos**; constituição de **sociedade de propósito específico**"]
+    ]},
+    {"tipo": "tabela", "titulo": "Extinção da concessão", "cab": ["Forma", "Quando"], "larguras": [".8fr", "2.4fr"], "linhas": [
+      ["Advento do termo", "Fim do prazo do contrato"],
+      ["Encampação", "Retomada por **interesse público**, com **lei autorizativa** e **prévia indenização** (art. 37 da Lei 8.987/95)"],
+      ["Caducidade", "**Inexecução total ou parcial** pela concessionária, declarada pelo poder concedente, **precedida de processo administrativo** com ampla defesa (art. 38)"],
+      ["Rescisão", "Iniciativa da **concessionária**, por descumprimento do poder concedente, sempre por **ação judicial** (art. 39)"],
+      ["Anulação", "Ilegalidade na licitação ou no contrato"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O edital pode prever, em favor da concessionária, **receitas alternativas**, complementares, acessórias ou de projetos associados, para favorecer a **modicidade das tarifas** (art. 11 da Lei 8.987/95).",
+      "O contrato de PPP deve ser celebrado com a **sociedade de propósito específico**, incumbida de implantar e gerir o objeto da parceria (art. 9º da Lei 11.079/04).",
+      "**Taxa** é tributo cobrado pelo serviço público usado ou **posto à disposição**. **Tarifa** (preço público) só é cobrada quando o serviço é **efetivamente usado**.",
+      "O **consórcio público** resulta da união de entes federados e pode ter personalidade de **direito público** (associação pública) ou de direito privado (Lei 11.107/05)."
+    ]},
+    {"tipo": "pegadinha", "texto": ["**Encampação** = motivo de **interesse público**, exige **lei e indenização prévia**. **Caducidade** = **culpa da concessionária**, exige **processo administrativo**. Quem confunde, erra."]},
+    {"tipo": "resumo", "itens": [
+      "Comum: **tarifa** e risco da concessionária. PPP: **contraprestação** e risco repartido.",
+      "PPP: mínimo **R$ 10 milhões**, **5 a 35 anos**, **SPE**.",
+      "Encampação: interesse público + lei + indenização. Caducidade: inexecução + processo.",
+      "Concessionária quer sair: só por **ação judicial**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["A concessionária do serviço de transporte coletivo vem descumprindo reiteradamente as metas de frota previstas no contrato. O Município pretende extinguir a concessão por esse motivo. A forma correta é:"], "opcoes": [
+      "encampação, mediante lei autorizativa e indenização prévia.",
+      "caducidade, precedida de processo administrativo com ampla defesa.",
+      "rescisão unilateral imediata, sem processo.",
+      "anulação, com efeitos ex tunc."
+    ], "gabarito": "B", "comentario": "A **inexecução** do contrato pela concessionária leva à **caducidade** (art. 38 da Lei 8.987/95), que deve ser precedida de **processo administrativo** com ampla defesa. A encampação é por interesse público, sem culpa da concessionária."},
+
+    {"tipo": "secao", "n": 8, "titulo": "Intervenção do Estado na propriedade", "sub": "Intervenções **restritivas** (o dono continua dono) e **supressivas** (a desapropriação)."},
+    {"tipo": "comparar", "titulo": "Intervenção restritiva x supressiva", "lados": [
+      {"nome": "Restritiva", "sub": "limita, mas não tira a propriedade", "itens": ["**Servidão administrativa**", "**Requisição** (perigo público iminente, indenização posterior se houver dano)", "**Ocupação temporária**", "**Limitação administrativa** (geral, em regra sem indenização)", "**Tombamento**"]},
+      {"nome": "Supressiva", "sub": "transfere a propriedade ao Estado", "itens": ["**Desapropriação**", "Por necessidade ou utilidade pública, interesse social ou sanção", "Em regra, com **indenização prévia, justa e em dinheiro** (art. 5º, XXIV, da CF)"]}
+    ]},
+    {"tipo": "tabela", "titulo": "Tipos de desapropriação", "cab": ["Tipo", "Quando", "Indenização e competência"], "larguras": ["1fr", "1.6fr", "1.8fr"], "linhas": [
+      ["Comum", "Necessidade ou utilidade pública, ou interesse social", "**Prévia, justa e em dinheiro**; qualquer ente"],
+      ["Urbana sancionatória (art. 182, § 4º)", "Imóvel urbano que não cumpre a **função social**, depois de parcelamento ou edificação compulsórios e **IPTU progressivo no tempo**", "Em **títulos da dívida pública**, resgatáveis em até 10 anos; **Município**"],
+      ["Rural para reforma agrária (art. 184)", "Imóvel rural que **não cumpre a função social**", "Em **títulos da dívida agrária**, resgatáveis em até 20 anos; benfeitorias úteis e necessárias em dinheiro; **União**"],
+      ["Confisco (art. 243)", "Propriedades com **cultura ilegal de psicotrópicos** ou **trabalho escravo**", "**Sem indenização**; bens revertidos a fundo especial"],
+      ["Indireta", "O Estado **se apossa** do bem sem o devido processo", "O proprietário busca a indenização em **ação judicial**"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O **decreto de utilidade pública caduca em 5 anos** se a desapropriação não for efetivada; nova declaração sobre o mesmo bem só depois de **1 ano** (Decreto-Lei 3.365/41, art. 10). No interesse social, o prazo é de **2 anos** (Lei 4.132/62).",
+      "**Tredestinação** é dar ao bem desapropriado destino diverso do declarado. É **lícita** se mantiver finalidade pública (desapropria para escola e faz hospital) e **ilícita** se desviar para fim privado, o que pode gerar **retrocessão**.",
+      "As **coisas tombadas** não podem ser destruídas, demolidas ou mutiladas, nem reparadas, pintadas ou restauradas sem autorização prévia do órgão do patrimônio histórico, sob pena de multa de **50% do dano** (Decreto-Lei 25/37, art. 17).",
+      "O **Município** pode desapropriar por **interesse social** (fora da reforma agrária), com indenização **prévia, justa e em dinheiro**."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Restritivas: servidão, requisição, ocupação, limitação e **tombamento**.",
+      "Urbana sancionatória: **Município**, títulos da dívida pública.",
+      "Reforma agrária: **União**, títulos da dívida agrária.",
+      "Confisco: **sem indenização**.",
+      "Utilidade pública: decreto caduca em **5 anos**."
+    ]},
+
+    {"tipo": "secao", "n": 9, "titulo": "Licitações e processo administrativo", "sub": "A **Lei 14.133/21** (a Lei 8.666/93 foi revogada) e a Lei 9.784/99 do processo administrativo federal."},
+    {"tipo": "tabela", "titulo": "Modalidades de licitação (Lei 14.133/21, art. 28)", "cab": ["Modalidade", "Para quê"], "larguras": [".9fr", "2.3fr"], "linhas": [
+      ["Pregão", "Bens e serviços **comuns**, critério de menor preço ou maior desconto"],
+      ["Concorrência", "Bens e serviços especiais, **obras** e serviços comuns e especiais de engenharia"],
+      ["Concurso", "Trabalho **técnico, científico ou artístico**, com prêmio ou remuneração ao vencedor"],
+      ["Leilão", "**Alienação** de bens imóveis ou móveis inservíveis ou apreendidos, a quem oferecer o maior lance"],
+      ["Diálogo competitivo", "Contratações inovadoras: a Administração **dialoga** com licitantes previamente selecionados para desenvolver soluções, e depois eles apresentam a **proposta final**"]
+    ], "nota": "É **vedada** a criação de outras modalidades e a **combinação** das existentes (art. 28, § 2º). Tomada de preços e convite deixaram de existir."},
+    {"tipo": "comparar", "titulo": "Dispensa x inexigibilidade", "lados": [
+      {"nome": "Dispensa", "sub": "art. 75", "itens": ["A competição é **possível**, mas a lei permite não licitar", "Rol **taxativo**", "Ex.: pequeno valor, emergência ou calamidade"]},
+      {"nome": "Inexigibilidade", "sub": "art. 74", "itens": ["A competição é **inviável**", "Rol **exemplificativo**", "Ex.: fornecedor exclusivo, artista consagrado, serviço técnico especializado de notória especialização"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "O prazo para **recurso administrativo** é de **10 dias**, salvo disposição legal específica (Lei 9.784/99, art. 59).",
+      "É **inconstitucional** exigir depósito ou arrolamento prévio de dinheiro ou bens para admitir recurso administrativo (**SV 21**).",
+      "Vale o **formalismo moderado** no processo administrativo: formas simples, salvo quando a lei exigir forma determinada.",
+      "Não se concede **mandado de segurança** contra ato do qual caiba **recurso administrativo com efeito suspensivo**, independentemente de caução (Lei 12.016/09, art. 5º, I).",
+      "O contratado responde pelos danos causados à Administração ou a terceiros por culpa ou dolo na execução do contrato, e a **fiscalização** do órgão **não exclui nem reduz** essa responsabilidade.",
+      "Nas ações do MP com base na Lei Anticorrupção, podem ser aplicadas as sanções administrativas se comprovada a **omissão das autoridades** competentes (Lei 12.846/13, art. 20).",
+      "A mera **tolerância** da Administração com condutas ilegais não autoriza outro particular a invocar a **isonomia** para praticar a mesma ilegalidade.",
+      "O **TCU** pode fiscalizar **OSCIP** que recebe recursos públicos federais."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Modalidades: **pregão, concorrência, concurso, leilão e diálogo competitivo**.",
+      "Não se cria nem se combina modalidade.",
+      "Dispensa: competição possível, rol **taxativo**. Inexigibilidade: competição **inviável**.",
+      "Recurso administrativo: **10 dias**, sem depósito prévio (SV 21)."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["O Estado Beta pretende contratar o show de um cantor consagrado pela crítica e pelo público para a festa de aniversário da capital, por meio de empresário exclusivo. Sobre a contratação, é correto afirmar que:"], "opcoes": [
+      "é dispensável a licitação, pois o valor é baixo.",
+      "é inexigível a licitação, pela inviabilidade de competição.",
+      "deve ser feita licitação na modalidade concurso.",
+      "deve ser feita licitação na modalidade leilão."
+    ], "gabarito": "B", "comentario": "Contratar **artista consagrado** pela crítica ou pela opinião pública, direto ou por empresário exclusivo, é hipótese de **inexigibilidade** (art. 74, II, da Lei 14.133/21): a competição é **inviável**."}
+  ]
+}
