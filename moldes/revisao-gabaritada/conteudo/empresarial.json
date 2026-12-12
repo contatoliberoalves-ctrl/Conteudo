@@ -1,0 +1,220 @@
+{
+  "id": "empresarial",
+  "nome": "Empresarial",
+  "arquivo": "Revisao-Gabaritada-Empresarial",
+  "capa": {
+    "pre": "Direito",
+    "titulo": ["Empre-", "sarial"],
+    "ts": 140,
+    "sub": "Empresário, nome, estabelecimento, sociedades, recuperação, falência e títulos de crédito: **o que mais cai na 1ª fase**, com tabelas, dicas e questões comentadas.",
+    "chips": ["8 capítulos", "Trespasse", "Títulos de crédito", "Questões comentadas"]
+  },
+  "aviso": "Material revisado e ampliado a partir da Revisão Gabaritada original, atualizado com as Leis 14.112/20 (recuperação e falência), 14.195/21 e 14.451/22. Os artigos citados são do Código Civil (CC), salvo indicação. As questões marcadas como autorais seguem o estilo da FGV, mas não são de provas anteriores.",
+  "blocos": [
+    {"tipo": "secao", "n": 1, "titulo": "Empresa e empresário", "sub": "Quem é empresário, quem **não é** e o que muda com o registro."},
+    {"tipo": "lei", "ref": "Art. 966 do CC", "texto": "Considera-se empresário quem exerce profissionalmente atividade econômica organizada para a produção ou a circulação de bens ou de serviços.", "traducao": "**profissionalismo** (habitualidade), **atividade econômica** (busca de lucro) e **organização** (dos fatores de produção: capital, trabalho, insumos e tecnologia). **Empresa** é a **atividade**; **empresário** é quem a exerce, pessoa física ou jurídica."},
+    {"tipo": "mnemonico", "titulo": "Não é empresário (art. 966, parágrafo único): [[ALCI]]", "itens": [
+      ["A", "Artística", "profissão de natureza artística"],
+      ["L", "Literária", "escritores"],
+      ["C", "Científica", "pesquisadores, médicos"],
+      ["I", "Intelectual", "advogados, arquitetos"],
+      ["!", "Salvo", "se a profissão constituir **elemento de empresa** (ex.: a clínica que vira hospital)"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **inscrição** do empresário na Junta Comercial é **obrigatória** antes do início da atividade (art. 967), mas **não é constitutiva**: é **declaratória**. Quem exerce empresa sem registro é empresário **irregular**, sem as prerrogativas dos regulares (como pedir recuperação judicial).",
+      "O **produtor rural** pode escolher: só é considerado empresário se se **inscrever** na Junta. Para ele, o registro é **constitutivo** (art. 971).",
+      "O **incapaz** pode, por representante ou assistido, **continuar** a empresa antes exercida por ele enquanto capaz, por seus pais ou pelo autor da herança, com **autorização judicial** (art. 974). Não pode **iniciar** empresa.",
+      "O empresário casado pode, **sem outorga conjugal**, qualquer que seja o regime de bens, alienar ou gravar de ônus real os imóveis que integram o patrimônio da empresa (art. 978).",
+      "Quem é **legalmente impedido** de ser empresário e mesmo assim exerce a atividade **responde pelas obrigações** contraídas (art. 973).",
+      "Os **pactos antenupciais** do empresário e os títulos de doação, herança ou legado com cláusula de incomunicabilidade ou inalienabilidade são arquivados também na **Junta Comercial** (art. 979)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Empresário: **profissionalismo + atividade econômica + organização**.",
+      "Profissional intelectual **não** é empresário, salvo **elemento de empresa**.",
+      "Registro: **obrigatório e declaratório**; para o rural, **constitutivo**.",
+      "Incapaz **continua** empresa (com autorização judicial), não **inicia**."
+    ]},
+
+    {"tipo": "secao", "n": 2, "titulo": "Nome empresarial e tipos de empresário", "sub": "Firma x denominação, a proteção do nome e o fim da EIRELI."},
+    {"tipo": "tabela", "titulo": "Firma ou denominação?", "cab": ["Quem", "Nome", "Exemplo"], "larguras": ["1.2fr", "1.2fr", "1.4fr"], "linhas": [
+      ["Empresário individual", "**Só firma**, com o próprio nome, completo ou abreviado (art. 1.156)", "Líbero Filho Calçados"],
+      ["Sociedade limitada", "**Firma ou denominação**, sempre com a palavra **limitada** ou Ltda. (art. 1.158)", "Calçados Pé Ltda."],
+      ["Sociedade anônima", "**Só denominação**, com \"sociedade anônima\" ou \"companhia\"; **Companhia** não pode vir no fim (art. 1.160)", "Cia. Calçados Pé ou Calçados Pé S.A."],
+      ["Sociedade em conta de participação", "**Não tem** firma nem denominação (art. 1.162)", "Sociedade oculta"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "A **firma** é composta com o nome de um ou mais sócios **pessoas físicas**. A **denominação** deve designar o **objeto** da sociedade e pode conter o nome de sócios.",
+      "O nome empresarial **não pode ser alienado** (art. 1.164).",
+      "A inscrição assegura o **uso exclusivo do nome nos limites do Estado** da Junta Comercial; estende-se a todo o país se registrado na forma da lei especial (art. 1.166).",
+      "A **omissão da palavra \"limitada\"** torna **solidária e ilimitada** a responsabilidade dos administradores que assim empregarem o nome da sociedade (art. 1.158, § 3º).",
+      "A **EIRELI** foi extinta: as existentes viraram **sociedades limitadas unipessoais** (Lei 14.195/21). A **SLU** tem um único sócio, patrimônio separado e **não exige capital mínimo**."
+    ]},
+    {"tipo": "jacaiu", "texto": ["A inscrição do empresário ou dos atos constitutivos das pessoas jurídicas **assegura o uso exclusivo do nome nos limites do respectivo Estado** (art. 1.166)."]},
+    {"tipo": "resumo", "itens": [
+      "Individual: **firma**. S.A.: **denominação**. Ltda.: **qualquer uma**.",
+      "Nome **não se vende**.",
+      "Sem \"limitada\" no nome: administrador responde **ilimitadamente**.",
+      "EIRELI **acabou**: virou SLU, sem capital mínimo."
+    ]},
+
+    {"tipo": "secao", "n": 3, "titulo": "Estabelecimento e trespasse", "sub": "O conjunto de bens da empresa, a venda do estabelecimento e **quem paga as dívidas** depois dela."},
+    {"tipo": "dica", "itens": [
+      "O **estabelecimento** é todo **complexo de bens** organizado para o exercício da empresa (art. 1.142). É uma **universalidade de fato** e pode ser objeto de negócios jurídicos.",
+      "**Aviamento** é a aptidão do estabelecimento para gerar lucro (ex.: a floricultura em frente ao cemitério). **Clientela** é o conjunto de pessoas que se relaciona de forma contínua com ele, resultado do aviamento.",
+      "O contrato de **alienação, usufruto ou arrendamento** do estabelecimento só produz efeitos perante terceiros depois de **averbado** na Junta Comercial e **publicado** na imprensa oficial (art. 1.144).",
+      "Se ao alienante **não restarem bens suficientes** para pagar o passivo, a eficácia da venda depende do **pagamento** de todos os credores ou do **consentimento** deles, expresso ou tácito, em **30 dias** da notificação (art. 1.145).",
+      "Sem autorização expressa, o alienante **não pode fazer concorrência** ao adquirente nos **5 anos** seguintes. No arrendamento ou usufruto, a proibição vale durante o **prazo do contrato** (art. 1.147).",
+      "O **trespasse** (venda do estabelecimento) pode ocorrer entre empresários individuais, entre sociedades ou entre uns e outros."
+    ]},
+    {"tipo": "tabela", "titulo": "Dívidas anteriores ao trespasse (art. 1.146)", "cab": ["Débito", "Adquirente", "Alienante"], "linhas": [
+      ["**Regularmente contabilizado**", "**Responde**", "Responde **solidariamente por 1 ano** (vencidos: da publicação; vincendos: do vencimento)"],
+      ["**Não contabilizado**", "**Não responde**", "Responde **sozinho**"]
+    ], "nota": "Exceções: débitos **trabalhistas** e **tributários** seguem regras próprias (CLT e art. 133 do CTN)."},
+    {"tipo": "resumo", "itens": [
+      "Trespasse vale contra terceiros com **averbação + publicação**.",
+      "Sem bens para pagar o passivo: precisa de pagamento ou **anuência dos credores** (30 dias).",
+      "Não concorrência: **5 anos**.",
+      "Dívida contabilizada: adquirente responde; alienante, **solidário por 1 ano**."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Ana vendeu sua padaria a Bruno, com averbação e publicação regulares. Meses depois, um fornecedor cobra uma dívida anterior à venda, que estava regularmente contabilizada. Sobre a responsabilidade, é correto afirmar que:"], "opcoes": [
+      "só Ana responde, pois a dívida é anterior à venda.",
+      "só Bruno responde, pois adquiriu o estabelecimento.",
+      "Bruno responde, e Ana fica solidariamente obrigada pelo prazo de 1 ano.",
+      "nenhum dos dois responde, pois o trespasse extinguiu as dívidas."
+    ], "gabarito": "C", "comentario": "Pelo art. 1.146, o adquirente responde pelos débitos anteriores **regularmente contabilizados**, e o alienante continua **solidariamente obrigado por 1 ano**."},
+
+    {"tipo": "secao", "n": 4, "titulo": "Sociedades", "sub": "Limitada e anônima, as mais cobradas. Responsabilidade dos sócios, administração e órgãos da S.A."},
+    {"tipo": "comparar", "titulo": "Limitada x anônima", "lados": [
+      {"nome": "Limitada", "sub": "arts. 1.052 a 1.087 do CC", "itens": ["Capital dividido em **quotas**", "Cada sócio responde até o valor das suas quotas, mas **todos respondem solidariamente pela integralização** do capital", "Contratual; pode ser **unipessoal** (SLU)", "Nome: firma ou denominação"]},
+      {"nome": "Anônima", "sub": "Lei 6.404/76", "itens": ["Capital dividido em **ações**", "Acionista responde só pelo **preço de emissão** das ações que subscreveu ou adquiriu", "Institucional (estatuto); **sempre empresária**", "Aberta (ações na bolsa) ou fechada"]}
+    ]},
+    {"tipo": "dica", "itens": [
+      "Independentemente do objeto, a **sociedade por ações é sempre empresária**, e a **cooperativa é sempre simples** (art. 982, parágrafo único).",
+      "Cônjuges podem contratar sociedade entre si ou com terceiros, **salvo** se casados na **comunhão universal** ou na **separação obrigatória** (art. 977).",
+      "A designação de **administradores não sócios** na limitada depende de **2/3 dos sócios** enquanto o capital não estiver integralizado, e da **maioria do capital** depois da integralização (art. 1.061, com a Lei 14.451/22).",
+      "Quando a sociedade se resolve em relação a um sócio, a quota dele é liquidada com base na **situação patrimonial** da sociedade na data da resolução, em **balanço especialmente levantado**, salvo previsão contratual diversa (art. 1.031).",
+      "Os herdeiros do cônjuge do sócio, ou o ex-cônjuge, **não podem exigir desde logo** a parte na quota: concorrem à divisão periódica dos lucros até a liquidação da sociedade (art. 1.027).",
+      "Para constituir a S.A. é preciso: subscrição de todo o capital por **pelo menos 2 pessoas**, entrada de **no mínimo 10%** do preço das ações subscritas em dinheiro e **depósito** dessa entrada em banco autorizado pela CVM (art. 80 da Lei 6.404/76). Exceções à pluralidade: **subsidiária integral** e empresa pública."
+    ]},
+    {"tipo": "mnemonico", "titulo": "Órgãos da S.A.: [[AC · DC]]", "itens": [
+      ["A", "Assembleia geral", "órgão máximo, obrigatório"],
+      ["C", "Conselho de administração", "obrigatório nas abertas, nas de capital autorizado e nas de economia mista"],
+      ["D", "Diretoria", "obrigatória, representa a companhia"],
+      ["C", "Conselho fiscal", "existência obrigatória, funcionamento pode ser eventual"]
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Ltda.: sócios **solidários pela integralização**.",
+      "S.A.: **sempre empresária**; cooperativa: **sempre simples**.",
+      "Cônjuges na **comunhão universal** ou **separação obrigatória** não contratam sociedade entre si.",
+      "Órgãos da S.A.: **AC-DC**."
+    ]},
+
+    {"tipo": "secao", "n": 5, "titulo": "Recuperação judicial e falência", "sub": "A Lei 11.101/05 com a reforma da **Lei 14.112/20**: quem pode pedir, quem fica de fora e a ordem de pagamento na falência."},
+    {"tipo": "dica", "itens": [
+      "Pode pedir recuperação judicial o devedor que exerce atividade regular **há mais de 2 anos** (art. 48). Também podem pedir o **cônjuge sobrevivente**, os **herdeiros**, o **inventariante** ou o **sócio remanescente** (art. 48, § 1º).",
+      "Deferido o processamento, as execuções contra o devedor ficam **suspensas por 180 dias** (stay period), prorrogáveis **uma vez** por igual prazo (art. 6º, § 4º). O plano deve ser apresentado em **60 dias** (art. 53).",
+      "O descumprimento de **qualquer obrigação** do plano pode levar à **convolação em falência** (arts. 61, § 1º, e 73).",
+      "Credores **fiduciários** e **arrendadores mercantis** são proprietários do bem e **não se sujeitam** à recuperação (art. 49, § 3º). Mas, durante o stay period, não podem retirar do devedor **bens de capital essenciais** à atividade.",
+      "O plano pode prever **tratamento diferenciado** aos fornecedores que continuarem fornecendo normalmente após o pedido, se os bens ou serviços forem necessários à atividade (art. 67, parágrafo único, com a Lei 14.112/20).",
+      "A **falência do locador não resolve** a locação; na falência do **locatário**, o administrador judicial pode **denunciar** o contrato a qualquer tempo (art. 119, VII).",
+      "As despesas com a remuneração do **administrador judicial** e de seus auxiliares cabem ao **devedor ou à massa falida** (art. 25).",
+      "São **revogáveis** os atos praticados com intenção de prejudicar credores, provado o **conluio fraudulento** entre o devedor e o terceiro e o **efetivo prejuízo** da massa (art. 130, ação revocatória)."
+    ]},
+    {"tipo": "tabela", "titulo": "Ordem de pagamento na falência (arts. 84 e 83)", "cab": ["Ordem", "Crédito"], "larguras": [".5fr", "2.6fr"], "linhas": [
+      ["0", "**Extraconcursais** (art. 84): despesas da massa, remuneração do administrador, créditos posteriores à decretação"],
+      ["1", "**Trabalhistas**, até **150 salários mínimos** por credor, e de acidente de trabalho"],
+      ["2", "Com **garantia real**, até o valor do bem gravado"],
+      ["3", "**Tributários**, exceto multas"],
+      ["4", "**Quirografários** (inclusive o excedente dos trabalhistas e da garantia real)"],
+      ["5", "**Multas** contratuais e penas pecuniárias, inclusive tributárias"],
+      ["6", "**Subordinados** (ex.: créditos dos sócios e administradores sem vínculo empregatício)"],
+      ["7", "Juros vencidos após a decretação da falência"]
+    ], "nota": "A Lei 14.112/20 **extinguiu** os créditos com privilégio especial e geral da ordem do art. 83: eles passaram a quirografários."},
+    {"tipo": "resumo", "itens": [
+      "RJ: atividade regular há **mais de 2 anos**.",
+      "Stay period: **180 dias**, prorrogável **uma vez**.",
+      "Fiduciário e arrendador: **fora** da RJ (mas sem tirar bem essencial no stay).",
+      "Falência: extraconcursais, **trabalhistas (150 SM)**, garantia real, tributários, quirografários."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["A sociedade Beta Ltda., com 18 meses de atividade regular e registro na Junta Comercial, deseja pedir recuperação judicial. O pedido:"], "opcoes": [
+      "pode ser deferido, pois basta o registro na Junta Comercial.",
+      "não preenche requisito legal, pois exige mais de 2 anos de atividade regular.",
+      "pode ser deferido se o Ministério Público concordar.",
+      "deve ser convertido de ofício em falência."
+    ], "gabarito": "B", "comentario": "O art. 48 da Lei 11.101/05 exige que o devedor exerça **regularmente** suas atividades **há mais de 2 anos** no momento do pedido."},
+
+    {"tipo": "secao", "n": 6, "titulo": "Títulos de crédito: teoria geral", "sub": "Conceito, princípios, **endosso** e **aval**."},
+    {"tipo": "lei", "ref": "Art. 887 do CC", "texto": "O título de crédito, documento necessário ao exercício do direito literal e autônomo nele contido, somente produz efeito quando preencha os requisitos da lei.", "traducao": "**documento** (cartularidade), **literal** (vale o que está escrito) e **autônomo** (cada obrigação vive por si)."},
+    {"tipo": "cartoes", "colunas": 2, "itens": [
+      {"titulo": "Cartularidade", "texto": "O direito se materializa no documento: credor é quem tem a cártula. Exceção crescente: títulos **eletrônicos** e a duplicata escritural."},
+      {"titulo": "Literalidade", "texto": "Vale exatamente o que está **escrito** no título, nem mais nem menos."},
+      {"titulo": "Autonomia", "texto": "As obrigações são **independentes**: o vício de uma não contamina as outras."},
+      {"titulo": "Abstração e inoponibilidade", "texto": "O título se desvincula do negócio que o originou (salvo os **causais**, como a duplicata). O devedor **não pode opor ao terceiro de boa-fé** exceções pessoais que tinha contra o credor original."}
+    ]},
+    {"tipo": "tabela", "titulo": "Espécies de endosso", "cab": ["Espécie", "Efeito"], "larguras": ["1fr", "2.2fr"], "linhas": [
+      ["Em preto", "Indica o nome do **endossatário**: só ele pode exercer o direito"],
+      ["Em branco", "Só a assinatura do endossante: o título circula ao **portador**"],
+      ["Endosso-mandato", "Transfere só os **poderes de cobrança**. O endossatário só responde por protesto indevido se **extrapolar os poderes** de mandatário (Súmula 476 do STJ)"],
+      ["Endosso-caução", "Transfere o título em **garantia** de uma obrigação"],
+      ["Endosso póstumo", "Feito **depois do protesto** por falta de pagamento ou do prazo para protesto: tem efeito de **cessão civil de crédito**"],
+      ["Sem garantia", "Transfere o título, mas o endossante **não responde** pelo pagamento"]
+    ]},
+    {"tipo": "dica", "itens": [
+      "O **endosso** transfere o título **e**, em regra, torna o endossante **garantidor** do pagamento. Ex.: Cristiane recebe um cheque de Luciana e endossa para Maurício. Se não houver fundos, Maurício cobra de Luciana **e** de Cristiane.",
+      "A **cláusula \"não à ordem\"** impede o endosso: o título só se transfere por **cessão de crédito**. A cláusula **proibitiva de novo endosso** apenas exime o endossante de responder perante os endossatários posteriores.",
+      "O **aval** garante o pagamento. Na **letra de câmbio**, na **nota promissória** e no **cheque**, a lei especial **admite aval parcial**. O Código Civil **proíbe** o aval parcial nos títulos regidos por ele (art. 897, parágrafo único).",
+      "Se o aval não indicar o avalizado, considera-se dado em favor do **sacador** (na letra de câmbio). Na **duplicata**, em favor daquele abaixo de cuja assinatura foi lançado e, fora disso, do **comprador**.",
+      "O título de crédito **incompleto** ao tempo da emissão deve ser preenchido de acordo com os **ajustes** realizados (art. 891)."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Princípios: **cartularidade, literalidade, autonomia** (e abstração, salvo títulos causais).",
+      "Endosso **transfere e garante**; endosso póstumo = **cessão**.",
+      "\"Não à ordem\": só por **cessão de crédito**.",
+      "Aval parcial: **sim** na letra, na nota e no cheque; **não** no CC."
+    ]},
+
+    {"tipo": "secao", "n": 7, "titulo": "Títulos de crédito em espécie", "sub": "Letra de câmbio, nota promissória, cheque e duplicata: estrutura e **prazos de prescrição**."},
+    {"tipo": "tabela", "titulo": "Os quatro títulos", "cab": ["Título", "Estrutura", "Pontos-chave"], "larguras": [".8fr", "1.4fr", "2fr"], "linhas": [
+      ["Letra de câmbio", "**Ordem de pagamento**: sacador manda o sacado pagar ao tomador", "O sacado só se obriga com o **aceite**, que é facultativo; a **recusa** do aceite antecipa o vencimento"],
+      ["Nota promissória", "**Promessa** de pagamento: emitente promete pagar ao beneficiário", "Requisitos: expressão \"nota promissória\", promessa pura e simples, nome do beneficiário, data e assinatura. **Sem vencimento: à vista**"],
+      ["Cheque", "**Ordem de pagamento à vista** contra banco com fundos do emitente", "**Não há aceite**. Cheque **pós-datado** pode ser apresentado antes, mas a apresentação antecipada gera **dano moral** (Súmula 370 do STJ). Acima de **R$ 100**, deve ser nominal (Lei 9.069/95)"],
+      ["Duplicata", "Título **causal**: só se emite por **compra e venda mercantil** ou **prestação de serviços**", "Emitir duplicata sem venda ou serviço real é crime de **duplicata simulada** (art. 172 do CP)"]
+    ]},
+    {"tipo": "tabela", "titulo": "Prescrição da execução", "cab": ["Título e devedor", "Prazo"], "larguras": ["2.2fr", "1fr"], "linhas": [
+      ["Letra e nota promissória: contra o **devedor principal** (aceitante ou emitente) e avalistas", "**3 anos** do vencimento"],
+      ["Letra e nota promissória: contra **endossantes**, sacador e avalistas", "**1 ano** do protesto"],
+      ["Letra e nota promissória: **regresso** de um endossante contra outro", "**6 meses** do pagamento"],
+      ["Cheque", "**6 meses** após o fim do prazo de apresentação (**30 dias** na mesma praça, **60 dias** em praça diferente)"]
+    ]},
+    {"tipo": "comparar", "titulo": "Cheque cruzado, visado e administrativo", "lados": [
+      {"nome": "Cruzado", "itens": ["Dois traços paralelos no anverso", "Não paga na boca do caixa: só por **depósito em conta**", "**Especial**: com o nome de um banco, só ele recebe"]},
+      {"nome": "Visado e administrativo", "itens": ["**Visado**: o banco reserva os fundos e garante o pagamento", "**Administrativo**: emitido pelo **próprio banco** contra ele mesmo"]}
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Letra: **ordem** com aceite facultativo. Nota: **promessa**.",
+      "Cheque: **à vista**, sem aceite; pré-datado antecipado = **dano moral**.",
+      "Duplicata: **causal** (venda ou serviço).",
+      "Letra e nota: **3 anos / 1 ano / 6 meses**. Cheque: **6 meses** após 30 ou 60 dias."
+    ]},
+    {"tipo": "questao", "fonte": "Questão autoral no estilo FGV", "enunciado": ["Carlos emitiu cheque em Recife para pagamento em agência da mesma cidade. O beneficiário só o apresentou 25 dias depois, e o cheque foi devolvido sem fundos. Até quando o beneficiário pode ajuizar a execução?"], "opcoes": [
+      "Até 6 meses contados da emissão.",
+      "Até 6 meses contados do fim do prazo de apresentação de 30 dias.",
+      "Até 3 anos contados da devolução.",
+      "Até 60 dias da emissão."
+    ], "gabarito": "B", "comentario": "A execução do cheque prescreve em **6 meses** contados do **fim do prazo de apresentação**, que é de **30 dias** na mesma praça (Lei 7.357/85, arts. 33 e 59)."},
+
+    {"tipo": "secao", "n": 8, "titulo": "Contratos empresariais e dicas finais", "sub": "Os contratos e detalhes que aparecem de vez em quando na prova."},
+    {"tipo": "dica", "itens": [
+      "Pelo **contrato de agência**, uma pessoa assume, em caráter não eventual e sem dependência, a obrigação de **promover negócios** à conta de outra, mediante retribuição, em zona determinada. Há **distribuição** quando o agente tem à sua disposição a coisa a ser negociada (art. 710).",
+      "O **transporte multimodal** de cargas é regido por um **único contrato**, usa duas ou mais modalidades de transporte e é executado sob responsabilidade única do **Operador de Transporte Multimodal** (Lei 9.611/98).",
+      "O **balanço patrimonial** deve exprimir, com **fidelidade e clareza**, a situação real da empresa, indicando distintamente o ativo e o passivo (art. 1.188).",
+      "Como o Brasil adota o conceito **material** de empresário, quem exerce atividade empresarial é empresário **mesmo sem registro** (será irregular).",
+      "A doutrina aponta a **abertura dos portos (1808)** como marco inicial do direito comercial brasileiro."
+    ]},
+    {"tipo": "resumo", "itens": [
+      "Agência: **promove** negócios; distribuição: tem a **coisa** à disposição.",
+      "Multimodal: **um contrato**, um operador responsável.",
+      "Empresário sem registro **continua empresário** (irregular)."
+    ]}
+  ]
+}
