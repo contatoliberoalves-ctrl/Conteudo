@@ -39,3 +39,13 @@ Os vídeos de 30 a 40 s com locutor e estatística tiveram mediana de 17 views. 
 2. Vídeos: acrescente o vídeo em `VIDEOS` no `videos.mjs` (5 cenas, 35 a 45 s; números por extenso no campo `fala`). Confira antes com `PREVIEW=3,10,20 node videos.mjs <id>` (não gasta narração) e só então gere. `pip install numpy scipy` se faltar. Entregue o `.mp4` e o `-sem-voz.mp4` com SendUserFile, pois `saida/` fica fora do git.
 3. Legenda e hashtags de cada peça em `legendas.md`.
 4. Atualize a galeria (seção "Galeria" do `CLAUDE.md`).
+
+## Central dos Perfis
+
+O Líbero acompanha tudo na **Central dos Perfis** (https://claude.ai/artifact/DWDeXxPy2z3vNCFcw7oX9h), uma página com todos os perfis; cada peça tem Baixar MP4, Baixar capa e Copiar legenda. Toda peça nova do ENAC em dados entra lá, com capa e legenda:
+
+1. Legenda no `legendas.md` (título `## … (\`id\`)`) e capa (as dos vídeos de `videos-broll.mjs` saem do `capas-broll.mjs`).
+2. Leia a Central (Artifact `read`) e rode `python3 central.py <html salvo> <pasta>`; acrescente o vídeo novo nas listas do script.
+3. Publique `<pasta>/index.html` na mesma `url`, com `root` = `<pasta>` e os arquivos de `lotes.json`, um lote por publicação, sem `capabilities`.
+- A página inteira tem limite de 256 MB e outros perfis ocupam a maior parte: vídeo acima de 3,5 MB vai comprimido (`ffmpeg -crf 25 -preset slow`, áudio copiado).
+- Outras sessões também publicam nela: se a publicação for recusada por versão mais nova, rode o `central.py` de novo em cima do HTML que a recusa salvou.
