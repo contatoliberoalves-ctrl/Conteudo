@@ -24,3 +24,24 @@ Prova da 2ª fase no modelo da FGV, em dois PDFs: `parte: "prova"` (capa com @li
 
 ## Dicas de revisão (`tipo: "dicas"`)
 Caderno de dicas por disciplina (primeiro: `enam-dicas-dh-humanistica`, ENAM 2026.1, Direitos Humanos e Formação Humanística). Visual em `dicas.mjs`: capa azul (`capa.rotulo`, `capa.titulo`, `capa.sub`, `capa.autor`; os números são contados sozinhos), mapa das dicas com página e link, faixa azul abrindo cada disciplina (sempre em página nova), um cartão por dica e CTA (`cta.titulo`, `cta.texto`). Campos: `cabecalho` (topo das páginas), `fonte`, `disciplinas: [{id, nome, descricao, dicas: [{n, tema, dica, explicacao, fonte, enam}]}]`. O texto das dicas vem do caderno do autor; `tema` é o rótulo curto do mapa.
+
+## Resumo didático (`tipo: "resumo"`)
+Resumo de uma matéria na identidade do Carrossel Libero com os elementos didáticos do Concurso PDF (primeiros: `resumo-tributario-oab` e `resumo-administrativo-oab`, 1ª fase da OAB). Visual em `resumo.mjs`: capa azul (`capa.rotulo`, `capa.titulo` com `[[caixa]]`, `capa.ts`, `capa.sub`, `capa.autor`, `capa.selos` opcional; os números de temas, tabelas, pegadinhas e questões são contados sozinhos, ou `capa.numeros: [[n, rótulo]]`), mapa do resumo (`mapaTitulo`, `mapaTexto`, `comoLer`; cada tema e cada subtítulo com página e link), faixa azul abrindo cada tema **sempre em página nova** e CTA (`cta.titulo`, `cta.texto`, `cta.passos[]`, `cta.botao`). Topo das páginas: `cabecalho` + nome do tema.
+
+Campos: `temas: [{id, nome, ts (px do nome na faixa), descricao, rotulo (incidência qualitativa: "cai muito", "clássico da FGV"; nunca número inventado), base (chip com a legislação), blocos: [...]}]`. Cada bloco tem `t`:
+- `sub` {titulo, texto?}: subtítulo numerado (1.1, 1.2…), entra no mapa e nunca fica sozinho no pé da página.
+- `texto` {titulo?, texto (string ou lista de parágrafos)}.
+- `tabela` {titulo?, colunas[], linhas[[…]], larguras[] (proporções), px?, nota?}: a 1ª coluna sai em azul; se não couber, é dividida entre linhas e continua na página seguinte com o cabeçalho repetido.
+- `cai` {rotulo? (padrão "Cai muito"), titulo, texto?, itens?[]}: quadro vermelho de incidência.
+- `macete` {sigla, titulo?, itens[[letra, significado]], colunas?, ts?, min?, texto?}: quadro escuro com a sigla gigante.
+- `pegadinha` {titulo?, errado, certo, texto?}: "a alternativa diz" (riscado) x "o certo é".
+- `etapas` {titulo?, etapas[{nome, texto}], horizontal?}: fluxo numerado (vertical ou em linha).
+- `artigo` {fonte, literal (string ou lista), traducao}: lei seca **literal** (copie da fonte oficial) + tradução.
+- `versus` {titulo?, a {titulo, itens[]}, b {titulo, itens[]}}: comparativo em duas colunas com o X vermelho.
+- `analogia` {rotulo? (padrão "Na vida real"; lista = linhas), texto}.
+- `lista` {titulo?, itens[], colunas (1 ou 2)}: checklist.
+- `novidade` {titulo, fonte?, texto?, itens?[]}: mudança legislativa recente.
+- `questao` {tema, enunciado, alternativas[4], gabarito (A–D), comentario}: questão autoral estilo FGV com gabarito comentado (numerada sozinha).
+- `duas` {blocos[2], larguras?}: dois blocos lado a lado.
+
+Texto: `**negrito**` e `[[caixa]]`. A paginação é no navegador (como nos outros tipos) e o render avisa se um bloco for maior que a página. Os dois resumos da OAB têm 22 páginas; para mexer no conteúdo sem estourar páginas, confira os vãos no pé das páginas antes de acrescentar blocos.

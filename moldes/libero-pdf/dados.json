@@ -1897,5 +1897,2784 @@
     ]
    }
   ]
+ },
+ {
+  "id": "resumo-tributario-oab",
+  "tipo": "resumo",
+  "titulo": "Resumo didático: Direito Tributário para a 1ª fase da OAB",
+  "capa": {
+   "rotulo": "Resumo · 1ª fase OAB",
+   "titulo": [
+    "Tributário",
+    "sem [[drama]]"
+   ],
+   "ts": 128,
+   "sub": "O que a FGV mais cobra em Direito Tributário, explicado do jeito que você entende e lembra na hora da prova.",
+   "autor": "Prof. Líbero Filho"
+  },
+  "cabecalho": "Resumo · Tributário · OAB 1ª fase",
+  "mapaTitulo": [
+   "Tributário em",
+   "[[9]] paradas"
+  ],
+  "mapaTexto": "A ordem segue a lógica da matéria: **quem pode cobrar**, **o que pode ser cobrado**, **os limites**, **como nasce e morre o crédito** e **como brigar com o Fisco**. Clique no tema para ir direto à página.",
+  "comoLer": "Lei seca vem com a tradução ao lado. As questões são autorais, no estilo FGV, com gabarito comentado. Texto conferido com a CF, o CTN e as alterações da EC 132/2023 e da LC 236/2026.",
+  "temas": [
+   {
+    "id": "conceito",
+    "nome": "Tributo, competência e espécies",
+    "descricao": "Antes de decorar imposto, entenda o jogo: **o que é tributo**, **quem tem a caneta** para criá-lo e as **cinco espécies** que a FGV adora embaralhar.",
+    "rotulo": "cai muito",
+    "base": "CTN, art. 3º · CF, arts. 145 a 154",
+    "blocos": [
+     {
+      "t": "artigo",
+      "fonte": "CTN, art. 3º",
+      "literal": "Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada.",
+      "traducao": [
+       "É **dinheiro**, é **obrigatório**, **não é multa**, nasce de **lei** e o fiscal **não escolhe** se cobra: ele tem que cobrar.",
+       "Multa de trânsito? **Não é tributo** (é sanção). Mas renda de atividade ilícita pode ser tributada: é o pecunia non olet."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Competência x capacidade"
+     },
+     {
+      "t": "versus",
+      "a": {
+       "titulo": "Competência tributária",
+       "itens": [
+        "Poder de **criar** o tributo por lei.",
+        "Está na **Constituição**.",
+        "**Indelegável**, irrenunciável e incaducável (não se perde por não usar).",
+        "**Facultativa**: o ente pode não instituir (ex.: o IGF nunca foi criado)."
+       ]
+      },
+      "b": {
+       "titulo": "Capacidade tributária ativa",
+       "itens": [
+        "Poder de **cobrar e fiscalizar**.",
+        "Pode ser **delegada** a outra pessoa jurídica de direito público (CTN, art. 7º).",
+        "Ex.: conselhos profissionais cobrando anuidade.",
+        "Quem cria é um, quem cobra pode ser outro."
+       ]
+      }
+     },
+     {
+      "t": "tabela",
+      "titulo": "As espécies de competência",
+      "colunas": [
+       "Espécie",
+       "O que é",
+       "Exemplo"
+      ],
+      "larguras": [
+       1,
+       2.2,
+       1.6
+      ],
+      "linhas": [
+       [
+        "Privativa",
+        "Cada ente tem os **seus** impostos, listados na CF.",
+        "União: IR · Estado: IPVA · Município: IPTU"
+       ],
+       [
+        "Comum",
+        "Todos os entes podem instituir, cada um no seu serviço ou obra.",
+        "Taxas e contribuição de melhoria"
+       ],
+       [
+        "Residual",
+        "A **União** cria imposto novo por **lei complementar**, não cumulativo e com fato gerador e base diferentes dos já previstos (art. 154, I).",
+        "Imposto que ainda não existe"
+       ],
+       [
+        "Extraordinária",
+        "A **União** cria imposto em caso de **guerra externa** ou sua iminência (art. 154, II), por lei ordinária, sem anterioridade.",
+        "IEG"
+       ]
+      ]
+     },
+     {
+      "t": "cai",
+      "titulo": "Lei complementar: a lista que derruba candidato",
+      "texto": "Em regra, tributo nasce por **lei ordinária** (ou medida provisória, nos impostos). Exige **lei complementar**:",
+      "itens": [
+       "**Empréstimo compulsório** (art. 148).",
+       "**Imposto residual** (art. 154, I) e **contribuição social residual** (art. 195, § 4º).",
+       "**Imposto sobre grandes fortunas** (art. 153, VII).",
+       "**Normas gerais**, como prescrição e decadência (art. 146, III, b; SV 8)."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "As 5 espécies tributárias",
+      "texto": "O STF adota a teoria **pentapartida**: impostos, taxas, contribuição de melhoria, empréstimo compulsório e contribuições especiais."
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Espécie",
+       "Fato gerador",
+       "Quem cria",
+       "Pegada da prova"
+      ],
+      "larguras": [
+       1.15,
+       1.9,
+       1.1,
+       2
+      ],
+      "linhas": [
+       [
+        "Imposto",
+        "Situação **do contribuinte**, sem contraprestação estatal (não vinculado).",
+        "Cada ente, os seus",
+        "Receita **não pode ser vinculada** a órgão, fundo ou despesa (art. 167, IV), salvo exceções da CF."
+       ],
+       [
+        "Taxa",
+        "**Poder de polícia** ou **serviço público específico e divisível**, prestado ou posto à disposição.",
+        "Todos, no que for seu",
+        "**Não pode ter base de cálculo própria de imposto** (art. 145, § 2º)."
+       ],
+       [
+        "Contribuição de melhoria",
+        "**Obra pública** que gera **valorização imobiliária**.",
+        "Todos",
+        "Limite total: custo da obra. Limite individual: a valorização do imóvel (CTN, art. 81)."
+       ],
+       [
+        "Empréstimo compulsório",
+        "Calamidade, guerra externa ou investimento público urgente e de relevante interesse nacional.",
+        "Só a **União**, por **LC**",
+        "Dinheiro vinculado à despesa que o justificou e **é devolvido**."
+       ],
+       [
+        "Contribuições especiais",
+        "Finalidade: seguridade social, intervenção no domínio econômico (CIDE), interesse de categorias, iluminação pública.",
+        "Em regra União; COSIP: Municípios e DF",
+        "O que importa é o **destino** do dinheiro."
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Taxa: onde a FGV mais pega"
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "Súmulas de taxa",
+        "itens": [
+         "**SV 19**: taxa de coleta de lixo domiciliar é constitucional.",
+         "**SV 41**: iluminação pública **não** pode ser remunerada por taxa (por isso existe a COSIP).",
+         "**SV 29**: a taxa pode usar **um ou mais elementos** da base de imposto, desde que não haja identidade integral."
+        ]
+       },
+       {
+        "t": "analogia",
+        "rotulo": [
+         "Taxa ou",
+         "preço?"
+        ],
+        "texto": "Taxa é **tributo**: compulsória, nasce de lei. Tarifa (preço público) é **contratual**: você paga porque escolheu usar, como a conta de luz paga à concessionária."
+       }
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "A taxa só pode ser cobrada se o contribuinte efetivamente usar o serviço público.",
+      "certo": "Basta o serviço de utilização compulsória estar **posto à disposição** (uso potencial). No poder de polícia, o exercício precisa ser **efetivo**."
+     },
+     {
+      "t": "sub",
+      "titulo": "Empréstimo compulsório e contribuições"
+     },
+     {
+      "t": "versus",
+      "a": {
+       "titulo": "Empréstimo compulsório",
+       "itens": [
+        "**Calamidade pública ou guerra externa**: sem anterioridade nenhuma.",
+        "**Investimento urgente e relevante**: respeita as anterioridades.",
+        "Só a União, só por **lei complementar**.",
+        "Medida provisória **não** pode (art. 62, § 1º, III)."
+       ]
+      },
+      "b": {
+       "titulo": "Contribuições",
+       "itens": [
+        "**Sociais**: só a noventena (art. 195, § 6º).",
+        "**CIDE-combustíveis**: alíquota pode ser reduzida e restabelecida por ato do Executivo.",
+        "**COSIP** (art. 149-A): custeio, expansão e melhoria da iluminação e monitoramento de logradouros (EC 132).",
+        "Corporativas: conselhos profissionais."
+       ]
+      }
+     },
+     {
+      "t": "questao",
+      "tema": "Espécies tributárias",
+      "enunciado": "O Município Alfa instituiu, por lei, uma \"taxa de iluminação pública\" cobrada de todos os proprietários de imóveis urbanos, calculada sobre o valor venal do imóvel. Sobre a cobrança, assinale a afirmativa correta.",
+      "alternativas": [
+       "É válida, porque o serviço de iluminação é posto à disposição de todos os munícipes.",
+       "É inválida, porque a iluminação pública é serviço indivisível e não pode ser remunerada por taxa; além disso, a base de cálculo é própria de imposto.",
+       "É válida, desde que aprovada por lei complementar municipal.",
+       "É inválida apenas quanto à base de cálculo, podendo o Município manter a taxa com valor fixo."
+      ],
+      "gabarito": "B",
+      "comentario": "SV 41: iluminação pública não é serviço **específico e divisível**, então não cabe taxa. E usar o **valor venal** (base do IPTU) viola o art. 145, § 2º. O caminho correto é a **COSIP** (art. 149-A)."
+     }
+    ],
+    "ts": 40
+   },
+   {
+    "id": "principios",
+    "nome": "Limitações: princípios",
+    "descricao": "O art. 150 da CF é o **escudo do contribuinte**. Legalidade, anterioridade, irretroatividade, isonomia e não confisco.",
+    "rotulo": "cai em toda prova",
+    "base": "CF, arts. 150 a 152",
+    "blocos": [
+     {
+      "t": "sub",
+      "titulo": "Legalidade (art. 150, I)",
+      "texto": "Só **lei** cria ou aumenta tributo. Mas há impostos cuja **alíquota** o Executivo pode alterar por decreto, nos limites da lei: **II, IE, IPI e IOF** (art. 153, § 1º). E a **atualização monetária** da base de cálculo não é aumento (CTN, art. 97, § 2º)."
+     },
+     {
+      "t": "macete",
+      "sigla": "II · IE · IPI · IOF",
+      "ts": 44,
+      "titulo": "Alíquota alterada por decreto",
+      "colunas": 4,
+      "min": 34,
+      "itens": [
+       [
+        "II",
+        "Importação"
+       ],
+       [
+        "IE",
+        "Exportação"
+       ],
+       [
+        "IPI",
+        "Produtos industrializados"
+       ],
+       [
+        "IOF",
+        "Operações financeiras"
+       ]
+      ],
+      "texto": "São os impostos **regulatórios**: o governo precisa mexer rápido para controlar a economia. Guarde a família, ela volta na anterioridade."
+     },
+     {
+      "t": "sub",
+      "titulo": "Anterioridade anual e nonagesimal"
+     },
+     {
+      "t": "texto",
+      "texto": [
+       "Tributo criado ou aumentado não pode ser cobrado **no mesmo exercício** da lei (art. 150, III, b) **nem antes de 90 dias** da publicação (art. 150, III, c). As duas regras valem **juntas**: vale a data que chegar por último.",
+       "Lei publicada em **10 de dezembro**? A anual já liberaria em 1º de janeiro, mas a noventena só termina em **março**. Lei de **junho**? Os 90 dias acabam em setembro, mas a anual segura até **1º de janeiro**."
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "A tabela das exceções",
+      "colunas": [
+       "Tributo",
+       "Anual",
+       "Noventena"
+      ],
+      "larguras": [
+       2.6,
+       1,
+       1
+      ],
+      "linhas": [
+       [
+        "II, IE, IOF, empréstimo compulsório (guerra/calamidade), IEG",
+        "**Não** respeita",
+        "**Não** respeita"
+       ],
+       [
+        "IR",
+        "Respeita",
+        "**Não** respeita"
+       ],
+       [
+        "Fixação da base de cálculo do IPVA e do IPTU",
+        "Respeita",
+        "**Não** respeita"
+       ],
+       [
+        "IPI",
+        "**Não** respeita",
+        "Respeita"
+       ],
+       [
+        "Contribuições da seguridade social",
+        "**Não** respeita",
+        "Respeita (art. 195, § 6º)"
+       ],
+       [
+        "Restabelecimento de alíquota da CIDE-combustíveis e do ICMS monofásico sobre combustíveis",
+        "**Não** respeita",
+        "Respeita"
+       ]
+      ],
+      "nota": "Base: art. 150, § 1º; art. 177, § 4º, I, b; art. 155, § 4º, IV, c. Redução de tributo pode valer na hora: a anterioridade protege contra **aumento**."
+     },
+     {
+      "t": "pegadinha",
+      "errado": "A lei que altera o prazo de recolhimento do tributo deve respeitar a anterioridade.",
+      "certo": "Norma que só muda o **prazo de pagamento** não se sujeita à anterioridade (**SV 50**).",
+      "texto": "Não houve criação nem aumento do tributo, só mudança no calendário."
+     },
+     {
+      "t": "sub",
+      "titulo": "Irretroatividade, isonomia e não confisco"
+     },
+     {
+      "t": "lista",
+      "colunas": 1,
+      "itens": [
+       "**Irretroatividade** (art. 150, III, a): a lei não alcança fatos geradores anteriores à sua vigência. A lei tributária só retroage se for **interpretativa** ou, quanto a **infrações**, se for mais benéfica e o ato não estiver definitivamente julgado (CTN, art. 106).",
+       "**Isonomia** (art. 150, II): proibido tratar diferente quem está em situação equivalente, seja qual for a ocupação ou a denominação dos rendimentos.",
+       "**Não confisco** (art. 150, IV): o tributo não pode inviabilizar a propriedade ou a atividade. O STF aplica a vedação **também às multas**.",
+       "**Uniformidade geográfica** (art. 151, I): tributo federal igual em todo o país, admitidos incentivos para o desenvolvimento regional."
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Anterioridade",
+      "enunciado": "Lei federal publicada em 20 de novembro de 2025 majorou as alíquotas do Imposto de Renda e do IPI. A partir de quando as novas alíquotas podem ser exigidas?",
+      "alternativas": [
+       "Ambas a partir de 1º de janeiro de 2026.",
+       "IR a partir de 1º de janeiro de 2026; IPI só depois de decorridos 90 dias da publicação.",
+       "IR só depois de decorridos 90 dias da publicação; IPI a partir de 1º de janeiro de 2026.",
+       "Ambas imediatamente, por serem impostos extrafiscais."
+      ],
+      "gabarito": "B",
+      "comentario": "O **IR** respeita a anual, mas não a noventena: vale em **1º/1/2026**. O **IPI** respeita a noventena, mas não a anual: só vale depois de decorridos **90 dias** da publicação (fevereiro de 2026). Inverter os dois é exatamente a armadilha."
+     }
+    ]
+   },
+   {
+    "id": "imunidades",
+    "nome": "Imunidades",
+    "descricao": "Imunidade é **não incidência qualificada pela Constituição**. Isenção é dispensa dada por **lei**. Confundir as duas custa ponto.",
+    "rotulo": "clássico da FGV",
+    "base": "CF, art. 150, VI e §§ 2º a 4º",
+    "blocos": [
+     {
+      "t": "artigo",
+      "fonte": "CF, art. 150, VI",
+      "literal": [
+       "[...] é vedado à União, aos Estados, ao Distrito Federal e aos Municípios: VI - instituir impostos sobre:",
+       "a) patrimônio, renda ou serviços, uns dos outros;",
+       "b) entidades religiosas e templos de qualquer culto, inclusive suas organizações assistenciais e beneficentes;",
+       "c) patrimônio, renda ou serviços dos partidos políticos, inclusive suas fundações, das entidades sindicais dos trabalhadores, das instituições de educação e de assistência social, sem fins lucrativos, atendidos os requisitos da lei;",
+       "d) livros, jornais, periódicos e o papel destinado a sua impressão."
+      ],
+      "traducao": [
+       "Repare na palavra: **impostos**. Imunidade do art. 150, VI **não alcança taxas nem contribuições**.",
+       "A alínea **b** ganhou, com a **EC 132/2023**, as organizações assistenciais e beneficentes das entidades religiosas.",
+       "Sindicato **de trabalhadores** é imune. Sindicato **patronal**, não."
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "Cada imunidade e o que a FGV cobra",
+      "colunas": [
+       "Imunidade",
+       "Alcança",
+       "Ponto de prova"
+      ],
+      "larguras": [
+       1.2,
+       1.7,
+       2.6
+      ],
+      "linhas": [
+       [
+        "Recíproca (a)",
+        "Entes, **autarquias e fundações** públicas e a **empresa pública prestadora de serviço postal** (§ 2º)",
+        "Não vale para atividade econômica com preço ou tarifa (§ 3º). O STF estende a estatais prestadoras de serviço público em regime não concorrencial (Correios, Infraero)."
+       ],
+       [
+        "Templos (b)",
+        "Patrimônio, renda e serviços ligados às finalidades essenciais",
+        "Vale para o **cemitério** que é extensão da entidade religiosa e para imóveis cuja renda é revertida às finalidades."
+       ],
+       [
+        "Partidos, sindicatos de trabalhadores, educação e assistência sem fins lucrativos (c)",
+        "Patrimônio, renda e serviços",
+        "Requisitos em **lei complementar** (CTN, art. 14). **SV 52**: o imóvel alugado a terceiros continua imune ao IPTU se o aluguel for aplicado nas finalidades da entidade."
+       ],
+       [
+        "Livros, jornais, periódicos e papel (d)",
+        "O **objeto**, não a editora",
+        "**SV 57**: alcança **e-book** e leitores eletrônicos. A editora paga IR normalmente (imunidade **objetiva**)."
+       ],
+       [
+        "Fonogramas (e)",
+        "Música brasileira e seus suportes e arquivos digitais",
+        "Exceto na etapa de **replicação industrial** de mídias ópticas."
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "pegadinha",
+        "errado": "A igreja é imune ao IPTU e, por isso, também não paga a taxa de coleta de lixo.",
+        "certo": "Imunidade do art. 150, VI só afasta **impostos**. A taxa de lixo é devida."
+       },
+       {
+        "t": "cai",
+        "titulo": "Imune ≠ isento",
+        "itens": [
+         "**Imunidade**: está na **CF**, o tributo nem nasce.",
+         "**Isenção**: está na **lei**, o fato gerador ocorre e o crédito é excluído (CTN, art. 175).",
+         "Imunidade é cláusula pétrea quando protege direito fundamental (ex.: templos)."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Imunidades",
+      "enunciado": "A Associação Beneficente Vida, instituição de assistência social sem fins lucrativos que cumpre os requisitos do CTN, é dona de um imóvel alugado a uma loja. Todo o aluguel é aplicado nas atividades da entidade. O Município cobra IPTU e taxa de coleta de lixo do imóvel. Assinale a afirmativa correta.",
+      "alternativas": [
+       "O IPTU e a taxa são indevidos, porque a entidade é imune a todos os tributos.",
+       "O IPTU é devido, porque o imóvel alugado não está ligado às finalidades da entidade.",
+       "O IPTU é indevido, por força da imunidade, mas a taxa de coleta de lixo é devida.",
+       "O IPTU e a taxa são devidos, porque a imunidade só alcança a renda, e não o patrimônio."
+      ],
+      "gabarito": "C",
+      "comentario": "**SV 52**: o imóvel continua imune ao IPTU mesmo alugado, desde que o aluguel seja aplicado nas finalidades da entidade. Mas a imunidade do art. 150, VI só afasta **impostos**: a **taxa** de coleta de lixo (SV 19) é devida."
+     }
+    ]
+   },
+   {
+    "id": "obrigacao",
+    "nome": "Obrigação e responsabilidade",
+    "descricao": "Quem deve, por que deve e quando a conta vai para **outra pessoa**. A responsabilidade dos sócios (art. 135) é presença garantida.",
+    "rotulo": "cai muito",
+    "base": "CTN, arts. 113 a 138",
+    "blocos": [
+     {
+      "t": "versus",
+      "titulo": "Obrigação principal x acessória",
+      "a": {
+       "titulo": "Principal",
+       "itens": [
+        "**Pagar** tributo ou penalidade.",
+        "Nasce com o **fato gerador**.",
+        "Extingue-se com o crédito."
+       ]
+      },
+      "b": {
+       "titulo": "Acessória",
+       "itens": [
+        "**Fazer ou não fazer** no interesse da fiscalização (emitir nota, entregar declaração).",
+        "Descumprida, vira **principal** quanto à multa (art. 113, § 3º).",
+        "Existe **mesmo para quem é imune ou isento**."
+       ]
+      }
+     },
+     {
+      "t": "texto",
+      "titulo": "Sujeito passivo",
+      "texto": [
+       "**Contribuinte** tem relação pessoal e direta com o fato gerador. **Responsável** é o terceiro que a lei obriga a pagar sem ser contribuinte (art. 121).",
+       "A capacidade tributária **independe** da capacidade civil: o menor de idade que é dono de imóvel paga IPTU (art. 126). E contrato particular **não muda** o sujeito passivo perante o Fisco (art. 123): a cláusula do aluguel que passa o IPTU ao inquilino só vale entre as partes."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Responsabilidade dos sucessores"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Situação",
+       "Quem responde",
+       "Detalhe que cai"
+      ],
+      "larguras": [
+       1.3,
+       1.6,
+       2.4
+      ],
+      "linhas": [
+       [
+        "Compra de imóvel (art. 130)",
+        "O **adquirente**, pelos impostos, taxas e contribuições do imóvel",
+        "Salvo se o título trouxer **prova de quitação**. Na **arrematação em hasta pública**, a dívida sub-roga-se no **preço**: o arrematante recebe o imóvel limpo."
+       ],
+       [
+        "Morte (art. 131, II e III)",
+        "Espólio (até a partilha) e depois **sucessores e meeiro**",
+        "Limitado ao **montante do quinhão, legado ou meação**."
+       ],
+       [
+        "Fusão, transformação, incorporação (art. 132)",
+        "A pessoa jurídica resultante",
+        "A jurisprudência inclui a **cisão**."
+       ],
+       [
+        "Compra de fundo de comércio (art. 133)",
+        "O adquirente que continua a exploração",
+        "**Integral** se o alienante parar; **subsidiária** se ele continuar ou voltar em 6 meses. Não se aplica à alienação judicial na **falência** nem à de filial ou unidade produtiva isolada na **recuperação judicial** (§ 1º)."
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Terceiros e o famoso art. 135"
+     },
+     {
+      "t": "artigo",
+      "fonte": "CTN, art. 135",
+      "literal": [
+       "São pessoalmente responsáveis pelos créditos correspondentes a obrigações tributárias resultantes de atos praticados com excesso de poderes ou infração de lei, contrato social ou estatutos:",
+       "I - as pessoas referidas no artigo anterior;",
+       "II - os mandatários, prepostos e empregados;",
+       "III - os diretores, gerentes ou representantes de pessoas jurídicas de direito privado."
+      ],
+      "traducao": [
+       "O sócio-administrador só responde com o **próprio bolso** se agiu com **excesso de poderes ou infração de lei, contrato ou estatuto**.",
+       "Ser sócio, sozinho, não basta: é preciso **ter gerência** e **ter praticado** o ato."
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "pegadinha",
+        "errado": "O simples não pagamento do tributo pela sociedade gera a responsabilidade solidária do sócio-gerente.",
+        "certo": "**Súmula 430 do STJ**: o inadimplemento, por si só, **não** gera responsabilidade do sócio-gerente."
+       },
+       {
+        "t": "cai",
+        "titulo": "Dissolução irregular",
+        "itens": [
+         "**Súmula 435 do STJ**: presume-se dissolvida irregularmente a empresa que deixa de funcionar no seu domicílio fiscal sem comunicar os órgãos competentes.",
+         "Aí legitima o **redirecionamento** da execução fiscal ao sócio-gerente."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Infrações e denúncia espontânea"
+     },
+     {
+      "t": "texto",
+      "texto": "A responsabilidade por infrações independe da intenção do agente (art. 136), salvo disposição de lei em contrário. Mas quem **confessa antes** de qualquer procedimento de fiscalização e **paga o tributo com juros** fica livre da multa: é a **denúncia espontânea** (art. 138)."
+     },
+     {
+      "t": "novidade",
+      "fonte": "LC 236/2026",
+      "titulo": "Denúncia espontânea afasta também a multa de mora",
+      "texto": "A nova redação do art. 138 diz que a responsabilidade é excluída, **inclusive em relação à multa de mora**, pela denúncia espontânea acompanhada do pagamento do tributo e dos juros de mora (ou do depósito, quando o valor depender de apuração).",
+      "itens": [
+       "Continua **não sendo espontânea** a denúncia feita depois do início de qualquer procedimento administrativo ou medida de fiscalização relacionados com a infração (art. 138, parágrafo único)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "credito",
+    "nome": "Crédito tributário",
+    "descricao": "O crédito nasce com o **lançamento** e pode ser **suspenso**, **extinto** ou **excluído**. Três listas que a FGV embaralha.",
+    "rotulo": "cai em toda prova",
+    "base": "CTN, arts. 139 a 182",
+    "blocos": [
+     {
+      "t": "etapas",
+      "titulo": "Da vida real até a cobrança",
+      "horizontal": true,
+      "etapas": [
+       {
+        "nome": "Lei",
+        "texto": "Descreve a hipótese de incidência."
+       },
+       {
+        "nome": "Fato gerador",
+        "texto": "Acontece no mundo: nasce a **obrigação**."
+       },
+       {
+        "nome": "Lançamento",
+        "texto": "A autoridade constitui o **crédito** (art. 142)."
+       },
+       {
+        "nome": "Inscrição",
+        "texto": "Não pago, vai para a **dívida ativa** e vira CDA."
+       },
+       {
+        "nome": "Execução fiscal",
+        "texto": "Cobrança judicial pela Lei 6.830/80."
+       }
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "Modalidades de lançamento",
+      "colunas": [
+       "Modalidade",
+       "Como funciona",
+       "Exemplos"
+      ],
+      "larguras": [
+       1.2,
+       2.6,
+       1.4
+      ],
+      "linhas": [
+       [
+        "De ofício (art. 149)",
+        "O Fisco faz tudo sozinho, com os dados que já tem.",
+        "IPTU, IPVA"
+       ],
+       [
+        "Por declaração (art. 147)",
+        "O contribuinte informa, o Fisco calcula e notifica.",
+        "ITCMD (em regra)"
+       ],
+       [
+        "Por homologação (art. 150)",
+        "O contribuinte apura e **paga antes**; o Fisco confere e homologa.",
+        "ICMS, IPI, IR, PIS/Cofins"
+       ]
+      ],
+      "nota": "**Súmula 436 do STJ**: a declaração do contribuinte reconhecendo o débito já **constitui o crédito**, sem outra providência do Fisco. O lançamento segue a lei vigente na data do **fato gerador** (art. 144)."
+     },
+     {
+      "t": "sub",
+      "titulo": "Suspensão da exigibilidade (art. 151)"
+     },
+     {
+      "t": "macete",
+      "sigla": "MO · DE · RE · CO · LI · PA",
+      "ts": 44,
+      "titulo": "As 6 hipóteses clássicas",
+      "colunas": 3,
+      "min": 30,
+      "itens": [
+       [
+        "MO",
+        "**Mo**ratória"
+       ],
+       [
+        "DE",
+        "**De**pósito do montante integral"
+       ],
+       [
+        "RE",
+        "**Re**clamações: impugnações, recursos e manifestação de inconformidade"
+       ],
+       [
+        "CO",
+        "**Co**ncessão de liminar em mandado de segurança"
+       ],
+       [
+        "LI",
+        "**Li**minar ou tutela provisória em outras ações"
+       ],
+       [
+        "PA",
+        "**Pa**rcelamento"
+       ]
+      ],
+      "texto": "Suspender **não apaga** a dívida e **não dispensa** as obrigações acessórias. **Súmula 112 do STJ**: o depósito só suspende se for **integral e em dinheiro**."
+     },
+     {
+      "t": "analogia",
+      "texto": "Suspender a exigibilidade é apertar o **pause**: a dívida continua lá, mas o Fisco não pode cobrar nem negar certidão (você tem direito à **certidão positiva com efeito de negativa**, art. 206). Extinguir é **apagar o arquivo**. Excluir é impedir que o arquivo seja **aberto**."
+     },
+     {
+      "t": "novidade",
+      "fonte": "LC 236/2026",
+      "titulo": "A lista do art. 151 cresceu",
+      "texto": "Além do MoDeReCoLiPa, agora também suspendem a exigibilidade:",
+      "itens": [
+       "A instituição da **arbitragem** especial tributária e aduaneira (inciso VII).",
+       "A **proposta de transação** aceita pela administração (inciso VIII).",
+       "O **acordo de mediação**, até eventual dissolução (inciso IX).",
+       "O **seguro garantia** ou a **fiança bancária** aceitos pelo credor na execução fiscal (inciso X).",
+       "E ficou vedado exigir caução ou depósito para apresentar impugnações e recursos (§ 2º)."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Extinção e exclusão"
+     },
+     {
+      "t": "duas",
+      "larguras": [
+       1.35,
+       1
+      ],
+      "blocos": [
+       {
+        "t": "lista",
+        "titulo": "Extinguem o crédito (art. 156)",
+        "colunas": 1,
+        "itens": [
+         "Pagamento e pagamento antecipado com homologação",
+         "Compensação e transação",
+         "Remissão (perdão da **dívida**)",
+         "**Prescrição e decadência**",
+         "Conversão do depósito em renda",
+         "Consignação em pagamento julgada procedente",
+         "Decisão administrativa irreformável e decisão judicial transitada em julgado",
+         "Dação em pagamento de **bens imóveis**",
+         "Sentença arbitral favorável e cumprimento do acordo de mediação (LC 236/2026)"
+        ]
+       },
+       {
+        "t": "macete",
+        "sigla": "I · A",
+        "ts": 54,
+        "titulo": "Exclusão (art. 175)",
+        "colunas": 1,
+        "itens": [
+         [
+          "I",
+          "**Isenção**: dispensa do tributo, sempre por **lei**"
+         ],
+         [
+          "A",
+          "**Anistia**: perdão da **multa**, só de infrações anteriores à lei"
+         ]
+        ],
+        "texto": "Remissão perdoa a **dívida** (extingue). Anistia perdoa a **infração** (exclui)."
+       }
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "A isenção concedida por prazo certo e sob condição onerosa pode ser revogada a qualquer tempo pela lei.",
+      "certo": "Isenção **onerosa e por prazo certo** não pode ser revogada em prejuízo de quem cumpriu as condições (art. 178; Súmula 544 do STF).",
+      "texto": "Isenção também não se estende, em regra, às **taxas e contribuições de melhoria** (art. 177)."
+     },
+     {
+      "t": "questao",
+      "tema": "Suspensão x exclusão",
+      "enunciado": "A sociedade empresária X obteve, em ação anulatória, tutela provisória que afastou a cobrança de ICMS. Meses depois, lei estadual concedeu anistia das multas do período. Assinale a afirmativa correta.",
+      "alternativas": [
+       "A tutela provisória extinguiu o crédito tributário, e a anistia o suspendeu.",
+       "A tutela provisória suspendeu a exigibilidade do crédito, e a anistia exclui o crédito relativo às multas.",
+       "Ambas são hipóteses de extinção do crédito tributário.",
+       "A anistia só poderia alcançar infrações posteriores à lei que a concedeu."
+      ],
+      "gabarito": "B",
+      "comentario": "Tutela provisória em outras ações **suspende** a exigibilidade (art. 151, V). A anistia é causa de **exclusão** (art. 175, II) e só alcança infrações cometidas **antes** da lei (art. 180)."
+     }
+    ]
+   },
+   {
+    "id": "prazos",
+    "nome": "Decadência, prescrição e garantias",
+    "descricao": "Dois prazos de **5 anos** com marcos diferentes (decadência para **lançar**, prescrição para **cobrar**) e a **fila preferencial** do crédito tributário.",
+    "rotulo": "clássico da FGV",
+    "base": "CTN, arts. 150, 173, 174 e 183 a 193",
+    "blocos": [
+     {
+      "t": "sub",
+      "titulo": "Decadência x prescrição"
+     },
+     {
+      "t": "etapas",
+      "horizontal": true,
+      "titulo": "A linha do tempo",
+      "etapas": [
+       {
+        "nome": "Fato gerador",
+        "texto": "Nasce a obrigação."
+       },
+       {
+        "nome": "Decadência corre",
+        "texto": "5 anos para o Fisco **lançar**."
+       },
+       {
+        "nome": "Lançamento definitivo",
+        "texto": "Crédito constituído."
+       },
+       {
+        "nome": "Prescrição corre",
+        "texto": "5 anos para **cobrar** em juízo."
+       }
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "Quando começa a decadência",
+      "colunas": [
+       "Caso",
+       "Termo inicial",
+       "Base"
+      ],
+      "larguras": [
+       2,
+       2.4,
+       1
+      ],
+      "linhas": [
+       [
+        "Regra geral (de ofício, declaração, ou homologação **sem pagamento**)",
+        "**1º dia do exercício seguinte** àquele em que o lançamento poderia ter sido feito",
+        "Art. 173, I"
+       ],
+       [
+        "Homologação **com pagamento**, ainda que parcial",
+        "Data do **fato gerador**",
+        "Art. 150, §§ 4º e 6º"
+       ],
+       [
+        "Homologação com **dolo, fraude ou simulação**",
+        "Volta para a regra do art. 173, I",
+        "Art. 150, § 5º"
+       ]
+      ],
+      "nota": "**Súmula 555 do STJ**: sem declaração do débito, a decadência no lançamento por homologação segue exclusivamente o art. 173, I."
+     },
+     {
+      "t": "artigo",
+      "fonte": "CTN, art. 174",
+      "literal": "A ação para a cobrança do crédito tributário prescreve em cinco anos, contados da data da sua constituição definitiva.",
+      "traducao": [
+       "Interrompem a prescrição, entre outros: o **despacho do juiz que ordena a citação** na execução fiscal, o **protesto** da CDA (extrajudicial ou judicial), ato judicial que constitua o devedor em mora e o **reconhecimento do débito** pelo devedor.",
+       "A LC 236/2026 somou novas causas, como **mediação**, **arbitragem** e a informação do crédito na **falência**."
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "titulo": "Diferença do Direito Civil",
+        "texto": "No Tributário, prescrição e decadência **extinguem o crédito** (art. 156, V). Pagou dívida prescrita? Tem direito à **restituição**. No Civil, dívida prescrita paga não se devolve."
+       },
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "Prescrição intercorrente",
+        "texto": "**Súmula 314 do STJ**: sem bens penhoráveis, a execução fica suspensa por **1 ano** e então começa o prazo de **5 anos** da prescrição intercorrente (LEF, art. 40)."
+       }
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "Lei ordinária federal pode fixar em 10 anos o prazo para a cobrança das contribuições previdenciárias.",
+      "certo": "Prescrição e decadência tributárias são matéria de **lei complementar** (art. 146, III, b). **SV 8** derrubou os prazos de 10 anos da Lei 8.212/91."
+     },
+     {
+      "t": "sub",
+      "titulo": "Garantias e privilégios",
+      "texto": "O crédito tributário responde com quase todo o patrimônio do devedor e passa na frente de quase todo mundo."
+     },
+     {
+      "t": "lista",
+      "colunas": 1,
+      "itens": [
+       "**Patrimônio todo responde** (art. 184), até bens com ônus real ou cláusula de inalienabilidade e impenhorabilidade, **exceto** os que a lei declara absolutamente impenhoráveis.",
+       "**Fraude à execução** (art. 185): presume-se fraudulenta a alienação de bens pelo devedor com crédito **inscrito em dívida ativa**, salvo se ele reservou bens suficientes. A **Súmula 375 do STJ** (prova de má-fé do comprador) **não se aplica** à execução fiscal.",
+       "**Indisponibilidade de bens** (art. 185-A): devedor citado que não paga nem indica bens à penhora."
+      ]
+     },
+     {
+      "t": "artigo",
+      "fonte": "CTN, art. 186",
+      "literal": "O crédito tributário prefere a qualquer outro, seja qual for sua natureza ou o tempo de sua constituição, ressalvados os créditos decorrentes da legislação do trabalho ou do acidente de trabalho.",
+      "traducao": [
+       "Fora da falência: **trabalhista e acidente de trabalho** primeiro, depois o **tributário**.",
+       "Na **falência**, a ordem é da Lei 11.101/05 (art. 83): trabalhistas até 150 salários mínimos e acidente de trabalho; garantia real até o valor do bem; **depois o tributário**. E a **multa tributária** só prefere aos créditos **subordinados**."
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "Quando União, Estado e Município cobram o mesmo devedor, a União recebe primeiro, depois o Estado e por último o Município.",
+      "certo": "O STF declarou **não recepcionado** o concurso de preferência entre entes do art. 187, parágrafo único (ADPF 357), e a Súmula 563 do STF foi cancelada. Não há hierarquia entre os entes."
+     }
+    ],
+    "ts": 40
+   },
+   {
+    "id": "impostos",
+    "nome": "Impostos em espécie",
+    "descricao": "Cada ente com seus impostos e os detalhes que a FGV transforma em alternativa. Aqui a tabela é sua melhor amiga.",
+    "rotulo": "cai muito",
+    "base": "CF, arts. 153 a 156",
+    "blocos": [
+     {
+      "t": "tabela",
+      "titulo": "Quem cobra o quê",
+      "colunas": [
+       "Ente",
+       "Impostos",
+       "Características que caem"
+      ],
+      "larguras": [
+       0.9,
+       1.7,
+       3
+      ],
+      "linhas": [
+       [
+        "União",
+        "II, IE, IR, IPI, IOF, ITR, IGF e o novo **Imposto Seletivo**",
+        "IR: generalidade, universalidade e progressividade. IPI: **seletivo** em função da essencialidade e **não cumulativo**. ITR: progressivo e pode ser fiscalizado e cobrado pelo Município que optar (que fica com 100%)."
+       ],
+       [
+        "Estados e DF",
+        "ITCMD, ICMS, IPVA",
+        "Alíquotas máximas do ITCMD e mínimas do IPVA fixadas pelo **Senado**. ICMS não cumulativo e não incide sobre exportação."
+       ],
+       [
+        "Municípios e DF",
+        "IPTU, ITBI, ISS",
+        "IPTU pode ser progressivo; ITBI **não**. ISS com alíquota mínima de 2% (ADCT, art. 88) e máxima de 5% (LC 116/03)."
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "IPTU e ITBI"
+     },
+     {
+      "t": "versus",
+      "a": {
+       "titulo": "IPTU",
+       "itens": [
+        "Progressividade **fiscal** em razão do valor (art. 156, § 1º, I, desde a EC 29/2000) e **extrafiscal no tempo** (art. 182, § 4º, II).",
+        "Alíquotas diferentes por **localização e uso**.",
+        "**Súmula 668 do STF**: progressividade fiscal antes da EC 29/2000 era inconstitucional.",
+        "EC 132: base de cálculo pode ser **atualizada pelo Executivo**, conforme critérios da lei municipal."
+       ]
+      },
+      "b": {
+       "titulo": "ITBI",
+       "itens": [
+        "Transmissão **inter vivos, onerosa**, de imóveis e direitos reais (exceto os de garantia).",
+        "Cabe ao Município **da situação do bem**.",
+        "**Súmula 656 do STF**: alíquota progressiva é inconstitucional.",
+        "Fato gerador só com o **registro** no cartório (STF, Tema 1124). Base: valor de mercado, não o do IPTU (STJ, Tema 1113)."
+       ]
+      }
+     },
+     {
+      "t": "pegadinha",
+      "errado": "Incide ITBI quando o sócio integraliza o capital da sociedade com um imóvel.",
+      "certo": "**Não incide** na incorporação ao capital, nem em fusão, incorporação, cisão ou extinção, **salvo** se a atividade preponderante for compra e venda, locação ou arrendamento de imóveis (art. 156, § 2º, I)."
+     },
+     {
+      "t": "sub",
+      "titulo": "ITCMD e IPVA"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Ponto",
+       "ITCMD",
+       "IPVA"
+      ],
+      "larguras": [
+       1,
+       2.4,
+       2.4
+      ],
+      "linhas": [
+       [
+        "Competência",
+        "Imóveis: Estado **da situação do bem**. Móveis, títulos e créditos: Estado do **domicílio do de cujus** ou do doador (EC 132).",
+        "Estado do registro do veículo."
+       ],
+       [
+        "Alíquota",
+        "Máximas pelo Senado. **Obrigatoriamente progressivo** em razão do valor do quinhão, legado ou doação (art. 155, § 1º, VI, EC 132).",
+        "Mínimas pelo Senado. Pode variar por tipo, valor, utilização e **impacto ambiental** (EC 132)."
+       ],
+       [
+        "Pegada",
+        "**Súmula 112 do STF**: vale a alíquota vigente na **abertura da sucessão**.",
+        "Agora incide sobre veículos **terrestres, aquáticos e aéreos** (EC 132), com exceções."
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "ICMS e ISS"
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "titulo": "ICMS: o que mais cai",
+        "itens": [
+         "**Não incide** no simples deslocamento de mercadoria entre estabelecimentos do **mesmo titular** (Súmula 166 do STJ; STF, ADC 49).",
+         "**Incide na importação**, mesmo por pessoa física (art. 155, § 2º, IX, a).",
+         "Isenção, em regra, não gera crédito e anula o crédito anterior (§ 2º, II).",
+         "Benefícios fiscais dependem de **convênio** entre os Estados (§ 2º, XII, g)."
+        ]
+       },
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "ISS: o que mais cai",
+        "itens": [
+         "**SV 31**: não incide ISS sobre **locação de bens móveis** (não é serviço).",
+         "Não incide na **exportação** de serviços (art. 156, § 3º, II).",
+         "Regra: devido no local do **estabelecimento prestador**, com as exceções da LC 116/03 (art. 3º).",
+         "Serviço da lista com mercadoria: em regra, só ISS."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Impostos em espécie",
+      "enunciado": "Maria comprou um apartamento por escritura pública em março, mas só levou o título a registro no Cartório de Imóveis em agosto. O Município exigiu o ITBI na data da escritura, com alíquota progressiva conforme o valor do imóvel. Assinale a afirmativa correta.",
+      "alternativas": [
+       "A cobrança é válida, pois o fato gerador ocorre com a lavratura da escritura e a progressividade é admitida para impostos reais.",
+       "A cobrança é inválida quanto ao momento, pois o fato gerador só ocorre com o registro, e quanto à progressividade, vedada no ITBI.",
+       "A cobrança é válida quanto ao momento e inválida apenas quanto à progressividade.",
+       "A cobrança é inválida, porque o ITBI é de competência do Estado em que Maria tem domicílio."
+      ],
+      "gabarito": "B",
+      "comentario": "O fato gerador do ITBI é a **transferência da propriedade**, que só ocorre com o **registro** (STF, Tema 1124). E a **Súmula 656 do STF** veda alíquotas progressivas no ITBI. O imposto é do **Município da situação do bem**."
+     }
+    ]
+   },
+   {
+    "id": "processo",
+    "nome": "Processo tributário",
+    "descricao": "A pergunta da prova é sempre a mesma: **em que momento** está o caso e **o que o cliente quer**. A partir daí, a ação escolhe a si mesma.",
+    "rotulo": "cai muito",
+    "base": "Lei 6.830/80 · Lei 12.016/09 · CTN",
+    "blocos": [
+     {
+      "t": "tabela",
+      "titulo": "Qual ação usar",
+      "colunas": [
+       "Situação do cliente",
+       "Medida",
+       "O que lembrar"
+      ],
+      "larguras": [
+       2,
+       1.3,
+       2.6
+      ],
+      "linhas": [
+       [
+        "Ainda não houve lançamento e quer afastar a relação jurídica",
+        "**Ação declaratória**",
+        "Pode pedir tutela provisória para suspender a exigibilidade."
+       ],
+       [
+        "Ato ilegal de autoridade, com **prova pré-constituída**",
+        "**Mandado de segurança**",
+        "Prazo de **120 dias** da ciência do ato (Lei 12.016/09, art. 23); preventivo, sem prazo. Sem honorários e sem dilação probatória."
+       ],
+       [
+        "Já houve lançamento e quer derrubá-lo",
+        "**Ação anulatória**",
+        "Depósito prévio **não é requisito** (**SV 28**); se feito, suspende a exigibilidade."
+       ],
+       [
+        "Pagou o que não devia",
+        "**Repetição de indébito**",
+        "Prazo de **5 anos** da extinção do crédito (art. 168). Tributo indireto: provar que assumiu o encargo ou ter autorização de quem assumiu (art. 166)."
+       ],
+       [
+        "Quer pagar, mas o Fisco recusa, condiciona ou **dois entes cobram o mesmo fato**",
+        "**Consignação em pagamento**",
+        "CTN, art. 164. Julgada procedente, o crédito se extingue."
+       ],
+       [
+        "Foi executado e **garantiu o juízo**",
+        "**Embargos à execução**",
+        "Prazo de **30 dias** do depósito, da juntada da fiança ou seguro ou da intimação da penhora (LEF, art. 16)."
+       ],
+       [
+        "Foi executado, sem garantia, com matéria que o juiz conhece de ofício e **sem prova a produzir**",
+        "**Exceção de pré-executividade**",
+        "**Súmula 393 do STJ**. Ex.: prescrição evidente, ilegitimidade passiva comprovada de plano."
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "pegadinha",
+        "errado": "O contribuinte pode obter liminar para compensar desde logo os créditos que discute em juízo.",
+        "certo": "Compensação **não** pode ser deferida por liminar (**Súmula 212 do STJ**) e só depois do **trânsito em julgado** (CTN, art. 170-A)."
+       },
+       {
+        "t": "cai",
+        "titulo": "MS e compensação",
+        "itens": [
+         "**Súmula 213 do STJ**: o MS serve para **declarar o direito** à compensação.",
+         "**Súmula 460 do STJ**: não serve para **convalidar** compensação já feita pelo contribuinte.",
+         "**Súmula 392 do STJ**: a Fazenda pode substituir a CDA até a sentença dos embargos para corrigir erro material ou formal, **sem trocar o executado**."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Processo tributário",
+      "enunciado": "João recebeu a citação em execução fiscal de IPTU. Ele tem documento que comprova, sem necessidade de outras provas, que vendeu o imóvel e registrou a venda antes dos fatos geradores cobrados. João não tem bens para garantir o juízo. A medida mais adequada é:",
+      "alternativas": [
+       "embargos à execução, no prazo de 30 dias da citação.",
+       "exceção de pré-executividade, alegando ilegitimidade passiva comprovada de plano.",
+       "mandado de segurança contra o juiz da execução.",
+       "ação de repetição de indébito."
+      ],
+      "gabarito": "B",
+      "comentario": "Sem garantia não há embargos (LEF, art. 16, § 1º). A ilegitimidade passiva pode ser conhecida de ofício e, aqui, **não exige dilação probatória**: é exatamente o caso da **Súmula 393 do STJ**."
+     },
+     {
+      "t": "etapas",
+      "titulo": "O caminho da execução fiscal",
+      "horizontal": true,
+      "etapas": [
+       {
+        "nome": "Inscrição",
+        "texto": "Crédito vencido e não pago vai para a **dívida ativa**, com presunção relativa de certeza e liquidez (CTN, art. 204)."
+       },
+       {
+        "nome": "CDA",
+        "texto": "A certidão da dívida ativa é o **título executivo**."
+       },
+       {
+        "nome": "Despacho",
+        "texto": "O juiz ordena a citação e isso **interrompe a prescrição**."
+       },
+       {
+        "nome": "Citação",
+        "texto": "**5 dias** para pagar ou garantir a execução (LEF, art. 8º)."
+       },
+       {
+        "nome": "Embargos",
+        "texto": "Garantido o juízo, **30 dias** para embargar (LEF, art. 16)."
+       }
+      ]
+     },
+     {
+      "t": "analogia",
+      "texto": "A ação certa depende do **momento**, como remédio: antes do lançamento você **previne** (declaratória, MS preventivo); depois, **trata** (anulatória, MS repressivo); se já pagou, **pede o dinheiro de volta** (repetição); se já está sendo cobrado, **se defende** (embargos ou exceção)."
+     }
+    ]
+   },
+   {
+    "id": "reforma",
+    "nome": "Reforma tributária",
+    "descricao": "A **EC 132/2023** criou um IVA dual e um imposto sobre o que faz mal. Aqui só o que já está **escrito na Constituição**.",
+    "rotulo": "novidade",
+    "base": "EC 132/2023 · LC 214/2025",
+    "blocos": [
+     {
+      "t": "tabela",
+      "titulo": "Os três novos tributos",
+      "colunas": [
+       "Tributo",
+       "Quem cobra",
+       "Sobre o quê",
+       "Substitui"
+      ],
+      "larguras": [
+       1.5,
+       1.4,
+       2,
+       1.4
+      ],
+      "linhas": [
+       [
+        "**IBS** · Imposto sobre Bens e Serviços (art. 156-A)",
+        "Estados, DF e Municípios (competência compartilhada)",
+        "Operações com bens e serviços",
+        "**ICMS e ISS**"
+       ],
+       [
+        "**CBS** · Contribuição sobre Bens e Serviços (art. 195, V)",
+        "União",
+        "Operações com bens e serviços",
+        "**PIS e Cofins**"
+       ],
+       [
+        "**IS** · Imposto Seletivo (art. 153, VIII)",
+        "União",
+        "Bens e serviços **prejudiciais à saúde ou ao meio ambiente**",
+        "Papel extrafiscal; o IPI tem alíquota zerada, salvo produtos com industrialização incentivada na Zona Franca de Manaus"
+       ]
+      ]
+     },
+     {
+      "t": "novidade",
+      "titulo": "O que guardar para a prova",
+      "itens": [
+       "IBS e CBS seguem as **mesmas regras**: fatos geradores, bases de cálculo, hipóteses de não incidência e sujeitos passivos (art. 149-B).",
+       "São **não cumulativos** e **não incidem sobre exportações**.",
+       "A transição vai de **2026 a 2032**: ICMS e ISS deixam de existir em **2033**.",
+       "A EC 132 também mexeu em impostos que já existiam: **ITCMD progressivo**, **IPVA** sobre veículos aquáticos e aéreos, **COSIP** ampliada e imunidade das **organizações assistenciais** das entidades religiosas."
+      ]
+     },
+     {
+      "t": "analogia",
+      "texto": "Pense no IVA dual como uma **conta dividida no restaurante**: a mesma comanda (as mesmas regras) para todo mundo, mas uma parte vai para a União (**CBS**) e a outra para Estados e Municípios (**IBS**)."
+     }
+    ]
+   }
+  ],
+  "cta": {
+   "titulo": [
+    "Salva e",
+    "[[revisa]]"
+   ],
+   "texto": "Tributário é a matéria em que a **tabela vence o decoreba**. Me segue para mais resumos da OAB.",
+   "passos": [
+    "Releia as **tabelas** de exceções e de ações na véspera.",
+    "Refaça as **questões** sem olhar o gabarito.",
+    "Leia os artigos citados no **Vade Mecum**: a FGV copia a lei seca."
+   ],
+   "botao": "Seguir @liberofilho"
+  }
+ },
+ {
+  "id": "resumo-administrativo-oab",
+  "tipo": "resumo",
+  "titulo": "Resumo didático: Direito Administrativo para a 1ª fase da OAB",
+  "capa": {
+   "rotulo": "Resumo · 1ª fase OAB",
+   "titulo": [
+    "Administrativo",
+    "sem [[enrolação]]"
+   ],
+   "ts": 104,
+   "sub": "O que a FGV mais cobra em Direito Administrativo, com tabela, macete e pegadinha, do jeito que você lembra na hora da prova.",
+   "autor": "Prof. Líbero Filho"
+  },
+  "cabecalho": "Resumo · Administrativo · OAB 1ª fase",
+  "mapaTitulo": [
+   "Administrativo em",
+   "[[8]] paradas"
+  ],
+  "mapaTexto": "Do alicerce (**princípios e organização**) às ferramentas (**poderes, atos, licitações e contratos**), passando por **quem trabalha** para o Estado, **quando ele paga a conta** e **como é controlado**. Clique no tema para ir direto à página.",
+  "comoLer": "Lei seca vem com a tradução ao lado. As questões são autorais, no estilo FGV, com gabarito comentado. Texto conferido com a CF (inclusive a EC 138/2025), a Lei 14.133/2021 e a Lei 8.429/92 reformada.",
+  "temas": [
+   {
+    "id": "principios",
+    "nome": "Princípios",
+    "descricao": "O **LIMPE** é a porta de entrada de qualquer prova. Mas a FGV gosta mesmo é dos **implícitos** e da **Súmula Vinculante 13**.",
+    "rotulo": "cai em toda prova",
+    "base": "CF, art. 37 · SV 13",
+    "blocos": [
+     {
+      "t": "artigo",
+      "fonte": "CF, art. 37, caput",
+      "literal": "A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência e, também, ao seguinte:",
+      "traducao": [
+       "Vale para **todos os Poderes** e **todos os entes**, na direta e na indireta.",
+       "A **eficiência** foi a última a entrar, com a **EC 19/1998** (a reforma administrativa)."
+      ]
+     },
+     {
+      "t": "macete",
+      "sigla": "L · I · M · P · E",
+      "ts": 50,
+      "titulo": "Os expressos do art. 37",
+      "colunas": 5,
+      "min": 18,
+      "itens": [
+       [
+        "L",
+        "**Legalidade**: o administrador só faz o que a lei **permite**"
+       ],
+       [
+        "I",
+        "**Impessoalidade**: sem favor nem perseguição; o ato é do órgão"
+       ],
+       [
+        "M",
+        "**Moralidade**: ética, boa-fé, lealdade"
+       ],
+       [
+        "P",
+        "**Publicidade**: transparência é a regra"
+       ],
+       [
+        "E",
+        "**Eficiência**: resultado com qualidade e economia"
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "analogia",
+        "texto": "O particular vive no regime do **\"tudo que não é proibido\"**. O administrador, no do **\"só o que está autorizado\"**. É como dirigir carro alugado da empresa: você só vai aonde a ordem de serviço manda."
+       },
+       {
+        "t": "cai",
+        "titulo": "Impessoalidade na propaganda",
+        "texto": "A publicidade oficial deve ser educativa, informativa ou de orientação social, **sem nomes, símbolos ou imagens** que caracterizem promoção pessoal (art. 37, § 1º)."
+       }
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "Os implícitos que caem",
+      "colunas": [
+       "Princípio",
+       "Em uma frase",
+       "Como aparece na prova"
+      ],
+      "larguras": [
+       1.3,
+       2,
+       2.3
+      ],
+      "linhas": [
+       [
+        "Supremacia do interesse público",
+        "O interesse coletivo prevalece sobre o particular.",
+        "Fundamenta as **cláusulas exorbitantes** e a desapropriação."
+       ],
+       [
+        "Indisponibilidade do interesse público",
+        "O administrador não é dono do que administra.",
+        "Por isso precisa de licitação, concurso e lei para renunciar receita."
+       ],
+       [
+        "Autotutela",
+        "A Administração revê os próprios atos.",
+        "Anula os ilegais e revoga os inconvenientes (**Súmula 473 do STF**)."
+       ],
+       [
+        "Razoabilidade e proporcionalidade",
+        "Meio adequado, necessário e na medida certa.",
+        "Sanção desproporcional pode ser anulada pelo Judiciário."
+       ],
+       [
+        "Segurança jurídica e proteção da confiança",
+        "Estabilidade das relações e respeito à boa-fé.",
+        "Prazo de **5 anos** para anular ato favorável (Lei 9.784/99, art. 54)."
+       ],
+       [
+        "Continuidade do serviço público",
+        "O serviço não pode parar.",
+        "Limita greve e a exceção do contrato não cumprido contra a Administração."
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Nepotismo e a SV 13"
+     },
+     {
+      "t": "artigo",
+      "fonte": "Súmula Vinculante 13",
+      "literal": "A nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, da autoridade nomeante ou de servidor da mesma pessoa jurídica investido em cargo de direção, chefia ou assessoramento, para o exercício de cargo em comissão ou de confiança ou, ainda, de função gratificada na administração pública direta e indireta em qualquer dos poderes da União, dos Estados, do Distrito Federal e dos Municípios, compreendido o ajuste mediante designações recíprocas, viola a Constituição Federal.",
+      "traducao": [
+       "Até o **3º grau**: pais, filhos, avós, netos, irmãos, tios, sobrinhos, bisavós, bisnetos e os parentes por afinidade nesses graus.",
+       "**Nepotismo cruzado** (\"você nomeia o meu, eu nomeio o seu\") também é proibido.",
+       "Não precisa de lei proibindo: decorre direto do art. 37."
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "O prefeito não pode nomear o próprio irmão para o cargo de Secretário Municipal de Saúde, por força da SV 13.",
+      "certo": "Para **cargos políticos** (ministro, secretário), o STF em regra **afasta** a SV 13, salvo **fraude** ou falta evidente de qualificação técnica ou idoneidade moral do nomeado.",
+      "texto": "Primo é parente de 4º grau: fora da súmula."
+     }
+    ]
+   },
+   {
+    "id": "organizacao",
+    "nome": "Organização administrativa",
+    "descricao": "Quem é quem dentro do Estado: **direta** e **indireta**, autarquia, fundação, empresa pública e sociedade de economia mista.",
+    "rotulo": "cai muito",
+    "base": "CF, art. 37, XIX e XX · DL 200/67 · Lei 13.303/16",
+    "blocos": [
+     {
+      "t": "versus",
+      "titulo": "Desconcentração x descentralização",
+      "a": {
+       "titulo": "Desconcentração",
+       "itens": [
+        "Distribuição **dentro da mesma pessoa jurídica**.",
+        "Cria **órgãos** (ministérios, secretarias, delegacias).",
+        "Órgão **não tem personalidade jurídica**.",
+        "Há **hierarquia**."
+       ]
+      },
+      "b": {
+       "titulo": "Descentralização",
+       "itens": [
+        "Transfere a atividade para **outra pessoa**.",
+        "Por **outorga** (lei; vai a titularidade e a execução) ou **delegação** (contrato ou ato; só a execução).",
+        "Não há hierarquia: há **controle finalístico** (tutela, supervisão ministerial).",
+        "Gera a administração **indireta** e as concessionárias."
+       ]
+      }
+     },
+     {
+      "t": "analogia",
+      "rotulo": [
+       "Teoria do",
+       "órgão"
+      ],
+      "texto": "O órgão é como a **mão** do corpo: quando ela assina, quem assina é a pessoa. Por isso o ato do agente é **imputado** à pessoa jurídica (teoria do órgão, de Otto Gierke), e o órgão em regra não é parte em processo."
+     },
+     {
+      "t": "tabela",
+      "titulo": "A administração indireta lado a lado",
+      "colunas": [
+       "",
+       "Autarquia",
+       "Fundação pública",
+       "Empresa pública",
+       "Soc. de economia mista"
+      ],
+      "larguras": [
+       1,
+       1.3,
+       1.3,
+       1.3,
+       1.3
+      ],
+      "px": 10.8,
+      "linhas": [
+       [
+        "Personalidade",
+        "Direito **público**",
+        "Público (\"autarquia fundacional\") ou privado",
+        "Direito **privado**",
+        "Direito **privado**"
+       ],
+       [
+        "Criação",
+        "**Criada** por lei específica",
+        "**Autorizada** por lei específica; LC define as áreas",
+        "**Autorizada** por lei específica",
+        "**Autorizada** por lei específica"
+       ],
+       [
+        "Capital",
+        "Público",
+        "Patrimônio público personalizado",
+        "**100% público**",
+        "Maioria do **capital votante** público"
+       ],
+       [
+        "Forma",
+        "Não se aplica",
+        "Não se aplica",
+        "**Qualquer** forma societária",
+        "Só **S.A.**"
+       ],
+       [
+        "Pessoal",
+        "Estatutário (regime jurídico único)",
+        "Estatutário, se de direito público",
+        "CLT, com **concurso**",
+        "CLT, com **concurso**"
+       ],
+       [
+        "Bens",
+        "**Públicos**",
+        "Públicos, se de direito público",
+        "Privados (os afetados a serviço público têm proteção)",
+        "Privados (idem)"
+       ],
+       [
+        "Foro (federais)",
+        "Justiça Federal",
+        "Justiça Federal",
+        "**Justiça Federal**",
+        "**Justiça Estadual** (Súmula 556 do STF)"
+       ]
+      ],
+      "nota": "Estatais **não** se sujeitam à Lei de Falências (Lei 11.101/05, art. 2º, I). Criar subsidiárias depende de autorização legislativa (art. 37, XX), e basta a autorização genérica na lei da estatal (STF, ADI 1.649)."
+     },
+     {
+      "t": "pegadinha",
+      "errado": "A empresa pública é criada por lei específica, que lhe dá personalidade jurídica de direito privado.",
+      "certo": "Só a **autarquia** é **criada** por lei. Empresa pública, sociedade de economia mista e fundação são **autorizadas** por lei e nascem com o **registro** dos atos constitutivos (art. 37, XIX).",
+      "texto": "\"Criada\" x \"autorizada\" é a troca preferida da banca."
+     },
+     {
+      "t": "sub",
+      "titulo": "Agências, consórcios e terceiro setor"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Figura",
+       "O que é",
+       "Detalhe de prova"
+      ],
+      "larguras": [
+       1.2,
+       2.1,
+       2.5
+      ],
+      "linhas": [
+       [
+        "Agência reguladora",
+        "**Autarquia de regime especial** que regula e fiscaliza um setor (ANATEL, ANEEL, ANVISA).",
+        "Dirigentes com **mandato fixo**: 5 anos, vedada a recondução, e quarentena depois de sair (Lei 9.986/00, alterada pela Lei 13.848/19)."
+       ],
+       [
+        "Agência executiva",
+        "**Qualificação** dada a autarquia ou fundação que celebra **contrato de gestão** com plano estratégico.",
+        "Não é nova pessoa jurídica, é um título (Lei 9.649/98, art. 51)."
+       ],
+       [
+        "Consórcio público",
+        "Ajuste entre entes para gestão associada (Lei 11.107/05), por **protocolo de intenções** ratificado por lei.",
+        "**Associação pública** (direito público, integra a indireta de todos os consorciados) ou pessoa jurídica de direito privado."
+       ],
+       [
+        "OS e OSCIP",
+        "Entidades privadas sem fins lucrativos que colaboram com o Estado (terceiro setor).",
+        "**OS**: contrato de gestão (Lei 9.637/98). **OSCIP**: termo de parceria (Lei 9.790/99). Não integram a administração."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "poderes",
+    "nome": "Poderes administrativos",
+    "descricao": "São **poderes-deveres**: instrumentos para atingir o interesse público. Usou fora da medida ou da finalidade? **Abuso de poder**.",
+    "rotulo": "cai muito",
+    "base": "CF, art. 84 · CTN, art. 78",
+    "blocos": [
+     {
+      "t": "tabela",
+      "titulo": "Os poderes em uma tabela",
+      "colunas": [
+       "Poder",
+       "Para que serve",
+       "Pegada da prova"
+      ],
+      "larguras": [
+       1.1,
+       2.1,
+       2.6
+      ],
+      "linhas": [
+       [
+        "Vinculado x discricionário",
+        "No vinculado, a lei define tudo; no discricionário, sobra **margem de conveniência e oportunidade**.",
+        "Hoje são vistos mais como **atributos** dos atos do que como poderes autônomos."
+       ],
+       [
+        "Hierárquico",
+        "Organizar, dar ordens, fiscalizar, **delegar e avocar**, rever atos dos subordinados.",
+        "Não existe entre a direta e a indireta (lá é controle finalístico)."
+       ],
+       [
+        "Disciplinar",
+        "Apurar infrações e punir **servidores** e particulares com **vínculo especial** (ex.: contratado).",
+        "Punir quem comprovadamente errou é **dever**; a discricionariedade fica na escolha e gradação da pena, quando a lei permite."
+       ],
+       [
+        "Regulamentar",
+        "Editar atos gerais para a **fiel execução da lei** (art. 84, IV).",
+        "**Decreto autônomo** (art. 84, VI): organização da administração federal sem aumento de despesa nem criação ou extinção de órgãos, e extinção de cargos **vagos**."
+       ],
+       [
+        "Polícia",
+        "Limitar a liberdade e a propriedade em favor do interesse coletivo (CTN, art. 78).",
+        "Fiscalização sanitária, alvará, multa de trânsito. Remunerado por **taxa**."
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "larguras": [
+       1.1,
+       1
+      ],
+      "blocos": [
+       {
+        "t": "macete",
+        "sigla": "D · A · C",
+        "ts": 46,
+        "titulo": "Atributos do poder de polícia",
+        "colunas": 1,
+        "itens": [
+         [
+          "D",
+          "**Discricionariedade** (em regra)"
+         ],
+         [
+          "A",
+          "**Autoexecutoriedade**: executa sem ordem judicial"
+         ],
+         [
+          "C",
+          "**Coercibilidade**: impõe-se à força, se preciso"
+         ]
+        ]
+       },
+       {
+        "t": "etapas",
+        "titulo": "Ciclo de polícia",
+        "etapas": [
+         {
+          "nome": "Ordem",
+          "texto": "A norma que limita. **Indelegável.**"
+         },
+         {
+          "nome": "Consentimento",
+          "texto": "Licença ou autorização."
+         },
+         {
+          "nome": "Fiscalização",
+          "texto": "Verifica o cumprimento."
+         },
+         {
+          "nome": "Sanção",
+          "texto": "Multa, interdição, apreensão."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "cai",
+      "rotulo": "Clássico da FGV",
+      "titulo": "Delegação do poder de polícia (STF, Tema 532)",
+      "texto": "É constitucional delegar as fases de **consentimento, fiscalização e sanção** a pessoa jurídica de direito privado da administração indireta, de **capital social majoritariamente público**, que preste **exclusivamente serviço público** de atuação própria do Estado em **regime não concorrencial**. A fase de **ordem** (legislar) nunca se delega."
+     },
+     {
+      "t": "sub",
+      "titulo": "Abuso de poder"
+     },
+     {
+      "t": "versus",
+      "a": {
+       "titulo": "Excesso de poder",
+       "itens": [
+        "Vício de **competência**.",
+        "O agente vai **além** do que a lei permite.",
+        "Ex.: fiscal que aplica pena que só o diretor pode aplicar."
+       ]
+      },
+      "b": {
+       "titulo": "Desvio de finalidade",
+       "itens": [
+        "Vício de **finalidade** (desvio de poder).",
+        "Ato dentro da competência, mas para **outro fim**.",
+        "Ex.: remover servidor para punir quem o criticou."
+       ]
+      }
+     },
+     {
+      "t": "questao",
+      "tema": "Poderes",
+      "enunciado": "O Município X, por lei, transferiu a uma sociedade de economia mista municipal, de capital majoritariamente público e que presta exclusivamente o serviço de trânsito, em regime não concorrencial, a tarefa de fiscalizar e multar motoristas. Sobre o caso, assinale a afirmativa correta.",
+      "alternativas": [
+       "É inconstitucional, pois o poder de polícia é indelegável a pessoas jurídicas de direito privado.",
+       "É constitucional, podendo a estatal fiscalizar e aplicar multas, mas não editar as normas de trânsito.",
+       "É constitucional, podendo a estatal inclusive criar novas infrações de trânsito.",
+       "Só seria válida se a estatal fosse empresa pública, e não sociedade de economia mista."
+      ],
+      "gabarito": "B",
+      "comentario": "É o **Tema 532 do STF**: preenchidos os requisitos, delegam-se **consentimento, fiscalização e sanção**. A **ordem de polícia** (criar a regra) continua com o Poder Público."
+     }
+    ]
+   },
+   {
+    "id": "atos",
+    "nome": "Atos administrativos",
+    "descricao": "Elementos, atributos e formas de extinção. Se você domina **anulação x revogação**, já garantiu uma questão.",
+    "rotulo": "cai em toda prova",
+    "base": "Lei 9.784/99 · Súmula 473 do STF",
+    "blocos": [
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "macete",
+        "sigla": "CO · FI · FO · M · OB",
+        "ts": 36,
+        "titulo": "Elementos (requisitos)",
+        "colunas": 1,
+        "min": 30,
+        "itens": [
+         [
+          "CO",
+          "**Competência**: quem pode praticar (vinculado)"
+         ],
+         [
+          "FI",
+          "**Finalidade**: o interesse público (vinculado)"
+         ],
+         [
+          "FO",
+          "**Forma**: como se exterioriza (vinculado)"
+         ],
+         [
+          "M",
+          "**Motivo**: fato e direito que levam ao ato"
+         ],
+         [
+          "OB",
+          "**Objeto**: o efeito, o conteúdo do ato"
+         ]
+        ],
+        "texto": "No ato discricionário, a margem de escolha fica em **motivo e objeto**: é o **mérito**."
+       },
+       {
+        "t": "macete",
+        "sigla": "P · A · T · I",
+        "ts": 46,
+        "titulo": "Atributos",
+        "colunas": 1,
+        "min": 22,
+        "itens": [
+         [
+          "P",
+          "**Presunção** de legitimidade e veracidade (relativa)"
+         ],
+         [
+          "A",
+          "**Autoexecutoriedade**: executa sem ir ao Judiciário"
+         ],
+         [
+          "T",
+          "**Tipicidade**: corresponde a figura prevista em lei"
+         ],
+         [
+          "I",
+          "**Imperatividade**: impõe-se a terceiros sem concordância"
+         ]
+        ],
+        "texto": "Nem todo ato tem todos: uma licença não tem imperatividade."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Extinção: anulação, revogação e cassação"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "",
+       "Anulação",
+       "Revogação",
+       "Cassação"
+      ],
+      "larguras": [
+       0.9,
+       1.6,
+       1.6,
+       1.4
+      ],
+      "linhas": [
+       [
+        "Motivo",
+        "**Ilegalidade**",
+        "**Conveniência e oportunidade**",
+        "O beneficiário **descumpriu** as condições"
+       ],
+       [
+        "Quem faz",
+        "A Administração **e** o Judiciário",
+        "**Só a Administração** que praticou o ato",
+        "A Administração"
+       ],
+       [
+        "Efeitos",
+        "**Ex tunc** (retroage), ressalvados terceiros de boa-fé",
+        "**Ex nunc** (daqui pra frente)",
+        "Ex nunc"
+       ],
+       [
+        "Prazo",
+        "**5 anos** para ato favorável, salvo má-fé (Lei 9.784/99, art. 54)",
+        "Não há prazo, mas há limites",
+        "-"
+       ]
+      ]
+     },
+     {
+      "t": "artigo",
+      "fonte": "Súmula 473 do STF",
+      "literal": "A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial.",
+      "traducao": [
+       "Ato ilegal **não gera direito adquirido**; o revogado respeita os direitos adquiridos.",
+       "Não se revogam atos **vinculados**, **consumados**, que geraram **direito adquirido** ou **enunciativos** (certidão, parecer)."
+      ]
+     },
+     {
+      "t": "cai",
+      "titulo": "Teoria dos motivos determinantes",
+      "texto": "Se a Administração **declarou o motivo**, fica presa a ele: motivo falso ou inexistente **invalida** o ato, mesmo quando a motivação nem era obrigatória. Ex.: exonerar comissionado \"por falta de verba\" e nomear outro para o mesmo cargo."
+     },
+     {
+      "t": "sub",
+      "titulo": "Convalidação"
+     },
+     {
+      "t": "duas",
+      "larguras": [
+       1.3,
+       1
+      ],
+      "blocos": [
+       {
+        "t": "artigo",
+        "fonte": "Lei 9.784/99, art. 55",
+        "literal": "Em decisão na qual se evidencie não acarretarem lesão ao interesse público nem prejuízo a terceiros, os atos que apresentarem defeitos sanáveis poderão ser convalidados pela própria Administração.",
+        "traducao": "Vício sanável + sem lesão ao interesse público + sem prejuízo a terceiros = pode **convalidar**, com efeito **retroativo**."
+       },
+       {
+        "t": "macete",
+        "sigla": "FO · CO",
+        "ts": 50,
+        "titulo": "O que se convalida",
+        "colunas": 1,
+        "min": 30,
+        "itens": [
+         [
+          "FO",
+          "**Forma**, salvo se essencial"
+         ],
+         [
+          "CO",
+          "**Competência**, salvo se exclusiva"
+         ]
+        ],
+        "texto": "Vício de finalidade, motivo e objeto **não** se convalida."
+       }
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Atos administrativos",
+      "enunciado": "Em 2019, o Estado Y concedeu a Ana, que agiu de boa-fé, uma gratificação por ato com vício de legalidade. Em 2025, a Administração descobriu o erro e quer anular o ato. Assinale a afirmativa correta.",
+      "alternativas": [
+       "A Administração pode anular o ato a qualquer tempo, porque ato ilegal não gera direitos.",
+       "A Administração decaiu do direito de anular o ato: passaram mais de cinco anos e não houve má-fé.",
+       "A Administração pode revogar o ato, com efeitos retroativos.",
+       "Só o Poder Judiciário pode anular o ato, por ter gerado efeitos patrimoniais."
+      ],
+      "gabarito": "B",
+      "comentario": "Ato que gera **efeito favorável** ao destinatário só pode ser anulado em **5 anos**, salvo **má-fé** comprovada (Lei 9.784/99, art. 54). Revogação nunca retroage e não serve para ilegalidade."
+     }
+    ]
+   },
+   {
+    "id": "licitacoes",
+    "nome": "Licitações, contratos e concessões",
+    "descricao": "A **Lei 14.133/2021** é a lei de agora (a 8.666/93 saiu de cena): modalidades, contratação direta, fases e cláusulas exorbitantes. E a delegação de serviço público por **concessão, permissão e PPP**.",
+    "rotulo": "cai muito",
+    "base": "Lei 14.133/21 · Lei 8.987/95 · Lei 11.079/04",
+    "blocos": [
+     {
+      "t": "sub",
+      "titulo": "Modalidades e fases"
+     },
+     {
+      "t": "tabela",
+      "titulo": "As 5 modalidades (art. 28)",
+      "colunas": [
+       "Modalidade",
+       "Para quê",
+       "Critério de julgamento"
+      ],
+      "larguras": [
+       1.1,
+       2.6,
+       1.8
+      ],
+      "linhas": [
+       [
+        "**Pregão**",
+        "Bens e serviços **comuns**, inclusive serviços comuns de engenharia. Não serve para serviços técnicos intelectuais nem para obras (art. 29).",
+        "Menor preço ou maior desconto"
+       ],
+       [
+        "**Concorrência**",
+        "Bens e serviços **especiais**, obras e serviços de engenharia comuns e especiais.",
+        "Menor preço, maior desconto, melhor técnica ou conteúdo artístico, técnica e preço, maior retorno econômico"
+       ],
+       [
+        "**Concurso**",
+        "Trabalho técnico, científico ou artístico, com **prêmio** ou remuneração.",
+        "Melhor técnica ou conteúdo artístico"
+       ],
+       [
+        "**Leilão**",
+        "**Alienação** de imóveis ou de móveis inservíveis ou apreendidos.",
+        "**Maior lance**"
+       ],
+       [
+        "**Diálogo competitivo**",
+        "Contratação com **inovação**, quando a Administração não consegue definir sozinha a solução e dialoga com licitantes pré-selecionados.",
+        "Definido no edital, após o diálogo"
+       ]
+      ],
+      "nota": "**Tomada de preços** e **convite** não existem mais. A lei também veda criar outras modalidades ou combiná-las (art. 28, § 2º)."
+     },
+     {
+      "t": "etapas",
+      "titulo": "As fases da licitação (art. 17)",
+      "horizontal": true,
+      "etapas": [
+       {
+        "nome": "Preparatória",
+        "texto": "Planejamento, estudo técnico, orçamento."
+       },
+       {
+        "nome": "Edital",
+        "texto": "Divulgação."
+       },
+       {
+        "nome": "Propostas e lances",
+        "texto": "Em regra eletrônica."
+       },
+       {
+        "nome": "Julgamento",
+        "texto": "Vem **antes** da habilitação: é a regra da 14.133."
+       },
+       {
+        "nome": "Habilitação",
+        "texto": "Só do vencedor. Inverter é exceção motivada (art. 17, § 1º)."
+       },
+       {
+        "nome": "Recursal",
+        "texto": "Fase recursal única."
+       },
+       {
+        "nome": "Homologação",
+        "texto": "Fim do procedimento."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Contratação direta"
+     },
+     {
+      "t": "versus",
+      "a": {
+       "titulo": "Dispensa (art. 75)",
+       "itens": [
+        "A competição **é possível**, mas a lei deixa não licitar.",
+        "Rol **taxativo**.",
+        "Ex.: valor baixo, emergência ou calamidade (contrato de até **1 ano**, vedada a prorrogação), licitação deserta ou fracassada.",
+        "Valores-base da lei: **R$ 100 mil** para obras, serviços de engenharia e manutenção de veículos; **R$ 50 mil** para outros serviços e compras, **atualizados todo ano** por decreto."
+       ]
+      },
+      "b": {
+       "titulo": "Inexigibilidade (art. 74)",
+       "itens": [
+        "A competição **é inviável**.",
+        "Rol **exemplificativo**.",
+        "Ex.: fornecedor **exclusivo**; **artista consagrado** pela crítica ou pela opinião pública; serviço técnico especializado de natureza predominantemente intelectual com profissional de **notória especialização**; **credenciamento**; imóvel cuja localização torne necessária a escolha.",
+        "Vedada para serviços de **publicidade e divulgação**."
+       ]
+      }
+     },
+     {
+      "t": "pegadinha",
+      "errado": "Na licitação dispensável, a competição é inviável, e por isso a Administração pode contratar diretamente.",
+      "certo": "Inviabilidade de competição é **inexigibilidade**. Na **dispensa**, competir seria possível, mas a lei autoriza não licitar.",
+      "texto": "Macete: in**exig**ibilidade = não dá para **exig**ir competição de quem não tem concorrente."
+     },
+     {
+      "t": "sub",
+      "titulo": "Contratos: cláusulas exorbitantes",
+      "texto": "Contrato administrativo não é contrato entre iguais: a Administração tem prerrogativas que seriam abusivas num contrato privado."
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Prerrogativa",
+       "O que permite",
+       "Limite"
+      ],
+      "larguras": [
+       1.4,
+       2.2,
+       2.2
+      ],
+      "linhas": [
+       [
+        "Alteração unilateral",
+        "Modificar o contrato para adequar ao interesse público.",
+        "Acréscimos ou supressões de até **25%** do valor inicial atualizado; **50%** nos acréscimos em **reforma** de edifício ou equipamento (art. 125). Cláusulas econômico-financeiras só mudam com concordância do contratado."
+       ],
+       [
+        "Extinção unilateral",
+        "Encerrar o contrato nas hipóteses do art. 137.",
+        "Por razão de interesse público, com justificativa e indenização devida."
+       ],
+       [
+        "Aplicação de sanções",
+        "Advertência, multa, **impedimento** de licitar e contratar (até 3 anos, no ente) e **declaração de inidoneidade** (3 a 6 anos, todos os entes) (art. 156).",
+        "Com defesa prévia."
+       ],
+       [
+        "Ocupação provisória",
+        "Usar bens e pessoal do contratado em serviços essenciais.",
+        "Para apurar faltas ou na extinção do contrato."
+       ]
+      ],
+      "nota": "**Duração**: serviços e fornecimentos contínuos, até **5 anos**, prorrogáveis até **10** (arts. 106 e 107). Em troca das prerrogativas, o contratado tem direito ao **equilíbrio econômico-financeiro**.",
+      "titulo": "As prerrogativas da Administração (art. 104)"
+     },
+     {
+      "t": "sub",
+      "titulo": "Serviços públicos e concessões"
+     },
+     {
+      "t": "cai",
+      "titulo": "Serviço adequado (Lei 8.987/95, art. 6º)",
+      "texto": "O serviço é prestado **diretamente** ou **delegado** com licitação (CF, art. 175) e deve ter regularidade, continuidade, eficiência, segurança, atualidade, generalidade, cortesia e **modicidade das tarifas**. **Não** é descontinuidade cortar, após **aviso prévio**, por razão técnica ou de segurança ou por **inadimplemento do usuário** (§ 3º)."
+     },
+     {
+      "t": "texto",
+      "texto": "**Concessão**: licitação por **concorrência ou diálogo competitivo**, só para **pessoa jurídica ou consórcio**, prazo determinado. **Permissão**: também com licitação, para **pessoa física ou jurídica**, por **contrato de adesão**, precário e revogável unilateralmente (art. 40)."
+     },
+     {
+      "t": "sub",
+      "titulo": "Como termina a concessão"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Forma",
+       "Quando ocorre",
+       "Detalhe que cai"
+      ],
+      "larguras": [
+       1.1,
+       2.2,
+       2.5
+      ],
+      "linhas": [
+       [
+        "**Encampação**",
+        "Retomada por **interesse público**.",
+        "Exige **lei autorizativa específica** e **prévio pagamento** da indenização (art. 37)."
+       ],
+       [
+        "**Caducidade**",
+        "**Inexecução** total ou parcial pela concessionária.",
+        "Decretada pelo poder concedente após **processo administrativo** com ampla defesa; indenização **posterior**, descontadas multas (art. 38)."
+       ],
+       [
+        "**Rescisão**",
+        "Descumprimento pelo **poder concedente**.",
+        "Iniciativa da concessionária, por **ação judicial**; o serviço não pode parar até o trânsito em julgado (art. 39)."
+       ]
+      ],
+      "nota": "Também extinguem a concessão o **advento do termo** (com reversão dos bens), a **anulação** e a **falência** da concessionária (art. 35). Macete: na **encampação** o Estado quer de volta e paga **antes**; na **caducidade**, quem errou foi a concessionária."
+     },
+     {
+      "t": "sub",
+      "titulo": "Parceria público-privada (Lei 11.079/04)"
+     },
+     {
+      "t": "cai",
+      "rotulo": "Clássico da FGV",
+      "titulo": "PPP: as duas espécies e as vedações",
+      "itens": [
+       "**Patrocinada**: tarifa **+ contraprestação** do Poder Público. **Administrativa**: a Administração é a usuária. Sempre com **sociedade de propósito específico** (art. 9º).",
+       "Vedada com valor inferior a **R$ 10 milhões**, prazo inferior a **5 anos** (máximo **35**) ou objeto **único** de mão de obra, equipamentos ou obra (art. 2º, § 4º)."
+      ]
+     }
+    ],
+    "ts": 38
+   },
+   {
+    "id": "agentes",
+    "nome": "Agentes públicos e responsabilidade do Estado",
+    "descricao": "Quem trabalha para o Estado (cargo, concurso, estabilidade, acumulação) e quando o Estado **paga a conta** pelo dano que seus agentes causam. A **EC 138/2025** mexeu na acumulação de professor.",
+    "rotulo": "cai em toda prova",
+    "base": "CF, arts. 37 a 41 e 37, § 6º",
+    "blocos": [
+     {
+      "t": "sub",
+      "titulo": "Cargo, emprego e função"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Vínculo",
+       "Regime",
+       "Pegada"
+      ],
+      "larguras": [
+       1.3,
+       1.7,
+       2.6
+      ],
+      "linhas": [
+       [
+        "Cargo efetivo",
+        "Estatutário, por **concurso**",
+        "Pode adquirir **estabilidade**."
+       ],
+       [
+        "Cargo em comissão",
+        "Livre nomeação e exoneração",
+        "Só **direção, chefia e assessoramento**; pode ser ocupado por quem não é servidor, respeitados os percentuais mínimos da lei (art. 37, V)."
+       ],
+       [
+        "Função de confiança",
+        "Atribuição extra, com gratificação",
+        "**Exclusiva** de ocupantes de cargo **efetivo** (art. 37, V)."
+       ],
+       [
+        "Emprego público",
+        "CLT, por **concurso**",
+        "Estatais. Não tem a estabilidade do art. 41, mas a dispensa deve ser **motivada** (STF, Tema 1022)."
+       ],
+       [
+        "Temporário",
+        "Contrato por tempo determinado",
+        "Necessidade **temporária** de excepcional interesse público (art. 37, IX)."
+       ]
+      ]
+     },
+     {
+      "t": "lista",
+      "titulo": "Concurso público: o que cai",
+      "colunas": 1,
+      "itens": [
+       "Validade de **até 2 anos**, prorrogável **uma vez** por igual período (art. 37, III).",
+       "Aprovado **dentro do número de vagas** tem **direito subjetivo** à nomeação (STF, Tema 161).",
+       "**SV 44**: psicotécnico só se previsto em **lei**. **SV 43**: proibido provimento em cargo de **outra carreira** sem concurso."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Estabilidade"
+     },
+     {
+      "t": "artigo",
+      "fonte": "CF, art. 41, caput e § 1º",
+      "literal": [
+       "São estáveis após três anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público.",
+       "§ 1º O servidor público estável só perderá o cargo:",
+       "I - em virtude de sentença judicial transitada em julgado;",
+       "II - mediante processo administrativo em que lhe seja assegurada ampla defesa;",
+       "III - mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa."
+      ],
+      "traducao": [
+       "Requisitos: **concurso**, cargo **efetivo**, **3 anos** de exercício e **avaliação especial de desempenho** (§ 4º).",
+       "Também perde o cargo por **excesso de despesa com pessoal** (art. 169, § 4º). Cargo extinto: **disponibilidade** com remuneração proporcional (§ 3º)."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Acumulação de cargos"
+     },
+     {
+      "t": "artigo",
+      "fonte": "CF, art. 37, XVI",
+      "literal": [
+       "é vedada a acumulação remunerada de cargos públicos, exceto, quando houver compatibilidade de horários, observado em qualquer caso o disposto no inciso XI:",
+       "a) a de dois cargos de professor;",
+       "b) a de um cargo de professor com outro de qualquer natureza;",
+       "c) a de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas;"
+      ],
+      "traducao": [
+       "Regra: **não acumula**. Exceções: só com **compatibilidade de horários** e respeitando o **teto**.",
+       "A alínea **b** mudou com a **EC 138/2025**: antes era professor com cargo **técnico ou científico**; agora é professor com cargo **de qualquer natureza**.",
+       "A vedação alcança empregos e funções na administração **indireta** (inciso XVII)."
+      ]
+     },
+     {
+      "t": "novidade",
+      "fonte": "EC 138/2025",
+      "titulo": "Cuidado com material antigo",
+      "texto": "Material anterior a 2025 diz \"professor + técnico ou científico\". Para a prova vale o texto novo: **professor + cargo de qualquer natureza**, com compatibilidade de horários."
+     },
+     {
+      "t": "sub",
+      "titulo": "Responsabilidade civil do Estado"
+     },
+     {
+      "t": "artigo",
+      "fonte": "CF, art. 37, § 6º",
+      "literal": "As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.",
+      "traducao": [
+       "A **pessoa jurídica** responde **objetivamente**: basta conduta, dano e nexo causal, sem discutir culpa.",
+       "O **agente** só responde em **regresso**, se teve **dolo ou culpa** (responsabilidade subjetiva).",
+       "Estatal que explora **atividade econômica** não entra aqui: responde como empresa privada."
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "As teorias",
+      "colunas": [
+       "Teoria",
+       "Como funciona",
+       "Onde aparece"
+      ],
+      "larguras": [
+       1.2,
+       2.4,
+       2.2
+      ],
+      "linhas": [
+       [
+        "**Risco administrativo**",
+        "Responsabilidade objetiva que **admite excludentes**: culpa exclusiva da vítima, caso fortuito ou força maior, fato exclusivo de terceiro. Culpa **concorrente** só reduz a indenização.",
+        "**Regra** do art. 37, § 6º."
+       ],
+       [
+        "**Risco integral**",
+        "Objetiva **sem excludentes**.",
+        "Dano **nuclear** (art. 21, XXIII, d) e, para o STJ, dano **ambiental**."
+       ],
+       [
+        "**Culpa administrativa** (faute du service)",
+        "A vítima prova que o serviço **não funcionou, funcionou mal ou atrasou**.",
+        "**Omissão** genérica do Estado (posição tradicional da doutrina e do STJ)."
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "Tema 940 do STF (dupla garantia)",
+        "texto": "A vítima deve processar **o Estado** ou a prestadora de serviço público. O **agente** é **parte ilegítima** para a ação de indenização; contra ele cabe só o **regresso**, em caso de dolo ou culpa."
+       },
+       {
+        "t": "cai",
+        "titulo": "Outros pontos queridinhos",
+        "itens": [
+         "Concessionária responde objetivamente também perante **não usuário** do serviço (STF, Tema 130).",
+         "**Preso** morto ou ferido na prisão: responsabilidade objetiva, por violação do dever **específico** de proteção (STF, Tema 592).",
+         "Prazo para a vítima: **5 anos** (Decreto 20.910/32)."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "pegadinha",
+      "errado": "Atropelada por ônibus de concessionária de transporte, Maria, que não era passageira, só pode obter indenização se provar a culpa do motorista.",
+      "certo": "A concessionária responde **objetivamente** também perante **terceiros não usuários** do serviço (STF, Tema 130)."
+     },
+     {
+      "t": "questao",
+      "tema": "Responsabilidade civil",
+      "enunciado": "Pedro foi agredido por um policial militar em serviço e quer ser indenizado. Seu advogado pretende ajuizar a ação apenas contra o policial, que tem patrimônio expressivo. Assinale a afirmativa correta.",
+      "alternativas": [
+       "A ação pode ser proposta contra o policial, que responde objetivamente pelos danos.",
+       "A ação deve ser proposta contra o Estado, que responde objetivamente, sendo o policial parte ilegítima; o Estado poderá agir em regresso se houver dolo ou culpa.",
+       "A ação pode ser proposta contra o Estado ou contra o policial, à escolha da vítima.",
+       "O Estado só responde se ficar provada a culpa do policial."
+      ],
+      "gabarito": "B",
+      "comentario": "É a **dupla garantia** do **Tema 940 do STF**: garantia da vítima (o Estado responde objetivamente) e do agente (só responde ao Estado, em regresso, por dolo ou culpa)."
+     }
+    ],
+    "ts": 36
+   },
+   {
+    "id": "improbidade",
+    "nome": "Improbidade, controle e processo",
+    "descricao": "A Lei 8.429/92 **reescrita** pela Lei 14.230/2021 (palavra-chave: **dolo**), quem fiscaliza a Administração e os **prazos** da Lei 9.784/99.",
+    "rotulo": "cai muito",
+    "base": "Lei 8.429/92 · CF, arts. 70 e 71 · Lei 9.784/99",
+    "blocos": [
+     {
+      "t": "sub",
+      "titulo": "Improbidade administrativa"
+     },
+     {
+      "t": "artigo",
+      "fonte": "Lei 8.429/92, art. 1º, § 2º",
+      "literal": "Considera-se dolo a vontade livre e consciente de alcançar o resultado ilícito tipificado nos arts. 9º, 10 e 11 desta Lei, não bastando a voluntariedade do agente.",
+      "traducao": [
+       "**Acabou a improbidade culposa**: até a lesão ao erário (art. 10) exige **dolo**.",
+       "Pegadinha clássica: servidor que, por **negligência**, causou prejuízo **não** comete improbidade (pode responder civil ou disciplinarmente)."
+      ]
+     },
+     {
+      "t": "tabela",
+      "titulo": "Os três tipos e as sanções (art. 12)",
+      "colunas": [
+       "",
+       "Enriquecimento ilícito (art. 9º)",
+       "Lesão ao erário (art. 10)",
+       "Violação de princípios (art. 11)"
+      ],
+      "larguras": [
+       1,
+       1.6,
+       1.6,
+       1.6
+      ],
+      "px": 10.8,
+      "linhas": [
+       [
+        "Exemplo",
+        "Receber propina; usar bem público em proveito próprio",
+        "Facilitar desvio de verba; frustrar licitação com perda patrimonial",
+        "Revelar segredo; frustrar concurso; nepotismo (rol **taxativo**)"
+       ],
+       [
+        "Perda dos bens acrescidos",
+        "**Sim**",
+        "Sim, se houver",
+        "-"
+       ],
+       [
+        "Perda da função",
+        "**Sim**",
+        "**Sim**",
+        "**Não**"
+       ],
+       [
+        "Suspensão dos direitos políticos",
+        "Até **14 anos**",
+        "Até **12 anos**",
+        "**Não**"
+       ],
+       [
+        "Multa civil",
+        "**Equivalente** ao acréscimo patrimonial",
+        "**Equivalente** ao valor do dano",
+        "Até **24 vezes** a remuneração"
+       ],
+       [
+        "Proibição de contratar com o Poder Público",
+        "Até **14 anos**",
+        "Até **12 anos**",
+        "Até **4 anos**"
+       ]
+      ],
+      "nota": "Ressarcimento integral do dano, quando houver, é devido em qualquer caso. Perda da função e suspensão dos direitos políticos só depois do **trânsito em julgado** (art. 20)."
+     },
+     {
+      "t": "macete",
+      "sigla": "14 · 12 · 4",
+      "ts": 50,
+      "titulo": "Os prazos das sanções",
+      "colunas": 3,
+      "min": 30,
+      "itens": [
+       [
+        "14",
+        "**Enriquecimento**: o mais grave, o maior prazo"
+       ],
+       [
+        "12",
+        "**Lesão ao erário**: o do meio"
+       ],
+       [
+        "4",
+        "**Princípios**: só multa e proibição de contratar"
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Prescrição da improbidade"
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "titulo": "Prescrição (art. 23)",
+        "itens": [
+         "**8 anos**, contados da **ocorrência do fato** (ou do fim da permanência).",
+         "Interrompida, recomeça pela **metade** (4 anos): é a prescrição **intercorrente**.",
+         "O ressarcimento ao erário por ato **doloso** de improbidade é **imprescritível** (STF, Tema 897; art. 37, § 5º)."
+        ]
+       },
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "Retroatividade (STF, Tema 1199)",
+        "itens": [
+         "O fim da modalidade **culposa** alcança os casos **sem condenação transitada em julgado**.",
+         "**Não** alcança a coisa julgada.",
+         "Os novos prazos de prescrição **não retroagem**."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Controle da Administração"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Controle",
+       "Quem faz",
+       "Alcance"
+      ],
+      "larguras": [
+       1.1,
+       1.9,
+       2.6
+      ],
+      "linhas": [
+       [
+        "Interno (autotutela)",
+        "A própria Administração",
+        "**Legalidade e mérito**: anula e revoga."
+       ],
+       [
+        "Externo legislativo",
+        "Congresso, com auxílio do **TCU** (arts. 70 e 71)",
+        "Contábil, financeiro, orçamentário, operacional e patrimonial."
+       ],
+       [
+        "Judicial",
+        "Poder Judiciário, quando provocado",
+        "Só **legalidade** (inclui razoabilidade, proporcionalidade e motivos); **não** entra no mérito."
+       ],
+       [
+        "Social",
+        "Cidadão (ação popular, denúncia ao TCU, LAI)",
+        "Qualquer cidadão pode denunciar irregularidades ao Tribunal de Contas (art. 74, § 2º)."
+       ]
+      ]
+     },
+     {
+      "t": "cai",
+      "titulo": "TCU: o que a FGV cobra",
+      "itens": [
+       "**Aprecia** as contas do Presidente com **parecer prévio**; quem **julga** é o Congresso (arts. 71, I, e 49, IX). As dos demais administradores, o TCU **julga** (art. 71, II).",
+       "Pode **sustar ato**; a sustação de **contrato** é do Congresso (art. 71, X e § 1º). Decisão que imputa débito ou multa é **título executivo** (§ 3º).",
+       "**SV 3**: contraditório e ampla defesa no TCU quando o ato beneficia o interessado, **exceto** na apreciação inicial de aposentadoria, reforma e pensão."
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Processo administrativo: os prazos"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Prazo",
+       "Para quê",
+       "Base"
+      ],
+      "larguras": [
+       1,
+       3,
+       1.2
+      ],
+      "linhas": [
+       [
+        "**5 dias**",
+        "Prática de atos, se não houver prazo específico (prorrogável até o dobro); reconsideração pela autoridade antes de subir o recurso",
+        "Arts. 24 e 56, § 1º"
+       ],
+       [
+        "**3 dias úteis**",
+        "Antecedência mínima da intimação para comparecimento",
+        "Art. 26, § 2º"
+       ],
+       [
+        "**10 dias**",
+        "Interpor recurso administrativo; alegações finais",
+        "Arts. 59 e 44"
+       ],
+       [
+        "**15 dias**",
+        "Emissão de parecer obrigatório",
+        "Art. 42"
+       ],
+       [
+        "**30 dias**",
+        "Decidir após a instrução; decidir o recurso (prorrogáveis por igual período, motivadamente)",
+        "Arts. 49 e 59, §§ 1º e 2º"
+       ],
+       [
+        "**5 anos**",
+        "Anular ato favorável ao destinatário, salvo má-fé",
+        "Art. 54"
+       ],
+       [
+        "**3 instâncias**",
+        "Número máximo de instâncias do recurso, salvo lei diversa",
+        "Art. 57"
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "macete",
+        "sigla": "CE · NO · RA",
+        "ts": 44,
+        "titulo": "Não se delega (art. 13)",
+        "colunas": 1,
+        "min": 30,
+        "itens": [
+         [
+          "CE",
+          "**Competência Exclusiva**"
+         ],
+         [
+          "NO",
+          "Atos **NOrmativos**"
+         ],
+         [
+          "RA",
+          "Decisão de **Recursos Administrativos**"
+         ]
+        ]
+       },
+       {
+        "t": "cai",
+        "titulo": "Súmulas vinculantes do processo",
+        "itens": [
+         "**SV 5**: no processo disciplinar, a falta de defesa técnica por advogado **não** ofende a Constituição.",
+         "**SV 21**: é inconstitucional exigir depósito ou arrolamento prévio para recurso administrativo."
+        ]
+       }
+      ],
+      "larguras": [
+       0.85,
+       1.25
+      ]
+     },
+     {
+      "t": "questao",
+      "tema": "Processo administrativo",
+      "enunciado": "Servidor federal recorreu de sanção disciplinar. O Ministro, ao julgar o recurso, entendeu que a pena aplicada era branda e pretende agravá-la. Assinale a afirmativa correta.",
+      "alternativas": [
+       "É vedado agravar a situação do recorrente no julgamento do recurso.",
+       "A pena pode ser agravada, desde que o recorrente seja cientificado para formular alegações antes da decisão.",
+       "A pena pode ser agravada livremente, sem necessidade de ouvir o recorrente.",
+       "O agravamento só é possível em revisão do processo, a qualquer tempo."
+      ],
+      "gabarito": "B",
+      "comentario": "No **recurso**, a Lei 9.784/99 admite a reformatio in pejus, desde que o recorrente seja **cientificado** antes (art. 64, parágrafo único). Na **revisão**, ao contrário, não pode haver agravamento da sanção (art. 65, parágrafo único)."
+     }
+    ],
+    "ts": 38
+   },
+   {
+    "id": "propriedade",
+    "nome": "Intervenção na propriedade e bens públicos",
+    "ts": 38,
+    "descricao": "Do recuo obrigatório à desapropriação: o Estado pode **restringir** ou **tirar** a propriedade. E os bens dele têm regras próprias.",
+    "rotulo": "cai muito",
+    "base": "CF, arts. 5º, XXIV, 182, 184 e 243 · DL 3.365/41 · CC, arts. 98 a 103",
+    "blocos": [
+     {
+      "t": "tabela",
+      "titulo": "Intervenções restritivas",
+      "colunas": [
+       "Forma",
+       "O que é",
+       "Indenização",
+       "Exemplo"
+      ],
+      "larguras": [
+       1.1,
+       2.2,
+       1.4,
+       1.5
+      ],
+      "linhas": [
+       [
+        "Limitação administrativa",
+        "Restrição **geral e abstrata** imposta a todos os proprietários.",
+        "Em regra, **não**",
+        "Recuo de construção, altura máxima de prédios"
+       ],
+       [
+        "Servidão administrativa",
+        "**Direito real** sobre imóvel **específico** para uso pelo Poder Público.",
+        "Só se houver **prejuízo**",
+        "Passagem de linhas de energia ou dutos"
+       ],
+       [
+        "Requisição",
+        "Uso de bens ou serviços em **iminente perigo público** (art. 5º, XXV).",
+        "**Ulterior**, se houver dano",
+        "Ginásio usado para abrigar vítimas de enchente"
+       ],
+       [
+        "Ocupação temporária",
+        "Uso **transitório** de imóvel, em regra vizinho a obra pública.",
+        "Se houver dano",
+        "Terreno ao lado usado para guardar máquinas"
+       ],
+       [
+        "Tombamento",
+        "Proteção do patrimônio histórico, artístico e cultural (DL 25/37).",
+        "Em regra, **não**",
+        "Casarão no centro histórico"
+       ]
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Desapropriação"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Espécie",
+       "Quem desapropria",
+       "Indenização"
+      ],
+      "larguras": [
+       2,
+       1.4,
+       2.2
+      ],
+      "linhas": [
+       [
+        "Necessidade, utilidade pública ou interesse social (art. 5º, XXIV)",
+        "Todos os entes",
+        "**Prévia, justa e em dinheiro**"
+       ],
+       [
+        "Urbana sancionatória: imóvel não edificado, subutilizado ou não utilizado (art. 182, § 4º, III)",
+        "**Município**, depois de parcelamento ou edificação compulsórios e IPTU progressivo no tempo",
+        "**Títulos da dívida pública**, aprovados pelo Senado, resgatáveis em até **10 anos**"
+       ],
+       [
+        "Rural para reforma agrária: imóvel que não cumpre a função social (art. 184)",
+        "**União**",
+        "**Títulos da dívida agrária**, resgatáveis em até **20 anos**; benfeitorias úteis e necessárias em **dinheiro**"
+       ],
+       [
+        "Confiscatória: cultura ilegal de psicotrópicos ou trabalho escravo (art. 243)",
+        "União",
+        "**Nenhuma**"
+       ]
+      ],
+      "nota": "Não podem ser desapropriadas para reforma agrária a **pequena e média propriedade rural**, se o proprietário não tiver outra, e a **propriedade produtiva** (art. 185)."
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "cai",
+        "titulo": "Procedimento (DL 3.365/41)",
+        "itens": [
+         "Fase **declaratória** (decreto) e fase **executória** (acordo ou ação).",
+         "O decreto caduca em **5 anos** (utilidade pública) ou **2 anos** (interesse social, Lei 4.132/62).",
+         "Na ação, a contestação só discute **vício do processo ou preço** (art. 20).",
+         "**Imissão provisória** na posse: urgência + depósito."
+        ]
+       },
+       {
+        "t": "cai",
+        "rotulo": "Clássico da FGV",
+        "titulo": "Desapropriação indireta e tredestinação",
+        "itens": [
+         "**Indireta**: o Estado se apossa sem processo; o dono pede indenização (não pode reivindicar o bem já afetado).",
+         "**Tredestinação lícita**: o bem vai para **outro fim público**. Válida.",
+         "**Ilícita**: vai para fim privado ou desvio. Gera **retrocessão**.",
+         "Bens públicos: União desapropria de Estados e Municípios; Estados, de Municípios, com **autorização legislativa**."
+        ]
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "titulo": "Bens públicos"
+     },
+     {
+      "t": "tabela",
+      "colunas": [
+       "Espécie (CC, art. 99)",
+       "Exemplo",
+       "Pode alienar?"
+      ],
+      "larguras": [
+       1.6,
+       2,
+       1.8
+      ],
+      "linhas": [
+       [
+        "Uso comum do povo",
+        "Rios, mares, ruas, praças",
+        "**Não**, enquanto mantiver a destinação"
+       ],
+       [
+        "Uso especial",
+        "Prédios de repartições, escolas, hospitais",
+        "**Não**, enquanto afetado"
+       ],
+       [
+        "Dominicais",
+        "Terras devolutas, prédio desocupado sem destinação",
+        "**Sim**, observada a lei (desafetado)"
+       ]
+      ]
+     },
+     {
+      "t": "duas",
+      "blocos": [
+       {
+        "t": "lista",
+        "titulo": "Características",
+        "colunas": 1,
+        "itens": [
+         "**Inalienabilidade** relativa (CC, arts. 100 e 101).",
+         "**Impenhorabilidade**: o Estado paga por **precatório** (CF, art. 100).",
+         "**Imprescritibilidade**: não há **usucapião** de bem público (CF, arts. 183, § 3º, e 191; Súmula 340 do STF).",
+         "**Não onerabilidade**: não podem ser dados em garantia."
+        ]
+       },
+       {
+        "t": "pegadinha",
+        "errado": "Os bens dominicais, por não terem destinação pública, podem ser adquiridos por usucapião.",
+        "certo": "**Nenhum** bem público, nem o dominical, pode ser usucapido (Súmula 340 do STF)."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cta": {
+   "titulo": [
+    "Salva e",
+    "[[revisa]]"
+   ],
+   "texto": "Administrativo cai em peso na 1ª fase e tem tudo pra virar ponto garantido. Me segue para mais resumos da OAB.",
+   "passos": [
+    "Revise as **tabelas** comparativas na véspera.",
+    "Refaça as **questões** sem olhar o gabarito.",
+    "Leia os artigos citados no **Vade Mecum**: a FGV copia a lei seca."
+   ],
+   "botao": "Seguir @liberofilho"
+  }
  }
 ]
