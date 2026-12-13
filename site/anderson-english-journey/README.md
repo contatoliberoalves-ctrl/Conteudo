@@ -17,3 +17,15 @@ Plataforma de inglês refeita do zero (aluno e professor), publicada em https://
 - **Teste de nivelamento:** `NIV_Q` no `index.html`; define nível, objetivo e meta diária da conta.
 - **Aulas ao vivo:** o professor publica título, data, link e gravações em "Aulas" (`ej-aulas`); o aluno entra pelo link e a presença fica registrada na conta.
 - **App instalável e offline:** `python3 montar.py` gera `dist/` (fora do git) com `<head>`, `manifest.webmanifest`, `sw.js` e ícones, para hospedar em qualquer servidor estático com https. No Artifact do claude.ai isso não funciona (sem service worker). Ao publicar versão nova, troque `VERSAO` no `sw.js`.
+
+## Versão 7: cursos, níveis, PDF, comentários e área do professor
+
+- **Cursos** (aba nova do aluno): Inglês com a Bíblia e missões, para viagens, para jogos e para negócios. Cada curso tem módulos e aulas; a aula abre com objetivo, vocabulário e frases com áudio, exercícios, PDF e comentários. Os versículos usam a King James (domínio público). O conteúdo novo deve ser revisado pelo professor.
+- **Níveis**: A0 a C1, escolhidos pelo aluno (ou pelo teste, ou pelo professor na ficha). Os conteúdos do nível ficam marcados.
+- **Como você aprende aqui**: ciclo Aprender → Praticar → Revisar → Usar na tela Hoje, com as tarefas passadas pelo professor.
+- **Missões**: marcos de longo prazo e três campanhas novas.
+- **Progresso**: período de 7/14/30 dias, XP por dia com meta, evolução do acerto, radar por área, lições por tipo, calendário de estudo, últimas lições, andamento dos cursos e relatório em PDF.
+- **Comentários**: o aluno comenta a aula; só aparece para todos depois de aprovado pelo professor (que pode responder, ocultar ou excluir).
+- **PDF**: jsPDF (cdnjs). No claude.ai o download usa a capacidade `downloads` (publicar com `capabilities: {downloads: true}`); hospedado fora, usa download comum.
+- **Professor**: Visão geral (números da turma e prioridades), Alunos (busca, filtro, ficha completa com nível, meta, tarefas, anotações, gráficos, relatório, zerar progresso), Conteúdo (ocultar curso, estatística por aula, link de material, PDF), Comentários, Relatórios (comparativo, CSV e PDF da turma).
+- Dados: tudo em `localStorage` deste aparelho (`ej-contas`, `ej-v5*`, `ej-cfg`, `ej-coment`, `ej-aulas`). Lucas e Camila são contas de exemplo com histórico gerado.

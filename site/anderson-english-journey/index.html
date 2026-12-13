@@ -749,6 +749,109 @@ canvas.confete { position: fixed; inset: 0; z-index: 300; pointer-events: none; 
 .niv-selo { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 40px; color: var(--navy); background: var(--gold); box-shadow: inset 0 0 0 4px var(--card), 0 0 0 3px var(--gold) }
 .grav-in { flex: 1; min-width: 0; min-height: 38px; border: 1.5px solid var(--line); border-radius: var(--r); padding: 6px 10px; font-size: 14px; background: #fff }
 @media (max-width: 400px) { .stat.fogo .rot-l, .stat.xp .rot-l { display: none } .stat { padding: 5px 7px } }
+
+/* ===== cursos, níveis, aula, comentários, gráficos e professor ===== */
+.abas-baixo { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 2px }
+.abas-baixo::-webkit-scrollbar { display: none }
+.abas-baixo button { flex: 1 0 auto; min-width: 50px; padding: 6px 5px; font-size: 12px }
+.niveis-l { display: grid; gap: 8px }
+.nivel-o { display: flex; gap: 14px; align-items: center; text-align: left; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); width: 100% }
+.nivel-o .nv { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--display); font-weight: 800; font-size: 21px }
+.nivel-o b { display: block; font-size: 16px } .nivel-o small { display: block; color: var(--muted); font-size: 13px } .nivel-o .pode { color: var(--navy-3); font-weight: 600 }
+.nivel-o:hover { border-color: var(--navy) }
+.nivel-o[aria-pressed="true"] { border-color: var(--navy); background: #FFF6DC; box-shadow: inset 6px 0 0 var(--gold) }
+.nivel-o[aria-pressed="true"] .nv { background: var(--red) }
+.cursos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)) }
+.curso-c { display: grid; grid-template-rows: auto 1fr; text-align: left; padding: 0; background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; box-shadow: var(--sombra); transition: transform .25s var(--mola) }
+.curso-c:hover { transform: translateY(-4px) }
+.capa-c { position: relative; display: grid; place-items: center; min-height: 118px; background: var(--c); color: #ffffff38 }
+.capa-c > svg { width: 84px; height: 84px }
+.topo-c { position: absolute; inset: 10px 10px auto 10px; display: flex; justify-content: space-between; gap: 6px }
+.topo-c .etq { background: #fff; color: var(--ink) }
+.corpo-c { display: grid; gap: 8px; padding: 16px; align-content: start }
+.corpo-c b { font-family: var(--display); font-size: 24px; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; color: var(--navy) }
+.corpo-c small { color: var(--muted); font-size: 13.5px }
+.rodape-c { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--navy-3) }
+.curso-capa { position: relative; overflow: hidden; display: grid; gap: 18px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; padding: clamp(20px, 3vw, 32px); border-radius: var(--r); background: var(--c); color: #fff; border: 1.5px solid var(--ink); box-shadow: var(--sombra) }
+.curso-capa .fundo-ic { position: absolute; right: -20px; bottom: -30px; width: 200px; height: 200px; opacity: .13; pointer-events: none }
+.curso-capa h1 { color: #fff; font-size: clamp(32px, 5vw, 52px); margin: 6px 0 } .curso-capa p { color: #ffffffd9; max-width: 52ch }
+.curso-prog { position: relative; display: grid; gap: 8px; justify-items: start } .curso-prog b { font-size: 44px; line-height: 1 } .curso-prog .barra-p { width: 100% }
+@media (max-width: 700px) { .curso-capa { grid-template-columns: minmax(0, 1fr) } }
+.modulo { display: grid; gap: 10px } .modulo header h2 { font-size: clamp(22px, 3vw, 28px) }
+.aulas-l { display: grid; gap: 8px }
+.aula-l { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); min-width: 0 }
+.aula-l:hover { border-color: var(--navy-3) }
+.aula-l .bola { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--paper-2); border: 2px solid var(--line); font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--navy) }
+.aula-l .bola svg { width: 18px; height: 18px }
+.aula-l.feita .bola { background: var(--ok); border-color: var(--ok); color: #fff }
+.aula-l.atual { border-color: var(--navy); box-shadow: inset 6px 0 0 var(--gold) } .aula-l.atual .bola { background: var(--gold); border-color: var(--gold) }
+.txt-a { flex: 1; min-width: 0 } .txt-a b { display: block; font-size: 15.5px } .txt-a small { color: var(--muted); font-size: 13px }
+.folha-c.larga { width: min(720px, 100%) }
+.etapas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.etapas li { padding: 10px 12px; background: var(--card); border: 1.5px solid var(--line); border-top: 4px solid var(--line); border-radius: var(--r) }
+.etapas li.ok { border-top-color: var(--ok) } .etapas b { display: block; font-size: 14px } .etapas small { color: var(--muted); font-size: 12px }
+@media (max-width: 520px) { .etapas { grid-template-columns: minmax(0, 1fr) } }
+@media (min-width: 560px) { .exemplos.dupla { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.extras { display: grid; gap: 14px; border-top: 2px dashed var(--line); padding-top: 16px }
+.acoes-x { display: flex; gap: 8px; flex-wrap: wrap } .acoes-x .btn svg, .btn.peq svg { width: 16px; height: 16px }
+.coment { display: grid; gap: 10px }
+.com { padding: 12px 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); display: grid; gap: 6px }
+.com.pendente { border-style: dashed; background: #FFF9E8 } .com small { color: var(--muted); font-size: 12.5px } .com p { font-size: 14.5px; overflow-wrap: anywhere }
+.resp-c { display: flex; gap: 10px; align-items: flex-start; padding: 10px; background: var(--paper-2); border-radius: var(--r) } .resp-c img { border-radius: 50%; object-fit: cover; flex: none }
+.com-form { display: grid; gap: 8px } .com-form textarea { min-height: 70px } .com-form .btn { justify-self: start }
+.ciclo { display: grid; gap: 14px; padding: 18px 20px; background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--r); box-shadow: var(--sombra) }
+.ciclo-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.ciclo-l button { display: flex; gap: 10px; align-items: center; text-align: left; width: 100%; height: 100%; padding: 12px; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r) }
+.ciclo-l button:hover { border-color: var(--navy) }
+.ciclo-l .ci { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff } .ciclo-l .ci svg { width: 20px; height: 20px }
+.ciclo-l li.ok .ci { background: var(--ok) } .ciclo-l li.ok button { background: #EEF7F1; border-color: #B9DCC6 }
+.ciclo-l b { display: block; font-size: 14.5px } .ciclo-l small { color: var(--muted); font-size: 12.5px }
+@media (max-width: 900px) { .ciclo-l { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 460px) { .ciclo-l { grid-template-columns: minmax(0, 1fr) } }
+.tarefas-prof { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px }
+.marcos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) }
+.marco { display: flex; gap: 12px; padding: 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); box-shadow: var(--sombra) }
+.marco .mi { flex: none; width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; background: var(--c); color: #fff } .marco .mi svg { width: 22px; height: 22px }
+.marco > div { flex: 1; min-width: 0; display: grid; gap: 6px } .marco b { font-size: 14.5px } .marco small { color: var(--muted); font-size: 12.5px }
+.tiers { display: flex; gap: 5px } .tiers span { min-width: 30px; padding: 1px 6px; text-align: center; border-radius: 3px; background: var(--paper-2); color: var(--muted); font-size: 11.5px; font-weight: 800 } .tiers span.on { background: var(--c); color: #fff }
+.bloco-g { display: grid; gap: 12px; align-content: start; min-width: 0 }
+.vazio-g { color: var(--muted); font-size: 14px; padding: 14px; background: var(--paper-2); border-radius: var(--r) }
+.graf.radar { height: 236px; max-width: 320px; justify-self: center }
+.barras-h { display: grid; gap: 9px }
+.barras-h > div { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13.5px; font-weight: 700 }
+.barras-h.cursos-p > div, .barras-h.habs-p > div { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto }
+.barras-h span { min-width: 0; overflow-wrap: anywhere } .barras-h span small { display: block; color: var(--muted); font-weight: 500; font-size: 12px } .barras-h b { min-width: 34px; text-align: right; color: var(--navy) }
+.calor { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 300px }
+.calor small { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted) }
+.calor i { aspect-ratio: 1; border-radius: 4px; background: var(--paper-2); border: 1px solid var(--line) } .calor i.vago { visibility: hidden }
+.calor i.on { background: rgb(30 78 140 / var(--f)); border-color: transparent }
+.kpis.k8, .kpis.k6 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (min-width: 760px) { .kpis.k8 { grid-template-columns: repeat(4, minmax(0, 1fr)) } .kpis.k6 { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (min-width: 1280px) { .kpis.k6 { grid-template-columns: repeat(6, minmax(0, 1fr)) } }
+.kpis.k8 .kpi b, .kpis.k6 .kpi b { font-size: clamp(26px, 3vw, 34px) }
+.kpi.alerta { border-color: var(--red); box-shadow: inset 0 4px 0 var(--red), var(--sombra) }
+.tabela-r { overflow-x: auto; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; max-width: 100% }
+.tabela-r table { border-collapse: collapse; width: 100%; font-size: 13.5px }
+.tabela-r th { text-align: left; padding: 9px 12px; background: var(--paper-2); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap }
+.tabela-r td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap }
+.tabela-r td:first-child { white-space: normal; min-width: 170px } .tabela-r td small { display: block; color: var(--muted); font-size: 12px; font-weight: 500 }
+.tabela-r tr[hidden] { display: none }
+.quem { display: flex; gap: 10px; align-items: center } .avatar.peq { width: 34px; height: 34px; font-size: 17px; flex: none }
+.acoes-t { display: flex; gap: 6px }
+.mat-link { width: 190px; min-height: 38px; border: 1.5px solid var(--line); border-radius: var(--r); padding: 6px 10px; font-size: 13px; background: #fff } .mat-link:focus { outline: 3px solid var(--gold) } .mat-link.ruim { border-color: var(--red) }
+.barra-filtros { display: flex; gap: 12px; flex-wrap: wrap; align-items: end }
+.ficha-topo { display: flex; gap: 16px; align-items: center; flex-wrap: wrap } .ficha-topo > .avatar { width: 64px; height: 64px; font-size: 30px; flex: none }
+.ft-nome { flex: 1 1 240px; min-width: 0 } .ft-nome h1 { font-size: clamp(30px, 4vw, 44px) } .ft-acoes { display: flex; gap: 8px; flex-wrap: wrap }
+.tarefa-nova { display: grid; gap: 10px; padding: 12px; background: var(--paper-2); border-radius: var(--r) }
+.lista-s { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+.lista-s li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r) }
+.lista-s li > span:first-child { flex: 1; min-width: 0 } .lista-s b { display: block; font-size: 14px } .lista-s small { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere }
+.lista-s .btn { padding: 6px 8px; min-height: 34px }
+.msg-pronta { display: grid; gap: 6px; border-top: 1px dashed var(--line); padding-top: 12px } .msg-pronta textarea { width: 100%; border: 1.5px solid var(--line); border-radius: var(--r); padding: 10px; font-size: 14px; background: #fff; resize: vertical }
+.zona-risco { display: grid; gap: 6px; justify-items: start; border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px }
+.btn.perigo { background: var(--red); color: #fff; border-color: var(--red) }
+.com-mod { display: grid; gap: 12px } .com-txt { font-family: var(--serif); font-size: 17px; padding: 12px 14px; background: var(--paper-2); border-left: 4px solid var(--gold); border-radius: var(--r); overflow-wrap: anywhere }
+.com-mod textarea { min-height: 64px }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -827,6 +930,7 @@ canvas.confete { position: fixed; inset: 0; z-index: 300; pointer-events: none; 
 <div id="camada"></div>
 <div id="folha"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ================== DADOS ================== */
 const FOTO = 'anderson.webp';
@@ -1020,9 +1124,9 @@ const conta = () => CONTAS.lista.find(c => c.id === CONTAS.atual) || CONTAS.list
 const nomeAluno = () => conta().nome, primeiroNome = () => conta().nome.split(' ')[0], inicial = () => conta().nome[0].toUpperCase();
 const mrzNome = () => { const t = conta().nome.normalize('NFD').replace(/[^a-zA-Z ]/g, '').toUpperCase().split(' ').filter(Boolean); return `${t.length > 1 ? t[t.length - 1] : ''}&lt;&lt;${t[0] || ''}`; };
 const chaveE = id => id === 'demo' ? 'ej-v5' : 'ej-v5-' + id;
-const baseDemo = () => Object.assign(PADRAO(), { presencas: { 'a-1009': 1, 'a-1002': 1 } });
+const baseDemo = () => Object.assign(PADRAO(), { presencas: { 'a-1009': 1, 'a-1002': 1 } }, semente('demo'));
 const NOVO = () => Object.assign(PADRAO(), { xp: 0, xpHoje: 0, seq: 0, feito: {}, carimbos: [], tarefas: {}, prep: {}, xpSemana: [0, 0, 0, 0, 0, 0, 0], trilhas: {}, cartoes: {}, erros: [], lidas: 0, semLicoes: 0, semOuvidos: 0, diasMeta: 0, presencas: {}, vista: 'hoje' });
-function carregaE(id) { const c = CONTAS.lista.find(x => x.id === id); const base = c && c.demo ? baseDemo() : NOVO(); try { return Object.assign(base, JSON.parse(localStorage.getItem(chaveE(id)) || 'null') || {}); } catch { return base; } }
+function carregaE(id) { const c = CONTAS.lista.find(x => x.id === id); const base = c && c.demo ? baseDemo() : c && c.exemplo ? baseExemplo(id) : NOVO(); try { return Object.assign(base, JSON.parse(localStorage.getItem(chaveE(id)) || 'null') || {}); } catch { return base; } }
 let E = carregaE(CONTAS.atual);
 const salva = () => { try { localStorage.setItem(chaveE(CONTAS.atual), JSON.stringify(E)); } catch {} };
 /* missões e meta são do dia: num dia novo de verdade, zeram (a data fictícia da demonstração não muda) */
@@ -1039,7 +1143,7 @@ function toast(t) { $$('.toast').forEach(x => x.remove()); const d = document.cr
 function contaAte(el, para, ms = 900) { if (!el) return; if (calmo) { el.textContent = para; return; } const de = +el.dataset.v || 0, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); el.textContent = Math.round(de + (para - de) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); else el.dataset.v = para; }; requestAnimationFrame(f); }
 const normaliza = s => s.toLowerCase().replace(/[’]/g, "'").replace(/[.,!?"]/g, '').replace(/\s+/g, ' ').trim();
 const embaralha = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const ganha = (n, el) => { if (!n) return; E.xp += n; E.xpHoje += n; E.xpSemana[2] += n; if (el) xpVoa(el, n); if (bateMeta() && !L) setTimeout(() => toast(`Meta do dia batida: ${E.seq} dias seguidos!`), 1200); };
+const ganha = (n, el) => { if (!n) return; logDia('xp', n); E.xp += n; E.xpHoje += n; E.xpSemana[2] += n; if (el) xpVoa(el, n); if (bateMeta() && !L) setTimeout(() => toast(`Meta do dia batida: ${E.seq} dias seguidos!`), 1200); };
 
 /* áudio: três velocidades */
 const VEL = { lento: .5, normal: .8, rapido: 1.05 };
@@ -1075,7 +1179,7 @@ function fala(texto, o = {}) {
   if (texto.length > 14 && !o.semConta) contaOuvido();
   return true;
 }
-function contaOuvido() { E.dia.ouvidos++; E.ouvidosTotal++; E.semOuvidos = (E.semOuvidos || 0) + 1; if (E.ouvidosTotal >= 10 && !L) { const c = ganhaCarimbo('ouvinte'); if (c) toast(`Novo carimbo: ${c.lugar} · ${c.t}`); } salva(); }
+function contaOuvido() { logDia('ouv', 1); E.dia.ouvidos++; E.ouvidosTotal++; E.semOuvidos = (E.semOuvidos || 0) + 1; if (E.ouvidosTotal >= 10 && !L) { const c = ganhaCarimbo('ouvinte'); if (c) toast(`Novo carimbo: ${c.lugar} · ${c.t}`); } salva(); }
 const para = () => { falaN++; if (temVoz()) speechSynthesis.cancel(); $$('.tocando').forEach(b => { b.classList.remove('tocando'); b.closest('.player')?.classList.remove('tocando-g'); }); };
 function confete() {
   if (calmo) return; const c = document.createElement('canvas'); c.className = 'confete'; document.body.append(c);
@@ -1088,8 +1192,8 @@ function xpVoa(el, n) { if (!el) return; const r = el.getBoundingClientRect(); c
 function ganhaCarimbo(id) { if (E.carimbos.includes(id)) return null; E.carimbos.push(id); return CARIMBOS.find(c => c.id === id); }
 
 /* ================== NAVEGAÇÃO ================== */
-const VISTAS_A = [['hoje', 'Hoje', 'i-casa'], ['jornada', 'Jornada', 'i-mapa'], ['missoes', 'Missões', 'i-bandeira'], ['treino', 'Treino', 'i-treino'], ['semana', 'Semana', 'i-cal'], ['aulas', 'Aulas', 'i-video'], ['progresso', 'Progresso', 'i-grafico']];
-const VISTAS_P = [['p-geral', 'Visão geral', 'i-casa'], ['p-alunos', 'Alunos', 'i-pessoas'], ['p-corr', 'Correções', 'i-lapis'], ['p-aulas', 'Aulas', 'i-video'], ['p-criar', 'Criar exercício', 'i-mais']];
+const VISTAS_A = [['hoje', 'Hoje', 'i-casa'], ['jornada', 'Jornada', 'i-mapa'], ['cursos', 'Cursos', 'i-livro'], ['missoes', 'Missões', 'i-bandeira'], ['treino', 'Treino', 'i-treino'], ['semana', 'Semana', 'i-cal'], ['aulas', 'Aulas', 'i-video'], ['progresso', 'Progresso', 'i-grafico']];
+const VISTAS_P = [['p-geral', 'Visão geral', 'i-casa'], ['p-alunos', 'Alunos', 'i-pessoas'], ['p-conteudo', 'Conteúdo', 'i-livro'], ['p-coment', 'Comentários', 'i-fala'], ['p-corr', 'Correções', 'i-lapis'], ['p-aulas', 'Aulas', 'i-video'], ['p-relat', 'Relatórios', 'i-grafico'], ['p-criar', 'Criar exercício', 'i-mais']];
 function navega(v) { para(); E.vista = v; salva(); render(); scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); }
 function trocaModo(m) { E.modo = m; E.vista = m === 'aluno' ? 'hoje' : 'p-geral'; salva(); render(); }
 $$('[data-modo]').forEach(b => b.onclick = () => trocaModo(b.dataset.modo));
@@ -1104,7 +1208,7 @@ function render() {
   $$('[data-v]').forEach(b => b.onclick = () => navega(b.dataset.v));
   $('#nome-vista').textContent = lista.find(v => v[0] === E.vista)[1];
   stats();
-  const V = { hoje: vHoje, jornada: vJornada, missoes: vMissoes, treino: vTreino, semana: vSemana, aulas: vAulas, progresso: vProgresso, 'p-geral': pGeral, 'p-alunos': pAlunos, 'p-corr': pCorr, 'p-aulas': pAulas, 'p-criar': pCriar };
+  const V = { cursos: vCursos, 'p-conteudo': pConteudo, 'p-coment': pComent, 'p-relat': pRelat, hoje: vHoje, jornada: vJornada, missoes: vMissoes, treino: vTreino, semana: vSemana, aulas: vAulas, progresso: vProgresso, 'p-geral': pGeral, 'p-alunos': pAlunos, 'p-corr': pCorr, 'p-aulas': pAulas, 'p-criar': pCriar };
   $('#main').innerHTML = `<div class="vista">${V[E.vista]()}</div>`;
   (POS[E.vista] || (() => {}))();
 }
@@ -1155,7 +1259,8 @@ function vHoje() {
   const sub = !pr ? 'Você concluiu as paradas abertas. Siga no treino.' : pr.p.bau ? 'Recompensa · abra no mapa da jornada' : pronta ? `${Lc.tipo} · ${u.titulo}` : 'O professor ainda está preparando esta parada';
   const acao = pronta ? 'Embarcar' : pr && pr.p.bau ? 'Abrir no mapa' : 'Ir para o treino';
   return `<div class="cab"><span class="olho">Quarta-feira, 14 de outubro</span><h1>Good afternoon, <em>${esc(primeiroNome())}.</em></h1><p>Uma missão curta por dia vale mais que uma maratona no fim de semana.</p></div>
-  ${E.nivelado ? '' : `<section class="niv-banner"><div><span class="olho">Antes de embarcar</span><h3>Descubra o seu nível em 3 minutos</h3><p>Doze perguntas rápidas definem por onde começar, o seu objetivo e a sua meta diária.</p></div><button class="btn ouro" type="button" data-nivel>Fazer o teste</button></section>`}
+  ${E.nivelado ? '' : `<section class="niv-banner"><div><span class="olho">Antes de embarcar</span><h3>Descubra o seu nível em 3 minutos</h3><p>Doze perguntas rápidas definem por onde começar, o seu objetivo e a sua meta diária.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ouro" type="button" data-nivel>Fazer o teste</button><button class="btn linha" type="button" data-niveis>Escolher meu nível</button></div></section>`}
+  ${cicloH()}
   <div class="grade g-hoje">
     <section class="bilhete" aria-label="Missão de agora">
       <div class="bilhete-arte">${cena(u.cena)}<span class="cia">Cartão de embarque · missão de agora</span></div>
@@ -1478,7 +1583,8 @@ function resultado() {
     if (L.base.passos.some(p => p.t === 'ler')) { E.lidas = (E.lidas || 0) + 1; if (E.lidas >= 3) push('leitor'); }
     const tr = L.base.trilha; if (tr) { const T = TRILHAS.find(t => t.id === tr); const idx = T.licoes.indexOf(L.id) + 1; E.trilhas[tr] = Math.max(E.trilhas[tr] || 0, idx); if (E.trilhas[tr] >= T.licoes.length) push('trilha'); }
     if (E.ouvidosTotal >= 10) push('ouvinte');
-    registraHab(L.id, precisao);
+    registraHab(L.id, precisao); logLicao(L.id, precisao, xpGanho, tempo);
+    if (L.id.startsWith('c-')) E.dia.aulas = (E.dia.aulas || 0) + 1; if (L.id === 'erros') E.dia.revisou = true; (E.tarefasProf || []).forEach(t => { if (t.id === L.id) t.ok = true; });
     E.semLicoes = (E.semLicoes || 0) + 1; if (L.id.startsWith('f-')) E.dia.fund = (E.dia.fund || 0) + 1;
   }
   const novos = CARIMBOS.filter(c => E.carimbos.includes(c.id) && !tinha.has(c.id));
@@ -1575,7 +1681,7 @@ function decide(r) {
 function bibliotecaH() {
   const nv = E.filtroN || 'todos';
   const itens = [...Object.entries(LEITURAS).map(([k, r]) => ({ k, r, tipo: 'Texto' })), ...Object.entries(DIALOGOS).map(([k, r]) => ({ k, r, tipo: 'Diálogo' }))].filter(x => nv === 'todos' || x.r.nivel === nv);
-  return `<div class="mini" style="flex-wrap:wrap"><div class="filtro-n" role="group" aria-label="Nível">${['todos', 'A1', 'A2', 'B1'].map(n => `<button type="button" data-nv="${n}" aria-pressed="${nv === n}">${n === 'todos' ? 'Todos os níveis' : n}</button>`).join('')}</div>${velH()}</div>
+  return `<div class="mini" style="flex-wrap:wrap"><div class="filtro-n" role="group" aria-label="Nível">${['todos', 'A1', 'A2', 'B1', 'B2'].map(n => `<button type="button" data-nv="${n}" aria-pressed="${nv === n}">${n === 'todos' ? 'Todos os níveis' : n}</button>`).join('')}</div>${velH()}</div>
   <div class="biblioteca">${itens.map(({ k, r, tipo }) => `<article class="livro"><div class="capa-l" style="--c:${r.c}">${ic(r.ic)}<span class="tipo-l">${tipo} · ${r.nivel}</span></div><div class="corpo-l"><h3>${esc(r.titulo)}</h3><p class="mudo" style="font-size:13.5px">${tipo === 'Texto' ? esc(r.texto[0].slice(0, 84)) + '…' : `${r.a[0]} e ${r.b[0]} · ${r.linhas.length} falas`}</p><div class="acoes-l" style="flex-wrap:wrap"><button class="btn azul peq" type="button" data-livre="${tipo === 'Texto' ? 'ler' : 'dialogo'}:${k}">${ic(tipo === 'Texto' ? 'i-livro' : 'i-fone')}${tipo === 'Texto' ? 'Ler e ouvir' : 'Ouvir conversa'}</button>${tipo === 'Texto' ? `<button class="btn linha peq" type="button" data-livre="escutar:${k}">${ic('i-fone')}Só ouvir</button>` : ''}<button class="btn linha peq" type="button" data-livre="${tipo === 'Texto' ? 'ditadoT' : 'ditadoD'}:${k}">${ic('i-lapis')}Ditado</button><span class="etq">${r.min} min</span></div></div></article>`).join('')}</div>`;
 }
 POS.treino = () => {
@@ -1631,7 +1737,7 @@ function abreContas() {
   $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c" role="dialog" aria-modal="true" aria-label="Contas" style="--c:var(--navy)"><div class="folha-capa">${ic('i-pessoas', 'class="fundo-ic"')}<div class="mini"><span class="etq" style="background:#ffffff2b;color:#fff">Contas de aluno</span><button class="fechar" type="button" id="folha-x" aria-label="Fechar" style="color:#fff">${ic('i-x')}</button></div><h2>Quem está estudando?</h2><p>Cada aluno tem o seu progresso, o seu nível e os seus carimbos.</p></div>
     <div class="aula"><section>${linhas}</section>
       <form id="f-conta" class="nova-conta" novalidate><span class="olho">Criar conta de aluno</span><label class="campo">Nome<input id="nc-nome" autocomplete="name" maxlength="40"></label><label class="campo">E-mail (opcional)<input id="nc-email" type="email" autocomplete="email" maxlength="80"></label><p class="erro-f" id="nc-erro" hidden></p><button class="btn ouro" type="submit">Criar e fazer o teste de nível</button></form>
-      <section style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn linha peq" type="button" data-nivel>Refazer teste de nivelamento</button></section>
+      <section style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn azul peq" type="button" data-niveis>Escolher meu nível</button><button class="btn linha peq" type="button" data-nivel>Refazer teste de nivelamento</button></section>
       <p class="mudo" style="font-size:12.5px">Nesta versão as contas ficam guardadas neste aparelho, sem senha. O login com senha e o progresso na nuvem entram quando a plataforma for hospedada.</p></div></div></div>`;
   $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha')._dono = document.activeElement; $('#folha-x').focus({ preventScroll: true });
   $$('#folha [data-conta]').forEach(b => b.onclick = () => { trocaConta(b.dataset.conta); toast(`Olá, ${primeiroNome()}!`); });
@@ -1775,7 +1881,7 @@ const NIVEIS_H = [
 ];
 const valorHab = h => (E.hab && E.hab[h.id] != null) ? E.hab[h.id] : h.base;
 const nivelHab = v => NIVEIS_H.find(n => v >= n.min);
-function registraHab(id, precisao) { const tags = LIC_HAB[id]; if (!tags) return; E.hab = E.hab || {}; tags.forEach(t => { const h = HABS.find(x => x.id === t); E.hab[t] = Math.round(valorHab(h) * .7 + precisao * .3); }); E.hist = [...(E.hist || []), { id, p: precisao }].slice(-40); }
+function registraHab(id, precisao) { const tags = LIC_HAB[id]; if (!tags) return; E.hab = E.hab || {}; tags.forEach(t => { const h = HABS.find(x => x.id === t); E.hab[t] = Math.round(valorHab(h) * .7 + precisao * .3); }); }
 function palavrasAprendidas() {
   const vistas = new Map();
   Object.keys(E.feito).forEach(id => (LICOES[id]?.palavras || []).forEach(w => vistas.set(w, 'licao')));
@@ -1796,7 +1902,7 @@ function vProgresso() {
   const pal = palavrasAprendidas(); const grupos = [['sei', 'Dominadas', 'ok'], ['licao', 'Vistas nas lições', 'azul'], ['quase', 'Quase lá', 'ouro'], ['rever', 'Para rever', 'verm']];
   const kpi = (n, t, s) => `<div class="kpi"><b class="num">${n}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
   return `<div class="cab"><span class="olho">Sua evolução</span><h1>Você contra <em>você.</em></h1><p>Onde você está forte, o que já aprendeu e o que precisa de treino. Sem ranking com outros alunos.</p></div>
-  <section class="kpis">${kpi(licoes, 'lições feitas', 'contando repetições')}${kpi(media + '%', 'acerto médio', hist.length ? `nas últimas ${hist.length} lições` : 'nas lições do mês')}${kpi(pal.length, 'palavras no seu vocabulário', `${pal.filter(p => p.st === 'sei').length} dominadas`)}${kpi(E.seq, 'dias seguidos', 'recorde: 9')}</section>
+  ${progTopoH()}
   <section class="cartao parecer"><div class="recado"><img src="${FOTO}" alt="Teacher Anderson" width="56" height="56"><div><span class="olho">Leitura do professor</span><p class="balao-recado" style="margin-top:6px">“Seu ponto mais forte é <b>${forte.nome.toLowerCase()}</b> (${forte.v}%). O que mais pede atenção é <b>${fraco.nome.toLowerCase()}</b> (${fraco.v}%): ${fraco.dica.charAt(0).toLowerCase() + fraco.dica.slice(1)} Comece por aí esta semana.”</p></div></div><button class="btn prim peq" type="button" data-hab="${fraco.id}">Treinar ${fraco.nome.toLowerCase()}</button></section>
   <section style="display:grid;gap:14px"><div class="mini" style="align-items:end;flex-wrap:wrap"><div><span class="olho">Raio-x das habilidades</span><h2 style="font-size:clamp(24px,3vw,32px)">Do que está ótimo ao que precisa de atenção</h2></div><span class="etq">atualiza a cada lição</span></div>
     <div class="faixas-h">${NIVEIS_H.map(n => { const itens = habs.filter(h => nivelHab(h.v) === n); return `<div class="faixa-h" style="--c:${n.c};--bg:${n.bg}"><header><b>${n.nome}</b><small>${n.sub}</small><span class="num">${itens.length}</span></header>${itens.length ? itens.map(h => `<article class="hab-c"><div class="mini"><span class="etq">${h.area}</span><b class="num">${h.v}%</b></div><h4>${h.nome}</h4><div class="barra-p"><i style="width:${h.v}%;background:var(--c)"></i></div><p>${h.dica}</p>${n.min < 70 ? `<button class="btn linha peq" type="button" data-hab="${h.id}">Treinar isso</button>` : ''}</article>`).join('') : '<p class="vazio-h">Nada aqui por enquanto.</p>'}</div>`; }).join('')}</div></section>
@@ -1805,8 +1911,7 @@ function vProgresso() {
       ${grupos.map(([k, t, c]) => { const ws = pal.filter(p => p.st === k); return ws.length ? `<div style="display:grid;gap:8px"><b style="font-size:14px">${t} <span class="mudo">· ${ws.length}</span></b><div class="palavras">${ws.map(p => `<button type="button" class="palavra-c ${c}" data-fala="${esc(p.w)}" title="${esc(p.pt)}"><b>${esc(p.w)}</b>${p.pt ? `<small>${esc(p.pt)}</small>` : ''}</button>`).join('')}</div></div>` : ''; }).join('')}
       <p class="mudo" style="font-size:13px">Toque numa palavra para ouvir. Para mover palavras para “dominadas”, use os cartões no Treino.</p><button class="btn linha peq" type="button" id="ir-cartoes" style="justify-self:start">Treinar com os cartões</button></section>
     <section class="cartao" style="display:grid;gap:12px;align-content:start"><div class="mini"><div><span class="olho">Erros recentes</span><h3>O que ainda escapa</h3></div><span class="etq verm">${E.erros.length}</span></div>
-      ${E.erros.length ? `<ol class="erros-l">${E.erros.slice().reverse().map(x => `<li><b>${esc(textoErro(x))}</b>${x.porque ? `<small>${esc(x.porque)}</small>` : ''}</li>`).join('')}</ol><button class="btn prim peq" type="button" id="rev-erros" style="justify-self:start">Revisar esses erros</button>` : '<p class="mudo">Nenhum erro guardado agora. Quando você errar algo numa lição, ele aparece aqui com a explicação.</p>'}
-      <div style="border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px"><div class="mini"><h3>XP por dia</h3><span class="etq azul">esta semana x anterior</span></div><svg class="graf" viewBox="0 0 560 200" role="img" aria-label="XP por dia nesta semana comparado à semana anterior"><line x1="20" x2="550" y1="170" y2="170" stroke="#E3E1DA"/>${barras}</svg><p class="mudo" style="font-size:13.5px"><b style="color:var(--ink)">${tot} XP</b> nesta semana contra ${totA} na anterior.</p></div></section>
+      ${E.erros.length ? `<ol class="erros-l">${E.erros.slice().reverse().map(x => `<li><b>${esc(textoErro(x))}</b>${x.porque ? `<small>${esc(x.porque)}</small>` : ''}</li>`).join('')}</ol><button class="btn prim peq" type="button" id="rev-erros" style="justify-self:start">Revisar esses erros</button>` : '<p class="mudo">Nenhum erro guardado agora. Quando você errar algo numa lição, ele aparece aqui com a explicação.</p>'}</section>
   </div>
   <section class="cartao" style="display:grid;gap:18px"><div class="mini" style="align-items:end"><div><span class="olho">Passaporte</span><h3>Carimbos do Brasil e dos Estados Unidos</h3><p class="mudo" style="font-size:13.5px;margin-top:4px">Cada conquista carimba um lugar. Os apagados ainda esperam por você.</p></div><span class="etq ouro">${CARIMBOS.filter(c => E.carimbos.includes(c.id)).length} de ${CARIMBOS.length}</span></div><div class="carimbos">${CARIMBOS.map((c, i) => { const tem = E.carimbos.includes(c.id); return `<div class="carimbo ${tem ? '' : 'trancado'}" style="--r:${[-8, 5, -4, 9, -11, 4, -6, 8, -9, 5, -7, 9, -4, 7][i]}deg">${carimboSVG(c, tem)}<b>${c.t}</b><small>${c.lugar}</small></div>`; }).join('')}</div></section>`;
 }
@@ -2005,8 +2110,10 @@ function abreFund(id) {
       <section><div class="mini"><span class="olho">Exemplos para ouvir</span>${velH()}</div><div class="exemplos">${f.tabela.map(([en, pt]) => `<button type="button" class="ex-l" data-fala-ex="${esc(en.replace(/ → .*/, '').replace(/→/g, ''))}">${ic('i-som')}<span><b>${esc(en)}</b><small>${esc(pt)}</small></span></button>`).join('')}</div></section>
       <section class="recado"><img src="${FOTO}" alt="Teacher Anderson" width="56" height="56"><p class="balao-recado">“${esc(f.dica)}”</p></section>
       <button class="btn ouro" type="button" id="fund-praticar">${n ? `Praticar de novo · +10 XP` : `Praticar · ${f.passos.length} exercícios · +20 XP`}</button>
+      ${extrasAulaH('f-' + id)}
     </div></div></div>`;
   $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha')._dono = document.activeElement; $('#folha-x').focus({ preventScroll: true });
+  ligaExtras($('#folha'), () => abreFund(id));
   $$('#folha [data-fala-ex]').forEach(b => b.onclick = () => fala(b.dataset.falaEx, { semConta: true }));
   $('#fund-praticar').onclick = () => abreLicao('f-' + id);
 }
@@ -2068,27 +2175,556 @@ POS.missoes = () => {
   $('#bau-semm')?.addEventListener('click', e => { if (E.bauSemM) return; E.bauSemM = true; ganha(60, e.currentTarget); salva(); confete(); toast('Baú da semana: +60 XP'); setTimeout(render, 700); });
 };
 
+/* ================== REGISTRO DE ESTUDO (base dos gráficos) ================== */
+function chaveDia(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+/* histórico de exemplo para as contas de demonstração: 28 dias, sempre igual para o mesmo perfil */
+function semente(tipo) {
+  const [freq, alvo, acc, seed, seq] = { demo: [.6, 330, 80, 7, 6], 'ex-lucas': [.45, 150, 68, 13, 0], 'ex-camila': [.8, 520, 86, 21, 9] }[tipo] || [.6, 200, 75, 3, 0]; const xpm = 30;
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const ids = ['l-vocab-hotel', 'f-tobe', 'l-casa', 'f-presente', 't-his-1', 'f-numeros', 'l-passado', 'f-horas', 't-ouv-1', 'f-perguntas', 'l-rotina', 't-vrb-1'];
+  const diario = {}, hist = []; const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+  for (let i = 28; i >= 1; i--) { const d = new Date(hoje.getTime() - i * 864e5); const sorte = rnd(); if ((tipo === 'ex-lucas' && i <= 4) || (sorte > freq && i > seq)) continue; const n = 1 + Math.floor(rnd() * 1.5); let xp = 0, seg = 0;
+    for (let j = 0; j < n; j++) { const p = Math.max(40, Math.min(100, Math.round(acc + (rnd() - .5) * 36 + (28 - i) * .3))), x = Math.round(xpm / 2 + rnd() * xpm / 2), t = 150 + Math.floor(rnd() * 260); hist.push({ id: ids[Math.floor(rnd() * ids.length)], p, x, d: d.getTime() + j * 36e5, s: t }); xp += x; seg += t; }
+    diario[chaveDia(d)] = { xp, lic: n, seg, ouv: Math.floor(rnd() * 4) }; }
+  const soma = Object.values(diario).reduce((a, d) => a + d.xp, 0) || 1, f = alvo / soma; Object.values(diario).forEach(d => { d.xp = Math.max(5, Math.round(d.xp * f / 5) * 5); }); hist.forEach(h => { h.x = Math.max(5, Math.round(h.x * f / 5) * 5); });
+  return { diario, hist };
+}
+function baseExemplo(id) {
+  const P = { 'ex-lucas': { xp: 180, seq: 0, nivelTeste: 'A1', objetivo: 'Conversação', meta: 20, feito: { 'f-tobe': 1, 'l-casa': 1, 'f-numeros': 1, 'f-presente': 1 }, hab: { tobe: 72, presente: 58, numeros: 49, escuta: 55, perguntas: 41, 'passado-irr': 38 }, cartoes: { bedroom: 2, kitchen: 1, bread: 2, juice: 0 }, carimbos: ['primeira'], presencas: { 'a-1002': 1 } },
+    'ex-camila': { xp: 620, seq: 9, nivelTeste: 'B1', objetivo: 'Estudos', meta: 30, feito: { 'l-vocab-hotel': 3, 'l-leitura-hotel': 2, 'l-passado': 2, 'l-casa': 3, 'l-leitura-casa': 1, 'l-rotina': 2, 'f-tobe': 3, 'f-presente': 2, 'f-passado': 2, 'f-irregulares': 2, 'f-will': 1, 'f-horas': 1, 't-his-1': 1, 't-his-2': 1, 't-ouv-1': 1 }, hab: { leitura: 92, 'vocab-viagem': 90, 'passado-reg': 88, 'passado-irr': 79, escuta: 81, futuro: 70, escrita: 74, preposicoes: 66 }, cartoes: { bedroom: 2, kitchen: 2, shelf: 2, window: 2, passport: 2, luggage: 2, gate: 2, delay: 2, go: 2, eat: 2, buy: 2, see: 2, take: 1 }, carimbos: ['primeira', 'perfeita', 'leitor', 'seq7'], presencas: { 'a-1009': 1, 'a-1002': 1 }, lidas: 6 } }[id] || {};
+  return Object.assign(NOVO(), { nivelado: true }, P, semente(id));
+}
+if (!CONTAS.lista.some(c => c.exemplo)) { CONTAS.lista.push({ id: 'ex-lucas', nome: 'Lucas Rocha', email: '', exemplo: true }, { id: 'ex-camila', nome: 'Camila Alves', email: '', exemplo: true }); salvaContas(); }
+const estadoDe = id => id === CONTAS.atual ? E : carregaE(id);
+function mudaAluno(id, fn) { if (id === CONTAS.atual) { fn(E); salva(); return; } const S = carregaE(id); fn(S); try { localStorage.setItem(chaveE(id), JSON.stringify(S)); } catch {} }
+function logDia(campo, n) { E.diario = E.diario || {}; const k = chaveDia(new Date()); const d = E.diario[k] = E.diario[k] || { xp: 0, lic: 0, seg: 0, ouv: 0 }; d[campo] = (d[campo] || 0) + n; }
+function logLicao(id, p, x, s) { E.hist = [...(E.hist || []), { id, p, x, d: Date.now(), s }].slice(-80); logDia('lic', 1); logDia('seg', s); }
+
+/* configurações do professor e comentários: valem para todas as contas deste aparelho */
+let CFG; try { CFG = Object.assign({ ocultos: {}, materiais: {} }, JSON.parse(localStorage.getItem('ej-cfg') || 'null') || {}); } catch { CFG = { ocultos: {}, materiais: {} }; }
+const salvaCfg = () => { try { localStorage.setItem('ej-cfg', JSON.stringify(CFG)); } catch {} };
+let COMENT; try { COMENT = JSON.parse(localStorage.getItem('ej-coment') || 'null'); } catch {}
+if (!Array.isArray(COMENT)) COMENT = [
+  { id: 'c1', lic: 'f-horas', conta: 'ex-camila', nome: 'Camila Alves', txt: 'A dica do a.m. e p.m. resolveu uma dúvida antiga. Dá para ter mais exemplos com "quarter to"?', d: Date.now() - 2 * 864e5, st: 'aprovado', resp: 'Dá sim, Camila! Vou incluir na próxima aula ao vivo.' },
+  { id: 'c2', lic: 'f-tobe', conta: 'ex-lucas', nome: 'Lucas Rocha', txt: 'Quando uso "it is" para falar de horas e de clima?', d: Date.now() - 864e5, st: 'pendente', resp: '' },
+  { id: 'c3', lic: 'c-via-rest', conta: 'ex-camila', nome: 'Camila Alves', txt: 'Adorei o diálogo do restaurante. "Check" e "bill" são a mesma coisa?', d: Date.now() - 5 * 36e5, st: 'pendente', resp: '' } ];
+const salvaComent = () => { try { localStorage.setItem('ej-coment', JSON.stringify(COMENT)); } catch {} };
+
+/* ================== NÍVEIS ================== */
+const CEFR = [
+  ['A0', 'Do zero', 'Nunca estudou inglês ou esqueceu quase tudo.', 'Cumprimentar, dizer o nome e entender palavras soltas.'],
+  ['A1', 'Iniciante', 'Entende frases simples e muito comuns.', 'Apresentar-se, pedir algo simples e falar da rotina.'],
+  ['A2', 'Básico', 'Dá conta de situações do dia a dia e de viagem.', 'Fazer check-in, pedir comida e contar o que fez ontem.'],
+  ['B1', 'Intermediário', 'Conversa sobre assuntos conhecidos com alguma pausa.', 'Explicar um problema, dar opinião e entender textos curtos.'],
+  ['B2', 'Intermediário avançado', 'Conversa com naturalidade e entende textos mais longos.', 'Participar de reuniões e defender um ponto de vista.'],
+  ['C1', 'Avançado', 'Usa o inglês com fluência no trabalho e nos estudos.', 'Escrever textos claros e entender filmes sem legenda.'],
+];
+const nomeNivel = n => (CEFR.find(c => c[0] === n) || [])[1] || 'A definir';
+const ORD = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+/* um conteúdo é "do seu nível" quando o nível do aluno cai na faixa dele (ex.: A1–A2) */
+function doMeuNivel(faixa) { const n = E.nivelTeste; if (!n || !faixa) return false; const ps = String(faixa).split(/[–-]/).map(x => ORD[x.trim()]).filter(x => x != null); if (!ps.length) return false; const eu = Math.max(1, ORD[n]); return eu >= Math.min(...ps) && eu <= Math.max(...ps); }
+const etqNivel = faixa => `<span class="etq ${doMeuNivel(faixa) ? 'ok' : ''}" title="${doMeuNivel(faixa) ? 'Combina com o seu nível' : 'Nível do conteúdo'}">${faixa}${doMeuNivel(faixa) ? ' · seu nível' : ''}</span>`;
+function abreNiveis() {
+  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c" role="dialog" aria-modal="true" aria-label="Escolher nível" style="--c:var(--navy)"><div class="folha-capa">${ic('i-grafico', 'class="fundo-ic"')}<div class="mini"><span class="etq" style="background:#ffffff2b;color:#fff">Seu nível</span><button class="fechar" type="button" id="folha-x" aria-label="Fechar" style="color:#fff">${ic('i-x')}</button></div><h2>Em que nível você quer estudar?</h2><p>O app marca os conteúdos que combinam com o nível escolhido. Você pode trocar quando quiser.</p></div>
+    <div class="aula"><div class="niveis-l">${CEFR.map(([k, n, d, pode]) => `<button type="button" class="nivel-o" data-nivel-set="${k}" aria-pressed="${E.nivelTeste === k}"><span class="nv">${k}</span><span><b>${n}</b><small>${d}</small><small class="pode">Você consegue: ${pode}</small></span></button>`).join('')}</div>
+      <button class="btn linha" type="button" data-nivel>Não sei meu nível: fazer o teste de 3 minutos</button></div></div></div>`;
+  $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha')._dono = document.activeElement; $('#folha-x').focus({ preventScroll: true });
+  $$('#folha [data-nivel-set]').forEach(b => b.onclick = () => { E.nivelTeste = b.dataset.nivelSet; E.nivelFonte = 'escolha'; E.nivelado = true; salva(); fechaFolha(); render(); toast(`Nível ${E.nivelTeste} · ${nomeNivel(E.nivelTeste)}. Os conteúdos do seu nível ficam marcados.`); });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-niveis]')) abreNiveis(); });
+
+/* ================== CURSOS ================== */
+Object.assign(LEITURAS, {
+  salmo: { titulo: 'Reading the Bible in English', nivel: 'A2', min: 3, c: '#7A4FD1', ic: 'i-livro', vocab: { verse: 'versículo', shepherd: 'pastor (de ovelhas)', path: 'caminho', lamp: 'lâmpada', older: 'mais antigo', modern: 'moderno' },
+    texto: ['Many people learn English with the Bible. The verses are short, and you probably know them in Portuguese.', 'The King James Version is an older translation. It uses old words like "thy" and "ye". Today we say "your" and "you".', '"The Lord is my shepherd; I shall not want" is the first verse of Psalm 23. A shepherd takes care of sheep.', 'Another famous verse says: "Thy word is a lamp unto my feet, and a light unto my path." In modern English: your word is a lamp for my feet and a light for my path.'] },
+  missao: { titulo: 'Our First Mission Trip', nivel: 'B1', min: 4, c: '#7A4FD1', ic: 'i-aviao', vocab: { volunteers: 'voluntários', host: 'anfitrião', served: 'serviram', translated: 'traduziu', grateful: 'grato', neighborhood: 'bairro' },
+    texto: ['Last July, a team of twelve volunteers from Recife traveled to a small town in Texas. For most of them, it was the first mission trip abroad.', 'Each volunteer stayed with a host family from the local church. In the mornings, the team served breakfast at a community center. In the afternoons, they played soccer with kids from the neighborhood.', 'Marta was nervous about her English, so on the first day she only smiled. On the third day, she translated a short message for the group.', 'On the last night, the host families cooked dinner for everyone. "We came to help," Marta said, "but we are the ones who feel grateful."'] },
+  raid: { titulo: 'A Night Raid', nivel: 'A2', min: 3, c: '#1E9B68', ic: 'i-raio', vocab: { squad: 'esquadrão', healer: 'curandeiro', boss: 'chefe', loot: 'itens (saque)', shield: 'escudo', defeated: 'derrotou' },
+    texto: ['It was Friday night, and the squad was online. Leo was the tank, Mia was the healer, and Jay played a fast character with two swords.', '"Stay behind my shield," Leo said. "The boss hits hard."', 'The fight took ten minutes. Mia healed everyone twice, and Jay attacked from behind. Finally, the team defeated the boss.', '"Good game, everyone!" Jay said. "Now let\'s share the loot."'] },
+  reuniao: { titulo: 'The Monday Meeting', nivel: 'B1', min: 3, c: '#0B2347', ic: 'i-pasta', vocab: { agenda: 'pauta', deadline: 'prazo', delayed: 'atrasado', supplier: 'fornecedor', update: 'atualização', schedule: 'cronograma' },
+    texto: ['Every Monday at nine, the marketing team has a short meeting. Carla sends the agenda on Friday, so everybody arrives prepared.', 'This week, the first topic was the new campaign. The deadline is next Friday, but the photos are delayed because of a problem with a supplier.', '"Can we move the launch to the following Monday?" asked Paulo. Carla checked the schedule and agreed.', 'At the end, each person gave a quick update. The meeting took only twenty minutes.'] },
+  remoto: { titulo: 'Working From Anywhere', nivel: 'B2', min: 4, c: '#3B7BE0', ic: 'i-casa', vocab: { remotely: 'remotamente', commute: 'trajeto até o trabalho', boundaries: 'limites', overlap: 'sobreposição', nevertheless: 'ainda assim', although: 'embora' },
+    texto: ['Over the last few years, working remotely has changed from a rare benefit into a common arrangement. Although many companies still expect people in the office a few days a week, others have given up their offices entirely.', 'Those in favor of remote work argue that it saves time and money. Without a daily commute, employees gain hours that used to be spent in traffic.', 'Nevertheless, there are trade-offs. When your home is also your office, it becomes harder to set boundaries, and teams spread across time zones may have only a small overlap in their working hours.', 'What seems to work best is clarity: teams that agree on when to be available, and when to disconnect, tend to report being both more productive and less stressed.'] },
+  sotaques: { titulo: 'Why Accents Are Not Mistakes', nivel: 'B2', min: 4, c: '#C98D17', ic: 'i-fala', vocab: { accent: 'sotaque', intelligible: 'compreensível', native: 'nativo', whereas: 'enquanto', rhythm: 'ritmo', stress: 'sílaba tônica' },
+    texto: ['Many learners believe that speaking good English means sounding like a native speaker. In reality, most conversations in English today happen between people who learned it as a second language.', 'An accent simply shows where you come from, whereas a pronunciation problem is something that prevents people from understanding you. The goal, therefore, is to be intelligible, not to erase your accent.', 'Research on listening suggests that word stress and rhythm matter more than individual sounds. Saying "hoTEL" instead of "HOtel" causes more confusion than a slightly different vowel.', 'So keep your accent, and spend your energy on stress, rhythm and clear consonants at the end of words.'] },
+});
+Object.assign(DIALOGOS, {
+  igreja: { titulo: 'Visiting a Church', nivel: 'A2', min: 2, c: '#7A4FD1', ic: 'i-pessoas', a: ['Greeter', '#7A4FD1'], b: ['You', '#D7263D'], linhas: [['a', 'Good morning! Welcome. Is this your first time here?'], ['b', "Yes, it is. I'm visiting from Brazil."], ['a', "That's wonderful! How long are you staying?"], ['b', "Two weeks. I'm here on a mission trip."], ['a', 'Great. The service starts at ten. Would you like some coffee?'], ['b', 'Yes, please. Thank you so much.'], ['a', "You're welcome. Let me introduce you to our pastor."]] },
+  restaurante: { titulo: 'Dinner for Two', nivel: 'A2', min: 2, c: '#D7263D', ic: 'i-xicara', a: ['Server', '#D7263D'], b: ['Guest', '#1E4E8C'], linhas: [['a', 'Good evening. Do you have a reservation?'], ['b', 'Yes, a table for two under Souza.'], ['a', 'Right this way. Can I get you something to drink?'], ['b', 'Two sparkling waters, please.'], ['a', 'Are you ready to order?'], ['b', "I'll have the grilled salmon, and she'll have the pasta."], ['a', 'Excellent choice. Anything else?'], ['b', "No, that's all. Oh, and could we have the check at the end, please?"], ['a', 'Of course.']] },
+  time: { titulo: 'Team Voice Chat', nivel: 'A2', min: 2, c: '#1E9B68', ic: 'i-raio', a: ['Mia', '#1E9B68'], b: ['Jay', '#6C4BD8'], linhas: [['a', 'Jay, where are you?'], ['b', "I'm on the left side, near the bridge."], ['a', 'Wait for me. Two enemies are coming.'], ['b', "I'm low on health. Can you heal me?"], ['a', 'Healing you now. Stay behind the wall.'], ['b', 'Thanks! Okay, I see them. Cover me!'], ['a', 'Nice shot! One down.'], ['b', 'Got the other one. Good game!']] },
+  entrevista: { titulo: 'A Short Job Interview', nivel: 'B1', min: 3, c: '#0B2347', ic: 'i-pasta', a: ['Interviewer', '#0B2347'], b: ['Candidate', '#C98D17'], linhas: [['a', 'Thanks for coming. Could you tell me a little about yourself?'], ['b', "Sure. I'm a project manager with five years of experience in logistics."], ['a', 'What are you working on at the moment?'], ['b', "I'm leading a team of six people on a delivery project."], ['a', 'Why are you interested in this position?'], ['b', 'I would like to work with international clients and use my English every day.'], ['a', 'Great. Do you have any questions for me?'], ['b', 'Yes. What does a typical week look like on this team?']] },
+});
+const aulaC = (curso, titulo, tipo, nivel, objetivo, vocab, frases, passos, xp = 20) => ({ curso, titulo, tipo, nivel, objetivo, vocab, frases, passos, xp, min: Math.max(4, passos.length + 2), palavras: vocab.slice(0, 5).map(v => v[0]) });
+Object.assign(LICOES, {
+  /* --- Inglês com a Bíblia e missões --- */
+  'c-bib-1': aulaC('biblia', 'Palavras da fé', 'Vocabulário', 'A1–A2', 'Reconhecer e usar as palavras mais comuns da vida cristã em inglês.', [['faith', 'fé'], ['hope', 'esperança'], ['love', 'amor'], ['prayer', 'oração'], ['church', 'igreja'], ['grace', 'graça'], ['peace', 'paz'], ['to pray', 'orar']], [['God is love.', 'Deus é amor.'], ['Let us pray.', 'Vamos orar.'], ['Peace be with you.', 'A paz esteja com você.']], [
+    { t: 'pares', pares: [['faith', 'fé'], ['hope', 'esperança'], ['prayer', 'oração'], ['church', 'igreja'], ['peace', 'paz']] },
+    { t: 'escolha', q: 'Como se diz “Vamos orar”?', ops: ['Let us pray.', 'Let us play.', 'Let us prayer.'], a: 0, porque: 'Pray (orar) é o verbo; prayer (oração) é o substantivo. Play é brincar ou jogar.' },
+    { t: 'ouvirEscolha', diga: 'God is love.', ops: ['God is love.', 'God is live.', 'Good is love.'], a: 0, porque: 'God tem o “o” aberto e curto. Good tem som de “u”.' },
+    { t: 'lacuna', antes: 'We go to', depois: 'on Sundays.', ops: ['church', 'prayer', 'faith'], a: 0, porque: 'Go to church: ir à igreja, sem “the”.' } ]),
+  'c-bib-2': aulaC('biblia', 'O inglês antigo da Bíblia', 'Leitura', 'A2', 'Entender as palavras antigas da versão King James, como thy, thou e ye.', [['thou / thee', 'tu / te (você)'], ['thy', 'teu, tua (seu, sua)'], ['ye', 'vós (vocês)'], ['unto', 'a, para'], ['shall', 'forma antiga de will'], ['verse', 'versículo']], [['Thy word is a lamp unto my feet.', 'A tua palavra é lâmpada para os meus pés.'], ['The Lord is my shepherd; I shall not want.', 'O Senhor é o meu pastor; nada me faltará.'], ['Ask, and it shall be given you.', 'Pedi, e dar-se-vos-á.']], [
+    { t: 'ler', r: 'salmo' },
+    { t: 'pares', pares: [['thy', 'your'], ['ye', 'you'], ['unto', 'to'], ['shall', 'will']] },
+    { t: 'escolha', q: 'Em inglês de hoje, “Thy word” é…', ops: ['Your word', 'The word', 'This word'], a: 0, porque: 'Thy é a forma antiga de your.' },
+    { t: 'escolha', q: 'What does a shepherd do?', ops: ['Takes care of sheep', 'Builds houses', 'Writes books'], a: 0, porque: 'No texto: “A shepherd takes care of sheep.”' } ], 25),
+  'c-bib-3': aulaC('biblia', 'Versículos para guardar', 'Escuta', 'A2', 'Ouvir, entender e escrever versículos curtos (versão King James, domínio público).', [['beginning', 'princípio'], ['created', 'criou'], ['heaven', 'céu'], ['earth', 'terra'], ['light', 'luz'], ['truth', 'verdade'], ['way', 'caminho'], ['still', 'quieto']], [['In the beginning God created the heaven and the earth.', 'No princípio criou Deus os céus e a terra. (Gênesis 1:1)'], ['I am the way, the truth, and the life.', 'Eu sou o caminho, a verdade e a vida. (João 14:6)'], ['Be still, and know that I am God.', 'Aquietai-vos e sabei que eu sou Deus. (Salmo 46:10)'], ['Jesus wept.', 'Jesus chorou. (João 11:35)']], [
+    { t: 'ouvir', diga: 'Jesus wept.', porque: 'É o versículo mais curto da Bíblia em inglês. Wept é o passado de weep (chorar).' },
+    { t: 'montar', pt: 'Eu sou o caminho, a verdade e a vida.', resp: 'I am the way the truth and the life', extras: ['road', 'true', 'live'], porque: 'Truth (verdade) é o substantivo; true é o adjetivo. Life é vida; live é viver.' },
+    { t: 'ouvirEscolha', diga: 'I am the light of the world.', ops: ['I am the light of the world.', 'I am the life of the world.', 'I am the light of the word.'], a: 0, porque: 'World (mundo) tem um “l” antes do d. Word é palavra.' },
+    { t: 'lacuna', antes: 'In the beginning God', depois: 'the heaven and the earth.', ops: ['created', 'create', 'creating'], a: 0, porque: 'A frase está no passado: created.' } ], 25),
+  'c-bib-4': aulaC('biblia', 'Visitando uma igreja', 'Diálogo', 'A2', 'Apresentar-se e conversar ao visitar uma igreja em outro país.', [['service', 'culto'], ['pastor', 'pastor'], ['welcome', 'bem-vindo'], ['to introduce', 'apresentar'], ['first time', 'primeira vez'], ['to visit', 'visitar']], [["I'm visiting from Brazil.", 'Estou visitando, sou do Brasil.'], ['What time does the service start?', 'Que horas começa o culto?'], ['Nice to meet you.', 'Prazer em conhecer.']], [
+    { t: 'dialogo', d: 'igreja' },
+    { t: 'escolha', q: 'What time does the service start?', ops: ['At ten', 'At nine', 'At eleven'], a: 0, porque: '“The service starts at ten.”' },
+    { t: 'montar', pt: 'Estou aqui numa viagem missionária.', resp: "I'm here on a mission trip", extras: ['in', 'travel', 'at'], porque: 'On a trip: usamos on para viagens. Mission trip = viagem missionária.' },
+    { t: 'escolha', q: 'No culto, “service” significa…', ops: ['culto', 'serviço de mesa', 'conserto'], a: 0, porque: 'Na igreja, service é o culto.' } ], 25),
+  'c-bib-5': aulaC('biblia', 'Servindo em uma missão', 'Leitura', 'B1', 'Entender um relato de viagem missionária e o vocabulário de voluntariado.', [['volunteer', 'voluntário'], ['host family', 'família anfitriã'], ['to serve', 'servir'], ['community', 'comunidade'], ['team', 'equipe'], ['grateful', 'grato'], ['abroad', 'no exterior']], [['How can I help?', 'Como posso ajudar?'], ['We are here to serve.', 'Estamos aqui para servir.'], ['Thank you for having us.', 'Obrigado por nos receber.']], [
+    { t: 'ler', r: 'missao' },
+    { t: 'escolha', q: 'Where did the volunteers stay?', ops: ['With host families', 'In a hotel', 'At the community center'], a: 0, porque: '“Each volunteer stayed with a host family.”' },
+    { t: 'escolha', q: 'O que a Marta fez no terceiro dia?', ops: ['Traduziu uma mensagem para o grupo', 'Voltou para o Brasil', 'Cozinhou o jantar'], a: 0, porque: '“On the third day, she translated a short message for the group.”' },
+    { t: 'lacuna', antes: 'Thank you for', depois: 'us.', ops: ['having', 'have', 'had'], a: 0, porque: 'Depois de for, o verbo vai para -ing: thank you for having us.' } ], 30),
+  'c-bib-6': aulaC('biblia', 'Orar e compartilhar', 'Conversação', 'B1', 'Oferecer uma oração e contar a sua história de forma simples.', [['to share', 'compartilhar'], ['testimony', 'testemunho'], ['to believe', 'crer'], ['to bless', 'abençoar'], ['together', 'juntos'], ['grew up', 'cresci']], [['Can I pray for you?', 'Posso orar por você?'], ['God bless you.', 'Deus te abençoe.'], ['I grew up in a small town in Brazil.', 'Cresci numa cidade pequena no Brasil.'], ["I'd like to share my story.", 'Gostaria de contar a minha história.']], [
+    { t: 'montar', pt: 'Posso orar por você?', resp: 'Can I pray for you', extras: ['to', 'play', 'with'], porque: 'Pray for someone: orar por alguém.' },
+    { t: 'escolha', q: 'Como começar o seu testemunho?', ops: ["I'd like to share my story.", 'I like share my history.', 'I want to tell my test.'], a: 0, porque: 'Story é a história de alguém; history é a matéria História.' },
+    { t: 'erro', frase: ['I', 'growed', 'up', 'in', 'Brazil.'], a: 1, certo: 'grew', porque: 'Grow é irregular: grow → grew.' },
+    { t: 'ouvir', diga: 'God bless you.', porque: 'Bless = abençoar.' } ], 25),
+  /* --- Inglês para viagens (aulas novas; as outras vêm da jornada e das trilhas) --- */
+  'c-via-rest': aulaC('viagens', 'No restaurante', 'Diálogo', 'A2', 'Reservar mesa, pedir a comida e pedir a conta.', [['reservation', 'reserva'], ['to order', 'pedir (comida)'], ['check / bill', 'conta'], ['sparkling water', 'água com gás'], ['still water', 'água sem gás'], ['tip', 'gorjeta'], ['dessert', 'sobremesa']], [['A table for two, please.', 'Uma mesa para dois, por favor.'], ["I'll have the salmon.", 'Vou querer o salmão.'], ['Could we have the check, please?', 'Pode trazer a conta, por favor?']], [
+    { t: 'dialogo', d: 'restaurante' },
+    { t: 'escolha', q: 'What did the guest order to drink?', ops: ['Two sparkling waters', 'Two glasses of wine', 'Two coffees'], a: 0, porque: '“Two sparkling waters, please.”' },
+    { t: 'montar', pt: 'Pode trazer a conta, por favor?', resp: 'Could we have the check please', extras: ['account', 'bring', 'count'], porque: 'Nos EUA a conta é the check; no Reino Unido, the bill. Account é conta de banco.' },
+    { t: 'lacuna', antes: "I'll", depois: 'the pasta.', ops: ['have', 'want to', 'eat to'], a: 0, porque: 'Para pedir comida, o natural é I’ll have…' } ], 25),
+  'c-via-compras': aulaC('viagens', 'Compras e imprevistos', 'Conversação', 'A2', 'Perguntar preços, tamanhos e pedir ajuda numa emergência.', [['size', 'tamanho'], ['to try on', 'experimentar'], ['receipt', 'recibo'], ['cash', 'dinheiro vivo'], ['pharmacy', 'farmácia'], ['lost', 'perdido'], ['charger', 'carregador']], [['How much is this?', 'Quanto custa isto?'], ['Can I try this on?', 'Posso experimentar?'], ['I lost my passport.', 'Perdi meu passaporte.'], ['Where is the nearest pharmacy?', 'Onde fica a farmácia mais próxima?']], [
+    { t: 'pares', pares: [['size', 'tamanho'], ['receipt', 'recibo'], ['cash', 'dinheiro vivo'], ['charger', 'carregador']] },
+    { t: 'ouvirEscolha', diga: 'Can I try this on?', ops: ['Can I try this on?', 'Can I buy this one?', 'Can I tie this on?'], a: 0, porque: 'Try on = experimentar roupa ou sapato.' },
+    { t: 'montar', pt: 'Onde fica a farmácia mais próxima?', resp: 'Where is the nearest pharmacy', extras: ['near', 'more', 'drugstore'], porque: 'Nearest = a mais próxima (near → nearest).' },
+    { t: 'erro', frase: ['I', 'losed', 'my', 'passport.'], a: 1, certo: 'lost', porque: 'Lose é irregular: lose → lost.' } ]),
+  /* --- Inglês para jogos --- */
+  'c-jog-1': aulaC('jogos', 'Vocabulário de gamer', 'Vocabulário', 'A1–A2', 'Entender as palavras que aparecem em quase todo jogo.', [['level', 'nível, fase'], ['quest', 'missão'], ['skill', 'habilidade'], ['health', 'vida'], ['enemy', 'inimigo'], ['to heal', 'curar'], ['loot', 'itens (saque)'], ['shield', 'escudo']], [['Level up!', 'Subiu de nível!'], ['Game over.', 'Fim de jogo.'], ['New quest available.', 'Nova missão disponível.']], [
+    { t: 'pares', pares: [['quest', 'missão'], ['health', 'vida'], ['enemy', 'inimigo'], ['shield', 'escudo'], ['skill', 'habilidade']] },
+    { t: 'escolha', q: 'Sua vida está acabando. O que aparece na tela?', ops: ['Low health', 'Low heal', 'Slow health'], a: 0, porque: 'Health é a vida (substantivo); heal é curar (verbo).' },
+    { t: 'ouvirEscolha', diga: 'New quest available.', ops: ['New quest available.', 'New guest available.', 'New quest valuable.'], a: 0, porque: 'Quest (missão) começa com som de “ku”. Guest é convidado.' },
+    { t: 'lacuna', antes: 'Use your shield to', depois: 'the attack.', ops: ['block', 'blog', 'black'], a: 0, porque: 'Block = bloquear.' } ]),
+  'c-jog-2': aulaC('jogos', 'Comandos rápidos', 'Gramática', 'A1–A2', 'Dar e entender ordens curtas, que em inglês usam o verbo sem sujeito.', [['Go!', 'Vai!'], ['Wait.', 'Espera.'], ['Follow me.', 'Me segue.'], ['Cover me.', 'Me dá cobertura.'], ['Watch out!', 'Cuidado!'], ['Behind you!', 'Atrás de você!'], ['Run!', 'Corre!']], [['Stay behind me.', 'Fica atrás de mim.'], ["Don't move.", 'Não se mexa.'], ["Let's go!", 'Vamos!']], [
+    { t: 'escolha', q: 'Como mandar alguém esperar?', ops: ['Wait.', 'You wait to.', 'Waiting.'], a: 0, porque: 'No imperativo usamos só o verbo: Wait. Go. Run.' },
+    { t: 'montar', pt: 'Não se mexa.', resp: "Don't move", extras: ['not', 'no', 'moving'], porque: 'Ordem negativa: Don’t + verbo.' },
+    { t: 'ouvirEscolha', diga: 'Watch out! Behind you!', ops: ['Watch out! Behind you!', 'Wash out! Behind you!', 'Watch out! Beside you!'], a: 0, porque: 'Watch out = cuidado. Behind = atrás; beside = ao lado.' },
+    { t: 'pares', pares: [['Follow me.', 'Me segue.'], ['Cover me.', 'Me dá cobertura.'], ['Run!', 'Corre!'], ["Let's go!", 'Vamos!']] } ]),
+  'c-jog-3': aulaC('jogos', 'No chat de voz', 'Diálogo', 'A2', 'Acompanhar uma conversa de time durante a partida.', [['on the left', 'à esquerda'], ['on the right', 'à direita'], ['near', 'perto de'], ['low on health', 'com pouca vida'], ['nice shot', 'belo tiro'], ['one down', 'um a menos']], [["I'm low on health.", 'Estou com pouca vida.'], ['Can you heal me?', 'Pode me curar?'], ['Good game!', 'Bom jogo!']], [
+    { t: 'dialogo', d: 'time' },
+    { t: 'escolha', q: 'Where is Jay?', ops: ['On the left side, near the bridge', 'On the right side, near the wall', 'Behind Mia'], a: 0, porque: '“I’m on the left side, near the bridge.”' },
+    { t: 'montar', pt: 'Estou com pouca vida.', resp: "I'm low on health", extras: ['in', 'life', 'little'], porque: 'A expressão fixa é low on health.' },
+    { t: 'escolha', q: '“One down” quer dizer que…', ops: ['um inimigo foi eliminado', 'alguém caiu da ponte', 'falta uma fase'], a: 0, porque: 'One down: um a menos.' } ], 25),
+  'c-jog-4': aulaC('jogos', 'Siglas do chat', 'Vocabulário', 'A2', 'Decifrar as abreviações que todo mundo usa no chat.', [['GG', 'good game (bom jogo)'], ['AFK', 'away from keyboard (ausente)'], ['BRB', 'be right back (já volto)'], ['GLHF', 'good luck, have fun'], ['NPC', 'personagem não jogável'], ['DLC', 'conteúdo extra para baixar'], ['lag', 'atraso na conexão']], [['BRB, five minutes.', 'Já volto, cinco minutos.'], ['GG, well played!', 'Bom jogo, jogaram bem!'], ['Sorry, I was AFK.', 'Desculpa, eu estava ausente.']], [
+    { t: 'pares', pares: [['GG', 'bom jogo'], ['BRB', 'já volto'], ['AFK', 'ausente'], ['GLHF', 'boa sorte, divirta-se']] },
+    { t: 'escolha', q: 'Você vai buscar água e volta em um minuto. O que digitar?', ops: ['BRB', 'GG', 'NPC'], a: 0, porque: 'BRB = be right back, já volto.' },
+    { t: 'escolha', q: 'O jogo está travando por causa da internet. Você diz:', ops: ["I'm lagging.", "I'm legging.", "I'm lacking."], a: 0, porque: 'Lag é o atraso da conexão: I’m lagging.' },
+    { t: 'ouvir', diga: 'Good game, well played!', porque: 'É o jeito educado de encerrar uma partida.' } ]),
+  'c-jog-5': aulaC('jogos', 'A história de uma raid', 'Leitura', 'A2', 'Ler um relato de partida no passado e entender os papéis do time.', [['squad', 'esquadrão'], ['tank', 'o que aguenta os golpes'], ['healer', 'curandeiro'], ['boss', 'chefe'], ['to defeat', 'derrotar'], ['to share', 'dividir']], [['Stay behind my shield.', 'Fique atrás do meu escudo.'], ['The boss hits hard.', 'O chefe bate forte.'], ["Let's share the loot.", 'Vamos dividir os itens.']], [
+    { t: 'ler', r: 'raid' },
+    { t: 'escolha', q: 'Who was the healer?', ops: ['Mia', 'Leo', 'Jay'], a: 0, porque: '“Mia was the healer.”' },
+    { t: 'escolha', q: 'How long did the fight take?', ops: ['Ten minutes', 'Two minutes', 'An hour'], a: 0, porque: '“The fight took ten minutes.”' },
+    { t: 'erro', frase: ['The', 'team', 'defeat', 'the', 'boss', 'last', 'night.'], a: 2, certo: 'defeated', porque: 'Last night pede passado: defeated.' } ], 25),
+  'c-jog-6': aulaC('jogos', 'Combinando a jogada', 'Conversação', 'A2–B1', 'Sugerir um plano e combinar a estratégia com o time.', [["let's", 'vamos'], ['should', 'deveria'], ['first', 'primeiro'], ['then', 'depois'], ['plan', 'plano'], ['to split up', 'se separar'], ['to group up', 'se juntar']], [["Let's group up.", 'Vamos nos juntar.'], ['We should attack from the left.', 'Deveríamos atacar pela esquerda.'], ['First we heal, then we attack.', 'Primeiro curamos, depois atacamos.']], [
+    { t: 'montar', pt: 'Deveríamos atacar pela esquerda.', resp: 'We should attack from the left', extras: ['to', 'by', 'must'], porque: 'Should + verbo sem to: we should attack.' },
+    { t: 'escolha', q: 'Como sugerir que o time se junte?', ops: ["Let's group up.", "Let's us group.", 'Lets to group up.'], a: 0, porque: 'Let’s + verbo: vamos fazer algo juntos.' },
+    { t: 'lacuna', antes: 'First we heal,', depois: 'we attack.', ops: ['then', 'than', 'them'], a: 0, porque: 'Then = depois. Than é usado em comparações.' },
+    { t: 'ouvir', diga: 'We should split up.', porque: 'Split up = se separar.' } ], 25),
+  /* --- Inglês para negócios (mais duas aulas vêm das trilhas de trabalho) --- */
+  'c-neg-1': aulaC('negocios', 'Apresentações profissionais', 'Conversação', 'A2', 'Apresentar-se, dizer o cargo e a empresa.', [['position', 'cargo'], ['company', 'empresa'], ['in charge of', 'responsável por'], ['colleague', 'colega'], ['department', 'departamento'], ['to work for', 'trabalhar para']], [["I'm the sales manager at Nova.", 'Sou gerente de vendas na Nova.'], ["I'm in charge of the team.", 'Sou responsável pela equipe.'], ['Let me introduce my colleague.', 'Deixe-me apresentar meu colega.']], [
+    { t: 'montar', pt: 'Eu trabalho para uma empresa de tecnologia.', resp: 'I work for a tech company', extras: ['to', 'in', 'enterprise'], porque: 'Work for + empresa. Company é a palavra comum para empresa.' },
+    { t: 'escolha', q: 'Como dizer que você é responsável pelo projeto?', ops: ["I'm in charge of the project.", "I'm on charge the project.", 'I charge the project.'], a: 0, porque: 'A expressão é in charge of.' },
+    { t: 'ouvirEscolha', diga: 'Let me introduce my colleague.', ops: ['Let me introduce my colleague.', 'Let me introduce my college.', 'Let me produce my colleague.'], a: 0, porque: 'Colleague (colega) e college (faculdade) soam parecido: o final muda.' },
+    { t: 'pares', pares: [['position', 'cargo'], ['department', 'departamento'], ['colleague', 'colega'], ['company', 'empresa']] } ]),
+  'c-neg-2': aulaC('negocios', 'E-mails que funcionam', 'Escrita', 'A2–B1', 'Abrir, pedir algo e encerrar um e-mail profissional.', [['attached', 'em anexo'], ['regards', 'atenciosamente'], ['to forward', 'encaminhar'], ['to confirm', 'confirmar'], ['subject', 'assunto'], ['as soon as possible', 'o quanto antes']], [['Please find the report attached.', 'Segue o relatório em anexo.'], ['Could you confirm the date?', 'Poderia confirmar a data?'], ['Best regards,', 'Atenciosamente,']], [
+    { t: 'escolha', q: 'Qual pedido é mais educado num e-mail?', ops: ['Could you send me the file, please?', 'Send me the file.', 'I want the file now.'], a: 0, porque: 'Could you…? é a forma educada de pedir.' },
+    { t: 'montar', pt: 'Segue o relatório em anexo.', resp: 'Please find the report attached', extras: ['annex', 'follow', 'in'], porque: 'A fórmula é Please find … attached.' },
+    { t: 'lacuna', antes: 'Best', depois: ', Ana', ops: ['regards', 'regard', 'reguards'], a: 0, porque: 'Best regards é o fecho mais comum.' },
+    { t: 'erro', frase: ['Could', 'you', 'to', 'confirm', 'the', 'date?'], a: 2, certo: '(sem to)', porque: 'Depois de could, o verbo vem sem to: could you confirm.' } ], 25),
+  'c-neg-3': aulaC('negocios', 'Na reunião', 'Leitura', 'B1', 'Acompanhar uma reunião e o vocabulário de prazos.', [['agenda', 'pauta'], ['deadline', 'prazo'], ['delayed', 'atrasado'], ['to launch', 'lançar'], ['update', 'atualização'], ['to agree', 'concordar'], ['schedule', 'cronograma']], [['What is the deadline?', 'Qual é o prazo?'], ['Can we move the meeting?', 'Podemos mudar a reunião?'], ['I agree with you.', 'Concordo com você.']], [
+    { t: 'ler', r: 'reuniao' },
+    { t: 'escolha', q: 'Why are the photos delayed?', ops: ['A problem with a supplier', 'The photographer is sick', 'The deadline changed'], a: 0, porque: '“…because of a problem with a supplier.”' },
+    { t: 'escolha', q: 'Quanto tempo durou a reunião?', ops: ['Vinte minutos', 'Uma hora', 'Nove minutos'], a: 0, porque: '“The meeting took only twenty minutes.”' },
+    { t: 'erro', frase: ['I', 'am', 'agree', 'with', 'you.'], a: 1, certo: '(sem am)', porque: 'Agree já é verbo: I agree with you.' } ], 30),
+  'c-neg-4': aulaC('negocios', 'Entrevista de emprego', 'Diálogo', 'B1', 'Responder às perguntas mais comuns de uma entrevista.', [['experience', 'experiência'], ['to lead', 'liderar'], ['at the moment', 'no momento'], ['position', 'vaga, cargo'], ['strengths', 'pontos fortes'], ['typical', 'típico']], [['Could you tell me about yourself?', 'Pode me falar sobre você?'], ['I have five years of experience.', 'Tenho cinco anos de experiência.'], ['Do you have any questions for me?', 'Você tem alguma pergunta para mim?']], [
+    { t: 'dialogo', d: 'entrevista' },
+    { t: 'escolha', q: 'How many people are on the candidate’s team?', ops: ['Six', 'Five', 'Twelve'], a: 0, porque: '“I’m leading a team of six people.”' },
+    { t: 'montar', pt: 'Tenho cinco anos de experiência.', resp: 'I have five years of experience', extras: ['am', 'old', 'in'], porque: 'Experiência se “tem”: I have … years of experience.' },
+    { t: 'lacuna', antes: "I'm", depois: 'a team of six people.', ops: ['leading', 'lead', 'leaded'], a: 0, porque: 'Algo em andamento agora: I’m leading.' } ], 30),
+});
+Object.assign(LIC_HAB, { 'c-bib-1': ['escuta'], 'c-bib-2': ['leitura'], 'c-bib-3': ['escuta'], 'c-bib-4': ['escuta', 'perguntas'], 'c-bib-5': ['leitura'], 'c-bib-6': ['passado-irr'], 'c-via-rest': ['vocab-viagem', 'escuta'], 'c-via-compras': ['vocab-viagem', 'passado-irr'], 'c-jog-1': ['escuta'], 'c-jog-2': ['presente'], 'c-jog-3': ['escuta', 'preposicoes'], 'c-jog-4': ['escuta'], 'c-jog-5': ['leitura', 'passado-reg'], 'c-jog-6': ['futuro'], 'c-neg-1': ['presente'], 'c-neg-2': ['escrita'], 'c-neg-3': ['leitura'], 'c-neg-4': ['escuta', 'presente'] });
+const CURSOS = [
+  { id: 'biblia', nome: 'Inglês com a Bíblia e missões', nivel: 'A1–B1', c: '#7A4FD1', ic: 'i-livro', desc: 'Versículos conhecidos, o inglês antigo da King James e as conversas de uma viagem missionária.', modulos: [{ nome: 'A Palavra em inglês', licoes: ['c-bib-1', 'c-bib-2', 'c-bib-3'] }, { nome: 'Em missão', licoes: ['c-bib-4', 'c-bib-5', 'c-bib-6'] }] },
+  { id: 'viagens', nome: 'Inglês para viagens', nivel: 'A2', c: '#D7263D', ic: 'i-aviao', desc: 'Do aeroporto ao restaurante: o que você vai ouvir e precisar dizer em cada etapa da viagem.', modulos: [{ nome: 'Aeroporto e imigração', licoes: ['t-aer-1', 't-aer-3', 'lv-imigracao'] }, { nome: 'Hotel', licoes: ['l-vocab-hotel', 'lv-checkin', 'l-leitura-hotel'] }, { nome: 'Na cidade', licoes: ['lv-direcoes', 'c-via-rest', 'c-via-compras'] }] },
+  { id: 'jogos', nome: 'Inglês para jogos', nivel: 'A1–B1', c: '#1E9B68', ic: 'i-raio', desc: 'O vocabulário das telas, os comandos do chat de voz e as siglas que todo mundo digita.', modulos: [{ nome: 'O básico do jogo', licoes: ['c-jog-1', 'c-jog-2', 'c-jog-4'] }, { nome: 'Jogando em time', licoes: ['c-jog-3', 'c-jog-5', 'c-jog-6'] }] },
+  { id: 'negocios', nome: 'Inglês para negócios', nivel: 'A2–B1', c: '#0B2347', ic: 'i-pasta', desc: 'Apresentações, e-mails, reuniões e entrevista: o inglês do trabalho, sem enrolação.', modulos: [{ nome: 'No dia a dia do trabalho', licoes: ['c-neg-1', 't-trb-1', 't-trb-2'] }, { nome: 'Situações decisivas', licoes: ['c-neg-2', 'c-neg-3', 'c-neg-4'] }] },
+];
+const licoesDoCurso = C => C.modulos.flatMap(m => m.licoes);
+const progCurso = (C, S = E) => { const ls = licoesDoCurso(C); const f = ls.filter(id => S.feito[id]).length; return { f, n: ls.length, pc: Math.round(f / ls.length * 100) }; };
+const cursosVisiveis = () => CURSOS.filter(C => !CFG.ocultos[C.id]);
+function vCursos() {
+  const C = CURSOS.find(c => c.id === E.cursoAberto && !CFG.ocultos[c.id]);
+  if (C) { const pr = progCurso(C); const prox = licoesDoCurso(C).find(id => !E.feito[id]);
+    return `<button class="btn linha peq" type="button" id="cursos-voltar" style="justify-self:start">← Todos os cursos</button>
+    <section class="curso-capa" style="--c:${C.c}">${ic(C.ic, 'class="fundo-ic"')}<div><span class="olho" style="color:#ffffffcc">Curso · ${C.nivel}</span><h1>${C.nome}</h1><p>${C.desc}</p></div><div class="curso-prog"><b class="num">${pr.pc}%</b><div class="barra-p" style="background:#ffffff33"><i style="width:${pr.pc}%;background:#fff"></i></div><small>${pr.f} de ${pr.n} aulas</small>${prox ? `<button class="btn ouro" type="button" data-aula="${prox}">${pr.f ? 'Continuar' : 'Começar'} →</button>` : (E.cursosOk || {})[C.id] ? '<span class="etq ok">Curso concluído</span>' : `<button class="btn ouro" type="button" id="curso-fim" data-c="${C.id}">Concluir curso · +50 XP</button>`}</div></section>
+    ${C.modulos.map((m, k) => `<section class="modulo"><header><span class="olho">Módulo ${k + 1}</span><h2>${m.nome}</h2></header><div class="aulas-l">${m.licoes.map((id, i) => { const Lc = LICOES[id]; const f = E.feito[id] || 0; const com = COMENT.filter(x => x.lic === id && x.st === 'aprovado').length;
+      return `<button type="button" class="aula-l ${f ? 'feita' : id === prox ? 'atual' : ''}" data-aula="${id}"><span class="bola">${f ? ic('i-ok') : i + 1}</span><span class="txt-a"><b>${esc(Lc.titulo)}</b><small>${Lc.tipo} · ${Lc.min} min · +${Lc.xp} XP${com ? ` · ${com} ${com > 1 ? 'comentários' : 'comentário'}` : ''}</small></span><span class="etq ${f ? 'ok' : id === prox ? 'ouro' : ''}">${f ? `feita ${f}x` : id === prox ? 'próxima' : 'abrir'}</span></button>`; }).join('')}</div></section>`).join('')}`; }
+  return `<div class="cab"><span class="olho">Cursos</span><h1>Aprenda pelo <em>seu assunto.</em></h1><p>Cursos à parte da jornada, cada um com módulos, aulas, textos, diálogos, PDF para baixar e espaço para comentários.</p></div>
+  <div class="cursos">${cursosVisiveis().map(C => { const pr = progCurso(C); return `<button type="button" class="curso-c" data-curso="${C.id}" style="--c:${C.c}"><span class="capa-c">${ic(C.ic)}<span class="topo-c">${etqNivel(C.nivel)}<span class="etq">${pr.n} aulas</span></span></span><span class="corpo-c"><b>${C.nome}</b><small>${C.desc}</small><span class="barra-p"><i style="width:${pr.pc}%;background:var(--c)"></i></span><span class="rodape-c"><span>${pr.pc === 100 ? 'Concluído' : pr.f ? `${pr.f} de ${pr.n} aulas` : `${C.modulos.length} módulos`}</span><span>${pr.f && pr.pc < 100 ? 'Continuar →' : pr.pc === 100 ? 'Rever →' : 'Começar →'}</span></span></span></button>`; }).join('') || '<p class="mudo">Nenhum curso liberado pelo professor no momento.</p>'}</div>`;
+}
+POS.cursos = () => {
+  $$('[data-curso]').forEach(b => b.onclick = () => { E.cursoAberto = b.dataset.curso; salva(); render(); scrollTo(0, 0); });
+  $('#cursos-voltar')?.addEventListener('click', () => { E.cursoAberto = null; salva(); render(); });
+  $$('[data-aula]').forEach(b => b.onclick = () => abreAula(b.dataset.aula));
+  $('#curso-fim')?.addEventListener('click', e => { const id = e.currentTarget.dataset.c; E.cursosOk = E.cursosOk || {}; if (E.cursosOk[id]) return; E.cursosOk[id] = Date.now(); ganha(50, e.currentTarget); salva(); confete(); toast('Curso concluído: +50 XP'); setTimeout(render, 700); });
+};
+
+/* ================== AULA: aprender, praticar, comentar, baixar ================== */
+const ETAPAS = [['Aprender', 'Leia a explicação e ouça os exemplos'], ['Praticar', 'Faça os exercícios da aula'], ['Revisar', 'O que você errar volta para treinar']];
+function extrasAulaH(lid) {
+  const mat = CFG.materiais[lid]; const meus = COMENT.filter(c => c.lic === lid && (c.st === 'aprovado' || (c.conta === CONTAS.atual && c.st === 'pendente')));
+  return `<section class="extras"><div class="acoes-x"><button class="btn linha peq" type="button" data-pdf="${lid}">${ic('i-livro')}Baixar PDF da aula</button>${linkOk(mat) ? `<a class="btn linha peq" href="${esc(mat)}" target="_blank" rel="noopener">${ic('i-pasta')}Material do professor</a>` : ''}</div>
+    <div class="coment"><div class="mini"><span class="olho">Comentários e dúvidas</span><span class="etq">${meus.filter(c => c.st === 'aprovado').length}</span></div>
+      ${meus.length ? meus.map(c => `<article class="com ${c.st}"><div class="mini"><b>${esc(c.nome)}</b><small>${new Date(c.d).toLocaleDateString('pt-BR')}${c.st === 'pendente' ? ' · aguardando aprovação' : ''}</small></div><p>${esc(c.txt)}</p>${c.resp ? `<div class="resp-c"><img src="${FOTO}" alt="" width="28" height="28"><p><b>Teacher Anderson:</b> ${esc(c.resp)}</p></div>` : ''}</article>`).join('') : '<p class="mudo" style="font-size:14px">Ninguém comentou esta aula ainda. Ficou com dúvida? Escreva aqui.</p>'}
+      <form class="com-form" data-com="${lid}" novalidate><label class="campo">Seu comentário ou dúvida<textarea maxlength="400" placeholder="Escreva para o professor e para os colegas"></textarea></label><p class="erro-f" hidden></p><button class="btn azul peq" type="submit">Enviar comentário</button><small class="mudo">O comentário aparece para todos depois que o professor aprovar.</small></form></div></section>`;
+}
+function ligaExtras(raiz, reabrir) {
+  raiz.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => pdfAula(b.dataset.pdf));
+  raiz.querySelectorAll('.com-form').forEach(f => f.onsubmit = e => { e.preventDefault(); const t = f.querySelector('textarea').value.trim(), er = f.querySelector('.erro-f');
+    if (t.length < 4) { er.hidden = false; er.textContent = 'Escreva pelo menos uma frase curta.'; return; }
+    COMENT.push({ id: 'c' + Date.now().toString(36), lic: f.dataset.com, conta: CONTAS.atual, nome: nomeAluno(), txt: t, d: Date.now(), st: 'pendente', resp: '' }); salvaComent(); toast('Comentário enviado. Ele aparece depois que o professor aprovar.'); reabrir(); });
+}
+function abreAula(lid) {
+  const Lc = LICOES[lid]; if (!Lc) return; const C = CURSOS.find(c => licoesDoCurso(c).includes(lid)); const cor = C ? C.c : 'var(--navy)'; const f = E.feito[lid] || 0;
+  const vocab = Lc.vocab || (Lc.palavras || []).map(w => [w, '']); const temEx = Lc.passos.length > 0;
+  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c larga" role="dialog" aria-modal="true" aria-label="${esc(Lc.titulo)}" style="--c:${cor}"><div class="folha-capa">${ic(C ? C.ic : 'i-livro', 'class="fundo-ic"')}<div class="mini"><span class="etq" style="background:#ffffff2b;color:#fff">${Lc.tipo}${Lc.nivel ? ' · ' + Lc.nivel : ''} · ${Lc.min} min</span><button class="fechar" type="button" id="folha-x" aria-label="Fechar" style="color:#fff">${ic('i-x')}</button></div><h2>${esc(Lc.titulo)}</h2>${Lc.objetivo ? `<p>${esc(Lc.objetivo)}</p>` : ''}</div>
+    <div class="aula">
+      <ol class="etapas">${ETAPAS.map(([t, d], i) => `<li class="${(i === 0) || (i === 1 && f) || (i === 2 && f && !E.erros.length) ? 'ok' : ''}"><b>${i + 1}. ${t}</b><small>${d}</small></li>`).join('')}</ol>
+      ${vocab.length ? `<section><div class="mini"><span class="olho">Vocabulário da aula</span>${velH()}</div><div class="exemplos dupla">${vocab.map(([en, pt]) => `<button type="button" class="ex-l" data-fala-ex="${esc(en.replace(/ \/ /g, ', '))}">${ic('i-som')}<span><b>${esc(en)}</b>${pt ? `<small>${esc(pt)}</small>` : ''}</span></button>`).join('')}</div></section>` : ''}
+      ${Lc.frases ? `<section><span class="olho">Frases para usar</span><div class="exemplos">${Lc.frases.map(([en, pt]) => `<button type="button" class="ex-l" data-fala-ex="${esc(en)}">${ic('i-som')}<span><b>${esc(en)}</b><small>${esc(pt)}</small></span></button>`).join('')}</div></section>` : ''}
+      <button class="btn ouro" type="button" id="aula-praticar" ${temEx ? '' : 'disabled'}>${!temEx ? 'O professor ainda está preparando os exercícios' : f ? `Praticar de novo · +${Math.round(Lc.xp / 2)} XP` : `Praticar · ${Lc.passos.length} exercícios · +${Lc.xp} XP`}</button>
+      ${extrasAulaH(lid)}
+    </div></div></div>`;
+  $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; if (!$('#folha')._dono) $('#folha')._dono = document.activeElement; $('#folha-x').focus({ preventScroll: true });
+  $$('#folha [data-fala-ex]').forEach(b => b.onclick = () => fala(b.dataset.falaEx, { semConta: true }));
+  $('#aula-praticar').onclick = () => abreLicao(lid); ligaExtras($('#folha'), () => abreAula(lid));
+}
+
+/* ================== PDF E ARQUIVOS ================== */
+let DL = null; try { window.claude?.use?.('downloads').then(d => { DL = d; }, () => {}); } catch {}
+function salvaArquivo(nome, dados) {
+  const blob = dados instanceof Blob ? dados : new Blob([dados]);
+  if (DL) { DL.save({ filename: nome, data: blob }).then(() => toast('Arquivo salvo.'), e => toast(e && e.code === 'declined' ? 'Download cancelado.' : e && e.code === 'rate_limited' ? 'Aguarde um instante e tente de novo.' : 'Não foi possível salvar o arquivo nesta visualização.')); return; }
+  if (window.claude) { toast('Download indisponível nesta visualização. Abra o app no navegador para baixar.'); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Download iniciado.');
+}
+const pdfTxt = s => String(s ?? '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/→/g, '->').replace(/[·•]/g, '-').replace(/…/g, '...').replace(/–|—/g, '-').replace(/✓/g, 'x').replace(/[^\x00-\xFF]/g, '');
+function novoPDF(titulo, sub) {
+  if (!window.jspdf) { toast('O gerador de PDF não carregou. Confira a internet e tente de novo.'); return null; }
+  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }); const W = 210, M = 18; let y = 0;
+  const cab = () => { doc.setFillColor(11, 35, 71); doc.rect(0, 0, W, 16, 'F'); doc.setFillColor(215, 38, 61); doc.rect(0, 16, W, 1.5, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('ENGLISH JOURNEY  -  TEACHER ANDERSON', M, 10); y = 30; };
+  const cabe = h => { if (y + h > 280) { doc.addPage(); cab(); } };
+  const P = { doc,
+    h(t) { cabe(14); y += 4; doc.setTextColor(215, 38, 61); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text(pdfTxt(t).toUpperCase(), M, y); y += 2; doc.setDrawColor(217, 207, 184); doc.line(M, y, W - M, y); y += 6; },
+    p(t, o = {}) { doc.setTextColor(...(o.cor || [16, 29, 54])); doc.setFont('helvetica', o.b ? 'bold' : o.i ? 'italic' : 'normal'); doc.setFontSize(o.s || 11); const ls = doc.splitTextToSize(pdfTxt(t), W - 2 * M - (o.x || 0)); ls.forEach(l => { cabe(6); doc.text(l, M + (o.x || 0), y); y += (o.s || 11) * .48; }); y += o.g ?? 2; },
+    par(a, b) { cabe(7); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(16, 29, 54); const la = doc.splitTextToSize(pdfTxt(a), 78); doc.text(la, M, y); doc.setFont('helvetica', 'normal'); doc.setTextColor(92, 103, 129); const lb = doc.splitTextToSize(pdfTxt(b), 86); doc.text(lb, M + 84, y); y += Math.max(la.length, lb.length) * 5.3 + 1.5; },
+    esp(n = 4) { y += n; },
+    fim() { const n = doc.getNumberOfPages(); for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(92, 103, 129); doc.text(`Material de estudo - pagina ${i} de ${n}`, W / 2, 290, { align: 'center' }); } return doc.output('blob'); } };
+  cab(); doc.setTextColor(11, 35, 71); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.splitTextToSize(pdfTxt(titulo), W - 2 * M).forEach(l => { doc.text(l, M, y); y += 9; }); if (sub) P.p(sub, { cor: [92, 103, 129], s: 10, g: 4 });
+  return P;
+}
+function pdfAula(lid) {
+  const Lc = LICOES[lid]; const F = Lc.fund && FUND.find(f => f.id === Lc.fund); const P = novoPDF(Lc.titulo, [Lc.tipo, Lc.nivel || (F && F.nivel), `${Lc.min} min`].filter(Boolean).join(' - ')); if (!P) return;
+  if (Lc.objetivo || F) { P.h('Objetivo da aula'); P.p(Lc.objetivo || F.resumo); }
+  if (F) { P.h('A regra'); F.regra.forEach(r => P.p(r)); P.h('Exemplos'); F.tabela.forEach(([a, b]) => P.par(a, b)); P.h('Dica do professor'); P.p(F.dica, { i: true }); }
+  if (Lc.vocab) { P.h('Vocabulario'); Lc.vocab.forEach(([a, b]) => P.par(a, b)); }
+  if (Lc.frases) { P.h('Frases para usar'); Lc.frases.forEach(([a, b]) => P.par(a, b)); }
+  Lc.passos.forEach(p => { if (p.t === 'ler') { const R = LEITURAS[p.r]; P.h('Texto: ' + R.titulo); R.texto.forEach(t => P.p(t, { g: 3 })); P.p('Palavras: ' + Object.entries(R.vocab).map(([a, b]) => `${a} = ${b}`).join('; '), { s: 9.5, cor: [92, 103, 129] }); }
+    if (p.t === 'dialogo') { const D = DIALOGOS[p.d]; P.h('Dialogo: ' + D.titulo); D.linhas.forEach(([q, t]) => P.p(`${D[q][0]}: ${t}`, { g: 1.5 })); } });
+  const ex = Lc.passos.filter(p => !['ler', 'dialogo'].includes(p.t)); const gab = [];
+  if (ex.length) { P.h('Exercicios'); ex.forEach((p, i) => { const n = i + 1;
+    if (p.t === 'escolha' || p.t === 'ouvirEscolha' || p.t === 'lacuna') { P.p(`${n}. ${p.t === 'lacuna' ? `Complete: ${p.antes} ______ ${p.depois}` : p.t === 'ouvirEscolha' ? 'Ouca no app e marque a frase que voce ouviu.' : p.q}`, { b: true, g: 1 }); p.ops.forEach((o, j) => P.p(`(${'abc'[j]}) ${o}`, { x: 6, g: .5 })); gab.push(`${n}. (${'abc'[p.a]}) ${p.ops[p.a]}`); }
+    else if (p.t === 'montar') { P.p(`${n}. Escreva em ingles: ${p.pt}`, { b: true, g: 1 }); P.p('______________________________________________', { x: 6 }); gab.push(`${n}. ${p.resp}`); }
+    else if (p.t === 'ouvir') { P.p(`${n}. Ditado: ouca no app e escreva a frase.`, { b: true, g: 1 }); P.p('______________________________________________', { x: 6 }); gab.push(`${n}. ${p.diga}`); }
+    else if (p.t === 'erro') { P.p(`${n}. Encontre e corrija o erro: ${p.frase.join(' ')}`, { b: true, g: 1 }); gab.push(`${n}. ${p.frase[p.a]} -> ${p.certo}`); }
+    else if (p.t === 'pares') { P.p(`${n}. Ligue as colunas:`, { b: true, g: 1 }); const dir = p.pares.map(x => x[1]).sort(); p.pares.forEach(([a], j) => P.par(`(${j + 1}) ${a}`, `(   ) ${dir[j]}`)); gab.push(`${n}. ` + p.pares.map(([a, b]) => `${a} = ${b}`).join('; ')); }
+    P.esp(2); });
+    P.h('Gabarito'); gab.forEach(g => P.p(g, { s: 10, g: 1 })); }
+  salvaArquivo(`english-journey-${lid}.pdf`, P.fim());
+}
+
+/* ================== COMO VOCÊ APRENDE (ciclo do dia) ================== */
+function cicloH() {
+  const d = (E.diario || {})[chaveDia(new Date())] || {}; const et = [
+    ['Aprender', 'Mini-aula de um fundamento ou curso', (E.dia.fund || 0) > 0 || (E.dia.aulas || 0) > 0, 'base', 'i-livro'],
+    ['Praticar', 'Uma lição com exercícios', (d.lic || 0) > 0, 'jornada', 'i-estrela'],
+    ['Revisar', 'Cartões e os erros guardados', (E.dia.cartoes || 0) >= 5 || (E.dia.revisou || false), 'cartoes', 'i-volta'],
+    ['Usar', `Aula ao vivo: ${fmtAula(AULAS.prox).split(' · ')[0]}`, !!(E.presencas || {})[AULAS.prox.id], 'aulas', 'i-fala']];
+  const pend = (E.tarefasProf || []).filter(t => !t.ok);
+  return `<section class="ciclo"><div class="mini" style="flex-wrap:wrap"><div><span class="olho">Como você aprende aqui</span><h3>Quatro passos, todo dia um pouco</h3></div><button class="btn linha peq" type="button" id="como-funciona">Entender o método</button></div>
+    <ol class="ciclo-l">${et.map(([t, s, ok, alvo, icn], i) => `<li class="${ok ? 'ok' : ''}"><button type="button" data-ciclo="${alvo}"><span class="ci">${ok ? ic('i-ok') : ic(icn)}</span><span><b>${i + 1}. ${t}</b><small>${s}</small></span></button></li>`).join('')}</ol>
+    ${pend.length ? `<div class="tarefas-prof"><span class="olho" style="color:var(--navy-3)">Tarefas do professor</span>${pend.map(t => `<button type="button" class="aula-l atual" data-tarefa="${t.id}"><span class="bola">${ic('i-lapis')}</span><span class="txt-a"><b>${esc(LICOES[t.id]?.titulo || t.id)}</b><small>${esc(t.nota || 'Tarefa passada pelo professor')}</small></span><span class="etq ouro">fazer</span></button>`).join('')}</div>` : ''}</section>`;
+}
+function abreMetodo() {
+  const blocos = [['1. Aprender', 'Cada assunto começa com uma mini-aula curta: a regra em português, exemplos para ouvir e uma dica do professor. Nos cursos, a aula traz o vocabulário e as frases que você vai usar.'], ['2. Praticar', 'Em seguida vêm de 4 a 6 exercícios variados: escolher, montar a frase, ligar pares, ouvir e escrever. Cada resposta mostra o porquê, certa ou errada.'], ['3. Revisar', 'O que você erra não some: volta no fim da lição e fica guardado em Treino até você acertar. Os cartões trazem de volta as palavras que você ainda não domina.'], ['4. Usar', 'Na aula ao vivo você conversa com o professor usando o que estudou na semana. É onde o inglês sai do app e vira conversa.']];
+  const regras = [['XP', 'Pontos pelo que você estuda. Batendo a meta diária, você mantém a sequência de dias.'], ['Coroas', 'Cada lição pode ser refeita até três vezes. Repetir é o que fixa.'], ['Carimbos', 'Marcos da sua jornada, guardados no passaporte.'], ['Nível', 'Você escolhe ou descobre no teste. O app marca os conteúdos do seu nível.'], ['Raio-x', 'Em Progresso, cada habilidade mostra se está ótima, bem, precisa melhorar ou é ponto crítico.']];
+  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c larga" role="dialog" aria-modal="true" aria-label="Como você aprende aqui" style="--c:var(--navy)"><div class="folha-capa">${ic('i-mapa', 'class="fundo-ic"')}<div class="mini"><span class="etq" style="background:#ffffff2b;color:#fff">O método</span><button class="fechar" type="button" id="folha-x" aria-label="Fechar" style="color:#fff">${ic('i-x')}</button></div><h2>Como você aprende aqui</h2><p>Um ciclo curto, repetido todo dia: aprender, praticar, revisar e usar.</p></div>
+    <div class="aula">${blocos.map(([t, d]) => `<section><span class="olho">${t}</span><p>${d}</p></section>`).join('')}<section><span class="olho">O que significa cada coisa</span><div class="exemplos">${regras.map(([a, b]) => `<div class="ex-l" style="cursor:default"><span><b>${a}</b><small>${b}</small></span></div>`).join('')}</div></section>
+      <section class="recado"><img src="${FOTO}" alt="Teacher Anderson" width="56" height="56"><p class="balao-recado">“Quinze minutos por dia valem mais que duas horas no domingo.”</p></section></div></div></div>`;
+  $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha')._dono = document.activeElement; $('#folha-x').focus({ preventScroll: true });
+}
+function ligaCiclo() {
+  $('#como-funciona')?.addEventListener('click', abreMetodo);
+  $$('[data-ciclo]').forEach(b => b.onclick = () => { const a = b.dataset.ciclo; if (a === 'base' || a === 'cartoes') { E.aba = a; navega('treino'); } else navega(a); });
+  $$('[data-tarefa]').forEach(b => b.onclick = () => abreAula(b.dataset.tarefa));
+}
+{ const h0 = POS.hoje; POS.hoje = () => { h0(); ligaCiclo(); }; }
+
+/* ================== MARCOS (missões de longo prazo) ================== */
+function marcosH() {
+  const lic = Object.values(E.feito).reduce((a, b) => a + b, 0), dom = Object.values(E.cartoes).filter(v => v === 2).length, cur = Object.keys(E.cursosOk || {}).length, dias = Object.keys(E.diario || {}).length;
+  const M = [['Lições concluídas', lic, [10, 25, 50, 100], 'i-estrela', '#D7263D'], ['Palavras dominadas', dom, [10, 25, 50], 'i-cartas', '#C98D17'], ['Textos lidos', E.lidas || 0, [3, 10, 20], 'i-livro', '#1E4E8C'], ['Áudios ouvidos', E.ouvidosTotal || 0, [10, 50, 100], 'i-fone', '#6C4BD8'], ['Dias de estudo', dias, [7, 30, 60], 'i-cal', '#1E9B68'], ['Dias seguidos', E.seq, [7, 14, 30], 'i-fogo', '#E2621B'], ['Cursos concluídos', cur, [1, 2, 4], 'i-bandeira', '#0B2347'], ['Fundamentos praticados', Object.keys(E.feito).filter(k => k.startsWith('f-')).length, [4, 8, 12], 'i-grafico', '#7A4FD1']];
+  return `<section style="display:grid;gap:14px"><div class="mini" style="align-items:end;flex-wrap:wrap"><div><span class="olho">Marcos</span><h2 style="font-size:clamp(24px,3vw,32px)">Metas de longo prazo</h2></div><span class="etq">${M.reduce((a, m) => a + m[2].filter(t => m[1] >= t).length, 0)} de ${M.reduce((a, m) => a + m[2].length, 0)} alcançados</span></div>
+    <div class="marcos">${M.map(([t, v, ts, icn, c]) => { const prox = ts.find(x => v < x); const alvo = prox || ts[ts.length - 1]; return `<article class="marco" style="--c:${c}"><span class="mi">${ic(icn)}</span><div><b>${t}</b><div class="tiers">${ts.map(x => `<span class="${v >= x ? 'on' : ''}">${x}</span>`).join('')}</div><div class="barra-p"><i style="width:${Math.min(100, v / alvo * 100)}%;background:var(--c)"></i></div><small>${prox ? `${v} de ${prox}` : `Completo: ${v}`}</small></div></article>`; }).join('')}</div></section>`;
+}
+{ const v0 = vMissoes; vMissoes = function () { return v0() + marcosH(); }; }
+CAMPANHAS.push(
+  { id: 'jantar', nome: 'Jantar fora', desc: 'Dos números ao pedido da conta, sem travar.', c: '#D7263D', ic: 'i-xicara', xp: 45, passos: ['f-numeros', 'f-can', 'c-via-rest', 'c-via-compras'] },
+  { id: 'email', nome: 'Primeiro e-mail em inglês', desc: 'Apresentar-se, pedir com educação e encerrar bem.', c: '#0B2347', ic: 'i-pasta', xp: 45, passos: ['f-perguntas', 'c-neg-1', 'c-neg-2'] },
+  { id: 'missao', nome: 'Pronto para a missão', desc: 'Palavras da fé, conversa na igreja e o seu testemunho.', c: '#7A4FD1', ic: 'i-livro', xp: 50, passos: ['c-bib-1', 'c-bib-4', 'c-bib-5', 'c-bib-6'] });
+
+/* ================== DESEMPENHO: dados e gráficos ================== */
+/* roda uma função "olhando" para o estado de outro aluno (os gráficos e listas leem de E) */
+const comE = (S, fn) => { const g = E; E = S; try { return fn(); } finally { E = g; } };
+const nomeLic = id => LICOES[id]?.titulo || (id === 'erros' ? 'Revisão de erros' : id);
+const totalLicoes = (S = E) => Math.max(Object.values(S.feito || {}).reduce((a, b) => a + b, 0), (S.hist || []).length);
+const fmtMin = seg => { const m = Math.round(seg / 60); return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m} min`; };
+function serieDias(n, S = E) { const out = [], hoje = new Date(); hoje.setHours(12, 0, 0, 0); for (let i = n - 1; i >= 0; i--) { const d = new Date(hoje.getTime() - i * 864e5); const r = (S.diario || {})[chaveDia(d)] || {}; out.push({ d, xp: r.xp || 0, lic: r.lic || 0, seg: r.seg || 0, ouv: r.ouv || 0 }); } return out; }
+function resumoPeriodo(n, S = E) { const s = serieDias(n, S); const desde = Date.now() - n * 864e5; const h = (S.hist || []).filter(x => !x.d || x.d >= desde);
+  return { xp: s.reduce((a, x) => a + x.xp, 0), seg: s.reduce((a, x) => a + x.seg, 0), lic: s.reduce((a, x) => a + x.lic, 0), ativos: s.filter(x => x.xp || x.lic).length, acc: h.length ? Math.round(h.reduce((a, x) => a + x.p, 0) / h.length) : null, n: h.length }; }
+function ultimaAtividade(S) { const ks = Object.keys(S.diario || {}).filter(k => { const r = S.diario[k]; return r.xp || r.lic; }).sort(); if (!ks.length) return null; const [a, m, d] = ks[ks.length - 1].split('-').map(Number); const dt = new Date(a, m - 1, d, 12); const hoje = new Date(); hoje.setHours(12, 0, 0, 0); return { dt, dias: Math.round((hoje - dt) / 864e5) }; }
+const haQuanto = u => !u ? 'nunca' : u.dias === 0 ? 'hoje' : u.dias === 1 ? 'ontem' : `há ${u.dias} dias`;
+const diaCurto = d => `${d.getDate()}/${d.getMonth() + 1}`;
+function gBarras(serie, meta, rot = 'XP por dia') {
+  const W = 560, H = 210, b = 172, x0 = 34, max = Math.max(meta * 1.25, ...serie.map(s => s.xp), 10); const passo = (W - x0 - 8) / serie.length; const lw = Math.max(4, Math.min(30, passo * .68)); const cada = serie.length > 16 ? 5 : serie.length > 8 ? 2 : 1;
+  const y = v => b - v / max * 150;
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${rot}: ${serie.map(s => `${diaCurto(s.d)} ${s.xp}`).join(', ')}"><line x1="${x0}" x2="${W - 4}" y1="${b}" y2="${b}" stroke="#D9CFB8"/>
+    ${[0, .5, 1].map(f => `<text x="${x0 - 6}" y="${y(max * f) + 4}" text-anchor="end" font-size="10.5" fill="#637089">${Math.round(max * f)}</text>`).join('')}
+    ${serie.map((s, i) => { const x = x0 + i * passo + (passo - lw) / 2; const ult = i === serie.length - 1; return `<rect class="b" x="${x}" y="${y(s.xp)}" width="${lw}" height="${b - y(s.xp)}" rx="2" fill="${ult ? '#D7263D' : s.xp >= meta ? '#1E4E8C' : '#8FA6C9'}"><title>${diaCurto(s.d)}: ${s.xp} XP</title></rect>${(serie.length - 1 - i) % cada === 0 ? `<text x="${x + lw / 2}" y="${b + 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#637089">${diaCurto(s.d)}</text>` : ''}${serie.length <= 8 && s.xp ? `<text x="${x + lw / 2}" y="${y(s.xp) - 5}" text-anchor="middle" font-size="11" font-weight="800" fill="#13213A">${s.xp}</text>` : ''}`; }).join('')}
+    ${meta ? `<line x1="${x0}" x2="${W - 4}" y1="${y(meta)}" y2="${y(meta)}" stroke="#C98D17" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - 6}" y="${y(meta) - 5}" text-anchor="end" font-size="10.5" font-weight="800" fill="#8A5F08">meta ${meta}</text>` : ''}</svg>`;
+}
+function gLinha(vals) {
+  if (vals.length < 2) return '<p class="vazio-g">O gráfico aparece depois de duas lições concluídas.</p>';
+  const W = 560, H = 210, x0 = 34, b = 172, t = 22; const y = v => b - (v - 40) / 60 * (b - t); const passo = (W - x0 - 14) / (vals.length - 1); const pt = vals.map((v, i) => [x0 + i * passo, y(Math.max(40, v))]);
+  const media = Math.round(vals.reduce((a, c) => a + c, 0) / vals.length);
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Acerto nas últimas ${vals.length} lições: média ${media}%, de ${vals[0]}% para ${vals[vals.length - 1]}%">
+    ${[40, 70, 100].map(v => `<line x1="${x0}" x2="${W - 4}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 40 ? '#D9CFB8' : '#EAE3D0'}"/><text x="${x0 - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#637089">${v}%</text>`).join('')}
+    <polygon points="${x0},${b} ${pt.map(p => p.join(',')).join(' ')} ${pt[pt.length - 1][0]},${b}" fill="#1E4E8C" opacity=".09"/>
+    <line x1="${x0}" x2="${W - 4}" y1="${y(media)}" y2="${y(media)}" stroke="#C98D17" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - 6}" y="${y(media) - 5}" text-anchor="end" font-size="10.5" font-weight="800" fill="#8A5F08">média ${media}%</text>
+    <polyline points="${pt.map(p => p.join(',')).join(' ')}" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${pt.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pt.length - 1 ? 5 : 3}" fill="${i === pt.length - 1 ? '#D7263D' : '#1E4E8C'}"><title>Lição ${i + 1}: ${vals[i]}%</title></circle>`).join('')}
+    <text x="${x0}" y="${b + 16}" font-size="10.5" font-weight="700" fill="#637089">mais antiga</text><text x="${W - 6}" y="${b + 16}" text-anchor="end" font-size="10.5" font-weight="700" fill="#637089">mais recente</text></svg>`;
+}
+function areasHab() { const g = {}; HABS.forEach(h => (g[h.area] = g[h.area] || []).push(valorHab(h))); return Object.entries(g).map(([a, vs]) => [a, Math.round(vs.reduce((x, y) => x + y, 0) / vs.length)]); }
+function gRadar(areas) {
+  const cx = 150, cy = 118, R = 78, n = areas.length; const p = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+  const anel = f => areas.map((_, i) => p(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="graf radar" viewBox="-34 0 368 236" role="img" aria-label="Domínio por área: ${areas.map(([a, v]) => `${a} ${v}%`).join(', ')}">${[.25, .5, .75, 1].map(f => `<polygon points="${anel(f)}" fill="none" stroke="#D9CFB8"/>`).join('')}${areas.map((_, i) => { const [x, y] = p(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E3DAC4"/>`; }).join('')}
+    <polygon points="${areas.map(([, v], i) => p(i, R * v / 100).map(z => z.toFixed(1)).join(',')).join(' ')}" fill="#1E4E8C" fill-opacity=".2" stroke="#1E4E8C" stroke-width="2.5" stroke-linejoin="round"/>
+    ${areas.map(([a, v], i) => { const [x, y] = p(i, R * v / 100); const [lx, ly] = p(i, R + 20); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#D7263D"/><text x="${lx}" y="${ly}" text-anchor="${Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end'}" font-size="11" font-weight="700" fill="#13213A">${a}</text><text x="${lx}" y="${ly + 13}" text-anchor="${Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end'}" font-size="11" font-weight="800" fill="#1E4E8C">${v}%</text>`; }).join('')}</svg>`;
+}
+function tiposH() { const g = {}; const h = E.hist || []; const fonte = h.length >= Object.values(E.feito).reduce((a, b) => a + b, 0) ? h.map(x => [x.id, 1]) : Object.entries(E.feito); fonte.forEach(([id, n]) => { const t = LICOES[id]?.tipo; if (t) g[t] = (g[t] || 0) + n; }); const l = Object.entries(g).sort((a, b) => b[1] - a[1]); const max = Math.max(1, ...l.map(x => x[1]));
+  return l.length ? `<div class="barras-h">${l.map(([t, n]) => `<div><span>${t}</span><div class="barra-p"><i style="width:${n / max * 100}%;background:var(--navy-3)"></i></div><b class="num">${n}</b></div>`).join('')}</div>` : '<p class="vazio-g">Nenhuma lição concluída ainda.</p>'; }
+function calorH() { const s = serieDias(35); const max = Math.max(E.meta, ...s.map(x => x.xp)); const ini = (s[0].d.getDay() + 6) % 7;
+  return `<div class="calor" role="img" aria-label="Atividade nos últimos 35 dias: ${s.filter(x => x.xp).length} dias com estudo">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(d => `<small>${d}</small>`).join('')}${'<i class="vago"></i>'.repeat(ini)}${s.map(x => `<i style="--f:${x.xp ? (.25 + .75 * Math.min(1, x.xp / max)).toFixed(2) : 0}" class="${x.xp ? 'on' : ''}" title="${diaCurto(x.d)}: ${x.xp} XP"></i>`).join('')}</div><p class="mudo" style="font-size:12.5px">Quanto mais escuro, mais XP no dia. ${s.filter(x => x.xp).length} de 35 dias com estudo.</p>`; }
+function ultimasH(n = 8) { const h = (E.hist || []).slice(-n).reverse(); return h.length ? `<div class="tabela-r"><table><thead><tr><th>Lição</th><th>Quando</th><th>Acerto</th><th>XP</th><th>Tempo</th></tr></thead><tbody>${h.map(x => `<tr><td><b>${esc(nomeLic(x.id))}</b><small>${LICOES[x.id]?.tipo || 'Revisão'}</small></td><td>${x.d ? new Date(x.d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '—'}</td><td><span class="etq ${x.p >= 85 ? 'ok' : x.p >= 70 ? 'azul' : x.p >= 55 ? 'ouro' : 'verm'}">${x.p}%</span></td><td>${x.x != null ? '+' + x.x : '—'}</td><td>${x.s ? fmtMin(x.s) : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio-g">As lições concluídas aparecem aqui com data, acerto e tempo.</p>'; }
+function cursosProgH() { return `<div class="barras-h cursos-p">${CURSOS.map(C => { const p = progCurso(C); return `<div><span>${C.nome}</span><div class="barra-p"><i style="width:${p.pc}%;background:${C.c}"></i></div><b class="num">${p.f}/${p.n}</b></div>`; }).join('')}</div>`; }
+function graficosH(per) { const s = serieDias(per); const accs = (E.hist || []).slice(-20).map(x => x.p);
+  return `<div class="grade g2"><section class="cartao bloco-g"><div class="mini"><div><span class="olho" style="color:var(--navy-3)">Constância</span><h3>XP por dia</h3></div><span class="etq azul">${per} dias</span></div>${gBarras(s, E.meta)}<p class="mudo" style="font-size:13px">Azul-escuro: dias em que a meta foi batida. Vermelho: hoje.</p></section>
+    <section class="cartao bloco-g"><div class="mini"><div><span class="olho">Qualidade</span><h3>Evolução do acerto</h3></div><span class="etq">últimas ${accs.length} lições</span></div>${gLinha(accs)}</section></div>
+  <div class="grade g3"><section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Equilíbrio</span><h3>Domínio por área</h3></div>${gRadar(areasHab())}</section>
+    <section class="cartao bloco-g"><div><span class="olho">O que você mais pratica</span><h3>Lições por tipo</h3></div>${tiposH()}</section>
+    <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Hábito</span><h3>Calendário de estudo</h3></div>${calorH()}</section></div>`; }
+function progTopoH() {
+  const per = E.periodo || 14; const r = resumoPeriodo(per); const licoes = totalLicoes(); const pal = palavrasAprendidas();
+  const kpi = (n, t, s) => `<div class="kpi"><b class="num">${n}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+  return `<div class="mini" style="flex-wrap:wrap;gap:10px"><div class="filtro-n" role="group" aria-label="Período">${[7, 14, 30].map(n => `<button type="button" data-per="${n}" aria-pressed="${per === n}">${n} dias</button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn linha peq" type="button" data-niveis>Nível ${E.nivelTeste || 'a definir'} · trocar</button><button class="btn linha peq" type="button" id="rel-pdf">${ic('i-livro')}Baixar relatório em PDF</button></div></div>
+  <section class="kpis k8">${kpi(r.xp, `XP em ${per} dias`, `${E.xp} no total`)}${kpi(fmtMin(r.seg), 'tempo de estudo', `em ${per} dias`)}${kpi(`${r.ativos}/${per}`, 'dias com estudo', r.ativos >= per * .6 ? 'ótima constância' : 'tente estudar um pouco todo dia')}${kpi(r.acc == null ? '—' : r.acc + '%', 'acerto médio', r.n ? `em ${r.n} lições do período` : 'sem lições no período')}${kpi(licoes, 'lições feitas', 'contando repetições')}${kpi(pal.length, 'palavras vistas', `${pal.filter(p => p.st === 'sei').length} dominadas`)}${kpi(E.seq, 'dias seguidos', 'sequência atual')}${kpi(Object.keys(E.presencas || {}).length, 'aulas ao vivo', 'presenças registradas')}</section>
+  ${graficosH(per)}
+  <div class="grade g2"><section class="cartao bloco-g"><div><span class="olho">Histórico</span><h3>Últimas lições</h3></div>${ultimasH()}</section>
+    <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Cursos</span><h3>Andamento por curso</h3></div>${cursosProgH()}<button class="btn linha peq" type="button" data-ir-v="cursos" style="justify-self:start">Abrir os cursos</button></section></div>`;
+}
+{ const p0 = POS.progresso; POS.progresso = () => { p0();
+  $$('[data-per]').forEach(b => b.onclick = () => { E.periodo = +b.dataset.per; salva(); const y = scrollY; render(); scrollTo(0, y); });
+  $('#rel-pdf')?.addEventListener('click', () => pdfAluno(CONTAS.atual)); $$('[data-ir-v]').forEach(b => b.onclick = () => navega(b.dataset.irV)); }; }
+
+function pdfAluno(id) {
+  const c = CONTAS.lista.find(x => x.id === id), S = estadoDe(id); const P = novoPDF(`Relatório de desempenho: ${c.nome}`, `Gerado em ${new Date().toLocaleDateString('pt-BR')} - Nível ${S.nivelTeste || 'a definir'}${S.objetivo ? ' - Objetivo: ' + S.objetivo : ''}`); if (!P) return;
+  comE(S, () => { const r = resumoPeriodo(30); const habs = HABS.map(h => ({ ...h, v: valorHab(h) })).sort((a, b) => b.v - a.v); const pal = palavrasAprendidas();
+    P.h('Resumo dos últimos 30 dias'); [['XP no período', r.xp + ' XP'], ['XP total', E.xp + ' XP'], ['Tempo de estudo', fmtMin(r.seg)], ['Dias com estudo', `${r.ativos} de 30`], ['Lições concluídas', String(r.lic)], ['Acerto médio', r.acc == null ? 'sem dados' : r.acc + '%'], ['Sequência atual', E.seq + ' dias'], ['Meta diária', E.meta + ' XP'], ['Palavras dominadas', String(pal.filter(p => p.st === 'sei').length)], ['Presenças em aula ao vivo', String(Object.keys(E.presencas || {}).length)]].forEach(([a, b]) => P.par(a, b));
+    P.h('Habilidades'); habs.forEach(h => P.par(`${h.nome} (${h.area})`, `${h.v}% - ${nivelHab(h.v).nome}`));
+    P.h('Cursos'); CURSOS.forEach(C => { const p = progCurso(C); P.par(C.nome, `${p.f} de ${p.n} aulas (${p.pc}%)`); });
+    const h = (E.hist || []).slice(-12).reverse(); if (h.length) { P.h('Últimas lições'); h.forEach(x => P.par(nomeLic(x.id), `${x.d ? new Date(x.d).toLocaleDateString('pt-BR') : ''}  acerto ${x.p}%${x.x != null ? '  +' + x.x + ' XP' : ''}`)); }
+    if (E.erros.length) { P.h('Erros recentes'); E.erros.slice(-8).forEach(x => P.p('- ' + textoErro(x) + (x.porque ? ` (${x.porque})` : ''), { s: 10, g: 1.5 })); } });
+  salvaArquivo(`relatorio-${c.nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-')}.pdf`, P.fim());
+}
+
 /* ================== PROFESSOR ================== */
-const spark = s => { const m = Math.max(...s, 1); const pts = s.map((v, i) => `${i * 50 + 5},${40 - v / m * 34}`).join(' '); return `<svg class="spark" viewBox="0 0 310 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${(s.length - 1) * 50 + 5}" cy="${40 - s[s.length - 1] / m * 34}" r="4" fill="currentColor"/></svg>`; };
+const spark = s => { const m = Math.max(...s, 1); const pts = s.map((v, i) => `${i * (300 / Math.max(1, s.length - 1)) + 5},${40 - v / m * 34}`).join(' '); return `<svg class="spark" viewBox="0 0 310 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`; };
+const CORES_A = ['#D7263D', '#1E4E8C', '#1E9B68', '#C98D17', '#7A4FD1', '#E2621B', '#0B2347'];
+CFG.notas = CFG.notas || {};
+function fichaAluno(c, i) {
+  const S = estadoDe(c.id); const u = ultimaAtividade(S); const r7 = resumoPeriodo(7, S), r30 = resumoPeriodo(30, S); const h = S.hist || [];
+  const media = h.length ? Math.round(h.reduce((a, x) => a + x.p, 0) / h.length) : null; const lic = totalLicoes(S);
+  const st = !u && !S.xp ? 'novo' : u && u.dias >= 4 ? 'atencao' : !u ? 'atencao' : 'ritmo';
+  return { id: c.id, c, S, nome: c.nome, cor: CORES_A[i % CORES_A.length], ini: c.nome[0].toUpperCase(), tipo: c.demo ? 'demonstração' : c.exemplo ? 'aluno de exemplo' : 'conta neste aparelho', nivel: S.nivelTeste || '', u, r7, r30, media, lic, st,
+    sinal: st === 'novo' ? 'Ainda não começou' : st === 'atencao' ? (u ? `Sem atividade há ${u.dias} dias` : 'Sem atividade recente') : 'Em ritmo', serie: serieDias(14, S).map(x => x.xp), pend: (S.tarefasProf || []).filter(t => !t.ok).length };
+}
+const fichas = () => CONTAS.lista.map(fichaAluno);
+const pendCom = () => COMENT.filter(c => c.st === 'pendente').length;
+const pendCorr = () => Math.max(0, CORR.length - Object.keys(E.corrigidos || {}).length);
+const kpiP = (n, t, s, cls = '') => `<div class="kpi ${cls}"><b class="num">${n}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+function turmaDias(n, fs) { const base = serieDias(n, {}); fs.forEach(f => serieDias(n, f.S).forEach((x, i) => { base[i].xp += x.xp; base[i].seg += x.seg; base[i].lic += x.lic; })); return base; }
+
 function pGeral() {
-  const pend = 2 - Object.keys(E.corrigidos).length;
-  return `<div class="cab"><span class="olho">Central do professor</span><h1>Good afternoon, <em>Anderson.</em></h1><p>O que pede a sua atenção hoje, em ordem de prioridade.</p></div>
+  const fs = fichas(); const ativos = fs.filter(f => f.u && f.u.dias <= 2).length; const xp7 = fs.reduce((a, f) => a + f.r7.xp, 0), seg7 = fs.reduce((a, f) => a + f.r7.seg, 0), lic7 = fs.reduce((a, f) => a + f.r7.lic, 0);
+  const ms = fs.filter(f => f.media != null); const media = ms.length ? Math.round(ms.reduce((a, f) => a + f.media, 0) / ms.length) : null; const pc = pendCom(), pk = pendCorr();
+  const prior = [
+    pc ? ['p-coment', 'var(--red)', pc, `${pc} ${pc > 1 ? 'comentários aguardam' : 'comentário aguarda'} aprovação`, 'Aprove, responda ou oculte antes de aparecer para a turma'] : null,
+    pk ? ['p-corr', '#C98D17', pk, 'Corrigir produções escritas', 'Textos enviados pelos alunos'] : null,
+    ...fs.filter(f => f.st === 'atencao').map(f => ['aluno:' + f.id, '#E2621B', '!', `${f.nome}: ${f.sinal.toLowerCase()}`, 'Abra a ficha para ver o histórico e preparar uma mensagem']),
+    ...fs.filter(f => !f.nivel && f.st !== 'novo').map(f => ['aluno:' + f.id, 'var(--navy-3)', '?', `${f.nome} ainda não tem nível definido`, 'Defina o nível na ficha ou peça o teste de 3 minutos']),
+    !linkOk(AULAS.prox.link) ? ['p-aulas', 'var(--navy-3)', '+', 'A próxima aula ao vivo está sem link', 'Publique o link da sala para os alunos entrarem'] : null,
+    !LICOES['l-habitos'].passos.length ? ['p-criar', 'var(--navy-3)', '+', 'A parada “Study habits” está vazia', 'Crie os exercícios para completar o destino Boston'] : null].filter(Boolean);
+  const feitos = {}; fs.forEach(f => Object.entries(f.S.feito || {}).forEach(([id, n]) => { feitos[id] = (feitos[id] || 0) + n; })); const top = Object.entries(feitos).sort((a, b) => b[1] - a[1]).slice(0, 6); const mx = Math.max(1, ...top.map(t => t[1]));
+  return `<div class="cab"><span class="olho">Central do professor</span><h1>Good afternoon, <em>Anderson.</em></h1><p>A turma em números, o que pede a sua atenção e o caminho para cada ficha de aluno.</p></div>
+  <section class="kpis k6">${kpiP(`${ativos}/${fs.length}`, 'alunos ativos', 'estudaram nos últimos 3 dias')}${kpiP(xp7, 'XP da turma', 'últimos 7 dias')}${kpiP(fmtMin(seg7), 'tempo de estudo', `${lic7} lições em 7 dias`)}${kpiP(media == null ? '—' : media + '%', 'acerto médio', 'todas as lições registradas')}${kpiP(pc, 'comentários pendentes', pc ? 'aguardando você' : 'tudo moderado', pc ? 'alerta' : '')}${kpiP(pk, 'correções pendentes', pk ? 'textos para devolver' : 'em dia', pk ? 'alerta' : '')}</section>
   <div class="grade g-hoje">
-    <section class="cartao" style="display:grid;gap:14px"><h3>Prioridades</h3><div class="prior">
-      ${pend > 0 ? `<button type="button" data-ir="p-corr"><span class="ic" style="--c:var(--red)">${pend}</span><span><b>Corrigir produções escritas</b><small>Líbero e Lucas enviaram textos</small></span></button>` : ''}
-      <button type="button" data-ir="p-alunos"><span class="ic" style="--c:#C98D17">!</span><span><b>Lucas está sem atividade há 4 dias</b><small>Uma mensagem curta costuma trazer o aluno de volta</small></span></button>
-      <button type="button" data-ir="p-criar"><span class="ic" style="--c:var(--navy-3)">+</span><span><b>A parada “Study habits” está vazia</b><small>Crie os exercícios para completar o destino Boston</small></span></button>
-    </div></section>
-    <section class="cartao" style="display:grid;gap:12px;align-content:start"><h3>Saúde da turma</h3>${[['Alunos em ritmo', 67, '2 de 3 ativos nos últimos 3 dias'], ['Entregas no prazo', 76, '38 de 50 atividades'], ['Média nos quizzes', 82, '+4% no mês']].map(([t, v, s]) => `<div style="display:grid;gap:6px"><div class="mini"><b style="font-size:14px">${t}</b><b class="num">${v}%</b></div><div class="barra-p"><i style="width:${v}%"></i></div><small class="mudo">${s}</small></div>`).join('')}</section>
+    <section class="cartao" style="display:grid;gap:14px;align-content:start"><div class="mini"><h3>Prioridades</h3><span class="etq ${prior.length ? 'verm' : 'ok'}">${prior.length || 'nada pendente'}</span></div><div class="prior">${prior.length ? prior.map(([alvo, c, n, t, s]) => `<button type="button" data-prior="${alvo}"><span class="ic" style="--c:${c}">${n}</span><span><b>${esc(t)}</b><small>${s}</small></span></button>`).join('') : '<p class="mudo">Nenhuma pendência agora.</p>'}</div></section>
+    <section class="cartao" style="display:grid;gap:10px;align-content:start"><span class="olho" style="color:var(--navy-3)">Próxima aula ao vivo</span><h3>${esc(AULAS.prox.titulo)}</h3><p class="mudo" style="font-size:13.5px">${fmtAula(AULAS.prox)}</p><span class="etq ${linkOk(AULAS.prox.link) ? 'ok' : 'verm'}" style="justify-self:start">${linkOk(AULAS.prox.link) ? 'Link publicado' : 'Sem link publicado'}</span><button class="btn linha peq" type="button" data-prior="p-aulas" style="justify-self:start">Gerenciar aulas</button></section>
   </div>
-  <section class="cartao" style="display:grid;gap:12px"><h3>Engajamento da semana</h3><div class="alunos">${ALUNOS.map(a => `<div style="color:${a.c}"><b style="color:var(--ink);font-size:14px">${a.n}</b>${spark(a.s)}</div>`).join('')}</div></section>`;
+  <div class="grade g2"><section class="cartao bloco-g"><div class="mini"><div><span class="olho">Turma</span><h3>XP por dia, todos os alunos</h3></div><span class="etq azul">14 dias</span></div>${gBarras(turmaDias(14, fs), 0, 'XP da turma por dia')}</section>
+    <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Conteúdo</span><h3>Lições mais feitas</h3></div>${top.length ? `<div class="barras-h cursos-p">${top.map(([id, n]) => `<div><span>${esc(nomeLic(id))}</span><div class="barra-p"><i style="width:${n / mx * 100}%;background:var(--navy-3)"></i></div><b class="num">${n}</b></div>`).join('')}</div>` : '<p class="vazio-g">Sem lições registradas.</p>'}</section></div>
+  <section class="cartao bloco-g"><div class="mini"><h3>Alunos</h3><button class="btn linha peq" type="button" data-prior="p-alunos">Ver todos</button></div>${tabelaAlunosH(fs, true)}</section>`;
 }
-POS['p-geral'] = () => { $$('[data-ir]').forEach(b => b.onclick = () => navega(b.dataset.ir)); };
+function tabelaAlunosH(fs, curta) {
+  return `<div class="tabela-r"><table class="t-alunos"><thead><tr><th>Aluno</th><th>Nível</th><th>Situação</th><th>Última atividade</th><th>XP 7 dias</th>${curta ? '' : '<th>Tempo 7 dias</th><th>Lições</th>'}<th>Acerto</th><th>14 dias</th><th></th></tr></thead><tbody>${fs.map(f => `<tr data-linha="${f.id}" data-st="${f.st}" data-nome="${esc(f.nome.toLowerCase())}"><td><span class="quem"><span class="avatar peq" style="--c:${f.cor}">${esc(f.ini)}</span><span><b>${esc(f.nome)}</b><small>${f.tipo}</small></span></span></td><td>${f.nivel ? `<span class="etq azul">${f.nivel}</span>` : '<span class="etq">a definir</span>'}</td><td><span class="etq ${f.st === 'ritmo' ? 'ok' : f.st === 'atencao' ? 'verm' : ''}">${f.sinal}</span></td><td>${haQuanto(f.u)}</td><td><b>${f.r7.xp}</b></td>${curta ? '' : `<td>${fmtMin(f.r7.seg)}</td><td>${f.lic}</td>`}<td>${f.media == null ? '—' : f.media + '%'}</td><td style="color:${f.cor};min-width:90px">${spark(f.serie)}</td><td><button class="btn azul peq" type="button" data-ficha="${f.id}">Abrir ficha</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+const ligaFichas = () => $$('[data-ficha]').forEach(b => b.onclick = () => { E.alunoAberto = b.dataset.ficha; E.vista = 'p-alunos'; salva(); render(); scrollTo(0, 0); });
+POS['p-geral'] = () => { ligaFichas(); $$('[data-prior]').forEach(b => b.onclick = () => { const a = b.dataset.prior; if (a.startsWith('aluno:')) { E.alunoAberto = a.slice(6); E.vista = 'p-alunos'; salva(); render(); scrollTo(0, 0); } else navega(a); }); };
+
 function pAlunos() {
-  return `<div class="cab"><span class="olho">Gestão individual</span><h1>Alunos</h1><p>Evolução, constância e sinais de alerta de cada um.</p></div>
-  <div class="alunos">${todosAlunos().map(a => `<article class="cartao aluno" style="${a.alerta ? 'border-color:#F1C7A3' : ''}"><div class="aluno-topo"><span class="avatar" style="--c:${a.c}">${a.i}</span><div><b>${a.n}</b><p class="mudo" style="font-size:13px">${a.nivel}</p></div></div><span class="etq ${a.alerta ? 'verm' : 'ok'}" style="justify-self:start">${a.sinal}</span><span class="etq" style="justify-self:start">${a.real ? 'conta neste aparelho' : 'aluno de exemplo'}</span><div style="color:${a.c}">${spark(a.s)}<small class="mudo">minutos de estudo nos últimos 7 dias</small></div><div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px"><div><b class="num">${a.xp}</b><small class="mudo" style="display:block;font-size:11px">XP</small></div><div><b class="num">${a.seq}</b><small class="mudo" style="display:block;font-size:11px">dias seguidos</small></div><div><b class="num">${a.media}%</b><small class="mudo" style="display:block;font-size:11px">média</small></div></div>${a.alerta ? `<button class="btn ouro peq" type="button" data-lembrete="${a.n}">Mandar um lembrete</button>` : `<button class="btn linha peq" type="button" data-comoaluno="${a.id || ''}">Ver como aluno</button>`}</article>`).join('')}</div>`;
+  if (E.alunoAberto && CONTAS.lista.some(c => c.id === E.alunoAberto)) return fichaH(E.alunoAberto);
+  const ord = E.ordA || 'atividade'; const fs = fichas().sort((a, b) => ord === 'nome' ? a.nome.localeCompare(b.nome) : ord === 'xp' ? b.S.xp - a.S.xp : ord === 'acerto' ? (b.media || 0) - (a.media || 0) : (a.u ? a.u.dias : 999) - (b.u ? b.u.dias : 999));
+  const cont = k => fs.filter(f => f.st === k).length;
+  return `<div class="cab"><span class="olho">Gestão individual</span><h1>Alunos</h1><p>Busque, filtre e abra a ficha completa de cada aluno: desempenho, habilidades, tarefas, anotações e relatório.</p></div>
+  <section class="cartao bloco-g"><div class="barra-filtros"><label class="campo" style="flex:1 1 220px">Buscar aluno<input id="busca-a" type="search" placeholder="Digite o nome" autocomplete="off"></label><label class="campo" style="flex:0 1 220px">Ordenar por<select id="ord-a">${[['atividade', 'Atividade mais recente'], ['nome', 'Nome'], ['xp', 'XP total'], ['acerto', 'Acerto']].map(([k, t]) => `<option value="${k}" ${ord === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="filtro-n" role="group" aria-label="Situação">${[['todos', `Todos · ${fs.length}`], ['ritmo', `Em ritmo · ${cont('ritmo')}`], ['atencao', `Atenção · ${cont('atencao')}`], ['novo', `Não começaram · ${cont('novo')}`]].map(([k, t], i) => `<button type="button" data-fst="${k}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
+    ${tabelaAlunosH(fs)}<p class="vazio-g" id="sem-alunos" hidden>Nenhum aluno com esse filtro.</p>
+    <p class="mudo" style="font-size:12.5px">Para cadastrar um aluno, use o botão da conta no topo (modo Aluno) e escolha “Criar conta de aluno”. Nesta versão os dados ficam neste aparelho.</p></section>`;
 }
-POS['p-alunos'] = () => { $$('[data-comoaluno]').forEach(b => b.onclick = () => { if (b.dataset.comoaluno && b.dataset.comoaluno !== CONTAS.atual) trocaConta(b.dataset.comoaluno); trocaModo('aluno'); }); $$('[data-lembrete]').forEach(b => b.onclick = () => { b.textContent = 'Lembrete preparado'; b.disabled = true; toast('Nesta demonstração o lembrete não é enviado de verdade.'); }); };
+function fichaH(id) {
+  const f = fichaAluno(CONTAS.lista.find(c => c.id === id), CONTAS.lista.findIndex(c => c.id === id)); const S = f.S; const coms = COMENT.filter(c => c.conta === id); const tarefas = S.tarefasProf || [];
+  const opcoes = [...CURSOS.flatMap(C => licoesDoCurso(C).map(l => [l, `${C.nome.replace('Inglês ', '')}: ${LICOES[l].titulo}`])), ...FUND.map(x => ['f-' + x.id, `Fundamento: ${x.nome}`])].filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);
+  return comE(S, () => { const habs = HABS.map(h => ({ ...h, v: valorHab(h) })).sort((a, b) => a.v - b.v); const pal = palavrasAprendidas(); const pres = Object.keys(E.presencas || {}).length;
+    return `<button class="btn linha peq" type="button" id="ficha-voltar" style="justify-self:start">← Todos os alunos</button>
+    <section class="cartao ficha-topo"><span class="avatar" style="--c:${f.cor}">${esc(f.ini)}</span><div class="ft-nome"><span class="olho">${f.tipo}</span><h1>${esc(f.nome)}</h1><p class="mudo">${f.c.email ? esc(f.c.email) + ' · ' : ''}${f.sinal} · última atividade ${haQuanto(f.u)}${E.objetivo ? ' · objetivo: ' + esc(E.objetivo) : ''}</p></div>
+      <div class="ft-acoes"><button class="btn azul peq" type="button" id="ficha-como">Ver como aluno</button><button class="btn linha peq" type="button" id="ficha-pdf">${ic('i-livro')}Relatório em PDF</button></div></section>
+    <section class="kpis k8">${kpiP(E.xp, 'XP total', `${f.r30.xp} em 30 dias`)}${kpiP(E.seq, 'dias seguidos', `meta de ${E.meta} XP por dia`)}${kpiP(f.lic, 'lições feitas', `${f.r30.lic} em 30 dias`)}${kpiP(f.media == null ? '—' : f.media + '%', 'acerto médio', `${(E.hist || []).length} lições registradas`)}${kpiP(fmtMin(f.r30.seg), 'tempo de estudo', 'em 30 dias')}${kpiP(`${f.r30.ativos}/30`, 'dias com estudo', 'em 30 dias')}${kpiP(pal.filter(p => p.st === 'sei').length, 'palavras dominadas', `${pal.length} vistas`)}${kpiP(pres, 'aulas ao vivo', 'presenças')}</section>
+    <div class="grade g2" style="align-items:start">
+      <section class="cartao bloco-g"><span class="olho">Controle</span><h3>Nível, meta e tarefas</h3>
+        <div class="barra-filtros"><label class="campo" style="flex:1 1 150px">Nível<select id="ficha-nivel"><option value="">A definir</option>${CEFR.map(([k, n]) => `<option value="${k}" ${E.nivelTeste === k ? 'selected' : ''}>${k} · ${n}</option>`).join('')}</select></label><label class="campo" style="flex:1 1 150px">Meta diária<select id="ficha-meta">${[10, 15, 20, 30, 50].map(m => `<option value="${m}" ${E.meta === m ? 'selected' : ''}>${m} XP por dia</option>`).join('')}</select></label></div>
+        <form id="f-tarefa" class="tarefa-nova" novalidate><label class="campo">Passar uma tarefa<select id="tarefa-lic">${opcoes.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label><label class="campo">Recado (opcional)<input id="tarefa-nota" maxlength="90" placeholder="Ex.: faça antes da aula de quinta"></label><button class="btn ouro peq" type="submit" style="justify-self:start">Passar tarefa</button></form>
+        ${tarefas.length ? `<ul class="lista-s">${tarefas.map((t, i) => `<li><span><b>${esc(nomeLic(t.id))}</b><small>${t.nota ? esc(t.nota) + ' · ' : ''}${t.ok ? 'concluída' : 'pendente'}</small></span><span class="etq ${t.ok ? 'ok' : 'ouro'}">${t.ok ? 'feita' : 'pendente'}</span><button class="btn linha peq" type="button" data-tarefa-x="${i}" aria-label="Remover tarefa">${ic('i-x')}</button></li>`).join('')}</ul>` : '<p class="mudo" style="font-size:13.5px">Nenhuma tarefa passada. A tarefa aparece no topo da tela Hoje do aluno.</p>'}</section>
+      <section class="cartao bloco-g"><span class="olho" style="color:var(--navy-3)">Só você vê</span><h3>Anotações do professor</h3><label class="campo">Observações sobre o aluno<textarea id="ficha-nota" maxlength="1200" placeholder="Dificuldades, combinados, assuntos para a próxima aula">${esc(CFG.notas[id] || '')}</textarea></label><button class="btn azul peq" type="button" id="ficha-nota-s" style="justify-self:start">Salvar anotações</button>
+        ${f.st !== 'ritmo' ? `<div class="msg-pronta"><span class="olho">Mensagem pronta para enviar</span><textarea readonly rows="3" aria-label="Mensagem para o aluno">Hi, ${esc(f.nome.split(' ')[0])}! Senti sua falta no app. Que tal uma lição de 5 minutos hoje? Qualquer dúvida, me chama. See you in class!</textarea><small class="mudo">Copie e envie pelo seu WhatsApp. O app não envia mensagens sozinho.</small></div>` : ''}</section></div>
+    ${graficosH(30)}
+    <div class="grade g2" style="align-items:start">
+      <section class="cartao bloco-g"><div class="mini"><div><span class="olho">Raio-x</span><h3>Habilidades, da mais fraca à mais forte</h3></div></div><div class="barras-h habs-p">${habs.map(h => { const n = nivelHab(h.v); return `<div><span>${h.nome}<small>${h.area} · ${n.nome}</small></span><div class="barra-p"><i style="width:${h.v}%;background:${n.c}"></i></div><b class="num">${h.v}%</b></div>`; }).join('')}</div></section>
+      <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Cursos</span><h3>Andamento por curso</h3></div>${cursosProgH()}
+        <div style="border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px"><h3>Erros recentes</h3>${E.erros.length ? `<ol class="erros-l">${E.erros.slice(-6).reverse().map(x => `<li><b>${esc(textoErro(x))}</b>${x.porque ? `<small>${esc(x.porque)}</small>` : ''}</li>`).join('')}</ol>` : '<p class="mudo" style="font-size:13.5px">Nenhum erro guardado.</p>'}</div></section></div>
+    <div class="grade g2" style="align-items:start"><section class="cartao bloco-g"><div><span class="olho">Histórico</span><h3>Últimas lições</h3></div>${ultimasH(12)}</section>
+      <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Participação</span><h3>Comentários do aluno</h3></div>${coms.length ? `<ul class="lista-s">${coms.map(c => `<li><span><b>${esc(nomeLic(c.lic))}</b><small>${esc(c.txt)}</small></span><span class="etq ${c.st === 'aprovado' ? 'ok' : c.st === 'pendente' ? 'ouro' : ''}">${c.st}</span></li>`).join('')}</ul>` : '<p class="mudo" style="font-size:13.5px">Ainda não comentou nenhuma aula.</p>'}
+        <div class="zona-risco"><b>Zerar o progresso deste aluno</b><small class="mudo">Apaga XP, lições, histórico e tarefas desta conta neste aparelho. Não dá para desfazer.</small><button class="btn linha peq" type="button" id="ficha-zerar">Zerar progresso</button></div></section></div>`; });
+}
+POS['p-alunos'] = () => {
+  const id = E.alunoAberto;
+  if (id && $('#ficha-voltar')) {
+    const reabre = () => { const y = scrollY; render(); scrollTo(0, y); };
+    $('#ficha-voltar').onclick = () => { E.alunoAberto = null; salva(); render(); };
+    $('#ficha-como').onclick = () => { if (id !== CONTAS.atual) trocaConta(id); trocaModo('aluno'); };
+    $('#ficha-pdf').onclick = () => pdfAluno(id);
+    $('#ficha-nivel').onchange = e => { const v = e.target.value; mudaAluno(id, S => { S.nivelTeste = v || null; S.nivelFonte = 'professor'; if (v) S.nivelado = true; }); toast(v ? `Nível definido: ${v}.` : 'Nível removido.'); reabre(); };
+    $('#ficha-meta').onchange = e => { mudaAluno(id, S => { S.meta = +e.target.value; }); toast('Meta diária atualizada.'); reabre(); };
+    $('#f-tarefa').onsubmit = e => { e.preventDefault(); const lic = $('#tarefa-lic').value, nota = $('#tarefa-nota').value.trim(); mudaAluno(id, S => { S.tarefasProf = [...(S.tarefasProf || []).filter(t => t.id !== lic), { id: lic, nota, ok: false, d: Date.now() }]; }); toast('Tarefa passada. Ela aparece na tela Hoje do aluno.'); reabre(); };
+    $$('[data-tarefa-x]').forEach(b => b.onclick = () => { mudaAluno(id, S => { S.tarefasProf.splice(+b.dataset.tarefaX, 1); }); reabre(); });
+    $('#ficha-nota-s').onclick = () => { CFG.notas[id] = $('#ficha-nota').value.trim(); salvaCfg(); toast('Anotações salvas.'); };
+    $('#ficha-zerar').onclick = e => { const b = e.currentTarget; if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Confirmar: apagar tudo'; b.classList.add('perigo'); return; }
+      const c = CONTAS.lista.find(x => x.id === id); const novo = Object.assign(NOVO(), { diario: {}, hist: [], hab: {}, tarefasProf: [], cursosOk: {} }); if (id === CONTAS.atual) { const m = E.modo; E = Object.assign(novo, { modo: m, vista: 'p-alunos', alunoAberto: id }); ajustaDia(); salva(); } else { try { localStorage.setItem(chaveE(id), JSON.stringify(novo)); } catch {} }
+      toast(`Progresso de ${c.nome} zerado.`); reabre(); };
+    return;
+  }
+  ligaFichas(); let st = 'todos';
+  const filtra = () => { const q = $('#busca-a').value.trim().toLowerCase(); let n = 0; $$('[data-linha]').forEach(tr => { const ok = (st === 'todos' || tr.dataset.st === st) && tr.dataset.nome.includes(q); tr.hidden = !ok; if (ok) n++; }); $('#sem-alunos').hidden = n > 0; };
+  $('#busca-a').oninput = filtra; $$('[data-fst]').forEach(b => b.onclick = () => { st = b.dataset.fst; $$('[data-fst]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtra(); });
+  $('#ord-a').onchange = e => { E.ordA = e.target.value; salva(); render(); };
+};
+
+/* ---------- Conteúdo: cursos, aulas, materiais ---------- */
+function statsLicao(id, fs) { let alunos = 0, vezes = 0; const ps = []; fs.forEach(f => { const n = (f.S.feito || {})[id] || 0; if (n) { alunos++; vezes += n; } (f.S.hist || []).forEach(h => { if (h.id === id) ps.push(h.p); }); }); return { alunos, vezes, acc: ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null, com: COMENT.filter(c => c.lic === id).length }; }
+function pConteudo() {
+  const fs = fichas(); const linha = id => { const Lc = LICOES[id], s = statsLicao(id, fs); return `<tr><td><b>${esc(Lc.titulo)}</b><small>${Lc.tipo}${Lc.nivel ? ' · ' + Lc.nivel : ''} · ${Lc.passos.length} exercícios</small></td><td>${s.alunos}/${fs.length}</td><td>${s.acc == null ? '—' : s.acc + '%'}</td><td>${s.com}</td><td><input class="mat-link" data-mat="${id}" type="url" inputmode="url" placeholder="https://…" value="${esc(CFG.materiais[id] || '')}" aria-label="Link do material de ${esc(Lc.titulo)}"></td><td><span class="acoes-t"><button class="btn linha peq" type="button" data-ver-aula="${id}">Ver</button><button class="btn linha peq" type="button" data-pdf="${id}">PDF</button></span></td></tr>`; };
+  const cab = '<thead><tr><th>Aula</th><th>Concluíram</th><th>Acerto</th><th>Comentários</th><th>Material extra (link)</th><th></th></tr></thead>';
+  return `<div class="cab"><span class="olho">Biblioteca do professor</span><h1>Conteúdo</h1><p>Libere ou oculte cursos, veja quantos alunos concluíram cada aula, baixe o PDF e anexe um link de material extra (Drive, vídeo, slides).</p></div>
+  ${CURSOS.map(C => { const oc = !!CFG.ocultos[C.id]; const ls = licoesDoCurso(C); const conc = fs.filter(f => ls.every(l => (f.S.feito || {})[l])).length;
+    return `<section class="cartao bloco-g" style="border-left:8px solid ${C.c}"><div class="mini" style="flex-wrap:wrap;gap:10px"><div><span class="olho">Curso · ${C.nivel}</span><h3>${C.nome}</h3><p class="mudo" style="font-size:13.5px">${C.modulos.length} módulos · ${ls.length} aulas · ${conc} ${conc === 1 ? 'aluno concluiu' : 'alunos concluíram'}</p></div><button class="btn ${oc ? 'ouro' : 'linha'} peq" type="button" data-oculta="${C.id}" aria-pressed="${!oc}">${oc ? 'Oculto: liberar para os alunos' : 'Visível: ocultar dos alunos'}</button></div>
+      <div class="tabela-r"><table>${cab}<tbody>${ls.map(linha).join('')}</tbody></table></div></section>`; }).join('')}
+  <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">A base do inglês</span><h3>Fundamentos</h3></div><div class="tabela-r"><table>${cab}<tbody>${FUND.map(x => linha('f-' + x.id)).join('')}</tbody></table></div></section>`;
+}
+POS['p-conteudo'] = () => {
+  $$('[data-oculta]').forEach(b => b.onclick = () => { const k = b.dataset.oculta; if (CFG.ocultos[k]) delete CFG.ocultos[k]; else CFG.ocultos[k] = 1; salvaCfg(); const y = scrollY; render(); scrollTo(0, y); toast(CFG.ocultos[k] ? 'Curso oculto para os alunos.' : 'Curso liberado para os alunos.'); });
+  $$('[data-pdf]').forEach(b => b.onclick = () => pdfAula(b.dataset.pdf));
+  $$('[data-ver-aula]').forEach(b => b.onclick = () => { const id = b.dataset.verAula; if (id.startsWith('f-')) abreFund(id.slice(2)); else abreAula(id); });
+  $$('.mat-link').forEach(i => i.onchange = () => { const v = i.value.trim(); if (v && !linkOk(v)) { i.classList.add('ruim'); toast('O link precisa começar com https://'); return; } i.classList.remove('ruim'); if (v) CFG.materiais[i.dataset.mat] = v; else delete CFG.materiais[i.dataset.mat]; salvaCfg(); toast(v ? 'Material anexado à aula.' : 'Material removido.'); });
+};
+
+/* ---------- Comentários: moderação ---------- */
+function pComent() {
+  const aba = E.abaCom || 'pendente'; const l = COMENT.filter(c => c.st === aba).sort((a, b) => b.d - a.d); const n = k => COMENT.filter(c => c.st === k).length;
+  return `<div class="cab"><span class="olho">Moderação</span><h1>Comentários das aulas</h1><p>Nenhum comentário aparece para a turma antes da sua aprovação. Você pode responder, ocultar ou excluir.</p></div>
+  <div class="subabas" role="tablist" aria-label="Situação dos comentários">${[['pendente', 'Pendentes'], ['aprovado', 'Aprovados'], ['oculto', 'Ocultos']].map(([k, t]) => `<button type="button" role="tab" data-aba-com="${k}" aria-selected="${aba === k}">${t} · ${n(k)}</button>`).join('')}</div>
+  ${l.length ? l.map(c => `<article class="cartao com-mod"><div class="mini" style="flex-wrap:wrap;gap:8px"><div><b>${esc(c.nome)}</b><small class="mudo"> · ${new Date(c.d).toLocaleDateString('pt-BR')} · ${esc(nomeLic(c.lic))}</small></div><span class="etq ${c.st === 'aprovado' ? 'ok' : c.st === 'pendente' ? 'ouro' : ''}">${c.st}</span></div><p class="com-txt">${esc(c.txt)}</p>
+    <label class="campo">Sua resposta (opcional, aparece abaixo do comentário)<textarea data-resp="${c.id}" maxlength="500">${esc(c.resp || '')}</textarea></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${c.st !== 'aprovado' ? `<button class="btn ok peq" type="button" data-com-a="aprovado" data-id="${c.id}">Aprovar e publicar</button>` : `<button class="btn azul peq" type="button" data-com-a="aprovado" data-id="${c.id}">Salvar resposta</button>`}${c.st !== 'oculto' ? `<button class="btn linha peq" type="button" data-com-a="oculto" data-id="${c.id}">Ocultar</button>` : ''}<button class="btn linha peq" type="button" data-com-a="excluir" data-id="${c.id}">Excluir</button></div></article>`).join('') : `<p class="vazio-g">Nenhum comentário ${aba === 'pendente' ? 'aguardando aprovação' : aba === 'aprovado' ? 'aprovado ainda' : 'oculto'}.</p>`}`;
+}
+POS['p-coment'] = () => {
+  $$('[data-aba-com]').forEach(b => b.onclick = () => { E.abaCom = b.dataset.abaCom; salva(); render(); });
+  $$('[data-com-a]').forEach(b => b.onclick = () => { const c = COMENT.find(x => x.id === b.dataset.id), a = b.dataset.comA; if (!c) return;
+    if (a === 'excluir') { if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = 'Confirmar exclusão'; b.classList.add('perigo'); return; } COMENT.splice(COMENT.indexOf(c), 1); }
+    else { c.resp = $(`[data-resp="${c.id}"]`).value.trim(); c.st = a; }
+    salvaComent(); render(); toast(a === 'excluir' ? 'Comentário excluído.' : a === 'aprovado' ? 'Comentário publicado na aula.' : 'Comentário oculto.'); });
+};
+
+/* ---------- Relatórios ---------- */
+function pRelat() {
+  const per = E.perRel || 30; const fs = fichas().map(f => ({ ...f, r: resumoPeriodo(per, f.S) })); const mx = Math.max(1, ...fs.map(f => f.r.xp));
+  const tot = fs.reduce((a, f) => ({ xp: a.xp + f.r.xp, seg: a.seg + f.r.seg, lic: a.lic + f.r.lic }), { xp: 0, seg: 0, lic: 0 });
+  const comDados = fs.filter(f => f.lic); const turmaHab = HABS.map(h => { const vs = comDados.map(f => comE(f.S, () => valorHab(h))); return { h, v: vs.length ? Math.round(vs.reduce((a, b) => a + b, 0) / vs.length) : null }; }).filter(x => x.v != null).sort((a, b) => a.v - b.v);
+  const niv = {}; fs.forEach(f => { const k = f.nivel || 'A definir'; niv[k] = (niv[k] || 0) + 1; });
+  return `<div class="cab"><span class="olho">Dados da turma</span><h1>Relatórios</h1><p>Compare os alunos no período, veja onde a turma tem mais dificuldade e exporte os dados.</p></div>
+  <div class="mini" style="flex-wrap:wrap;gap:10px"><div class="filtro-n" role="group" aria-label="Período">${[7, 14, 30].map(n => `<button type="button" data-per-r="${n}" aria-pressed="${per === n}">${n} dias</button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn linha peq" type="button" id="rel-csv">Exportar planilha (CSV)</button><button class="btn linha peq" type="button" id="rel-turma-pdf">${ic('i-livro')}Relatório da turma em PDF</button></div></div>
+  <section class="kpis">${kpiP(tot.xp, 'XP da turma', `em ${per} dias`)}${kpiP(fmtMin(tot.seg), 'tempo de estudo', 'somando todos')}${kpiP(tot.lic, 'lições concluídas', `em ${per} dias`)}${kpiP(fs.length, 'alunos', Object.entries(niv).map(([k, n]) => `${n} ${k}`).join(' · '))}</section>
+  <section class="cartao bloco-g"><div><span class="olho">Comparativo</span><h3>Aluno por aluno, em ${per} dias</h3></div><div class="tabela-r"><table><thead><tr><th>Aluno</th><th>Nível</th><th>XP</th><th>Tempo</th><th>Lições</th><th>Dias ativos</th><th>Acerto</th><th>Sequência</th><th>Última atividade</th></tr></thead><tbody>${fs.map(f => `<tr><td><b>${esc(f.nome)}</b></td><td>${f.nivel || '—'}</td><td><b>${f.r.xp}</b></td><td>${fmtMin(f.r.seg)}</td><td>${f.r.lic}</td><td>${f.r.ativos}/${per}</td><td>${f.r.acc == null ? '—' : f.r.acc + '%'}</td><td>${f.S.seq}</td><td>${haQuanto(f.u)}</td></tr>`).join('')}</tbody></table></div></section>
+  <div class="grade g2" style="align-items:start"><section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Esforço</span><h3>XP por aluno</h3></div><div class="barras-h cursos-p">${fs.slice().sort((a, b) => b.r.xp - a.r.xp).map(f => `<div><span>${esc(f.nome)}</span><div class="barra-p"><i style="width:${f.r.xp / mx * 100}%;background:${f.cor}"></i></div><b class="num">${f.r.xp}</b></div>`).join('')}</div></section>
+    <section class="cartao bloco-g"><div class="mini"><div><span class="olho">Turma</span><h3>XP por dia</h3></div><span class="etq azul">${per} dias</span></div>${gBarras(turmaDias(per, fs), 0, 'XP da turma por dia')}</section></div>
+  <div class="grade g2" style="align-items:start"><section class="cartao bloco-g"><div><span class="olho">Onde a turma trava</span><h3>Habilidades, média dos alunos com lições</h3></div>${turmaHab.length ? `<div class="barras-h habs-p">${turmaHab.map(({ h, v }) => { const n = nivelHab(v); return `<div><span>${h.nome}<small>${h.area} · ${n.nome}</small></span><div class="barra-p"><i style="width:${v}%;background:${n.c}"></i></div><b class="num">${v}%</b></div>`; }).join('')}</div>` : '<p class="vazio-g">Sem lições registradas.</p>'}</section>
+    <section class="cartao bloco-g"><div><span class="olho" style="color:var(--navy-3)">Cursos</span><h3>Aulas concluídas por curso</h3></div><div class="barras-h cursos-p">${CURSOS.map(C => { const ls = licoesDoCurso(C); const feitas = fs.reduce((a, f) => a + ls.filter(l => (f.S.feito || {})[l]).length, 0); const totc = ls.length * fs.length; return `<div><span>${C.nome}</span><div class="barra-p"><i style="width:${feitas / Math.max(1, totc) * 100}%;background:${C.c}"></i></div><b class="num">${feitas}/${totc}</b></div>`; }).join('')}</div><p class="mudo" style="font-size:12.5px">Soma das aulas concluídas por todos os alunos sobre o total possível.</p></section></div>`;
+}
+POS['p-relat'] = () => {
+  $$('[data-per-r]').forEach(b => b.onclick = () => { E.perRel = +b.dataset.perR; salva(); render(); });
+  const linhas = () => { const per = E.perRel || 30; return [per, fichas().map(f => { const r = resumoPeriodo(per, f.S); return [f.nome, f.nivel || '', f.S.xp, r.xp, Math.round(r.seg / 60), r.lic, r.ativos, r.acc == null ? '' : r.acc, f.S.seq, f.u ? f.u.dt.toLocaleDateString('pt-BR') : '']; })]; };
+  $('#rel-csv').onclick = () => { const [per, ls] = linhas(); const q = v => `"${String(v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`; const csv = '﻿' + [['Aluno', 'Nível', 'XP total', `XP ${per} dias`, 'Minutos de estudo', 'Lições', 'Dias ativos', 'Acerto %', 'Sequência', 'Última atividade'], ...ls].map(l => l.map(q).join(';')).join('\r\n'); salvaArquivo(`english-journey-turma-${per}-dias.csv`, new Blob([csv], { type: 'text/csv' })); };
+  $('#rel-turma-pdf').onclick = () => { const [per, ls] = linhas(); const P = novoPDF('Relatório da turma', `Período: últimos ${per} dias - gerado em ${new Date().toLocaleDateString('pt-BR')}`); if (!P) return; ls.forEach(l => { P.h(l[0]); P.par('Nível', l[1] || 'a definir'); P.par(`XP em ${per} dias (total)`, `${l[3]} (${l[2]})`); P.par('Tempo de estudo', `${l[4]} min`); P.par('Lições / dias ativos', `${l[5]} lições em ${l[6]} dias`); P.par('Acerto médio', l[7] === '' ? 'sem dados' : l[7] + '%'); P.par('Última atividade', l[9] || 'nunca'); }); salvaArquivo(`english-journey-turma-${per}-dias.pdf`, P.fim()); };
+};
 const CORR = [{ id: 'marina', n: 'Líbero Filho', t: 'My last weekend', txt: 'Last weekend I [visit] my family. We cooked dinner and [watch] a movie. It was very fun.', com: 'Ótimo texto, Líbero! Só atenção ao passado: depois de “last weekend”, os verbos vão para o simple past (visited, watched).', notas: { visit: 'visited · “last weekend” pede passado', watch: 'watched · também no passado' } }, { id: 'lucas', n: 'Lucas Rocha', t: 'My house', txt: 'There [is] two bedrooms and a small kitchen. My desk is near the window.', com: 'Boa descrição, Lucas! Com plural, use “there are”: there are two bedrooms.', notas: { is: 'are · “two bedrooms” é plural' } }];
 function pCorr() {
   return `<div class="cab"><span class="olho">Devolutivas</span><h1>Correções</h1><p>Toque nos trechos marcados para ver a sugestão, escreva o comentário e devolva ao aluno.</p></div>
