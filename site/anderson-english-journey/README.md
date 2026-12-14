@@ -29,3 +29,13 @@ Plataforma de inglês refeita do zero (aluno e professor), publicada em https://
 - **PDF**: jsPDF (cdnjs). No claude.ai o download usa a capacidade `downloads` (publicar com `capabilities: {downloads: true}`); hospedado fora, usa download comum.
 - **Professor**: Visão geral (números da turma e prioridades), Alunos (busca, filtro, ficha completa com nível, meta, tarefas, anotações, gráficos, relatório, zerar progresso), Conteúdo (ocultar curso, estatística por aula, link de material, PDF), Comentários, Relatórios (comparativo, CSV e PDF da turma).
 - Dados: tudo em `localStorage` deste aparelho (`ej-contas`, `ej-v5*`, `ej-cfg`, `ej-coment`, `ej-aulas`). Lucas e Camila são contas de exemplo com histórico gerado.
+
+## Versão 8: visual novo, calendário, financeiro e curso de espanhol
+- **Missões**: bilhetes com anel animado, botão "Ir" para a atividade certa e baú na esteira; roteiro da semana no mesmo formato.
+- **Treino**: sala com o treino indicado para o aluno, quatro placas (Fundamentos, Trilhas, Cartões, Ouvir e ler) e fichas tipográficas por fundamento.
+- **Semana**: datas reais, alternância Semana / Mês, calendário do mês com navegação e folha do dia (números, plano e o que foi estudado).
+- **Progresso**: abas Visão geral, Habilidades, Vocabulário, Histórico e Passaporte; comparação com o período anterior, "três leituras rápidas" e legenda "como ler" em cada gráfico.
+- **Professor**: painel com indicadores, prioridades, recado da semana (aparece no Hoje dos alunos), mapa de atividade da turma, cadastro de aluno, ficha em abas e **Financeiro** (plano, vencimento, pago/aberto, CSV). O controle financeiro é manual: o app não cobra nem recebe.
+- **Curso de espanhol** ("Viaje en Español"): o aluno escolhe o idioma na barra lateral, na folha de contas ou no chip do Hoje. Jornada própria (Rio → Buenos Aires → Cusco → Ciudad de México), lições, fundamentos, textos, diálogos, cartões e cursos; o progresso de cada idioma é guardado separado (`ej-v5…` e `ej-v5…-es`). Comentários, configurações e alunos são comuns aos dois.
+- Arte nova em `arte/` (`bue`, `cusco`, `mex`, `rota-es`, `locais-es`) e `img/`.
+- O conteúdo em espanhol e as ilustrações foram escritos aqui e devem ser revisados pelo professor.
