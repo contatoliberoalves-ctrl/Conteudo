@@ -1,0 +1,28 @@
+# Up to You English · Materiais (PDF A4)
+
+Escola de inglês do teacher Anderson Menezes. Identidade em `identidade.mjs`: tinta `#17133A`, índigo `#4F3FF0`, coral `#FF5C4D`, sol `#FFC531` (só XP, estrelas e marca-texto), menta `#12B48B`, papel `#FBF9F4`; Outfit (títulos), DM Sans (texto), Caveat (anotações à mão); logo = balão de fala com "up" e a seta subindo + "to you".
+
+Gerar: `node render.mjs [id ...]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs`). Lê `dados.json` e grava `saida/<id>/<id>.pdf`, `1.png … N.png` e `painel.png`. Avisa quando o conteúdo de uma página passa do rodapé.
+
+Cada material do `dados.json`: `id`, `titulo`, `legenda`, `rotulo` (canto do cabeçalho, ex.: "Lesson 17 · Fun things"), `etapas` (nomes das etapas, para os pontinhos de progresso) e `paginas`. Cada página é fixa (794×1122) e tem um `tipo`.
+
+Marcação nos textos: `**negrito**`, `[[marca-texto]]`, `{{coral}}`, `____` (lacuna; quanto mais sublinhados, maior) e `<br>` nos títulos de capa.
+
+## Tipos de página
+| tipo | campos |
+|---|---|
+| `capa` | `estilo` (`bolha`, `papel`, `nivel`, `tipo`, `adesivos`, `bilhete`, `livro`), `numero`, `titulo`, `ts` (tamanho do título), `sub`, `rotulo` (padrão "Lesson"), `livro`, `figuras` (emojis), `topicos` (papel), `etapas` (nivel), `cor` (tipo e livro: `indigo`, `coral`, `tinta`, `menta`), `de`/`para` (bilhete) |
+| `licao` (padrão) | `etapa` (nº da etapa), `selo` (troca o número, ex.: "★"), `cor`, `rotulo`, `titulo`, `sub`, `xp`, `gap`, `blocos` |
+| `ficha` | folha de apoio com Name/Class/Date: `cor`, `rotulo`, `titulo`, `sub`, `nota` (total do círculo Score), `gap`, `blocos` |
+| `flashcards` | 9 cartas para recortar: `itens` [{e, en, pt, frase}], `verso: true` gera o verso espelhado |
+| `cacapalavras` | `palavras` (até 12 letras cada), `n` (lado da grade, padrão 12), mais os campos e `blocos` da ficha |
+| `passaporte` | `livro`, `licoes` (padrão 20), `premios` |
+| `certificado` | `titulo`, `texto`, `aluno` |
+| `plano` | plano de aula: `titulo`, `objetivos`, `materiais`, `etapas` [{min, nome, cor, texto}] |
+| `caderno` | folha pautada: `titulo`, `cor` |
+| `manual` | `pagina`: `logo`, `cores` ou `componentes` |
+
+## Blocos (páginas `licao` e `ficha`)
+`texto`, `checkin` (data, hora, tempo), `objetivos`, `figuras` [{e, en, pt}], `glossario` [{en, pt}], `verbos` [{base, passado, pt}], `expressoes` [{expr, pt, exemplo}], `drill` (pares [pergunta, resposta]), `dialogo` (`falas` [{quem, texto}], `colunas: 2` para diálogo compacto), `troca` (`grupos` [{rotulo, opcoes}]), `conversa` (perguntas em cartões), `gramatica` (`itens` [{termo, pt, cor, usos, exemplos [{en, pt}]}]), `fluxo` [{se, use, cor}], `dica`, `alerta` (`errado`/`certo`), `exercicio` (`letra`, `comando`, `pt`, `xp`, `banco`, `itens`, `linhas`, `duplas` (✔/✘), `colunas`, `alt`), `quiz` (`questoes` [{enunciado, opcoes}]), `ligue` (`esquerda`, `direita`), `chefao`, `eucan`, `placar`, `gabarito` (`grupos` [{titulo, itens}]), `linhas`.
+
+Qualquer bloco aceita `cor` para sair da cor da página.

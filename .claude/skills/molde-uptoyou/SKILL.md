@@ -1,0 +1,31 @@
+---
+name: molde-uptoyou
+description: Gera materiais em PDF A4 da escola de inglês Up to You English, do teacher Anderson Menezes (tinta, índigo, coral, sol e menta; logo do balão "up"): lição gamificada em 6 etapas com XP, capas em 7 estilos e materiais de apoio (flashcards, tarefa, quiz, caça-palavras, plano de aula, passaporte, certificado, caderno). Use quando pedirem lição, apostila, capa, atividade ou material "da escola de inglês", "do Anderson" ou "Up to You".
+---
+
+# Molde: Up to You English · Materiais
+
+Pasta `moldes/uptoyou/` (leia o README: tipos de página e blocos). Cada material é um item do `dados.json`; novo material vai no fim. Gere com `node render.mjs <id>`.
+
+## Lição a partir do material-base
+A base são lições escaneadas numa pasta do Drive do usuário (peça o link; leia com `read_file_content`). Elas são de um livro didático de terceiros: aproveite o **tema, o vocabulário e o ponto de gramática**, mas escreva **diálogos, frases de treino, perguntas e exercícios novos** (o repositório é público) e não use os nomes das seções do livro. Só transcreva literalmente se o usuário disser que o material é de autoria dele.
+
+Estrutura de uma lição (9 páginas, 100 XP: 15 por etapa + 25 do desafio):
+1. `capa` (qualquer estilo; a da lição 17 é `bolha`).
+2. **Word Bank** (índigo): `checkin`, `objetivos` (4), `figuras` (9), `glossario` (até 12), `verbos`.
+3. **Speak Out** (coral): `expressoes` (3) + `drill` (16 pares) + `dica`.
+4. **Story Time** (menta): `dialogo` autoral (7 falas), `exercicio` de compreensão, `dialogo` com `colunas: 2` e trechos em `[[marca-texto]]`, `troca`.
+5. **Chat Time** (coral): `conversa` (12 perguntas), `dica`, `linhas`.
+6. **Grammar Lab** (índigo): `gramatica` (2 ou 3 colunas), `fluxo`, `alerta` com `errado`/`certo`, `dica`, `exercicio` rápido.
+7. **Practice Zone** (menta): 3 `exercicio` (A passar para o inglês, B completar, C responder dos dois jeitos), 5 XP cada.
+8. **Boss Challenge** (tinta, `selo: "★"`): `chefao`, `eucan`, `placar`, `dica`.
+9. **Answer key** (`selo: "✓"`): `gabarito` de tudo, inclusive do kit de apoio.
+
+Kit de apoio da lição (outro material, `apoio-licao-NN`): `flashcards` frente e verso (mesmos 9 itens, `verso: true`), `ficha` de tarefa, `ficha` de quiz (`nota: 10`), `cacapalavras`, `plano`.
+
+## Regras
+- Inglês nas instruções principais, português em cinza logo abaixo (`pt`, `sub`). Tradução sempre menor e em cinza.
+- Sol só em XP, estrelas e marca-texto. Figuras são emojis em quadradinhos coloridos; nada de foto.
+- Confira o gabarito item por item e o inglês de cada frase (nível do aluno: só estruturas já vistas até a lição).
+- Gere, abra os PNGs e corrija avisos de "conteúdo passa" (baixe `gap`, `alt`, enxugue texto). Página com sobra grande: aumente `gap`/`alt` ou acrescente um bloco.
+- Atualize a galeria (seção "Galeria" do `CLAUDE.md`) e mande o PDF ao usuário.
