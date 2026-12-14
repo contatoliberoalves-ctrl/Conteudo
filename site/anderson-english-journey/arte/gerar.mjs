@@ -8,7 +8,8 @@ const aqui = dirname(fileURLToPath(import.meta.url)), saida = join(aqui, '..', '
 mkdirSync(saida, { recursive: true }); mkdirSync(tmp, { recursive: true });
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = await import('/opt/node22/lib/node_modules/playwright/index.mjs')); }
 const glifos = (readFileSync(join(aqui, '..', 'index.html'), 'utf8').match(/<symbol id="g-[\s\S]*?<\/symbol>/g) || []).join('');
-const mods = { rio: './rio.mjs', nyc: './nyc.mjs', sf: './sf.mjs', boston: './boston.mjs', rota: './rota.mjs', 'mapa-nyc': './locais.mjs', 'mapa-sf': './locais.mjs', 'mapa-boston': './locais.mjs', folha: './folha.mjs' };
+const mods = { rio: './rio.mjs', nyc: './nyc.mjs', sf: './sf.mjs', boston: './boston.mjs', rota: './rota.mjs', 'mapa-nyc': './locais.mjs', 'mapa-sf': './locais.mjs', 'mapa-boston': './locais.mjs', folha: './folha.mjs',
+  bue: './bue.mjs', cusco: './cusco.mjs', mex: './mex.mjs', 'rota-es': './rota-es.mjs', 'mapa-bue': './locais-es.mjs', 'mapa-cusco': './locais-es.mjs', 'mapa-mex': './locais-es.mjs' };
 const fn = n => n.replace(/-(\w)/g, (_, c) => c.toUpperCase());
 const quais = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(mods).filter(n => n !== 'folha');
 const nav = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, proxy: process.env.RENDER_PROXY ? { server: process.env.RENDER_PROXY } : undefined, args: ['--ignore-certificate-errors'] });
