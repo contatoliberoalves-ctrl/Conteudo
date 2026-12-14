@@ -21,8 +21,11 @@ Marcação nos textos: `**negrito**`, `[[marca-texto]]`, `{{coral}}`, `____` (la
 | `plano` | plano de aula: `titulo`, `objetivos`, `materiais`, `etapas` [{min, nome, cor, texto}] |
 | `caderno` | folha pautada: `titulo`, `cor` |
 | `manual` | `pagina`: `logo`, `cores` ou `componentes` |
+| `propostas` / `proposta` | estudo de nome e logo (`propostas.mjs`, lista `PROPOSTAS`): visão geral e uma proposta por página (`n`) |
 
 ## Blocos (páginas `licao` e `ficha`)
 `texto`, `checkin` (data, hora, tempo), `objetivos`, `figuras` [{e, en, pt}], `glossario` [{en, pt}], `verbos` [{base, passado, pt}], `expressoes` [{expr, pt, exemplo}], `drill` (pares [pergunta, resposta]), `dialogo` (`falas` [{quem, texto}], `colunas: 2` para diálogo compacto), `troca` (`grupos` [{rotulo, opcoes}]), `conversa` (perguntas em cartões), `gramatica` (`itens` [{termo, pt, cor, usos, exemplos [{en, pt}]}]), `fluxo` [{se, use, cor}], `dica`, `alerta` (`errado`/`certo`), `exercicio` (`letra`, `comando`, `pt`, `xp`, `banco`, `itens`, `linhas`, `duplas` (✔/✘), `colunas`, `alt`), `quiz` (`questoes` [{enunciado, opcoes}]), `ligue` (`esquerda`, `direita`), `chefao`, `eucan`, `placar`, `gabarito` (`grupos` [{titulo, itens}]), `linhas`.
 
 Qualquer bloco aceita `cor` para sair da cor da página.
+
+Sombras: nada de `box-shadow` com desfoque (em peça girada vira um retângulo no PDF aberto na Pré-Visualização do Mac); use sombra sólida, sem desfoque.

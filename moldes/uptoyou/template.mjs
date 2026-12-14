@@ -2,6 +2,7 @@
 // (794×1122). Tipos de página: capa (7 estilos), licao (cabeçalho da lição + seção + blocos), ficha (folha de apoio
 // com nome/data/nota + blocos), flashcards, cacapalavras, passaporte, certificado, plano, caderno e as do manual.
 // Marcação nos textos: **negrito**, [[marca-texto]], {{coral}}, ____ (lacuna para escrever).
+import { propostas, proposta, FONTES_PROPOSTAS } from './propostas.mjs';
 import { COR, FONTES, T, X, MAO, ESCOLA, AUTOR, esc, lista, cor, claro, simbolo, logo, pontos } from './identidade.mjs';
 
 export const W = 794, H = 1122;
@@ -192,7 +193,7 @@ const CAPAS = {
     return `<div style="position:absolute;inset:0;background:${COR.indigo}"></div>${pontos('rgba(255,255,255,.10)', 24)}
     <div style="position:absolute;left:${M + 6}px;top:48px">${logo(40, { escuro: true, fundo: '#fff', letra: COR.indigo, seta: COR.coral })}</div>
     <div style="position:absolute;right:${M + 6}px;top:58px">${kick(p.livro || '', '#fff', 11)}</div>
-    <div style="position:absolute;left:${M + 6}px;right:${M + 6}px;top:150px;bottom:70px;background:#fff;border-radius:40px;box-shadow:0 30px 60px rgba(15,10,60,.35);padding:44px 46px;box-sizing:border-box">
+    <div style="position:absolute;left:${M + 6}px;right:${M + 6}px;top:150px;bottom:70px;background:#fff;border-radius:40px;box-shadow:0 14px 0 ${COR.indigoEsc};padding:44px 46px;box-sizing:border-box">
       <div style="display:flex;justify-content:space-between;align-items:center"><div style="background:${COR.tinta};color:#fff;border-radius:99px;padding:8px 20px;${T};font-weight:800;font-size:15px;letter-spacing:.2em">LEVEL ${esc(p.numero)}</div><div style="${T};font-size:34px;letter-spacing:6px;color:${COR.sol};line-height:1">★<span style="color:${COR.lavanda}">★★</span></div></div>
       <div style="${T};font-weight:900;font-size:${p.ts || 96}px;line-height:.92;letter-spacing:-.03em;color:${COR.tinta};margin-top:34px">${rico(p.titulo)}</div>
       <div style="${X};font-size:16px;line-height:1.45;color:${COR.cinza};margin-top:14px;max-width:440px">${rico(p.sub || '')}</div>
@@ -215,7 +216,7 @@ const CAPAS = {
   // Adesivos espalhados em volta do título.
   adesivos: p => { const pos = [[60, 150, -10], [300, 96, 8], [560, 160, 12], [620, 380, -8], [70, 400, 9], [90, 800, -7], [330, 880, 6], [590, 810, 10], [640, 600, -12], [40, 620, 5]];
     return `<div style="position:absolute;inset:0;background:${COR.lilas}"></div>${pontos('rgba(79,63,240,.13)', 26)}
-    ${fig(p).slice(0, pos.length).map((e, i) => `<div style="position:absolute;left:${pos[i][0]}px;top:${pos[i][1]}px;transform:rotate(${pos[i][2]}deg)">${tile(e, i % 3 ? 96 : 116, '#fff', `box-shadow:0 12px 26px rgba(40,30,120,.16);border:5px solid #fff;background:${[COR.solClaro, '#fff', COR.coralClaro, COR.mentaClara][i % 4]}`)}</div>`).join('')}
+    ${fig(p).slice(0, pos.length).map((e, i) => `<div style="position:absolute;left:${pos[i][0]}px;top:${pos[i][1]}px;transform:rotate(${pos[i][2]}deg)">${tile(e, i % 3 ? 96 : 116, '#fff', `box-shadow:0 7px 0 ${COR.lavanda};border:5px solid #fff;background:${[COR.solClaro, '#fff', COR.coralClaro, COR.mentaClara][i % 4]}`)}</div>`).join('')}
     <div style="position:absolute;left:150px;right:150px;top:455px;text-align:center"><div style="display:inline-block;background:${COR.coral};color:#fff;border-radius:99px;padding:8px 22px;${T};font-weight:800;font-size:15px;letter-spacing:.2em;transform:rotate(-3deg)">${esc((p.rotulo || 'Lesson').toUpperCase())} ${esc(p.numero)}</div>
       <div style="${T};font-weight:900;font-size:${p.ts || 96}px;line-height:.92;letter-spacing:-.03em;color:${COR.tinta};margin-top:16px">${rico(p.titulo)}</div>
       <div style="${X};font-size:15.5px;line-height:1.45;color:${COR.cinza};margin-top:14px">${rico(p.sub || '')}</div></div>
@@ -226,7 +227,7 @@ const CAPAS = {
     <div style="position:absolute;left:${M + 8}px;top:52px">${logo(44, { escuro: true, fundo: COR.tinta })}</div>
     <div style="position:absolute;left:${M + 8}px;right:${M}px;top:185px;${T};font-weight:900;font-size:${p.ts || 120}px;line-height:.9;letter-spacing:-.035em;color:#fff">${rico(p.titulo)}</div>
     <div style="position:absolute;left:${M + 8}px;top:470px;${X};font-size:17px;line-height:1.45;color:rgba(255,255,255,.92);max-width:470px">${rico(p.sub || '')}</div>
-    <div style="position:absolute;left:${M + 8}px;right:${M + 8}px;bottom:120px;height:330px;background:#fff;border-radius:30px;display:flex;box-shadow:0 28px 50px rgba(120,20,10,.3);transform:rotate(-2.5deg)">
+    <div style="position:absolute;left:${M + 8}px;right:${M + 8}px;bottom:120px;height:330px;background:#fff;border-radius:30px;display:flex;box-shadow:10px 12px 0 ${COR.tinta};transform:rotate(-2.5deg)">
       <div style="flex:1;padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between">
         <div style="display:flex;justify-content:space-between;align-items:center">${kick('Boarding pass', COR.coral, 11)}<div style="${T};font-weight:800;font-size:13px;color:${COR.tinta}">${esc(p.livro || '')}</div></div>
         <div style="display:flex;align-items:center;gap:18px"><div><div style="${T};font-weight:900;font-size:66px;line-height:.9;color:${COR.tinta}">${esc(p.de || 'HOME')}</div>${kick(p.deRotulo || 'From', COR.cinza, 9)}</div>
@@ -369,7 +370,7 @@ function manual(p, doc, i, total) {
   return `<div style="position:absolute;inset:0;background:#fff"></div><div class="corpo" style="position:absolute;left:${M}px;right:${M}px;top:48px;height:${H - 48 - 66}px;display:flex;flex-direction:column;justify-content:space-between">${MANUAL[p.pagina]()}</div>${rodape(doc, i, COR.indigo, total)}`;
 }
 
-const TIPOS = { capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
+const TIPOS = { propostas, proposta, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
 export function renderDoc(doc) {
   const ps = lista(doc.paginas);
   const secoes = ps.map((p, i) => {
@@ -377,5 +378,5 @@ export function renderDoc(doc) {
     if (!f) throw new Error(`tipo de página desconhecido: ${p.tipo}`);
     return `<section class="pagina" style="position:relative;width:${W}px;height:${H}px;overflow:hidden;page-break-after:always;break-after:page">${f(p, doc, i, ps.length)}</section>`;
   }).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTES}"><style>@page{size:210mm 297mm;margin:0}html,body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}*{box-sizing:border-box}section{box-sizing:border-box}</style></head><body>${secoes}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTES}">${ps.some(p => /^proposta/.test(p.tipo)) ? `<link rel="stylesheet" href="${FONTES_PROPOSTAS}">` : ''}<style>@page{size:210mm 297mm;margin:0}html,body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}*{box-sizing:border-box}section{box-sizing:border-box}</style></head><body>${secoes}</body></html>`;
 }
