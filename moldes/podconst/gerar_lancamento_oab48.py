@@ -88,9 +88,10 @@ telas = [
     tela('lo1-01', AZUL, fantasma('48', 'rgba(255,255,255,.07)', top=150, left=-20, px=1100) + selos() +
          f'<div style="position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;text-align:center;">'
          f'<div style="display:flex;align-items:center;gap:18px;font-weight:700;font-size:28px;letter-spacing:.3em;color:{AMAR};"><span style="width:56px;height:3px;background:{AMAR};"></span><span style="margin-right:-.3em;">AULA DE LANÇAMENTO</span><span style="width:56px;height:3px;background:{AMAR};"></span></div>'
-         f'<div style="background:{TINTA};font-weight:700;font-size:44px;padding:6px 18px;margin-top:40px;">Última chamada pra repescagem</div>'
+         f'<div style="background:{TINTA};font-weight:700;font-size:44px;padding:6px 18px;margin-top:40px;">Repescagem · Última chamada</div>'
          f'<div style="background:{ROSA};{BB}font-size:150px;line-height:.9;padding:18px 30px 2px;margin-top:10px;max-width:960px;">QUAL PEÇA VAI CAIR NA OAB 48?</div>'
-         f'<div style="background:{AMAR};color:{TINTA};font-weight:700;font-size:44px;padding:6px 22px;margin-top:10px;">HOJE · 20H · NO YOUTUBE</div></div>'
+         f'<div style="background:{AMAR};color:{TINTA};font-weight:700;font-size:44px;padding:6px 22px;margin-top:10px;">HOJE · 20H · NO YOUTUBE</div>'
+         f'<div style="{BB}font-size:64px;line-height:1;letter-spacing:.04em;margin-top:34px;">DIREITO CONSTITUCIONAL</div></div>'
          + logo_pe()),
     # 2. O que você leva
     tela('lo1-02', NAVY, arrobas() + fantasma('20H', top=880, left=420, px=520) + bloco(
