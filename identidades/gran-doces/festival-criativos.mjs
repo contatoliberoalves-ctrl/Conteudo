@@ -10,7 +10,7 @@ import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const req = createRequire(import.meta.url);
 const { chromium } = req(process.env.PW || 'playwright');
-const OUT = path.join(root, 'saida', 'festival-criativos'); fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(root, 'saida', 'festival-criativos'); if (process.argv.length <= 2) fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
 const C = { vi: '#6D0F1E', vi2: '#560A17', vi3: '#3F0610', ou: '#E8CF95', ou2: '#D6B26B', cr: '#FBF1F1', tx: '#2A1216', amb: '#F2AC3E', pr: '#0E0B0A' };
 const U = f => 'file://' + path.join(root, 'fotos-natal', f);
