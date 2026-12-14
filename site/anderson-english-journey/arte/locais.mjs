@@ -129,3 +129,6 @@ export function mapaBoston(glifos) {
   s += aviao(796, 132, 60, 'BOS') + rosinha(70, 440);
   return { nome: 'mapa-boston', w: W, h: H, esc: 2, q: 82, svg: svg(W, H, s, glifos) };
 }
+
+// utilidades reaproveitadas por locais-es.mjs
+export { C, W, tx, fundo, contorno, arvores, barco, aviao, rosinha, grade, taxi };

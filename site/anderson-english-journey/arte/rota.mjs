@@ -83,3 +83,6 @@ export function rota(glifos) {
   for (let y = 18; y < H - 18; y += 55.500) s += `<rect x="9" y="${f(y)}" width="9" height="27.750" fill="${C.tinta}"/><rect x="${W - 18}" y="${f(y)}" width="9" height="27.750" fill="${C.tinta}"/>`;
   return { nome: 'rota', w: W, h: H, esc: 1.25, q: 86, svg: svg(W, H, s, glifos) };
 }
+
+// dados geográficos reaproveitados por rota-es.mjs
+export { NORTE, SUL, BRASIL, ILHAS, RIOS };
