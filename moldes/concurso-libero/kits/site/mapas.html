@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapas do Edital {{SIGLA}}</title>
+<meta name="description" content="{{TOTAL}} mapas mentais de todo o edital de {{CONCURSO}} ({{BANCA}}), em PDF A4: {{MATERIAS_N}} matérias, cada mapa com o que a banca quer, como cai na questão e a pegadinha. Por Líbero Filho.">
+<meta property="og:title" content="Mapas do Edital · {{SIGLA}}">
+<meta property="og:description" content="{{TOTAL}} mapas mentais do edital inteiro, em PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;600;800&family=Sora:wght@600;700&display=swap">
+<style>
+/* Página de venda dos Mapas do Edital (Concurso com Líbero). Mesma identidade dos mapas: verde-escuro, verde e menta,
+   Big Shoulders + Inter + Sora. Visual único (não segue o tema do leitor). Gerada por kits/montar-mapas.py. */
+:root{
+  --escuro:#04312C; --escuro2:#063D37; --escuro3:#0B5048; --papel:#F3F7F5; --tinta:#06201C; --branco:#FFFFFF;
+  --verde:#0BA457; --verde2:#078A4A; --menta:#B9FFF1; --amarelo:#FFD84D; --azul:#1F6FEB;
+  --cinza:#5E7A74; --corpo:#1E3A35; --borda:#D7E6E2; --trilho:#E1ECE8; --realce:#DDF3E7;
+  --claro-85:rgba(255,255,255,.86); --claro-60:rgba(255,255,255,.62); --claro-20:rgba(255,255,255,.18); --claro-08:rgba(255,255,255,.07);
+  --titulo:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; --texto:'Inter',system-ui,sans-serif; --rotulo:'Sora','Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.55;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--escuro)}
+a{color:inherit} img{max-width:100%;display:block}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.banda{padding-block:72px}
+.escura{background:var(--escuro);color:var(--branco);background-image:linear-gradient(var(--claro-08) 1px,transparent 1px),linear-gradient(90deg,var(--claro-08) 1px,transparent 1px);background-size:44px 44px}
+.rot{font-family:var(--rotulo);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--verde2);margin:0 0 12px}
+.escura .rot{color:var(--menta)}
+h1,h2{font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.94;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(50px,8.6vw,104px)} h2{font-size:clamp(36px,5.4vw,62px)}
+h1 em,h2 em{font-style:normal;color:var(--verde)} .escura h1 em,.escura h2 em{color:var(--menta)}
+h3{font-family:var(--texto);font-weight:800;font-size:17px;margin:0;line-height:1.3}
+.lead{font-size:18px;max-width:58ch;margin:18px 0 0;color:var(--corpo)} .escura .lead{color:var(--claro-85)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--verde);color:var(--branco);font-weight:800;font-size:17px;text-decoration:none;padding:16px 26px;border-radius:10px;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--escuro);border-bottom:1px solid var(--claro-20)}
+.topo .in{display:flex;justify-content:space-between;align-items:center;padding-block:10px;gap:12px}
+.marca{display:flex;align-items:center;gap:9px;color:var(--branco);text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.05}
+.marca small{display:block;font-family:var(--rotulo);font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--menta)}
+.topo .preco{color:var(--branco);text-decoration:none;font-weight:800;font-size:14px;border:1px solid var(--claro-20);border-radius:8px;padding:8px 12px;white-space:nowrap}
+
+/* Hero */
+.hero{padding-block:64px 84px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.selo{display:inline-flex;gap:10px;align-items:center;font-family:var(--rotulo);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--escuro);background:var(--menta);padding:7px 12px;border-radius:6px;margin-bottom:20px}
+.hero h1 .n{display:block;font-size:1.32em;color:var(--menta);line-height:.88}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
+.compra p{margin:0;color:var(--claro-60);font-size:14px;line-height:1.35} .compra p b{display:block;color:var(--branco);font-size:24px;font-family:var(--rotulo)}
+.leque{position:relative;aspect-ratio:1.18;max-width:600px;justify-self:end;width:100%}
+.leque img{position:absolute;width:78%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid var(--claro-20);background:#fff}
+.leque img:nth-child(1){left:0;top:4%;transform:rotate(-7deg)}
+.leque img:nth-child(2){right:0;top:12%;transform:rotate(5deg)}
+.leque img:nth-child(3){left:11%;top:30%;transform:rotate(-1deg)}
+@media (prefers-reduced-motion:no-preference){
+  .leque img{animation:abre .9s cubic-bezier(.2,.8,.2,1) both}
+  .leque img:nth-child(2){animation-delay:.12s} .leque img:nth-child(3){animation-delay:.24s}
+  @keyframes abre{from{opacity:0;transform:translateY(40px) rotate(0)}}
+}
+
+/* Faixa de fatos */
+.fatos{background:var(--verde);color:var(--branco)}
+.fatos .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fatos div{padding:22px 18px;border-left:1px solid rgba(255,255,255,.22)} .fatos div:first-child{border-left:0}
+.fatos b{display:block;font-family:var(--titulo);font-weight:900;font-size:38px;line-height:1}
+.fatos span{font-size:14px;opacity:.92}
+
+/* Matérias */
+.mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.barras{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.barras li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center}
+.barras .nome{font-weight:600;font-size:15px;position:relative;padding:9px 12px;border-radius:7px;overflow:hidden;background:var(--trilho);min-width:0}
+.barras .nome i{position:absolute;inset:0 auto 0 0;width:var(--w);background:rgba(11,164,87,.22);border-right:3px solid var(--verde)}
+.barras .nome span{position:relative;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barras b{font-family:var(--titulo);font-size:26px;font-weight:900;text-align:right;color:var(--verde2)}
+
+/* Por dentro */
+.dentro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:34px}
+.dentro figure{margin:0;position:relative}
+.dentro figure img{border-radius:12px;box-shadow:0 18px 50px rgba(4,49,44,.18);border:1px solid var(--borda);background:#fff;cursor:zoom-in}
+.pino{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--amarelo);color:var(--tinta);font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25);transform:translate(-50%,-50%);font-family:var(--rotulo)}
+.partes{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.partes li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.partes li::before{counter-increment:p;content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;font-weight:800;font-size:14px;font-family:var(--rotulo)}
+.partes p{margin:3px 0 0;color:var(--corpo);font-size:15px}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.galeria button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--borda);box-shadow:0 6px 20px rgba(4,49,44,.08);transition:transform .2s,box-shadow .2s}
+.galeria button:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(4,49,44,.16)}
+.galeria button:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.galeria small{display:block;padding:10px 12px 12px;font-size:13px;color:var(--cinza);line-height:1.35} .galeria small b{display:block;color:var(--tinta);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);width:100%}
+dialog::backdrop{background:rgba(2,20,18,.86)}
+dialog img{width:100%;border-radius:10px}
+dialog button{position:absolute;top:-46px;right:0;background:var(--branco);border:0;border-radius:8px;font-weight:800;padding:8px 14px;cursor:pointer}
+
+/* Como usar */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.passo{background:var(--escuro2);border:1px solid var(--claro-20);border-radius:12px;padding:24px}
+.passo b{font-family:var(--titulo);font-size:44px;font-weight:900;color:var(--menta);line-height:1}
+.passo h3{margin-top:10px} .passo p{margin:8px 0 0;color:var(--claro-85);font-size:15px}
+
+/* Kit */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--branco);border:1px solid var(--borda);border-left:6px solid var(--verde);border-radius:12px;padding:28px}
+.kit p{margin:8px 0 0;color:var(--corpo);max-width:64ch}
+.kit a{font-weight:800;color:var(--verde2);white-space:nowrap}
+
+/* Oferta */
+.oferta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:40px;align-items:center}
+.lista{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.lista li{padding-left:30px;position:relative;color:var(--claro-85)}
+.lista li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:5px;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.caixa{background:var(--branco);color:var(--tinta);border-radius:14px;padding:30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.caixa .de{font-family:var(--rotulo);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.caixa b{display:block;font-family:var(--titulo);font-weight:900;font-size:76px;line-height:1;margin:8px 0 4px;color:var(--escuro)}
+.caixa b small{font-size:.42em;vertical-align:.9em;margin-right:4px}
+.caixa p{margin:0 0 18px;color:var(--cinza);font-size:14px}
+.caixa .btn{width:100%}
+.caixa .seg{display:block;margin-top:14px;font-size:13px;color:var(--cinza)}
+
+/* Autor e dúvidas */
+.autor{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center}
+.autor img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--verde)}
+.autor p{margin:8px 0 0;color:var(--corpo);max-width:64ch}
+details{border-bottom:1px solid var(--borda);padding:16px 0}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--verde2)} details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--corpo);max-width:72ch}
+.rodape{margin-top:40px;font-size:13px;color:var(--cinza)}
+.fixa{position:fixed;inset:auto 0 0;z-index:9;background:var(--escuro);border-top:1px solid var(--claro-20);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(110%);transition:transform .25s}
+.fixa.ver{transform:none}
+.fixa .in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:10px;color:var(--branco)}
+.fixa span{font-size:14px;color:var(--claro-85)} .fixa b{color:var(--branco);font-size:18px}
+.fixa .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+
+@media (max-width:900px){
+  .hero .in,.mat,.dentro,.oferta{grid-template-columns:minmax(0,1fr)}
+  .leque{justify-self:center;max-width:520px}
+  .fatos .in{grid-template-columns:repeat(2,minmax(0,1fr))} .fatos div:nth-child(3){border-left:0} .fatos div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))} .passos{grid-template-columns:minmax(0,1fr)}
+  .kit{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .banda{padding-block:52px} .galeria{grid-template-columns:minmax(0,1fr)}
+  .autor{grid-template-columns:minmax(0,1fr)} .topo .preco{display:none}
+  .fixa span{font-size:13px} .fixa .sig{display:none} .pino{width:24px;height:24px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <a class="marca" href="#inicio"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B85A"/><stop offset=".55" stop-color="#009A8C"/><stop offset="1" stop-color="#14E6DA"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="28" fill="url(#g)"/><path d="M32 22V70H70" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 46l9 9l18-20" fill="none" stroke="#B9FFF1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Concurso com</small>Líbero</span></a>
+  <a class="preco" href="#oferta">R$ {{PRECO}} · {{TOTAL}} mapas</a>
+</div></header>
+
+<section class="banda escura hero" id="inicio"><div class="in">
+  <div>
+    <span class="selo">Mapas do Edital · {{SIGLA}}</span>
+    <h1><span class="n">{{TOTAL}} mapas</span> do edital <em>inteiro</em></h1>
+    <p class="lead">{{CONCURSO}}, {{BANCA}}. Cada tema do edital virou uma página: o conteúdo em uma frase, o que a {{BANCA}} costuma perguntar, como cai na questão e a pegadinha. Para revisar em minutos o que levaria uma tarde no livro.</p>
+    <div class="compra"><a class="btn" data-checkout href="#oferta">Quero os mapas</a><p><b>R$ {{PRECO}}</b>{{MATERIAS_N}} matérias · PDF A4</p></div>
+  </div>
+  <div class="leque" aria-hidden="true">{{LEQUE}}</div>
+</div></section>
+
+<div class="fatos"><div class="in">
+  <div><b>{{TOTAL}}</b><span>mapas, um por tema</span></div>
+  <div><b>{{MATERIAS_N}}</b><span>matérias do edital</span></div>
+  <div><b>A4</b><span>PDF para tela ou impressão</span></div>
+  <div><b>{{BANCA}}</b><span>feito em cima da banca</span></div>
+</div></div>
+
+<section class="banda"><div class="in mat">
+  <div>
+    <p class="rot">O que vem</p>
+    <h2>Todas as matérias, <em>tema por tema</em></h2>
+    <p class="lead">Os mapas seguem a ordem do edital. Cada matéria vem num PDF próprio, com os mapas numerados, e um PDF único com tudo.</p>
+  </div>
+  <ul class="barras">{{BARRAS}}</ul>
+</div></section>
+
+<section class="banda" style="background:var(--branco)"><div class="in">
+  <p class="rot">Por dentro de um mapa</p>
+  <h2>Uma página, <em>o tema resolvido</em></h2>
+  <div class="dentro">
+    <figure>{{DENTRO}}</figure>
+    <ol class="partes">
+      <li><div><h3>Em uma frase</h3><p>O tema resumido no que você precisa lembrar na hora da prova.</p></div></li>
+      <li><div><h3>O que a banca quer</h3><p>O ponto que a {{BANCA}} costuma cobrar e onde ela troca as palavras.</p></div></li>
+      <li><div><h3>O conteúdo em blocos</h3><p>Linha do tempo, quadro ou tabela, com a lei citada.</p></div></li>
+      <li><div><h3>Como cai, exemplo e pegadinha</h3><p>Uma afirmação no estilo da banca, um caso concreto e a armadilha mais comum.</p></div></li>
+      <li><div><h3>Passo mental e para fixar</h3><p>As perguntas que resolvem a questão e o checklist do que já está firme.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="banda"><div class="in">
+  <p class="rot">Amostras</p>
+  <h2>Veja alguns <em>de perto</em></h2>
+  <div class="galeria">{{GALERIA}}</div>
+</div></section>
+
+<section class="banda escura"><div class="in">
+  <p class="rot">Como usar</p>
+  <h2>Revisão que <em>cabe no dia</em></h2>
+  <div class="passos">
+    <div class="passo"><b>1</b><h3>Depois da aula ou do PDF</h3><p>Leia o mapa do tema que acabou de estudar. Ele fecha o assunto e marca o que a banca pede.</p></div>
+    <div class="passo"><b>2</b><h3>Antes das questões</h3><p>Cinco minutos no mapa e depois a bateria de questões do mesmo tema. Errou? Volte à pegadinha.</p></div>
+    <div class="passo"><b>3</b><h3>Na reta final</h3><p>Uma matéria por dia, só pelos mapas. Os quadros "Para fixar" mostram o que ainda não está firme.</p></div>
+  </div>
+</div></section>
+
+<section class="banda" style="padding-bottom:0"><div class="in">
+  <div class="kit"><div><h3>Combina com o kit Do Edital à Prova · {{SIGLA}}</h3><p>O kit traz o planejamento: raio-x do edital, o que a {{BANCA}} cobra, estratégia, cronogramas e edital verticalizado. Os mapas são o conteúdo para revisar cada tema do cronograma.</p></div><a href="{{KIT_URL}}" rel="noopener">Conhecer o kit →</a></div>
+</div></section>
+
+<section class="banda"><div class="in"><div class="escura" style="border-radius:16px;padding:clamp(24px,5vw,52px)" id="oferta"><div class="oferta">
+  <div>
+    <p class="rot">Oferta</p>
+    <h2>Mapas do Edital <em>{{SIGLA}}</em></h2>
+    <ul class="lista">
+      <li>{{TOTAL}} mapas mentais, um por tema do edital</li>
+      <li>{{MATERIAS_N}} PDFs por matéria, mais um PDF com tudo</li>
+      <li>Em cada mapa: frase-resumo, o que a {{BANCA}} quer, como cai, exemplo, pegadinha e passo mental</li>
+      <li>Acesso pelo e-mail logo após a compra</li>
+    </ul>
+  </div>
+  <div class="caixa"><span class="de">Pagamento único</span><b><small>R$</small>{{PRECO}}</b><p>{{TOTAL}} mapas · {{MATERIAS_N}} matérias</p><a class="btn" data-checkout href="#oferta">Quero os mapas</a><span class="seg">Compra pela Kiwify · 7 dias de garantia</span></div>
+</div></div></div></section>
+
+<section class="banda" style="padding-top:0"><div class="in">
+  <p class="rot">Quem fez</p>
+  <div class="autor"><img src="assets/autor.webp" alt="Líbero Filho" loading="lazy"><div><h2>Líbero Filho</h2><p>Professor e criador do Concurso com Líbero. Os mapas foram escritos a partir do edital de {{CONCURSO}} e do jeito que a {{BANCA}} cobra, com a lei citada em cada página.</p><p>É material próprio, sem vínculo com o órgão ou com a banca.</p></div></div>
+</div></section>
+
+<section class="banda" style="padding-top:0"><div class="in">
+  <p class="rot">Dúvidas</p>
+  <h2>Perguntas frequentes</h2>
+  <div style="margin-top:22px">
+  <details><summary>Os mapas substituem o estudo da teoria?</summary><p>Não. São para revisar e fixar: cada mapa condensa um tema em uma página. Funcionam melhor junto com aulas, livro ou PDF teórico e questões.</p></details>
+  <details><summary>Cobre o edital inteiro?</summary><p>{{COBERTURA}}</p></details>
+  <details><summary>Dá para imprimir?</summary><p>Sim. São PDFs em A4 horizontal, em alta resolução, que ficam bem na tela do celular, no tablet e no papel.</p></details>
+  <details><summary>Como recebo?</summary><p>A compra é pela Kiwify. O acesso chega no e-mail informado no checkout, logo depois da confirmação do pagamento.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia: pede o reembolso pela própria Kiwify, sem precisar explicar.</p></details>
+  </div>
+  <p class="rodape">Concurso com Líbero · @concursocomlibero. {{RODAPE}}</p>
+</div></section>
+
+<div class="fixa" id="fixa"><div class="in"><span><b>R$ {{PRECO}}</b> · {{TOTAL}} mapas<span class="sig"> · {{SIGLA}}</span></span><a class="btn" data-checkout href="#oferta">Quero os mapas</a></div></div>
+
+<dialog id="zoom"><button type="button" id="fechar">Fechar ✕</button><img id="zoom-img" alt=""></dialog>
+
+<script>
+const CHECKOUT = '{{CHECKOUT}}';
+const PIXEL = '{{PIXEL}}';
+const PRODUTO = { nome: 'Mapas do Edital {{SIGLA}}', valor: {{VALOR}} };
+(() => {
+  // Pixel da Meta: só carrega com um ID preenchido. A compra (Purchase) é marcada pelo pixel configurado na Kiwify.
+  if (/^\d{6,20}$/.test(PIXEL)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL); fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: PRODUTO.nome, value: PRODUTO.valor, currency: 'BRL' });
+  }
+  // O checkout leva junto os parâmetros da URL (utm_*, src, sck) para a Kiwify atribuir a venda à campanha.
+  if (CHECKOUT) {
+    let destino = CHECKOUT;
+    try {
+      const u = new URL(CHECKOUT), aqui = new URLSearchParams(location.search);
+      aqui.forEach((v, k) => { if (/^(utm_|src$|sck$|fbclid$)/.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+      destino = u.toString();
+    } catch (e) {}
+    document.querySelectorAll('[data-checkout]').forEach(a => {
+      a.href = destino; a.rel = 'noopener';
+      a.addEventListener('click', () => { if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: PRODUTO.nome, value: PRODUTO.valor, currency: 'BRL' }); });
+    });
+  }
+  // Barra fixa aparece depois do topo.
+  const fixa = document.getElementById('fixa'), hero = document.getElementById('inicio');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => fixa.classList.toggle('ver', !e.isIntersecting)).observe(hero);
+  else fixa.classList.add('ver');
+  // Zoom das amostras.
+  const dlg = document.getElementById('zoom'), img = document.getElementById('zoom-img');
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    img.src = b.dataset.zoom; img.alt = b.dataset.alt || '';
+    if (dlg.showModal) dlg.showModal(); else window.open(b.dataset.zoom, '_blank');
+  }));
+  document.getElementById('fechar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
