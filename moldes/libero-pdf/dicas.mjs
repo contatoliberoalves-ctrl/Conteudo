@@ -9,17 +9,21 @@ const dois = n => String(n).padStart(2, '0');
 const chip = (txt, bg, cor) => `<span style="display:inline-block;background:${bg};color:${cor};${TEXTO};font-size:10.5px;font-weight:700;line-height:1.35;padding:3px 9px;border-radius:5px">${esc(txt)}</span>`;
 const gradAzul = `linear-gradient(170deg,${COR.azul} 0%,${COR.azulFundo} 100%)`;
 
+// p.paleta (opcional): troca as cores da capa e do CTA ({azul, azulFundo, navyFundo}), como a "paleta" do Carrossel Libero.
+const gradDe = p => p.paleta ? `linear-gradient(170deg,${p.paleta.azul} 0%,${p.paleta.azulFundo} 100%)` : gradAzul;
+const caixaDe = p => (p.paleta && p.paleta.navyFundo) || COR.navyFundo;
+
 function capa(p) {
   const c = p.capa, total = p.disciplinas.reduce((t, d) => t + d.dicas.length, 0);
   const edicoes = new Set(p.disciplinas.flatMap(d => d.dicas.flatMap(x => x.enam.match(/20\d\d\.\d/g) || []))).size;
   const num = (n, rot) => `<div style="flex:1;border-top:3px solid rgba(255,255,255,.35);padding-top:14px">
       <div style="${TITULO};font-size:64px;line-height:.9;color:#fff">${n}</div>
       <div style="${TEXTO};font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${COR.off};margin-top:6px">${rot}</div></div>`;
-  return `<section class="pagina" style="background:${gradAzul}">
+  return `<section class="pagina" style="background:${gradDe(p)}">
     ${anel(480, -180, 460, 52)}
-    <div style="position:absolute;left:${M}px;top:70px;${TEXTO};font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:${COR.navyFundo};padding:9px 16px;border-radius:6px;z-index:3">${esc(c.rotulo)}</div>
+    <div style="position:absolute;left:${M}px;top:70px;${TEXTO};font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:${caixaDe(p)};padding:9px 16px;border-radius:6px;z-index:3">${esc(c.rotulo)}</div>
     <div style="position:absolute;left:${M}px;right:${M}px;top:270px;z-index:3">
-      <div style="${TITULO};font-size:${c.ts || 150}px;line-height:.98;color:#fff">${linhas(c.titulo, COR.navyFundo)}</div>
+      <div style="${TITULO};font-size:${c.ts || 150}px;line-height:.98;color:#fff">${linhas(c.titulo, caixaDe(p))}</div>
       <p style="${TEXTO};font-size:24px;font-weight:700;line-height:1.35;color:#fff;margin-top:30px;max-width:560px">${esc(c.sub)}</p>
     </div>
     <div style="position:absolute;left:${M}px;right:${M}px;bottom:170px;display:flex;gap:28px;z-index:3">
@@ -90,13 +94,16 @@ function cartao(d, x, p) {
   </div>`;
 }
 
-function cta(c) {
-  return `<section class="pagina" style="background:${gradAzul}">
+function cta(c, p) {
+  const caixa = caixaDe(p), cor = (p.paleta && p.paleta.azul) || COR.azul;
+  const botao = `<div style="display:inline-block;margin-top:44px;background:#fff;color:${cor};border-radius:999px;padding:14px 34px;${TITULO};font-size:40px;line-height:1;text-transform:none">${esc(c.botao || 'Seguir ' + PERFIL)}</div>`;
+  return `<section class="pagina" style="background:${gradDe(p)}">
     ${anel(-180, 760, 420, 50)}
     <div style="position:absolute;left:${M}px;right:${M}px;top:50%;transform:translateY(-55%);text-align:center;z-index:3">
-      <div style="${TITULO};font-size:130px;line-height:.95;color:#fff">${linhas(c.titulo, COR.navyFundo)}</div>
-      <p style="${TEXTO};font-size:20px;font-weight:500;line-height:1.45;color:${COR.off};margin:30px auto 0;max-width:520px">${rico(c.texto, COR.navyFundo)}</p>
-      <div style="display:inline-block;margin-top:44px;background:#fff;color:${COR.azul};border-radius:999px;padding:14px 34px;${TITULO};font-size:40px;line-height:1;text-transform:none">${esc(c.botao || 'Seguir ' + PERFIL)}</div>
+      <div style="${TITULO};font-size:130px;line-height:.95;color:#fff">${linhas(c.titulo, caixa)}</div>
+      <p style="${TEXTO};font-size:20px;font-weight:500;line-height:1.45;color:${COR.off};margin:30px auto 0;max-width:520px">${rico(c.texto, caixa)}</p>
+      ${c.link ? `<a href="${esc(c.link)}" style="text-decoration:none">${botao}</a>
+      <div style="margin-top:18px"><a href="${esc(c.link)}" style="${TEXTO};font-size:15px;font-weight:700;letter-spacing:.04em;color:#fff;text-decoration:underline">${esc(c.link.replace(/^https?:\/\//, ''))}</a></div>` : botao}
     </div>
     ${textura(true)}
   </section>`;
@@ -108,7 +115,7 @@ export function renderDicas(p) {
 <style>@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}body{margin:0;${TEXTO};-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 p{margin:0}.pagina{position:relative;width:${W}px;height:${H}px;overflow:hidden;break-after:page}
 #fluxo{position:absolute;left:-9999px;top:0;width:${W - 2 * M}px}</style></head><body>
-${capa(p)}${mapa(p)}<div id="paginas"></div>${cta(p.cta)}
+${capa(p)}${mapa(p)}<div id="paginas"></div>${cta(p.cta, p)}
 <div id="fluxo">${blocos}</div>
 <script>
 document.fonts.ready.then(() => {
