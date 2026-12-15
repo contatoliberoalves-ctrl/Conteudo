@@ -66,16 +66,16 @@ function capaStreamingFoto(s, ctx) {
       <span style="display:flex;align-items:center;border:2px solid rgba(243,242,234,.7);color:${K.papel};${TEXTO};font-size:30px;font-weight:600;padding:16px 30px">${esc(s.botao2 || 'Arrasta pro lado')}</span></div>`;
 }
 function capaFofocaFoto(s, ctx) {
-  const l = lista(s.titulo), fh = s.fotoAlt || 640;
-  return `<div style="position:absolute;inset:0;background:${K.papel}"></div>
-    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;overflow:hidden"><img src="${ctx.foto(s.foto)}" style="width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 20%')}">${credito(s)}
-      <div style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(13,31,20,.7),rgba(13,31,20,0))"></div></div>
-    <div style="position:absolute;left:70px;top:54px;${TITULO};font-size:58px;color:${K.lim};letter-spacing:.02em">${esc(s.selo || 'Plantão da fofoca')}</div>
-    <div style="position:absolute;right:70px;top:${fh - 46}px;background:${K.alerta};color:#fff;${TITULO};font-size:52px;padding:10px 26px 4px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.25)">URGENTE</div>
-    <div style="position:absolute;left:80px;right:80px;top:${fh + 46}px;${TEXTO};font-size:24px;font-weight:600;color:${K.cinza};display:flex;justify-content:space-between"><span>${esc(s.data || '')}</span><span>@constitucionalgabaritado</span></div>
-    <div data-fit="capa" data-min="60" style="position:absolute;left:76px;right:80px;top:${fh + 96}px;height:${s.alt || 330}px;${TITULO};font-size:${s.tt || 104}px;line-height:1.08;padding-top:.06em;color:${K.mata};overflow:hidden">${l.map(x => marca(x)).join('<br>')}</div>
-    ${s.subtitulo ? `<div style="position:absolute;left:80px;right:80px;bottom:110px;${TEXTO};font-size:${s.tp || 28}px;font-weight:500;line-height:1.35;color:${K.mata};border-left:8px solid ${K.verde};padding-left:22px">${marca(s.subtitulo)}</div>` : ''}
-    <div style="position:absolute;left:0;right:0;bottom:46px;text-align:center;${TEXTO};font-size:24px;font-weight:700;color:${K.verde}">${esc(s.rodape || 'E o que a Constituição diz disso? Arrasta →')}</div>`;
+  const l = lista(s.titulo);
+  return `<img src="${ctx.foto(s.foto)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 20%')}">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,31,20,.75) 0%, rgba(13,31,20,0) 15%, rgba(13,31,20,0) 42%, rgba(13,31,20,.78) 60%, #0d1f14 80%)"></div>${credito(s)}
+    <div style="position:absolute;left:0;top:64px;background:${K.lim};padding:14px 40px 8px 70px;${TITULO};font-size:56px;line-height:1;color:${K.mata};z-index:5">${esc(s.selo || 'Plantão da fofoca')}</div>
+    <div style="position:absolute;right:70px;top:70px;${TEXTO};font-size:24px;font-weight:600;color:rgba(243,242,234,.9);z-index:5">@constitucionalgabaritado</div>
+    <div style="position:absolute;left:80px;right:80px;bottom:150px;display:flex;flex-direction:column;gap:20px;z-index:5">
+      <div style="display:flex;align-items:center;gap:20px"><span style="background:${K.alerta};color:#fff;${TITULO};font-size:44px;line-height:1;padding:10px 22px 4px;transform:rotate(-3deg)">URGENTE</span><span style="${TEXTO};font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${K.lim}">${esc(s.data || '')}</span></div>
+      <div data-fit="capa" data-min="64" style="${TITULO};font-size:${s.tt || 124}px;line-height:1.14;padding-top:.04em;color:${K.papel};max-height:${s.alt || 420}px;overflow:hidden">${l.map(x => esc(x).replace(/\{\{(.+?)\}\}/g, `<span style="background:${K.lim};color:${K.mata};padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</span>`)).join('<br>')}</div>
+      ${s.subtitulo ? `<div style="${TEXTO};font-size:${s.tp || 30}px;font-weight:500;line-height:1.35;color:rgba(243,242,234,.92)">${esc(s.subtitulo).replace(/\{\{(.+?)\}\}/g, `<b style="color:${K.lim};font-weight:700">$1</b>`)}</div>` : ''}</div>
+    <div style="position:absolute;left:80px;right:80px;bottom:64px;${TEXTO};font-size:26px;font-weight:700;color:${K.lim};z-index:5">${esc(s.rodape || 'E o que a Constituição diz disso? Arrasta →')}</div>`;
 }
 const CAPAS = { streaming: capaStreaming, fofoca: capaFofoca };
 const CAPAS_FOTO = { streaming: capaStreamingFoto, fofoca: capaFofocaFoto };
