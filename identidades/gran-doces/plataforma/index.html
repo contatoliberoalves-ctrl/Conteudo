@@ -347,9 +347,9 @@ function contar() {
 
 // ---------- pedidos ----------
 function pedidosV() {
-  const F = [['abertos', 'Em aberto'], ['todos', 'Todos'], ...ST.map(s => [s[0], s[1]]), ['receber', 'A receber']];
+  const F = [['abertos', 'Em aberto'], ['todos', 'Todos'], ...ST.map(s => [s[0], s[1]]), ['receber', 'A receber'], ['nf', 'NF a emitir']];
   const q = busca.trim().toLowerCase();
-  let l = pedidos.filter(p => filtro === 'todos' ? true : filtro === 'abertos' ? ABERTOS.includes(p.status) : filtro === 'receber' ? aReceber(p) > 0 : p.status === filtro);
+  let l = pedidos.filter(p => filtro === 'todos' ? true : filtro === 'abertos' ? ABERTOS.includes(p.status) : filtro === 'receber' ? aReceber(p) > 0 : filtro === 'nf' ? p.status !== 'cancelado' && p.nf?.quer && !p.nf?.emitida && !p.nf?.chave : p.status === filtro);
   if (q) l = l.filter(p => [p.cliente?.nome, p.cliente?.tel, numero(p.num), String(p.num), endTxt(p.entrega?.end)].join(' ').toLowerCase().includes(q));
   l.sort((a, b) => (a.entrega?.data || '9999') + (a.entrega?.hora || '') < (b.entrega?.data || '9999') + (b.entrega?.hora || '') ? -1 : 1);
   if (filtro === 'entregue' || filtro === 'todos') l.reverse();
