@@ -40,3 +40,7 @@ Usadas no fundo das capas. Licenças livres; crédito exigido pelas CC BY / CC B
 - `lula-faixa.jpg`: [Posse Presidencial 2023 (52600440687).jpg](https://commons.wikimedia.org/wiki/File:Posse_Presidencial_2023_(52600440687).jpg), Agência Senado from Brasilia, Brazil, CC BY 2.0
 - `castro2.jpg`: [Cláudio Castro, governador do Rio de Janeiro.jpg](https://commons.wikimedia.org/wiki/File:Cláudio_Castro,_governador_do_Rio_de_Janeiro.jpg), Alan Santos/PR, CC BY 2.0
 
+- `got-trono.jpg`: [Game of Thrones throne model.jpg](https://commons.wikimedia.org/wiki/File:Game_of_Thrones_throne_model.jpg), Peter & Joyce Grace, CC BY 2.0
+- `casa-da-moeda-madri.jpg`: [Real Casa de la Moneda - Calle del Doctor Esquerdo 36 - Madrid 01.jpg](https://commons.wikimedia.org/wiki/File:Real_Casa_de_la_Moneda_-_Calle_del_Doctor_Esquerdo_36_-_Madrid_01.jpg), Javier Pérez Montes, CC BY-SA 4.0
+- `plataforma-9-34.jpg`: [Platform 9 3-4 (King's Cross station, London, 2014).jpg](https://commons.wikimedia.org/wiki/File:Platform_9_3-4_(King%27s_Cross_station,_London,_2014).jpg), Bert Seghers, CC0
+- `virginia-cpi-bets.jpg`: [Virginia Fonseca na CPI das BETS.jpg](https://commons.wikimedia.org/wiki/File:Virginia_Fonseca_na_CPI_das_BETS.jpg), Edilson Rodrigues/Agência Senado, CC BY 2.0

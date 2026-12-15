@@ -45,10 +45,43 @@ function capaFofoca(s) {
       <div style="${TEXTO};font-size:${s.tp || 32}px;font-weight:500;line-height:1.35;color:${K.mata};margin-top:10px">${marca(s.subtitulo || '')}</div></div>
     <div style="position:absolute;left:0;right:0;bottom:56px;text-align:center;${TEXTO};font-size:26px;font-weight:700;color:${K.verde}">${esc(s.rodape || 'E o que a Constituição diz disso? Arrasta →')}</div>`;
 }
+// Versões com foto (campo "foto": nome em fotos/ ou "temas/<arquivo>.jpg" de cg-comum; "fotoPos" enquadra).
+// Foto livre (Wikimedia Commons, crédito em cg-comum/temas/CREDITOS.md e na legenda), nunca still da obra.
+const credito = s => s.credito ? `<div style="position:absolute;right:26px;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;${TEXTO};font-size:16px;color:rgba(255,255,255,.7);z-index:6;white-space:nowrap">${esc(s.credito)}</div>` : '';
+function capaStreamingFoto(s, ctx) {
+  const l = lista(s.titulo), prog = Math.max(5, Math.min(95, s.progresso ?? 38));
+  return `<img src="${ctx.foto(s.foto)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 30%')}">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,31,20,.85) 0%, rgba(13,31,20,.35) 12%, rgba(13,31,20,0) 22%, rgba(13,31,20,0) 34%, rgba(13,31,20,.82) 56%, #0d1f14 78%)"></div>${credito(s)}
+    <div style="position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;align-items:center;${TEXTO};font-size:24px;font-weight:600;color:rgba(243,242,234,.9);z-index:5">
+      <span style="${TITULO};font-size:44px;letter-spacing:.04em;color:${K.lim}">CONSTITUCIONAL<span style="color:${K.papel}">FLIX</span></span><span>@constitucionalgabaritado</span></div>
+    <div style="position:absolute;left:80px;right:80px;bottom:300px;display:flex;flex-direction:column;gap:18px;z-index:5">
+      <div style="${TEXTO};font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${K.lim}">${esc(s.selo || 'Baseado em fatos constitucionais')}</div>
+      <div data-fit="capa" data-min="70" style="${TITULO};font-size:${s.tt || 138}px;line-height:.9;padding-top:.1em;color:${K.papel};max-height:${s.alt || 400}px;overflow:hidden">${l.map((x, i) => i === l.length - 1 && l.length > 1 ? `<span style="color:${K.lim}">${esc(x)}</span>` : esc(x)).join('<br>')}</div>
+      ${s.subtitulo ? `<div style="${TEXTO};font-size:${s.tp || 32}px;font-weight:500;line-height:1.35;color:rgba(243,242,234,.92)">${marca(s.subtitulo)}</div>` : ''}</div>
+    <div style="position:absolute;left:80px;right:80px;bottom:236px;display:flex;gap:14px;align-items:center;${TEXTO};font-size:24px;font-weight:600;color:rgba(243,242,234,.85);z-index:5">
+      <span style="border:2px solid rgba(243,242,234,.6);padding:4px 12px">${esc(s.classificacao || 'L')}</span><span>${esc(s.episodio || 'T1 · EP. 1')}</span><span style="opacity:.5">·</span><span>${esc(s.obra || '')}</span></div>
+    <div style="position:absolute;left:80px;right:80px;bottom:196px;height:8px;background:rgba(243,242,234,.22);z-index:5"><div style="width:${prog}%;height:100%;background:${K.lim}"></div></div>
+    <div style="position:absolute;left:80px;bottom:76px;display:flex;gap:18px;z-index:5">
+      <span style="display:flex;align-items:center;gap:16px;background:${K.papel};color:${K.mata};${TEXTO};font-size:32px;font-weight:700;padding:18px 34px"><span style="width:0;height:0;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent ${K.mata}"></span>Assistir</span>
+      <span style="display:flex;align-items:center;border:2px solid rgba(243,242,234,.7);color:${K.papel};${TEXTO};font-size:30px;font-weight:600;padding:16px 30px">${esc(s.botao2 || 'Arrasta pro lado')}</span></div>`;
+}
+function capaFofocaFoto(s, ctx) {
+  const l = lista(s.titulo), fh = s.fotoAlt || 640;
+  return `<div style="position:absolute;inset:0;background:${K.papel}"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;overflow:hidden"><img src="${ctx.foto(s.foto)}" style="width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 20%')}">${credito(s)}
+      <div style="position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(13,31,20,.7),rgba(13,31,20,0))"></div></div>
+    <div style="position:absolute;left:70px;top:54px;${TITULO};font-size:58px;color:${K.lim};letter-spacing:.02em">${esc(s.selo || 'Plantão da fofoca')}</div>
+    <div style="position:absolute;right:70px;top:${fh - 46}px;background:${K.alerta};color:#fff;${TITULO};font-size:52px;padding:10px 26px 4px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.25)">URGENTE</div>
+    <div style="position:absolute;left:80px;right:80px;top:${fh + 46}px;${TEXTO};font-size:24px;font-weight:600;color:${K.cinza};display:flex;justify-content:space-between"><span>${esc(s.data || '')}</span><span>@constitucionalgabaritado</span></div>
+    <div data-fit="capa" data-min="60" style="position:absolute;left:76px;right:80px;top:${fh + 96}px;height:${s.alt || 330}px;${TITULO};font-size:${s.tt || 104}px;line-height:1.08;padding-top:.06em;color:${K.mata};overflow:hidden">${l.map(x => marca(x)).join('<br>')}</div>
+    ${s.subtitulo ? `<div style="position:absolute;left:80px;right:80px;bottom:110px;${TEXTO};font-size:${s.tp || 28}px;font-weight:500;line-height:1.35;color:${K.mata};border-left:8px solid ${K.verde};padding-left:22px">${marca(s.subtitulo)}</div>` : ''}
+    <div style="position:absolute;left:0;right:0;bottom:46px;text-align:center;${TEXTO};font-size:24px;font-weight:700;color:${K.verde}">${esc(s.rodape || 'E o que a Constituição diz disso? Arrasta →')}</div>`;
+}
 const CAPAS = { streaming: capaStreaming, fofoca: capaFofoca };
+const CAPAS_FOTO = { streaming: capaStreamingFoto, fofoca: capaFofocaFoto };
 
 const TIPOS = {
-  capa(s) { return (CAPAS[s.estilo] || capaStreaming)(s); },
+  capa(s, t, ctx) { return s.foto ? (CAPAS_FOTO[s.estilo] || capaStreamingFoto)(s, ctx) : (CAPAS[s.estilo] || capaStreaming)(s); },
   // A cena da obra ou o fato da notícia, como uma legenda de vídeo ou um print, e a "virada" pro Direito.
   cena(s, t) {
     const legenda = `<div style="background:${t.escuro ? 'rgba(0,0,0,.35)' : '#fff'};border-left:10px solid ${t.destaque};padding:30px 36px">

@@ -8,15 +8,17 @@
         "estilo": "streaming",
         "tema": "verde",
         "titulo": [
-          "Quem senta",
-          "no trono",
-          "do Brasil?"
+          "Quem senta no",
+          "trono do Brasil?"
         ],
         "subtitulo": "Em Game of Thrones, todo mundo briga pelo Trono de Ferro. Aqui, a {{Constituição}} já deixou a fila pronta.",
         "obra": "Game of Thrones",
         "episodio": "T1 · EP. ART. 80",
         "classificacao": "OAB",
-        "progresso": 42
+        "progresso": 42,
+        "foto": "temas/got-trono.jpg",
+        "fotoPos": "center 40%",
+        "credito": "Foto: Peter & Joyce Grace / Wikimedia Commons (CC BY 2.0)"
       },
       {
         "tipo": "cena",
@@ -145,6 +147,392 @@
         "botao": "Salva pra revisar"
       }
     ],
-    "legenda": "Quem senta no trono do Brasil?\n\nEm Game of Thrones, a morte do rei vira guerra. Aqui, a Constituição já deixou a fila pronta: o Vice-Presidente substitui e sucede (art. 79). No impedimento ou vacância dos dois, são chamados, nessa ordem, o Presidente da Câmara, o do Senado e o do STF (art. 80), mas só temporariamente.\n\nSe Presidente e Vice saem de vez, tem nova eleição em 90 dias. Se a vaga abrir nos dois últimos anos do mandato, a eleição é indireta, pelo Congresso, em 30 dias, e o eleito só completa o período (art. 81).\n\nComenta qual série ou fofoca você quer ver explicada na Constituição.\n\n#direitoconstitucional #oab #concursos #gameofthrones #constitucionalgabaritado"
+    "legenda": "Quem senta no trono do Brasil?\n\nEm Game of Thrones, a morte do rei vira guerra. Aqui, a Constituição já deixou a fila pronta: o Vice-Presidente substitui e sucede (art. 79). No impedimento ou vacância dos dois, são chamados, nessa ordem, o Presidente da Câmara, o do Senado e o do STF (art. 80), mas só temporariamente.\n\nSe Presidente e Vice saem de vez, tem nova eleição em 90 dias. Se a vaga abrir nos dois últimos anos do mandato, a eleição é indireta, pelo Congresso, em 30 dias, e o eleito só completa o período (art. 81).\n\nComenta qual série ou fofoca você quer ver explicada na Constituição.\n\nFoto: Peter & Joyce Grace / Wikimedia Commons (CC BY 2.0).\n\n#direitoconstitucional #oab #concursos #gameofthrones #constitucionalgabaritado"
+  },
+  {
+    "id": "casa-de-papel-quem-faz-dinheiro",
+    "titulo": "La Casa de Papel: no Brasil, quem pode fazer dinheiro?",
+    "slides": [
+      {
+        "tipo": "capa",
+        "estilo": "streaming",
+        "tema": "verde",
+        "foto": "temas/casa-da-moeda-madri.jpg",
+        "fotoPos": "center 25%",
+        "credito": "Foto: Javier Pérez Montes / Wikimedia Commons (CC BY-SA 4.0)",
+        "titulo": [
+          "No Brasil, quem",
+          "pode fazer dinheiro?"
+        ],
+        "subtitulo": "O Professor invadiu a Casa da Moeda da Espanha. Aqui, a {{Constituição}} já diz de quem é a impressora.",
+        "obra": "La Casa de Papel",
+        "episodio": "T1 · EP. ART. 164",
+        "classificacao": "OAB",
+        "progresso": 61
+      },
+      {
+        "tipo": "cena",
+        "tema": "base",
+        "kicker": "Na série",
+        "titulo": [
+          "O plano",
+          "perfeito"
+        ],
+        "onde": "Em Madri",
+        "cena": [
+          "Entrar na Fábrica Nacional de Moeda e Timbre, trancar todo mundo lá dentro e imprimir bilhões de euros que não seriam de ninguém."
+        ],
+        "virada": "Spoiler jurídico: no Brasil, a máquina de dinheiro tem dono. E não é o Professor."
+      },
+      {
+        "tipo": "lista",
+        "tema": "gelo",
+        "numerada": true,
+        "kicker": "Quem manda no dinheiro",
+        "titulo": [
+          "A cadeia",
+          "do real"
+        ],
+        "itens": [
+          "A **União** tem a competência para emitir moeda (art. 21, VII)",
+          "Quem exerce essa competência, com exclusividade, é o **Banco Central** (art. 164)",
+          "Só a **União** legisla sobre sistema monetário (art. 22, VI)",
+          "O **Congresso** dispõe sobre a moeda e os limites de emissão (art. 48, XIV)"
+        ],
+        "corpo": 32
+      },
+      {
+        "tipo": "lei",
+        "tema": "verde",
+        "kicker": "Tá na lei",
+        "titulo": [
+          "Art. 164"
+        ],
+        "citacao": "A competência da União para emitir moeda será exercida exclusivamente pelo banco central.",
+        "fonte": "Constituição Federal",
+        "traducao": "Uma frase, uma impressora, **um dono só**."
+      },
+      {
+        "tipo": "ficha",
+        "tema": "base",
+        "kicker": "Ficha do plano",
+        "nome": "O Professor",
+        "papel": "Se o assalto fosse no Brasil",
+        "campos": [
+          [
+            "Quem emite",
+            "o Banco Central (art. 164)"
+          ],
+          [
+            "Quem fabrica as cédulas",
+            "a Casa da Moeda do Brasil, empresa pública federal"
+          ],
+          [
+            "Quem legisla sobre moeda",
+            "só a União (art. 22, VI)"
+          ],
+          [
+            "Resultado",
+            "dinheiro impresso por ele não seria moeda: seria crime"
+          ]
+        ]
+      },
+      {
+        "tipo": "veredito",
+        "tema": "gelo",
+        "titulo": [
+          "Um estado pode",
+          "criar a própria moeda?"
+        ],
+        "resposta": "NÃO",
+        "texto": [
+          "Emitir moeda é competência da **União**, exercida só pelo **Banco Central**. Nada de \"real paulista\" ou \"dólar baiano\"."
+        ],
+        "artigo": "CF, arts. 21, VII, e 164"
+      },
+      {
+        "tipo": "pegadinha",
+        "tema": "verde",
+        "titulo": [
+          "O BC pode emprestar",
+          "pro governo?"
+        ],
+        "texto": [
+          "Não. A Constituição proíbe o Banco Central de emprestar, direta ou indiretamente, ao **Tesouro Nacional** e a qualquer órgão ou entidade que não seja instituição financeira."
+        ],
+        "artigo": "CF, art. 164, § 1º"
+      },
+      {
+        "tipo": "cta",
+        "tema": "base",
+        "kicker": "Próximo episódio",
+        "titulo": [
+          "Bella ciao,",
+          "dúvida de prova"
+        ],
+        "texto": [
+          "Comenta a série que você quer ver explicada na Constituição."
+        ],
+        "botao": "Salva pra revisar"
+      }
+    ],
+    "legenda": "No Brasil, quem pode fazer dinheiro?\n\nEm La Casa de Papel, o Professor invade a Casa da Moeda da Espanha. Aqui, a Constituição já resolveu: a competência para emitir moeda é da União (art. 21, VII) e é exercida exclusivamente pelo Banco Central (art. 164). Só a União legisla sobre sistema monetário (art. 22, VI).\n\nPegadinha: o Banco Central não pode emprestar ao Tesouro Nacional (art. 164, § 1º).\n\nComenta a série que você quer ver explicada na Constituição.\n\nFoto: Javier Pérez Montes / Wikimedia Commons (CC BY-SA 4.0), a Real Casa de la Moneda, em Madri.\n\n#direitoconstitucional #oab #concursos #lacasadepapel #constitucionalgabaritado"
+  },
+  {
+    "id": "harry-potter-azkaban",
+    "titulo": "Harry Potter: Azkaban passaria na Constituição?",
+    "slides": [
+      {
+        "tipo": "capa",
+        "estilo": "streaming",
+        "tema": "verde",
+        "foto": "temas/plataforma-9-34.jpg",
+        "fotoPos": "center 20%",
+        "credito": "Foto: Bert Seghers / Wikimedia Commons (CC0)",
+        "titulo": [
+          "Azkaban passaria",
+          "na CF/88?"
+        ],
+        "subtitulo": "Prisão sem julgamento e guardas que sugam a alegria. A {{Constituição}} teria muito a dizer.",
+        "obra": "Harry Potter",
+        "episodio": "T3 · EP. ART. 5º",
+        "classificacao": "OAB",
+        "progresso": 27
+      },
+      {
+        "tipo": "cena",
+        "tema": "base",
+        "kicker": "Na saga",
+        "titulo": [
+          "12 anos",
+          "sem julgamento"
+        ],
+        "onde": "Em Azkaban",
+        "cena": [
+          "Sirius Black passou 12 anos preso em Azkaban sem ter sido julgado, vigiado por dementadores que sugam a felicidade dos presos."
+        ],
+        "virada": "No Brasil, isso esbarra em pelo menos quatro incisos do art. 5º."
+      },
+      {
+        "tipo": "paralelo",
+        "tema": "gelo",
+        "kicker": "Tradução",
+        "titulo": [
+          "Hogwarts x",
+          "Constituição"
+        ],
+        "esquerda": "Na saga",
+        "direita": "Na CF/88",
+        "pares": [
+          [
+            "Preso sem julgamento",
+            "{{Devido processo legal}} (inc. LIV)"
+          ],
+          [
+            "Culpado até provar o contrário",
+            "{{Presunção de inocência}} (inc. LVII)"
+          ],
+          [
+            "Dementadores na cela",
+            "Proibição de {{tratamento desumano}} (inc. III)"
+          ],
+          [
+            "Prisão para sempre",
+            "Vedação da {{pena perpétua}} (inc. XLVII)"
+          ]
+        ],
+        "artigo": "CF, art. 5º"
+      },
+      {
+        "tipo": "lei",
+        "tema": "verde",
+        "kicker": "Tá na lei",
+        "titulo": [
+          "Art. 5º, XLVII"
+        ],
+        "citacao": "não haverá penas: a) de morte, salvo em caso de guerra declarada, nos termos do art. 84, XIX; b) de caráter perpétuo; c) de trabalhos forçados; d) de banimento; e) cruéis;",
+        "fonte": "Constituição Federal",
+        "traducao": "Dementador seria, no mínimo, **pena cruel**."
+      },
+      {
+        "tipo": "veredito",
+        "tema": "base",
+        "titulo": [
+          "Azkaban seria",
+          "constitucional?"
+        ],
+        "resposta": "NÃO",
+        "texto": [
+          "Sem processo, sem defesa e com tratamento desumano. Reprovado em **várias** cláusulas pétreas de uma vez."
+        ],
+        "artigo": "CF, art. 5º, III, LIV, LVII e XLVII; art. 60, § 4º, IV"
+      },
+      {
+        "tipo": "texto",
+        "tema": "gelo",
+        "kicker": "E o limite?",
+        "titulo": [
+          "Quanto tempo alguém",
+          "pode ficar preso?"
+        ],
+        "texto": [
+          "A CF proíbe a pena perpétua. O **Código Penal** põe o teto: o cumprimento das penas de prisão não pode passar de **40 anos**."
+        ],
+        "artigo": "CP, art. 75 (Lei 13.964/2019)"
+      },
+      {
+        "tipo": "pegadinha",
+        "tema": "verde",
+        "titulo": [
+          "Pena de morte é",
+          "proibida sempre?"
+        ],
+        "texto": [
+          "Quase. A Constituição admite uma exceção: **guerra declarada**, nos termos do art. 84, XIX."
+        ],
+        "artigo": "CF, art. 5º, XLVII, a"
+      },
+      {
+        "tipo": "cta",
+        "tema": "base",
+        "kicker": "Próximo episódio",
+        "titulo": [
+          "Juro solenemente",
+          "não fazer nada de bom"
+        ],
+        "texto": [
+          "Brincadeira: salva esse post e comenta qual saga vira a próxima aula."
+        ],
+        "botao": "Salva pra revisar"
+      }
+    ],
+    "legenda": "Azkaban passaria na Constituição?\n\nEm Harry Potter, Sirius Black passou 12 anos em Azkaban sem julgamento, vigiado por dementadores. Na CF/88, isso esbarra no devido processo legal (art. 5º, LIV), na presunção de inocência (LVII), na proibição de tratamento desumano (III) e na vedação de penas perpétuas e cruéis (XLVII).\n\nPegadinha: a pena de morte tem uma exceção, a guerra declarada.\n\nComenta qual saga vira a próxima aula.\n\nFoto: Bert Seghers / Wikimedia Commons (CC0), a plataforma 9 3/4 em King's Cross.\n\n#direitoconstitucional #oab #concursos #harrypotter #constitucionalgabaritado"
+  },
+  {
+    "id": "virginia-cpi-das-bets",
+    "titulo": "Virginia na CPI das Bets: CPI pode tudo?",
+    "slides": [
+      {
+        "tipo": "capa",
+        "estilo": "fofoca",
+        "tema": "gelo",
+        "foto": "temas/virginia-cpi-bets.jpg",
+        "fotoPos": "center 12%",
+        "fotoAlt": 660,
+        "credito": "Foto: Edilson Rodrigues/Agência Senado (CC BY 2.0)",
+        "data": "13 de maio de 2025",
+        "titulo": [
+          "Virginia na CPI:",
+          "{{CPI pode tudo?}}"
+        ],
+        "subtitulo": "A influenciadora foi ouvida como testemunha na {{CPI das Bets}} do Senado."
+      },
+      {
+        "tipo": "cena",
+        "tema": "verde",
+        "kicker": "O que aconteceu",
+        "titulo": [
+          "Do story pro",
+          "plenário"
+        ],
+        "onde": "No Senado",
+        "cena": [
+          "Virginia Fonseca foi ao Senado depor na CPI das Bets, que investigava a influência das apostas online no orçamento das famílias e o uso de influenciadores na divulgação."
+        ],
+        "virada": "E aí vem a pergunta que cai em prova: o que uma CPI pode fazer?"
+      },
+      {
+        "tipo": "lista",
+        "tema": "gelo",
+        "numerada": true,
+        "kicker": "Pra criar uma CPI",
+        "titulo": [
+          "Os 3 requisitos"
+        ],
+        "itens": [
+          "Requerimento de **1/3 dos membros** da Casa",
+          "Apuração de **fato determinado**",
+          "**Prazo certo**"
+        ],
+        "corpo": 38
+      },
+      {
+        "tipo": "lei",
+        "tema": "base",
+        "kicker": "Tá na lei",
+        "titulo": [
+          "Art. 58, § 3º"
+        ],
+        "citacao": "As comissões parlamentares de inquérito, que terão poderes de investigação próprios das autoridades judiciais (...), serão criadas (...) mediante requerimento de um terço de seus membros, para a apuração de fato determinado e por prazo certo, sendo suas conclusões, se for o caso, encaminhadas ao Ministério Público (...).",
+        "fonte": "Constituição Federal",
+        "corpo": 30,
+        "traducao": "CPI **investiga**. Quem processa é o MP; quem julga é o Judiciário."
+      },
+      {
+        "tipo": "paralelo",
+        "tema": "verde",
+        "kicker": "Pode x não pode",
+        "titulo": [
+          "O poder",
+          "da CPI"
+        ],
+        "esquerda": "CPI pode",
+        "direita": "Só com juiz",
+        "pares": [
+          [
+            "Ouvir testemunhas e investigados",
+            "Decretar prisão (fora o flagrante)"
+          ],
+          [
+            "Quebrar sigilo bancário, fiscal e de dados, com fundamentação",
+            "Interceptação telefônica"
+          ],
+          [
+            "Requisitar documentos e perícias",
+            "Busca e apreensão em domicílio"
+          ]
+        ],
+        "artigo": "Reserva de jurisdição (jurisprudência do STF)"
+      },
+      {
+        "tipo": "veredito",
+        "tema": "gelo",
+        "titulo": [
+          "A CPI pode",
+          "condenar alguém?"
+        ],
+        "resposta": "NÃO",
+        "texto": [
+          "CPI não julga nem aplica pena. Ao final, se for o caso, manda as conclusões ao **Ministério Público**."
+        ],
+        "artigo": "CF, art. 58, § 3º"
+      },
+      {
+        "tipo": "pegadinha",
+        "tema": "base",
+        "titulo": [
+          "Testemunha pode",
+          "ficar calada?"
+        ],
+        "texto": [
+          "Testemunha tem o dever de dizer a verdade. Mas ninguém é obrigado a responder o que possa **incriminar a si mesmo**: aí vale o direito ao silêncio."
+        ],
+        "artigo": "CF, art. 5º, LXIII (e jurisprudência do STF)"
+      },
+      {
+        "tipo": "cta",
+        "tema": "verde",
+        "kicker": "Plantão da fofoca",
+        "titulo": [
+          "Qual fofoca",
+          "vira aula agora?"
+        ],
+        "texto": [
+          "Comenta a notícia da semana que eu explico pela Constituição."
+        ],
+        "botao": "Salva pra revisar"
+      }
+    ],
+    "legenda": "Virginia na CPI das Bets: CPI pode tudo?\n\nEm 13 de maio de 2025, Virginia Fonseca foi ouvida como testemunha na CPI das Bets do Senado. E a pergunta de prova é: o que uma CPI pode fazer?\n\nPara ser criada, a CPI precisa de requerimento de 1/3 dos membros, fato determinado e prazo certo (art. 58, § 3º). Ela tem poderes de investigação de autoridade judicial, mas não julga: manda as conclusões ao Ministério Público. Prisão (fora o flagrante), interceptação telefônica e busca domiciliar dependem de juiz.\n\nComenta a fofoca da semana que vira a próxima aula.\n\nFonte e foto: Agência Senado (Edilson Rodrigues, CC BY 2.0).\n\n#direitoconstitucional #cpi #oab #concursos #constitucionalgabaritado"
   }
 ]

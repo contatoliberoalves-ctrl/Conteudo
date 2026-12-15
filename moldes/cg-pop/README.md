@@ -7,7 +7,7 @@ Base comum em `../cg-comum/base.mjs` (identidade única do perfil, ver `../cg-co
 Em todo slide: `tipo`, `tema` (`verde`, `base` ou `gelo`; nunca 3 iguais seguidos), `kicker`, `titulo` (linhas; `**negrito**`, `{{verde}}`; `ts` = px), `artigo`.
 
 ## Capa (`tipo: capa`)
-Tipográfica, sem imagem da obra (direito autoral). Dois estilos que se revezam entre posts:
+Dois estilos que se revezam entre posts. Com `foto` (preferível, chama mais atenção) a capa vira foto em tela cheia com o título da metade para baixo: use foto livre do Wikimedia Commons ligada à obra ou à notícia (réplica do trono numa exposição, o prédio real, a plataforma 9¾, foto da Agência Senado), salva em `../cg-comum/temas/` com crédito em `CREDITOS.md`, no campo `credito` (vai na lateral da capa) e na legenda; nunca still/pôster oficial da obra. Campos de foto: `foto` (`temas/<arquivo>.jpg`), `fotoPos`, `credito`; na fofoca, `fotoAlt` (altura da foto, padrão 640). Sem `foto`, a capa é tipográfica:
 - `streaming`: tela de plataforma de vídeo ("CONSTITUCIONALFLIX"). Campos: `selo`, `titulo` (a última linha sai em limonada), `subtitulo` (`{{marca-texto}}`), `obra`, `episodio`, `classificacao`, `progresso` (0–100), `botao2`, `tt`, `alt`.
 - `fofoca`: tabloide com faixa URGENTE. Campos: `selo` (padrão "Plantão da fofoca"), `data`, `titulo` (linhas; `{{marca-texto}}`), `fonte` (rótulo do print), `subtitulo` (texto do print), `rodape`, `tt`, `tp`.
 
