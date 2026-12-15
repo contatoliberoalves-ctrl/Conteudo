@@ -2,6 +2,9 @@
 // (794×1122). Tipos de página: capa (7 estilos), licao (cabeçalho da lição + seção + blocos), ficha (folha de apoio
 // com nome/data/nota + blocos), flashcards, cacapalavras, passaporte, certificado, plano, caderno e as do manual.
 // Marcação nos textos: **negrito**, [[marca-texto]], {{coral}}, ____ (lacuna para escrever).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { propostas, proposta, refino, FONTES_PROPOSTAS } from './propostas.mjs';
 import { COR, FONTES, T, X, MAO, ESCOLA, AUTOR, esc, lista, cor, claro, simbolo, logo, pontos } from './identidade.mjs';
 
@@ -19,6 +22,11 @@ const h3 = (t, c = COR.tinta, px = 17) => t ? `<div style="${T};font-weight:800;
 const sub = t => t ? `<div style="${X};font-size:11.5px;font-weight:500;color:${COR.cinza};margin:-5px 0 9px">${rico(t)}</div>` : '';
 const linhaEscrita = (alt = 26) => `<div style="height:${alt}px;border-bottom:1.3px solid ${COR.lavanda}"></div>`;
 const letra = i => String.fromCharCode(97 + i);
+// Fotos: arquivos de fotos/ (licença livre, crédito em fotos/creditos.json), embutidos na página.
+const PASTA_FOTOS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fotos');
+const cacheFotos = {}, usadas = new Set();
+const foto = nome => { usadas.add(nome); return cacheFotos[nome] ??= 'data:image/jpeg;base64,' + fs.readFileSync(path.join(PASTA_FOTOS, nome + '.jpg')).toString('base64'); };
+const img = (nome, estilo = '', pos = 'center') => `<div style="background:${COR.lavanda} url(${foto(nome)}) ${pos}/cover no-repeat;${estilo}"></div>`;
 
 // ---------- Blocos (páginas "licao" e "ficha") ----------
 const BLOCOS = {
@@ -31,8 +39,24 @@ const BLOCOS = {
   // "Ao fim desta lição você consegue…"
   objetivos: (b, c) => `<div style="background:${claro(c)};border-radius:16px;padding:14px 18px">${kick(b.titulo || 'By the end of this lesson, you can', c)}
     <div style="display:grid;grid-template-columns:repeat(${b.colunas || 2},1fr);gap:6px 18px;margin-top:9px">${lista(b.itens).map(t => `<div style="display:flex;gap:9px;align-items:flex-start;${X};font-size:12.5px;font-weight:600;line-height:1.35;color:${COR.tinta}"><span style="flex:none;width:15px;height:15px;border-radius:5px;border:1.8px solid ${c};margin-top:1px;background:#fff"></span><span>${rico(t)}</span></div>`).join('')}</div></div>`,
-  // Vocabulário com figura: {e (emoji), en, pt}.
-  figuras: (b, c) => `${h3(b.titulo)}${sub(b.sub)}<div style="display:grid;grid-template-columns:repeat(${b.colunas || 3},1fr);gap:9px">${lista(b.itens).map((f, i) => `<div style="display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid ${COR.linha};border-radius:16px;padding:8px 11px">
+  // Foto em faixa, com legenda opcional por cima: {arquivo, alt, legenda, pos}.
+  foto: (b, c) => `${h3(b.titulo)}<div style="position:relative">${img(b.arquivo, `height:${b.alt || 190}px;border-radius:20px`, b.pos)}${b.legenda ? `<div style="position:absolute;left:14px;bottom:14px;max-width:80%;background:#fff;border-radius:12px;padding:7px 13px;${T};font-weight:800;font-size:14px;color:${COR.tinta}">${rico(b.legenda)}</div>` : ''}${b.selo ? `<div style="position:absolute;right:14px;top:14px;background:${c};color:#fff;border-radius:99px;padding:5px 12px;${X};font-weight:800;font-size:10px;letter-spacing:.16em;text-transform:uppercase">${esc(b.selo)}</div>` : ''}</div>`,
+  // Foto ao lado de outro bloco: {foto, largura (%), legenda, pos, inverte, bloco: {...}}.
+  lado: (b, c) => `${h3(b.titulo)}${sub(b.sub)}<div style="display:flex;gap:16px;align-items:stretch;${b.inverte ? 'flex-direction:row-reverse' : ''}">
+    <div style="flex:none;width:${b.largura || 36}%;position:relative;min-height:${b.alt || 150}px">${img(b.foto, 'position:absolute;inset:0;border-radius:20px', b.pos)}${b.legenda ? `<div style="position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:11px;padding:6px 10px;${X};font-weight:700;font-size:11px;line-height:1.3;color:${COR.tinta}">${rico(b.legenda)}</div>` : ''}</div>
+    <div style="flex:1;min-width:0">${BLOCOS[b.bloco.tipo](b.bloco, c)}</div></div>`,
+  // "Look and talk": fotos com pergunta e linhas (ou frases prontas) embaixo: itens {f, q, linhas, frases, pos}.
+  olhe: (b, c) => `${h3(b.titulo)}${sub(b.sub)}<div style="display:grid;grid-template-columns:repeat(${b.colunas || 3},1fr);gap:12px">${lista(b.itens).map((f, i) => `<div style="background:#fff;border:1.5px solid ${COR.linha};border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="position:relative">${img(f.f, `height:${b.alt || 120}px`, f.pos)}<div style="position:absolute;left:9px;top:9px;width:24px;height:24px;border-radius:50%;background:${c};color:#fff;${T};font-weight:800;font-size:12px;display:grid;place-items:center">${i + 1}</div></div>
+      <div style="padding:9px 12px 11px">${f.q ? `<div style="${T};font-weight:700;font-size:12.5px;line-height:1.25;color:${COR.tinta}">${rico(f.q)}</div>` : ''}${lista(f.frases).map(t => `<div style="${X};font-size:11.5px;line-height:1.4;color:${COR.tinta};margin-top:4px">${rico(t)}</div>`).join('')}${Array.from({ length: f.linhas ?? (f.frases ? 0 : 2) }, () => linhaEscrita(22)).join('')}</div></div>`).join('')}</div>`,
+  // Créditos das fotos usadas no material (exigidos pelas licenças CC BY / CC BY-SA).
+  creditos: b => { const cr = JSON.parse(fs.readFileSync(path.join(PASTA_FOTOS, 'creditos.json'), 'utf8'));
+    return `${h3(b.titulo || 'Photo credits', COR.tinta, 13)}<div style="columns:2;column-gap:22px;${X};font-size:8.5px;line-height:1.45;color:${COR.cinza}">${[...usadas].sort().filter(n => cr[n]).map(n => `<div style="break-inside:avoid;margin-bottom:3px"><b style="color:${COR.tinta}">${esc(cr[n].rotulo || n)}</b> · ${esc(cr[n].autor)} · ${esc(cr[n].licenca)} · ${esc({ flickr: 'Flickr', rawpixel: 'rawpixel', stocksnap: 'StockSnap' }[cr[n].fonte] || cr[n].fonte)}</div>`).join('')}</div>`; },
+  // Vocabulário com figura: {e (emoji), en, pt}; com foto: {f (arquivo de fotos/), en, pt}.
+  figuras: (b, c) => lista(b.itens).some(f => f.f) ? `${h3(b.titulo)}${sub(b.sub)}<div style="display:grid;grid-template-columns:repeat(${b.colunas || 3},1fr);gap:11px">${lista(b.itens).map((f, i) => `<div style="background:#fff;border:1.5px solid ${COR.linha};border-radius:18px;overflow:hidden">
+      <div style="position:relative">${img(f.f, `height:${b.alt || 118}px`, f.pos)}<div style="position:absolute;left:9px;top:9px;min-width:24px;height:24px;border-radius:99px;background:#fff;color:${c};${T};font-weight:800;font-size:12px;display:grid;place-items:center">${i + 1}</div></div>
+      <div style="padding:8px 12px 10px;display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div style="${T};font-weight:800;font-size:${b.px || 16}px;line-height:1.1;color:${COR.tinta}">${esc(f.en)}</div><div style="${X};font-size:10.5px;font-weight:500;color:${COR.cinza};margin-top:2px">${esc(f.pt || '')}</div></div><span style="width:16px;height:16px;border-radius:5px;border:1.5px solid ${COR.lavanda};flex:none"></span></div></div>`).join('')}</div>`
+    : `${h3(b.titulo)}${sub(b.sub)}<div style="display:grid;grid-template-columns:repeat(${b.colunas || 3},1fr);gap:9px">${lista(b.itens).map((f, i) => `<div style="display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid ${COR.linha};border-radius:16px;padding:8px 11px">
       ${tile(f.e, b.s || 50, [COR.lilas, COR.coralClaro, COR.mentaClara, COR.solClaro][i % 4])}
       <div><div style="${T};font-weight:800;font-size:${b.px || 16}px;line-height:1.05;color:${COR.tinta}">${esc(f.en)}</div>${f.pt ? `<div style="${X};font-size:11px;font-weight:500;color:${COR.cinza};margin-top:3px">${esc(f.pt)}</div>` : ''}</div></div>`).join('')}</div>`,
   // Glossário em colunas: {en, pt}.
@@ -202,6 +226,14 @@ const fig = p => lista(p.figuras);
 const assinatura = (escuro, txt = `Teacher ${AUTOR}`) => `<div style="${X};font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${escuro ? 'rgba(255,255,255,.7)' : COR.cinza}">${esc(txt)}</div>`;
 const topicos = (p, c, txt) => lista(p.topicos).map(t => `<div style="display:flex;gap:9px;align-items:center;${X};font-size:13px;font-weight:600;color:${txt}"><span style="width:7px;height:7px;border-radius:50%;background:${c};flex:none"></span>${rico(t)}</div>`).join('');
 const CAPAS = {
+  // Foto em tela cheia na parte de cima, título grande na tinta embaixo.
+  foto: p => `<div style="position:absolute;inset:0;background:${COR.tinta}"></div>
+    ${img(p.foto, `position:absolute;left:0;right:0;top:0;height:${p.fotoAlt || 650}px;border-radius:0 0 0 120px`, p.pos)}
+    <div style="position:absolute;left:${M}px;top:44px;background:#fff;border-radius:18px;padding:12px 18px">${logo(34, {})}</div>
+    <div style="position:absolute;right:${M}px;top:${(p.fotoAlt || 650) - 92}px;width:184px;height:184px;border-radius:50%;background:${COR.sol};display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid ${COR.tinta}"><div style="${X};font-weight:800;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:${COR.tinta}">${esc(p.rotulo || 'Lesson')}</div><div style="${T};font-weight:900;font-size:96px;line-height:.9;letter-spacing:-.04em;color:${COR.tinta}">${esc(p.numero)}</div></div>
+    <div style="position:absolute;left:${M + 6}px;right:${M}px;top:${(p.fotoAlt || 650) + 54}px">${kick(p.livro || '', COR.sol, 11)}<div style="${T};font-weight:900;font-size:${p.ts || 108}px;line-height:.9;letter-spacing:-.035em;color:#fff;margin-top:10px">${rico(p.titulo)}</div>
+      <div style="${X};font-size:15px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.82);margin-top:16px;max-width:520px">${rico(p.sub || '')}</div></div>
+    <div style="position:absolute;left:${M + 6}px;right:${M}px;bottom:44px;display:flex;align-items:center;justify-content:space-between;${X};font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)"><span>Teacher ${esc(AUTOR)}</span><span style="display:flex;gap:6px">${[COR.indigo, COR.coral, COR.sol, COR.menta].map(k => `<span style="width:26px;height:6px;border-radius:9px;background:${k}"></span>`).join('')}</span></div>`,
   // Tinta com o número gigante, círculo coral e as figuras da lição.
   bolha: p => `<div style="position:absolute;inset:0;background:${COR.tinta}"></div>${pontos('rgba(255,255,255,.08)', 24)}
     <div style="position:absolute;right:-200px;bottom:-190px;width:560px;height:560px;border-radius:50%;background:${COR.coral}"></div>
@@ -410,6 +442,7 @@ function manual(p, doc, i, total) {
 
 const TIPOS = { propostas, proposta, refino, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
 export function renderDoc(doc, todos = []) {
+  usadas.clear();
   // { copia: [idDoMaterial, nº da página], ...campos trocados }: reaproveita uma página de outro material.
   let ps = lista(doc.paginas).map(p => { if (!p.copia) return p; const o = todos.find(d => d.id === p.copia[0]); return { ...o.paginas[p.copia[1] - 1], ...p }; });
   const base = ps.find(p => p.copia) && todos.find(d => d.id === ps.find(p => p.copia).copia[0]);

@@ -32,3 +32,13 @@ Sombras: nada de `box-shadow` com desfoque (em peça girada vira um retângulo n
 
 ## Estilos de página da lição (`tema`)
 A página `licao` aceita `"tema"` (na página ou no material inteiro): `clean` (padrão), `faixa` (cabeçalho colorido), `lateral` (barra lateral com a etapa), `caderno` (papel quadriculado, título à mão), `game` (HUD escuro com level, barra e vidas) e `revista` (número vazado gigante). Para reaproveitar uma página de outro material: `{ "copia": ["<id do material>", <nº da página>], "tema": "game" }`. O material `variacoes-de-pagina` mostra as mesmas duas páginas nos 6 estilos.
+
+## Versão com fotos
+Fotos ficam em `fotos/<nome>.jpg` (só fotos de licença livre, nunca fotos pessoais; crédito em `fotos/creditos.json` e `fotos/CREDITOS.md`). Onde usar:
+- capa `"estilo": "foto"` com `"foto": "<nome>"` (e `pos`, posição do recorte);
+- bloco `figuras` com `"f": "<nome>"` no item, em vez do emoji `e` (cartões de foto);
+- bloco `foto` (faixa: `arquivo`, `alt`, `legenda`, `selo`, `pos`);
+- bloco `lado` (foto ao lado de outro bloco: `foto`, `largura`, `legenda`, `inverte`, `bloco`);
+- bloco `olhe` (fotos com pergunta e linhas, ou com `frases` prontas: `itens: [{f, q, linhas, frases}]`, `colunas`, `alt`);
+- bloco `creditos` na última página (lista sozinho as fotos usadas no material; obrigatório nas CC BY).
+O material `licao-17-com-fotos` é o exemplo. Foto nova: baixe de fonte livre (Openverse/Flickr CC BY, CC0), salve com até 1400 px e anote autor, licença e página no `creditos.json`.
