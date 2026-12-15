@@ -104,6 +104,15 @@ h3{font-family:var(--f-texto);font-weight:800;font-size:18.5px;line-height:1.3;m
 .capa.c1{right:0;top:2%;transform:rotate(7deg);background:var(--capa1)}
 .capa.c2{left:19%;top:20%;transform:rotate(-1deg);background:var(--capa2);z-index:2}
 .pilha:hover .c0{transform:rotate(-13deg) translateX(-14px)} .pilha:hover .c1{transform:rotate(11deg) translateX(14px)} .pilha:hover .c2{transform:translateY(-12px) rotate(-1deg)}
+/* pilha com o material de verdade (hero.imagens): folhas A4 deitadas */
+.pilha.fotos{aspect-ratio:1.16/1;max-width:640px;width:112%;justify-self:start}
+.pilha.fotos .capa{width:80%;height:auto;aspect-ratio:1.414/1;padding:0;border-radius:8px;background:#fff;object-fit:cover;box-shadow:0 34px 70px rgba(0,0,0,.42),0 0 0 1px rgba(0,0,0,.06)}
+.pilha.fotos .c0{left:0;top:2%;transform:rotate(-6deg)} .pilha.fotos .c1{right:0;left:auto;top:16%;transform:rotate(5deg)} .pilha.fotos .c2{left:3%;top:30%;width:90%;transform:rotate(-1.5deg)}
+.pilha.fotos:hover .c0{transform:rotate(-9deg) translate(-12px,-8px)} .pilha.fotos:hover .c1{transform:rotate(8deg) translateX(14px)} .pilha.fotos:hover .c2{transform:translateY(-10px) rotate(-1deg) scale(1.02)}
+.pilha.fotos .etiqueta{right:-2%;bottom:auto;top:-2%}
+.h-centro .pilha.fotos{aspect-ratio:2.05/1;max-width:980px;width:100%;justify-self:center}
+.h-centro .pilha.fotos .capa{width:47%} .h-centro .pilha.fotos .c0{left:0;top:16%} .h-centro .pilha.fotos .c1{right:0;top:16%} .h-centro .pilha.fotos .c2{left:26.5%;top:0;width:47%;z-index:2}
+.h-centro .pilha.fotos .etiqueta{top:auto;bottom:-6%}
 .etiqueta{position:absolute;z-index:3;right:-2%;bottom:6%;background:#fff;color:var(--tinta);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.25;max-width:200px}
 .etiqueta b{display:block;font:var(--peso-titulo) 34px var(--f-titulo);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
@@ -217,7 +226,9 @@ details p{margin:12px 0 0;color:var(--corpo);max-width:72ch}
   @keyframes pulso{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
   .capa.c0{animation:flutua0 7s ease-in-out infinite} .capa.c1{animation:flutua1 8s ease-in-out infinite} .capa.c2{animation:flutua2 6s ease-in-out infinite}
   .pilha:hover .capa{animation-play-state:paused}
-  @keyframes flutua0{50%{transform:rotate(-8deg) translateY(-10px)}} @keyframes flutua1{50%{transform:rotate(8deg) translateY(-14px)}} @keyframes flutua2{50%{transform:rotate(-2deg) translateY(-8px)}}
+  @keyframes flutua0{50%{transform:rotate(-8deg) translateY(-10px)}}
+  .pilha.fotos .capa.c0{animation-name:fol0} .pilha.fotos .capa.c1{animation-name:fol1} .pilha.fotos .capa.c2{animation-name:fol2} .h-centro .pilha.fotos .capa.c2{animation-name:fol2c}
+  @keyframes fol0{50%{transform:rotate(-5deg) translateY(-8px)}} @keyframes fol1{50%{transform:rotate(6deg) translateY(-12px)}} @keyframes fol2{50%{transform:rotate(-1deg) translateY(-7px)}} @keyframes fol2c{50%{transform:translateY(-8px)}} @keyframes flutua1{50%{transform:rotate(8deg) translateY(-14px)}} @keyframes flutua2{50%{transform:rotate(-2deg) translateY(-8px)}}
   .etiqueta{animation:entra 1s .6s cubic-bezier(.2,.8,.2,1) both}
   @keyframes entra{from{opacity:0;transform:translateY(20px) scale(.9)}}
   .faixa .trilho{animation:corre var(--dur,40s) linear infinite}
@@ -236,6 +247,7 @@ details p{margin:12px 0 0;color:var(--corpo);max-width:72ch}
   .quem{grid-template-columns:minmax(0,1fr)}
   .ofertas{grid-template-columns:minmax(0,520px)}
   .folha{transform:none}
+  .pilha.fotos,.h-centro .pilha.fotos{width:100%;max-width:560px;justify-self:center}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -245,6 +257,8 @@ details p{margin:12px 0 0;color:var(--corpo);max-width:72ch}
   .oferta{padding:26px 22px} .valor{font-size:60px}
   .etiqueta{right:0;bottom:0;padding:10px 12px} .etiqueta b{font-size:28px}
   .fixa span .x{display:none}
+  .pilha.fotos .etiqueta{top:-6%;right:-1%}
+  .h-centro .pilha.fotos{aspect-ratio:1.4/1} .h-centro .pilha.fotos .capa{width:62%} .h-centro .pilha.fotos .c0{top:26%} .h-centro .pilha.fotos .c1{top:26%} .h-centro .pilha.fotos .c2{width:72%;left:14%} .h-centro .pilha.fotos .etiqueta{top:auto;bottom:-12%}
 }
 </style>
 </head>

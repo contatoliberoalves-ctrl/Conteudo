@@ -36,7 +36,10 @@ m = P['marca']
 S.append(f'<header class="topo"><div class="in"><a class="marca" href="#inicio"><i>{q(m["letra"])}</i><span><small>{t(m["sub"])}</small>{t(m["nome"])}</span></a>{btn(P["hero"].get("cta_topo", "Garantir acesso"))}</div></header>')
 
 h = P['hero']
-capas = ''.join(f'<div class="capa c{i}"><small>{t(c["rot"])}</small><strong>{t(c["titulo"])}</strong><span><em style="font-style:normal">{t(c.get("rodape", ""))}</em><em style="font-style:normal">{t(c.get("num", ""))}</em></span></div>' for i, c in enumerate(h['capas'][:3]))
+if h.get('imagens'):  # material de verdade: capa do pack na frente, páginas reais atrás (a última da lista fica na frente)
+    capas = ''.join(f'<img class="capa pag c{i}" src="assets/{q(Path(x).stem)}.webp" alt="" width="1400" height="990"{" fetchpriority=\"high\"" if i == 2 else ""}>' for i, x in enumerate(h['imagens'][:3]))
+else:
+    capas = ''.join(f'<div class="capa c{i}"><small>{t(c["rot"])}</small><strong>{t(c["titulo"])}</strong><span><em style="font-style:normal">{t(c.get("rodape", ""))}</em><em style="font-style:normal">{t(c.get("num", ""))}</em></span></div>' for i, c in enumerate(h['capas'][:3]))
 etq = f'<div class="etiqueta"><b data-n="{h["etiqueta"]["n"]}">{h["etiqueta"]["n"]}</b>{t(h["etiqueta"]["texto"])}</div>' if h.get('etiqueta') else ''
 preco_mini = f'<p class="preco-mini">' + (f'de <s>R$ {t(of0["de"])}</s> por' if of0.get('de') else t(h.get('preco_rot', 'pagamento único'))) + f'<b>R$ {t(of0["preco"])}</b></p>'
 S.append(f'''<section class="hero banda" id="inicio"><div class="in">
@@ -44,7 +47,7 @@ S.append(f'''<section class="hero banda" id="inicio"><div class="in">
 <div class="acoes"{rv(3)}>{btn(h["cta"])}{preco_mini}</div>
 <ul class="confia"{rv(4)}>{"".join(f"<li>{CHECK}{t(x)}</li>" for x in h.get("confia", []))}</ul>
 {'<p class="conta" id="conta" hidden><b>–</b><span></span></p>' if P.get('prova') else ''}</div>
-<div class="pilha" aria-hidden="true">{capas}{etq}</div>
+<div class="pilha{" fotos" if h.get("imagens") else ""}" aria-hidden="true">{capas}{etq}</div>
 </div></section>''')
 
 if P.get('faixa'):
@@ -131,7 +134,7 @@ dest.mkdir(parents=True)
 (dest / 'index.html').write_text(out, 'utf8')
 (dest / 'assets').mkdir()
 if P.get('autor', {}).get('foto') and FOTO.exists(): shutil.copy(FOTO, dest / 'assets' / 'autor.webp')
-for x in P.get('dentro', {}).get('imagens', [])[:3]:  # páginas reais do material (caminho a partir da raiz do repositório)
+for x in P.get('hero', {}).get('imagens', [])[:3] + P.get('dentro', {}).get('imagens', [])[:3]:  # páginas reais do material (caminho a partir da raiz do repositório)
     from PIL import Image
     im = Image.open(AQUI.parent.parent / x).convert('RGB'); im.thumbnail((1600, 1600)); im.save(dest / 'assets' / (Path(x).stem + '.webp'), quality=80)
 if not any((dest / 'assets').iterdir()): (dest / 'assets').rmdir()
