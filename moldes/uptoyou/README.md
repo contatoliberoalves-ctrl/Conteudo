@@ -1,4 +1,4 @@
-# Up to You English · Materiais (PDF A4)
+# It's Up to You · Materiais (PDF A4)
 
 Escola de inglês do teacher Anderson Menezes. Identidade em `identidade.mjs`: tinta `#17133A`, índigo `#4F3FF0`, coral `#FF5C4D`, sol `#FFC531` (só XP, estrelas e marca-texto), menta `#12B48B`, papel `#FBF9F4`; Outfit (títulos), DM Sans (texto), Caveat (anotações à mão); logo = balão de fala com "up" e a seta subindo + "to you".
 
@@ -29,3 +29,6 @@ Marcação nos textos: `**negrito**`, `[[marca-texto]]`, `{{coral}}`, `____` (la
 Qualquer bloco aceita `cor` para sair da cor da página.
 
 Sombras: nada de `box-shadow` com desfoque (em peça girada vira um retângulo no PDF aberto na Pré-Visualização do Mac); use sombra sólida, sem desfoque.
+
+## Estilos de página da lição (`tema`)
+A página `licao` aceita `"tema"` (na página ou no material inteiro): `clean` (padrão), `faixa` (cabeçalho colorido), `lateral` (barra lateral com a etapa), `caderno` (papel quadriculado, título à mão), `game` (HUD escuro com level, barra e vidas) e `revista` (número vazado gigante). Para reaproveitar uma página de outro material: `{ "copia": ["<id do material>", <nº da página>], "tema": "game" }`. O material `variacoes-de-pagina` mostra as mesmas duas páginas nos 6 estilos.

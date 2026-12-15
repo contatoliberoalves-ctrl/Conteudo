@@ -102,3 +102,52 @@ export function proposta(pg) {
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px"><div>${rot('Por que funciona', '#12B48B')}${p.pontos.map(t => `<div style="${X};font-size:11.6px;line-height:1.4;color:${COR.tinta};margin-top:4px">• ${esc(t)}</div>`).join('')}</div>
           <div>${rot('Ponto de atenção', COR.coral)}<div style="${X};font-size:11.6px;line-height:1.4;color:${COR.tinta};margin-top:4px">${esc(p.cuidado)}</div></div></div></div></div></div>`;
 }
+
+// ---------- Refino do logo escolhido (1 · Balão): variações do símbolo, da assinatura e das cores ----------
+const OUT = "font-family:'Outfit',sans-serif;font-weight:800;letter-spacing:-.02em";
+const up = (f, x = 13, y = 63, s = 56) => `<text x="${x}" y="${y}" font-family="Outfit" font-weight="900" font-size="${s}" letter-spacing="-2" fill="${f}">up</text>`;
+const seta = (c, d = 'M86 42 104 24M91 24h13v13', w = 7.5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BALAO = 'M24 0h72a24 24 0 0 1 24 24v40a24 24 0 0 1-24 24H54L26 110V88h-2A24 24 0 0 1 0 64V24A24 24 0 0 1 24 0z';
+export const SIMBOLOS = [
+  { nome: 'A · Original', nota: 'O que ele escolheu: balão arredondado, seta no canto.', d: (h, b, f, a) => simbolo(h, b, f, a) },
+  { nome: 'B · Seta que escapa', nota: 'A seta fura o balão e sai para fora: mais movimento.', d: (h, b, f, a) => `<svg viewBox="0 -14 134 124" height="${h * 1.13}" style="display:block;flex:none;overflow:visible"><path d="${BALAO}" fill="${b}"/>${up(f)}${seta(a, 'M88 40 122 6M104 4h20v20', 9)}</svg>` },
+  { nome: 'C · Redondo', nota: 'Balão em círculo: mais amigável, perfeito para avatar.', d: (h, b, f, a) => svg(h, 112, `<circle cx="56" cy="50" r="50" fill="${b}"/><path d="M24 86 16 110 50 96z" fill="${b}"/>${up(f, 17, 66, 52)}${seta(a, 'M80 40 94 26M83 26h11v11', 7)}`) },
+  { nome: 'D · Contorno', nota: 'Só a linha: leve, bom para carimbo e marca d\'água.', d: (h, b, f, a) => svg(h, 120, `<path d="M24 5h72a19 19 0 0 1 19 19v40a19 19 0 0 1-19 19H52L31 100V83h-7A19 19 0 0 1 5 64V24A19 19 0 0 1 24 5z" fill="none" stroke="${b}" stroke-width="8" stroke-linejoin="round"/>${up(b, 17, 62, 50)}${seta(a, 'M84 42 100 26M88 26h12v12', 7)}`) },
+  { nome: 'E · Seta reta', nota: 'Seta para cima, direta: reforça o "up" e a ideia de nível.', d: (h, b, f, a) => svg(h, 120, `<path d="${BALAO}" fill="${b}"/>${up(f, 11, 63, 54)}${seta(a, 'M96 60V24M84 35 96 23 108 35', 8)}`) },
+  { nome: 'F · Diálogo', nota: 'Dois balões: conversa de verdade, professor e aluno.', d: (h, b, f, a) => `<svg viewBox="0 0 140 116" height="${h * 1.05}" style="display:block;flex:none"><path d="M60 18h58a22 22 0 0 1 22 22v36a22 22 0 0 1-22 22h-2v18L92 98H60z" fill="${a}"/><path d="${BALAO}" fill="${b}"/>${up(f)}${seta(f === '#fff' ? '#fff' : a, 'M86 42 104 24M91 24h13v13')}</svg>` },
+];
+const PALETAS = [
+  { nome: 'Índigo + sol', nota: 'A atual: jovem, gamificada.', esc: '#17133A', pri: '#4F3FF0', ac: '#FFC531', ex: '#FF5C4D', claro: '#EEEBFF' },
+  { nome: 'Azul + lima', nota: 'Mais tecnológica e fresca.', esc: '#0E1330', pri: '#1F4BFF', ac: '#C8F031', ex: '#FF7A59', claro: '#EAF0FF' },
+  { nome: 'Coral + tinta', nota: 'Quente, chama atenção no feed.', esc: '#231815', pri: '#F2452E', ac: '#FFD23F', ex: '#2B59C3', claro: '#FFF3DC' },
+  { nome: 'Verde + lima', nota: 'Foge do azul dos concorrentes.', esc: '#0C2A20', pri: '#0B7A53', ac: '#B7F34D', ex: '#FF8A3D', claro: '#EEF6E6' },
+  { nome: 'Roxo + rosa', nota: 'Ousada, cara de Instagram.', esc: '#2B1A4F', pri: '#7A3CF0', ac: '#FF4D8D', ex: '#23C9D6', claro: '#F4ECFF' },
+  { nome: 'Petróleo + laranja', nota: 'Madura, boa para adultos.', esc: '#0F2A33', pri: '#12687A', ac: '#FF8A3D', ex: '#F4D35E', claro: '#E8F3F4' },
+];
+const assin = (h, c, txt = ASSIN) => subl(h, c, txt);
+// Assinaturas (jeitos de montar símbolo + nome). s = desenho do símbolo, b/a = cores, c = cor do texto.
+const ASSINATURAS = [
+  { nome: '1 · Em linha', nota: 'Principal: capas, cabeçalhos, site.', d: (h, s, b, a, c) => `<div style="display:inline-block;line-height:1"><div style="display:flex;align-items:center;gap:${h * .16}px"><span style="${OUT};font-size:${h * .62}px;color:${c}">it's</span>${s(h, b, '#fff', a)}<span style="${OUT};font-size:${h * .62}px;color:${c};white-space:nowrap">to you</span></div><div style="text-align:center">${assin(h, c)}</div></div>` },
+  { nome: '2 · Empilhada', nota: 'Quadrada: post, camiseta, capa de caderno.', d: (h, s, b, a, c) => `<div style="display:inline-flex;flex-direction:column;align-items:center;line-height:1"><span style="${OUT};font-size:${h * .5}px;color:${c}">it's</span><div style="margin:${h * .1}px 0 ${h * .02}px">${s(h * 1.25, b, '#fff', a)}</div><span style="${OUT};font-size:${h * .66}px;color:${c};white-space:nowrap">to you</span>${assin(h * .85, c)}</div>` },
+  { nome: '3 · Compacta', nota: 'Símbolo à esquerda, nome em duas linhas.', d: (h, s, b, a, c) => `<div style="display:inline-flex;align-items:center;gap:${h * .2}px;line-height:.95">${s(h * 1.15, b, '#fff', a)}<div><div style="${OUT};font-size:${h * .36}px;color:${c};opacity:.75">it's up</div><div style="${OUT};font-size:${h * .66}px;color:${c};white-space:nowrap">to you</div>${assin(h * .8, c)}</div></div>` },
+  { nome: '4 · Só o símbolo', nota: 'Avatar, favicon, carimbo, rodapé.', d: (h, s, b, a, c) => s(h * 1.3, b, '#fff', a) },
+];
+const cartao = (bg, alt, conteudo, rotulo, nota, cr = COR.tinta) => `<div style="background:${bg};border-radius:22px;height:${alt}px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0"><div style="${X};font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${cr}">${rotulo}</div><div style="display:grid;place-items:center">${conteudo}</div><div style="${X};font-size:10.8px;line-height:1.35;color:${cr};opacity:.75">${nota}</div></div>`;
+const topoRef = (n, titulo, texto) => `<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:14px;border-bottom:2px solid ${COR.tinta}"><div>${rot(`It's Up to You · refino do logo · ${n}`, COR.coral)}<div style="${T};font-weight:900;font-size:42px;line-height:.98;letter-spacing:-.025em;color:${COR.tinta};margin-top:4px">${titulo}</div></div><div style="${X};font-size:12px;line-height:1.5;color:${COR.cinza};max-width:300px">${texto}</div></div>`;
+const P0 = PALETAS[0];
+const REFINO = {
+  simbolos: () => `${topoRef('01', 'O balão, 6 jeitos', 'Mesma ideia (balão de fala + "up" + seta), seis desenhos. Cada um aparece no claro e no escuro.')}
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">${SIMBOLOS.map((s, i) => `<div style="display:flex;flex-direction:column;gap:8px">${cartao(P0.claro, 205, s.d(92, P0.pri, '#fff', P0.ac), s.nome, s.nota)}
+      <div style="background:${P0.esc};border-radius:18px;height:92px;display:grid;place-items:center">${s.d(48, P0.ex, '#fff', '#fff')}</div></div>`).join('')}</div>
+    <div style="border:1.5px solid ${COR.linha};border-radius:22px;padding:14px 18px">${rot('Teste de tamanho · tem de ler bem pequeno')}<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px">${SIMBOLOS.map(s => `<div style="display:flex;align-items:flex-end;gap:7px">${[40, 24, 14].map(h => s.d(h, P0.pri, '#fff', P0.ac)).join('')}</div>`).join('')}</div></div>`,
+  assinaturas: () => `${topoRef('02', 'Como o nome entra', 'Quatro montagens do mesmo logo, para caber em qualquer espaço. Aqui com o símbolo A; vale para qualquer um dos seis.')}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${ASSINATURAS.map((a, i) => cartao(i % 3 ? P0.claro : P0.claro, 250, a.d(i === 1 ? 62 : 70, SIMBOLOS[0].d, P0.pri, P0.ac, P0.esc), a.nome, a.nota)).join('')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">${[[P0.esc, P0.ex, '#fff', 1], [P0.pri, '#fff', P0.ex, 0], [P0.ex, P0.esc, '#fff', 2]].map(([bg, b, a, k]) => `<div style="background:${bg};border-radius:22px;height:200px;display:grid;place-items:center">${ASSINATURAS[k].d(k === 1 ? 38 : 42, (h, _b, _f, _a) => SIMBOLOS[0].d(h, b, b === '#fff' ? P0.pri : '#fff', a), b, a, '#fff')}</div>`).join('')}</div>
+    <div style="border:1.5px solid ${COR.linha};border-radius:22px;padding:14px 18px">${rot('Linha de apoio · o que vai embaixo do nome')}<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px">${['English · Anderson Menezes', 'English School', 'Teacher Anderson Menezes'].map(x => `<div style="${X};font-weight:700;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:${COR.tinta}">${x}</div>`).join('')}</div></div>`,
+  cores: () => `${topoRef('03', 'O mesmo logo, 6 cores', 'O desenho não muda; muda o clima. Cada cartão mostra o logo no claro, no escuro e as cinco cores da paleta.')}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${PALETAS.map(q => `<div style="border:1.5px solid ${COR.linha};border-radius:22px;overflow:hidden"><div style="display:grid;grid-template-columns:1.25fr 1fr"><div style="background:${q.claro};height:150px;display:grid;place-items:center">${ASSINATURAS[0].d(40, SIMBOLOS[0].d, q.pri, q.ac, q.esc)}</div><div style="background:${q.esc};height:150px;display:grid;place-items:center">${ASSINATURAS[1].d(26, SIMBOLOS[0].d, q.ac, q.esc === q.ac ? '#fff' : q.pri, '#fff')}</div></div>
+      <div style="padding:11px 16px 13px;display:flex;justify-content:space-between;align-items:center"><div><div style="${T};font-weight:800;font-size:15px;color:${COR.tinta}">${q.nome}</div><div style="${X};font-size:11px;color:${COR.cinza}">${q.nota}</div></div><div style="display:flex;gap:5px">${[q.esc, q.pri, q.ac, q.ex, q.claro].map(c => `<span style="width:22px;height:22px;border-radius:50%;background:${c};border:1.5px solid ${COR.linha}"></span>`).join('')}</div></div></div>`).join('')}</div>`,
+};
+export function refino(pg) {
+  return `<div style="position:absolute;inset:0;background:#fff"></div><div class="corpo" style="position:absolute;left:48px;right:48px;top:44px;height:${1122 - 44 - 54}px;display:flex;flex-direction:column;justify-content:space-between">${REFINO[pg.pagina]()}</div>`;
+}

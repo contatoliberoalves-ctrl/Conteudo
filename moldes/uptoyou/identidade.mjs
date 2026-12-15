@@ -1,4 +1,4 @@
-// Identidade "Up to You English · Anderson Menezes": tinta (índigo quase preto), índigo, coral, sol (só XP e
+// Identidade "It's Up to You · Anderson Menezes": tinta (índigo quase preto), índigo, coral, sol (só XP e
 // marca-texto), menta e papel. Outfit (títulos) + DM Sans (texto) + Caveat (anotações à mão).
 export const COR = {
   tinta: '#17133A', indigo: '#4F3FF0', indigoEsc: '#3626C9', lilas: '#EEEBFF', lavanda: '#D5CFFF',
@@ -9,7 +9,7 @@ export const FONTES = 'https://fonts.googleapis.com/css2?family=Outfit:wght@500;
 export const T = "font-family:'Outfit',sans-serif";
 export const X = "font-family:'DM Sans',sans-serif";
 export const MAO = "font-family:'Caveat',cursive";
-export const ESCOLA = 'Up to You English';
+export const ESCOLA = "It's Up to You";
 export const AUTOR = 'Anderson Menezes';
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const lista = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -24,10 +24,9 @@ export const simbolo = (h = 44, fundo = COR.indigo, letra = '#fff', seta = COR.s
   <path d="M86 42 104 24M91 24h13v13" fill="none" stroke="${seta}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // Logo horizontal: símbolo + "to you" + assinatura. escuro = sobre fundo escuro.
 export const logo = (h = 44, { escuro = false, sub = true, fundo, letra, seta } = {}) => {
-  const c = escuro ? '#fff' : COR.tinta;
-  return `<div style="display:inline-flex;align-items:center;gap:${h * .2}px">${simbolo(h, fundo || (escuro ? COR.coral : COR.indigo), letra || '#fff', seta || (escuro ? '#fff' : COR.sol))}
-    <div style="line-height:1"><div style="${T};font-weight:800;font-size:${h * .62}px;letter-spacing:-.02em;color:${c}">to you</div>
-    ${sub ? `<div style="${X};font-weight:700;font-size:${Math.max(6.5, h * .17)}px;letter-spacing:.2em;text-transform:uppercase;color:${escuro ? 'rgba(255,255,255,.75)' : COR.cinza};margin-top:${h * .08}px;white-space:nowrap">English · ${AUTOR}</div>` : ''}</div></div>`;
+  const c = escuro ? '#fff' : COR.tinta, f = `${T};font-weight:800;font-size:${h * .62}px;letter-spacing:-.02em;color:${c};white-space:nowrap`;
+  return `<div style="display:inline-block;line-height:1"><div style="display:flex;align-items:center;gap:${h * .16}px"><span style="${f}">it's</span>${simbolo(h, fundo || (escuro ? COR.coral : COR.indigo), letra || '#fff', seta || (escuro ? '#fff' : COR.sol))}<span style="${f}">to you</span></div>
+    ${sub ? `<div style="${X};font-weight:700;font-size:${Math.max(6.5, h * .17)}px;letter-spacing:.2em;text-transform:uppercase;color:${escuro ? 'rgba(255,255,255,.75)' : COR.cinza};margin-top:${h * .12}px;white-space:nowrap;text-align:center">English · ${AUTOR}</div>` : ''}</div>`;
 };
 // Malha de pontos para fundos.
 export const pontos = (c = 'rgba(79,63,240,.10)', passo = 22) => `<div style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(${c} 1.6px,transparent 2px);background-size:${passo}px ${passo}px"></div>`;

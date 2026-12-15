@@ -9,7 +9,8 @@ import { renderDoc, W, H } from './template.mjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const { chromium } = createRequire(path.join(root, '../treino-de-pecas/package.json'))('playwright');
 const filtro = process.argv.slice(2);
-const dados = JSON.parse(fs.readFileSync(path.join(root, 'dados.json'), 'utf8')).filter(c => !filtro.length || filtro.includes(c.id));
+const todos = JSON.parse(fs.readFileSync(path.join(root, 'dados.json'), 'utf8'));
+const dados = todos.filter(c => !filtro.length || filtro.includes(c.id));
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
@@ -17,7 +18,7 @@ const browser = await chromium.launch(launch);
 fs.mkdirSync(path.join(root, 'build'), { recursive: true });
 const escala = 1080 / W;
 for (const c of dados) {
-  const html = renderDoc(c);
+  const html = renderDoc(c, todos);
   const htmlPath = path.join(root, 'build', `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: escala });

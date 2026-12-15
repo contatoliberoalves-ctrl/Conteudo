@@ -1,8 +1,8 @@
-// Materiais em PDF A4 da Up to You English (Anderson Menezes). Cada item de "paginas" do material é uma página fixa
+// Materiais em PDF A4 da It's Up to You (Anderson Menezes). Cada item de "paginas" do material é uma página fixa
 // (794×1122). Tipos de página: capa (7 estilos), licao (cabeçalho da lição + seção + blocos), ficha (folha de apoio
 // com nome/data/nota + blocos), flashcards, cacapalavras, passaporte, certificado, plano, caderno e as do manual.
 // Marcação nos textos: **negrito**, [[marca-texto]], {{coral}}, ____ (lacuna para escrever).
-import { propostas, proposta, FONTES_PROPOSTAS } from './propostas.mjs';
+import { propostas, proposta, refino, FONTES_PROPOSTAS } from './propostas.mjs';
 import { COR, FONTES, T, X, MAO, ESCOLA, AUTOR, esc, lista, cor, claro, simbolo, logo, pontos } from './identidade.mjs';
 
 export const W = 794, H = 1122;
@@ -130,7 +130,7 @@ const blocos = (p, c) => lista(p.blocos).map(b => {
   if (!BLOCOS[b.tipo]) throw new Error(`bloco desconhecido: ${b.tipo}`);
   return `<div>${BLOCOS[b.tipo](b, cor(b.cor, c))}</div>`;
 }).join('');
-const rodape = (doc, i, c = COR.indigo, total = 1) => `<div style="position:absolute;left:${M}px;right:${M}px;bottom:22px;display:flex;align-items:center;gap:12px">
+const rodape = (doc, i, c = COR.indigo, total = 1, esq = M) => `<div style="position:absolute;left:${esq}px;right:${M}px;bottom:22px;display:flex;align-items:center;gap:12px">
   <div style="${X};font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${COR.cinza};white-space:nowrap">${ESCOLA} · ${AUTOR}</div>
   <div style="flex:1;height:4px;border-radius:9px;background:${COR.linha};overflow:hidden"><div style="width:${(i + 1) / total * 100}%;height:100%;background:${c};border-radius:9px"></div></div>
   <div style="${T};font-weight:800;font-size:11px;color:#fff;background:${c};border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;box-sizing:border-box">${i + 1}</div></div>`;
@@ -138,6 +138,8 @@ const rodape = (doc, i, c = COR.indigo, total = 1) => `<div style="position:abso
 // ---------- Página de lição ----------
 function licao(p, doc, i, total) {
   const c = cor(p.cor), et = lista(doc.etapas), at = p.etapa ?? 0;
+  const tema = p.tema || doc.tema;
+  if (tema && tema !== 'clean') return licaoTema(tema, p, doc, i, total);
   return `<div style="position:absolute;inset:0;background:${COR.papel}"></div>
   <div style="position:absolute;left:${M}px;right:${M}px;top:26px;display:flex;align-items:center;justify-content:space-between">${logo(26, { sub: false })}
     <div style="display:flex;align-items:center;gap:10px">${et.length ? `<div style="display:flex;gap:4px">${et.map((_, k) => `<span style="width:${k + 1 === at ? 22 : 8}px;height:8px;border-radius:9px;background:${k + 1 === at ? c : k + 1 < at ? COR.tinta : COR.lavanda}"></span>`).join('')}</div>` : ''}
@@ -147,6 +149,42 @@ function licao(p, doc, i, total) {
       <div style="width:62px;height:62px;border-radius:19px;background:${c};color:#fff;${T};font-weight:900;font-size:${String(p.selo ?? '').length > 2 ? 20 : 29}px;display:grid;place-items:center;flex:none">${esc(p.selo ?? String(at).padStart(2, '0'))}</div>
       <div style="flex:1">${kick(p.rotulo || '', c)}<div style="${T};font-weight:800;font-size:33px;line-height:1.02;letter-spacing:-.015em;color:${COR.tinta};margin-top:2px">${rico(p.titulo)}</div>${p.sub ? `<div style="${X};font-size:12px;font-weight:500;color:${COR.cinza};margin-top:3px">${rico(p.sub)}</div>` : ''}</div>${xp(p.xp, 13)}</div>
     ${blocos(p, c)}</div>${rodape(doc, i, c, total)}`;
+}
+// Estilos alternativos da página de lição (campo "tema" da página ou do material): faixa, lateral, caderno, game, revista.
+function licaoTema(tema, p, doc, i, total) {
+  const c = cor(p.cor), et = lista(doc.etapas), at = p.etapa ?? 0, selo = esc(p.selo ?? String(at).padStart(2, '0'));
+  const pts = (on, feito, off, vert) => et.length ? `<div style="display:flex;${vert ? 'flex-direction:column;' : ''}gap:4px">${et.map((_, k) => `<span style="${vert ? `height:${k + 1 === at ? 22 : 8}px;width:8px` : `width:${k + 1 === at ? 22 : 8}px;height:8px`};border-radius:9px;background:${k + 1 === at ? on : k + 1 < at ? feito : off}"></span>`).join('')}</div>` : '';
+  const rotDoc = cc => `<div style="${X};font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${cc}">${esc(doc.rotulo || '')}</div>`;
+  const corpo = (top, esq, dir, dentro) => `<div class="corpo" style="position:absolute;left:${esq}px;right:${dir}px;top:${top}px;display:flex;flex-direction:column;gap:${p.gap ?? 14}px">${dentro}${blocos(p, c)}</div>`;
+  const subt = (cc, px = 12) => p.sub ? `<div style="${X};font-size:${px}px;font-weight:500;color:${cc};margin-top:3px">${rico(p.sub)}</div>` : '';
+  if (tema === 'faixa') return `<div style="position:absolute;inset:0;background:#fff"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:166px;background:${c};border-radius:0 0 36px 36px;overflow:hidden">${pontos('rgba(255,255,255,.12)', 20)}<div style="position:absolute;right:-50px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.12)"></div>
+      <div style="position:absolute;left:${M}px;right:${M}px;top:24px;display:flex;align-items:center;justify-content:space-between">${logo(24, { escuro: true, sub: false, fundo: '#fff', letra: c, seta: COR.tinta })}<div style="display:flex;align-items:center;gap:10px">${pts('#fff', 'rgba(255,255,255,.75)', 'rgba(255,255,255,.3)')}${rotDoc('#fff')}</div></div>
+      <div style="position:absolute;left:${M}px;right:${M}px;top:68px;display:flex;align-items:center;gap:16px"><div style="${T};font-weight:900;font-size:74px;line-height:.8;letter-spacing:-.04em;color:#fff;flex:none">${selo}</div>
+        <div style="flex:1">${kick(p.rotulo || '', 'rgba(255,255,255,.85)')}<div style="${T};font-weight:800;font-size:35px;line-height:1.02;letter-spacing:-.015em;color:#fff;margin-top:2px">${rico(p.titulo)}</div>${subt('rgba(255,255,255,.9)', 11.5)}</div>${xp(p.xp, 13)}</div></div>
+    ${corpo(184, M, M, '')}${rodape(doc, i, c, total)}`;
+  if (tema === 'lateral') return `<div style="position:absolute;inset:0;background:${COR.papel}"></div>
+    <div style="position:absolute;left:0;top:0;bottom:0;width:60px;background:${c};display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0">${simbolo(30, '#fff', c, COR.tinta)}
+      <div style="writing-mode:vertical-rl;transform:rotate(180deg);${T};font-weight:800;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#fff;white-space:nowrap">${esc(p.rotulo || '')}</div>${pts('#fff', 'rgba(255,255,255,.75)', 'rgba(255,255,255,.3)', true)}</div>
+    ${corpo(34, 92, 42, `<div style="display:flex;align-items:flex-end;gap:14px;padding-bottom:12px;border-bottom:2px solid ${COR.tinta}"><div style="flex:1">${rotDoc(c)}<div style="${T};font-weight:900;font-size:44px;line-height:1;letter-spacing:-.025em;color:${COR.tinta};margin-top:4px"><span style="color:${c}">${selo}</span> ${rico(p.titulo)}</div>${subt(COR.cinza)}</div>${xp(p.xp, 13)}</div>`)}${rodape(doc, i, c, total, 92)}`;
+  if (tema === 'caderno') return `<div style="position:absolute;inset:0;background:#fff;background-image:linear-gradient(${COR.lilas} 1px,transparent 1px),linear-gradient(90deg,${COR.lilas} 1px,transparent 1px);background-size:22px 22px"></div>
+    <div style="position:absolute;left:16px;top:40px;bottom:40px;width:22px;display:flex;flex-direction:column;justify-content:space-between">${Array.from({ length: 22 }, () => `<span style="width:18px;height:18px;border-radius:50%;background:${COR.papel};border:1.5px solid ${COR.lavanda}"></span>`).join('')}</div>
+    <div style="position:absolute;right:54px;top:-8px;width:150px;height:38px;background:${COR.sol};opacity:.85;transform:rotate(4deg)"></div>
+    ${corpo(34, 62, 42, `<div style="display:flex;align-items:center;gap:14px;padding-bottom:6px"><div style="width:66px;height:66px;border-radius:50%;border:2.5px dashed ${c};color:${c};background:#fff;${MAO};font-weight:700;font-size:38px;display:grid;place-items:center;flex:none">${selo}</div>
+      <div style="flex:1"><div style="display:flex;align-items:center;gap:10px">${logo(18, { sub: false })}${kick(p.rotulo || '', c, 9)}</div><div style="${MAO};font-weight:700;font-size:54px;line-height:.9;color:${COR.tinta};margin-top:2px"><span style="background:linear-gradient(transparent 55%,${claro(c) === COR.lilas ? COR.sol : claro(c)} 55%);padding:0 6px">${rico(p.titulo)}</span></div>${subt(COR.cinza)}</div>${xp(p.xp, 13)}</div>`)}${rodape(doc, i, c, total, 62)}`;
+  if (tema === 'game') return `<div style="position:absolute;inset:0;background:${COR.lilas}"></div>${pontos('rgba(79,63,240,.12)', 22)}
+    <div style="position:absolute;left:30px;right:30px;top:22px;height:136px;background:${COR.tinta};border-radius:26px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:6px solid ${c}">
+      <div style="display:flex;align-items:center;gap:14px">${logo(20, { escuro: true, sub: false })}<div style="background:${COR.sol};color:${COR.tinta};border-radius:99px;padding:3px 11px;${T};font-weight:900;font-size:10.5px;letter-spacing:.16em;white-space:nowrap">${esc((doc.rotulo || '').split('·')[0].trim().toUpperCase().replace('LESSON', 'LEVEL'))}</div>
+        <div style="flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden"><div style="width:${Math.max(8, at / Math.max(1, et.length) * 100)}%;height:100%;background:${COR.sol};border-radius:99px"></div></div>
+        <div style="${T};font-weight:800;font-size:11px;color:#fff;white-space:nowrap">STAGE ${at}/${et.length || 6}</div><div style="${T};font-size:15px;letter-spacing:2px;color:${COR.coral};line-height:1">♥♥♥</div></div>
+      <div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:16px;background:${c === COR.tinta ? COR.indigo : c};color:#fff;${T};font-weight:900;font-size:26px;display:grid;place-items:center;flex:none;box-shadow:0 5px 0 rgba(255,255,255,.2)">${selo}</div>
+        <div style="flex:1">${kick(p.rotulo || '', COR.sol, 9.5)}<div style="${T};font-weight:800;font-size:31px;line-height:1.02;color:#fff">${rico(p.titulo)}</div></div>${xp(p.xp, 14)}</div></div>
+    ${corpo(174, 30, 30, p.sub ? `<div style="${X};font-size:12px;font-weight:600;color:${COR.tinta};margin-bottom:-4px">▶ ${rico(p.sub)}</div>` : '')}${rodape(doc, i, c, total, 30)}`;
+  if (tema === 'revista') return `<div style="position:absolute;inset:0;background:#fff"></div>
+    <div style="position:absolute;left:${M}px;right:${M}px;top:24px;display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid ${COR.tinta}">${logo(20, { sub: false })}<div style="display:flex;align-items:center;gap:10px">${pts(c, COR.tinta, COR.lavanda)}${rotDoc(COR.tinta)}</div></div>
+    ${corpo(64, M, M, `<div style="display:flex;align-items:flex-end;gap:18px;padding-bottom:12px;border-bottom:7px solid ${c}"><div style="${T};font-weight:900;font-size:112px;line-height:.76;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2.5px ${c};flex:none">${selo}</div>
+      <div style="flex:1;padding-bottom:2px">${kick(p.rotulo || '', c)}<div style="${T};font-weight:900;font-size:50px;line-height:.94;letter-spacing:-.03em;color:${COR.tinta};margin-top:2px">${rico(p.titulo)}</div>${subt(COR.cinza)}</div>${xp(p.xp, 13)}</div>`)}${rodape(doc, i, c, total)}`;
+  throw new Error(`tema de lição desconhecido: ${tema}`);
 }
 // ---------- Folha de apoio (tarefa, quiz, revisão) ----------
 function ficha(p, doc, i, total) {
@@ -296,7 +334,7 @@ function passaporte(p) {
   return `<div style="position:absolute;inset:0;background:${COR.tinta}"></div>${pontos('rgba(255,255,255,.07)', 24)}
   <div class="corpo" style="position:absolute;left:${M}px;right:${M}px;top:44px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">${logo(40, { escuro: true })}<div style="text-align:right">${kick(p.livro || '', COR.sol, 10.5)}</div></div>
-    <div style="${T};font-weight:900;font-size:66px;line-height:.92;letter-spacing:-.03em;color:#fff;margin-top:30px">${rico(p.titulo || 'My English<br>Passport')}</div>
+    <div style="${T};font-weight:900;font-size:66px;line-height:.92;letter-spacing:-.03em;color:#fff;margin-top:24px">${rico(p.titulo || 'My English<br>Passport')}</div>
     <div style="display:flex;gap:14px;margin-top:20px">${['Name', 'Class', 'Started on'].map((r, k) => `<div style="flex:${k ? 1 : 2}">${kick(r, 'rgba(255,255,255,.6)', 9)}<div style="border-bottom:1.5px solid rgba(255,255,255,.5);height:26px"></div></div>`).join('')}</div>
     <div style="background:#fff;border-radius:28px;padding:24px 26px;margin-top:26px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><div style="${T};font-weight:800;font-size:19px;color:${COR.tinta}">One stamp per lesson</div><div style="${MAO};font-size:19px;font-weight:600;color:${COR.cinza}">o teacher carimba a cada lição concluída</div></div>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">${Array.from({ length: n }, (_, k) => { const premio = (k + 1) % 5 === 0;
@@ -370,9 +408,12 @@ function manual(p, doc, i, total) {
   return `<div style="position:absolute;inset:0;background:#fff"></div><div class="corpo" style="position:absolute;left:${M}px;right:${M}px;top:48px;height:${H - 48 - 66}px;display:flex;flex-direction:column;justify-content:space-between">${MANUAL[p.pagina]()}</div>${rodape(doc, i, COR.indigo, total)}`;
 }
 
-const TIPOS = { propostas, proposta, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
-export function renderDoc(doc) {
-  const ps = lista(doc.paginas);
+const TIPOS = { propostas, proposta, refino, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
+export function renderDoc(doc, todos = []) {
+  // { copia: [idDoMaterial, nº da página], ...campos trocados }: reaproveita uma página de outro material.
+  let ps = lista(doc.paginas).map(p => { if (!p.copia) return p; const o = todos.find(d => d.id === p.copia[0]); return { ...o.paginas[p.copia[1] - 1], ...p }; });
+  const base = ps.find(p => p.copia) && todos.find(d => d.id === ps.find(p => p.copia).copia[0]);
+  if (base) doc = { rotulo: base.rotulo, etapas: base.etapas, ...doc };
   const secoes = ps.map((p, i) => {
     const f = TIPOS[p.tipo || 'licao'];
     if (!f) throw new Error(`tipo de página desconhecido: ${p.tipo}`);

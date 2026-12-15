@@ -1,9 +1,9 @@
 ---
 name: molde-uptoyou
-description: Gera materiais em PDF A4 da escola de inglês Up to You English, do teacher Anderson Menezes (tinta, índigo, coral, sol e menta; logo do balão "up"): lição gamificada em 6 etapas com XP, capas em 7 estilos e materiais de apoio (flashcards, tarefa, quiz, caça-palavras, plano de aula, passaporte, certificado, caderno). Use quando pedirem lição, apostila, capa, atividade ou material "da escola de inglês", "do Anderson" ou "Up to You".
+description: Gera materiais em PDF A4 da escola de inglês It's Up to You, do teacher Anderson Menezes (tinta, índigo, coral, sol e menta; logo do balão "up"): lição gamificada em 6 etapas com XP, capas em 7 estilos e materiais de apoio (flashcards, tarefa, quiz, caça-palavras, plano de aula, passaporte, certificado, caderno). Use quando pedirem lição, apostila, capa, atividade ou material "da escola de inglês", "do Anderson" ou "Up to You".
 ---
 
-# Molde: Up to You English · Materiais
+# Molde: It's Up to You · Materiais
 
 Pasta `moldes/uptoyou/` (leia o README: tipos de página e blocos). Cada material é um item do `dados.json`; novo material vai no fim. Gere com `node render.mjs <id>`.
 
@@ -29,3 +29,6 @@ Kit de apoio da lição (outro material, `apoio-licao-NN`): `flashcards` frente 
 - Confira o gabarito item por item e o inglês de cada frase (nível do aluno: só estruturas já vistas até a lição).
 - Gere, abra os PNGs e corrija avisos de "conteúdo passa" (baixe `gap`, `alt`, enxugue texto). Página com sobra grande: aumente `gap`/`alt` ou acrescente um bloco.
 - Atualize a galeria (seção "Galeria" do `CLAUDE.md`) e mande o PDF ao usuário.
+
+## Estilos de página da lição (`tema`)
+A página `licao` aceita `"tema"` (na página ou no material inteiro): `clean` (padrão), `faixa` (cabeçalho colorido), `lateral` (barra lateral com a etapa), `caderno` (papel quadriculado, título à mão), `game` (HUD escuro com level, barra e vidas) e `revista` (número vazado gigante). Para reaproveitar uma página de outro material: `{ "copia": ["<id do material>", <nº da página>], "tema": "game" }`. O material `variacoes-de-pagina` mostra as mesmas duas páginas nos 6 estilos.
