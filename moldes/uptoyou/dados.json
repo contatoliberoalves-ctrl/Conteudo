@@ -231,62 +231,62 @@
  {
   "id": "apoio-licao-17",
   "titulo": "Lesson 17 · Fun things · materiais de apoio",
-  "legenda": "Kit de apoio da Lesson 17 (Fun things): flashcards para recortar, tarefa de casa, quiz de 10 questões, caça-palavras e o plano de aula do teacher.",
+  "legenda": "Kit de apoio da Lesson 17 (Fun things), ilustrado: flashcards para recortar, tarefa de casa com figuras, quiz de 10 questões, caça-palavras com pistas em imagem e o plano de aula do teacher.",
   "paginas": [
    {
     "tipo": "flashcards",
     "rotulo": "Flashcards · Lesson 17",
     "itens": [
      {
-      "e": "🎅",
+      "e": "il:santa",
       "en": "Santa Claus",
       "pt": "Papai Noel",
       "frase": "Did you believe in **Santa Claus**?"
      },
      {
-      "e": "👻",
+      "e": "il:ghost",
       "en": "Ghost",
       "pt": "Fantasma",
       "frase": "I don't believe in **ghosts**."
      },
      {
-      "e": "🍨",
+      "e": "il:dessert",
       "en": "Dessert",
       "pt": "Sobremesa",
       "frase": "Any **dessert** today?"
      },
      {
-      "e": "🥧",
+      "e": "il:pie",
       "en": "Apple pie",
       "pt": "Torta de maçã",
       "frase": "A piece of **apple pie**, please."
      },
      {
-      "e": "🦞",
+      "e": "il:lobster",
       "en": "Lobster",
       "pt": "Lagosta",
       "frase": "I tried the **lobster**."
      },
      {
-      "e": "🦐",
+      "e": "il:shrimp",
       "en": "Shrimp",
       "pt": "Camarão",
       "frase": "I ate some **shrimp**."
      },
      {
-      "e": "🦪",
+      "e": "il:oyster",
       "en": "Oyster",
       "pt": "Ostra",
       "frase": "Do you like **oysters**?"
      },
      {
-      "e": "🍬",
+      "e": "il:gum",
       "en": "Bubble gum",
       "pt": "Chiclete",
       "frase": "No **bubble gum** in class!"
      },
      {
-      "e": "📬",
+      "e": "il:postman",
       "en": "Postman",
       "pt": "Carteiro",
       "frase": "The **postman** brought the mail."
@@ -299,55 +299,55 @@
     "rotulo": "Flashcards · Lesson 17",
     "itens": [
      {
-      "e": "🎅",
+      "e": "il:santa",
       "en": "Santa Claus",
       "pt": "Papai Noel",
       "frase": "Did you believe in **Santa Claus**?"
      },
      {
-      "e": "👻",
+      "e": "il:ghost",
       "en": "Ghost",
       "pt": "Fantasma",
       "frase": "I don't believe in **ghosts**."
      },
      {
-      "e": "🍨",
+      "e": "il:dessert",
       "en": "Dessert",
       "pt": "Sobremesa",
       "frase": "Any **dessert** today?"
      },
      {
-      "e": "🥧",
+      "e": "il:pie",
       "en": "Apple pie",
       "pt": "Torta de maçã",
       "frase": "A piece of **apple pie**, please."
      },
      {
-      "e": "🦞",
+      "e": "il:lobster",
       "en": "Lobster",
       "pt": "Lagosta",
       "frase": "I tried the **lobster**."
      },
      {
-      "e": "🦐",
+      "e": "il:shrimp",
       "en": "Shrimp",
       "pt": "Camarão",
       "frase": "I ate some **shrimp**."
      },
      {
-      "e": "🦪",
+      "e": "il:oyster",
       "en": "Oyster",
       "pt": "Ostra",
       "frase": "Do you like **oysters**?"
      },
      {
-      "e": "🍬",
+      "e": "il:gum",
       "en": "Bubble gum",
       "pt": "Chiclete",
       "frase": "No **bubble gum** in class!"
      },
      {
-      "e": "📬",
+      "e": "il:postman",
       "en": "Postman",
       "pt": "Carteiro",
       "frase": "The **postman** brought the mail."
@@ -360,7 +360,7 @@
     "rotulo": "Homework · Lesson 17",
     "titulo": "Fun things at home",
     "sub": "Faça em casa e traga na próxima aula. Vale **+20 XP**.",
-    "gap": 26,
+    "gap": 13,
     "blocos": [
      {
       "tipo": "ligue",
@@ -383,12 +383,45 @@
       ]
      },
      {
+      "tipo": "olhe",
+      "titulo": "B. Look and write",
+      "sub": "Escreva o nome de cada figura em inglês.",
+      "colunas": 6,
+      "alt": 62,
+      "itens": [
+       {
+        "f": "il:lobster@coral",
+        "linhas": 1
+       },
+       {
+        "f": "il:ghost@lilas",
+        "linhas": 1
+       },
+       {
+        "f": "il:pie@sol",
+        "linhas": 1
+       },
+       {
+        "f": "il:oyster@menta",
+        "linhas": 1
+       },
+       {
+        "f": "il:santa@coral",
+        "linhas": 1
+       },
+       {
+        "f": "il:shrimp@lilas",
+        "linhas": 1
+       }
+      ]
+     },
+     {
       "tipo": "exercicio",
-      "letra": "B",
+      "letra": "C",
       "comando": "Write the past form",
       "pt": "Escreva o verbo no passado.",
       "colunas": 2,
-      "gap": 12,
+      "gap": 8,
       "itens": [
        "wear → ____________",
        "believe → ____________",
@@ -400,7 +433,7 @@
      },
      {
       "tipo": "exercicio",
-      "letra": "C",
+      "letra": "D",
       "comando": "Put the words in order",
       "pt": "Coloque as palavras em ordem.",
       "linhas": 1,
@@ -410,11 +443,11 @@
        "no / there / mail / is / today",
        "way / the / by / hungry / you / are / ?"
       ],
-      "alt": 30
+      "alt": 23
      },
      {
       "tipo": "exercicio",
-      "letra": "D",
+      "letra": "E",
       "comando": "About you: answer with full sentences",
       "pt": "Responda sobre você com frases completas.",
       "linhas": 1,
@@ -423,7 +456,7 @@
        "Did you eat any seafood last week?",
        "What new food do you want to try?"
       ],
-      "alt": 30
+      "alt": 23
      }
     ]
    },
@@ -549,7 +582,7 @@
     "cor": "menta",
     "rotulo": "Word search · Lesson 17",
     "titulo": "Find the fun things",
-    "sub": "12 palavras escondidas. Marque cada uma e escreva a tradução ao lado.",
+    "sub": "12 palavras escondidas. Marque cada uma e escreva a tradução ao lado. Em dupla: quem achar 6 primeiro ganha **+10 XP**.",
     "palavras": [
      "Lobster",
      "Shrimp",
@@ -566,25 +599,53 @@
     ],
     "blocos": [
      {
+      "tipo": "olhe",
+      "titulo": "Picture clues",
+      "sub": "Seis das palavras escondidas estão nestas figuras. Escreva o nome embaixo quando achar.",
+      "colunas": 6,
+      "alt": 58,
+      "itens": [
+       {
+        "f": "il:lobster@coral",
+        "linhas": 1
+       },
+       {
+        "f": "il:shrimp@sol",
+        "linhas": 1
+       },
+       {
+        "f": "il:oyster@lilas",
+        "linhas": 1
+       },
+       {
+        "f": "il:dessert@menta",
+        "linhas": 1
+       },
+       {
+        "f": "il:ghost@lilas",
+        "linhas": 1
+       },
+       {
+        "f": "il:postman@sol",
+        "linhas": 1
+       }
+      ]
+     },
+     {
       "tipo": "exercicio",
       "letra": "★",
       "comando": "Pick three words and write a sentence with each one",
       "pt": "Escolha três palavras e escreva uma frase com cada uma.",
       "linhas": 1,
-      "alt": 32,
+      "alt": 25,
       "itens": [
        "",
        "",
        ""
       ]
-     },
-     {
-      "tipo": "dica",
-      "titulo": "Race mode!",
-      "texto": "Jogue em dupla: quem achar 6 palavras primeiro ganha **+10 XP**."
      }
     ],
-    "gap": 20
+    "gap": 12
    },
    {
     "tipo": "plano",
@@ -1432,7 +1493,7 @@
         ]
        },
        {
-        "titulo": "Homework B · Past forms",
+        "titulo": "Homework C · Past forms",
         "itens": [
          "wore",
          "believed",
@@ -1443,7 +1504,7 @@
         ]
        },
        {
-        "titulo": "Homework C · Word order",
+        "titulo": "Homework D · Word order",
         "itens": [
          "Did you eat any dessert?",
          "I took some photos yesterday.",
@@ -2510,7 +2571,7 @@
         ]
        },
        {
-        "titulo": "Homework B · Past forms",
+        "titulo": "Homework C · Past forms",
         "itens": [
          "wore",
          "believed",
@@ -2521,7 +2582,7 @@
         ]
        },
        {
-        "titulo": "Homework C · Word order",
+        "titulo": "Homework D · Word order",
         "itens": [
          "Did you eat any dessert?",
          "I took some photos yesterday.",

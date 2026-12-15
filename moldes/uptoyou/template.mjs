@@ -14,7 +14,7 @@ const rico = s => esc(s).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*(.+?)\*\*/g
   .replace(/\[\[(.+?)\]\]/g, `<span style="background:${COR.sol};padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</span>`)
   .replace(/\{\{(.+?)\}\}/g, `<b style="color:${COR.coral};font-weight:800">$1</b>`)
   .replace(/_{3,}/g, m => `<span style="display:inline-block;width:${m.length * 11}px;border-bottom:1.5px solid ${COR.tinta};height:.9em"></span>`);
-const emoji = (e, px) => `<span style="font-family:'Noto Color Emoji',sans-serif;font-size:${px}px;line-height:1">${e}</span>`;
+const emoji = (e, px) => String(e).startsWith('il:') ? figura(e.slice(3), px * 1.3) : `<span style="font-family:'Noto Color Emoji',sans-serif;font-size:${px}px;line-height:1">${e}</span>`;
 const tile = (e, s = 64, bg = '#fff', extra = '') => `<div style="width:${s}px;height:${s}px;border-radius:${s * .28}px;background:${bg};display:grid;place-items:center;flex:none;${extra}">${emoji(e, s * .56)}</div>`;
 const kick = (t, c = COR.indigo, px = 10) => `<div style="${X};font-size:${px}px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:${c}">${esc(t)}</div>`;
 const xp = (n, px = 12) => n ? `<div style="display:inline-flex;align-items:center;gap:5px;background:${COR.sol};color:${COR.tinta};border-radius:99px;padding:${px * .42}px ${px * .95}px;${T};font-weight:800;font-size:${px}px;white-space:nowrap;flex:none">★ +${n} XP</div>` : '';
@@ -360,7 +360,7 @@ function flashcards(p) {
     return `<div style="border:1.4px dashed ${COR.lavanda};margin:-.7px;padding:14px;display:flex"><div style="flex:1;border-radius:22px;${verso ? `background:${cc};color:#fff` : `background:${claro(cc)}`};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:10px;position:relative">
       <div style="position:absolute;left:14px;top:12px;${T};font-weight:800;font-size:11px;color:${verso ? 'rgba(255,255,255,.75)' : cc}">${String(k + 1).padStart(2, '0')}</div>
       ${verso ? `<div style="${T};font-weight:900;font-size:25px;line-height:1.05">${esc(f.pt)}</div><div style="${X};font-size:12.5px;line-height:1.4;opacity:.95">${rico(f.frase || '')}</div>`
-        : `${tile(f.e, 104, '#fff')}<div style="${T};font-weight:900;font-size:25px;line-height:1.05;color:${COR.tinta}">${esc(f.en)}</div>`}</div></div>`; }).join('')}</div>
+        : `${tile(f.e, String(f.e).startsWith('il:') ? 132 : 104, '#fff')}<div style="${T};font-weight:900;font-size:25px;line-height:1.05;color:${COR.tinta}">${esc(f.en)}</div>`}</div></div>`; }).join('')}</div>
   <div style="position:absolute;left:0;right:0;bottom:24px;text-align:center;${X};font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:${COR.cinza}">${ESCOLA} · ${AUTOR}</div>`;
 }
 // Caça-palavras gerado a partir da lista (sempre o mesmo para a mesma lista).
