@@ -1,0 +1,22 @@
+# Constitucional Pop (@constitucionalgabaritado)
+
+Direito Constitucional explicado com humor a partir de uma série, um filme ou uma notícia (geralmente de fofoca): pega algo da obra ou do fato e mostra o artigo da CF/88 que explica.
+
+Base comum em `../cg-comum/base.mjs` (identidade única do perfil, ver `../cg-comum/identidade.mjs`). Gerado por `../libero-comum/render-base.mjs`: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`). Saída em `saida/<id>/`.
+
+Em todo slide: `tipo`, `tema` (`verde`, `base` ou `gelo`; nunca 3 iguais seguidos), `kicker`, `titulo` (linhas; `**negrito**`, `{{verde}}`; `ts` = px), `artigo`.
+
+## Capa (`tipo: capa`)
+Tipográfica, sem imagem da obra (direito autoral). Dois estilos que se revezam entre posts:
+- `streaming`: tela de plataforma de vídeo ("CONSTITUCIONALFLIX"). Campos: `selo`, `titulo` (a última linha sai em limonada), `subtitulo` (`{{marca-texto}}`), `obra`, `episodio`, `classificacao`, `progresso` (0–100), `botao2`, `tt`, `alt`.
+- `fofoca`: tabloide com faixa URGENTE. Campos: `selo` (padrão "Plantão da fofoca"), `data`, `titulo` (linhas; `{{marca-texto}}`), `fonte` (rótulo do print), `subtitulo` (texto do print), `rodape`, `tt`, `tp`.
+
+## Slides próprios
+- `cena`: o que acontece na obra ou na notícia, como legenda. `onde` (rótulo), `cena` (parágrafos), `virada` (a frase que leva pro Direito).
+- `paralelo`: na tela x na CF. `esquerda`, `direita` (rótulos), `pares` ([tela, CF]).
+- `ficha`: personagem ou famoso visto como cargo/instituto. `nome`, `papel`, `campos` ([rótulo, valor]).
+- `veredito`: "seria constitucional?" com carimbo. `resposta` (SIM/NÃO), `texto`.
+
+Comuns: `texto`, `lei` (citacao literal, fonte, traducao), `lista` (itens, numerada), `pegadinha`, `cta`.
+
+Regras de conteúdo: a referência tem de ser real (série, filme ou notícia com fonte na legenda); o Direito tem de estar certo e com artigo; humor leve, sem expor pessoas além do que a notícia já publicou.
