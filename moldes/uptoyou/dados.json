@@ -1634,9 +1634,9 @@
   ]
  },
  {
-  "id": "licao-17-com-fotos",
-  "titulo": "Lesson 17 · Fun things · versão com fotos",
-  "legenda": "Lesson 17, Fun things, na versão com fotos: vocabulário em cartões de foto, diálogos com cena, conversa a partir de imagens e some, any e no explicados com fotos reais. Material da It's Up to You, com o teacher Anderson Menezes.\n\n#ingles #aulasdeingles #english #someanyno #itsuptoyou",
+  "id": "licao-17-ilustrada",
+  "titulo": "Lesson 17 · Fun things · versão ilustrada",
+  "legenda": "Lesson 17, Fun things, na versão ilustrada: vocabulário em cartões com ilustração 3D, diálogos com cena, conversa a partir de imagens e some, any e no explicados com figuras. Material da It's Up to You, com o teacher Anderson Menezes.\n\n#ingles #aulasdeingles #english #someanyno #itsuptoyou",
   "rotulo": "Lesson 17 · Fun things",
   "etapas": [
    "Word Bank",
@@ -1649,8 +1649,17 @@
   "paginas": [
    {
     "tipo": "capa",
-    "estilo": "foto",
-    "foto": "sundaes",
+    "estilo": "ilustra",
+    "figuras": [
+     "lobster",
+     "dessert",
+     "santa",
+     "pie",
+     "ghost",
+     "shrimp",
+     "balloon",
+     "gum"
+    ],
     "numero": "17",
     "livro": "It's Up to You",
     "titulo": "Fun<br>things",
@@ -1681,56 +1690,53 @@
      {
       "tipo": "figuras",
       "titulo": "Look and say",
-      "sub": "Olhe a foto, fale em voz alta e marque o quadradinho das que você já sabia.",
+      "sub": "Olhe a figura, fale em voz alta e marque o quadradinho das que você já sabia.",
       "alt": 104,
       "itens": [
        {
-        "f": "santa",
+        "f": "il:santa",
         "en": "Santa Claus",
-        "pt": "Papai Noel",
-        "pos": "center 27%"
+        "pt": "Papai Noel"
        },
        {
-        "f": "ghost",
+        "f": "il:ghost",
         "en": "Ghost",
-        "pt": "fantasma",
-        "pos": "center 30%"
+        "pt": "fantasma"
        },
        {
-        "f": "dessert",
+        "f": "il:dessert",
         "en": "Dessert",
         "pt": "sobremesa"
        },
        {
-        "f": "pie",
+        "f": "il:pie",
         "en": "Apple pie",
         "pt": "torta de maçã"
        },
        {
-        "f": "lobster",
+        "f": "il:lobster",
         "en": "Lobster",
         "pt": "lagosta"
        },
        {
-        "f": "shrimp",
+        "f": "il:shrimp",
         "en": "Shrimp",
         "pt": "camarão"
        },
        {
-        "f": "oyster",
+        "f": "il:oyster",
         "en": "Oyster",
         "pt": "ostra"
        },
        {
-        "f": "gum",
+        "f": "il:gum",
         "en": "Bubble gum",
         "pt": "chiclete"
        },
        {
-        "f": "postman",
+        "f": "il:postman",
         "en": "Postman",
-        "pt": "carteiro",
-        "pos": "center 30%"
+        "pt": "carteiro"
        }
       ]
      },
@@ -1800,9 +1806,9 @@
     "blocos": [
      {
       "tipo": "foto",
-      "arquivo": "beach",
+      "arquivo": "il:beach,palm,sun,wave,shell@sol",
       "alt": 118,
-      "pos": "center 72%",
+      "pos": "direita",
       "legenda": "\"How was the beach?\" \"**It was terrific!**\"",
       "selo": "Say it"
      },
@@ -1914,9 +1920,9 @@
     "blocos": [
      {
       "tipo": "foto",
-      "arquivo": "beach",
+      "arquivo": "il:beach,palm,sun,camera,wave@sol",
       "alt": 196,
-      "pos": "center 75%",
+      "pos": "direita",
       "legenda": "A weekend to remember",
       "selo": "Listen & read"
      },
@@ -1988,7 +1994,7 @@
     "blocos": [
      {
       "tipo": "lado",
-      "foto": "waitress",
+      "foto": "il:waiter,plate@lilas",
       "largura": 36,
       "pos": "35% center",
       "alt": 250,
@@ -2029,33 +2035,33 @@
      {
       "tipo": "olhe",
       "titulo": "Today's menu",
-      "sub": "Aponte para a foto e peça: **I'd like the…** / **I'll have some…**",
+      "sub": "Aponte para a figura e peça: **I'd like the…** / **I'll have some…**",
       "colunas": 4,
       "alt": 104,
       "itens": [
        {
-        "f": "shrimp",
+        "f": "il:friedshrimp,rice,salad@coral",
         "frases": [
          "**Grilled shrimp**",
          "with rice and salad"
         ]
        },
        {
-        "f": "lobster",
+        "f": "il:lobster,fries@sol",
         "frases": [
          "**Lobster**",
          "with French fries"
         ]
        },
        {
-        "f": "pie",
+        "f": "il:pie@menta",
         "frases": [
          "**Apple pie**",
          "a big piece"
         ]
        },
        {
-        "f": "dessert",
+        "f": "il:dessert,cherries@lilas",
         "frases": [
          "**Ice cream sundae**",
          "with a cherry on top"
@@ -2104,7 +2110,7 @@
     "cor": "coral",
     "rotulo": "Stage 4 · Conversation",
     "titulo": "Chat Time",
-    "sub": "Primeiro descreva as fotos com o colega. Depois sorteie um número, pergunte e marque a bolinha quando ouvir uma frase completa.",
+    "sub": "Primeiro descreva as figuras com o colega. Depois sorteie um número, pergunte e marque a bolinha quando ouvir uma frase completa.",
     "xp": 15,
     "gap": 14,
     "blocos": [
@@ -2115,15 +2121,15 @@
       "alt": 128,
       "itens": [
        {
-        "f": "picnic",
-        "q": "Is there **any** fruit on the table?"
+        "f": "il:basket,watermelon,cookie,cherries@menta",
+        "q": "Is there **any** fruit in the picture?"
        },
        {
-        "f": "lobster",
+        "f": "il:lobster,fries,soda@coral",
         "q": "Are there **any** French fries?"
        },
        {
-        "f": "oyster",
+        "f": "il:oyster,oyster,oyster,lemon@lilas",
         "q": "How many oysters can you see?"
        }
       ]
@@ -2248,7 +2254,7 @@
       "alt": 70,
       "itens": [
        {
-        "f": "picnic",
+        "f": "il:basket,watermelon,cookie,cherries@menta",
         "frases": [
          "There is **some** watermelon.",
          "There aren't **any** oysters.",
@@ -2256,7 +2262,7 @@
         ]
        },
        {
-        "f": "lobster",
+        "f": "il:lobster,fries,soda@coral",
         "frases": [
          "There are **some** French fries.",
          "There isn't **any** rice.",
@@ -2264,7 +2270,7 @@
         ]
        },
        {
-        "f": "dessert",
+        "f": "il:dessert,cake@sol",
         "frases": [
          "There is **some** ice cream.",
          "There aren't **any** shrimp.",

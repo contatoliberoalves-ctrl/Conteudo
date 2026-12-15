@@ -26,7 +26,22 @@ const letra = i => String.fromCharCode(97 + i);
 const PASTA_FOTOS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fotos');
 const cacheFotos = {}, usadas = new Set();
 const foto = nome => { usadas.add(nome); return cacheFotos[nome] ??= 'data:image/jpeg;base64,' + fs.readFileSync(path.join(PASTA_FOTOS, nome + '.jpg')).toString('base64'); };
-const img = (nome, estilo = '', pos = 'center') => `<div style="background:${COR.lavanda} url(${foto(nome)}) ${pos}/cover no-repeat;${estilo}"></div>`;
+// Ilustrações: ilustra/<nome>.webp (Fluent Emoji 3D, MIT). "il:lobster,fries,soda@coral" monta um painel com a 1ª figura maior.
+const PASTA_IL = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ilustra');
+const il = nome => cacheFotos['il:' + nome] ??= 'data:image/webp;base64,' + fs.readFileSync(path.join(PASTA_IL, nome + '.webp')).toString('base64');
+const figura = (nome, px, extra = '') => `<img src="${il(nome)}" style="width:${px}px;height:${px}px;object-fit:contain;flex:none;${extra}">`;
+const FUNDOS_IL = ['lilas', 'coral', 'menta', 'sol', 'indigo'];
+function painel(spec, estilo, pos) {
+  const dir = pos === 'direita';
+  const [nomes, corNome] = spec.slice(3).split('@'), ns = nomes.split(',');
+  const c = cor(corNome || FUNDOS_IL[[...nomes].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 4]), n = ns.length;
+  const m = `min(74cqh, ${((dir ? 50 : 86) / (1 + .6 * (n - 1))).toFixed(1)}cqw)`;
+  const ordem = ns.slice(1).filter((_, k) => k % 2 === 0).reverse().concat([ns[0]], ns.slice(1).filter((_, k) => k % 2 === 1));
+  return `<div style="background:${c === COR.indigo ? COR.indigo : claro(c)};overflow:hidden;container-type:size;${estilo}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:${dir ? 'flex-end;padding-right:7cqw' : 'center'}">
+    <div style="position:absolute;left:${dir ? 72 : 50}%;top:54%;width:min(86cqh,70cqw);height:min(86cqh,70cqw);transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,${c === COR.indigo ? .14 : .6})"></div>
+    ${ordem.map((x, k) => { const g = x === ns[0] && k === ordem.indexOf(ns[0]); return `<img src="${il(x)}" style="position:relative;width:calc(${m} * ${g ? 1 : .62});height:calc(${m} * ${g ? 1 : .62});object-fit:contain;flex:none;margin:0 calc(${m} * -.03);align-self:${g ? 'center' : 'flex-end'};margin-bottom:${g ? 0 : '6cqh'};transform:rotate(${g ? 0 : k % 2 ? 7 : -7}deg)">`; }).join('')}</div></div>`;
+}
+const img = (nome, estilo = '', pos = 'center') => nome.startsWith('il:') ? painel(nome, /position:absolute/.test(estilo) ? estilo : 'position:relative;' + estilo, pos) : `<div style="background:${COR.lavanda} url(${foto(nome)}) ${pos}/cover no-repeat;${estilo}"></div>`;
 
 // ---------- Blocos (páginas "licao" e "ficha") ----------
 const BLOCOS = {
@@ -50,7 +65,7 @@ const BLOCOS = {
       <div style="position:relative">${img(f.f, `height:${b.alt || 120}px`, f.pos)}<div style="position:absolute;left:9px;top:9px;width:24px;height:24px;border-radius:50%;background:${c};color:#fff;${T};font-weight:800;font-size:12px;display:grid;place-items:center">${i + 1}</div></div>
       <div style="padding:9px 12px 11px">${f.q ? `<div style="${T};font-weight:700;font-size:12.5px;line-height:1.25;color:${COR.tinta}">${rico(f.q)}</div>` : ''}${lista(f.frases).map(t => `<div style="${X};font-size:11.5px;line-height:1.4;color:${COR.tinta};margin-top:4px">${rico(t)}</div>`).join('')}${Array.from({ length: f.linhas ?? (f.frases ? 0 : 2) }, () => linhaEscrita(22)).join('')}</div></div>`).join('')}</div>`,
   // Créditos das fotos usadas no material (exigidos pelas licenças CC BY / CC BY-SA).
-  creditos: b => { const cr = JSON.parse(fs.readFileSync(path.join(PASTA_FOTOS, 'creditos.json'), 'utf8'));
+  creditos: b => { if (!usadas.size) return `<div style="${X};font-size:8.5px;color:${COR.cinza}">Illustrations: Fluent Emoji by Microsoft (MIT License).</div>`; const cr = JSON.parse(fs.readFileSync(path.join(PASTA_FOTOS, 'creditos.json'), 'utf8'));
     return `${h3(b.titulo || 'Photo credits', COR.tinta, 13)}<div style="columns:2;column-gap:22px;${X};font-size:8.5px;line-height:1.45;color:${COR.cinza}">${[...usadas].sort().filter(n => cr[n]).map(n => `<div style="break-inside:avoid;margin-bottom:3px"><b style="color:${COR.tinta}">${esc(cr[n].rotulo || n)}</b> · ${esc(cr[n].autor)} · ${esc(cr[n].licenca)} · ${esc({ flickr: 'Flickr', rawpixel: 'rawpixel', stocksnap: 'StockSnap' }[cr[n].fonte] || cr[n].fonte)}</div>`).join('')}</div>`; },
   // Vocabulário com figura: {e (emoji), en, pt}; com foto: {f (arquivo de fotos/), en, pt}.
   figuras: (b, c) => lista(b.itens).some(f => f.f) ? `${h3(b.titulo)}${sub(b.sub)}<div style="display:grid;grid-template-columns:repeat(${b.colunas || 3},1fr);gap:11px">${lista(b.itens).map((f, i) => `<div style="background:#fff;border:1.5px solid ${COR.linha};border-radius:18px;overflow:hidden">
@@ -226,6 +241,18 @@ const fig = p => lista(p.figuras);
 const assinatura = (escuro, txt = `Teacher ${AUTOR}`) => `<div style="${X};font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${escuro ? 'rgba(255,255,255,.7)' : COR.cinza}">${esc(txt)}</div>`;
 const topicos = (p, c, txt) => lista(p.topicos).map(t => `<div style="display:flex;gap:9px;align-items:center;${X};font-size:13px;font-weight:600;color:${txt}"><span style="width:7px;height:7px;border-radius:50%;background:${c};flex:none"></span>${rico(t)}</div>`).join('');
 const CAPAS = {
+  // Ilustrações 3D espalhadas num círculo de sol sobre o índigo; título grande embaixo. figuras: nomes de ilustra/.
+  ilustra: p => { const f = lista(p.figuras), pos = [[250, 150, 250, 0], [70, 230, 170, -10], [520, 215, 180, 9], [150, 430, 150, 8], [470, 430, 160, -8], [315, 425, 140, 0], [600, 80, 110, 12], [628, 408, 96, 12]];
+    return `<div style="position:absolute;inset:0;background:${COR.indigo}"></div>${pontos('rgba(255,255,255,.1)', 24)}
+    <div style="position:absolute;left:107px;top:60px;width:580px;height:580px;border-radius:50%;background:${COR.sol}"></div>
+    <div style="position:absolute;left:-120px;bottom:-150px;width:420px;height:420px;border-radius:50%;background:${COR.coral}"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:430px;background:${COR.tinta};border-radius:90px 0 0 0"></div>
+    ${f.slice(0, 8).map((x, k) => `<div style="position:absolute;left:${pos[k][0]}px;top:${pos[k][1]}px">${figura(x, pos[k][2], `transform:rotate(${pos[k][3]}deg)`)}</div>`).join('')}
+    <div style="position:absolute;left:${M}px;top:40px;background:#fff;border-radius:18px;padding:12px 18px">${logo(32, {})}</div>
+    <div style="position:absolute;right:${M}px;top:612px;width:160px;height:160px;border-radius:50%;background:${COR.coral};display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid ${COR.tinta}"><div style="${X};font-weight:800;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#fff">${esc(p.rotulo || 'Lesson')}</div><div style="${T};font-weight:900;font-size:84px;line-height:.9;letter-spacing:-.04em;color:#fff">${esc(p.numero)}</div></div>
+    <div style="position:absolute;left:${M + 6}px;right:${M}px;top:736px">${kick(p.livro || '', COR.sol, 11)}<div style="${T};font-weight:900;font-size:${p.ts || 108}px;line-height:.9;letter-spacing:-.035em;color:#fff;margin-top:10px">${rico(p.titulo)}</div>
+      <div style="${X};font-size:15px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.82);margin-top:16px;max-width:520px">${rico(p.sub || '')}</div></div>
+    <div style="position:absolute;left:${M + 6}px;right:${M}px;bottom:44px;display:flex;align-items:center;justify-content:space-between;${X};font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)"><span>Teacher ${esc(AUTOR)}</span><span style="display:flex;gap:6px">${[COR.indigo, COR.coral, COR.sol, COR.menta].map(k => `<span style="width:26px;height:6px;border-radius:9px;background:${k}"></span>`).join('')}</span></div>`; },
   // Foto em tela cheia na parte de cima, título grande na tinta embaixo.
   foto: p => `<div style="position:absolute;inset:0;background:${COR.tinta}"></div>
     ${img(p.foto, `position:absolute;left:0;right:0;top:0;height:${p.fotoAlt || 650}px;border-radius:0 0 0 120px`, p.pos)}
