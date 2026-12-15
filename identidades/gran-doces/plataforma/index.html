@@ -177,6 +177,7 @@ textarea.in{min-height:76px;resize:vertical}
 .stl button.on{color:#fff}
 .tl{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px;color:var(--mut)}
 .tl div{display:flex;gap:8px;align-items:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:13px;color:var(--mut);background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}
 /* comprovante */
 .md{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px}
@@ -424,12 +425,15 @@ function tarefasV() {
 
 // ---------- ajustes ----------
 const CFG = [['nome', 'Nome no cupom', 'Gran Dooces', 3], ['razao', 'Razão social', '', 3], ['cnpj', 'CNPJ', '', 2], ['tel', 'Telefone / WhatsApp', '(87) 99975-0430', 2], ['insta', 'Instagram', '@grandooces', 2], ['end', 'Endereço da loja', '', 6], ['pix', 'Chave Pix (sai no cupom)', '', 3], ['rodape', 'Mensagem no fim do cupom', 'Obrigada pela preferência!', 3], ['precoFatia', 'Preço da fatia no Festival (R$)', 'ex.: 15,00', 2]];
+const FISCAL = [['ambiente', 'Ambiente', '', 2], ['ncm', 'NCM dos produtos', 'ex.: 1905.90.90', 2], ['cfop', 'CFOP', '5102', 2], ['csosn', 'CSOSN (ICMS do Simples)', '102', 2], ['ie', 'Inscrição estadual', '', 2], ['supa', 'Projeto Supabase (ref)', 'ex.: abcd1234efgh', 2]];
 function ajustes() {
   return `<div class="ph"><div><h1>Ajustes</h1><p>Dados da loja que saem no cabeçalho do cupom.</p></div></div>
     <div class="grid dash"><form class="card" id="fcfg"><div class="fg">${CFG.map(([k, l, ph, w]) => `<label class="w${w === 3 ? '' : w}">${l}<input class="in" id="cfg-${k}" name="${k}" value="${esc(cfg[k] ?? '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
     <div style="display:flex;gap:10px;margin-top:16px;align-items:center"><button class="btn p" type="submit">Salvar ajustes</button><span id="cfgok" style="color:var(--ok);font-weight:700;font-size:13.5px"></span></div></form>
-    <div class="card"><h3>Nota fiscal</h3><p style="color:var(--mut);font-size:14px">O cupom desta plataforma é um <b>comprovante de pedido, sem valor fiscal</b>. A NFC-e ou NF-e precisa ser emitida num emissor autorizado pela Sefaz (o do seu contador, o app do Sebrae/Emissor Nacional ou um sistema de PDV com certificado digital).</p>
-    <p style="color:var(--mut);font-size:14px">Em cada pedido você marca se o cliente quer nota, guarda o CPF/CNPJ dele e registra o número da nota emitida. O filtro "NF" na lista de pedidos mostra quem ainda está sem nota.</p></div></div>`;
+    <form class="card" id="fnf"><h3>Nota fiscal (NFC-e)</h3><p style="color:var(--mut);font-size:14px;margin-top:0">A nota sai pela <b>Focus NFe</b> (emissor autorizado pela Sefaz), chamada através do seu Supabase. O token da Focus fica guardado no Supabase, nunca nesta página. Comece em <b>Teste (homologação)</b>: a nota de teste não vale nada e serve para conferir tudo.</p>
+    <div class="fg">${FISCAL.map(([k, l, ph, w]) => k === 'ambiente' ? `<label class="w${w}">${l}<select class="in" name="ambiente">${[['homologacao', 'Teste'], ['producao', 'Valendo']].map(([v, t]) => `<option value="${v}" ${(cfg.ambiente || 'homologacao') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : `<label class="w${w}">${l}<input class="in" id="cfg-${k}" name="${k}" value="${esc(cfg[k] ?? '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
+    <p class="note">NCM, CFOP e CSOSN são dados fiscais: confirme com o contador antes de emitir valendo. O CNPJ usado é o do quadro ao lado.</p>
+    <div style="display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">Salvar dados fiscais</button><button class="btn" type="button" data-a="testanf">Testar conexão</button><span id="nfok" style="font-weight:700;font-size:13.5px"></span></div></form></div>`;
 }
 
 // ---------- gaveta do pedido ----------
@@ -471,8 +475,8 @@ function desenhaGaveta() {
         ${d.pag.status === 'sinal' ? `<div class="fg">${fld('pag.valor', 'Valor já pago (R$)', 'w2', 'number', 'step="0.01" min="0" inputmode="decimal"')}</div>` : ''}</div>
       <div class="sec"><h4><i>6</i>Nota fiscal</h4>
         <label class="ck"><input type="checkbox" data-nf="quer" ${d.nf.quer ? 'checked' : ''}><span style="text-decoration:none;color:inherit">Cliente quer nota fiscal</span></label>
-        ${d.nf.quer ? `<div class="fg" style="margin-top:8px">${fld('cliente.doc', 'CPF ou CNPJ do cliente', '', 'text', 'inputmode="numeric"')}${fld('nf.numero', 'Nº da nota emitida', '', 'text')}</div><label class="ck"><input type="checkbox" data-nf="emitida" ${d.nf.emitida ? 'checked' : ''}><span style="text-decoration:none;color:inherit">Nota já emitida</span></label>` : ''}
-        <div class="note">A nota é emitida no emissor da Sefaz ou do contador; aqui fica o registro.</div></div>
+        ${d.nf.quer || d.nf.chave ? `<div class="fg" style="margin-top:8px">${fld('cliente.doc', 'CPF ou CNPJ do cliente (opcional)', 'w3', 'text', 'inputmode="numeric"')}${d.nf.chave ? '' : fld('nf.numero', 'Nº da nota (se emitiu fora daqui)', 'w3', 'text')}</div>` : ''}
+        <div id="nfbox">${nfBox(d)}</div></div>
       <div class="sec" style="border:0"><h4><i>7</i>Observações</h4><textarea class="in" id="f-obs" data-k="obs" placeholder="Recado no cartão, alergias, ponto de referência…">${esc(d.obs || '')}</textarea></div>
     </div>
     <div class="df"><div class="tot"><small>Total</small><b id="totb"></b></div>
@@ -500,7 +504,7 @@ async function salvar() {
   if (!d.itens.length) { toast('Adicione pelo menos um item'); return; }
   d.itens = d.itens.filter(i => (+i.qtd || 0) > 0).map(i => ({ ...i, qtd: +i.qtd, preco: +i.preco || 0 }));
   d.desconto = +d.desconto || 0; d.taxa = +d.taxa || 0; d.pag.valor = +d.pag.valor || 0;
-  d.total = total(d); d.atualizado = Date.now();
+  d.total = total(d); d.atualizado = Date.now(); if (d.nf?.numero && !d.nf.chave) d.nf.emitida = true;
   if (!original) { d.num = Math.max(0, ...pedidos.map(p => +p.num || 0)) + 1; d.criado = Date.now(); d.hist = [{ s: d.status, t: d.criado }]; d.id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   else if (original.status !== d.status) d.hist = [...(d.hist || []), { s: d.status, t: Date.now() }];
   const { id, ...doc } = d;
@@ -518,6 +522,98 @@ async function atualiza(id, patch) {
   patch.atualizado = Date.now();
   try { if (db) await db.collection('pedidos').doc(id).update(patch); else { Object.assign(p, patch); render(false); } }
   catch (err) { toast('Não salvou: ' + (err?.message || 'tente de novo')); }
+}
+
+// ---------- NFC-e (Focus NFe via Supabase) ----------
+const nfAmb = () => cfg.ambiente === 'producao' ? 'producao' : 'homologacao';
+const focusBase = a => a === 'producao' ? 'https://api.focusnfe.com.br' : 'https://homologacao.focusnfe.com.br';
+const PAGNF = { dinheiro: '01', credito: '03', debito: '04', pix: '17' };
+const r2 = v => Math.round(v * 100) / 100;
+function agoraBR() { return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 19) + '-03:00'; }
+// rateia um valor (desconto ou frete) entre os itens, proporcional ao valor de cada um
+function rateia(brutos, v) { const s = brutos.reduce((a, b) => a + b, 0); if (!v || !s) return brutos.map(() => 0); const out = brutos.map(b => r2(v * b / s)); out[out.length - 1] = r2(out[out.length - 1] + v - out.reduce((a, b) => a + b, 0)); return out; }
+function notaDe(p) {
+  const falta = [], aviso = [], itens = (p.itens || []).filter(i => +i.qtd > 0 && +i.preco > 0);
+  const cnpj = soDig(cfg.cnpj), ncm = soDig(cfg.ncm), doc = soDig(p.cliente?.doc);
+  if (cnpj.length !== 14) falta.push('CNPJ da loja (Ajustes)');
+  if (ncm.length !== 8) falta.push('NCM com 8 dígitos (Ajustes)');
+  if (!cfg.supa) falta.push('projeto Supabase (Ajustes)');
+  if (!itens.length) falta.push('itens com preço');
+  if (doc && doc.length !== 11 && doc.length !== 14) falta.push('CPF/CNPJ do cliente válido');
+  if (p.pag?.status !== 'pago') aviso.push('o pagamento não está marcado como pago');
+  if ((p.itens || []).some(i => +i.qtd > 0 && !(+i.preco > 0))) aviso.push('itens sem preço (brinde) ficam fora da nota');
+  const brutos = itens.map(i => r2(+i.qtd * +i.preco)), frete = p.entrega?.tipo === 'entrega' ? r2(+p.taxa || 0) : 0;
+  const descs = rateia(brutos, r2(+p.desconto || 0)), fretes = rateia(brutos, frete);
+  const items = itens.map((i, k) => ({
+    numero_item: String(k + 1), codigo_produto: (i.cat || 'AV') + (i.var ? '-' + i.var.slice(0, 12) : ''), descricao: (i.nome + (i.var ? ' ' + i.var : '')).slice(0, 120),
+    codigo_ncm: ncm, cfop: soDig(cfg.cfop) || '5102', unidade_comercial: 'UN', unidade_tributavel: 'UN',
+    quantidade_comercial: +i.qtd, quantidade_tributavel: +i.qtd, valor_unitario_comercial: +i.preco, valor_unitario_tributavel: +i.preco, valor_bruto: brutos[k],
+    ...(descs[k] ? { valor_desconto: descs[k] } : {}), ...(fretes[k] ? { valor_frete: fretes[k] } : {}),
+    icms_origem: '0', icms_situacao_tributaria: soDig(cfg.csosn) || '102',
+  }));
+  const tot = r2(brutos.reduce((a, b) => a + b, 0) - descs.reduce((a, b) => a + b, 0) + frete), fp = PAGNF[p.pag?.forma] || '99';
+  const payload = {
+    cnpj_emitente: cnpj, data_emissao: agoraBR(), natureza_operacao: 'VENDA AO CONSUMIDOR', local_destino: '1',
+    presenca_comprador: p.entrega?.tipo === 'entrega' ? '4' : '1', modalidade_frete: frete ? '0' : '9',
+    ...(doc.length === 11 ? { cpf_destinatario: doc } : doc.length === 14 ? { cnpj_destinatario: doc } : {}),
+    ...(doc && p.cliente?.nome ? { nome_destinatario: p.cliente.nome.slice(0, 60) } : {}),
+    informacoes_adicionais_contribuinte: 'Pedido ' + numero(p.num) + ' - Gran Dooces',
+    items, formas_pagamento: [{ forma_pagamento: fp, valor_pagamento: tot, ...(fp === '03' || fp === '04' ? { tipo_integracao: '2' } : {}) }],
+  };
+  return { payload, falta, aviso, tot };
+}
+function nfBox(d) {
+  if (!original) return `<div class="note">Salve o pedido para poder emitir a NFC-e.</div>`;
+  const n = d.nf || {}, amb = n.amb || nfAmb();
+  if (n.chave) return `<div class="note" style="background:#E8F6EF;color:#0F5E3E"><b>NFC-e ${n.status === 'cancelado' ? 'cancelada' : 'autorizada'}</b> · nº ${esc(n.numero)} série ${esc(n.serie)}${amb === 'homologacao' ? ' · <b>TESTE, sem valor</b>' : ''}<br><span style="font-family:'DM Mono',monospace;font-size:11.5px;word-break:break-all">${esc(n.chave)}</span></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${n.danfe ? `<a class="btn s" href="${esc(focusBase(amb) + n.danfe)}" target="_blank" rel="noopener">Abrir DANFCe para imprimir</a>` : ''}${n.consulta ? `<a class="btn s g" href="${esc(n.consulta)}" target="_blank" rel="noopener">Consultar na Sefaz</a>` : ''}<button class="btn s g" type="button" data-nfst="1">Atualizar status</button></div>`;
+  const { falta, aviso, tot } = notaDe(d), env = n.status === 'enviando' || n.status === 'processando_autorizacao';
+  return `${n.msg ? `<div class="note" style="background:#FDECEE;color:#8E1022"><b>${esc(n.status === 'erro_autorizacao' ? 'Sefaz recusou' : 'Não emitiu')}:</b> ${esc(n.msg)}</div>` : ''}
+    ${falta.length ? `<div class="note">Para emitir falta: ${esc(falta.join(' · '))}.</div>` : ''}${aviso.length ? `<div class="note">Atenção: ${esc(aviso.join(' · '))}.</div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><button class="btn s ${amb === 'producao' ? 'p' : ''}" type="button" data-nfemite="1" ${falta.length || env ? 'disabled' : ''}>${env ? 'Enviando…' : `Emitir NFC-e ${amb === 'producao' ? '' : 'de teste '}· ${brl(tot)}`}</button>${env ? '<button class="btn s g" type="button" data-nfst="1">Ver resposta</button>' : ''}<button class="btn s g" type="button" data-nfjson="1">Ver dados da nota</button></div>
+    <div class="note">Salve as alterações do pedido antes de emitir: a nota usa o pedido salvo.</div>`;
+}
+let mcp = null;
+async function sql(query) {
+  mcp = mcp || await window.claude?.use?.('mcp');
+  if (!mcp) throw { code: 'sem_mcp' };
+  const r = await mcp.callTool('Supabase', 'execute_sql', { project_id: cfg.supa.trim(), query });
+  const pl = r?.payload, txt = typeof pl === 'string' ? pl : pl?.result ?? (r?.content || []).map(c => c.text || '').join('') ?? '';
+  const m = String(txt).match(/<untrusted-data-[^>]*>\s*([\s\S]*?)\s*<\/untrusted-data/);
+  const rows = JSON.parse(m ? m[1] : txt); return rows?.[0] ? Object.values(rows[0])[0] : null;
+}
+const dq = v => { const t = '$gd' + Math.random().toString(36).slice(2, 8) + '$'; return t + String(v) + t; };
+const erroMcp = e => ({ sem_mcp: 'esta visualização não pode chamar o Supabase (abra pelo link do Claude, logado)', server_not_connected: 'o conector Supabase não está ligado na sua conta do Claude', needs_reauth: 'reconecte o Supabase nas configurações do Claude', approval_required: 'é preciso permitir o Supabase para esta página', blocked_by_policy: 'sua organização bloqueou o Supabase nesta página' }[e?.code] || (e?.code === 'tool_error' ? 'o Supabase recusou: ' + String(e?.message || '').slice(0, 200) : (e?.message || e?.code || 'erro desconhecido')));
+function nfDeResposta(r, amb) {
+  const st = r?.status || 'erro', msg = r?.mensagem_sefaz && st !== 'autorizado' ? r.mensagem_sefaz : (r?.erros || []).map(x => x.mensagem).join('; ') || r?.mensagem || '';
+  return { status: st, amb, ref: r?.ref, ...(st === 'autorizado' || st === 'cancelado' ? { chave: r.chave_nfe, numero: String(r.numero || ''), serie: String(r.serie || ''), danfe: r.caminho_danfe || '', consulta: /^https:/.test(r.url_consulta_nf || '') ? r.url_consulta_nf : '', emitida: true, msg: '' } : { msg }) };
+}
+async function nfAtualiza(id, nf) { const p = pedidos.find(x => x.id === id); const novo = { ...(p?.nf || {}), ...nf, quer: true }; await atualiza(id, { nf: novo }); if (draft?.id === id) { draft.nf = { ...draft.nf, ...novo }; desenhaGaveta(); } }
+async function nfConsulta(id, tentativas = 6) {
+  const p = pedidos.find(x => x.id === id), ref = p?.nf?.ref; if (!ref) return;
+  for (let k = 0; k < tentativas; k++) {
+    await new Promise(r => setTimeout(r, k ? 2500 : 1500));
+    let r; try { r = await sql(`select gd.consultar_nfce(${dq(ref)})`); } catch (e) { toast('Não consultou: ' + erroMcp(e)); return; }
+    if (r && r.status !== 'enviando' && r.status !== 'processando_autorizacao') { const nf = nfDeResposta(r, p.nf.amb); await nfAtualiza(id, nf); toast(nf.status === 'autorizado' ? 'NFC-e autorizada' : 'A nota não foi autorizada'); return; }
+  }
+  toast('A Sefaz ainda está processando: toque em "Ver resposta" daqui a pouco');
+}
+async function nfEmite(id) {
+  const p = pedidos.find(x => x.id === id); if (!p) return;
+  const { payload, falta } = notaDe(p); if (falta.length) return toast('Falta: ' + falta.join(', '));
+  const amb = nfAmb(), ref = (amb === 'producao' ? 'gd-' : 'gdh-') + id;
+  if (amb === 'producao') { const b = $('[data-nfemite]'); if (b && !b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Confirmar: emitir nota valendo'; return; } }
+  try { await sql(`select gd.emitir_nfce(${dq(ref)}, ${dq(id)}, ${dq(amb)}, ${dq(JSON.stringify(payload))}::jsonb)`); }
+  catch (e) { return nfAtualiza(id, { status: 'erro', amb, ref, msg: erroMcp(e) }); }
+  await nfAtualiza(id, { status: 'enviando', amb, ref, msg: '' }); nfConsulta(id);
+}
+async function nfTesta() {
+  const o = $('#nfok'); o.style.color = 'var(--mut)'; o.textContent = 'Testando…';
+  if (!cfg.supa) { o.style.color = 'var(--red)'; o.textContent = 'Salve o projeto Supabase primeiro'; return; }
+  try { const r = await sql(`select jsonb_build_object('fila', to_regclass('gd.nfce') is not null, 'token', exists(select 1 from vault.decrypted_secrets where name = 'focus_token_' || ${dq(nfAmb())})) as r`);
+    o.style.color = r?.fila && r?.token ? 'var(--ok)' : 'var(--red)';
+    o.textContent = !r?.fila ? 'Supabase ok, mas falta rodar o supabase.sql' : !r?.token ? `Supabase ok, mas falta o token da Focus (${nfAmb() === 'producao' ? 'produção' : 'homologação'}) no Vault` : 'Tudo ligado ✓';
+  } catch (e) { o.style.color = 'var(--red)'; o.textContent = erroMcp(e); }
 }
 
 // ---------- cupom térmico ----------
@@ -547,7 +643,8 @@ function linhasCupom(p, cols) {
     push(sep); const fm = (FORMAS.find(f => f[0] === p.pag?.forma) || FORMAS[0])[1], ps = (PAG.find(f => f[0] === (p.pag?.status || 'pendente')) || PAG[0])[1];
     push(lr('Pagamento: ' + fm, ps)); if (p.pag?.status === 'sinal') { push(lr('Pago', n2(p.pag.valor))); push(lr('Falta pagar', n2(aReceber(p)))); }
     if (cfg.pix && p.pag?.status !== 'pago') push('Pix: ' + tira(cfg.pix));
-    if (p.nf?.emitida && p.nf?.numero) push('NF emitida no ' + tira(p.nf.numero));
+    if (p.nf?.chave) { push(sep); push('NFC-e ' + tira(p.nf.numero) + ' serie ' + tira(p.nf.serie) + (p.nf.amb === 'homologacao' ? ' (TESTE)' : '')); push('Chave de acesso:'); (p.nf.chave.replace(/\D/g, '').match(/.{1,4}/g) || []).join(' ').match(new RegExp('.{1,' + cols + '}(\\s|$)', 'g'))?.forEach(x => push(x.trim())); push('DANFCe impresso a parte'); }
+    else if (p.nf?.emitida && p.nf?.numero) push('NF emitida no ' + tira(p.nf.numero));
   }
   if (p.obs) { push(sep); wrap('Obs: ' + p.obs).forEach(push); }
   push(eq); if (!prod) { push(c('DOCUMENTO SEM VALOR FISCAL')); wrap(cfg.rodape || 'Obrigada pela preferência!').forEach(x => push(c(x.trim()))); }
@@ -584,12 +681,13 @@ async function baixarPDF(id) {
 // ---------- eventos ----------
 document.addEventListener('click', ev => {
   if (ev.target.classList?.contains('md')) return fecha();
-  const t = ev.target.closest('[data-cat],[data-tff],[data-tfdel],[data-a],[data-open],[data-f],[data-st],[data-add],[data-q],[data-rm],[data-tipo],[data-set-st],[data-pag],[data-forma],[data-cupom],[data-via],[data-larg],[data-pdf],[data-copia]');
+  const t = ev.target.closest('[data-cat],[data-tff],[data-tfdel],[data-a],[data-open],[data-f],[data-st],[data-add],[data-q],[data-rm],[data-tipo],[data-set-st],[data-pag],[data-forma],[data-cupom],[data-via],[data-larg],[data-pdf],[data-copia],[data-nfemite],[data-nfst],[data-nfjson]');
   if (!t) return;
   const D = t.dataset;
   if (D.a === 'fecha') return fecha();
   if (D.a === 'novo') return abrir(null);
   if (D.a === 'salvar') return salvar();
+  if (D.a === 'testanf') return nfTesta();
   if (D.a === 'excluir') {
     if (!t.classList.contains('arm')) { t.classList.add('arm'); t.textContent = 'Confirmar exclusão'; setTimeout(() => { t.classList.remove('arm'); t.textContent = 'Excluir'; }, 4000); return; }
     const id = original.id; fecha();
@@ -607,6 +705,9 @@ document.addEventListener('click', ev => {
   if (D.pdf) return baixarPDF(D.pdf);
   if (D.copia) { const p = pedidos.find(x => x.id === D.copia); via = 'cliente'; navigator.clipboard?.writeText(linhasCupom(p, 32).join('\n')).then(() => toast('Texto copiado'), () => toast('Não deu para copiar aqui')); return; }
   if (!draft) return;
+  if (D.nfemite) return nfEmite(draft.id);
+  if (D.nfst) { const p = pedidos.find(x => x.id === draft.id); if (p?.nf?.ref && !p.nf.chave) return nfConsulta(draft.id, 3); if (p?.nf?.chave) return toast('Nota já autorizada'); return; }
+  if (D.nfjson) { const { payload } = notaDe(draft); const w = $('#nfbox'); const pre = document.createElement('pre'); pre.style.cssText = 'font:11.5px/1.45 "DM Mono",monospace;background:var(--soft);border-radius:12px;padding:12px;overflow:auto;max-height:300px;margin-top:10px'; pre.textContent = JSON.stringify(payload, null, 2); w.querySelector('pre')?.remove(); w.append(pre); return; }
   if (D.add) {
     if (D.add === 'avulso') draft.itens.push({ nome: '', var: '', qtd: 1, preco: 0, avulso: true });
     else { const [cid, x] = D.add.split('|'), c = CAT.find(k => k.id === cid), v = c.vars[+x][0], pr = precoDe(c, +x); const ex = draft.itens.find(i => i.cat === cid && i.var === v); ex ? ex.qtd = +ex.qtd + 1 : draft.itens.push({ cat: cid, nome: c.nome, var: v, qtd: 1, preco: pr }); }
@@ -642,9 +743,9 @@ document.addEventListener('submit', async ev => {
     try { if (db) await db.collection('tarefas').doc(id).set(doc); else tarefas.push({ id, ...doc }); ev.target.reset(); document.activeElement?.blur(); render(false); $('#tf-texto')?.focus(); toast('Tarefa adicionada'); } catch (e) { toast('Não salvou: ' + (e?.message || '')); }
     return;
   }
-  if (ev.target.id !== 'fcfg') return; ev.preventDefault();
+  if (ev.target.id !== 'fcfg' && ev.target.id !== 'fnf') return; ev.preventDefault();
   const novo = Object.fromEntries(new FormData(ev.target)); cfg = { ...cfg, ...novo };
-  try { if (db) await db.doc('config/loja').set(cfg); $('#cfgok').textContent = 'Salvo ✓'; } catch (e) { toast('Não salvou: ' + (e?.message || '')); }
+  try { if (db) await db.doc('config/loja').set(cfg); const ok = $(ev.target.id === 'fnf' ? '#nfok' : '#cfgok'); ok.style.color = 'var(--ok)'; ok.textContent = 'Salvo ✓'; } catch (e) { toast('Não salvou: ' + (e?.message || '')); }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#layer').innerHTML) fecha(); });
 $('#novo').addEventListener('click', () => abrir(null));
