@@ -1,5 +1,5 @@
 <title>Gran Dooces Pedidos</title>
-<meta name="claude:search" content="Plataforma de vendas e pedidos da confeitaria Gran Dooces: painel inicial com faturamento, pedidos em aberto e entregas do dia, cadastro de pedidos com cliente, itens, endereço, checks de produção, entrega e pagamento. Tem quadro de produção, roteiro de entregas, lista de tarefas e pendências e emissão de comprovante para impressora térmica de 80 ou 58 mm. Fundo branco, azul da marca, estilo de sistema de gestão (PDV, CRM de pedidos).">
+<meta name="claude:search" content="Plataforma de vendas e pedidos da confeitaria Gran Dooces: painel inicial com faturamento, pedidos em aberto e entregas do dia, cadastro de pedidos com cliente, itens, endereço, checks de produção, entrega e pagamento. Itens do cardápio geral e do Festival de Fatias. Tem quadro de produção, roteiro de entregas, lista de tarefas e pendências e emissão de comprovante para impressora térmica de 80 ou 58 mm. Fundo branco, azul da marca, estilo de sistema de gestão (PDV, CRM de pedidos).">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -234,7 +234,12 @@ const CAT = [
   { id: 'torta', nome: 'Torta Marlene 1,8 kg', vars: [['', 209]] },
   { id: 'brownie', nome: 'Brownie com cobertura', vars: [['Chocolate', 19.99], ['Ninho', 19.99], ['Nutella', 19.99], ['Kinder Bueno', 19.99]] },
   { id: 'cxbrownie', nome: 'Caixinha de Brownies (4 sabores)', vars: [['', 69.99]] },
+  // Festival de Fatias (17/12): o preço da fatia vem de Ajustes.
+  { id: 'fatia', grupo: 'festival', nome: 'Fatia de panetone recheado', vars: ['Chocolate Nobre', 'Ninho', 'Kinder', 'Ninho com Nutella', 'Pistache', 'Dubai', 'Kinder Bueno', 'Ninho com Morango'].map(v => [v, null]) },
 ];
+const precoDe = (c, x) => c.vars[x][1] ?? (+String(cfg.precoFatia || '').replace(',', '.') || 0);
+const GRUPOS = [['geral', 'Cardápio geral'], ['festival', 'Festival de Fatias']];
+let catTab = 'geral';
 const ST = [['novo', 'Novo', '#0A62E8'], ['producao', 'Em produção', '#C9853E'], ['pronto', 'Pronto', '#1E9E6A'], ['rota', 'Saiu p/ entrega', '#0B2B6E'], ['entregue', 'Entregue', '#8A94AB'], ['cancelado', 'Cancelado', '#B5172E']];
 const stOf = k => ST.find(s => s[0] === k) || ST[0];
 const ABERTOS = ['novo', 'producao', 'pronto', 'rota'];
@@ -418,7 +423,7 @@ function tarefasV() {
 }
 
 // ---------- ajustes ----------
-const CFG = [['nome', 'Nome no cupom', 'Gran Dooces', 3], ['razao', 'Razão social', '', 3], ['cnpj', 'CNPJ', '', 2], ['tel', 'Telefone / WhatsApp', '(87) 99975-0430', 2], ['insta', 'Instagram', '@grandooces', 2], ['end', 'Endereço da loja', '', 6], ['pix', 'Chave Pix (sai no cupom)', '', 3], ['rodape', 'Mensagem no fim do cupom', 'Obrigada pela preferência!', 3]];
+const CFG = [['nome', 'Nome no cupom', 'Gran Dooces', 3], ['razao', 'Razão social', '', 3], ['cnpj', 'CNPJ', '', 2], ['tel', 'Telefone / WhatsApp', '(87) 99975-0430', 2], ['insta', 'Instagram', '@grandooces', 2], ['end', 'Endereço da loja', '', 6], ['pix', 'Chave Pix (sai no cupom)', '', 3], ['rodape', 'Mensagem no fim do cupom', 'Obrigada pela preferência!', 3], ['precoFatia', 'Preço da fatia no Festival (R$)', 'ex.: 15,00', 2]];
 function ajustes() {
   return `<div class="ph"><div><h1>Ajustes</h1><p>Dados da loja que saem no cabeçalho do cupom.</p></div></div>
     <div class="grid dash"><form class="card" id="fcfg"><div class="fg">${CFG.map(([k, l, ph, w]) => `<label class="w${w === 3 ? '' : w}">${l}<input class="in" id="cfg-${k}" name="${k}" value="${esc(cfg[k] ?? '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
@@ -442,14 +447,15 @@ const getP = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 const setP = (o, p, v) => { const ks = p.split('.'), l = ks.pop(); const t = ks.reduce((a, k) => (a[k] = a[k] || {}), o); t[l] = v; };
 const fld = (path, label, w = '', type = 'text', extra = '') => `<label class="${w}">${label}<input class="in" id="f-${path.replace(/\./g, '-')}" data-k="${path}" type="${type}" value="${esc(getP(draft, path) ?? '')}" ${extra}></label>`;
 function desenhaGaveta() {
-  const d = draft, e = d.entrega;
+  const d = draft, e = d.entrega, sc = $('.db')?.scrollTop || 0;
   document.body.style.overflow = 'hidden';
   $('#layer').innerHTML = `<div class="ov" data-a="fecha"></div><aside class="dr" role="dialog" aria-label="Pedido">
     <div class="dh"><h2>${original ? 'Pedido ' + numero(d.num) : 'Novo pedido'}</h2>${original ? pill(d.status) : ''}<button class="x" type="button" data-a="fecha" aria-label="Fechar">✕</button></div>
     <div class="db">
       <div class="sec"><h4><i>1</i>Cliente</h4><div class="fg">${fld('cliente.nome', 'Nome', 'w4', 'text', 'autocomplete="off" placeholder="Nome do cliente"')}${fld('cliente.tel', 'Telefone / WhatsApp', 'w2', 'tel', 'placeholder="(87) 9…"')}</div></div>
       <div class="sec"><h4><i>2</i>Itens</h4><div id="itens"></div>
-        <div class="cat">${CAT.flatMap(c => c.vars.map(([v, pr], x) => `<button type="button" data-add="${c.id}|${x}"><b>${esc(c.nome.replace(/ \d.*$/, ''))}${v ? ' · ' + esc(v) : ''}</b><small>${brl(pr)}</small></button>`)).join('')}<button type="button" data-add="avulso"><b>＋ Item avulso</b><small>nome e preço livres</small></button></div>
+        <div class="chips" style="margin-top:14px">${GRUPOS.map(([k, t]) => `<button type="button" class="chip ${catTab === k ? 'on' : ''}" data-cat="${k}">${t}</button>`).join('')}</div>
+        <div class="cat">${CAT.filter(c => (c.grupo || 'geral') === catTab).flatMap(c => c.vars.map(([v], x) => `<button type="button" data-add="${c.id}|${x}"><b>${esc(c.grupo === 'festival' ? 'Fatia' : c.nome.replace(/ \d.*$/, ''))}${v ? ' · ' + esc(v) : ''}</b><small>${precoDe(c, x) ? brl(precoDe(c, x)) : 'preço em Ajustes'}</small></button>`)).join('')}<button type="button" data-add="avulso"><b>＋ Item avulso</b><small>nome e preço livres</small></button></div>
         <div class="fg" style="margin-top:12px">${fld('desconto', 'Desconto (R$)', 'w2', 'number', 'step="0.01" min="0" inputmode="decimal"')}${e.tipo === 'entrega' ? fld('taxa', 'Taxa de entrega (R$)', 'w2', 'number', 'step="0.01" min="0" inputmode="decimal"') : ''}</div>
         <div class="sum" id="sum"></div></div>
       <div class="sec"><h4><i>3</i>Entrega</h4>
@@ -472,8 +478,8 @@ function desenhaGaveta() {
     <div class="df"><div class="tot"><small>Total</small><b id="totb"></b></div>
       ${original ? `<button class="btn d" type="button" data-a="excluir">Excluir</button><button class="btn" type="button" data-cupom="${esc(original.id)}">Cupom</button>` : ''}
       <button class="btn p" type="button" data-a="salvar">${original ? 'Salvar alterações' : 'Criar pedido'}</button></div></aside>`;
-  desenhaItens();
-  setTimeout(() => { if (!original) $('#f-cliente-nome')?.focus(); }, 50);
+  desenhaItens(); if (sc) $('.db').scrollTop = sc;
+  setTimeout(() => { if (!original && !sc) $('#f-cliente-nome')?.focus(); }, 50);
 }
 function desenhaItens() {
   const its = draft.itens;
@@ -578,7 +584,7 @@ async function baixarPDF(id) {
 // ---------- eventos ----------
 document.addEventListener('click', ev => {
   if (ev.target.classList?.contains('md')) return fecha();
-  const t = ev.target.closest('[data-tff],[data-tfdel],[data-a],[data-open],[data-f],[data-st],[data-add],[data-q],[data-rm],[data-tipo],[data-set-st],[data-pag],[data-forma],[data-cupom],[data-via],[data-larg],[data-pdf],[data-copia]');
+  const t = ev.target.closest('[data-cat],[data-tff],[data-tfdel],[data-a],[data-open],[data-f],[data-st],[data-add],[data-q],[data-rm],[data-tipo],[data-set-st],[data-pag],[data-forma],[data-cupom],[data-via],[data-larg],[data-pdf],[data-copia]');
   if (!t) return;
   const D = t.dataset;
   if (D.a === 'fecha') return fecha();
@@ -603,11 +609,12 @@ document.addEventListener('click', ev => {
   if (!draft) return;
   if (D.add) {
     if (D.add === 'avulso') draft.itens.push({ nome: '', var: '', qtd: 1, preco: 0, avulso: true });
-    else { const [cid, x] = D.add.split('|'), c = CAT.find(k => k.id === cid), [v, pr] = c.vars[+x]; const ex = draft.itens.find(i => i.cat === cid && i.var === v); ex ? ex.qtd = +ex.qtd + 1 : draft.itens.push({ cat: cid, nome: c.nome, var: v, qtd: 1, preco: pr }); }
+    else { const [cid, x] = D.add.split('|'), c = CAT.find(k => k.id === cid), v = c.vars[+x][0], pr = precoDe(c, +x); const ex = draft.itens.find(i => i.cat === cid && i.var === v); ex ? ex.qtd = +ex.qtd + 1 : draft.itens.push({ cat: cid, nome: c.nome, var: v, qtd: 1, preco: pr }); }
     desenhaItens(); if (D.add === 'avulso') $('#av-' + (draft.itens.length - 1))?.focus(); return;
   }
   if (D.q) { const [x, s] = D.q.split('|'); const i = draft.itens[+x]; i.qtd = Math.max(1, (+i.qtd || 0) + +s); $('#q-' + x).value = i.qtd; return somas(); }
   if (D.rm) { draft.itens.splice(+D.rm, 1); return desenhaItens(); }
+  if (D.cat) { catTab = D.cat; return desenhaGaveta(); }
   if (D.tipo) { draft.entrega.tipo = D.tipo; return desenhaGaveta(); }
   if (D.setSt) { draft.status = D.setSt; return desenhaGaveta(); }
   if (D.pag) { draft.pag.status = D.pag; return desenhaGaveta(); }
