@@ -50,7 +50,10 @@ function mapa(p) {
       <div style="${TEXTO};font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:${COR.azul}">Mapa da revisão</div>
       <div style="${TITULO};font-size:70px;line-height:.92;color:${COR.azul};margin-top:8px">As ${p.disciplinas.reduce((t, d) => t + d.dicas.length, 0)} <span style="background:${COR.azul};color:#fff;padding:0 .12em">${esc(p.palavra || 'dicas')}</span></div>
       <p style="${TEXTO};font-size:14px;line-height:1.45;color:${COR.navy};margin-top:14px;max-width:600px">${esc(p.mapaTexto || 'Cada dica traz o ponto que a banca cobra, uma explicação curta, a fonte e as questões do ENAM em que o tema caiu. Clique no tema para ir direto à página.')}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px">${p.disciplinas.map(col).join('')}</div>
+      ${p.mapaColunas
+        // muitas dicas: as disciplinas correm em 2 colunas de jornal (uma disciplina pode continuar na coluna seguinte)
+        ? `<div style="column-count:2;column-gap:30px;margin-top:26px">${p.disciplinas.map((d, i) => col(d, i).replaceAll('padding:5.5px 0', 'padding:2.6px 0').replaceAll('font-size:27px;line-height:1', 'font-size:22px;line-height:1').replaceAll('font-size:30px;color:transparent', 'font-size:24px;color:transparent').replaceAll('font-size:12.4px', 'font-size:11.6px').replace('<div>', '<div style="margin-bottom:16px">').replace('display:flex;align-items:baseline', 'display:flex;break-after:avoid;break-inside:avoid;align-items:baseline').replaceAll('display:grid;', 'display:grid;break-inside:avoid;')).join('')}</div>`
+        : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px">${p.disciplinas.map(col).join('')}</div>`}
       ${p.comoLer === false ? '' : `<div style="margin-top:22px;border:2px dashed #C9CFDB;border-radius:14px;padding:12px 16px;background:#fff;${TEXTO};font-size:12px;line-height:1.45;color:${COR.navy}"><b style="font-weight:800">Como ler:</b> ${esc(p.comoLer || 'no selo azul, a fonte (lei, tratado, resolução ou precedente); no selo vermelho, a edição e o número da questão.')} ${esc(p.fonte)}</div>`}
     </div>
     <div class="rodape"></div>
