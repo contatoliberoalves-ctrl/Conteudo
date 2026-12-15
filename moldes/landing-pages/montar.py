@@ -65,9 +65,14 @@ if P.get('conteudo'):
              (f'<div class="chips"{rv()}>' + ''.join(f'<span>{t(x)}</span>' for x in d['chips']) + '</div>' if d.get('chips') else '') + '</div></section>')
 
 if P.get('dentro'):
-    d = P['dentro']; f = d['folha']
-    blocos = ''.join(f'<div class="bloco {q(b.get("tipo", ""))}"><b>{t(b["rot"])}</b><div>{t(b["texto"])}</div></div>' for b in f['blocos'])
-    S.append(f'''<section class="banda escura"><div class="in">{cab(d)}<div class="dentro">
+    d = P['dentro']; f = d.get('folha')
+    if d.get('imagens'):
+        figs = ''.join(f'<img class="s{i}" src="assets/{q(Path(x).stem)}.webp" alt="{q(d.get("alt", "Página do material"))}" loading="lazy" width="1600" height="1131">' for i, x in enumerate(d['imagens'][:3]))
+        S.append(f'''<section class="banda escura"><div class="in">{cab(d)}<div class="dentro"><figure class="shots"{rv()}>{figs}</figure>
+<ol class="partes">{"".join(f'<li{rv(i)}><div><h3>{t(x["t"])}</h3><p>{t(x["p"])}</p></div></li>' for i, x in enumerate(d["partes"]))}</ol></div></div></section>''')
+    else:
+        blocos = ''.join(f'<div class="bloco {q(b.get("tipo", ""))}"><b>{t(b["rot"])}</b><div>{t(b["texto"])}</div></div>' for b in f['blocos'])
+        S.append(f'''<section class="banda escura"><div class="in">{cab(d)}<div class="dentro">
 <div class="folha"{rv()}><div class="fh"><span>{t(f["cab"])}</span><span>{t(f.get("pag", ""))}</span></div><h4>{t(f["titulo"])}</h4>{blocos}</div>
 <ol class="partes">{"".join(f'<li{rv(i)}><div><h3>{t(x["t"])}</h3><p>{t(x["p"])}</p></div></li>' for i, x in enumerate(d["partes"]))}</ol>
 </div></div></section>''')
@@ -117,12 +122,17 @@ cfg = {'pixel': a.pixel, 'nome': of0['nome'], 'valor': valor(of0['preco']), 'pro
 vars_ = '\n'.join(f'  --{k}:{v};' for k, v in T['vars'].items())
 out = (AQUI / 'base.html').read_text('utf8')
 for k, v in {'TITULO': q(P['titulo_pagina']), 'DESCRICAO': q(P['descricao']), 'COR_FUNDO': T['vars']['fundo'], 'FONTES': T['fontes'], 'VARS': vars_,
-             'CORPO': '\n'.join(S), 'CFG': json.dumps(cfg, ensure_ascii=False).replace('<', '\\u003c')}.items():
+             'CORPO': '\n'.join(S), 'CLASSES': ' '.join(q(c) for c in P.get('estilo', [])), 'CFG': json.dumps(cfg, ensure_ascii=False).replace('<', '\\u003c')}.items():
     out = out.replace('{{' + k + '}}', v)
 assert '{{' not in out
 dest = AQUI / 'saida' / a.id
 if dest.exists(): shutil.rmtree(dest)
 dest.mkdir(parents=True)
 (dest / 'index.html').write_text(out, 'utf8')
-if P.get('autor', {}).get('foto') and FOTO.exists(): (dest / 'assets').mkdir(); shutil.copy(FOTO, dest / 'assets' / 'autor.webp')
+(dest / 'assets').mkdir()
+if P.get('autor', {}).get('foto') and FOTO.exists(): shutil.copy(FOTO, dest / 'assets' / 'autor.webp')
+for x in P.get('dentro', {}).get('imagens', [])[:3]:  # páginas reais do material (caminho a partir da raiz do repositório)
+    from PIL import Image
+    im = Image.open(AQUI.parent.parent / x).convert('RGB'); im.thumbnail((1600, 1600)); im.save(dest / 'assets' / (Path(x).stem + '.webp'), quality=80)
+if not any((dest / 'assets').iterdir()): (dest / 'assets').rmdir()
 print('ok', dest / 'index.html', len(out) // 1024, 'kB', '· checkouts:', {k: bool(v['checkout']) for k, v in cfg['ofertas'].items()})
