@@ -41,3 +41,11 @@ O material `licao-17-ilustrada` é o exemplo. As ilustrações ficam em `ilustra
 - bloco `lado` (imagem ao lado de outro bloco: `foto`, `largura`, `legenda`, `inverte`, `bloco`);
 - bloco `olhe` (imagens com pergunta e linhas, ou com `frases` prontas: `itens: [{f, q, linhas, frases}]`, `colunas`, `alt`).
 Os mesmos campos aceitam foto: salve em `fotos/<nome>.jpg` (só licença livre, nunca foto pessoal; autor e licença em `fotos/creditos.json`), use o nome sem `il:`, a capa `"estilo": "foto"` e o bloco `creditos` na última página (obrigatório nas CC BY).
+
+## Série de lições (`licoes/`) e níveis
+As lições da sequência de aulas ficam uma por arquivo em `licoes/licao-NN.json` (um objeto com `id`, `numero`, `titulo`, `legenda`, `rotulo`, `etapas`, `paginas`); o formato e as regras estão em `licoes/LEIAME.md` e o modelo é a `licao-17.json` (10 páginas, ilustrada). Lição nova: crie o arquivo e rode `node render.mjs licao-NN`.
+`licoes/niveis.json` divide as lições em níveis (`[{id, nome, sub, cor, de, ate}]` ou `licoes: [1, 2, …]`). A divisão atual (1 a 10, 11 a 20, 21 a 30) é provisória, até o usuário mandar a dele. A partir dela o `render.mjs`:
+- põe o nome do nível na capa de cada lição;
+- gera um `programa-<id do nível>` (página `programa`: a sequência de aulas com número, título, o que se aprende e figuras);
+- copia os PDFs para `saida/_colecao/<NN Nível>/Lesson NN - Título.pdf` (e `00 - Programme.pdf`), prontos para entregar.
+Qualquer emoji do material vira ilustração 3D sozinho (o template procura pelo código unicode em `ilustra/` e, se faltar, em `ilustra/todos/`, o conjunto inteiro do `@lobehub/fluent-emoji-3d`, fora do git: recrie com `npm pack @lobehub/fluent-emoji-3d` e extraia `assets/*.webp` ali). Falta a lição 25 (não veio nos escaneados).

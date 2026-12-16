@@ -12,7 +12,7 @@ const filtro = process.argv.slice(2);
 // dados.json (identidade, capas, apoio…) + uma lição por arquivo em licoes/ (licao-01.json, licao-02.json…).
 const todos = JSON.parse(fs.readFileSync(path.join(root, 'dados.json'), 'utf8'));
 const pastaLicoes = path.join(root, 'licoes');
-if (fs.existsSync(pastaLicoes)) for (const f of fs.readdirSync(pastaLicoes).filter(f => f.endsWith('.json')).sort()) todos.push(JSON.parse(fs.readFileSync(path.join(pastaLicoes, f), 'utf8')));
+if (fs.existsSync(pastaLicoes)) for (const f of fs.readdirSync(pastaLicoes).filter(f => /^licao-.*\.json$/.test(f)).sort()) todos.push(JSON.parse(fs.readFileSync(path.join(pastaLicoes, f), 'utf8')));
 // Níveis (licoes/niveis.json: [{id, nome, sub, cor, licoes: [1, 2, …] ou de/ate}]): a capa de cada lição ganha o nome
 // do nível e sai um "programa" por nível com a sequência de aulas. Sem o arquivo, um programa só com todas.
 const arqNiveis = path.join(pastaLicoes, 'niveis.json');
