@@ -50,7 +50,7 @@ function capaFofoca(s) {
 const credito = s => s.credito ? `<div style="position:absolute;right:26px;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;${TEXTO};font-size:16px;color:rgba(255,255,255,.7);z-index:6;white-space:nowrap">${esc(s.credito)}</div>` : '';
 function capaStreamingFoto(s, ctx) {
   const l = lista(s.titulo), prog = Math.max(5, Math.min(95, s.progresso ?? 38));
-  return `<img src="${ctx.foto(s.foto)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 30%')}">
+  return `<img src="${ctx.foto(s.foto)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center 30%')};filter:brightness(${s.brilho || 1}) saturate(${s.saturacao || 1})">
     <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,31,20,.85) 0%, rgba(13,31,20,.35) 12%, rgba(13,31,20,0) 22%, rgba(13,31,20,0) 34%, rgba(13,31,20,.82) 56%, #0d1f14 78%)"></div>${credito(s)}
     <div style="position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;align-items:center;${TEXTO};font-size:24px;font-weight:600;color:rgba(243,242,234,.9);z-index:5">
       <span style="${TITULO};font-size:44px;letter-spacing:.04em;color:${K.lim}">CONSTITUCIONAL<span style="color:${K.papel}">FLIX</span></span><span>@constitucionalgabaritado</span></div>
