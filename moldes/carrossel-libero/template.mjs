@@ -1023,6 +1023,30 @@ const CAPAS = {
       </div>${pe(t)}`;
   },
   // Manchete de jornal: cabeçalho "O Libero", fios duplos, manchete e linha fina.
+  // Ética: capa na identidade da plataforma Desafio Ética Gabaritada (degradê vinho → rosa, símbolo "E" com a
+  // bolinha rosa), com as páginas de um material em leque e o celular com a tela do app. Para divulgar o desafio de
+  // Ética e seus bônus. Campos: pre (pílula), titulo ([[caixa]] rosa), ts, marca (linhas ao lado do símbolo),
+  // paginas (imagens deitadas em imagens/, a 1ª na frente), tela (print do app em imagens/), selo (linhas), leqY, texto.
+  etica(s, t) {
+    const V = '#4B1231', RS = '#F4A3C4', y = s.leqY || 640, pg = lista(s.paginas);
+    const marca = lista(s.marca || ['Ética Gabaritada', 'com Líbero · OAB 48']);
+    const E = `<svg viewBox="0 0 24 24" width="64" height="64"><rect x="5" y="4" width="4" height="16" rx="1.5" fill="#fff"/><rect x="5" y="4" width="13" height="3.6" rx="1.8" fill="#fff"/><rect x="5" y="16.4" width="13" height="3.6" rx="1.8" fill="#fff"/><rect x="5" y="10.2" width="7.4" height="3.6" rx="1.8" fill="#fff"/><circle cx="16.4" cy="12" r="2.7" fill="${RS}"/></svg>`;
+    const folha = (img, x, yy, rot, w, z) => `<img data-objeto src="../imagens/${esc(img)}" style="position:absolute;left:${x}px;top:${yy}px;width:${w}px;transform:rotate(${rot}deg);border-radius:8px;border:6px solid #fff;box-shadow:0 30px 60px rgba(38,9,25,.55);z-index:${z}">`;
+    return `<div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,#F08BB4 0%,#C94A82 24%,#812152 52%,#351022 82%,#260919 100%);z-index:0"></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.6px,transparent 1.8px);background-size:34px 34px;-webkit-mask:linear-gradient(180deg,#000,transparent 55%);z-index:0"></div>
+      <div data-anel style="position:absolute;left:-250px;bottom:-250px;width:560px;height:560px;border:78px solid ${COR.vermelho};border-radius:50%;box-sizing:border-box;z-index:1"></div>
+      <div style="position:absolute;left:90px;top:80px;display:flex;align-items:center;gap:18px;z-index:4">
+        <span style="width:92px;height:92px;border-radius:26px;background:linear-gradient(145deg,#A23568,#351022);display:grid;place-items:center;box-shadow:0 14px 30px rgba(20,4,12,.45),inset 0 0 0 2px rgba(255,255,255,.18)">${E}</span>
+        <span style="display:flex;flex-direction:column;gap:6px"><b style="font-size:36px;font-weight:800;color:#fff;letter-spacing:-.01em">${esc(marca[0])}</b><span style="font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${RS}">${esc(marca[1] || '')}</span></span></div>
+      <div style="position:absolute;left:90px;right:90px;top:220px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;z-index:4">
+        ${s.pre ? `<div style="background:#fff;color:${V};font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;border-radius:999px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="margin:0;${TITULO};font-size:${s.ts || 140}px;line-height:1.02;color:#fff">${lista(s.titulo).map(l => rico(l, { ...t, caixa: RS }).replace(/background:#F4A3C4;color:#fff/g, `background:${RS};color:${V}`)).join('<br>')}</h1>
+        ${s.texto ? `<div style="font-size:36px;font-weight:600;line-height:1.25;color:#FDEEF4;max-width:620px">${rico(s.texto, t)}</div>` : ''}</div>
+      ${pg[2] ? folha(pg[2], 30, y, -8, 600, 2) : ''}${pg[1] ? folha(pg[1], 150, y + 70, 5, 600, 2) : ''}${pg[0] ? folha(pg[0], 60, y + 170, -2, 680, 3) : ''}
+      ${s.tela ? `<div data-objeto style="position:absolute;right:70px;top:${y - 10}px;width:300px;height:640px;border-radius:46px;background:#1a0b12;padding:12px;transform:rotate(6deg);box-shadow:0 40px 80px rgba(20,4,12,.6),inset 0 0 0 2px #4b2a39;z-index:4"><img src="../imagens/${esc(s.tela)}" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block"></div>` : ''}
+      ${s.selo ? `<div data-objeto style="position:absolute;right:${s.seloX ?? 80}px;top:${s.seloY ?? 250}px;width:210px;height:210px;border-radius:50%;background:#FFD52E;color:${V};display:flex;flex-direction:column;align-items:center;justify-content:center;${TITULO};font-size:56px;line-height:.9;text-align:center;transform:rotate(-12deg);box-shadow:0 20px 40px rgba(20,4,12,.5);z-index:5">${lista(s.selo).map(esc).join('<br>')}</div>` : ''}
+      <div style="position:absolute;right:90px;top:104px;background:#fff;color:${V};font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
+  },
   manchete(s, t) {
     const fio = `<div style="height:10px;border-top:3px solid ${COR.navy};border-bottom:3px solid ${COR.navy}"></div>`;
     return `<div style="position:absolute;left:90px;right:90px;top:110px;display:flex;flex-direction:column;gap:14px;z-index:3">
@@ -1129,6 +1153,13 @@ const TIPOS = {
     const margem = s.palavra ? 110 : 180;
     const esq = lado === 'left' ? Math.max(larg, 110) : margem, dir = lado === 'right' ? Math.max(larg, 110) : margem;
     return `${pv}${area(`${kicker(s.kicker, t)}${titulo(s, t, 125, 1080 - esq - dir)}${barra(t)}${corpo(s, t, s.corpo || 42)}`, esq, dir)}`;
+  },
+  // Vitrine: uma imagem (página de material, print) em moldura branca, com título em cima e texto embaixo.
+  // Campos: kicker, titulo, img (imagens/), imgRot (graus), imgW (px), texto, corpo.
+  vitrine(s, t) {
+    return area(`${kicker(s.kicker, t)}${titulo(s, t, 110, 860)}
+      <img src="../imagens/${esc(s.img)}" style="align-self:center;width:${s.imgW || 900}px;max-width:none;transform:rotate(${s.imgRot ?? -1.5}deg);border:8px solid #fff;border-radius:10px;box-shadow:0 30px 60px rgba(8,16,40,.35);flex:none">
+      ${s.texto ? corpo(s, t, s.corpo || 38) : ''}`, 90, 90);
   },
   impacto(s, t) {
     const bloco = t === TEMAS.blue ? COR.navyFundo : COR.azul;
