@@ -14,7 +14,7 @@ const rico = s => esc(s).replace(/&lt;br&gt;/g, '<br>').replace(/\*\*(.+?)\*\*/g
   .replace(/\[\[(.+?)\]\]/g, `<span style="background:${COR.sol};padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</span>`)
   .replace(/\{\{(.+?)\}\}/g, `<b style="color:${COR.coral};font-weight:800">$1</b>`)
   .replace(/_{3,}/g, m => `<span style="display:inline-block;width:${m.length * 11}px;border-bottom:1.5px solid ${COR.tinta};height:.9em"></span>`);
-const emoji = (e, px) => String(e).startsWith('il:') ? figura(e.slice(3), px * 1.3) : `<span style="font-family:'Noto Color Emoji',sans-serif;font-size:${px}px;line-height:1">${e}</span>`;
+const emoji = (e, px) => String(e).startsWith('il:') ? figura(e.slice(3), px * 1.3) : ilArq(String(e)) ? figura(String(e), px * 1.25, 'vertical-align:middle') : `<span style="font-family:'Noto Color Emoji',sans-serif;font-size:${px}px;line-height:1">${e}</span>`;
 const tile = (e, s = 64, bg = '#fff', extra = '') => `<div style="width:${s}px;height:${s}px;border-radius:${s * .28}px;background:${bg};display:grid;place-items:center;flex:none;${extra}">${emoji(e, s * .56)}</div>`;
 const kick = (t, c = COR.indigo, px = 10) => `<div style="${X};font-size:${px}px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:${c}">${esc(t)}</div>`;
 const xp = (n, px = 12) => n ? `<div style="display:inline-flex;align-items:center;gap:5px;background:${COR.sol};color:${COR.tinta};border-radius:99px;padding:${px * .42}px ${px * .95}px;${T};font-weight:800;font-size:${px}px;white-space:nowrap;flex:none">★ +${n} XP</div>` : '';
@@ -28,12 +28,31 @@ const cacheFotos = {}, usadas = new Set();
 const foto = nome => { usadas.add(nome); return cacheFotos[nome] ??= 'data:image/jpeg;base64,' + fs.readFileSync(path.join(PASTA_FOTOS, nome + '.jpg')).toString('base64'); };
 // Ilustrações: ilustra/<nome>.webp (Fluent Emoji 3D, MIT). "il:lobster,fries,soda@coral" monta um painel com a 1ª figura maior.
 const PASTA_IL = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ilustra');
-const il = nome => cacheFotos['il:' + nome] ??= 'data:image/webp;base64,' + fs.readFileSync(path.join(PASTA_IL, nome + '.webp')).toString('base64');
+// Aceita o nome do arquivo (lobster) ou o próprio emoji (🦞): nesse caso procura pelo código unicode em ilustra/ e,
+// se não achar, em ilustra/todos/ (o conjunto inteiro, fora do git), copiando o arquivo para ilustra/.
+export const semFigura = new Set();
+const arqs = {};
+function ilArq(nome) {
+  if (nome in arqs) return arqs[nome];
+  let a = null;
+  if (/^[\w-]+$/.test(nome)) { const f = path.join(PASTA_IL, nome + '.webp'); if (fs.existsSync(f)) a = f; }
+  else if (/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(nome) && [...nome].length <= 8) {
+    const cod = [...nome].map(ch => ch.codePointAt(0).toString(16)).join('-');
+    for (const c of [cod, cod.replace(/-fe0f/g, '')]) {
+      const f = path.join(PASTA_IL, c + '.webp'), t = path.join(PASTA_IL, 'todos', c + '.webp');
+      if (fs.existsSync(f)) { a = f; break; }
+      if (fs.existsSync(t)) { fs.copyFileSync(t, f); a = f; break; }
+    }
+    if (!a) semFigura.add(nome);
+  }
+  return arqs[nome] = a;
+}
+const il = nome => { const a = ilArq(nome); if (!a) throw new Error(`ilustração não encontrada: ${nome}`); return cacheFotos['il:' + nome] ??= 'data:image/webp;base64,' + fs.readFileSync(a).toString('base64'); };
 const figura = (nome, px, extra = '') => `<img src="${il(nome)}" style="width:${px}px;height:${px}px;object-fit:contain;flex:none;${extra}">`;
 const FUNDOS_IL = ['lilas', 'coral', 'menta', 'sol', 'indigo'];
 function painel(spec, estilo, pos) {
   const dir = pos === 'direita';
-  const [nomes, corNome] = spec.slice(3).split('@'), ns = nomes.split(',');
+  const [nomes, corNome] = spec.slice(3).split('@'), ns = nomes.split(',').map(s => s.trim());
   const c = cor(corNome || FUNDOS_IL[[...nomes].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 4]), n = ns.length;
   const m = `min(74cqh, ${((dir ? 50 : 86) / (1 + .6 * (n - 1))).toFixed(1)}cqw)`;
   const ordem = ns.slice(1).filter((_, k) => k % 2 === 0).reverse().concat([ns[0]], ns.slice(1).filter((_, k) => k % 2 === 1));
@@ -467,7 +486,25 @@ function manual(p, doc, i, total) {
   return `<div style="position:absolute;inset:0;background:#fff"></div><div class="corpo" style="position:absolute;left:${M}px;right:${M}px;top:48px;height:${H - 48 - 66}px;display:flex;flex-direction:column;justify-content:space-between">${MANUAL[p.pagina]()}</div>${rodape(doc, i, COR.indigo, total)}`;
 }
 
-const TIPOS = { propostas, proposta, refino, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
+// Programa do nível: a sequência de aulas (número, título, o que se aprende e 3 figuras). O render.mjs monta sozinho
+// a partir de licoes/*.json e licoes/niveis.json: { nivel: {nome, sub, cor}, licoes: [{numero, titulo, sub, figuras}], parte, partes }.
+function programa(p, doc, i, total) {
+  const c = cor(p.nivel?.cor), cores = [COR.indigo, COR.coral, COR.menta, COR.tinta], primeira = !p.parte || p.parte === 1;
+  return `<div style="position:absolute;inset:0;background:${COR.papel}"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:${primeira ? 236 : 96}px;background:${c};border-radius:0 0 0 70px;overflow:hidden">${pontos('rgba(255,255,255,.12)', 22)}
+      <div style="position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.13)"></div>
+      <div style="position:absolute;left:${M}px;top:30px">${logo(28, { escuro: true, sub: false, fundo: '#fff', letra: c, seta: COR.tinta })}</div>
+      <div style="position:absolute;right:${M}px;top:38px;${X};font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff">Programme${p.partes > 1 ? ` · ${p.parte}/${p.partes}` : ''}</div>
+      ${primeira ? `<div style="position:absolute;left:${M}px;right:${M}px;top:92px">${kick(`${lista(p.todas || p.licoes).length} lessons · ${lista(p.todas || p.licoes).length * 100} XP`, COR.sol, 11)}<div style="${T};font-weight:900;font-size:58px;line-height:.95;letter-spacing:-.03em;color:#fff;margin-top:6px">${rico(p.nivel?.nome || 'All lessons')}</div>
+        ${p.nivel?.sub ? `<div style="${X};font-size:13px;font-weight:500;color:rgba(255,255,255,.88);margin-top:8px">${rico(p.nivel.sub)}</div>` : ''}</div>` : ''}</div>
+    <div class="corpo" style="position:absolute;left:${M}px;right:${M}px;top:${primeira ? 258 : 118}px;display:flex;flex-direction:column;gap:9px">${lista(p.licoes).map((l, k) => { const cl = cores[(l.numero ?? k) % 4];
+      return `<div style="display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid ${COR.linha};border-radius:18px;padding:9px 14px 9px 9px">
+        <div style="flex:none;width:52px;height:52px;border-radius:15px;background:${cl};color:#fff;${T};font-weight:900;font-size:23px;display:grid;place-items:center">${esc(String(l.numero).padStart(2, '0'))}</div>
+        <div style="flex:1;min-width:0"><div style="${T};font-weight:800;font-size:17.5px;line-height:1.1;color:${COR.tinta}">${esc(l.titulo)}</div><div style="${X};font-size:10.8px;line-height:1.35;color:${COR.cinza};margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${rico(l.sub || '')}</div></div>
+        <div style="display:flex;gap:5px;flex:none">${lista(l.figuras).slice(0, 3).map((e, j) => tile(e, 42, [COR.lilas, COR.coralClaro, COR.mentaClara][j])).join('')}</div>
+        <span style="width:18px;height:18px;border-radius:6px;border:1.5px solid ${COR.lavanda};flex:none"></span></div>`; }).join('')}</div>${rodape(doc, i, c, total)}`;
+}
+const TIPOS = { programa, propostas, proposta, refino, capa, licao, ficha, flashcards, cacapalavras, passaporte, certificado, plano, caderno, manual };
 export function renderDoc(doc, todos = []) {
   usadas.clear();
   // { copia: [idDoMaterial, nº da página], ...campos trocados }: reaproveita uma página de outro material.
