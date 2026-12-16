@@ -44,3 +44,5 @@ Usadas no fundo das capas. Licenças livres; crédito exigido pelas CC BY / CC B
 - `got-daenerys.jpg`: [Emilia clarke by sachyn mital.jpg](https://commons.wikimedia.org/wiki/File:Emilia_clarke_by_sachyn_mital.jpg), Sachyn Mital, CC BY-SA 3.0 (estreia da 8ª temporada de Game of Thrones, 2019)
 - `casa-de-papel-berlim.jpg`: [Money Heist Berlin character.jpg](https://commons.wikimedia.org/wiki/File:Money_Heist_Berlin_character.jpg), dronepicr, CC BY 2.0
 - `hogwarts-castelo.jpg`: [Hogwarts Castle (7119192205).jpg](https://commons.wikimedia.org/wiki/File:Hogwarts_Castle_(7119192205).jpg), Rob Young, CC BY 2.0
+- `got-jon-snow.jpg`: [Kit Harington June 2014.jpg](https://commons.wikimedia.org/wiki/File:Kit_Harington_June_2014.jpg), walterlan Papetti, CC BY-SA 2.0
+- `casa-de-papel-patras.jpg`: [Casa de Papel at Patras Carnival.jpg](https://commons.wikimedia.org/wiki/File:Casa_de_Papel_at_Patras_Carnival.jpg), theodoritsis, CC BY 2.0
