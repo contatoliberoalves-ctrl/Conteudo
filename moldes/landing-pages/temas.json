@@ -294,5 +294,42 @@
    "h1-max": "100px",
    "h2-max": "64px"
   }
+ },
+ "inquerito-grafite": {
+  "nota": "Teste de direção para o PCPE Delegado: grafite de dossiê, papel de inquérito e vermelho de carimbo; Oswald + Source Sans 3 + JetBrains Mono. Sem brasão nem marca da corporação.",
+  "fontes": "https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap",
+  "vars": {
+   "fundo": "#141416",
+   "papel": "#F3F0EA",
+   "tinta": "#141416",
+   "corpo": "#3A3A40",
+   "cinza": "#6E6E76",
+   "borda": "#E2DDD3",
+   "realce": "#F8DDD6",
+   "acento": "#C8372D",
+   "acento-texto": "#A82C23",
+   "acento-claro": "#F06A55",
+   "grad": "linear-gradient(100deg,#C8372D,#F06A55)",
+   "grad-claro": "linear-gradient(100deg,#F06A55,#F7A08F)",
+   "grad-btn": "linear-gradient(100deg,#D8463A,#B52E25)",
+   "btn-texto": "#FFFFFF",
+   "brilho": "rgba(200,55,45,.40)",
+   "foco": "#C8372D",
+   "halo": "rgba(240,106,85,.20)",
+   "halo2": "rgba(120,120,135,.20)",
+   "marca-texto": "#F7C9BF",
+   "capa0": "linear-gradient(160deg,#C8372D,#141416)",
+   "capa1": "linear-gradient(160deg,#2A2A30,#141416)",
+   "capa2": "linear-gradient(160deg,#4A4A52,#141416)",
+   "f-titulo": "'Oswald','Arial Narrow',sans-serif",
+   "f-texto": "'Source Sans 3',system-ui,sans-serif",
+   "f-rotulo": "'JetBrains Mono',ui-monospace,monospace",
+   "peso-titulo": "700",
+   "caixa-titulo": "uppercase",
+   "esp-titulo": ".01em",
+   "lh-titulo": ".95",
+   "h1-max": "92px",
+   "h2-max": "60px"
+  }
  }
 }
