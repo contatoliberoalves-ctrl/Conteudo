@@ -257,5 +257,42 @@
    "h1-max": "104px",
    "h2-max": "66px"
   }
+ },
+ "farda-marinho": {
+  "nota": "Teste de direção para o PMERJ Oficial: azul-marinho de farda, latão/dourado e papel creme; Saira Condensed + IBM Plex Sans. Sem brasão nem marca da corporação.",
+  "fontes": "https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600;700&display=swap",
+  "vars": {
+   "fundo": "#0B1626",
+   "papel": "#F5F1E8",
+   "tinta": "#0B1626",
+   "corpo": "#33405A",
+   "cinza": "#6B7487",
+   "borda": "#E1D9C6",
+   "realce": "#F4E7C2",
+   "acento": "#C99A2E",
+   "acento-texto": "#93701C",
+   "acento-claro": "#E8C063",
+   "grad": "linear-gradient(100deg,#C99A2E,#E8C063)",
+   "grad-claro": "linear-gradient(100deg,#E8C063,#F6E2A6)",
+   "grad-btn": "linear-gradient(100deg,#E8C063,#C99A2E)",
+   "btn-texto": "#0B1626",
+   "brilho": "rgba(201,154,46,.40)",
+   "foco": "#C99A2E",
+   "halo": "rgba(232,192,99,.22)",
+   "halo2": "rgba(77,110,160,.22)",
+   "marca-texto": "#F1DC9C",
+   "capa0": "linear-gradient(160deg,#C99A2E,#0B1626)",
+   "capa1": "linear-gradient(160deg,#1C2D4A,#0B1626)",
+   "capa2": "linear-gradient(160deg,#2F4C7A,#0B1626)",
+   "f-titulo": "'Saira Condensed','Arial Narrow',sans-serif",
+   "f-texto": "'IBM Plex Sans',system-ui,sans-serif",
+   "f-rotulo": "'IBM Plex Mono',ui-monospace,monospace",
+   "peso-titulo": "900",
+   "caixa-titulo": "uppercase",
+   "esp-titulo": ".005em",
+   "lh-titulo": ".9",
+   "h1-max": "100px",
+   "h2-max": "64px"
+  }
  }
 }
