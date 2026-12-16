@@ -44,7 +44,7 @@ Os mesmos campos aceitam foto: salve em `fotos/<nome>.jpg` (só licença livre, 
 
 ## Série de lições (`licoes/`) e níveis
 As lições da sequência de aulas ficam uma por arquivo em `licoes/licao-NN.json` (um objeto com `id`, `numero`, `titulo`, `legenda`, `rotulo`, `etapas`, `paginas`); o formato e as regras estão em `licoes/LEIAME.md` e o modelo é a `licao-17.json` (10 páginas, ilustrada). Lição nova: crie o arquivo e rode `node render.mjs licao-NN`.
-`licoes/niveis.json` divide as lições em níveis (`[{id, nome, sub, cor, de, ate}]` ou `licoes: [1, 2, …]`). A divisão atual (1 a 10, 11 a 20, 21 a 30) é provisória, até o usuário mandar a dele. A partir dela o `render.mjs`:
+`licoes/niveis.json` divide as lições em níveis (`[{id, nome, sub, cor, de, ate}]` ou `licoes: [1, 2, …]`). A divisão atual (Level 1: 1 a 10, Level 2: 11 a 20, Level 3: 21 a 30) foi confirmada pelo usuário. A partir dela o `render.mjs`:
 - põe o nome do nível na capa de cada lição;
 - gera um `programa-<id do nível>` (página `programa`: a sequência de aulas com número, título, o que se aprende e figuras);
 - copia os PDFs para `saida/_colecao/<NN Nível>/Lesson NN - Título.pdf` (e `00 - Programme.pdf`), prontos para entregar.
