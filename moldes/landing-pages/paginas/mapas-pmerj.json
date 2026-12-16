@@ -2,19 +2,19 @@
  "id": "mapas-pmerj",
  "tema": "farda-marinho",
  "estilo": "reto",
- "titulo_pagina": "Mapas do Edital PMERJ Oficial · {N} mapas mentais",
- "descricao": "{N} mapas mentais de todo o edital do concurso de Oficial da PMERJ (CFO, Cesgranrio): as 6 matérias da objetiva, uma página por tema, para revisar até 20/02/2027.",
+ "titulo_pagina": "Mapas do Edital PMERJ Oficial · 277 mapas mentais",
+ "descricao": "277 mapas mentais de todo o edital do concurso de Oficial da PMERJ (CFO, Cesgranrio): as 6 matérias da objetiva, uma página por tema, para revisar até 20/02/2027.",
  "prova": "2027-02-20",
  "marca": {
   "letra": "L",
   "sub": "Concurso com Líbero",
   "nome": "Mapas do Edital PMERJ"
  },
- "fixa": "{N} mapas · 6 matérias",
+ "fixa": "277 mapas · 6 matérias",
  "hero": {
-  "selo": "PMERJ · Oficial CFO · Cesgranrio · prova 20/02",
+  "selo": "PMERJ · CFO · Cesgranrio · prova 20/02",
   "titulo": "48 acertos [[separam você da farda]]",
-  "lead": "A objetiva do CFO tem 80 questões e exige 60%: 48 acertos, sem zerar nenhuma matéria. Os {N} mapas cobrem as 6 matérias do edital, de Administrativo a Penal Militar, uma página por tema, para revisar tudo antes de 20/02.",
+  "lead": "A objetiva do CFO tem 80 questões e exige 60%: 48 acertos, sem zerar nenhuma matéria. Os 277 mapas cobrem as 6 matérias do edital, de Administrativo a Penal Militar, uma página por tema, para revisar tudo antes de 20/02.",
   "cta": "Quero os mapas",
   "cta_topo": "Garantir os mapas",
   "cta_fixa": "Quero os mapas",
@@ -32,12 +32,12 @@
    }
   ],
   "etiqueta": {
-   "n": 0,
+   "n": 277,
    "texto": "mapas, uma página por tema"
   },
   "imagens": [
-   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/IMG1.png",
-   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/IMG2.png",
+   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/06-direito-penal-militar__13-crimes-contra-autoridade-e-disciplina.png",
+   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/07-direitos-humanos__18-letalidade-policial-e-adpf-635.png",
    "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/pack/capa.png"
   ]
  },
@@ -80,7 +80,7 @@
   "lead": "Os mapas seguem o Anexo II do edital, matéria por matéria, com a legislação em vigor na publicação, como manda o item 10.18. A Emenda Constitucional 142/2026 já está dentro.",
   "numeros": [
    {
-    "n": 0,
+    "n": 277,
     "t": "mapas mentais"
    },
    {
@@ -96,14 +96,54 @@
     "t": "vagas no CFO"
    }
   ],
-  "itens": []
+  "itens": [
+   {
+    "i": "53",
+    "t": "Direito Administrativo",
+    "p": "Organização, princípios, atos, poderes, responsabilidade, licitações (Lei 14.133), improbidade, LGPD, PAD, a Lei Orgânica das PMs (Lei 14.751) e o Estatuto da PMERJ."
+   },
+   {
+    "i": "45",
+    "t": "Direito Constitucional",
+    "p": "Direitos e garantias, remédios, organização do Estado e dos Poderes, controle, militares dos Estados, segurança pública (art. 144) e a Constituição do RJ."
+   },
+   {
+    "i": "45",
+    "t": "Direito Penal",
+    "p": "Teoria do crime, penas, prescrição e os crimes do Código Penal, até os crimes contra o Estado Democrático."
+   },
+   {
+    "i": "33",
+    "t": "Leis Penais Especiais",
+    "p": "Hediondos, abuso de autoridade, tortura, drogas, desarmamento, Maria da Penha, organização criminosa, trânsito, lavagem e a Lei 15.358/2026 das facções."
+   },
+   {
+    "i": "56",
+    "t": "Processo Penal",
+    "p": "Inquérito, provas, prisões e audiência de custódia, ação penal, competência, júri, nulidades, recursos, execução penal e ANPP."
+   },
+   {
+    "i": "18",
+    "t": "Direito Penal Militar",
+    "p": "Crime militar (art. 9º do CPM), aplicação da lei, penas, sursis, livramento, ação penal e os crimes militares em espécie."
+   },
+   {
+    "i": "27",
+    "t": "Direitos Humanos",
+    "p": "Teoria, sistemas global e interamericano, controle de convencionalidade, ADPF 635, caso Favela Nova Brasília, igualdade racial e grupos vulneráveis."
+   }
+  ]
  },
  "dentro": {
   "rot": "Por dentro",
   "titulo": "Um tema, [[uma página]]",
   "lead": "Páginas reais do material.",
   "alt": "Mapa mental do pack PMERJ Oficial",
-  "imagens": [],
+  "imagens": [
+   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/01-direito-administrativo__43-estatuto-pmerj-443-i.png",
+   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/02-direito-constitucional__42-constituicao-rj-seguranca-publica-e-pmerj.png",
+   "moldes/concurso-libero/kits/pmerj-cfo/mapas/saida/png/06-direito-penal-militar__01-crime-militar-art-9.png"
+  ],
   "partes": [
    {
     "t": "Em uma frase",
@@ -158,7 +198,7 @@
  },
  "ofertas": {
   "rot": "O pack",
-  "titulo": "{N} mapas [[por menos de R$ 30]]",
+  "titulo": "277 mapas [[por menos de R$ 30]]",
   "lead": "Pagamento único e acesso imediato.",
   "lista": [
    {
@@ -169,7 +209,7 @@
     "destaque": true,
     "checkout": "",
     "itens": [
-     "{N} mapas em PDF, um por tema",
+     "277 mapas em PDF, um por tema",
      "As 6 matérias da objetiva",
      "Uma questão para treinar em cada mapa",
      "PDF por matéria e um PDF com tudo"
@@ -218,7 +258,7 @@
  ],
  "final": {
   "titulo": "Chegue em 20/02 [[com as 6 matérias revisadas]]",
-  "lead": "{N} mapas, uma página por tema.",
+  "lead": "277 mapas, uma página por tema.",
   "cta": "Quero os mapas"
  },
  "rodape": "Mapas do Edital · Concurso com Líbero · material independente, sem vínculo com a PMERJ, a SEPM ou a Fundação Cesgranrio"
