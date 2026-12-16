@@ -1,0 +1,66 @@
+{
+  "id": 1,
+  "bloco": "Advocacia e inscrição",
+  "tema": "Atividades privativas",
+  "tema2": "da advocacia",
+  "faixa": "Postular e aconselhar é *coisa de advogado*",
+  "decor": ["balanca", "tribunal", "maleta"],
+  "boneco": "apontando_direita",
+  "frase": "Só o **advogado inscrito na OAB** pode ==postular ao Judiciário== e prestar **consultoria, assessoria e direção jurídicas**. O habeas corpus fica de fora, e alguns juizados também.",
+  "diagrama": {
+    "tipo": "arvore",
+    "titulo": "O art. 1º em 5 ramos",
+    "centro": "Art. 1º",
+    "ramos": [
+      {"t": "Postulação", "d": "a órgão do Poder Judiciário (inciso I)"},
+      {"t": "Consultoria", "d": "consultoria, assessoria e direção jurídicas (II)"},
+      {"t": "Habeas corpus", "d": "não é privativo: qualquer pessoa impetra (§1º)"},
+      {"t": "Visto", "d": "ato constitutivo de PJ só se registra com visto (§2º)"},
+      {"t": "Divulgação", "d": "proibido anunciar advocacia com outra atividade (§3º)"}
+    ]
+  },
+  "banca": "A FGV diz que o **habeas corpus** exige advogado em tribunal superior, ou esquece a ==exceção da ME e da EPP== no visto. Também cobra a advocacia anunciada junto com outra profissão.",
+  "caixas": [
+    {"rotulo": "É privativo", "ic": "balanca", "cor": "vinho", "itens": [
+      {"ic": "tribunal", "t": "Postulação a órgão do **Poder Judiciário** (inciso I)"},
+      {"ic": "maleta", "t": "**Consultoria, assessoria e direção** jurídicas (inciso II)"},
+      {"ic": "pagina", "t": "Visto em ato constitutivo de PJ, ==sob pena de nulidade== (§2º)"}
+    ]},
+    {"rotulo": "Não precisa de advogado", "ic": "aberto", "cor": "verde", "itens": [
+      {"ic": "correntes", "t": "**Habeas corpus**, em qualquer instância ou tribunal (§1º)"},
+      {"ic": "balao", "t": "Juizado Especial Cível até 20 salários mínimos (Lei 9.099, art. 9º)"},
+      {"ic": "advogado", "t": "Justiça do Trabalho: o **jus postulandi** da CLT (art. 791)"}
+    ]},
+    {"rotulo": "Visto e divulgação", "ic": "pagina", "cor": "ameixa", "itens": [
+      {"ic": "escritorio", "t": "**ME e EPP** dispensam o visto (LC 123/2006, art. 9º, §2º)"},
+      {"ic": "vedado", "t": "Advogado de órgão ligado à Junta Comercial !!não!! pode vistar"},
+      {"ic": "megafone", "t": "!!Proibido!! divulgar advocacia junto com outra atividade, nem em placa ou site"}
+    ]},
+    {"rotulo": "Exige advogado?", "ic": "pergunta", "cor": "framboesa", "tabela": {
+      "cab": ["Situação", "Advogado?"],
+      "linhas": [
+        ["Habeas corpus no STF", "++Não++"],
+        ["Mandado de segurança", "!!Sim!!"],
+        ["JEC até 20 SM, 1º grau", "++Não++"],
+        ["Contrato social de Ltda.", "!!Sim!!, visto"],
+        ["Ato constitutivo de ME", "++Não++"]
+      ]
+    }}
+  ],
+  "memo": {"a": "Habeas corpus", "sep": "≠", "b": "ato privativo"},
+  "questao": {
+    "afirmativa": "A impetração de habeas corpus perante o STF é atividade privativa de advogado regularmente inscrito na OAB.",
+    "gabarito": "errado",
+    "explica": "O §1º do art. 1º tira o HC da atividade privativa, em qualquer instância ou tribunal."
+  },
+  "exemplo": "Joana quer registrar na Junta Comercial uma Ltda. que fatura R$ 10 milhões por ano, sem visto de advogado. A Junta não pode registrar: sem visto, o ato é nulo. Se fosse uma ME, o visto seria dispensado.",
+  "pegadinha": "Trocar \"qualquer pessoa impetra HC\" por \"no STF, só advogado impetra HC\". O §1º vale para **qualquer instância ou tribunal**.",
+  "passos": [
+    "É postulação em juízo ou consultoria jurídica?",
+    "É habeas corpus? Então é livre.",
+    "É juizado ou Justiça do Trabalho com exceção legal?",
+    "É ato constitutivo de PJ? Visto, salvo ME e EPP."
+  ],
+  "fixar": ["HC é livre em qualquer tribunal", "Sem visto, ato constitutivo nulo", "ME e EPP dispensam o visto"],
+  "base": "Lei 8.906/94 (EOAB), art. 1º; ADI 1127; Lei 9.099/95, art. 9º; CLT, art. 791; LC 123/2006, art. 9º, § 2º; Regulamento Geral, art. 2º"
+}
