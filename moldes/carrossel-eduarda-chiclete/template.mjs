@@ -1,0 +1,287 @@
+// Carrossel Eduarda Chiclete: identidade nova da Eduarda Caraciolo (rosa chiclete, vinho-amora e creme),
+// a mesma do site. Papel quadriculado, títulos Inter Tight 800 bem apertados, asterisco gordo, selo-estrela,
+// molduras de seleção com alças, cards com sombra sólida e microtexto em Space Mono.
+// Cada slide: 1080×1350. Cabeçalho (nome · selo-estrela · Direito Civil) e rodapé (@ · página) em todos.
+
+const FONTES = 'https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Space+Mono:wght@400;700&family=Caveat:wght@700&family=Noto+Color+Emoji&display=swap';
+export const COR = { rosa: '#FF8AC6', rosa2: '#E9529A', vinho: '#6B1236', amora: '#8E1F4E', creme: '#F8EDE6', blush: '#FFD3E7', tinta: '#2B0D1A', branco: '#FFF7F2' };
+const ARROBA = '@eduardacaraciolo';
+
+// fundos: base do título, do texto, do destaque {x} e do quadriculado
+const FUNDOS = {
+  creme: { bg: COR.creme, tit: COR.vinho, txt: COR.tinta, hl: COR.rosa, el: COR.rosa, card: COR.vinho, grade: 'rgba(107,18,54,.07)', cab: COR.tinta },
+  blush: { bg: COR.blush, tit: COR.vinho, txt: COR.tinta, hl: COR.rosa2, el: COR.rosa2, card: COR.vinho, grade: 'rgba(107,18,54,.08)', cab: COR.tinta },
+  rosa: { bg: COR.rosa, tit: COR.branco, txt: COR.tinta, hl: COR.vinho, el: COR.vinho, card: COR.vinho, grade: 'rgba(255,255,255,.22)', cab: COR.tinta },
+  vinho: { bg: COR.vinho, tit: COR.branco, txt: COR.branco, hl: COR.rosa, el: COR.rosa, card: COR.rosa, grade: 'rgba(255,255,255,.07)', cab: COR.branco },
+};
+const ESTRELA = 'polygon(50% 0%,58% 9.8%,69.1% 3.8%,72.8% 15.9%,85.4% 14.6%,84.1% 27.2%,96.2% 30.9%,90.2% 42%,100% 50%,90.2% 58%,96.2% 69.1%,84.1% 72.8%,85.4% 85.4%,72.8% 84.1%,69.1% 96.2%,58% 90.2%,50% 100%,42% 90.2%,30.9% 96.2%,27.2% 84.1%,14.6% 85.4%,15.9% 72.8%,3.8% 69.1%,9.8% 58%,0% 50%,9.8% 42%,3.8% 30.9%,15.9% 27.2%,14.6% 14.6%,27.2% 15.9%,30.9% 3.8%,42% 9.8%)';
+const NUVEM = (() => { const p = []; for (let i = 0; i < 360; i += 4) { const r = i * Math.PI / 180, R = 47 + 3.2 * Math.abs(Math.sin(r * 5)); p.push(`${(50 + R * Math.cos(r)).toFixed(1)}% ${(50 + R * Math.sin(r)).toFixed(1)}%`); } return `polygon(${p.join(',')})`; })();
+
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const ast = (cor = 'currentColor', cls = '') => `<svg class="ast ${cls}" viewBox="0 0 100 100" aria-hidden="true">${[0, 45, 90, 135].map(r => `<rect x="40" y="3" width="20" height="94" rx="10" fill="${cor}" transform="rotate(${r} 50 50)"/>`).join('')}</svg>`;
+// marcação: **negrito**, {destaque na cor do fundo}, *cursiva*, __sublinhado__, (*) asterisco, \n quebra
+export const fmt = s => esc(s)
+  .replace(/\(\*\)/g, '<i class="astx">' + ast() + '</i>')
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+  .replace(/\{(.+?)\}/g, '<span class="hl">$1</span>')
+  .replace(/__(.+?)__/g, '<u>$1</u>')
+  .replace(/\*(.+?)\*/g, '<em class="cur">$1</em>')
+  .replace(/\n/g, '<br>');
+const plano = s => String(s ?? '').replace(/\(\*\)|\*\*|[{}*_]|\n/g, ' ').replace(/\s+/g, ' ').trim();
+const ic = {
+  casa: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', lupa: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  mais: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>', cor: '<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  com: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', env: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', salvar: '<path d="M6 3h12v18l-6-5-6 5z"/>',
+};
+const svg = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+const barraIG = () => `<div class="barra-ig">${['casa', 'lupa', 'mais', 'cor', 'user'].map(k => svg(k)).join('')}</div>`;
+
+// área com ajuste automático: título (data-titulo) e corpo (data-corpo)
+const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo style="font-size:${px}px">${fmt(t)}</h1>` : '';
+const par = (t, cls = 'txt') => t ? `<p class="${cls}" data-corpo>${fmt(t)}</p>` : '';
+const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><i></i><p data-corpo>${fmt(t)}</p></div>` : '';
+const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
+const micro = (t, cls) => { const s = plano(t); return s ? `<div class="micro ${cls}" data-livre aria-hidden="true">${Array(14).fill(esc(s)).join(' ')}</div>` : ''; };
+const foto = (src, cls = '', s = {}) => src
+  ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
+  : `<div class="foto ${cls} vazia"><span>foto</span></div>`;
+
+function corpo(s, c, imgs, n, total, avisos) {
+  const t = s.tipo || 'texto';
+  const F = k => s[k] ? (imgs[s[k]] || (avisos.push(`slide ${n}: falta a foto ${s[k]}`), '')) : null;
+  switch (t) {
+    case 'capa': {
+      const f = F('foto');
+      if (f !== null) return `<div class="area capa-f" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 112)}${par(s.texto, 'txt grande')}</div>
+        <div class="capa-foto">${foto(f, 'moldura', s)}${s.selo2 ? `<span class="est est-foto"><span>${fmt(s.selo2)}</span></span>` : ''}</div>${ast(FUNDOS[s.fundo || 'rosa'].el, 'deco d1')}`;
+      return `<div class="area capa" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 132)}${s.itens ? `<ul class="itens">${s.itens.map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>` : ''}${par(s.texto, 'txt grande')}${s.botao ? sel(s.botao, 'cheio') : ''}</div>
+        ${micro(s.titulo, 'm1')}${micro(s.titulo, 'm2')}${ast(FUNDOS[s.fundo || 'rosa'].el, 'deco d2')}`;
+    }
+    case 'texto':
+      return `<div class="area texto" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 108)}${(s.paragrafos || [s.texto]).filter(Boolean).map(p => par(p)).join('')}${sel(s.nota, s.notaCheia ? 'cheio' : '')}</div>`;
+    case 'lista':
+      return `<div class="area lista" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 104)}${par(s.texto)}
+        <ul class="itens">${(s.itens || []).map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>${sel(s.nota, 'cheio')}</div>`;
+    case 'cards':
+      return `<div class="area cards" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 104)}
+        <div class="duo-cards">${[s.a, s.b].map((x, k) => `<div class="card c${k}"><span class="pts">•••</span><p data-corpo><span>${fmt(x)}</span></p>${barraIG()}</div>`).join('')}</div>${par(s.texto)}</div>`;
+    case 'passos': {
+      const it = s.itens || [];
+      return `<div class="area passos" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 110)}${par(s.texto, 'txt centro')}
+        <div class="zig n${it.length}">${it.map((x, k) => `<div class="pz ${k % 2 ? 'b' : 'a'}"><span class="num">${k + 1}</span><b data-corpo>${fmt(x)}</b></div>`).join('')}
+        <svg class="linha" viewBox="0 0 ${(it.length - 1) * 100 || 1} 100" preserveAspectRatio="none"><polyline points="${it.map((_, k) => `${k * 100},${k % 2 ? 100 : 0}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+        ${sel(s.nota, 'cheio')}</div>`;
+    }
+    case 'item':
+      return `<div class="area item" data-area><div class="item-top"><span class="est est-num"><span>${esc(s.numero ?? n - 1)}</span></span>${sob(s.kicker)}</div>
+        ${tit(s.titulo, s.ts || 150)}${s.fala ? `<div class="bal" data-corpo>${svg('user', 'ico-b')}${fmt(s.fala)}</div>` : ''}${par(s.texto)}${s.tags ? `<div class="tags">${s.tags.map(x => `<span>${fmt(x)}</span>`).join('')}</div>` : ''}
+        ${s.dica ? `<div class="dica"><span class="rot">${ast()}${esc(s.rotulo || 'dica')}</span><p data-corpo>${fmt(s.dica)}</p></div>` : ''}</div>`;
+    case 'caso':
+      return `<div class="area caso" data-area><div class="item-top"><span class="est est-num"><span>${esc(s.numero ?? n - 1)}</span></span><p class="sob">${ast()}caso ${esc(s.numero ?? '')}${s.area ? ` · ${esc(s.area)}` : ''}</p></div>
+        <div class="folha"><p class="txt" data-corpo style="font-size:${s.tc || 40}px">${fmt(s.texto)}</p></div>
+        <div class="barra-perg">${ast()}<b data-corpo>${fmt(s.pergunta || 'Qual a medida judicial cabível?')}</b></div></div>`;
+    case 'gabarito':
+      return `<div class="area gabarito" data-area>${sob(s.kicker || 'gabarito')}${tit(s.titulo, s.ts || 104)}
+        <ol class="gab">${(s.itens || []).map((x, k) => `<li><span class="n">${String(k + 1 + (s.inicio || 0)).padStart(2, '0')}</span><p data-corpo>${fmt(x)}</p></li>`).join('')}</ol>${par(s.texto)}</div>`;
+    case 'pergunta':
+      return `<div class="area pergunta" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 96)}
+        <div class="chat"><div class="msg dela"><span class="quem">${esc(s.quem || 'aluna')}</span><p data-corpo>${fmt(s.fala)}</p></div>
+        ${s.resposta ? `<div class="msg minha"><span class="quem">Eduarda</span><p data-corpo>${fmt(s.resposta)}</p></div>` : ''}${s.nota ? `<div class="nota-dm"><s>${esc(s.nota[0])}</s>${ast()}<b>${esc(s.nota[1])}</b></div>` : ''}</div>${par(s.texto)}</div>`;
+    case 'dado':
+      return `<div class="area dado" data-area>${sob(s.kicker)}<div class="numero" data-titulo style="font-size:${s.tn || 250}px">${fmt(s.numero)}</div>${tit(s.titulo, s.ts || 64)}${par(s.texto)}${s.fonte ? `<p class="fonte">${fmt(s.fonte)}</p>` : ''}</div>`;
+    case 'foto': {
+      const f = F('foto');
+      return `<div class="area foto-s" data-area>${tit(s.titulo, s.ts || 72)}<div class="foto-g">${foto(f, 'moldura grande', s)}</div>${sel(s.legenda, 'cheio leg')}</div>`;
+    }
+    case 'compara':
+      return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
+        <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
+    case 'destaque':
+      return `<div class="area destaque" data-area>${ast(FUNDOS[s.fundo || 'vinho'].el, 'ast-gde')}${tit(s.titulo, s.ts || 96)}${par(s.texto, 'txt grande')}</div>`;
+    case 'cta': {
+      const f = F('foto');
+      return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
+        <div class="acoes-ig">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div>
+        ${f !== null ? `<div class="cta-foto">${foto(f, 'moldura', s)}</div>${ast(COR.rosa, 'deco d3')}` : ''}`;
+    }
+    default:
+      avisos.push(`slide ${n}: tipo "${t}" não existe`);
+      return '';
+  }
+}
+
+export function renderCarrossel(c) {
+  const imgs = c._imgs || {}, avisos = [];
+  const total = c.slides.length;
+  const slides = c.slides.map((s, i) => {
+    const n = i + 1, fundo = s.fundo || (s.tipo === 'capa' ? 'rosa' : s.tipo === 'cta' ? 'vinho' : 'creme');
+    if (!FUNDOS[fundo]) avisos.push(`slide ${n}: fundo "${fundo}" não existe (creme, blush, rosa, vinho)`);
+    const f = FUNDOS[fundo] || FUNDOS.creme;
+    const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
+    return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'}" style="left:${i * 1080}px;${estilo}">
+      <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
+      ${corpo(s, c, imgs, n, total, avisos)}
+      <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span><em>${String(n).padStart(2, '0')}/${String(total).padStart(2, '0')}</em></footer>
+    </section>`;
+  }).join('');
+  const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>${CSS}</style></head>
+<body style="width:${total * 1080}px">${slides}</body></html>`;
+  return { html, total, avisos };
+}
+
+const CSS = `
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:1350px;position:relative;font-family:'Inter Tight','Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;color:var(--txt);
+  background:linear-gradient(var(--grade) 1.5px,transparent 1.5px) 0 0/54px 54px,linear-gradient(90deg,var(--grade) 1.5px,transparent 1.5px) 0 0/54px 54px,var(--bg)}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ast{width:1em;height:1em;display:inline-block;flex:none}
+.astx{display:inline-block;width:.62em;height:.62em;vertical-align:.04em;margin:0 .04em;color:var(--el)}.astx .ast{width:100%;height:100%}
+.f-rosa .astx{color:var(--hl)}
+b{font-weight:800}.hl{color:var(--hl)}u{text-decoration-thickness:3px;text-underline-offset:6px}
+.cur{font:700 1.15em/0.8 Caveat,cursive;color:var(--hl);letter-spacing:0}
+/* cabeçalho e rodapé */
+.cab{position:absolute;left:64px;right:64px;top:46px;display:flex;justify-content:space-between;align-items:center;color:var(--cab);font-size:19px;line-height:1.05;z-index:3}
+.cab p{width:300px}.cab p b{display:block;font-weight:700}.cab .dir{text-align:right}
+.est{display:grid;place-items:center;clip-path:${ESTRELA};text-align:center;font-weight:800;letter-spacing:-.03em;line-height:1}
+.est-cab{width:78px;height:78px;background:var(--el);color:var(--bg);font-size:17px}
+.f-rosa .est-cab{background:var(--hl);color:${COR.rosa}}
+.rod{position:absolute;left:64px;right:64px;bottom:44px;display:flex;align-items:center;gap:18px;color:var(--cab);font-size:19px;z-index:3}
+.rod b{font-weight:800}.rod span{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 15px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.rod em{font:700 15px 'Space Mono',monospace;font-style:normal;opacity:.7}.ico-s{width:20px;height:20px}
+/* área de conteúdo */
+.area{position:absolute;left:84px;right:84px;top:170px;bottom:120px;display:flex;flex-direction:column;justify-content:center;gap:30px;z-index:2}
+.tit{color:var(--tit);font-weight:800;letter-spacing:-.055em;line-height:.93}
+.tit b{font-weight:900}
+.txt{font-size:39px;line-height:1.25;letter-spacing:-.015em;color:var(--txt)}
+.txt.grande{font-size:43px}.txt.centro{text-align:center}
+.sob{display:flex;align-items:center;gap:12px;font:700 23px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tit)}
+.sob .ast{width:24px;height:24px;color:var(--el)}.f-rosa .sob .ast{color:var(--hl)}
+/* moldura de seleção */
+.sel{position:relative;align-self:flex-start;border:2.5px solid var(--sc,${COR.vinho});background:var(--sf,#fff);padding:20px 30px;color:${COR.tinta};max-width:100%}
+.sel>i{position:absolute;width:16px;height:16px;background:var(--sc,${COR.vinho})}
+.sel>i:nth-child(1){left:-9px;top:-9px}.sel>i:nth-child(2){right:-9px;top:-9px}.sel>i:nth-child(3){left:-9px;bottom:-9px}.sel>i:nth-child(4){right:-9px;bottom:-9px}
+.sel p{font-size:37px;line-height:1.22;letter-spacing:-.02em}
+.sel.k p{font-size:34px}
+.sel.cheio{--sf:${COR.vinho};--sc:${COR.vinho};color:${COR.branco};transform:rotate(-1.2deg)}
+.sel.cheio .hl,.sel.cheio .astx{color:${COR.rosa}}
+.f-vinho .sel.cheio{--sf:${COR.rosa};--sc:${COR.rosa};color:${COR.tinta}}.f-vinho .sel.cheio .hl,.f-vinho .sel.cheio .astx{color:${COR.vinho}}
+.f-vinho .sel:not(.cheio){--sc:${COR.rosa};--sf:transparent;color:${COR.branco}}
+.f-rosa .sel:not(.cheio){--sf:${COR.branco}}
+/* microtexto e decoração */
+.micro{position:absolute;width:250px;font:400 15px/1.25 'Space Mono',monospace;letter-spacing:.05em;color:var(--tit);opacity:.22;overflow:hidden;height:330px;z-index:1}
+.micro.m1{right:-40px;top:610px}.micro.m2{left:-70px;bottom:150px}
+.deco{position:absolute;z-index:1}
+.deco.d1{width:170px;height:170px;left:520px;bottom:150px;transform:rotate(12deg)}
+.deco.d2{width:150px;height:150px;right:70px;bottom:130px;transform:rotate(14deg)}
+.deco.d4{width:190px;height:190px;right:-40px;bottom:-30px;transform:rotate(-10deg);opacity:.95}
+.deco.d3{width:130px;height:130px;left:430px;bottom:120px;transform:rotate(-8deg)}
+/* fotos */
+.foto{overflow:hidden;background:${COR.blush};position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.duo img{filter:grayscale(1) contrast(1.08) brightness(1.06)}
+.foto.duo::after{content:"";position:absolute;inset:0;background:${COR.rosa};mix-blend-mode:multiply;opacity:.6}
+.foto.vazia{display:grid;place-items:center;font:700 22px 'Space Mono',monospace;color:${COR.vinho};opacity:.5}
+.moldura{border:6px solid ${COR.branco};box-shadow:14px 14px 0 var(--card)}
+/* capa */
+.capa{justify-content:center}
+.capa .tit{text-wrap:balance}
+.capa-f{top:180px;bottom:auto;height:560px;justify-content:flex-start}
+.capa-foto{position:absolute;right:64px;bottom:120px;width:470px;height:560px;z-index:2}
+.capa-foto .foto{width:100%;height:100%}
+.t-capa .capa-f .txt{max-width:430px}
+.capa-f:has(.txt){height:auto;bottom:120px}
+.capa-f .txt{margin-top:auto;max-width:440px}
+.est-foto{position:absolute;left:-60px;top:-50px;width:130px;height:130px;background:${COR.vinho};color:${COR.branco};font-size:24px;padding:20px}
+.f-vinho .est-foto{background:${COR.rosa};color:${COR.vinho}}
+/* texto e lista */
+.texto{gap:34px}
+.itens{list-style:none;display:grid;gap:28px}
+.itens li{display:flex;gap:20px;align-items:flex-start}
+.itens li>.ast{width:42px;height:42px;margin-top:3px;color:var(--el)}
+.f-rosa .itens li>.ast{color:var(--hl)}
+.itens p{font-size:42px;line-height:1.24;letter-spacing:-.015em}
+/* cards duplos */
+.duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.card{border-radius:30px;padding:30px 30px 26px;display:flex;flex-direction:column;gap:16px;min-height:480px}
+.card.c0{background:${COR.rosa};color:${COR.tinta};transform:rotate(-3deg)}
+.card.c1{background:${COR.vinho};color:${COR.branco};transform:rotate(3deg)}
+.f-rosa .card.c0{background:${COR.branco}}.f-vinho .card.c1{background:${COR.branco};color:${COR.tinta}}
+.card.c1 .hl{color:${COR.rosa}}.card.c0 .hl{color:${COR.vinho}}.f-vinho .card.c1 .hl{color:${COR.rosa2}}
+.card .pts{font-size:40px;line-height:.4;text-align:center;letter-spacing:4px;font-weight:900}
+.card p{font-size:44px;line-height:1.04;letter-spacing:-.045em;text-align:center;flex:1;display:flex;align-items:center;justify-content:center}
+.barra-ig{display:flex;justify-content:space-around;opacity:.9}.barra-ig .ico{width:34px;height:34px}
+/* passos em zigue-zague */
+.zig{position:relative;height:330px;margin:10px 0;color:var(--el)}
+.f-rosa .zig{color:${COR.branco}}
+.zig .linha{position:absolute;left:110px;top:46px;height:150px;width:calc(100% - 220px);z-index:0}
+.pz{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;width:220px;margin-left:-110px;z-index:1}
+.pz.a{top:0}.pz.b{top:150px}
+.num{width:92px;height:92px;border-radius:50%;background:${COR.branco};color:${COR.vinho};border:4px solid currentColor;display:grid;place-items:center;font:800 50px 'Inter Tight';letter-spacing:-.04em}
+.f-rosa .num{border-color:${COR.branco}}
+.pz b{font-size:40px;letter-spacing:-.04em;color:var(--txt);text-align:center;line-height:1.02}
+${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-child(${j + 1}){left:calc(110px + (100% - 220px) * ${j}/${k - 1})}`).join('')).join('')}
+/* item, caso */
+.item-top{display:flex;align-items:center;gap:22px}
+.est-num{width:140px;height:140px;background:var(--el);color:var(--bg);font-size:54px;flex:none}
+.f-rosa .est-num{background:var(--hl);color:${COR.rosa}}
+.bal{position:relative;align-self:flex-start;background:#fff;color:${COR.tinta};border-radius:30px 30px 30px 6px;padding:26px 32px 26px 88px;font-size:38px;line-height:1.22;box-shadow:8px 8px 0 var(--card);max-width:92%}
+.ico-b{position:absolute;left:28px;top:28px;width:42px;height:42px;color:${COR.rosa2}}
+.dica{background:var(--card);color:${COR.branco};border-radius:26px;padding:26px 30px;transform:rotate(-1deg)}
+.f-vinho .dica{color:${COR.tinta}}
+.dica .rot{display:flex;align-items:center;gap:10px;font:700 18px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.dica .rot .ast{width:22px;height:22px;color:${COR.rosa}}.f-vinho .dica .rot .ast{color:${COR.vinho}}
+.dica p{font-size:37px;line-height:1.24}.dica .hl{color:${COR.rosa}}.f-vinho .dica .hl{color:${COR.vinho}}
+.folha{background:#fff;border:2.5px solid ${COR.vinho};border-radius:24px;padding:34px 38px;box-shadow:12px 12px 0 var(--card);color:${COR.tinta}}
+.folha .txt{color:${COR.tinta};text-align:justify;hyphens:auto}
+.barra-perg{display:flex;align-items:center;gap:16px;background:${COR.vinho};color:${COR.branco};padding:22px 28px;transform:rotate(-1deg);align-self:flex-start}
+.f-vinho .barra-perg{background:${COR.rosa};color:${COR.tinta}}
+.barra-perg .ast{width:32px;height:32px;color:${COR.rosa}}.f-vinho .barra-perg .ast{color:${COR.vinho}}
+.barra-perg b{font-size:38px;letter-spacing:-.03em}
+/* gabarito */
+.gab{list-style:none;display:grid;gap:0}
+.gab li{display:flex;gap:24px;align-items:center;padding:22px 0;border-bottom:2.5px dashed var(--tit)}
+.gab li:last-child{border-bottom:0}
+.gab .n{flex:none;font:700 28px 'Space Mono',monospace;background:var(--el);color:var(--bg);padding:6px 12px}
+.f-rosa .gab .n{background:${COR.vinho};color:${COR.branco}}
+.gab p{font-size:38px;line-height:1.2;letter-spacing:-.02em}
+/* chat */
+.chat{display:grid;gap:26px}
+.msg{max-width:88%;padding:28px 34px 30px;border-radius:32px;font-size:39px;line-height:1.22;letter-spacing:-.02em;position:relative}
+.msg .quem{display:block;font:700 16px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.msg.dela{background:#fff;color:${COR.tinta};border-radius:32px 32px 32px 8px;box-shadow:8px 8px 0 var(--card)}
+.msg.minha{justify-self:end;background:${COR.vinho};color:${COR.branco};border-radius:32px 32px 8px 32px;box-shadow:8px 8px 0 ${COR.rosa}}
+.f-vinho .msg.minha{background:${COR.rosa};color:${COR.tinta};box-shadow:8px 8px 0 ${COR.branco}}
+.msg.minha .hl{color:${COR.rosa}}.f-vinho .msg.minha .hl{color:${COR.vinho}}
+/* etiquetas e nota do chat */
+.tags{display:flex;flex-wrap:wrap;gap:12px}.tags span{font:700 20px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;border:2.5px solid var(--tit);color:var(--tit);padding:8px 16px;border-radius:999px}
+.nota-dm{display:flex;align-items:center;gap:22px;justify-self:end;font:900 76px 'Inter Tight';letter-spacing:-.05em;color:var(--tit)}.nota-dm s{opacity:.45;text-decoration-thickness:6px}.nota-dm b{color:var(--hl)}.nota-dm .ast{width:46px;height:46px;color:var(--el)}
+/* dado */
+.dado{gap:20px}
+.numero{font-weight:900;letter-spacing:-.07em;line-height:.85;color:var(--hl)}
+.fonte{font:400 18px 'Space Mono',monospace;opacity:.75}
+/* foto inteira */
+.foto-s{justify-content:flex-start;gap:34px}
+.foto-g{flex:1;min-height:0;display:flex;justify-content:center}
+.foto.grande{height:100%;aspect-ratio:4/5;max-width:100%}
+.sel.leg{align-self:center;text-align:center}
+/* compara */
+.cols{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.col{border-radius:28px;padding:30px;min-height:470px}
+.col.c0{background:#fff;color:${COR.tinta};border:2.5px solid ${COR.vinho};box-shadow:10px 10px 0 ${COR.vinho}}
+.col.c1{background:${COR.vinho};color:${COR.branco};box-shadow:10px 10px 0 ${COR.rosa}}
+.col h3{font-size:42px;letter-spacing:-.05em;margin-bottom:18px;line-height:1}
+.col ul{list-style:none;display:grid;gap:14px}.col li{font-size:33px;line-height:1.2;padding-left:26px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;background:${COR.rosa};clip-path:${ESTRELA}}
+.est-vs{width:96px;height:96px;background:${COR.rosa};color:${COR.vinho};font-size:34px}
+/* destaque */
+.destaque{align-items:stretch}.destaque>.tit,.destaque>.txt{width:100%}.destaque .ast-gde{width:130px;height:130px;flex:none;color:var(--el)}.f-rosa .destaque .ast-gde{color:var(--hl)}
+/* cta */
+.cta .botao{margin-top:6px}
+.acoes-ig{display:flex;gap:26px;align-items:center;color:var(--tit);margin-top:10px}.acoes-ig .ico{width:50px;height:50px}.acoes-ig span{flex:1}
+.cta.com-f{right:520px}
+.cta-foto{position:absolute;right:64px;top:250px;width:400px;height:620px;z-index:2}.cta-foto .foto{width:100%;height:100%}
+.cta-foto .moldura{box-shadow:14px 14px 0 ${COR.rosa}}
+`;

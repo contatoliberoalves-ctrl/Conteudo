@@ -1,0 +1,1 @@
+Fotos da Eduarda: fora do git (repositório público). O render procura também nas fotos/ dos outros moldes dela (carrossel-eduarda-pop, carrossel-eduarda, carrossel-eduarda-diva, post-eduarda). Nomes e originais no Drive: ver ../carrossel-eduarda-pop/fotos/LEIA.md.
