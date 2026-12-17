@@ -1,7 +1,10 @@
 // 7 variações do símbolo da Eduarda Caraciolo (monograma EC). Cada uma recebe (cor, acento) e devolve um <svg> 64×64.
-// Usa as fontes da página: Cormorant Garamond, Gilda Display e Sora.
-const CORM = "Cormorant Garamond, Georgia, serif", GILDA = "Gilda Display, Georgia, serif", SORA = "Sora, Inter, sans-serif";
+// Usa as fontes da página: Inter Tight (Estrela e Moderno); Cormorant Garamond e Gilda Display ficam só para os símbolos antigos.
+const CORM = "Cormorant Garamond, Georgia, serif", GILDA = "Gilda Display, Georgia, serif", SORA = "Inter Tight, sans-serif", TIGHT = "Inter Tight, sans-serif";
 const SIMBOLOS = [
+  { nome: 'Estrela', desc: 'Selo-estrela rosa da identidade nova, com ec em Inter Tight', svg: (c, a) => `
+    <path d="M32.00 1.00L36.97 6.99L43.86 3.36L46.17 10.80L53.92 10.08L53.20 17.83L60.64 20.14L57.01 27.03L63.00 32.00L57.01 36.97L60.64 43.86L53.20 46.17L53.92 53.92L46.17 53.20L43.86 60.64L36.97 57.01L32.00 63.00L27.03 57.01L20.14 60.64L17.83 53.20L10.08 53.92L10.80 46.17L3.36 43.86L6.99 36.97L1.00 32.00L6.99 27.03L3.36 20.14L10.80 17.83L10.08 10.08L17.83 10.80L20.14 3.36L27.03 6.99Z" fill="${a}"/>
+    <text x="32" y="39.5" text-anchor="middle" font-family="${TIGHT}" font-weight="800" font-size="22" letter-spacing="-1.6" fill="${c === '#fff' ? 'var(--wine)' : c}">ec</text>` },
   { nome: 'Selo duplo', desc: 'E reto e C itálico entrelaçados, dois aros finos', svg: (c, a) => `
     <circle cx="32" cy="32" r="30.6" fill="none" stroke="${c}" stroke-width="1.1"/>
     <circle cx="32" cy="32" r="27.4" fill="none" stroke="${a}" stroke-width=".6"/>
@@ -42,6 +45,6 @@ const SIMBOLOS = [
     <text x="33" y="39.5" text-anchor="end" font-family="${CORM}" font-weight="600" font-size="22" fill="${c}">E</text>
     <text x="30" y="39.5" font-family="${CORM}" font-style="italic" font-weight="400" font-size="22" fill="${a}">C</text>` },
 ];
-const simbolo = (cor = 'var(--ink)', acento = 'var(--queimado)', n = (typeof SIMB_ATUAL !== 'undefined' ? SIMB_ATUAL : 0)) =>
+const simbolo = (cor = 'var(--wine)', acento = 'var(--rosa)', n = (typeof SIMB_ATUAL !== 'undefined' ? SIMB_ATUAL : 0)) =>
   `<svg viewBox="0 0 64 64" aria-hidden="true" class="simb">${SIMBOLOS[n] ? SIMBOLOS[n].svg(cor, acento) : SIMBOLOS[0].svg(cor, acento)}</svg>`;
 if (typeof module !== 'undefined') module.exports = { SIMBOLOS, simbolo };

@@ -7,18 +7,19 @@ def js(n):
     return re.sub(r"^if \(typeof module.*$", '', t, flags=re.M)
 def dado(nome, arq):
     return f"const {nome} = " + json.dumps(json.loads((S / arq).read_text()), ensure_ascii=False).replace('<', '\\u003c') + ';'
-desc = ("Site da Eduarda Caraciolo, advogada e professora de Direito Civil para a OAB, em tons de rosa, rosa queimado, rosé e vinho, "
-        "títulos em Sora e nome em Gilda Display. Páginas da 1ª e 2ª fase, repescagem, estatísticas da OAB, artigos em galeria, "
+desc = ("Site da Eduarda Caraciolo, advogada e professora de Direito Civil para a OAB, em rosa chiclete, vinho-amora e creme com papel quadriculado, "
+        "títulos em Inter Tight, asterisco, selo-estrela e molduras de seleção. Páginas da 1ª e 2ª fase, repescagem, estatísticas da OAB, artigos em galeria, "
         "materiais gratuitos em PDF, o que eu indico, depoimentos, perguntas de boas-vindas, área do aluno gamificada com desafios, "
         "gráficos e selos, e painel administrador com alunos, filtros, exportação, conteúdo e agenda.")
 html = f"""<title>Eduarda Caraciolo</title>
 <meta name="claude:search" content="{desc}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Gilda+Display&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Gilda+Display&display=swap" rel="stylesheet">
 <style>
 {(S/'base.css').read_text()}
 {(S/'novo.css').read_text()}
+{(S/'id.css').read_text()}
 </style>
 <header class="top" id="topo"><div class="wrap"><a class="brand" href="#/" id="marca"></a><nav class="nav" id="nav"></nav></div></header>
 <main id="app"></main>

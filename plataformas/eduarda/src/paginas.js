@@ -106,13 +106,13 @@ PAG[''] = () => {
   const arts = artigosDe().slice(0, 3);
   return `<section class="hero"><div class="wrap hg">
       <div class="txt rv">
-        <p class="pil">${ic('pin')}Professora de Civil · OAB</p>
-        <h1>Direito Civil para a <span class="a1">${fase === '1' ? '1ª fase' : '2ª fase'}</span> da <span class="a2">OAB</span></h1>
+        <p class="pil sel">Professora de <b>Civil</b> · OAB</p>
+        <h1>Direito Civil ${ast('ah')} para a <span class="a1">${fase === '1' ? '1ª fase' : '2ª fase'}</span> da <span class="a2">OAB</span></h1>
         <p class="lede">Aulas, dados das provas, artigos e materiais da professora <b>Eduarda Caraciolo</b>, advogada de Direito Civil e ECA e autora do <b>Civil · Prática e Treino</b>.</p>
         <div class="acoes"><a class="btn" href="#/aluno">Treinar grátis na área do aluno</a><a class="btn out" href="#/gratuitos">${ic('baixar')}Materiais gratuitos</a></div>
         <ul class="chk"><li>${ic('check')}Desafios no estilo FGV</li><li>${ic('check')}Dados de todas as provas</li><li>${ic('check')}PDFs gratuitos</li></ul>
       </div>
-      <div class="cartao rv d2"><div class="ft">${foto('hero', 'Eduarda Caraciolo sorrindo, de óculos')}</div>
+      <div class="cartao rv d2">${estrela('OAB', 'est-hero')}<div class="ft">${foto('hero', 'Eduarda Caraciolo sorrindo, de óculos')}</div>
         <div class="chip"><span class="bol">${ic('relogio')}</span><span><b>Repescagem do ${REPESCAGEM.exame}</b>${REPESCAGEM.curto}</span></div></div>
     </div></section>${faixa()}
   <section class="s alt"><div class="wrap">${cab('Por onde começar', 'Escolha a sua <span class="a1">etapa da OAB</span>', 'Cada página reúne o que importa para a sua fase: como é a prova, o que mais cai, artigos e materiais.')}
@@ -133,8 +133,8 @@ PAG[''] = () => {
       </ul>
       <div class="acoes"><a class="btn" href="#/aluno">Criar meu cadastro gratuito ${ic('seta')}</a></div></div>
     <div class="previa rv d2" aria-hidden="true">
-      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)">Prévia da área do aluno</span><span style="font-size:12px;color:rgba(255,255,255,.5)">exemplo</span></div>
-      <div style="display:flex;gap:16px;align-items:center;margin-top:16px">${anelNivel(0.62, 3)}<div><strong style="font:600 18px Sora">Nível 3 · Constância</strong><div style="font-size:13px;color:rgba(255,255,255,.6)">320 pontos · faltam 130 para o nível 4</div></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 11px Inter Tight;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)">Prévia da área do aluno</span><span style="font-size:12px;color:rgba(255,255,255,.5)">exemplo</span></div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:16px">${anelNivel(0.62, 3)}<div><strong style="font:600 18px Inter Tight">Nível 3 · Constância</strong><div style="font-size:13px;color:rgba(255,255,255,.6)">320 pontos · faltam 130 para o nível 4</div></div></div>
       <div style="margin-top:18px;display:grid;gap:12px;color:#fff">${[['Parte Geral', 80], ['Contratos', 60], ['Família', 75], ['Sucessões', 40]].map(([r, v], k) => `<div class="br ${CORES[k]}"><div class="nm" style="font-size:13.5px"><span>${r}</span><span>${v}%</span></div><div class="b" style="background:rgba(255,255,255,.1)"><i data-w="${v}"></i></div></div>`).join('')}</div>
     </div></div></section>
   ${blocoProds('2', 'Os materiais que <span class="a1">eu uso e indico</span>', 'Dois deles têm a minha assinatura.')}
