@@ -2,19 +2,19 @@
  "id": "mapas-trt-mt",
  "tema": "cerrado-terra",
  "estilo": "reto",
- "titulo_pagina": "Mapas do Edital TRT-MT Analista Judiciário · {N} mapas mentais",
- "descricao": "{N} mapas mentais das 13 matérias do edital de Analista Judiciário – Área Judiciária do TRT da 23ª Região (FCC), uma página por tema, para revisar até a prova de 16/05/2027.",
+ "titulo_pagina": "Mapas do Edital TRT-MT Analista Judiciário · 455 mapas mentais",
+ "descricao": "455 mapas mentais das 13 matérias do edital de Analista Judiciário – Área Judiciária do TRT da 23ª Região (FCC), uma página por tema, para revisar até a prova de 16/05/2027.",
  "prova": "2027-05-16",
  "marca": {
   "letra": "L",
   "sub": "Concurso com Líbero",
   "nome": "Mapas do Edital TRT-MT"
  },
- "fixa": "{N} mapas · 13 matérias",
+ "fixa": "455 mapas · 13 matérias",
  "hero": {
   "selo": "TRT-MT · Analista · FCC",
   "titulo": "O peso 3 mora [[nos Específicos.]]",
-  "lead": "No TRT-MT, as 40 questões de Conhecimentos Específicos valem o triplo das 20 de Básicos. Os {N} mapas resumem as 13 matérias do edital, de Trabalho e Processo do Trabalho ao Regimento Interno do TRT-23, uma página por tema.",
+  "lead": "No TRT-MT, as 40 questões de Conhecimentos Específicos valem o triplo das 20 de Básicos. Os 455 mapas resumem as 13 matérias do edital, de Trabalho e Processo do Trabalho às resoluções do CNJ e do CSJT, uma página por tema.",
   "cta": "Quero os mapas",
   "cta_topo": "Garantir os mapas",
   "cta_fixa": "Quero os mapas",
@@ -32,12 +32,12 @@
    }
   ],
   "etiqueta": {
-   "n": 0,
+   "n": 455,
    "texto": "mapas, uma página por tema"
   },
   "imagens": [
-   "IMG1",
-   "IMG2",
+   "moldes/concurso-libero/kits/trt-mt/mapas/saida/png/10-processo-do-trabalho__45-recurso-de-revista.png",
+   "moldes/concurso-libero/kits/trt-mt/mapas/saida/png/09-direito-do-trabalho__04-ec-141-2026-jornada-e-repouso.png",
    "moldes/concurso-libero/kits/trt-mt/mapas/saida/pack/capa.png"
   ]
  },
@@ -52,7 +52,6 @@
   "Civil",
   "Processo Civil",
   "Previdenciário",
-  "Regimento Interno do TRT-23",
   "Resoluções do CNJ e do CSJT",
   "Direitos Humanos e PcD",
   "Português",
@@ -80,11 +79,11 @@
  },
  "conteudo": {
   "rot": "O que vem",
-  "titulo": "O edital do Analista [[inteiro]]",
+  "titulo": "O edital do Analista, [[matéria por matéria]]",
   "lead": "Os mapas seguem o Anexo II do edital para Analista Judiciário – Área Judiciária, matéria por matéria, com a legislação e a jurisprudência vigentes na publicação do edital, em 16/12/2026.",
   "numeros": [
    {
-    "n": 0,
+    "n": 455,
     "t": "mapas mentais"
    },
    {
@@ -100,14 +99,84 @@
     "t": "peso dos Específicos"
    }
   ],
-  "itens": []
+  "itens": [
+   {
+    "i": "38",
+    "t": "Língua Portuguesa",
+    "p": "Interpretação, redação oficial, morfossintaxe, concordância, regência, crase, pontuação, vozes do verbo, correlação de tempos e reescrita de frases."
+   },
+   {
+    "i": "31",
+    "t": "Matemática e Raciocínio Lógico",
+    "p": "Frações, proporção, regra de três, porcentagem, média ponderada, dispersão, leitura de gráficos e lógica de relações, sequências e argumentos."
+   },
+   {
+    "i": "30",
+    "t": "Informática",
+    "p": "Windows 10 e 11, Microsoft 365, Google Drive, Documentos, Gmail, Agenda e Meet, navegadores, busca, pragas virtuais e autenticação em dois fatores."
+   },
+   {
+    "i": "7",
+    "t": "Noções de Legislação",
+    "p": "Resoluções do CNJ e do CSJT do edital: assédio e discriminação, sustentabilidade, perspectiva de gênero e equidade de raça, gênero e diversidade."
+   },
+   {
+    "i": "22",
+    "t": "Direitos Humanos e PcD",
+    "p": "Tratados e a CF, controle de convencionalidade, DUDH, pactos de 1966, convenções contra a discriminação racial e da mulher, LBI, acessibilidade e as resoluções do CNJ e do CSJT."
+   },
+   {
+    "i": "11",
+    "t": "Gestão de Pessoas",
+    "p": "Comportamento organizacional, motivação, liderança, equipes, conflitos, cultura e clima, competências, desempenho, capacitação e qualidade de vida."
+   },
+   {
+    "i": "46",
+    "t": "Direito Constitucional",
+    "p": "Controle de constitucionalidade, direitos fundamentais e sociais com a EC 141/2026, organização do Estado e dos Poderes, Justiça do Trabalho, CSJT, funções essenciais e ordem social."
+   },
+   {
+    "i": "60",
+    "t": "Direito Administrativo",
+    "p": "Atos, poderes, controle, licitações e contratos, serviços públicos, Lei 8.112 em detalhe, Lei 11.416, greve do servidor, improbidade, LAI, LGPD e abuso de autoridade."
+   },
+   {
+    "i": "58",
+    "t": "Direito do Trabalho",
+    "p": "Relação de emprego, contrato, rescisão, estabilidades, jornada com a EC 141/2026, férias, salário, FGTS, prescrição, direito coletivo, greve, teletrabalho e cálculos."
+   },
+   {
+    "i": "51",
+    "t": "Processo do Trabalho",
+    "p": "Competência, partes e custas, honorários, audiência, provas, sumaríssimo, ações especiais, liquidação, execução, recursos, dissídio coletivo e precedentes."
+   },
+   {
+    "i": "37",
+    "t": "Direito Civil",
+    "p": "Pessoas, bens, negócio jurídico, prescrição, obrigações, contratos, responsabilidade civil, empresário, posse, propriedade, condomínio e direitos reais."
+   },
+   {
+    "i": "52",
+    "t": "Processo Civil",
+    "p": "Normas fundamentais, competência, partes, atos e prazos, tutela provisória, procedimento comum, recursos, execução, procedimentos especiais, mandado de segurança, ACP e juizados."
+   },
+   {
+    "i": "12",
+    "t": "Direito Previdenciário",
+    "p": "Seguridade social, RPPS do servidor federal e EC 103/2019, pensão, Lei 8.112, previdência complementar (Lei 12.618) e noções do RGPS."
+   }
+  ]
  },
  "dentro": {
   "rot": "Por dentro",
   "titulo": "Um tema, [[uma página]]",
   "lead": "Páginas reais do material.",
   "alt": "Mapa mental do pack TRT-MT Analista Judiciário",
-  "imagens": [],
+  "imagens": [
+   "moldes/concurso-libero/kits/trt-mt/mapas/saida/png/07-direito-constitucional__38-justica-do-trabalho-competencia.png",
+   "moldes/concurso-libero/kits/trt-mt/mapas/saida/png/10-processo-do-trabalho__43-recursos-teoria-geral.png",
+   "moldes/concurso-libero/kits/trt-mt/mapas/saida/png/13-direito-previdenciario__05-regras-de-transicao-do-servidor.png"
+  ],
   "partes": [
    {
     "t": "Em uma frase",
@@ -162,7 +231,7 @@
  },
  "ofertas": {
   "rot": "O pack",
-  "titulo": "{N} mapas [[por menos de R$ 40]]",
+  "titulo": "455 mapas [[por menos de R$ 40]]",
   "lead": "Pagamento único e acesso imediato.",
   "lista": [
    {
@@ -173,7 +242,7 @@
     "destaque": true,
     "checkout": "",
     "itens": [
-     "{N} mapas em PDF, um por tema",
+     "455 mapas em PDF, um por tema",
      "As 13 matérias do edital",
      "Uma afirmativa para treinar em cada mapa",
      "PDF por matéria e um PDF com tudo"
@@ -204,8 +273,8 @@
    "a": "Tem. Trabalho e Processo do Trabalho trazem as súmulas e orientações jurisprudenciais ligadas a cada tema."
   },
   {
-   "q": "Tem o Regimento Interno do TRT-23?",
-   "a": "Tem, junto com as resoluções do CNJ e do CSJT que o edital pede em Noções de Legislação."
+   "q": "Tem as resoluções do CNJ e do CSJT?",
+   "a": "Tem as resoluções do CNJ e do CSJT que o edital pede em Noções de Legislação, cada uma com mapa próprio."
   },
   {
    "q": "Ajuda no estudo de caso?",
@@ -226,7 +295,7 @@
  ],
  "final": {
   "titulo": "Chegue em 16/05 [[com as 13 matérias revisadas]]",
-  "lead": "{N} mapas, uma página por tema.",
+  "lead": "455 mapas, uma página por tema.",
   "cta": "Quero os mapas"
  },
  "rodape": "Mapas do Edital · Concurso com Líbero · material independente, sem vínculo com o Tribunal Regional do Trabalho da 23ª Região, a Justiça do Trabalho ou a Fundação Carlos Chagas"
