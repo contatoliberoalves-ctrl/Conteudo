@@ -331,5 +331,42 @@
    "h1-max": "92px",
    "h2-max": "60px"
   }
+ },
+ "cerrado-terra": {
+  "nota": "Teste de direção para o TRT-MT: terra escura do cerrado, papel creme e ocre do pôr do sol; Fraunces (serifa) + Inter + Space Mono. Sem brasão nem marca do tribunal.",
+  "fontes": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap",
+  "vars": {
+   "fundo": "#22160F",
+   "papel": "#FBF5EA",
+   "tinta": "#22160F",
+   "corpo": "#4A3B30",
+   "cinza": "#7C6B5E",
+   "borda": "#EADFCC",
+   "realce": "#F8E3C4",
+   "acento": "#C9661E",
+   "acento-texto": "#A4501A",
+   "acento-claro": "#F0A24A",
+   "grad": "linear-gradient(100deg,#C9661E,#F0A24A)",
+   "grad-claro": "linear-gradient(100deg,#F0A24A,#F7C987)",
+   "grad-btn": "linear-gradient(100deg,#D77428,#B5561A)",
+   "btn-texto": "#FFFFFF",
+   "brilho": "rgba(201,102,30,.40)",
+   "foco": "#C9661E",
+   "halo": "rgba(240,162,74,.22)",
+   "halo2": "rgba(90,130,110,.20)",
+   "marca-texto": "#F7D3A6",
+   "capa0": "linear-gradient(160deg,#C9661E,#22160F)",
+   "capa1": "linear-gradient(160deg,#3A2A1F,#22160F)",
+   "capa2": "linear-gradient(160deg,#5A4636,#22160F)",
+   "f-titulo": "'Fraunces',Georgia,serif",
+   "f-texto": "'Inter',system-ui,sans-serif",
+   "f-rotulo": "'Space Mono',ui-monospace,monospace",
+   "peso-titulo": "700",
+   "caixa-titulo": "none",
+   "esp-titulo": "-.015em",
+   "lh-titulo": "1.0",
+   "h1-max": "84px",
+   "h2-max": "56px"
+  }
  }
 }
