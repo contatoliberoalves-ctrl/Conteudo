@@ -17,6 +17,7 @@ Saída: `saida/<id>/1.png … N.png` e `painel.png`. O render diminui o título 
 `converter.py` converteu os posts dos moldes antigos (textos copiados como estão). Ele só acrescenta posts que ainda não estão no `dados.json`; ajustes feitos à mão não são sobrescritos.
 
 ## Fotos
+Nomes das fotos baixadas do Drive e de onde vêm: `fotos/LEIA.md`.
 Fotos da Eduarda ficam fora do git (repositório público). O render procura em `fotos/` e `imagens/` deste molde e dos outros moldes dela. Nomes e originais no Drive: `../carrossel-eduarda-pop/fotos/LEIA.md`. Nada de texto em cima do rosto: a foto fica sempre num quadro próprio, com o texto ao lado ou embaixo.
 
 ## dados.json
@@ -41,4 +42,8 @@ Marcação: `**negrito**`, `{destaque}` (na cor de destaque do fundo: rosa no cr
 | `foto` | `titulo`, `foto`, `fotoPos`, `duotom`, `legenda` (moldura vinho embaixo da foto) |
 | `compara` | `kicker`, `titulo`, `a` e `b` (`{titulo, itens}`), `texto` |
 | `destaque` | `titulo`, `texto` (asterisco grande em cima; bom para frase solta e pergunta final) |
+| `fotoCheia` | foto de ponta a ponta abaixo do cabeçalho (`foto`, `fotoPos`, `duotom`, `fotoAltura`, padrão 700; `fotoEmbaixo: true` inverte), `legendaFoto` (etiqueta no canto da foto), `selo2`; texto num painel liso: `kicker`, `titulo`, `texto`. Capa com foto dela, de filme ou de viagem |
+| `filme` | cena de filme (ou foto) num quadro branco inclinado com fita: `kicker`, `titulo`, `foto`, `fotoPos`, `legendaFoto` (nome do filme, em cursiva), `texto`, `nota` (moldura vinho embaixo) |
+| `tira` | tira de cabine de fotos à direita, 2 ou 3 fotos: `fotos` = `[{foto, rotulo, fotoPos}]`; à esquerda `kicker`, `titulo`, `texto` numa nuvem (`nuvem: false` tira). Viagens, pessoas, bastidores |
+| `trio` | três fotos lado a lado com alças de seleção: `fotos` = `[{foto, rotulo, fotoPos}]`, `duotom`; `kicker` e `titulo` em cima, `texto` embaixo |
 | `cta` | `kicker`, `titulo`, `texto`, `botao`, `foto` (quadro à direita) |

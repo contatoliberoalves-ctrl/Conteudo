@@ -11,7 +11,8 @@ Pasta: `moldes/carrossel-eduarda-chiclete/`. O visual está em `template.mjs`; p
 - Só as cores do molde (rosa chiclete, rosa forte, vinho-amora, creme, blush, tinta) e as fontes dele (Inter Tight, Space Mono, Caveat só na `*cursiva*`). Não traga cor nem fonte nova.
 - Alterne os fundos para dar ritmo no feed: capa `rosa` (ou `creme`/`vinho` com foto), miolo alternando `creme`, `rosa`, `blush` e `vinho`, CTA `vinho`. Evite dois slides seguidos com o mesmo fundo forte.
 - Título curto e grande, com 1 ou 2 palavras em `{destaque}`. O asterisco `(*)` entre palavras do título é um enfeite da marca: no máximo um por slide, e só na capa ou em frase de efeito.
-- **Nada de texto em cima do rosto.** Foto dela vai sempre num quadro próprio (`capa` com `foto`, `foto`, `cta` com `foto`). Nas capas, só fotos em que ela aparece sozinha.
+- **Use as fotos.** O feed dela vive de imagem: capas com foto dela, de filme ou de viagem em `fotoCheia`; cenas de filme em `filme`; viagens e pessoas em `tira` e `trio`. Lista das fotos em `fotos/LEIA.md`.
+- **Nada de texto em cima do rosto.** Foto dela vai sempre num quadro próprio (`fotoCheia`, `filme`, `tira`, `trio`, `foto`, `cta` com `foto`); o texto fica no painel ao lado ou embaixo. Nas capas, só fotos em que ela aparece sozinha.
 - **Textos jurídicos**: artigos, prazos, valores e gabaritos exatamente como no material de origem. Não invente datas, preços nem números. Se o assunto depende de prazo do Exame (inscrição, repescagem), confira se a data já passou e avise o usuário.
 
 ## Limites que cabem
