@@ -7424,21 +7424,25 @@
     "slides": [
       {
         "tipo": "capa",
+        "estilo": "produto",
         "tema": "blue",
-        "aneis": true,
         "pre": "Aprovado pelo Congresso",
         "titulo": [
-          "Dinheiro de empresa",
+          "Dinheiro",
+          "de empresa",
           "nas eleições",
           "[[LIBERADO]]"
         ],
+        "ts": 96,
+        "largura": 560,
+        "topo": 110,
         "texto": "Promulgada a **EC 143/2026**: a doação de empresas a campanhas volta para a Constituição.",
-        "objeto": {
-          "img": "money_bag.png",
-          "onde": "canto",
-          "lado": "direita",
-          "tam": 330,
-          "rot": 10
+        "produto": {
+          "img": "boneco-rico-capa.png",
+          "h": 1350,
+          "x": 0,
+          "y": 0,
+          "rot": 0
         }
       },
       {
