@@ -368,5 +368,42 @@
    "h1-max": "84px",
    "h2-max": "56px"
   }
+ },
+ "mar-potiguar": {
+  "nota": "Teste de direção para a DPE-RN: azul-petróleo do mar potiguar, areia das dunas e coral do pôr do sol; Unbounded (geométrica larga) + Figtree + DM Mono. Sem brasão nem marca da Defensoria.",
+  "fontes": "https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap",
+  "vars": {
+   "fundo": "#06262E",
+   "papel": "#F7F2E8",
+   "tinta": "#06262E",
+   "corpo": "#2F4A50",
+   "cinza": "#6A7F83",
+   "borda": "#E3DACB",
+   "realce": "#FBE0D3",
+   "acento": "#E2573A",
+   "acento-texto": "#B8402A",
+   "acento-claro": "#FF9A72",
+   "grad": "linear-gradient(100deg,#E2573A,#FF9A72)",
+   "grad-claro": "linear-gradient(100deg,#FF9A72,#FFC9A8)",
+   "grad-btn": "linear-gradient(100deg,#EA6444,#C9472D)",
+   "btn-texto": "#FFFFFF",
+   "brilho": "rgba(226,87,58,.40)",
+   "foco": "#E2573A",
+   "halo": "rgba(255,154,114,.20)",
+   "halo2": "rgba(46,170,170,.22)",
+   "marca-texto": "#FFD2BE",
+   "capa0": "linear-gradient(160deg,#E2573A,#06262E)",
+   "capa1": "linear-gradient(160deg,#0E3A44,#06262E)",
+   "capa2": "linear-gradient(160deg,#1C5A63,#06262E)",
+   "f-titulo": "'Unbounded',system-ui,sans-serif",
+   "f-texto": "'Figtree',system-ui,sans-serif",
+   "f-rotulo": "'DM Mono',ui-monospace,monospace",
+   "peso-titulo": "700",
+   "caixa-titulo": "none",
+   "esp-titulo": "-.025em",
+   "lh-titulo": "1.04",
+   "h1-max": "72px",
+   "h2-max": "48px"
+  }
  }
 }
