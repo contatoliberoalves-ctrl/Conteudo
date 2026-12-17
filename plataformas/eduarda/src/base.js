@@ -71,9 +71,14 @@ const IC = {
   config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 };
 const ic = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</svg>`;
-const sob = t => `<p class="sob"><i></i><i></i><i></i><i></i>${t}</p>`;
+// asterisco gordo da identidade (8 braços arredondados)
+const ast = (cls = '') => `<svg class="ast ${cls}" viewBox="0 0 100 100" aria-hidden="true">${[0, 45, 90, 135].map(r => `<rect x="41" y="4" width="18" height="92" rx="9" transform="rotate(${r} 50 50)"/>`).join('')}</svg>`;
+// selo-estrela com texto curto dentro
+const estrela = (t, cls = '') => `<span class="estrela ${cls}"><span>${t}</span></span>`;
+const sob = t => `<p class="sob">${ast()}${t}</p>`;
 const CORES = ['c1', 'c2', 'c3', 'c4'];
-const faixa = () => '<div class="faixa4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
+const FAIXA_TXT = ['Direito Civil para a OAB', '1ª fase', '2ª fase', 'Repescagem', 'Eduarda Caraciolo', 'Prática e Treino'];
+const faixa = () => `<div class="faixa-txt" aria-hidden="true"><div>${Array(2).fill(FAIXA_TXT.map(x => `<span>${x}</span>${ast()}`).join('')).join('')}</div></div>`;
 
 // ---------- avisos rápidos ----------
 function toast(html) {

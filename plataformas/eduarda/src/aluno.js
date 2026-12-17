@@ -124,7 +124,7 @@ function telaQuiz() {
     return `<div class="resultado"><span class="sob" style="justify-content:center">${sob('Desafio concluído')}</span><h2>${esc(z.nome)}</h2>
       ${donut([{ r: 'Acertos', v: ac, cor: 'var(--wine)' }, { r: 'Erros', v: z.qs.length - ac, cor: 'var(--rosa)' }], p + '%', `${ac} de ${z.qs.length}`)}
       <p class="lede" style="margin-inline:auto">${p === 100 ? 'Gabaritou! Selo garantido.' : p >= 70 ? 'Mandou bem. Leia os comentários das que errou e siga em frente.' : 'Cada erro aqui é um acerto na prova. Releia os comentários e tente de novo.'}</p>
-      <p style="margin-top:12px;font:700 18px Sora;color:var(--wine)">+${z.ganho} pontos</p>
+      <p style="margin-top:12px;font:700 18px Inter Tight;color:var(--wine)">+${z.ganho} pontos</p>
       <div class="acoes" style="justify-content:center"><button class="btn" data-quiz="sair">${ic('volta')}Voltar aos desafios</button><button class="btn out" data-desafio="${esc(z.nome)}">${ic('repete')}Refazer</button></div></div>`; }
   const q = z.qs[z.i], e = z.esc[q.id], resp = e !== undefined;
   return `<div class="quiz"><div class="topo-q"><button class="btn ghost sm" data-quiz="sair">${ic('volta')}Sair</button><div class="trilha" aria-hidden="true">${z.qs.map((x, k) => `<i class="${z.esc[x.id] !== undefined ? (z.esc[x.id] === x.r ? 'ok' : 'no') : k === z.i ? 'at' : ''}"></i>`).join('')}</div><span class="status">${z.i + 1} de ${z.qs.length}</span></div>
