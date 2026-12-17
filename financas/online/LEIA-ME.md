@@ -1,7 +1,7 @@
 # Casa & Cartórios online
 
 Versão do painel para rodar num site seu, com banco de dados próprio (Supabase) e login.
-O painel começa vazio; os nomes do casal e dos cartórios entram pelo `dados-iniciais.sql`.
+O `dados-iniciais.sql` traz os nomes do casal e dos cartórios, as categorias e os lançamentos que já estão no painel do Claude (Curral Queimado e Rajada). Nada de dados de exemplo.
 
 ## O que tem no pacote
 
@@ -12,8 +12,7 @@ O painel começa vazio; os nomes do casal e dos cartórios entram pelo `dados-in
 | `site/config.exemplo.js` | Modelo do `config.js` com o endereço e a chave pública do Supabase |
 | `site/manifest.webmanifest`, `site/sw.js`, ícones | Deixam o site instalável como aplicativo no celular |
 | `supabase.sql` | Cria a tabela, as regras de acesso, o tempo real e o bucket de anexos |
-| `dados-iniciais.sql` | Quem pode entrar e os seus nomes (arquivo pessoal, fica fora do git) |
-| `sync_pluggy.py` + `enviar_supabase.py` | Baixam os lançamentos do Open Finance e gravam no banco |
+| `dados-iniciais.sql` | Quem pode entrar, os seus nomes, as categorias e os lançamentos já cadastrados (arquivo pessoal, fica fora do git) |
 
 ## Passo a passo
 
@@ -28,20 +27,6 @@ O painel começa vazio; os nomes do casal e dos cartórios entram pelo `dados-in
 
 - **Sem loja:** abra o site no Chrome do Android e toque em "Instalar app" (ou menu ⋮ → "Adicionar à tela inicial"). No iPhone, no Safari: Compartilhar → "Adicionar à Tela de Início". Abre em tela cheia, com ícone próprio, e se atualiza sozinho quando o site muda.
 - **Arquivo APK:** com o site já no ar, cole o endereço em pwabuilder.com, escolha Android e baixe o pacote. Ele é um atalho para o site, então continua precisando de internet para os dados.
-
-## Open Finance (opcional)
-
-Numa máquina ou sessão com as variáveis `PLUGGY_CLIENT_ID`, `PLUGGY_CLIENT_SECRET`, `PLUGGY_ITEM_IDS`, `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`:
-
-```bash
-python3 sync_pluggy.py --saida /tmp/of --dias 90
-```
-
-```bash
-python3 enviar_supabase.py /tmp/of
-```
-
-Depois, no painel, em Conexões, vincule cada conta do banco a um painel e classifique os lançamentos.
 
 ## Atualizar o painel
 
