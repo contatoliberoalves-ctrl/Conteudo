@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const { chromium } = createRequire(path.join(root, '../../moldes/treino-de-pecas/package.json'))('playwright');
-// FORMATO=feed: os panfletos 11 a 15 em 4:5 para o feed do Instagram (1080×1350), sem sangria.
+// FORMATO=feed: os panfletos 11 a 15 em 4:5 para o feed do Instagram (1080×1350), sem sangria; no 12 e no 15 a foto é o panetone de chocolate aberto.
 const FEED = process.env.FORMATO === 'feed';
 const OUT = path.join(root, 'saida', FEED ? 'panfletos-festival-feed' : 'panfletos-festival'); fs.rmSync(OUT, { recursive: true, force: true });
 for (const d of FEED ? ['png'] : ['png', 'pdf']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
@@ -252,7 +252,7 @@ const p11 = () => `<div class="pg" style="background:${C.vi}">
 
 // 12 · Foto em cima e o nome gigante entrando nela.
 const p12 = () => `<div class="pg" style="background:${C.vi3}">
-  <div style="position:absolute;left:0;right:0;top:0;height:1000px;${foto('festival/choc-33.jpg', '50% 44%')}"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:1000px;${FEED ? foto('festival/ab-112.jpg', '50% 55%') : foto('festival/choc-33.jpg', '50% 44%')}"></div>
   <div style="position:absolute;left:0;right:0;top:0;height:1010px;background:linear-gradient(180deg,rgba(25,4,8,.8) 0%,rgba(25,4,8,0) 22%,rgba(63,6,16,0) 55%,${C.vi3} 100%)"></div>
   <div style="position:absolute;top:${M}px;left:0;right:0;display:flex;justify-content:center">${collab()}</div>
   <div class="ab" style="top:${FEED ? 470 : 560}px">
@@ -292,7 +292,7 @@ const p14 = () => `<div class="pg" style="background:#fff;color:${C.tx}">
 
 // 15 · Selo: o nome dentro de um emblema redondo, com as marcas escritas na volta.
 const p15 = () => `<div class="pg" style="background:${C.vi3}">
-  <div style="position:absolute;inset:0;${foto('festival/choc-33.jpg', '50% 46%')}"></div>
+  <div style="position:absolute;inset:0;${FEED ? foto('festival/ab-114.jpg', '50% 50%') : foto('festival/choc-33.jpg', '50% 46%')}"></div>
   <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(63,6,16,.55) 0%,rgba(63,6,16,.9) 60%,${C.vi3} 85%)"></div>
   <div style="position:absolute;left:50%;top:${FEED ? 120 : 150}px;transform:translateX(-50%);width:1180px;height:1180px">
     <div style="position:absolute;inset:0;border-radius:50%;background:${C.vi};box-shadow:0 0 0 10px ${C.ou},0 40px 90px -20px rgba(0,0,0,.7)"></div>
