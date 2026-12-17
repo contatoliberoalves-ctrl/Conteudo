@@ -94,6 +94,31 @@ function corpo(s, c, imgs, n, total, avisos) {
       const f = F('foto');
       return `<div class="area foto-s" data-area>${tit(s.titulo, s.ts || 72)}<div class="foto-g">${foto(f, 'moldura grande', s)}</div>${sel(s.legenda, 'cheio leg')}</div>`;
     }
+    case 'fotoCheia': {
+      // foto ocupando o alto (ou o pé) do slide, de ponta a ponta; o texto fica num painel liso, nunca em cima da foto
+      const f = F('foto'), baixo = s.fotoEmbaixo;
+      return `<div class="fc-foto ${baixo ? 'baixo' : ''}" style="height:${s.fotoAltura || 700}px">${foto(f, '', s)}${s.selo2 ? `<span class="est est-fc"><span>${fmt(s.selo2)}</span></span>` : ''}${s.legendaFoto ? `<span class="etq-foto">${fmt(s.legendaFoto)}</span>` : ''}</div>
+        <div class="area fc ${baixo ? 'baixo' : ''}" data-area style="${baixo ? `top:160px;bottom:${(s.fotoAltura || 700) + 130}px` : `top:${(s.fotoAltura || 700) + 190}px`}">${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 104)}${par(s.texto)}</div>`;
+    }
+    case 'filme': {
+      // cena de filme (ou foto) num quadro inclinado com fita e etiqueta; texto ao lado ou embaixo
+      const f = F('foto');
+      return `<div class="area filme ${s.lado ? 'lado' : ''}" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 92)}
+        <div class="quadro-filme"><div class="fita"></div>${foto(f, '', s)}${s.legendaFoto ? `<span class="etq-filme">${fmt(s.legendaFoto)}</span>` : ''}</div>${par(s.texto)}${sel(s.nota, 'cheio')}</div>`;
+    }
+    case 'tira': {
+      // tira de cabine de fotos (2 ou 3 fotos com etiqueta) à direita; título e texto à esquerda, numa nuvem opcional
+      const fs = (s.fotos || []).map((x, k) => ({ src: imgs[x.foto] || (avisos.push(`slide ${n}: falta a foto ${x.foto}`), ''), x, k }));
+      return `${s.nuvem !== false ? '<div class="nuvem"></div>' : ''}<div class="area tira-txt" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 96)}${par(s.texto)}</div>
+        <div class="tira"><div class="tira-in">${fs.map(({ src, x }) => `<div class="tq">${foto(src, '', x)}${x.rotulo ? `<span class="etq-tira">${fmt(x.rotulo)}</span>` : ''}<span class="cor">${ast()}</span></div>`).join('')}</div></div>`;
+    }
+    case 'trio': {
+      // três fotos lado a lado com as alças de seleção entre elas; título em cima e texto embaixo
+      const fs = (s.fotos || []).slice(0, 3).map(x => ({ src: imgs[x.foto] || (avisos.push(`slide ${n}: falta a foto ${x.foto}`), ''), x }));
+      return `<div class="area trio-cima" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 104)}</div>
+        <div class="trio">${fs.map(({ src, x }) => `<div class="tr">${foto(src, s.duotom ? 'duo' : '', { ...x, duotom: s.duotom })}${x.rotulo ? `<span class="etq-trio">${fmt(x.rotulo)}</span>` : ''}</div>`).join('')}<i></i><i></i><i></i><i></i></div>
+        <div class="area trio-baixo" data-area>${par(s.texto, 'txt centro')}</div>`;
+    }
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
         <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
@@ -267,6 +292,43 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .foto-g{flex:1;min-height:0;display:flex;justify-content:center}
 .foto.grande{height:100%;aspect-ratio:4/5;max-width:100%}
 .sel.leg{align-self:center;text-align:center}
+
+/* fotoCheia */
+.fc-foto{position:absolute;left:0;right:0;top:150px;z-index:1;overflow:hidden;border-block:8px solid var(--el)}
+.fc-foto.baixo{top:auto;bottom:100px}
+.fc-foto .foto{width:100%;height:100%}
+.area.fc{justify-content:flex-start;gap:22px}
+.est-fc{position:absolute;right:60px;bottom:-10px;width:150px;height:150px;background:var(--el);color:var(--bg);font-size:28px;z-index:3;padding:18px}
+.f-rosa .est-fc{background:var(--hl);color:#FF8AC6}
+.etq-foto{position:absolute;left:64px;bottom:34px;background:#fff;color:#2B0D1A;font:700 22px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;border:2.5px solid #6B1236;box-shadow:6px 6px 0 #6B1236}
+.fc-foto.baixo .etq-foto{bottom:auto;top:34px}
+/* filme */
+.filme{justify-content:flex-start;gap:26px}
+.quadro-filme{position:relative;align-self:center;background:#fff;padding:22px 22px 70px;transform:rotate(-2.5deg);box-shadow:14px 14px 0 var(--card);width:820px;max-width:100%}
+.quadro-filme .foto{width:100%;height:520px}
+.quadro-filme .fita{position:absolute;left:50%;top:-24px;width:200px;height:48px;margin-left:-100px;background:rgba(255,138,198,.75);transform:rotate(3deg);z-index:2}
+.etq-filme{position:absolute;left:24px;bottom:16px;font:700 1.15em/1 Caveat,cursive;font-size:44px;color:#6B1236}
+.filme.lado{flex-direction:column}
+/* tira de fotos */
+.nuvem{position:absolute;left:-80px;top:210px;width:820px;height:900px;background:var(--el);opacity:.9;z-index:1;clip-path:${NUVEM}}
+.f-rosa .nuvem{background:#fff;opacity:.5}
+.area.tira-txt{right:470px;top:250px;bottom:200px;justify-content:center}
+.tira{position:absolute;right:70px;top:170px;width:370px;height:1050px;z-index:2;transform:rotate(4deg)}
+.tira-in{background:#FFF7F2;padding:20px 20px 60px;display:grid;gap:18px;height:100%;box-shadow:12px 12px 0 var(--card)}
+.tq{position:relative;overflow:hidden}.tq .foto{width:100%;height:100%}
+.etq-tira{position:absolute;left:14px;top:14px;background:#fff;color:#6B1236;font:800 22px 'Inter Tight';letter-spacing:-.02em;padding:6px 12px;border:2.5px solid #6B1236;transform:rotate(-4deg)}
+.tq .cor{position:absolute;right:12px;bottom:10px;width:40px;height:40px;color:#FF8AC6}.tq .cor .ast{width:100%;height:100%}
+.f-creme.t-tira .tira-txt .hl,.f-creme.t-tira .tira-txt .cur,.f-blush.t-tira .tira-txt .hl,.f-blush.t-tira .tira-txt .cur,.f-vinho.t-tira .tira-txt .hl,.f-vinho.t-tira .tira-txt .cur{color:#fff}
+.f-vinho.t-tira .tira-txt .tit{color:#6B1236}
+/* trio */
+.area.trio-cima{top:170px;bottom:auto;height:330px;justify-content:flex-end}
+.trio{position:absolute;left:0;right:0;top:530px;height:470px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;z-index:2;border-block:3px solid #fff}
+.tr{position:relative;overflow:hidden}.tr .foto{width:100%;height:100%}
+.trio>i{position:absolute;width:16px;height:16px;background:#fff;border:2px solid #6B1236;z-index:3}
+.trio>i:nth-of-type(1){left:calc(33.33% - 11px);top:-9px}.trio>i:nth-of-type(2){left:calc(33.33% - 11px);bottom:-9px}
+.trio>i:nth-of-type(3){left:calc(66.66% - 3px);top:-9px}.trio>i:nth-of-type(4){left:calc(66.66% - 3px);bottom:-9px}
+.etq-trio{position:absolute;left:14px;bottom:14px;background:#fff;color:#6B1236;font:700 18px 'Space Mono',monospace;text-transform:uppercase;padding:6px 10px}
+.area.trio-baixo{top:1020px;bottom:110px;justify-content:center}
 /* compara */
 .cols{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
 .col{border-radius:28px;padding:30px;min-height:470px}

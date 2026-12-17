@@ -28,7 +28,7 @@ let problemas = 0;
 for (const c of dados) {
   if (filtro && c.id !== filtro) continue;
   const nomes = new Set();
-  for (const s of c.slides) for (const k of ['foto', 'foto2']) if (s[k]) nomes.add(s[k]);
+  for (const s of c.slides) { for (const k of ['foto', 'foto2']) if (s[k]) nomes.add(s[k]); for (const x of s.fotos || []) if (x.foto) nomes.add(x.foto); }
   const imgs = {};
   for (const n of nomes) { const f = achar(n); if (f) imgs[n] = 'file://' + f; }
   const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
