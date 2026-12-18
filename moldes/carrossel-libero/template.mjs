@@ -364,6 +364,23 @@ const CAPAS = {
         <span style="white-space:nowrap;font-size:30px;font-weight:700;color:#fff;padding-left:26px">${esc(s.letreiro || '')}</span></div>
       ${s.semArraste ? '' : `<div style="position:absolute;right:70px;bottom:18px;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;z-index:4">Arraste →</div>`}`;
   },
+  // Vai e vem: foto do tema em tela cheia, carimbos alternados (ex.: DIPLOMADO / SUSPENSO) presos por
+  // setas de ida e volta no alto, à esquerda (longe do rosto), e o título embaixo.
+  vaivem(s, t, c) {
+    const src = s.foto ? foto(c, s.foto) : `../imagens/${esc(s.imagem)}`;
+    const cor = k => ({ azul: COR.azul, vermelho: COR.vermelho, navy: COR.navy }[k] || COR.vermelho);
+    const carimbos = lista(s.carimbos).map((k, i) => `<div style="align-self:flex-start;transform:rotate(${i % 2 ? 4 : -6}deg);margin-left:${i % 2 ? 60 : 0}px;border:7px solid ${cor(k.cor)};color:${cor(k.cor)};background:rgba(255,255,255,.93);${TITULO};font-size:${s.tc || 64}px;line-height:1;padding:12px 22px 6px;box-shadow:0 18px 40px rgba(8,16,40,.35)">${esc(k.texto)}</div>`);
+    const seta = `<svg width="150" height="64" viewBox="0 0 150 64" style="margin-left:40px"><path d="M8 18h120m-22-14 22 14-22 14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 46H22m22-14-22 14 22 14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    // "fotoH": a foto ocupa só o alto (px) e se funde no fundo escuro; sem ele, tela cheia.
+    const H = s.fotoH || 1350;
+    return `<img data-foto src="${src}" style="position:absolute;left:0;top:0;width:100%;height:${H}px;object-fit:cover;object-position:${esc(s.imagemPos || 'center top')};z-index:1">
+      <div style="position:absolute;left:0;right:0;top:0;height:${H + 2}px;background:linear-gradient(180deg,rgba(18,26,39,.35) 0%,rgba(18,26,39,0) 25%,rgba(18,26,39,0) ${s.fotoH ? 60 : 42}%,rgba(18,26,39,.8) ${s.fotoH ? 85 : 62}%,#121A27 ${s.fotoH ? 100 : 88}%);z-index:1"></div>
+      <div style="position:absolute;left:60px;top:${s.carimboY || 90}px;display:flex;flex-direction:column;gap:14px;z-index:4">${carimbos[0] || ''}${carimbos.length > 1 ? seta : ''}${carimbos.slice(1).join('')}</div>
+      <div data-area style="position:absolute;left:80px;right:80px;bottom:170px;padding-bottom:10px;display:flex;flex-direction:column;gap:22px;z-index:4">
+        ${s.pre ? `<div style="align-self:flex-start;background:${COR.vermelho};color:#fff;font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 120}px;line-height:1.04;color:#fff">${lista(s.titulo).map(l => rico(l, { ...TEMAS.dark, caixa: COR.vermelho })).join('<br>')}</h1>
+      </div>${pe(TEMAS.dark, true)}`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
@@ -1073,6 +1090,36 @@ const TIPOS = {
       ${s.pre ? `<div style="font-size:56px;font-weight:600;line-height:1.1;color:${t.txt}">${rico(s.pre, t)}</div>` : ''}
       ${titulo(s, t, 190, 860)}
       ${s.texto ? corpo(s, t, 40) : ''}`, 110, 110, `;align-items:center;text-align:center${s.imagem ? ';gap:16px' : ''}`)}${tag}`;
+  },
+  // Mapa: linha do tempo em forma de linha de metrô que atravessa 2 slides seguidos (parte 1 e 2).
+  // As estações vêm de c.mapa.etapas ([{data, quem, texto, lado: "pro"|"contra"|"neutro"}]); cada parte
+  // mostra metade, com o cartão alternando acima e abaixo da linha. A última ganha o pino "Você está aqui".
+  mapa(s, t, c) {
+    const m = c.mapa || {}, et = lista(m.etapas), metade = Math.ceil(et.length / 2);
+    const parte = s.parte === 2 ? 2 : 1, off = (parte - 1) * 1080, Y = s.linhaY || 790;
+    const porSlide = [et.slice(0, metade), et.slice(metade)];
+    const corLado = l => (l === 'contra' ? COR.vermelho : l === 'neutro' ? '#8A94A8' : COR.azul);
+    const W = s.cw || 300, xs = k => Array.from({ length: k }, (_, i) => 150 + (k > 1 ? i * (780 / (k - 1)) : 0));
+    let est = '', num = 0;
+    porSlide.forEach((grupo, g) => xs(grupo.length).forEach((x0, i) => {
+      const e = grupo[i], x = g * 1080 + x0, cima = (num % 2) === 0, cor = corLado(e.lado), n = ++num;
+      const left = Math.min(Math.max(x - W / 2, g * 1080 + 50), g * 1080 + 1080 - 50 - W);
+      const ultimo = n === et.length;
+      est += `<div style="position:absolute;left:${x - 3}px;top:${cima ? Y - 92 : Y}px;width:6px;height:92px;background:${cor}"></div>
+        <div style="position:absolute;left:${x - 42}px;top:${Y - 42}px;width:84px;height:84px;border-radius:50%;background:${cor};border:8px solid ${ultimo ? '#FFD23F' : '#fff'};display:flex;align-items:center;justify-content:center;${TITULO};font-size:46px;line-height:1;color:#fff;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.35)">${n}</div>
+        <div data-card style="position:absolute;left:${left}px;${cima ? `bottom:${1350 - (Y - 92)}px` : `top:${Y + 92}px`};width:${W}px;background:#fff;border-top:12px solid ${cor};padding:18px 20px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:2">
+          ${ultimo ? `<div style="position:absolute;right:-14px;top:-34px;background:#FFD23F;color:${COR.navy};font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;transform:rotate(3deg);box-shadow:0 8px 18px rgba(0,0,0,.3)">Você está aqui</div>` : ''}
+          <div style="font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${cor}">${esc(e.data)}</div>
+          <div style="${TITULO};font-size:40px;line-height:1;color:${COR.navy};margin:8px 0 8px">${esc(e.quem)}</div>
+          <div data-corpo style="font-size:${s.corpo || 27}px;font-weight:600;line-height:1.25;color:${COR.navy}">${rico(e.texto, TEMAS.light)}</div></div>`;
+    }));
+    const grade = `<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(143,176,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(143,176,255,.08) 2px,transparent 2px);background-size:90px 90px"></div>`;
+    const x1 = 150, x2 = 1080 + 930;
+    const lin = `<div style="position:absolute;left:${x1}px;width:${x2 - x1}px;top:${Y - 11}px;height:22px;border-radius:11px;background:#fff;opacity:.9"></div>
+      <div style="position:absolute;left:${x2}px;right:0;top:${Y - 5}px;height:10px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 40px);opacity:.6"></div>`;
+    const legenda = parte === 1 && m.legenda !== false ? `<div style="display:flex;gap:34px;font-size:26px;font-weight:700;color:#fff">${[['pro', m.pro || 'A favor'], ['contra', m.contra || 'Contra']].map(([l, r]) => `<span style="display:flex;align-items:center;gap:12px"><span style="width:28px;height:28px;border-radius:50%;background:${corLado(l)};border:4px solid #fff"></span>${esc(r)}</span>`).join('')}</div>` : '';
+    return `${grade}<div style="position:absolute;left:${-off}px;top:0;width:2160px;height:1350px">${lin}${est}</div>
+      <div data-area style="position:absolute;left:90px;right:90px;top:${s.topo || 100}px;padding-bottom:10px;display:flex;flex-direction:column;gap:20px;z-index:4">${kicker(s.kicker, t)}${titulo(s, t, 110, 900)}${legenda}</div>`;
   },
   // Comparar: duas colunas (lados [{nome, sub}]) e linhas [{rotulo, a, b}], com "VS" no meio.
   comparar(s, t) {
