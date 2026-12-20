@@ -7,12 +7,13 @@ const abs = (css, inner = '') => `<div style="position:absolute;${css}">${inner}
 
 // 1. Macro do recheio, tela cheia, Anton
 const macro = (w, h, st) => pg(w, h, `background:#000;font-family:'DM Sans'`,
-  abs(`inset:0;${bg(FOTO.abertoChoc2, st ? '27% center' : '30% center')};filter:brightness(1.22) contrast(1.08) saturate(1.1)`) +
-  abs('inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 46%,rgba(0,0,0,.8) 68%,#000 94%)') +
+  abs(`top:${st ? 310 : 40}px;left:0;right:0;height:${st ? 720 : 680}px;${bg(FOTO.chocAbertoMaos, 'center center')};filter:brightness(1.08) contrast(1.05)`) +
+  abs(`top:${st ? 310 : 40}px;left:0;right:0;height:${st ? 720 : 680}px;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 78%,#000 100%)`) +
+  abs('inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 100%)') +
   abs(`top:${st ? 245 : 46}px;left:0;right:0;display:flex;justify-content:center`, marca('#fff', st ? 44 : 40)) +
-  abs(`left:64px;right:64px;bottom:${st ? 520 : 222}px;color:#fff`,
+  abs(`left:64px;right:64px;bottom:${st ? 500 : 214}px;color:#fff`,
     `<div style="display:inline-block;background:#FFD400;color:#111;font-weight:800;font-size:${st ? 30 : 26}px;text-transform:uppercase;letter-spacing:.1em;padding:9px 18px">${P.choco.nome} · ${P.choco.peso}</div>
-     <div style="font-family:Anton;font-size:${st ? 186 : 160}px;line-height:1.14;text-transform:uppercase;margin-top:14px;letter-spacing:.005em">Recheio<br>até a <span style="color:#FFD400">borda</span></div>
+     <div style="font-family:Anton;font-size:${st ? 160 : 140}px;line-height:1.14;text-transform:uppercase;margin-top:14px;letter-spacing:.005em">Recheio<br>até a <span style="color:#FFD400">borda</span></div>
      <div style="font-size:${st ? 34 : 30}px;margin-top:20px;font-weight:500;line-height:1.35">Chocolate Nobre, Ninho, Kinder ou Ninho c/ Nutella<br><span style="white-space:nowrap">a partir de <b>R$ ${P.choco.preco}</b></span></div>`) +
   abs(`left:0;right:0;bottom:${st ? 330 : 0}px;height:${st ? 160 : 170}px;background:#FFD400;color:#111;display:flex;align-items:center;justify-content:center;gap:26px`,
     `${zap('#111', 64)}<div style="line-height:1"><div style="font-family:Anton;font-size:40px;text-transform:uppercase;letter-spacing:.02em">Encomende pelo WhatsApp</div><div style="font-family:Anton;font-size:56px;margin-top:4px">${WHATS}</div></div>`));
@@ -39,6 +40,7 @@ const etiqueta = (w, h, st) => {
 
 // 3. Capa de revista, Instrument Serif
 const revista = (w, h, st) => {
+  if (st) return revistaSt(w, h);
   const IS = `font-family:'Instrument Serif',serif`;
   const barras = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 3, 2, 1].map((b, i) => `<i style="display:inline-block;width:${b * 2}px;height:60px;background:#111;margin-right:${i % 3 ? 2 : 3}px"></i>`).join('');
   return pg(w, h, `${st ? `background:url(${U(FOTO.caixaPist)}) center 40px/auto 2050px no-repeat,linear-gradient(180deg,#3E0C0C,#4F1310 300px)` : bg(FOTO.caixaPist, 'center 18%')};color:#fff;font-family:'DM Sans'`,
@@ -59,6 +61,25 @@ const revista = (w, h, st) => {
         <div style="font-size:15px;font-weight:800;letter-spacing:.06em;margin-top:8px;text-transform:uppercase">Encomende no WhatsApp</div>
         <div style="font-size:26px;font-weight:800">${WHATS}</div>
       </div>`));
+};
+
+// Stories da revista: foto vertical do pistache aberto, texto sobre o vestido preto, produto livre embaixo.
+const revistaSt = (w, h) => {
+  const IS = `font-family:'Instrument Serif',serif`;
+  const barras = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 3, 2, 1].map((b, i) => `<i style="display:inline-block;width:${b * 2}px;height:52px;background:#111;margin-right:${i % 3 ? 2 : 3}px"></i>`).join('');
+  return pg(w, h, `${bg(FOTO.pistAberto1, 'center center')};color:#fff;font-family:'DM Sans'`,
+    abs('inset:0;background:linear-gradient(180deg,rgba(10,0,2,.75) 0%,rgba(10,0,2,.55) 30%,rgba(10,0,2,0) 42%,rgba(0,0,0,0) 76%,rgba(10,0,2,.6) 90%,rgba(10,0,2,.8) 100%)') +
+    abs(`top:240px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,.7);padding-bottom:16px`,
+      `${marca('#fff', 30)}<div style="font-size:21px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;text-align:right;line-height:1.5">Dezembro 2026<br>Petrolina · Juazeiro</div>`) +
+    abs(`top:350px;left:40px;right:40px;text-align:center;${IS};font-style:italic;font-size:150px;line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35)`, 'Edição de Natal') +
+    abs(`top:540px;left:56px;right:56px;text-align:center`,
+      `<div style="font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#D8E6B0">Matéria de capa</div>
+       <div style="${IS};font-size:88px;line-height:.95;margin-top:8px">O verdadeiro <i style="color:#D8E6B0">pistache</i></div>
+       <div style="font-size:27px;line-height:1.35;margin-top:12px">${P.pist.nome} · ${P.pist.peso} · <b>R$ ${P.pist.preco}</b><br>${P.pist.txt}</div>`) +
+    abs(`right:56px;bottom:330px;background:#fff;color:#111;padding:14px 16px 10px;text-align:center`,
+      `<div style="white-space:nowrap;line-height:0">${barras}</div>
+       <div style="font-size:15px;font-weight:800;letter-spacing:.06em;margin-top:8px;text-transform:uppercase">Encomende no WhatsApp</div>
+       <div style="font-size:26px;font-weight:800">${WHATS}</div>`));
 };
 
 // 4. Conversa do WhatsApp com o modelo de pedido
@@ -108,7 +129,7 @@ const torta = (w, h, st) => {
       `<div style="${BB};font-size:${st ? 40 : 34}px;letter-spacing:.14em;color:#F6C3CF">Torta Marlene · ${P.torta.peso} · gelada</div>
        <div style="${BB};font-size:${st ? 100 : 88}px;line-height:.92;margin-top:6px;color:#FFF4EA">Você já provou a torta de <span style="color:#F6C3CF">chocolate</span> que não leva trigo?</div>`) +
     abs(`right:46px;top:${st ? 400 : 130}px`, selo(st ? 290 : 270)) +
-    abs(`left:40px;right:40px;top:${ph.t}px;height:${ph.h}px;border-radius:30px;border:6px solid #F6C3CF;box-shadow:0 24px 50px rgba(0,0,0,.45);${bg(FOTO.tortaLado, 'center 64%')};background-size:100% auto`) +
+    abs(`left:40px;right:40px;top:${ph.t}px;height:${ph.h}px;border-radius:30px;border:6px solid #F6C3CF;box-shadow:0 24px 50px rgba(0,0,0,.45);${bg(FOTO.tortaHD, 'center 60%')}`) +
     abs(`left:50px;right:50px;top:${ph.t + ph.h + (st ? 18 : 14)}px;display:flex;align-items:center;justify-content:space-between;gap:24px`,
       `<div style="font-size:${st ? 30 : 27}px;line-height:1.3">Peça sua torta gelada de chocolate.<br>1,8 kg pra dividir em família.</div>
        <div style="${BB};font-size:${st ? 104 : 96}px;line-height:1;color:#FFF4EA;flex:none">${rs(P.torta.preco, .8)}</div>`) +
@@ -124,7 +145,7 @@ const mapa = cidade => (w, h, st) => {
   const rio = `<svg viewBox="0 0 1080 1920" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M600 -20C560 220 470 330 520 560S700 820 620 1060 420 1300 500 1520 640 1760 590 1960" fill="none" stroke="#9CCBE8" stroke-width="150" stroke-linecap="round"/><path d="M600 -20C560 220 470 330 520 560S700 820 620 1060 420 1300 500 1520 640 1760 590 1960" fill="none" stroke="#B9DCF1" stroke-width="96"/></svg>`;
   const pin = `<svg viewBox="0 0 60 80" style="width:36px;height:48px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.3))"><path d="M30 2C14 2 2 14 2 30c0 20 28 48 28 48s28-28 28-48C58 14 46 2 30 2Z" fill="#E8261C"/><circle cx="30" cy="29" r="11" fill="#fff"/></svg>`;
   const card = `<div style="background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(30,40,30,.28);overflow:hidden;color:#1F2A1F">
-    <div style="height:${st ? 720 : 600}px;${bg(FOTO.abertoPist, '50% 60%')}"></div>
+    <div style="height:${st ? 720 : 600}px;${bg(pet ? FOTO.pistAberto2 : FOTO.pistAberto1, pet ? '50% 45%' : '50% 71%')}"></div>
     <div style="padding:22px 30px 24px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
         <div><div style="font-weight:800;font-size:${st ? 36 : 33}px;line-height:1.15">${P.pist.nome}</div>

@@ -24,14 +24,18 @@ const gotas = (w, cor, alt) => {
 };
 
 // Frase inteira num bloco acima da foto do panetone de pistache (círculo com selo de preço).
+// Foto do pistache aberto no círculo, centrada no creme (cx, cy em fração da foto de 1025×1535).
+const circ = (f, cx, cy, d) => { const i = d - 32, k = i * 1.25 / 1025, W = 1025 * k, H = 1535 * k;
+  return `background:url(${U(f)}) ${-(cx * W - i / 2)}px ${-(cy * H - i / 2)}px/${W}px ${H}px no-repeat`; };
 const cidade = (nome, w, h, st) => { const d = st ? 680 : 640, cy = st ? 620 : 372;
+  const foto = nome === 'Petrolina' ? circ(FOTO.pistAberto2, .5, .46, d) : circ(FOTO.pistAberto1, .5, .6, d);
   return pg(w, h, `background:#EEF1DE;color:${C.ve}`, `
   <div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center">
     <div class="f" style="font-weight:900;font-style:italic;font-size:${st ? 150 : 124}px;line-height:.9;letter-spacing:-.03em">${nome},</div>
     <div class="caps" style="font-size:${st ? 32 : 26}px;margin-top:${st ? 24 : 14}px;letter-spacing:.22em;color:${C.vi}">prove o verdadeiro</div>
     <div class="tit" style="font-size:${st ? 96 : 78}px;margin-top:${st ? 14 : 8}px"><i>pistache</i> nesse Natal</div>
   </div>
-  <div style="position:absolute;left:50%;top:${cy}px;transform:translateX(-50%);width:${d}px;height:${d}px;border-radius:50%;border:16px solid ${C.pist};outline:3px solid ${C.ve};outline-offset:10px;${bg(FOTO.pistache2, '50% 58%')};box-shadow:0 30px 60px rgba(14,74,47,.35)"></div>
+  <div style="position:absolute;left:50%;top:${cy}px;transform:translateX(-50%);width:${d}px;height:${d}px;border-radius:50%;border:16px solid ${C.pist};outline:3px solid ${C.ve};outline-offset:10px;${foto};box-shadow:0 30px 60px rgba(14,74,47,.35)"></div>
   <div class="selo" style="position:absolute;right:${st ? 60 : 90}px;top:${cy + d * .02}px;width:${st ? 230 : 196}px;height:${st ? 230 : 196}px;background:${C.vi};color:${C.cr};transform:rotate(10deg);flex-direction:column;font-size:18px;box-shadow:0 14px 30px rgba(63,6,16,.35)">
     <div>650 g</div><div class="f" style="font-size:${st ? 50 : 42}px;letter-spacing:0;text-transform:none;color:${C.ou};margin-top:6px">${rs(P.pist.preco)}</div></div>
   <div style="position:absolute;left:60px;right:60px;bottom:${B(st)}px;text-align:center">
@@ -53,13 +57,13 @@ const itens = [
     </div>`) },
 
   // 2 · Pergunta: fundo creme, pergunta enorme em cima e foto do panetone dentro de um arco.
-  { id: 'ja-encomendou', fn: (w, h, st) => { const top = T(st), arco = st ? 820 : 600;
+  { id: 'ja-encomendou', fn: (w, h, st) => { const top = T(st), arco = st ? 820 : 790;
     return pg(w, h, `background:${C.cr};color:${C.vi}`, `
     <div style="position:absolute;top:${top}px;left:70px;right:70px">
       <div style="display:flex;justify-content:space-between;align-items:center">${marca(C.vi, 32)}<div class="caps" style="font-size:18px;color:${C.ou2}">Natal 2026</div></div>
       <div class="tit" style="font-size:${st ? 112 : 96}px;margin-top:${st ? 60 : 36}px">Você já <i style="color:${C.vm}">encomendou</i> seu panetone pro Natal?</div>
     </div>
-    <div style="position:absolute;left:90px;right:90px;bottom:${B(st)}px;height:${arco}px;border-radius:450px 450px 30px 30px;${bg(FOTO.chocotone, st ? '50% 62%' : '50% 66%')};box-shadow:0 30px 60px rgba(63,6,16,.3)">
+    <div style="position:absolute;left:90px;right:90px;bottom:${B(st)}px;height:${arco}px;border-radius:450px 450px 30px 30px;${bg(FOTO.panetoneArvore, st ? '40% 99%' : '40% 90%')};box-shadow:0 30px 60px rgba(63,6,16,.3)">
       <div style="position:absolute;left:0;right:0;bottom:-1px;height:200px;border-radius:0 0 30px 30px;background:linear-gradient(0deg,rgba(63,6,16,.9),rgba(63,6,16,0))"></div>
       <div style="position:absolute;left:0;right:0;bottom:34px;text-align:center">${pedido()}</div>
     </div>`); } },
@@ -131,18 +135,16 @@ const itens = [
 
   // 8 · Torta (peça gelada): foto de frente em tela cheia, título em cima e CTA embaixo sobre degradê.
   { id: 'torta-peca-gelada', fn: (w, h, st) => {
-    const info = `<div class="caps" style="font-size:${st ? 22 : 19}px;color:${C.ou};letter-spacing:.14em">Sem trigo · 1,8 kg · ${'R$ ' + P.torta.preco}</div>`;
-    return pg(w, h, `background:url(${U(FOTO.tortaFrente)}) 50% ${st ? '50%' : '100%'}/cover;color:${C.cr}`, `
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,8,14,.92) 0%,rgba(42,8,14,.75) ${st ? 22 : 9}%,rgba(42,8,14,0) ${st ? 30 : 15}%,rgba(42,8,14,0) ${st ? 76 : 72}%,rgba(42,8,14,.9) ${st ? 84 : 82}%,rgba(42,8,14,.95) 100%)"></div>
-    ${st ? `<div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center">
-      ${marca(C.ou, 30)}
-      <div class="tit" style="font-size:80px;margin-top:14px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
-      <div style="margin-top:12px">${info}</div></div>
-    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido()}</div>`
-    : `<div style="position:absolute;top:40px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center">${marca(C.ou, 30)}${info}</div>
-    <div style="position:absolute;left:60px;right:60px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
-      <div class="tit" style="font-size:64px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
-      <div style="flex:none">${pedido()}</div></div>`}`); } },
+    const info = `<div class="caps" style="font-size:${st ? 22 : 20}px;color:${C.ou};letter-spacing:.14em">Sem trigo · 1,8 kg · ${'R$ ' + P.torta.preco}</div>`;
+    const ft = st ? 560 : 330, fh = st ? 1010 : 890, fs = fh / 1333;
+    return pg(w, h, `background:linear-gradient(180deg,${C.vi} 0%,${C.vi3} 100%);color:${C.cr}`, `
+    <div style="position:absolute;left:0;right:0;top:${ft}px;height:${fh}px;background:url(${U(FOTO.tortaHD)}) 50% 50%/${2000 * fs}px ${fh}px no-repeat"></div>
+    <div style="position:absolute;left:0;right:0;top:${ft}px;height:${fh}px;background:linear-gradient(180deg,${C.vi2} 0%,rgba(86,10,23,0) 12%,rgba(63,6,16,0) 88%,${C.vi3} 100%)"></div>
+    <div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center">
+      ${marca(C.ou, st ? 32 : 28)}
+      <div class="tit" style="font-size:${st ? 92 : 78}px;margin-top:${st ? 20 : 12}px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
+      <div style="margin-top:${st ? 18 : 12}px">${info}</div></div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido()}</div>`); } },
 ];
 
 await render('a', itens);

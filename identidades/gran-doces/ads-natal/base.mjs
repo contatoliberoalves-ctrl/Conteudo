@@ -36,6 +36,13 @@ export const FOTO = {
   // Torta Marlene (pote transparente quadrado sobre sousplat vermelho; 1300×1950)
   // tortaFrente: de cima/frente, com o 'Feliz Natal' vermelho atrás. tortaLado: lateral, mostra as camadas, fundo com luzes.
   tortaFrente: 'torta/torta-frente.jpg', tortaLado: 'torta/torta-lado.jpg',
+  // Fotos novas enviadas pelo cliente (20/12)
+  tortaHD: 'novas/torta-hd.jpg', // torta de 3/4 no sousplat, urso e festão; 2000×1333 (paisagem), a melhor da torta
+  tortaMacro: 'novas/torta-macro.jpg', // macro do granulado da torta, fundo desfocado; 2000×1333
+  pistAberto1: 'novas/pistache-aberto-1.jpg', pistAberto2: 'novas/pistache-aberto-2.jpg', // pistache aberto nas mãos, creme escorrendo (corpo de vestido preto, sem rosto); 1025×1535
+  panetoneArvore: 'novas/panetone-arvore.jpg', // chocotone na mão diante de árvore de Natal iluminada (noite, praça); 1336×2000
+  chocAbertoMaos: 'novas/choc-aberto-maos.jpg', // chocotone rasgado nas mãos, fundo preto; 2000×1336
+  miniConfete: 'novas/mini-confete.jpg', // mini panetone com confeito vermelho/verde na mão, luzes; 1336×2000 (sabor não confirmado)
   fatiaPist: 'feira/pistache-print.jpg', fatiaDrizzle: 'feira/drizzle-print.jpg',
 };
 export const U = f => 'file://' + path.join(root, '..', 'fotos-natal', f);
