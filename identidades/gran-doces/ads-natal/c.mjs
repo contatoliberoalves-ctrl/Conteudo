@@ -29,6 +29,7 @@ const itens = [
     const fh = st ? 1000 : 600;
     return pg(w, h, `background:${C.cr}`, `
     <div style="position:absolute;top:0;left:0;right:0;height:${fh}px;${bg(FOTO.abertoChoc2, st ? '42% 50%' : '45% 45%')}"></div>
+    <div style="position:absolute;right:${st ? 70 : 60}px;top:${st ? 600 : 300}px;width:${st ? 330 : 270}px;background:#fff;padding:12px 12px 6px;transform:rotate(4deg);box-shadow:0 20px 40px rgba(0,0,0,.4)"><div style="height:${st ? 340 : 270}px;${bg(FOTO.tortaFrente, '50% 52%')}"></div><div style="font-family:Caveat;font-weight:700;font-size:${st ? 40 : 34}px;color:${C.vi};text-align:center">Torta Marlene</div></div>
     <div style="position:absolute;top:${fh - 40}px;left:64px;background:${C.vm};color:#fff;padding:14px 26px;border-radius:8px" class="caps"><span style="font-size:24px">Ceia de Natal</span></div>
     <div style="position:absolute;top:${fh + 56}px;left:64px;right:64px;color:${C.tx}">
       <div style="font-family:'Playfair Display';font-weight:900;font-size:${st ? 84 : 78}px;line-height:1.02;letter-spacing:-.01em">A sobremesa da sua <i style="color:${C.vm}">ceia</i> já está resolvida</div>
@@ -117,38 +118,37 @@ const itens = [
 
   // 8. Torta tipográfica: ganache escorrendo (CSS/SVG), sem foto.
   { id: 'torta-sem-trigo', fn: (w, h, st) => {
-    const dy = st ? 560 : 400;
-    const drip = `<svg viewBox="0 0 1080 200" preserveAspectRatio="none" style="position:absolute;left:0;top:${dy - 2}px;width:1080px;height:${st ? 240 : 190}px"><path fill="#2A140C" d="M0 0H1080V40C1040 40 1035 120 1010 120S985 50 950 50 930 170 900 170 875 60 830 60 800 95 770 95 745 40 700 40 680 150 650 150 625 55 590 55 560 110 530 110 505 45 470 45 445 185 410 185 385 60 350 60 320 100 290 100 265 45 230 45 205 140 175 140 150 50 120 50 95 90 70 90 40 40 0 40Z"/></svg>`;
-    return pg(w, h, `background:radial-gradient(ellipse at 50% 80%,#6B3A22 0%,#4A2515 50%,#2E160C 100%)`, `
-    <div style="position:absolute;left:0;right:0;top:0;height:${dy}px;background:linear-gradient(180deg,#1E0D07,#2A140C);"></div>
-    <div style="position:absolute;left:0;right:0;top:0;height:${dy}px;background:radial-gradient(ellipse at 30% 60%,rgba(255,255,255,.08),transparent 40%)"></div>
-    ${drip}
-    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ou, 40)}</div>
-    <div style="position:absolute;top:${st ? 400 : 200}px;left:0;right:0;text-align:center" class="caps"><span style="font-size:24px;color:${C.ou};letter-spacing:.4em">Torta Marlene</span></div>
-    <div style="position:absolute;top:${st ? 830 : 610}px;left:56px;right:56px;text-align:center;color:${C.cr}">
-      <div style="font-family:'Playfair Display';font-weight:900;font-style:italic;font-size:${st ? 150 : 132}px;line-height:.95">Só chocolate.</div>
-      <div style="font-family:'Playfair Display';font-weight:900;font-size:${st ? 150 : 132}px;line-height:.95;color:${C.ou}">Trigo nenhum.</div>
-      <div style="font-size:30px;margin-top:30px;color:#EAD9C9">Torta gelada de chocolate · 1,8 kg</div>
+    const iw = st ? 1080 : 1000, it = st ? 210 : -60;
+    return pg(w, h, `background:#1A0C07`, `
+    <img src="${U(FOTO.tortaLado)}" style="position:absolute;left:${(w - iw) / 2}px;top:${it}px;width:${iw}px;-webkit-mask-image:linear-gradient(180deg,transparent 16%,#000 33%,#000 84%,transparent 96%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in">
+    <div style="position:absolute;left:0;right:0;top:0;height:${st ? 760 : 420}px;background:linear-gradient(180deg,#1A0C07 0%,rgba(26,12,7,.92) 70%,rgba(26,12,7,0) 100%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ou, st ? 40 : 34)}</div>
+    <div style="position:absolute;top:${st ? 370 : 140}px;left:56px;right:56px;text-align:center;color:${C.cr}">
+      <div class="caps" style="font-size:20px;color:${C.ou};letter-spacing:.4em;margin-bottom:12px">Torta Marlene</div>
+      <span style="font-family:'Playfair Display';font-weight:900;font-style:italic;font-size:${st ? 112 : 80}px;line-height:.98">Só chocolate.</span><br><span style="font-family:'Playfair Display';font-weight:900;font-size:${st ? 112 : 80}px;line-height:.98;color:${C.ou}">Trigo nenhum.</span>
     </div>
-    <div style="position:absolute;left:64px;right:64px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:center;gap:30px">
-      <div class="f" style="font-weight:800;font-size:68px;color:${C.ou}">${rs(P.torta.preco)}</div>
+    <div style="position:absolute;left:56px;right:56px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:${C.cr}">
+      <div style="line-height:1"><div class="caps" style="font-size:17px;color:#EAD9C9">Gelada · sem trigo · 1,8 kg</div><div class="f" style="font-weight:800;font-size:68px;color:${C.ou}">${rs(P.torta.preco)}</div></div>
       ${pedido(C.cr, C.choc, 'Peça a sua')}
     </div>`); } },
 
   // 9. Minimalista: muito espaço, título pequeno e elegante (Instrument Serif). Torta, sem foto.
-  { id: 'torta-dividir-em-familia', fn: (w, h, st) => pg(w, h, `background:radial-gradient(circle at 50% 42%,#FBEFE4 0%,#F0DCCB 55%,#E2C4AE 100%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:${T(st)}px 100px ${B(st)}px;color:${C.choc};text-align:center`, `
+  { id: 'torta-dividir-em-familia', fn: (w, h, st) => {
+    const aw = st ? 640 : 470, ah = st ? 720 : 860, ax = st ? (w - aw) / 2 : 64, ay = st ? 330 : 150;
+    const arco = `<div style="position:absolute;left:${ax}px;top:${ay}px;width:${aw}px;height:${ah}px;border-radius:${aw / 2}px ${aw / 2}px 20px 20px;${bg(FOTO.tortaFrente, '50% 52%')};${st ? 'background-size:125%' : ''};box-shadow:0 26px 50px rgba(80,20,20,.3);border:8px solid #fff"></div>`;
+    const texto = `<div style="font-family:Fraunces;font-weight:900;font-size:${st ? 170 : 150}px;line-height:.85;color:${C.vi};letter-spacing:-.03em">1,8<span style="font-family:'Instrument Serif';font-weight:400;font-style:italic;font-size:.55em;letter-spacing:0"> kg</span></div>
+      <div style="width:80px;height:3px;background:${C.ou2};margin:${st ? 26 : 34}px ${st ? 'auto' : '0'}"></div>
+      <div style="font-family:'Instrument Serif';font-size:${st ? 70 : 62}px;line-height:1.05;color:${C.choc}">Uma torta inteira ${st ? '' : '<br>'}pra dividir em <i style="color:${C.vi}">família</i></div>
+      <div class="caps" style="font-size:18px;letter-spacing:.24em;margin-top:${st ? 24 : 30}px;color:#7a5446;line-height:1.6">Torta Marlene · gelada ·${st ? ' ' : '<br>'}sem trigo</div>`;
+    return pg(w, h, `background:radial-gradient(circle at 50% 42%,#FBEFE4 0%,#F0DCCB 55%,#E2C4AE 100%)`, `
     <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(109,15,30,.035) 0 2px,transparent 2px 22px)"></div>
-    <div style="position:relative">${marca(C.vi, 36)}</div>
-    <div style="position:relative">
-      <div style="font-family:Fraunces;font-weight:900;font-size:${st ? 230 : 200}px;line-height:.85;color:${C.vi};letter-spacing:-.03em">1,8<span style="font-family:'Instrument Serif';font-weight:400;font-style:italic;font-size:.55em;letter-spacing:0"> kg</span></div>
-      <div style="width:80px;height:3px;background:${C.ou2};margin:${st ? 56 : 40}px auto"></div>
-      <div style="font-family:'Instrument Serif';font-size:${st ? 80 : 70}px;line-height:1.05">Uma torta inteira<br>pra dividir em <i style="color:${C.vi}">família</i></div>
-      <div class="caps" style="font-size:19px;letter-spacing:.3em;margin-top:${st ? 50 : 34}px;color:#7a5446">Torta Marlene · gelada · sem trigo</div>
-    </div>
-    <div style="position:relative">
-      <div class="f" style="font-weight:900;font-size:${st ? 96 : 84}px;line-height:1;color:${C.vi};margin-bottom:24px">${rs(P.torta.preco)}</div>
+    <div style="position:absolute;top:${T(st) - 14}px;${st ? 'left:0;right:0' : 'right:64px;width:436px'}">${marca(C.vi, 34)}</div>
+    ${arco}
+    <div style="position:absolute;${st ? `left:80px;right:80px;top:${ay + ah + 40}px;text-align:center` : `left:580px;right:56px;top:330px`}">${texto}</div>
+    <div style="position:absolute;left:64px;right:64px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:${st ? 'center' : 'space-between'};gap:34px">
+      <div class="f" style="font-weight:900;font-size:${st ? 84 : 84}px;line-height:1;color:${C.vi}">${rs(P.torta.preco)}</div>
       ${pedido(C.vi, '#fff', 'Peça pelo WhatsApp')}
-    </div>`) },
+    </div>`); } },
 
   // 10. Colagem de 3 fotos (caixa + aberto + panetone) em fundo verde de Natal.
   { id: 'mesa-de-natal-completa', fn: (w, h, st) => {
@@ -159,7 +159,7 @@ const itens = [
     <div style="position:absolute;top:${st ? 380 : 170}px;left:0;right:0;text-align:center" class="caps"><span style="font-size:22px;color:${C.ou};letter-spacing:.3em">Natal Gran Dooces</span></div>
     ${foto(FOTO.caixaLarga, '50% 55%', 70, y0, 600, st ? 460 : 420, -4)}
     ${foto(FOTO.abertoChoc3, '45% 40%', 560, y0 + (st ? 100 : 90), 450, st ? 380 : 320, 5)}
-    ${foto(FOTO.pistache2, '50% 62%', st ? 310 : 330, y0 + (st ? 400 : 340), st ? 420 : 340, st ? 380 : 300, -2)}
+    ${foto(FOTO.tortaFrente, '50% 50%', st ? 310 : 330, y0 + (st ? 400 : 340), st ? 420 : 340, st ? 380 : 300, -2)}
     <div style="position:absolute;left:64px;right:64px;bottom:${B(st) + (st ? 120 : 120)}px;text-align:center;color:${C.cr}">
       <div class="f" style="font-weight:800;font-size:${st ? 72 : 60}px;line-height:1.02">Panetone e torta:<br>a mesa de Natal <i style="color:${C.ou}">completa</i></div>
       <div style="font-size:27px;margin-top:14px;color:#D8E6DC">Panetones recheados e Torta Marlene sem trigo.</div>

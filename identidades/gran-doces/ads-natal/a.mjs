@@ -90,59 +90,59 @@ const itens = [
   { id: 'pistache-petrolina', fn: (w, h, st) => cidade('Petrolina', w, h, st) },
   { id: 'pistache-juazeiro', fn: (w, h, st) => cidade('Juazeiro', w, h, st) },
 
-  // 6 · Torta (pergunta): textura de chocolate, pergunta grande e três selos.
-  { id: 'torta-sem-trigo-pergunta', fn: (w, h, st) => {
-    const sel = (a, b, bgc, c) => `<div class="selo" style="width:${st ? 230 : 196}px;height:${st ? 230 : 196}px;background:${bgc};color:${c};flex-direction:column;font-size:${st ? 22 : 19}px;border:4px dashed rgba(255,255,255,.35)"><div class="f" style="font-size:${st ? 52 : 44}px;letter-spacing:0;text-transform:none;font-weight:900">${a}</div><div style="margin-top:4px">${b}</div></div>`;
+  // 6 · Torta (pergunta): foto de frente na metade de cima, pergunta na metade de baixo em chocolate.
+  { id: 'torta-sem-trigo-pergunta', fn: (w, h, st) => { const ft = st ? 1010 : 840;
+    const pil = t => `<div class="caps" style="border:2px solid ${C.ou};color:${C.ou};padding:${st ? '12px 22px' : '10px 20px'};border-radius:99px;font-size:${st ? 21 : 19}px">${t}</div>`;
     return pg(w, h, `color:${C.cr}`, `<div class="choc" style="position:absolute;inset:0"></div>
-    <div style="position:absolute;top:${T(st)}px;left:70px;right:70px">
-      ${marca(C.ou, 36).replace('text-align:center', 'text-align:left').replace('margin-right:-.42em', '')}
-      <div class="tit" style="font-size:${st ? 118 : 100}px;margin-top:${st ? 80 : 44}px">Você já provou a torta de chocolate que <i style="color:${C.ou}">não leva trigo?</i></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:${ft}px;background:url(${U(FOTO.tortaFrente)}) 50% ${st ? -330 : -410}px/1080px auto"></div>
+    <div style="position:absolute;left:0;right:0;top:${ft - 90}px;height:90px;background:linear-gradient(180deg,rgba(42,20,12,0),#2A140C)"></div>
+    <div style="position:absolute;left:70px;right:70px;top:${ft + (st ? 20 : 0)}px;bottom:${B(st)}px;display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        ${st ? `<div style="margin-bottom:24px">${marca(C.ou, 30).replace('text-align:center', 'text-align:left').replace('margin-right:-.42em', '')}</div>` : ''}
+        <div class="tit" style="font-size:${st ? 82 : 66}px">Você já provou a torta de chocolate que <i style="color:${C.ou}">não leva trigo?</i></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:${st ? 26 : 20}px">${pil('Sem trigo')}${pil('1,8 kg')}${pil('❄ Gelada')}${st ? '' : `<div style="margin-left:auto">${marca(C.ou, 30)}</div>`}</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><div class="f" style="font-weight:800;font-size:${st ? 34 : 30}px">${P.torta.nome}</div><div class="f" style="font-weight:900;font-size:${st ? 56 : 50}px;color:${C.ou};line-height:1">${rs(P.torta.preco)}</div></div>
+        ${pedido()}
+      </div>
     </div>
-    <div style="position:absolute;left:60px;right:60px;top:${st ? 1010 : 720}px;display:flex;justify-content:space-between">
-      ${sel('0%', 'trigo', C.ou, C.choc)}${sel('1,8', 'kg', C.vi, C.cr)}${sel('❄', 'gelada', C.cr, C.choc)}
-    </div>
-    <div style="position:absolute;left:70px;right:70px;bottom:${B(st)}px;display:flex;flex-direction:column;gap:${st ? 34 : 26}px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid rgba(232,207,149,.4);padding-top:22px">
-        <div class="f" style="font-weight:800;font-size:${st ? 52 : 46}px">${P.torta.nome}</div>
-        <div class="f" style="font-weight:900;font-size:${st ? 58 : 52}px;color:${C.ou}">${rs(P.torta.preco)}</div></div>
-      <div>${pedido()}</div>
-    </div>`); } },
+    `); } },
 
-  // 7 · Torta (chegou no Vale): faixa de chocolate escorrendo sobre creme, manchete de anúncio.
-  { id: 'torta-chegou-no-vale', fn: (w, h, st) => { const fx = st ? 640 : 430;
+  // 7 · Torta (chegou no Vale): faixa de chocolate escorrendo, foto lateral (camadas) em moldura dourada, manchete embaixo.
+  { id: 'torta-chegou-no-vale', fn: (w, h, st) => { const fx = st ? 640 : 400, mt = st ? 410 : 214, mh = st ? 700 : 620, mw = st ? 840 : 760;
     return pg(w, h, `background:${C.cr};color:${C.choc}`, `
     <div class="choc" style="position:absolute;left:0;right:0;top:0;height:${fx}px"></div>
-    <div style="position:absolute;left:0;right:0;top:${fx}px">${gotas(w, '#2A140C', st ? 150 : 110)}</div>
+    <div style="position:absolute;left:0;right:0;top:${fx}px">${gotas(w, '#2A140C', st ? 120 : 90)}</div>
     <div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center;color:${C.cr}">
-      ${marca(C.ou, 38)}
-      <div class="caps" style="display:inline-block;margin-top:${st ? 56 : 34}px;border:2px solid ${C.ou};color:${C.ou};padding:12px 26px;border-radius:99px;font-size:22px">Chegou no Vale</div>
+      ${marca(C.ou, st ? 38 : 34)}
+      <div class="caps" style="display:inline-block;margin-top:${st ? 30 : 18}px;border:2px solid ${C.ou};color:${C.ou};padding:${st ? '12px 26px' : '9px 22px'};border-radius:99px;font-size:${st ? 22 : 19}px">Chegou no Vale</div>
     </div>
-    <div style="position:absolute;left:70px;right:70px;top:${st ? 860 : 620}px;text-align:center">
-      <div class="tit" style="font-size:${st ? 104 : 100}px">A melhor torta de chocolate <i style="color:${C.vm}">(sem trigo)</i> chegou no Vale</div>
-      <div style="font-size:${st ? 30 : 26}px;margin-top:22px;color:#6B4A3A">${P.torta.nome} · ${P.torta.peso} · torta gelada · <b style="color:${C.vi};white-space:nowrap">R$ ${P.torta.preco}</b></div>
-      <div style="display:flex;justify-content:center;gap:18px;margin-top:${st ? 70 : 40}px">${['Sem trigo', '1,8 kg', 'Gelada'].map(t => `<div class="caps" style="background:${C.choc};color:${C.ou};padding:${st ? '18px 30px' : '15px 26px'};border-radius:99px;font-size:${st ? 24 : 21}px">${t}</div>`).join('')}</div>
-    </div>
-    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido(C.choc, C.ou, 'Peça pelo WhatsApp')}</div>`); } },
-
-  // 8 · Torta (peça gelada): ticket de pedido sobre fundo vinho com flocos, título em caixa.
-  { id: 'torta-peca-gelada', fn: (w, h, st) => {
-    const flocos = Array.from({ length: 22 }, (_, i) => `<div style="position:absolute;left:${40 + (i * 197) % 960}px;top:${40 + (i * 331) % (h - 120)}px;font-size:${24 + (i % 4) * 14}px;opacity:${.08 + (i % 3) * .05}">❄</div>`).join('');
-    const lin = (a, b) => `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:${st ? 18 : 13}px 0;border-bottom:2px dashed #D9C3B5;font-size:${st ? 30 : 26}px"><span>${a}</span><b>${b}</b></div>`;
-    return pg(w, h, `background:linear-gradient(170deg,${C.vi} 0%,${C.vi3} 100%);color:${C.cr}`, `${flocos}
-    <div style="position:absolute;top:${T(st)}px;bottom:${B(st)}px;left:70px;right:70px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
+    <div style="position:absolute;left:${(w - mw) / 2}px;top:${mt}px;width:${mw}px;height:${mh}px;border-radius:26px;border:12px solid ${C.ou};outline:2px solid ${C.ou};outline-offset:8px;background:url(${U(FOTO.tortaLado)}) 62% 74%/cover;box-shadow:0 30px 60px rgba(28,12,7,.45)"></div>
+    <div class="selo" style="position:absolute;left:${(w - mw) / 2 - 50}px;top:${mt - 40}px;width:${st ? 190 : 170}px;height:${st ? 190 : 170}px;background:${C.vm};color:${C.cr};transform:rotate(-10deg);flex-direction:column;font-size:17px;box-shadow:0 14px 30px rgba(0,0,0,.35)">
+      <div>1,8 kg</div><div class="f" style="font-size:${st ? 44 : 40}px;letter-spacing:0;text-transform:none;color:${C.ou};margin-top:4px">${rs(P.torta.preco)}</div></div>
+    <div style="position:absolute;left:60px;right:60px;top:${mt + mh + (st ? 46 : 34)}px;bottom:${B(st)}px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
       <div>
-        ${marca(C.ou, 34)}
-        <div class="tit" style="font-size:${st ? 130 : 118}px;margin-top:${st ? 50 : 26}px;text-transform:uppercase;letter-spacing:-.01em;line-height:.9">Peça sua torta <i style="color:${C.ou};text-transform:none">gelada</i> de chocolate</div>
-        <div style="display:flex;justify-content:center;gap:16px;margin-top:${st ? 44 : 30}px">${['❄ Gelada', 'Sem trigo', '1,8 kg'].map(t => `<div class="caps" style="border:2px solid ${C.ou};color:${C.ou};padding:${st ? '16px 28px' : '13px 24px'};border-radius:99px;font-size:${st ? 24 : 21}px">${t}</div>`).join('')}</div>
+        <div class="tit" style="font-size:${st ? 84 : 66}px">A melhor torta de chocolate <i style="color:${C.vm}">(sem trigo)</i> chegou no Vale</div>
+        <div style="display:flex;justify-content:center;gap:14px;margin-top:${st ? 26 : 16}px">${['Torta Marlene', 'Sem trigo', 'Gelada'].map(t => `<div class="caps" style="background:${C.choc};color:${C.ou};padding:${st ? '13px 24px' : '9px 20px'};border-radius:99px;font-size:${st ? 21 : 18}px">${t}</div>`).join('')}</div>
       </div>
-      <div style="align-self:stretch;margin:0 40px;text-align:left;background:${C.cr};color:${C.choc};border-radius:22px;padding:${st ? '40px 46px 36px' : '28px 40px 24px'};box-shadow:0 30px 60px rgba(0,0,0,.4)">
-        <div class="caps" style="font-size:18px;color:${C.ou2}">Seu pedido</div>
-        <div class="f" style="font-weight:900;font-size:${st ? 56 : 46}px;margin:6px 0 4px">${P.torta.nome}</div>
-        ${lin('Torta gelada de chocolate', P.torta.peso)}${lin('Leva trigo?', 'Não')}
-        <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:${st ? 20 : 12}px"><span class="caps" style="font-size:20px">Total</span><span class="f" style="font-weight:900;font-size:${st ? 64 : 54}px;color:${C.vi}">${rs(P.torta.preco)}</span></div>
-      </div>
-      ${pedido()}
+      ${pedido(C.choc, C.ou, 'Peça pelo WhatsApp')}
     </div>`); } },
+
+  // 8 · Torta (peça gelada): foto de frente em tela cheia, título em cima e CTA embaixo sobre degradê.
+  { id: 'torta-peca-gelada', fn: (w, h, st) => {
+    const info = `<div class="caps" style="font-size:${st ? 22 : 19}px;color:${C.ou};letter-spacing:.14em">Sem trigo · 1,8 kg · ${'R$ ' + P.torta.preco}</div>`;
+    return pg(w, h, `background:url(${U(FOTO.tortaFrente)}) 50% ${st ? '50%' : '100%'}/cover;color:${C.cr}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,8,14,.92) 0%,rgba(42,8,14,.75) ${st ? 22 : 9}%,rgba(42,8,14,0) ${st ? 30 : 15}%,rgba(42,8,14,0) ${st ? 76 : 72}%,rgba(42,8,14,.9) ${st ? 84 : 82}%,rgba(42,8,14,.95) 100%)"></div>
+    ${st ? `<div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center">
+      ${marca(C.ou, 30)}
+      <div class="tit" style="font-size:80px;margin-top:14px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
+      <div style="margin-top:12px">${info}</div></div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido()}</div>`
+    : `<div style="position:absolute;top:40px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center">${marca(C.ou, 30)}${info}</div>
+    <div style="position:absolute;left:60px;right:60px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+      <div class="tit" style="font-size:64px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
+      <div style="flex:none">${pedido()}</div></div>`}`); } },
 ];
 
 await render('a', itens);

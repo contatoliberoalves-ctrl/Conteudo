@@ -19,7 +19,7 @@ export const P = {
   mini: { nome: 'Mini Panetone', peso: '150 g', preco: '29,99', obs: 'pistache: R$ 39,99' },
   torta: { nome: 'Torta Marlene', peso: '1,8 kg', preco: '209,00', txt: 'torta gelada de chocolate, não leva trigo' },
 };
-// Fotos reais (caminho relativo a fotos-natal/). NÃO há foto da Torta Marlene: torta só em layout tipográfico.
+// Fotos reais (caminho relativo a fotos-natal/).
 export const FOTO = {
   // panetone com a caixa de presente
   caixaBranca: 'ensaio/044.jpg', caixaBranca2: 'ensaio/047.jpg', caixaVermelha: 'ensaio/083.jpg', caixaVermelha2: 'ensaio/086.jpg',
@@ -33,6 +33,9 @@ export const FOTO = {
   abertoChoc: 'ensaio/113.jpg', abertoChoc2: 'ensaio/110.jpg', abertoChoc3: 'ensaio/108.jpg', abertoMaos: 'ensaio/121.jpg', abertoMaos2: 'ensaio/124.jpg',
   abertoPist: 'ensaio/117.jpg', abertoPist2: 'ensaio/119.jpg', recheio: 'cardapio-insta/recheio-close.webp',
   // fatias (prints do cliente: qualidade média, usar em tamanho moderado)
+  // Torta Marlene (pote transparente quadrado sobre sousplat vermelho; 1300×1950)
+  // tortaFrente: de cima/frente, com o 'Feliz Natal' vermelho atrás. tortaLado: lateral, mostra as camadas, fundo com luzes.
+  tortaFrente: 'torta/torta-frente.jpg', tortaLado: 'torta/torta-lado.jpg',
   fatiaPist: 'feira/pistache-print.jpg', fatiaDrizzle: 'feira/drizzle-print.jpg',
 };
 export const U = f => 'file://' + path.join(root, '..', 'fotos-natal', f);

@@ -101,19 +101,19 @@ const torta = (w, h, st) => {
       <text style="font-family:'Bebas Neue';font-size:22px;letter-spacing:5px" fill="#2B140C"><textPath href="#cir" textLength="462" lengthAdjust="spacing">TORTA MARLENE · GELADA · 1,8 KG ·</textPath></text></svg>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${BB};color:#2B140C;line-height:.86;text-align:center"><span style="font-size:${s * .23}px">SEM</span><span style="font-size:${s * .3}px">TRIGO</span></div></div>`;
   const ganache = `background:radial-gradient(ellipse 60% 30% at 20% 70%,rgba(120,62,34,.45),transparent 70%),radial-gradient(ellipse 50% 25% at 85% 40%,rgba(110,55,30,.4),transparent 70%),repeating-linear-gradient(172deg,rgba(255,255,255,0) 0 46px,rgba(255,220,190,.045) 46px 50px,rgba(0,0,0,0) 50px 96px),linear-gradient(180deg,#3A1B10 0%,#2B140C 60%,#1C0C06 100%)`;
-  const t0 = st ? 230 : 0;
+  const ph = st ? { t: 705, h: 670 } : { t: 440, h: 620 };
   return pg(w, h, `${ganache};color:#FBE9DC;font-family:'DM Sans'`,
-    abs(`top:0;left:0;right:0;height:${t0 + (st ? 200 : 190)}px;background:#F6C3CF`) + pingo(w, t0 + (st ? 198 : 188)) +
-    abs(`top:${st ? 250 : 40}px;left:0;right:0;display:flex;justify-content:center`, marca('#2B140C', st ? 42 : 38)) +
-    abs(`top:${st ? 540 : 330}px;left:60px;right:60px`,
-      `<div style="${BB};font-size:${st ? 44 : 38}px;letter-spacing:.14em;color:#F6C3CF">Torta Marlene · ${P.torta.peso} · gelada</div>
-       <div style="${BB};font-size:${st ? 150 : 128}px;line-height:.9;margin-top:6px;color:#FFF4EA">Você já provou a torta de <span style="color:#F6C3CF">chocolate</span> que não leva trigo?</div>`) +
-    abs(`right:50px;top:${st ? 1125 : 760}px`, selo(st ? 300 : 290)) +
-    abs(`left:60px;top:${st ? 1215 : 790}px;width:${st ? 600 : 620}px`,
-      `<div style="font-size:${st ? 32 : 28}px;line-height:1.35">Peça sua torta gelada de chocolate.<br>1,8 kg pra dividir em família.</div>
-       <div style="${BB};font-size:${st ? 120 : 140}px;line-height:1;margin-top:10px;color:#FFF4EA">${rs(P.torta.preco, .8)}</div>`) +
-    abs(`left:60px;right:60px;bottom:${st ? 330 : 48}px;height:${st ? 120 : 110}px;border-radius:99px;background:#F6C3CF;color:#2B140C;display:flex;align-items:center;justify-content:center;gap:22px`,
-      `${zap('#2B140C', 50)}<div style="${BB};font-size:${st ? 52 : 48}px;letter-spacing:.04em;line-height:1">Encomende pelo WhatsApp · ${WHATS}</div>`));
+    abs(`top:${st ? 245 : 36}px;left:0;right:0;display:flex;justify-content:center`, marca('#F6C3CF', st ? 42 : 36)) +
+    abs(`top:${st ? 350 : 120}px;left:50px;width:${st ? 660 : 690}px`,
+      `<div style="${BB};font-size:${st ? 40 : 34}px;letter-spacing:.14em;color:#F6C3CF">Torta Marlene · ${P.torta.peso} · gelada</div>
+       <div style="${BB};font-size:${st ? 100 : 88}px;line-height:.92;margin-top:6px;color:#FFF4EA">Você já provou a torta de <span style="color:#F6C3CF">chocolate</span> que não leva trigo?</div>`) +
+    abs(`right:46px;top:${st ? 400 : 130}px`, selo(st ? 290 : 270)) +
+    abs(`left:40px;right:40px;top:${ph.t}px;height:${ph.h}px;border-radius:30px;border:6px solid #F6C3CF;box-shadow:0 24px 50px rgba(0,0,0,.45);${bg(FOTO.tortaLado, 'center 64%')};background-size:100% auto`) +
+    abs(`left:50px;right:50px;top:${ph.t + ph.h + (st ? 18 : 14)}px;display:flex;align-items:center;justify-content:space-between;gap:24px`,
+      `<div style="font-size:${st ? 30 : 27}px;line-height:1.3">Peça sua torta gelada de chocolate.<br>1,8 kg pra dividir em família.</div>
+       <div style="${BB};font-size:${st ? 104 : 96}px;line-height:1;color:#FFF4EA;flex:none">${rs(P.torta.preco, .8)}</div>`) +
+    abs(`left:50px;right:50px;bottom:${st ? 330 : 30}px;height:${st ? 100 : 92}px;border-radius:99px;background:#F6C3CF;color:#2B140C;display:flex;align-items:center;justify-content:center;gap:22px`,
+      `${zap('#2B140C', 46)}<div style="${BB};font-size:${st ? 48 : 46}px;letter-spacing:.04em;line-height:1">Encomende pelo WhatsApp · ${WHATS}</div>`));
 };
 
 // 6/7. Mapa do Vale com o alfinete na cidade, Playfair Display + Caveat
