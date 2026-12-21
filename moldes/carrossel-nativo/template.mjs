@@ -4,7 +4,7 @@
 //
 // Slide: { foto, fotoPos, escurecer, blocos: [{ texto, cor, tam, y, largura }], print: { img, y, largura, raio } }
 //   texto  — "\n" quebra a linha; **negrito** não muda nada (o nativo é todo em negrito).
-//   cor    — preto, branco, bege, marrom, rosa, lilas, verde, menta, ciano, noite (ver CORES).
+//   cor    — preto, branco, bege, marrom, rosa, lilas, verde, menta, ciano, noite, azul (ver CORES).
 //   tam    — corpo do texto em px (padrão 80; encolhe sozinho se uma linha não couber); y — topo do bloco em px (0–1440) ou "topo", "meio", "base".
 //   largura— largura máxima do texto em px (padrão 1000); o bloco fica centralizado.
 const CORES = {
@@ -12,6 +12,7 @@ const CORES = {
   bege: ['#E3B48A', '#272119'], marrom: ['#5A4636', '#FFFFFF'], rosa: ['#C56A7C', '#FFF1F4'],
   lilas: ['#E5E1FC', '#3D1DA3'], verde: ['#2E3F1A', '#E9F4DB'], menta: ['#29FFA1', '#171E18'],
   ciano: ['#01FEE9', '#173332'], noite: ['#151B1B', '#49E3E1'],
+  azul: ['#0B4FD8', '#FFFFFF'], // azul do perfil, letra branca (texto das páginas)
 };
 const POS = { topo: 170, meio: 620, base: 1080 };
 const H = 1440;
@@ -22,6 +23,9 @@ function bloco(b) {
   const [bg, fg] = CORES[b.cor] || CORES.preto;
   const tam = b.tam || 80, y = typeof b.y === 'number' ? b.y : POS[b.y] ?? POS.meio;
   const linhas = esc(b.texto).replace(/\*\*(.+?)\*\*/g, '$1').split('\n');
+  // caixa: texto longo (ex.: um prompt inteiro) numa caixa única arredondada, centralizado.
+  if (b.caixa) return `<div data-bloco style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;z-index:3">
+    <div style="width:${b.largura || 960}px;background:${bg};color:${fg};border-radius:34px;padding:34px 40px;text-align:center;font-family:${FONTE};font-weight:800;font-size:${tam}px;line-height:1.38;text-wrap:pretty">${linhas.join('<br>')}</div></div>`;
   return `<div data-bloco style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;z-index:3">
     <div style="max-width:${b.largura || 1000}px;text-align:center;font-family:${FONTE};font-weight:800;font-size:${tam}px;line-height:1.32;letter-spacing:-.005em">
       ${linhas.map(l => `<span style="background:${bg};color:${fg};padding:.16em .48em .2em;border-radius:.34em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${l}</span>`).join('<br>')}
