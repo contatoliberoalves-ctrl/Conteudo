@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing de plataforma · Indubio Pro Marketing</title>
+<meta name="description" content="Conte sobre o seu projeto de plataforma digital. Leva cerca de 8 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,500&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   CONFIGURAÇÃO (edite só este bloco)
+   ENDPOINT: endereço que recebe as respostas. Pode ser:
+     - Formspree: "https://formspree.io/f/SEU_ID"
+     - Google Planilhas: a URL do Apps Script (veja LEIA-ME.txt)
+     Deixe "" para não usar: o cliente envia pelo WhatsApp ou e-mail.
+   WHATSAPP: só números, com DDI e DDD (ex.: "5587999999999").
+   EMAIL: e-mail que recebe o resumo.
+   ============================================================ */
+const CONFIG = {
+  ENDPOINT: "",
+  WHATSAPP: "",
+  EMAIL: "",
+  ASSUNTO: "Briefing de plataforma"
+};
+</script>
+<style>
+:root{
+  --preto:#0E0E0F;--grafite:#1B1B1D;--off:#F6F5F1;--papel:#FFFFFF;--ouro:#B89A5E;--ouro-claro:#D9C18E;
+  --cinza:#6E6C68;--linha:#E3E0D8;--texto:#3C3B38;--erro:#B5473A;
+  --bg:var(--off);--card:var(--papel);--ink:var(--preto);--mut:var(--cinza);--borda:var(--linha);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121213;--card:#1B1B1D;--ink:#F2F0EB;--mut:#A9A6A0;--borda:#2E2D2B;--texto:#D3D0CA}}
+:root[data-theme="dark"]{--bg:#121213;--card:#1B1B1D;--ink:#F2F0EB;--mut:#A9A6A0;--borda:#2E2D2B;--texto:#D3D0CA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1}
+.logo b{font-weight:700;font-size:26px;letter-spacing:-.02em}
+.logo span{font-weight:700;font-size:9.5px;letter-spacing:.02em;margin-top:2px;color:var(--ouro-claro)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.kicker:before{content:"";width:28px;height:1.5px;background:currentColor}
+em{font-style:italic;font-weight:300}
+
+/* Abertura */
+.hero{background:radial-gradient(90% 90% at 85% 30%,#2A2622 0%,var(--preto) 60%);color:#fff;padding:28px 20px 56px}
+.hero-in{max-width:760px;margin:0 auto}
+.hero header{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.hero header small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8E8C87}
+.hero .kicker{color:var(--ouro-claro)}
+.hero h1{font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 18px}
+.hero p{color:#C9C7C2;font-size:15px;line-height:1.7;max-width:56ch;margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:22px;font-size:12px;color:#B7B5B0}
+.meta b{display:block;color:#fff;font-size:20px;font-weight:600;margin-bottom:2px}
+
+/* Barra de progresso */
+.prog{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.prog-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.prog-txt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.trilho{flex:1;height:2px;background:var(--borda);position:relative}
+.trilho i{position:absolute;left:0;top:0;bottom:0;background:var(--ouro);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+
+/* Etapas */
+main{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+.etapa{display:none;animation:entra .45s cubic-bezier(.2,.7,.2,1)}
+.etapa.ativa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.etapa h2{font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 8px}
+.etapa > p{color:var(--mut);font-size:14px;line-height:1.65;margin:0 0 26px;max-width:58ch}
+.campo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:18px 18px 20px;margin-bottom:14px}
+.campo > label,.campo > .rot{display:block;font-weight:600;font-size:14.5px;line-height:1.4;margin-bottom:4px}
+.campo .ajuda{display:block;font-size:12.5px;color:var(--mut);line-height:1.5;margin-bottom:12px}
+.req{color:var(--ouro);margin-left:3px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--borda);
+  padding:10px 2px;border-radius:0;outline:none;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical;border:1.5px solid var(--borda);border-radius:10px;padding:12px}
+select{cursor:pointer}
+select option{color:#0E0E0F}
+input:focus,select:focus,textarea:focus{border-color:var(--ouro)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.grid2 .campo{margin-bottom:0}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.op{position:relative}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op span{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1.5px solid var(--borda);border-radius:10px;font-size:13.5px;font-weight:500;line-height:1.35;cursor:pointer;transition:border-color .2s,background .2s}
+.op span:before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--mut);border-radius:4px;transition:all .2s}
+.op input[type=radio] + span:before{border-radius:50%}
+.op input:checked + span{border-color:var(--ouro);background:color-mix(in srgb,var(--ouro) 10%,transparent)}
+.op input:checked + span:before{background:var(--ouro);border-color:var(--ouro);box-shadow:inset 0 0 0 3px var(--card)}
+.op input:focus-visible + span{outline:2px solid var(--ouro);outline-offset:2px}
+.escala{display:flex;gap:6px}
+.escala .op{flex:1}
+.escala .op span{justify-content:center;padding:10px 4px}
+.escala .op span:before{display:none}
+.escala-leg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:8px}
+.campo.erro{border-color:var(--erro)}
+.msg-erro{display:none;color:var(--erro);font-size:12.5px;font-weight:500;margin-top:8px}
+.campo.erro .msg-erro{display:block}
+
+/* Navegação */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.btn{font:inherit;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:15px 26px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.5;cursor:progress}
+.salvo{font-size:11.5px;color:var(--mut)}
+
+/* Revisão e fim */
+.resumo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:6px 18px}
+.resumo dl{margin:0}
+.resumo .bloco{padding:14px 0;border-bottom:1px solid var(--borda)}
+.resumo .bloco:last-child{border:0}
+.resumo h3{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin:0 0 8px}
+.resumo dt{font-size:12px;color:var(--mut);margin-top:8px}
+.resumo dd{margin:2px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.envios{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fim{text-align:center;padding:40px 0}
+.fim .selo{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--ouro);display:grid;place-items:center;margin:0 auto 22px;color:var(--ouro)}
+.fim h2{margin-top:0}
+.fim p{margin:0 auto 22px}
+footer{border-top:1px solid var(--borda);padding:24px 20px;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-in">
+    <header>
+      <div class="logo" style="color:#fff"><b>indubio</b><span>Pro Marketing</span></div>
+      <small>Briefing confidencial</small>
+    </header>
+    <div class="kicker">Briefing de projeto</div>
+    <h1>Vamos tirar a sua <em>plataforma</em> do papel.</h1>
+    <p>Conte como você imagina o seu projeto. Com essas respostas, a nossa equipe chega à primeira conversa com um diagnóstico e uma proposta sob medida, sem perguntas repetidas.</p>
+    <div class="meta">
+      <div><b>7</b>etapas curtas</div>
+      <div><b>~8 min</b>para responder</div>
+      <div><b>Salvo</b>automaticamente neste aparelho</div>
+    </div>
+  </div>
+</section>
+
+<div class="prog" aria-hidden="false">
+  <div class="prog-in">
+    <span class="prog-txt" id="prog-txt">Etapa 1 de 7</span>
+    <div class="trilho"><i id="prog-bar" style="width:0"></i></div>
+  </div>
+</div>
+
+<main>
+<form id="form" novalidate>
+
+<!-- 1 -->
+<section class="etapa ativa" data-titulo="Sobre você">
+  <div class="kicker">01 · Sobre você</div>
+  <h2>Quem está por trás <em>do projeto</em></h2>
+  <p>Seus dados de contato e da marca. Usamos só para falar com você sobre este projeto.</p>
+  <div class="grid2">
+    <div class="campo"><label for="nome">Seu nome<span class="req">*</span></label><input type="text" id="nome" name="Nome" required autocomplete="name"><div class="msg-erro">Preencha o seu nome.</div></div>
+    <div class="campo"><label for="marca">Nome da marca ou do projeto</label><input type="text" id="marca" name="Marca ou projeto" placeholder="Se ainda não tiver, deixe em branco"></div>
+    <div class="campo"><label for="email">E-mail<span class="req">*</span></label><input type="email" id="email" name="E-mail" required autocomplete="email"><div class="msg-erro">Informe um e-mail válido.</div></div>
+    <div class="campo"><label for="whats">WhatsApp<span class="req">*</span></label><input type="tel" id="whats" name="WhatsApp" required autocomplete="tel" placeholder="(00) 00000-0000"><div class="msg-erro">Informe o seu WhatsApp.</div></div>
+  </div>
+  <div class="campo" style="margin-top:14px"><label for="redes">Instagram, site ou canal</label><span class="ajuda">Onde o seu público já te encontra hoje.</span><input type="text" id="redes" name="Instagram, site ou canal" placeholder="@seuperfil, seusite.com.br"></div>
+  <div class="campo">
+    <span class="rot">Você atua como<span class="req">*</span></span>
+    <div class="opcoes" data-grupo="Atuação" data-req>
+      <label class="op"><input type="radio" name="Atuação" value="Professor(a) ou educador(a)"><span>Professor(a) ou educador(a)</span></label>
+      <label class="op"><input type="radio" name="Atuação" value="Especialista ou consultor(a)"><span>Especialista ou consultor(a)</span></label>
+      <label class="op"><input type="radio" name="Atuação" value="Escola, curso ou instituição"><span>Escola, curso ou instituição</span></label>
+      <label class="op"><input type="radio" name="Atuação" value="Empresa ou marca"><span>Empresa ou marca</span></label>
+      <label class="op"><input type="radio" name="Atuação" value="Criador(a) de conteúdo"><span>Criador(a) de conteúdo</span></label>
+      <label class="op"><input type="radio" name="Atuação" value="Outro"><span>Outro</span></label>
+    </div><div class="msg-erro">Escolha uma opção.</div>
+  </div>
+  <div class="campo"><label for="area">Área ou nicho</label><span class="ajuda">Ex.: concursos públicos, OAB, idiomas, saúde, finanças, música.</span><input type="text" id="area" name="Área ou nicho"></div>
+</section>
+
+<!-- 2 -->
+<section class="etapa" data-titulo="O projeto">
+  <div class="kicker">02 · O projeto</div>
+  <h2>O que você quer <em>construir</em></h2>
+  <p>Não precisa ter tudo definido. Responda com o que você já sabe.</p>
+  <div class="campo">
+    <span class="rot">Que tipo de plataforma você imagina?<span class="req">*</span></span><span class="ajuda">Marque quantas quiser.</span>
+    <div class="opcoes" data-grupo="Tipo de plataforma" data-req>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Curso online (aulas gravadas)"><span>Curso online (aulas gravadas)</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Área de membros por assinatura"><span>Área de membros por assinatura</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Mentoria ou acompanhamento"><span>Mentoria ou acompanhamento</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Banco de questões ou simulados"><span>Banco de questões ou simulados</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Comunidade"><span>Comunidade</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Aulas ao vivo"><span>Aulas ao vivo</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Aplicativo"><span>Aplicativo</span></label>
+      <label class="op"><input type="checkbox" name="Tipo de plataforma" value="Ainda não sei"><span>Ainda não sei</span></label>
+    </div><div class="msg-erro">Marque pelo menos uma opção.</div>
+  </div>
+  <div class="campo"><label for="ideia">Descreva a ideia em poucas linhas<span class="req">*</span></label><span class="ajuda">O que o aluno ou cliente vai encontrar lá dentro e qual transformação ele tem no fim.</span><textarea id="ideia" name="A ideia" required></textarea><div class="msg-erro">Conte um pouco da ideia.</div></div>
+  <div class="campo"><label for="publico">Para quem é?</label><span class="ajuda">Perfil do seu aluno: idade, momento de vida, o que ele quer, o que trava ele hoje.</span><textarea id="publico" name="Público"></textarea></div>
+  <div class="campo">
+    <span class="rot">Em que momento o projeto está?<span class="req">*</span></span>
+    <div class="opcoes" data-grupo="Momento" data-req>
+      <label class="op"><input type="radio" name="Momento" value="Só a ideia"><span>Só a ideia</span></label>
+      <label class="op"><input type="radio" name="Momento" value="Tenho conteúdo, mas ainda não vendo"><span>Tenho conteúdo, mas ainda não vendo</span></label>
+      <label class="op"><input type="radio" name="Momento" value="Já vendo, sem plataforma própria"><span>Já vendo, sem plataforma própria</span></label>
+      <label class="op"><input type="radio" name="Momento" value="Já tenho plataforma e quero migrar ou melhorar"><span>Já tenho plataforma e quero migrar ou melhorar</span></label>
+    </div><div class="msg-erro">Escolha uma opção.</div>
+  </div>
+  <div class="campo"><label for="atual">Usa alguma ferramenta hoje?</label><span class="ajuda">Ex.: Hotmart, Kiwify, Eduzz, Memberkit, YouTube fechado, grupo de WhatsApp, Google Drive.</span><input type="text" id="atual" name="Ferramentas atuais"></div>
+  <div class="campo"><label for="objetivo">Qual é o principal objetivo nos próximos 12 meses?</label><textarea id="objetivo" name="Objetivo em 12 meses" style="min-height:72px"></textarea></div>
+</section>
+
+<!-- 3 -->
+<section class="etapa" data-titulo="Conteúdo">
+  <div class="kicker">03 · Conteúdo</div>
+  <h2>O que vai <em>dentro</em> da plataforma</h2>
+  <p>Isso define a estrutura das telas, o armazenamento e o tempo de implantação.</p>
+  <div class="campo">
+    <span class="rot">Formatos de conteúdo</span><span class="ajuda">Marque quantos quiser.</span>
+    <div class="opcoes" data-grupo="Formatos">
+      <label class="op"><input type="checkbox" name="Formatos" value="Videoaulas"><span>Videoaulas</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="PDFs e apostilas"><span>PDFs e apostilas</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Questões e exercícios"><span>Questões e exercícios</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Simulados"><span>Simulados</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Correção de textos ou provas"><span>Correção de textos ou provas</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Áudios ou podcast"><span>Áudios ou podcast</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Mapas mentais e resumos"><span>Mapas mentais e resumos</span></label>
+      <label class="op"><input type="checkbox" name="Formatos" value="Lives e encontros"><span>Lives e encontros</span></label>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="campo"><label for="volume">Quanto conteúdo já existe?</label>
+      <select id="volume" name="Volume de conteúdo"><option value="">Escolha</option><option>Nada ainda</option><option>Pouco (até 10 aulas ou materiais)</option><option>Médio (10 a 50)</option><option>Bastante (50 a 200)</option><option>Muito (mais de 200)</option></select></div>
+    <div class="campo"><label for="gravado">O conteúdo está pronto?</label>
+      <select id="gravado" name="Conteúdo pronto"><option value="">Escolha</option><option>Sim, tudo gravado ou escrito</option><option>Parte pronta, parte a produzir</option><option>Vou produzir do zero</option><option>Preciso de ajuda para produzir</option></select></div>
+  </div>
+  <div class="campo" style="margin-top:14px"><label for="organizacao">Como o conteúdo se organiza?</label><span class="ajuda">Ex.: por matéria, por módulo, por nível, por trilha, por data de prova.</span><textarea id="organizacao" name="Organização do conteúdo" style="min-height:72px"></textarea></div>
+</section>
+
+<!-- 4 -->
+<section class="etapa" data-titulo="Funcionalidades">
+  <div class="kicker">04 · Funcionalidades</div>
+  <h2>O que a plataforma <em>precisa fazer</em></h2>
+  <p>Marque o que é essencial agora. O que for desejável pode entrar numa segunda fase.</p>
+  <div class="campo">
+    <span class="rot">Recursos essenciais</span>
+    <div class="opcoes" data-grupo="Recursos essenciais">
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Login e área do aluno"><span>Login e área do aluno</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Níveis de acesso (planos)"><span>Níveis de acesso (planos)</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Pagamento e checkout"><span>Pagamento e checkout</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Assinatura recorrente"><span>Assinatura recorrente</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Progresso e trilhas"><span>Progresso e trilhas</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Certificados"><span>Certificados</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Painel de desempenho do aluno"><span>Painel de desempenho do aluno</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Gamificação (pontos, ranking, conquistas)"><span>Gamificação (pontos, ranking, conquistas)</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Comentários ou fórum"><span>Comentários ou fórum</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Avisos por e-mail ou WhatsApp"><span>Avisos por e-mail ou WhatsApp</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Recursos com inteligência artificial"><span>Recursos com inteligência artificial</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Painel administrativo com relatórios"><span>Painel administrativo com relatórios</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Cupons e afiliados"><span>Cupons e afiliados</span></label>
+      <label class="op"><input type="checkbox" name="Recursos essenciais" value="Versão em aplicativo"><span>Versão em aplicativo</span></label>
+    </div>
+  </div>
+  <div class="campo"><label for="diferencial">Qual recurso faria a sua plataforma ser diferente das outras?</label><textarea id="diferencial" name="Diferencial desejado" style="min-height:72px"></textarea></div>
+  <div class="grid2">
+    <div class="campo"><label for="alunos">Quantos alunos ou clientes no 1º ano?</label>
+      <select id="alunos" name="Alunos no 1º ano"><option value="">Escolha</option><option>Até 100</option><option>100 a 500</option><option>500 a 2.000</option><option>2.000 a 10.000</option><option>Mais de 10.000</option><option>Não sei estimar</option></select></div>
+    <div class="campo"><label for="equipe">Quem vai cuidar da plataforma no dia a dia?</label>
+      <select id="equipe" name="Gestão no dia a dia"><option value="">Escolha</option><option>Eu mesmo(a)</option><option>Uma pessoa da minha equipe</option><option>Uma equipe</option><option>Quero que a agência cuide</option></select></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="etapa" data-titulo="Vendas">
+  <div class="kicker">05 · Vendas e marketing</div>
+  <h2>Como o projeto vai <em>vender</em></h2>
+  <p>Uma plataforma bonita sem caminho de venda vira custo. Aqui entendemos o seu funil.</p>
+  <div class="campo">
+    <span class="rot">Como você vende hoje (ou pretende vender)?</span>
+    <div class="opcoes" data-grupo="Canais de venda">
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Instagram orgânico"><span>Instagram orgânico</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="YouTube"><span>YouTube</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Tráfego pago"><span>Tráfego pago</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Lançamentos"><span>Lançamentos</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Venda perpétua"><span>Venda perpétua</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="WhatsApp e indicação"><span>WhatsApp e indicação</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Parcerias e instituições"><span>Parcerias e instituições</span></label>
+      <label class="op"><input type="checkbox" name="Canais de venda" value="Ainda não vendo"><span>Ainda não vendo</span></label>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="campo"><label for="preco">Faixa de preço do produto principal</label>
+      <select id="preco" name="Preço do produto"><option value="">Escolha</option><option>Até R$ 100</option><option>R$ 100 a R$ 500</option><option>R$ 500 a R$ 1.500</option><option>Acima de R$ 1.500</option><option>Assinatura mensal</option><option>Ainda não defini</option></select></div>
+    <div class="campo"><label for="audiencia">Tamanho da audiência hoje</label>
+      <select id="audiencia" name="Audiência"><option value="">Escolha</option><option>Começando do zero</option><option>Até 5 mil seguidores</option><option>5 mil a 50 mil</option><option>50 mil a 200 mil</option><option>Mais de 200 mil</option></select></div>
+  </div>
+  <div class="campo" style="margin-top:14px">
+    <span class="rot">Além da plataforma, você quer ajuda com</span>
+    <div class="opcoes" data-grupo="Serviços extras">
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Página de vendas"><span>Página de vendas</span></label>
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Identidade visual"><span>Identidade visual</span></label>
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Gestão de redes sociais"><span>Gestão de redes sociais</span></label>
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Tráfego pago"><span>Tráfego pago</span></label>
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Estratégia de lançamento"><span>Estratégia de lançamento</span></label>
+      <label class="op"><input type="checkbox" name="Serviços extras" value="Produção de conteúdo e materiais"><span>Produção de conteúdo e materiais</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="etapa" data-titulo="Identidade">
+  <div class="kicker">06 · Identidade</div>
+  <h2>A cara do <em>projeto</em></h2>
+  <p>Referências ajudam muito mais do que adjetivos. Cole links do que você gosta.</p>
+  <div class="campo">
+    <span class="rot">Já tem identidade visual?</span>
+    <div class="opcoes" data-grupo="Identidade visual">
+      <label class="op"><input type="radio" name="Identidade visual" value="Sim, completa (logo, cores, fontes)"><span>Sim, completa (logo, cores, fontes)</span></label>
+      <label class="op"><input type="radio" name="Identidade visual" value="Só o logo"><span>Só o logo</span></label>
+      <label class="op"><input type="radio" name="Identidade visual" value="Não tenho"><span>Não tenho</span></label>
+    </div>
+  </div>
+  <div class="campo">
+    <span class="rot">Que sensação a plataforma deve passar?</span>
+    <div class="opcoes" data-grupo="Sensação">
+      <label class="op"><input type="checkbox" name="Sensação" value="Sofisticada"><span>Sofisticada</span></label>
+      <label class="op"><input type="checkbox" name="Sensação" value="Acolhedora"><span>Acolhedora</span></label>
+      <label class="op"><input type="checkbox" name="Sensação" value="Moderna e tecnológica"><span>Moderna e tecnológica</span></label>
+      <label class="op"><input type="checkbox" name="Sensação" value="Divertida"><span>Divertida</span></label>
+      <label class="op"><input type="checkbox" name="Sensação" value="Séria e institucional"><span>Séria e institucional</span></label>
+      <label class="op"><input type="checkbox" name="Sensação" value="Minimalista"><span>Minimalista</span></label>
+    </div>
+  </div>
+  <div class="campo"><label for="refs">Sites, plataformas ou perfis que você admira</label><span class="ajuda">Um por linha, e se puder, diga o que gosta em cada um.</span><textarea id="refs" name="Referências"></textarea></div>
+  <div class="campo"><label for="evitar">O que você não quer de jeito nenhum?</label><textarea id="evitar" name="O que evitar" style="min-height:72px"></textarea></div>
+</section>
+
+<!-- 7 -->
+<section class="etapa" data-titulo="Prazo e investimento">
+  <div class="kicker">07 · Prazo e investimento</div>
+  <h2>Quando e <em>quanto</em></h2>
+  <p>Saber a sua faixa nos ajuda a montar o escopo certo, em fases, sem proposta fora da realidade.</p>
+  <div class="grid2">
+    <div class="campo"><label for="prazo">Quando quer lançar?</label>
+      <select id="prazo" name="Prazo de lançamento"><option value="">Escolha</option><option>O quanto antes (até 30 dias)</option><option>Em 1 a 3 meses</option><option>Em 3 a 6 meses</option><option>Sem pressa</option><option>Tenho uma data fixa</option></select></div>
+    <div class="campo"><label for="data">Data fixa (se houver)</label><input type="date" id="data" name="Data fixa"></div>
+  </div>
+  <div class="campo" style="margin-top:14px">
+    <span class="rot">Faixa de investimento prevista para a implantação</span>
+    <div class="opcoes" data-grupo="Investimento">
+      <label class="op"><input type="radio" name="Investimento" value="Até R$ 3 mil"><span>Até R$ 3 mil</span></label>
+      <label class="op"><input type="radio" name="Investimento" value="R$ 3 mil a R$ 8 mil"><span>R$ 3 mil a R$ 8 mil</span></label>
+      <label class="op"><input type="radio" name="Investimento" value="R$ 8 mil a R$ 20 mil"><span>R$ 8 mil a R$ 20 mil</span></label>
+      <label class="op"><input type="radio" name="Investimento" value="Acima de R$ 20 mil"><span>Acima de R$ 20 mil</span></label>
+      <label class="op"><input type="radio" name="Investimento" value="Prefiro conversar"><span>Prefiro conversar</span></label>
+    </div>
+  </div>
+  <div class="campo">
+    <span class="rot">De 1 a 5, quão pronto(a) você está para começar?</span>
+    <div class="escala opcoes" data-grupo="Prontidão" style="display:flex">
+      <label class="op"><input type="radio" name="Prontidão" value="1"><span>1</span></label>
+      <label class="op"><input type="radio" name="Prontidão" value="2"><span>2</span></label>
+      <label class="op"><input type="radio" name="Prontidão" value="3"><span>3</span></label>
+      <label class="op"><input type="radio" name="Prontidão" value="4"><span>4</span></label>
+      <label class="op"><input type="radio" name="Prontidão" value="5"><span>5</span></label>
+    </div>
+    <div class="escala-leg"><span>Estou pesquisando</span><span>Quero começar já</span></div>
+  </div>
+  <div class="campo"><label for="decisao">Quem participa da decisão?</label><input type="text" id="decisao" name="Quem decide" placeholder="Só eu, sócio(a), coordenação…"></div>
+  <div class="campo"><label for="obs">Algo mais que a gente precisa saber?</label><textarea id="obs" name="Observações"></textarea></div>
+  <div class="campo"><label class="op" style="display:block"><input type="checkbox" id="lgpd" name="Autorização de contato" value="Sim"><span>Autorizo a Indubio Pro Marketing a usar estes dados para entrar em contato sobre este projeto.<span class="req">*</span></span></label><div class="msg-erro">Precisamos da sua autorização para continuar.</div></div>
+</section>
+
+<!-- Revisão -->
+<section class="etapa" data-titulo="Revisão" id="etapa-revisao">
+  <div class="kicker">Revisão</div>
+  <h2>Confira antes de <em>enviar</em></h2>
+  <p>Se quiser mudar algo, use o botão Voltar. Suas respostas continuam salvas.</p>
+  <div class="resumo" id="resumo"></div>
+  <div class="envios" id="envios"></div>
+  <p class="salvo" id="status-envio" role="status" style="margin-top:14px"></p>
+</section>
+
+<!-- Fim -->
+<section class="etapa" id="etapa-fim">
+  <div class="fim">
+    <div class="selo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="kicker" style="justify-content:center">Recebido</div>
+    <h2>Obrigado. Agora é <em>com a gente</em>.</h2>
+    <p>A nossa equipe vai estudar o seu briefing e entrar em contato pelo WhatsApp para marcar a primeira conversa.</p>
+    <button type="button" class="btn" id="baixar-fim">Baixar uma cópia das respostas</button>
+  </div>
+</section>
+
+<div class="nav" id="nav">
+  <button type="button" class="btn" id="voltar" hidden>Voltar</button>
+  <span class="salvo" id="salvo"></span>
+  <button type="button" class="btn pri" id="avancar">Continuar</button>
+</div>
+</form>
+</main>
+
+<footer>Indubio Pro Marketing · Briefing confidencial</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('form');
+  const etapas = [...form.querySelectorAll('.etapa')].filter(e => e.id !== 'etapa-fim');
+  const nPerg = etapas.length - 1; // sem a revisão
+  const fim = document.getElementById('etapa-fim');
+  const voltar = document.getElementById('voltar'), avancar = document.getElementById('avancar');
+  const progTxt = document.getElementById('prog-txt'), progBar = document.getElementById('prog-bar');
+  const salvoEl = document.getElementById('salvo');
+  const CHAVE = 'indubio-briefing-plataforma';
+  let atual = 0;
+
+  // ---------- rascunho salvo no aparelho ----------
+  function ler() {
+    const d = {};
+    for (const el of form.elements) {
+      if (!el.name) continue;
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (d[el.name] ||= []).push(el.value); }
+      else if (el.value.trim()) d[el.name] = el.value.trim();
+    }
+    for (const k in d) if (Array.isArray(d[k])) d[k] = d[k].join(', ');
+    return d;
+  }
+  function salvar() {
+    const bruto = {};
+    for (const el of form.elements) {
+      if (!el.name || !el.id && el.type !== 'checkbox' && el.type !== 'radio') continue;
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (bruto['§' + el.name] ||= []).push(el.value); }
+      else bruto[el.id] = el.value;
+    }
+    try { localStorage.setItem(CHAVE, JSON.stringify(bruto)); salvoEl.textContent = 'Rascunho salvo'; } catch (e) {}
+  }
+  function restaurar() {
+    let b; try { b = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) { b = null; }
+    if (!b) return;
+    for (const el of form.elements) {
+      if (el.type === 'checkbox' || el.type === 'radio') { const v = b['§' + el.name]; el.checked = !!(v && v.includes(el.value)); }
+      else if (el.id && b[el.id] != null) el.value = b[el.id];
+    }
+    salvoEl.textContent = 'Rascunho recuperado';
+  }
+  let t; form.addEventListener('input', () => { clearTimeout(t); t = setTimeout(salvar, 400); });
+  form.addEventListener('change', () => { clearTimeout(t); t = setTimeout(salvar, 200); });
+
+  // ---------- validação ----------
+  function valida(sec) {
+    let ok = true, primeiro = null;
+    sec.querySelectorAll('.campo').forEach(c => c.classList.remove('erro'));
+    sec.querySelectorAll('[required]').forEach(el => {
+      const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value.trim()));
+      if (bad) { ok = false; const c = el.closest('.campo'); c.classList.add('erro'); primeiro ||= c; }
+    });
+    sec.querySelectorAll('[data-req]').forEach(g => {
+      if (!g.querySelector('input:checked')) { ok = false; const c = g.closest('.campo'); c.classList.add('erro'); primeiro ||= c; }
+    });
+    const lg = sec.querySelector('#lgpd');
+    if (lg && !lg.checked) { ok = false; const c = lg.closest('.campo'); c.classList.add('erro'); primeiro ||= c; }
+    if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return ok;
+  }
+
+  // ---------- navegação ----------
+  function mostra(i, rolar = true) {
+    etapas.forEach((e, k) => e.classList.toggle('ativa', k === i));
+    atual = i;
+    voltar.hidden = i === 0;
+    const revisao = i === etapas.length - 1;
+    avancar.hidden = revisao;
+    avancar.textContent = i === etapas.length - 2 ? 'Revisar respostas' : 'Continuar';
+    progTxt.textContent = revisao ? 'Revisão' : `Etapa ${i + 1} de ${nPerg}`;
+    progBar.style.width = (revisao ? 100 : (i / nPerg) * 100) + '%';
+    if (revisao) montaResumo();
+    if (rolar) window.scrollTo({ top: document.querySelector('.prog').offsetTop, behavior: 'smooth' });
+  }
+  avancar.onclick = () => { if (valida(etapas[atual])) mostra(atual + 1); };
+  voltar.onclick = () => mostra(atual - 1);
+
+  // ---------- revisão ----------
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function porEtapa() {
+    const d = ler(), out = [];
+    etapas.slice(0, -1).forEach(sec => {
+      const nomes = [...new Set([...sec.querySelectorAll('[name]')].map(e => e.name))];
+      const itens = nomes.filter(n => d[n]).map(n => [n, d[n]]);
+      out.push([sec.dataset.titulo, itens]);
+    });
+    return out;
+  }
+  function texto() {
+    return `${CONFIG.ASSUNTO}\n\n` + porEtapa().map(([t, it]) => `== ${t.toUpperCase()} ==\n` + (it.length ? it.map(([k, v]) => `${k}: ${v}`).join('\n') : '(sem respostas)')).join('\n\n');
+  }
+  function montaResumo() {
+    document.getElementById('resumo').innerHTML = porEtapa().map(([t, it]) =>
+      `<div class="bloco"><h3>${esc(t)}</h3><dl>${it.length ? it.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') : '<dd style="color:var(--mut)">Sem respostas nesta etapa.</dd>'}</dl></div>`).join('');
+    const env = document.getElementById('envios'); env.innerHTML = '';
+    const b = (rot, cls, fn) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ' + cls; x.textContent = rot; x.onclick = fn; env.appendChild(x); return x; };
+    if (CONFIG.ENDPOINT) b('Enviar briefing', 'pri', enviar);
+    if (CONFIG.WHATSAPP) b(CONFIG.ENDPOINT ? 'Enviar pelo WhatsApp' : 'Enviar pelo WhatsApp', CONFIG.ENDPOINT ? '' : 'pri', () => { window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto())}`, '_blank'); concluir(); });
+    if (CONFIG.EMAIL) b('Enviar por e-mail', CONFIG.ENDPOINT || CONFIG.WHATSAPP ? '' : 'pri', () => { location.href = `mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent(CONFIG.ASSUNTO + ' · ' + (ler()['Nome'] || ''))}&body=${encodeURIComponent(texto())}`; concluir(); });
+    b('Baixar respostas', '', baixar);
+  }
+  async function enviar(ev) {
+    const st = document.getElementById('status-envio'), bt = ev.target;
+    bt.disabled = true; st.textContent = 'Enviando…';
+    const d = ler(); d['Enviado em'] = new Date().toLocaleString('pt-BR'); d['_subject'] = CONFIG.ASSUNTO + ' · ' + (d['Nome'] || '');
+    try {
+      const fd = new FormData(); for (const k in d) fd.append(k, d[k]);
+      const r = await fetch(CONFIG.ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, mode: CONFIG.ENDPOINT.includes('script.google.com') ? 'no-cors' : 'cors' });
+      if (r.type !== 'opaque' && !r.ok) throw new Error(r.status);
+      concluir();
+    } catch (e) {
+      bt.disabled = false;
+      st.textContent = 'Não conseguimos enviar agora. Tente de novo ou use outra opção abaixo.';
+    }
+  }
+  function baixar() {
+    const blob = new Blob([texto()], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'briefing-' + (ler()['Nome'] || 'plataforma').toLowerCase().replace(/[^a-z0-9]+/gi, '-') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function concluir() {
+    etapas.forEach(e => e.classList.remove('ativa'));
+    fim.classList.add('ativa'); document.getElementById('nav').style.display = 'none';
+    progTxt.textContent = 'Concluído'; progBar.style.width = '100%';
+    try { localStorage.removeItem(CHAVE); } catch (e) {}
+  }
+  document.getElementById('baixar-fim').onclick = baixar;
+
+  restaurar(); mostra(0, false);
+})();
+</script>
+</body>
+</html>

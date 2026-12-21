@@ -1,0 +1,44 @@
+BRIEFING DE PLATAFORMA · INDUBIO PRO MARKETING
+==============================================
+
+O que tem aqui
+- index.html: o formulário inteiro (7 etapas + revisão), num arquivo só.
+- google-planilhas.gs: código opcional para receber as respostas numa planilha do Google.
+
+1) Colocar no ar (2 minutos)
+- Netlify Drop: abra app.netlify.com/drop e arraste esta pasta. Sai um link público na hora.
+  (Crie uma conta grátis para o link não expirar e para trocar o nome do endereço.)
+- Ou suba o index.html em qualquer hospedagem (Vercel, GitHub Pages, cPanel, Hostinger).
+
+2) Escolher como receber as respostas
+Abra o index.html num editor de texto e edite só o bloco CONFIG, no topo:
+
+  ENDPOINT: "",   <- para receber automaticamente (opção A ou B)
+  WHATSAPP: "",   <- só números, com 55 e DDD. Ex.: "5587999999999"
+  EMAIL: "",      <- e-mail que recebe o resumo
+
+Você pode usar uma, duas ou as três. Sem ENDPOINT, o cliente envia o resumo pronto
+pelo WhatsApp ou e-mail com um toque, e ainda pode baixar uma cópia.
+
+Opção A · Formspree (mais simples, chega no seu e-mail)
+- Crie uma conta em formspree.io, crie um formulário e copie o endereço
+  (algo como https://formspree.io/f/abcdwxyz).
+- Cole em ENDPOINT. Pronto: cada briefing chega no seu e-mail e fica no painel deles.
+
+Opção B · Google Planilhas (cada briefing vira uma linha)
+- Crie uma planilha nova. Menu Extensões > Apps Script.
+- Apague o que estiver lá e cole o conteúdo de google-planilhas.gs. Salve.
+- Implantar > Nova implantação > tipo "App da Web".
+  Executar como: você. Quem pode acessar: Qualquer pessoa. Implantar e autorizar.
+- Copie a URL do app da Web (termina em /exec) e cole em ENDPOINT.
+
+3) Reusar para outros clientes
+- O texto é neutro: serve para qualquer professor, especialista ou empresa que queira
+  criar uma plataforma (curso, assinatura, mentoria, questões, comunidade, app).
+- Para um nicho específico, troque só os exemplos dentro dos campos.
+- Cada resposta traz o nome e o contato do cliente; não é preciso um link por cliente.
+
+Detalhes
+- As respostas ficam salvas no aparelho do cliente enquanto ele preenche
+  (se fechar a página, continua de onde parou).
+- Funciona no celular e no computador, em modo claro e escuro.
