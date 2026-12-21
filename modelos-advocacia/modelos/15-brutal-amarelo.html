@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Advocacia Trabalhista · Seus direitos no trabalho, sem juridiquês</title>
+<meta name="description" content="Modelo de site para advocacia trabalhista em neo-brutalismo: amarelo, preto, bordas grossas, sombra dura e fitas em movimento.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Ideia: neo-brutalismo. Amarelo e preto, borda de 3px, sombra dura, blocos tortos de propósito, adesivos girados e duas fitas correndo. */
+:root {
+  color-scheme: light;
+  --amarelo: #FFD400;
+  --preto: #0A0A0A;
+  --branco: #FFFDF5;
+  --azul: #1F4BFF;
+  --rosa: #FF5C8A;
+  --borda: 3px solid var(--preto);
+  --sombra: 8px 8px 0 var(--preto);
+  --margem: clamp(16px, 4vw, 56px);
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --quique: cubic-bezier(.3, 1.5, .5, 1);
+  --titulo: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--branco); color: var(--preto); font: 400 15.5px/1.6 var(--mono); }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; line-height: .95; text-wrap: balance; letter-spacing: .005em; }
+main, header, footer { overflow-x: clip; }
+
+.caixa { max-width: 1360px; margin-inline: auto; padding-inline: var(--margem); }
+.bloco { border: var(--borda); box-shadow: var(--sombra); background: var(--branco); }
+.etiqueta { display: inline-block; font: 700 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 10px; border: var(--borda); background: var(--branco); }
+
+/* Botão que afunda */
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 18px 22px; border: var(--borda); background: var(--preto); color: var(--amarelo); box-shadow: 6px 6px 0 var(--preto); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.btn.claro { background: var(--branco); color: var(--preto); }
+.btn.azul { background: var(--azul); color: #fff; }
+.btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--preto); }
+.btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--preto); }
+.hero .btn:first-child { box-shadow: 6px 6px 0 var(--amarelo), 6px 6px 0 3px var(--preto); }
+.hero .btn:first-child:hover { box-shadow: 3px 3px 0 var(--amarelo), 3px 3px 0 3px var(--preto); }
+.hero .btn:first-child:active { box-shadow: 0 0 0 var(--amarelo), 0 0 0 3px var(--preto); }
+
+/* Adesivos */
+.adesivo { position: absolute; z-index: 3; display: grid; place-items: center; text-align: center; font: 700 12.5px/1.25 var(--mono); text-transform: uppercase; border: var(--borda); padding: 12px 14px; transform: rotate(var(--r, -8deg)); }
+.adesivo.redondo { border-radius: 50%; width: 128px; height: 128px; padding: 10px; }
+
+/* Topo */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.marca { font: 400 24px/1 var(--titulo); text-transform: uppercase; background: var(--preto); color: var(--amarelo); padding: 10px 14px; transform: rotate(-2deg); }
+.topo nav { display: flex; gap: 8px; }
+.topo nav a { font: 700 13px/1 var(--mono); text-transform: uppercase; padding: 10px 12px; border: 3px solid transparent; }
+.topo nav a:hover, .topo nav a:focus-visible { border-color: var(--preto); background: var(--amarelo); }
+.topo .btn { padding: 13px 16px; font-size: 13px; box-shadow: 4px 4px 0 var(--preto); background: var(--amarelo); color: var(--preto); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(20px, 3vw, 44px) clamp(48px, 6vw, 84px); }
+.hero h1 { font-size: clamp(50px, 7.2vw, 116px); margin-block: 20px 24px; }
+.hero h1 mark { display: inline-block; background: var(--amarelo); color: inherit; padding: .06em .1em .02em; margin-top: .08em; border: var(--borda); transform: rotate(-1.5deg); }
+.hero .apoio { max-width: 52ch; font-size: 17px; }
+.hero .acoes { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.palco { position: relative; background: var(--amarelo); border: var(--borda); box-shadow: var(--sombra); aspect-ratio: 4 / 4.7; display: flex; align-items: flex-end; justify-content: center; transform: rotate(1.5deg); }
+.palco .recorte { width: 86%; overflow: hidden; align-self: stretch; display: flex; align-items: flex-end; }
+.palco img { width: 100%; height: auto; }
+.palco .a1 { --r: -10deg; left: -26px; top: 26px; background: var(--rosa); }
+.palco .a2 { --r: 12deg; right: -18px; bottom: 34px; background: var(--azul); color: #fff; }
+.palco .placa { position: absolute; left: 14px; bottom: 14px; z-index: 2; background: var(--branco); border: var(--borda); padding: 8px 10px; font: 700 12.5px/1.3 var(--mono); text-transform: uppercase; }
+
+/* Fitas marquee */
+.fita { overflow: hidden; border-block: var(--borda); background: var(--preto); color: var(--amarelo); }
+.fita.b { background: var(--azul); color: #fff; border-top: 0; }
+.fita .trilho { display: flex; width: max-content; }
+.fita ul { display: flex; flex: none; }
+.fita li { font: 400 clamp(24px, 3.2vw, 44px)/1 var(--titulo); text-transform: uppercase; padding: 14px 0; white-space: nowrap; }
+.fita li::after { content: '/'; margin-inline: clamp(16px, 2vw, 32px); color: var(--rosa); }
+.fita.b li::after { color: var(--amarelo); }
+
+/* Seções */
+.secao { padding-block: clamp(64px, 8vw, 120px); }
+.cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: clamp(32px, 4vw, 56px); }
+.cab h2 { font-size: clamp(44px, 7vw, 110px); max-width: 12ch; }
+.cab p { max-width: 40ch; }
+
+/* Áreas: cartões desalinhados */
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; align-items: start; }
+.cartao { padding: 22px 20px 26px; display: grid; gap: 14px; position: relative; transition: transform .2s var(--curva); }
+.cartao:nth-child(1) { --fica: -1.5deg; }
+.cartao:nth-child(2) { --fica: 1deg; margin-top: 44px; background: var(--amarelo); }
+.cartao:nth-child(3) { --fica: -.5deg; margin-top: 12px; background: var(--rosa); }
+.cartao:nth-child(4) { --fica: 2deg; margin-top: 60px; background: var(--azul); color: #fff; }
+.cartao .n { font: 400 64px/.8 var(--titulo); }
+.cartao h3 { font-size: clamp(28px, 2.6vw, 38px); }
+.cartao li { padding: 8px 0; border-top: var(--borda); font-weight: 500; font-size: 14px; }
+.cartao:nth-child(4) li { border-color: #fff; }
+
+/* Números */
+.numeros { background: var(--preto); color: var(--branco); border-block: var(--borda); }
+.numeros .caixa { display: grid; grid-template-columns: repeat(3, 1fr); }
+.numeros li { padding: clamp(28px, 4vw, 52px) clamp(12px, 2vw, 28px); border-left: 3px solid var(--branco); }
+.numeros li:last-child { border-right: 3px solid var(--branco); }
+.numeros strong { display: block; font: 400 clamp(64px, 10vw, 150px)/.85 var(--titulo); color: var(--amarelo); font-variant-numeric: tabular-nums; }
+.numeros span { display: block; margin-top: 12px; text-transform: uppercase; font-weight: 700; font-size: 13.5px; }
+
+/* Sobre */
+.sobre { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.retrato { position: relative; transform: rotate(-2deg); }
+.retrato .bloco { overflow: hidden; }
+.retrato img { width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: 50% 12%; }
+.retrato .adesivo { --r: 9deg; right: -14px; bottom: -22px; background: var(--amarelo); }
+.sobre h2 { font-size: clamp(40px, 5.6vw, 88px); }
+.sobre .texto { display: grid; gap: 18px; }
+.sobre .texto p { max-width: 58ch; }
+.sobre .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.sobre .tags .etiqueta:nth-child(2) { background: var(--amarelo); }
+.sobre .tags .etiqueta:nth-child(3) { background: var(--rosa); }
+
+/* Como funciona */
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: p; }
+.passo { padding: 20px; display: grid; gap: 10px; align-content: start; position: relative; }
+.passo::before { counter-increment: p; content: '0' counter(p); font: 400 22px/1 var(--titulo); background: var(--preto); color: var(--amarelo); padding: 8px 10px; justify-self: start; margin: -36px 0 6px -6px; transform: rotate(-4deg); }
+.passo h3 { font-size: 28px; }
+.passo p { font-size: 14.5px; }
+
+/* Checklist */
+.lista { background: var(--amarelo); border-block: var(--borda); }
+.lista .dupla { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.lista h2 { font-size: clamp(40px, 5.6vw, 88px); }
+.progresso { margin-top: 26px; padding: 16px; }
+.progresso p { font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; }
+.barra { height: 22px; border: var(--borda); margin-top: 10px; overflow: hidden; background: var(--branco); }
+.barra i { display: block; height: 100%; background: var(--azul); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--curva); }
+.itens { display: grid; gap: 14px; }
+.item { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px 18px; cursor: pointer; box-shadow: 5px 5px 0 var(--preto); transition: transform .12s, box-shadow .12s, background .2s; }
+#itens .item:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--preto); }
+.item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.item .cx { width: 32px; height: 32px; border: var(--borda); background: var(--branco); display: grid; place-items: center; }
+.item .cx svg { width: 22px; height: 22px; stroke: var(--preto); stroke-width: 4; fill: none; opacity: 0; transform: scale(.4) rotate(-20deg); transition: transform .25s var(--quique), opacity .1s; }
+.item input:checked ~ .cx { background: var(--rosa); }
+.item input:checked ~ .cx svg { opacity: 1; transform: none; }
+.item input:focus-visible ~ .cx { outline: 4px solid var(--azul); outline-offset: 3px; }
+#itens .item:has(input:checked) { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--preto); }
+.item:has(input:checked) b { text-decoration: line-through; text-decoration-thickness: 3px; }
+.item b { display: block; text-transform: uppercase; }
+.item small { font-size: 13.5px; }
+
+/* Perguntas em blocos */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.faq details { padding: 0; }
+.faq details:nth-child(2) { margin-top: 28px; }
+.faq details:nth-child(3) { margin-left: 18px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px; font: 400 clamp(22px, 2.2vw, 30px)/1 var(--titulo); text-transform: uppercase; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: var(--borda); background: var(--amarelo); font: 700 22px/1 var(--mono); transition: transform .3s var(--quique); }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--rosa); }
+.faq details p { padding: 16px 20px 22px; border-top: var(--borda); }
+
+/* Contato */
+.contato { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 60px); align-items: start; }
+.contato form { background: var(--amarelo); padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; transform: rotate(-.6deg); }
+.campo { display: grid; gap: 6px; }
+.campo.larga { grid-column: 1 / -1; }
+.campo span { font-weight: 700; text-transform: uppercase; font-size: 13px; }
+.campo input, .campo select, .campo textarea { font: 400 16px/1.4 var(--mono); color: var(--preto); background: var(--branco); border: var(--borda); padding: 12px; border-radius: 0; width: 100%; }
+.campo textarea { min-height: 110px; resize: vertical; }
+.campo :is(input, select, textarea):focus { outline: 4px solid var(--azul); outline-offset: 0; }
+.aviso { grid-column: 1 / -1; font-weight: 700; min-height: 1.6em; }
+.onde { display: grid; gap: 20px; }
+.onde .bloco { padding: 18px 20px; }
+.onde .bloco:nth-child(2) { margin-left: 22px; background: var(--rosa); }
+.onde .bloco:nth-child(3) { margin-right: 22px; background: var(--azul); color: #fff; }
+.onde b { display: block; font: 400 26px/1 var(--titulo); text-transform: uppercase; margin-bottom: 8px; }
+
+/* Rodapé */
+.rodape { background: var(--preto); color: var(--branco); padding-block: 36px; }
+.rodape .caixa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.rodape .nome { font: 400 clamp(36px, 6vw, 90px)/.9 var(--titulo); text-transform: uppercase; color: var(--amarelo); }
+.rodape p { font-size: 13.5px; }
+
+@media (max-width: 980px) {
+  .topo nav { display: none; }
+  .hero, .sobre, .lista .dupla, .contato { grid-template-columns: 1fr; }
+  .palco { max-width: 440px; margin-inline: auto; width: 92%; }
+  .cartoes, .passos { grid-template-columns: 1fr 1fr; }
+  .passos { row-gap: 44px; }
+  .retrato { max-width: 400px; }
+}
+@media (max-width: 620px) {
+  .cartoes, .passos, .faq, .contato form { grid-template-columns: 1fr; }
+  .cartao { margin-top: 0 !important; }
+  .faq details { margin: 0 !important; }
+  .numeros .caixa { grid-template-columns: 1fr; padding-inline: 0; }
+  .numeros li { border-inline: 0 !important; border-top: 3px solid var(--branco); padding-inline: var(--margem); }
+  .palco .a1 { left: -8px; }
+  .palco .a2 { right: -8px; }
+  .adesivo.redondo { width: 104px; height: 104px; font-size: 11px; }
+  .onde .bloco { margin-inline: 0 !important; }
+}
+
+/* Motion: fitas em sentidos opostos, adesivos balançando, cartões que entram girando e assentam */
+@media (prefers-reduced-motion: no-preference) {
+  .fita .trilho { animation: correr 32s linear infinite; }
+  .fita.b .trilho { animation-direction: reverse; animation-duration: 38s; }
+  .fita:hover .trilho { animation-play-state: paused; }
+  @keyframes correr { to { transform: translateX(-50%); } }
+  .adesivo { animation: balancar 2.6s ease-in-out infinite alternate; }
+  @keyframes balancar { from { transform: rotate(calc(var(--r, -8deg) - 4deg)); } to { transform: rotate(calc(var(--r, -8deg) + 4deg)); } }
+  html.js .cai { opacity: 0; transform: translateY(70px) rotate(calc(var(--fica, 0deg) - 9deg)); transition: transform .8s var(--quique), opacity .3s; transition-delay: calc(var(--d, 0) * 110ms); }
+  html.js .cai.on { opacity: 1; transform: rotate(var(--fica, 0deg)); }
+  html.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--curva), transform .6s var(--curva); transition-delay: calc(var(--d, 0) * 90ms); }
+  html.js .rv.on { opacity: 1; transform: none; }
+  .cartao.on:hover { transform: rotate(0deg) translateY(-6px); transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .cartao, .passo { transform: rotate(var(--fica, 0deg)); } }
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="caixa topo">
+  <a class="marca" href="#inicio">Alves Trabalhista</a>
+  <nav aria-label="Seções"><a href="#areas">Áreas</a><a href="#sobre">Quem atende</a><a href="#passos">Como funciona</a><a href="#lista">O que levar</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn" href="#contato">Falar com o advogado</a>
+</header>
+
+<main id="inicio">
+  <!-- Hero -->
+  <section class="caixa hero">
+    <div>
+      <p class="etiqueta rv">Advocacia trabalhista · Petrolina/PE</p>
+      <h1 class="rv" style="--d:1">Seus direitos no trabalho, <mark>sem juridiquês.</mark></h1>
+      <p class="apoio rv" style="--d:2">Foi demitido, faz hora extra que não aparece no contracheque, sofreu acidente ou passa por assédio? A gente explica o que a lei diz e quais caminhos existem.</p>
+      <div class="acoes rv" style="--d:3">
+        <a class="btn" href="#contato">Agendar uma conversa</a>
+        <a class="btn claro" href="#lista">O que levar</a>
+      </div>
+    </div>
+    <div class="palco cai" style="--fica:1.5deg">
+      <span class="adesivo redondo a1">Conversa em português claro</span>
+      <div class="recorte"><img src="../fotos/rec-sorriso.webp" alt="Advogado de terno azul e óculos, sorrindo, de braços cruzados" width="914" height="1481"></div>
+      <span class="adesivo a2">Presencial<br>ou online</span>
+      <p class="placa">Rafael Alves<br>OAB/PE 00.000</p>
+    </div>
+  </section>
+
+  <!-- Fitas -->
+  <div class="fita" aria-hidden="true"><div class="trilho">
+    <ul><li>Verbas rescisórias</li><li>Horas extras</li><li>Acidente de trabalho</li><li>Assédio</li><li>FGTS</li><li>Carteira não assinada</li></ul>
+    <ul><li>Verbas rescisórias</li><li>Horas extras</li><li>Acidente de trabalho</li><li>Assédio</li><li>FGTS</li><li>Carteira não assinada</li></ul>
+  </div></div>
+  <div class="fita b" aria-hidden="true"><div class="trilho">
+    <ul><li>Entenda antes de decidir</li><li>Traga seus documentos</li><li>Pergunte tudo</li><li>Sem termos difíceis</li><li>Atendimento em Petrolina e online</li></ul>
+    <ul><li>Entenda antes de decidir</li><li>Traga seus documentos</li><li>Pergunte tudo</li><li>Sem termos difíceis</li><li>Atendimento em Petrolina e online</li></ul>
+  </div></div>
+
+  <!-- Áreas -->
+  <section class="caixa secao" id="areas">
+    <div class="cab"><h2 class="rv">Com o que a gente trabalha</h2><p class="rv" style="--d:1">Quatro assuntos que aparecem todo dia. Cada caso é analisado com os seus documentos, um por um.</p></div>
+    <div class="cartoes">
+      <article class="bloco cartao cai"><span class="n">01</span><h3>Verbas rescisórias</h3><p>O que a empresa deve pagar quando o contrato acaba: saldo de salário, férias, 13º, aviso e FGTS.</p>
+        <ul><li>Conferência do termo de rescisão</li><li>Multa por atraso no pagamento</li><li>Seguro-desemprego</li></ul></article>
+      <article class="bloco cartao cai" style="--d:1"><span class="n">02</span><h3>Horas extras</h3><p>Tempo trabalhado além da jornada, intervalo não concedido e trabalho em feriado ou folga.</p>
+        <ul><li>Cartão de ponto e escalas</li><li>Banco de horas</li><li>Adicional noturno</li></ul></article>
+      <article class="bloco cartao cai" style="--d:2"><span class="n">03</span><h3>Acidente de trabalho</h3><p>Acidente no serviço, no trajeto ou doença causada pela atividade. Há regras sobre afastamento e estabilidade.</p>
+        <ul><li>Emissão da CAT</li><li>Benefício do INSS</li><li>Estabilidade após o retorno</li></ul></article>
+      <article class="bloco cartao cai" style="--d:3"><span class="n">04</span><h3>Assédio</h3><p>Humilhação, cobrança abusiva, isolamento ou investida sexual no ambiente de trabalho.</p>
+        <ul><li>Como guardar provas</li><li>Canais de denúncia</li><li>Rescisão indireta</li></ul></article>
+    </div>
+  </section>
+
+  <!-- Números (exemplos) -->
+  <section class="numeros" aria-label="O escritório em números">
+    <ul class="caixa">
+      <li><strong data-alvo="12">12</strong><span>anos de atuação na Justiça do Trabalho</span></li>
+      <li><strong data-alvo="4">4</strong><span>frentes de atendimento ao trabalhador</span></li>
+      <li><strong data-alvo="1">1</strong><span>advogado responsável do começo ao fim</span></li>
+    </ul>
+  </section>
+
+  <!-- Sobre -->
+  <section class="caixa secao sobre" id="sobre">
+    <div class="retrato cai" style="--fica:-2deg">
+      <div class="bloco"><img src="../fotos/tijolo.webp" alt="Advogado sorrindo, abotoando o paletó, diante de uma parede de tijolos" width="1100" height="1650" loading="lazy"></div>
+      <span class="adesivo redondo">Pode perguntar</span>
+    </div>
+    <div class="texto">
+      <h2 class="rv">Quem vai te atender</h2>
+      <p class="rv" style="--d:1">Rafael Alves é advogado trabalhista em Petrolina. Atende trabalhadores do comércio, da fruticultura, da construção e dos serviços.</p>
+      <p class="rv" style="--d:2">Na conversa, ele explica cada ponto com exemplos do dia a dia. Você sai sabendo o que a lei prevê, quais documentos importam e quais são os próximos passos possíveis.</p>
+      <div class="tags rv" style="--d:3"><span class="etiqueta">OAB/PE 00.000</span><span class="etiqueta">Direito do Trabalho</span><span class="etiqueta">Atendimento online</span></div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="caixa secao" id="passos" style="padding-top:0">
+    <div class="cab"><h2 class="rv">Como funciona</h2><p class="rv" style="--d:1">Quatro etapas. Você decide em cada uma se quer seguir.</p></div>
+    <ol class="passos">
+      <li class="bloco passo cai" style="--fica:-1deg"><h3>Você chama</h3><p>Manda mensagem ou liga. Marcamos dia e hora para a conversa.</p></li>
+      <li class="bloco passo cai" style="--fica:1deg;--d:1"><h3>A gente conversa</h3><p>Você conta o que aconteceu e mostra os documentos que tiver.</p></li>
+      <li class="bloco passo cai" style="--fica:-.5deg;--d:2"><h3>Análise</h3><p>Conferimos contas, datas e provas. Explicamos os caminhos e os riscos de cada um.</p></li>
+      <li class="bloco passo cai" style="--fica:1.5deg;--d:3"><h3>Você decide</h3><p>Se quiser seguir, o combinado vai para um contrato escrito. Depois, avisamos de cada andamento.</p></li>
+    </ol>
+  </section>
+
+  <!-- Checklist marcável -->
+  <section class="lista secao" id="lista">
+    <div class="caixa dupla">
+      <div>
+        <p class="etiqueta rv">Marque o que já separou</p>
+        <h2 class="rv" style="--d:1;margin-top:18px">O que levar na primeira conversa</h2>
+        <p class="rv" style="--d:2;margin-top:16px;max-width:42ch">Não tem tudo? Venha mesmo assim. A gente mostra como conseguir o que falta.</p>
+        <div class="bloco progresso rv" style="--d:3">
+          <p><span>Separados</span><span id="conta" aria-live="polite">0 de 6</span></p>
+          <div class="barra"><i id="barra"></i></div>
+        </div>
+      </div>
+      <div class="itens" id="itens">
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Carteira de trabalho</b><small>A de papel ou a digital, pelo aplicativo.</small></span></label>
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Contrato e termo de rescisão</b><small>Tudo o que você assinou na entrada e na saída.</small></span></label>
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Contracheques</b><small>Os últimos meses, ou todos os que tiver guardado.</small></span></label>
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Extrato do FGTS</b><small>Sai pelo aplicativo do FGTS em poucos minutos.</small></span></label>
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Mensagens e e-mails</b><small>Conversas com chefe ou RH sobre horário, ordens e pagamento.</small></span></label>
+        <label class="bloco item rv"><input type="checkbox"><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></span><span><b>Atestados e laudos</b><small>Se houve acidente, doença ou afastamento.</small></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas -->
+  <section class="caixa secao" id="duvidas">
+    <div class="cab"><h2 class="rv">Dúvidas comuns</h2><p class="rv" style="--d:1">Respostas gerais, para informar. Cada situação precisa ser analisada com os documentos.</p></div>
+    <div class="faq">
+      <details class="bloco rv" open><summary>Fui demitido. Qual o prazo para a empresa pagar?</summary><p>A lei dá até 10 dias corridos, contados do fim do contrato, para o pagamento das verbas rescisórias e a entrega dos documentos.</p></details>
+      <details class="bloco rv" style="--d:1"><summary>Até quando posso reclamar na Justiça?</summary><p>Em regra, até 2 anos depois do fim do contrato. A cobrança alcança os últimos 5 anos trabalhados.</p></details>
+      <details class="bloco rv"><summary>Trabalhei sem carteira assinada. E agora?</summary><p>Quem trabalhou sem registro pode pedir o reconhecimento do vínculo. Mensagens, comprovantes de pagamento e testemunhas ajudam a mostrar como era o trabalho.</p></details>
+      <details class="bloco rv" style="--d:1"><summary>A conversa pode ser online?</summary><p>Pode. O atendimento por vídeo funciona do mesmo jeito, e os documentos podem ser enviados em foto ou PDF.</p></details>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="caixa secao" id="contato" style="padding-top:0">
+    <div class="cab"><h2 class="rv">Agende uma conversa</h2><p class="rv" style="--d:1">Conte em poucas linhas o que aconteceu. Retornamos para marcar o horário.</p></div>
+    <div class="contato">
+      <form class="bloco cai" style="--fica:-.6deg" id="form" novalidate>
+        <label class="campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span>Telefone</span><input type="tel" name="telefone" autocomplete="tel" required></label>
+        <label class="campo larga"><span>Assunto</span>
+          <select name="assunto"><option>Verbas rescisórias</option><option>Horas extras</option><option>Acidente de trabalho</option><option>Assédio</option><option>Outro assunto</option></select></label>
+        <label class="campo larga"><span>O que aconteceu</span><textarea name="mensagem"></textarea></label>
+        <button class="btn" type="submit">Enviar</button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+      <div class="onde">
+        <div class="bloco rv"><b>Onde fica</b>Rua Exemplo, 000, sala 00<br>Centro, Petrolina/PE</div>
+        <div class="bloco rv" style="--d:1"><b>Telefone</b>(87) 0000-0000<br>Seg. a sex., 8h às 18h</div>
+        <div class="bloco rv" style="--d:2"><b>E-mail</b>contato@exemplo.adv.br</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <p class="nome">Alves Advocacia Trabalhista</p>
+    <p>Rafael Alves · OAB/PE 00.000 · Petrolina/PE<br>Modelo de demonstração. Dados fictícios.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Reveals com failsafe
+  var alvos = document.querySelectorAll('.rv, .cai');
+  function mostrarTudo() { alvos.forEach(function (el) { el.classList.add('on'); }); }
+  var temIO = 'IntersectionObserver' in window;
+  if (temIO) {
+    var io = new IntersectionObserver(function (entradas) { window.__viu = true;
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+  } else { mostrarTudo(); }
+  setTimeout(function () { if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+
+  // Contador: sobe de zero até o número quando aparece
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var numeros = document.querySelectorAll('[data-alvo]');
+  function contar(el) {
+    var alvo = +el.dataset.alvo, inicio = null;
+    function passo(t) {
+      if (inicio === null) inicio = t;
+      var p = Math.min((t - inicio) / 1100, 1);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if (temIO && !calmo) {
+    var ioN = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { contar(e.target); ioN.unobserve(e.target); } });
+    }, { threshold: .6 });
+    numeros.forEach(function (el) { ioN.observe(el); });
+  }
+
+  // Checklist: conta os marcados e enche a barra
+  var caixas = document.querySelectorAll('#itens input');
+  function atualizar() {
+    var n = document.querySelectorAll('#itens input:checked').length;
+    document.getElementById('conta').textContent = n + ' de ' + caixas.length + (n === caixas.length ? '. Tudo pronto.' : '');
+    document.getElementById('barra').style.transform = 'scaleX(' + n / caixas.length + ')';
+  }
+  caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
+  atualizar();
+
+  // Formulário do modelo: sem envio real
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

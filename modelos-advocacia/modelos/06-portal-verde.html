@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto Alves de Direito Registral · Registro civil em Petrolina/PE</title>
+<meta name="description" content="Modelo de site institucional para advocacia em registro civil: retificações, nome e gênero, nacionalidade.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia: portal institucional verde. Capa em painel arredondado com foto, doca de atalhos sobreposta, faixas verde-noite. */
+:root{
+  --verde:#006B4F; --verde-claro:#0A8463; --mata:#063D2E; --noite:#04261D;
+  --lima:#DDEDAA; --papel:#F5F8F2; --branco:#FFFFFF; --tinta:#10332A; --tinta-suave:#4A6259; --linha:#DCE5DD;
+  --titulo:"Fraunces",Georgia,serif; --texto:"Instrument Sans",system-ui,sans-serif;
+  --curva:cubic-bezier(.2,.8,.2,1); --largura:1240px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:400;color:var(--verde-claro)}
+p{margin:0}
+:focus-visible{outline:3px solid var(--verde-claro);outline-offset:3px;border-radius:6px}
+.miolo{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{font-size:14px;font-weight:600;color:var(--verde);display:inline-flex;align-items:center;gap:10px}
+.rotulo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde-claro)}
+section{padding:clamp(72px,9vw,128px) 0}
+.cabeca{display:grid;gap:18px;max-width:780px;margin-bottom:clamp(36px,5vw,60px)}
+.cabeca h2{font-size:clamp(34px,4.6vw,60px)}
+.cabeca p{color:var(--tinta-suave);max-width:60ch}
+
+/* Botão com preenchimento que sobe de baixo */
+.botao{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;border:1px solid var(--verde);background:var(--verde);color:#fff;font:600 16px/1 var(--texto);cursor:pointer;isolation:isolate}
+.botao::before{content:"";position:absolute;inset:0;background:var(--lima);transform:translateY(101%);transition:transform .5s var(--curva);z-index:-1}
+.botao:hover,.botao:focus-visible{color:var(--noite);border-color:var(--lima)}
+.botao:hover::before,.botao:focus-visible::before{transform:none}
+.botao.claro{background:transparent;border-color:rgba(255,255,255,.5)}
+.botao svg{width:16px;height:16px}
+/* Link com sublinhado que cresce */
+.elo{position:relative;font-weight:600;color:var(--verde)}
+.elo::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva)}
+.elo:hover::after,.elo:focus-visible::after,a:hover .elo::after{transform:scaleX(1)}
+
+/* Topo branco translúcido */
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.marca{display:flex;align-items:center;gap:12px;font:500 20px/1 var(--titulo);letter-spacing:-.02em}
+.marca i{width:34px;height:34px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:var(--lima);font:italic 500 18px/1 var(--titulo)}
+.menu{display:flex;gap:30px;font-size:15px;font-weight:500}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva)}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+.topo .botao{padding:12px 20px;font-size:15px;gap:5px}
+
+/* Capa: painel com foto à direita e degradê lateral */
+.capa{padding:12px 0 0}
+.painel{position:relative;width:min(100% - 24px,1560px);margin-inline:auto;min-height:min(86vh,780px);border-radius:32px;overflow:hidden;background:var(--noite);color:#fff;display:flex;align-items:center;padding:clamp(28px,5vw,72px);padding-bottom:clamp(110px,11vw,150px)}
+.capa-foto{position:absolute;top:-20px;bottom:-20px;right:-20px;width:58%;transform:translate3d(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px),0);transition:transform .9s var(--curva)}
+.capa-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.painel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noite) 0%,var(--noite) 40%,rgba(4,38,29,.72) 52%,rgba(4,38,29,0) 74%),linear-gradient(0deg,rgba(4,38,29,.6),rgba(4,38,29,0) 30%);pointer-events:none}
+.capa-texto{position:relative;z-index:2;display:grid;gap:26px;max-width:720px;justify-items:start}
+.capa-texto .rotulo{color:var(--lima)}
+.capa-texto .rotulo::before{background:var(--lima)}
+.capa h1{font-size:clamp(46px,7.3vw,104px);font-weight:400}
+.capa h1 em{color:var(--lima)}
+.capa-texto p{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.82);max-width:46ch}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.pal{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.pal>span{display:inline-block}
+
+/* Doca de atalhos sobreposta à base do painel */
+.doca{position:relative;z-index:3;width:min(100% - 64px,1120px);margin:-64px auto 0;background:#fff;border-radius:22px;box-shadow:0 24px 60px -30px rgba(4,38,29,.45);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden}
+.atalho{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:26px 28px;border-left:1px solid var(--linha);transition:color .4s var(--curva)}
+.atalho:first-child{border-left:0}
+.atalho::before{content:"";position:absolute;inset:0;background:var(--verde);transform:translateY(101%);transition:transform .55s var(--curva);z-index:-1}
+.atalho:hover,.atalho:focus-visible{color:#fff}
+.atalho:hover::before,.atalho:focus-visible::before{transform:none}
+.atalho svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5}
+.atalho b{display:block;font:500 20px/1.15 var(--titulo);letter-spacing:-.02em}
+.atalho small{font-size:14px;opacity:.72}
+.atalho .seta{width:18px;height:18px}
+
+/* Fita marquee */
+.fita{overflow:hidden;border-block:1px solid var(--linha);margin-top:clamp(56px,7vw,96px);padding:22px 0;background:#fff}
+.fita-trilho{display:flex;width:max-content;gap:48px;font:italic 400 clamp(24px,3vw,40px)/1 var(--titulo);letter-spacing:-.02em;color:var(--verde)}
+.fita-trilho span{display:inline-flex;align-items:center;gap:48px;white-space:nowrap}
+.fita-trilho span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 1px var(--verde-claro)}
+
+/* Áreas: lista que troca o painel */
+.areas-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.areas-lista{display:grid;border-top:1px solid var(--linha)}
+.areas-lista button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:22px 4px;border-bottom:1px solid var(--linha);font:400 clamp(21px,2vw,27px)/1.15 var(--titulo);letter-spacing:-.02em;color:var(--tinta-suave);transition:color .3s}
+.areas-lista button span{font:600 13px/1 var(--texto);color:var(--verde-claro)}
+.areas-lista button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--curva)}
+.areas-lista button:hover,.areas-lista button[aria-selected="true"]{color:var(--tinta)}
+.areas-lista button[aria-selected="true"] svg{opacity:1;transform:none}
+.areas-lista button:focus-visible{outline:3px solid var(--verde-claro);outline-offset:-3px}
+.area-painel{background:#fff;border:1px solid var(--linha);border-radius:28px;padding:clamp(26px,3.4vw,48px);display:grid;gap:22px}
+.area-painel[hidden]{display:none}
+.area-painel h3{font-size:clamp(28px,3vw,40px)}
+.area-painel p{color:var(--tinta-suave);max-width:58ch}
+.area-colunas{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:22px;border-top:1px solid var(--linha)}
+.area-colunas h4{margin:0 0 10px;font:600 14px/1.2 var(--texto);color:var(--verde)}
+.area-colunas ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.area-colunas li{padding-left:18px;position:relative}
+.area-colunas li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 1px var(--verde-claro)}
+
+/* Sobre, com selo circular girando */
+.sobre{background:#fff;border-block:1px solid var(--linha)}
+.sobre-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.retrato{position:relative}
+.retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:28px}
+.selo{position:absolute;right:-28px;bottom:-28px;width:150px;height:150px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+.selo svg{position:absolute;inset:0;width:100%;height:100%}
+.selo text{font:600 10.5px var(--texto);letter-spacing:.16em;fill:#fff}
+.selo b{width:54px;height:54px;border-radius:50%;background:var(--lima);display:grid;place-items:center;color:var(--mata);font:italic 500 24px/1 var(--titulo)}
+.sobre-texto{display:grid;gap:22px}
+.sobre-texto h2{font-size:clamp(34px,4.4vw,58px)}
+.sobre-texto p{color:var(--tinta-suave);max-width:58ch}
+.fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:10px;padding-top:26px;border-top:1px solid var(--linha)}
+.fatos b{display:block;font:400 clamp(34px,3.6vw,50px)/1 var(--titulo);letter-spacing:-.02em;color:var(--verde)}
+.fatos span{font-size:14.5px;color:var(--tinta-suave)}
+
+/* Faixa verde-noite: como funciona */
+.faixa{width:min(100% - 24px,1560px);margin-inline:auto;border-radius:36px;background:var(--noite);color:#fff;padding:clamp(56px,7vw,104px) 0}
+.faixa .rotulo{color:var(--lima)} .faixa .rotulo::before{background:var(--lima)}
+.faixa h2 em{color:var(--lima)}
+.faixa .cabeca p{color:rgba(255,255,255,.72)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.18)}
+.passos li{padding:28px 26px 8px 0;display:grid;gap:12px;align-content:start;border-left:1px solid rgba(255,255,255,.18);padding-left:26px}
+.passos li:first-child{border-left:0;padding-left:0}
+.passos i{font:italic 400 44px/1 var(--titulo);color:var(--lima)}
+.passos h3{font-size:24px}
+.passos p{font-size:15.5px;color:rgba(255,255,255,.72)}
+
+/* Artigos em grade assimétrica */
+.artigos-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.artigo{background:#fff;border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:grid;transition:transform .5s var(--curva)}
+.artigo:hover{transform:translateY(-4px)}
+.artigo.grande{grid-row:span 2;grid-template-rows:auto 1fr}
+.artigo.grande .foto{overflow:hidden;aspect-ratio:16/9}
+.artigo.grande img{width:100%;height:100%;object-fit:cover;object-position:60% 34%;transition:transform 1.2s var(--curva)}
+.artigo.grande:hover img{transform:scale(1.05)}
+.artigo-corpo{padding:clamp(22px,2.6vw,34px);display:grid;gap:14px;align-content:start}
+.artigo small{font-size:13.5px;font-weight:600;color:var(--verde)}
+.artigo h3{font-size:clamp(23px,2.2vw,30px);line-height:1.12}
+.artigo.grande h3{font-size:clamp(28px,3vw,42px)}
+.artigo p{font-size:15.5px;color:var(--tinta-suave)}
+
+/* Perguntas frequentes */
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.duvidas-grade .cabeca{margin:0}
+details{border-top:1px solid var(--linha)}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:400 clamp(20px,1.9vw,25px)/1.2 var(--titulo);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--verde);background:linear-gradient(var(--verde),var(--verde)) center/14px 1.5px no-repeat,linear-gradient(var(--verde),var(--verde)) center/1.5px 14px no-repeat;transition:transform .45s var(--curva)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 56px 26px 0;color:var(--tinta-suave);max-width:62ch}
+
+/* Contato em faixa */
+.contato-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contato h2{font-size:clamp(36px,5vw,68px)}
+.contato-dados{display:grid;gap:18px;margin-top:32px;padding:0;list-style:none}
+.contato-dados li{display:grid;gap:2px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+.contato-dados small{font-size:13.5px;color:var(--lima)}
+.ficha{background:#fff;color:var(--tinta);border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:16px}
+.ficha label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.ficha input,.ficha select,.ficha textarea{font:400 16px/1.4 var(--texto);color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;width:100%}
+.ficha textarea{min-height:104px;resize:vertical}
+.ficha .dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.aviso{font-size:14.5px;color:var(--verde);min-height:1.4em}
+
+.rodape{padding:48px 0 40px;font-size:14.5px;color:var(--tinta-suave)}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
+
+/* Movimento: título por palavras, foto que respira, selo girando, reveals */
+@media (prefers-reduced-motion: no-preference){
+  html.js .pal>span{transform:translateY(110%) rotate(4deg);transform-origin:left bottom;transition:transform 1s var(--curva);transition-delay:calc(var(--i,0)*90ms + 150ms)}
+  html.js .pronto .pal>span{transform:none}
+  html.js .sobe{opacity:0;transform:translateY(22px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*110ms + 500ms)}
+  html.js .pronto .sobe{opacity:1;transform:none}
+  .capa-foto img{animation:respira 26s ease-in-out infinite alternate}
+  @keyframes respira{from{transform:scale(1)}to{transform:scale(1.08)}}
+  .selo svg{animation:gira 22s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .fita-trilho{animation:corre 36s linear infinite}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  html.js [data-rev]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js [data-rev].visto{opacity:1;transform:none}
+  .area-painel:not([hidden]){animation:entra .6s var(--curva)}
+  @keyframes entra{from{opacity:0;transform:translateY(14px)}}
+}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .areas-grade,.sobre-grade,.artigos-grade,.duvidas-grade,.contato-grade{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  .passos li:nth-child(3){border-left:0;padding-left:0}
+  .selo{right:12px;bottom:-28px;width:120px;height:120px}
+  .retrato{max-width:460px}
+}
+@media (max-width:720px){
+  .painel{align-items:flex-end;padding:24px;padding-top:300px;padding-bottom:96px;min-height:0}
+  .capa-foto{width:auto;left:-20px;bottom:auto;height:420px}
+  .capa-foto img{object-position:50% 26%}
+  .painel::after{background:linear-gradient(180deg,rgba(4,38,29,0) 0,rgba(4,38,29,0) 170px,var(--noite) 330px)}
+  .doca{grid-template-columns:1fr;width:min(100% - 48px,1120px)}
+  .atalho{border-left:0;border-top:1px solid var(--linha);padding:20px 22px}
+  .atalho:first-child{border-top:0}
+  .area-colunas,.ficha .dupla,.passos{grid-template-columns:1fr}
+  .passos li{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.18)}
+  .passos li:first-child{border-top:0}
+  .passos{border-top:0}
+  .fatos{grid-template-columns:1fr 1fr}
+  details p{padding-right:0}
+  .topo .botao span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio" aria-label="Instituto Alves, início"><i>A</i> Instituto Alves</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#instituto">O instituto</a><a href="#atendimento">Atendimento</a><a href="#artigos">Artigos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar <span>conversa</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Capa -->
+<section class="capa">
+  <div class="painel" id="painel">
+    <div class="capa-foto"><img src="../fotos/notebook.webp" alt="Advogado sentado à mesa com notebook, sorrindo, diante de uma janela com árvores" width="1100" height="1650"></div>
+    <div class="capa-texto">
+      <span class="rotulo sobe" style="--i:0">Direito registral · Petrolina/PE</span>
+      <h1 data-palavras>Registro civil <em>em ordem.</em></h1>
+      <p class="sobe" style="--i:2">Orientação e atuação jurídica em retificações de registro, alteração de nome e gênero e reconhecimento de nacionalidade.</p>
+      <div class="capa-acoes sobe" style="--i:3">
+        <a class="botao" href="#contato">Agendar uma conversa
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="botao claro" href="#areas">Ver áreas de atuação</a>
+      </div>
+    </div>
+  </div>
+  <!-- Doca: troque os três atalhos mais procurados -->
+  <nav class="doca sobe" style="--i:5" aria-label="Atalhos">
+    <a class="atalho" href="#areas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>
+      <span><b>Corrigir um registro</b><small>Erros em certidões</small></span>
+      <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <a class="atalho" href="#areas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>
+      <span><b>Alterar nome</b><small>Prenome, sobrenome e gênero</small></span>
+      <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <a class="atalho" href="#areas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.800 0 18"/></svg>
+      <span><b>Nacionalidade</b><small>Documentos e transcrições</small></span>
+      <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </nav>
+</section>
+
+<!-- Fita: o trecho aparece duas vezes para o laço ficar contínuo -->
+<div class="fita" aria-hidden="true">
+  <div class="fita-trilho">
+    <span>Retificação de registro</span><span>Nome e gênero</span><span>Nacionalidade</span><span>Registro tardio</span><span>Restauração de assento</span><span>Averbações</span>
+    <span>Retificação de registro</span><span>Nome e gênero</span><span>Nacionalidade</span><span>Registro tardio</span><span>Restauração de assento</span><span>Averbações</span>
+  </div>
+</div>
+
+<!-- Áreas: cada botão mostra o painel de mesmo número -->
+<section id="areas">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Áreas de atuação</span>
+      <h2>Do assento de nascimento à <em>averbação final.</em></h2>
+      <p>Escolha um assunto para ver o que ele envolve, os documentos mais pedidos e onde o pedido costuma tramitar.</p>
+    </div>
+    <div class="areas-grade" data-rev>
+      <div class="areas-lista" role="tablist" aria-label="Áreas de atuação">
+        <button role="tab" aria-selected="true" aria-controls="area-1" id="aba-1"><span>01</span>Retificação de registro<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="area-2" id="aba-2" tabindex="-1"><span>02</span>Nome e gênero<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="area-3" id="aba-3" tabindex="-1"><span>03</span>Nacionalidade<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <button role="tab" aria-selected="false" aria-controls="area-4" id="aba-4" tabindex="-1"><span>04</span>Registro tardio e restauração<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div>
+        <article class="area-painel" id="area-1" role="tabpanel" aria-labelledby="aba-1">
+          <h3>Retificação de <em>registro civil</em></h3>
+          <p>Correção de erros em certidões de nascimento, casamento e óbito: grafia de nomes, datas, filiação, naturalidade. Erros evidentes podem ser corrigidos no próprio cartório. Os demais seguem pela via judicial.</p>
+          <div class="area-colunas">
+            <div><h4>Documentos mais pedidos</h4><ul><li>Certidão com o erro, em inteiro teor</li><li>Documentos que provem o dado correto</li><li>Certidões dos pais ou avós, se for o caso</li></ul></div>
+            <div><h4>Onde tramita</h4><ul><li>Cartório de registro civil</li><li>Vara de registros públicos</li></ul></div>
+          </div>
+        </article>
+        <article class="area-painel" id="area-2" role="tabpanel" aria-labelledby="aba-2" hidden>
+          <h3>Alteração de <em>nome e gênero</em></h3>
+          <p>Mudança de prenome após a maioridade, inclusão ou exclusão de sobrenomes de família e adequação de nome e gênero de pessoas trans, feita diretamente no cartório conforme as normas do CNJ.</p>
+          <div class="area-colunas">
+            <div><h4>Documentos mais pedidos</h4><ul><li>Certidão de nascimento atualizada</li><li>Documento de identidade e CPF</li><li>Certidões de distribuidores e protesto</li></ul></div>
+            <div><h4>Onde tramita</h4><ul><li>Cartório de registro civil</li><li>Via judicial em situações específicas</li></ul></div>
+          </div>
+        </article>
+        <article class="area-painel" id="area-3" role="tabpanel" aria-labelledby="aba-3" hidden>
+          <h3>Reconhecimento de <em>nacionalidade</em></h3>
+          <p>Busca e organização de certidões para processos de cidadania, retificações exigidas por consulados, transcrição de registros feitos no exterior e opção de nacionalidade brasileira.</p>
+          <div class="area-colunas">
+            <div><h4>Documentos mais pedidos</h4><ul><li>Certidões da linha familiar em inteiro teor</li><li>Registros estrangeiros apostilados</li><li>Traduções juramentadas</li></ul></div>
+            <div><h4>Onde tramita</h4><ul><li>Cartórios de registro civil</li><li>Justiça Federal, na opção de nacionalidade</li></ul></div>
+          </div>
+        </article>
+        <article class="area-painel" id="area-4" role="tabpanel" aria-labelledby="aba-4" hidden>
+          <h3>Registro tardio e <em>restauração</em></h3>
+          <p>Registro de nascimento feito fora do prazo, registro de óbito tardio e restauração de assentos perdidos ou danificados em livros antigos, com a reunião das provas que cada caso admite.</p>
+          <div class="area-colunas">
+            <div><h4>Documentos mais pedidos</h4><ul><li>Declaração de nascido vivo, se existir</li><li>Batistério, histórico escolar, prontuários</li><li>Indicação de duas testemunhas</li></ul></div>
+            <div><h4>Onde tramita</h4><ul><li>Cartório do local de residência</li><li>Vara de registros públicos</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="sobre" id="instituto">
+  <div class="miolo sobre-grade">
+    <div class="retrato" data-rev>
+      <img src="../fotos/sorriso.webp" alt="Advogado de terno azul e óculos, de braços cruzados, sorrindo" width="1100" height="1650" loading="lazy">
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 150 150"><defs><path id="volta" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><text><textPath href="#volta">REGISTRO CIVIL · NOME · NACIONALIDADE · AVERBAÇÕES · </textPath></text></svg>
+        <b>A</b>
+      </div>
+    </div>
+    <div class="sobre-texto" data-rev style="--i:1">
+      <span class="rotulo">O instituto</span>
+      <h2>Um escritório dedicado a <em>um só assunto.</em></h2>
+      <p>O Instituto Alves atua exclusivamente com registros públicos. O trabalho começa pela leitura cuidadosa das certidões e termina quando a averbação está feita no livro.</p>
+      <p>À frente está o advogado Rafael Alves, OAB/PE 00.000, com estudo voltado ao registro civil das pessoas naturais e atuação junto a cartórios e varas de registros públicos.</p>
+      <div class="fatos">
+        <div><b>12</b><span>anos de atuação</span></div>
+        <div><b>4</b><span>frentes de trabalho</span></div>
+        <div><b>1</b><span>tema: registros públicos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Atendimento em faixa verde-noite -->
+<section id="atendimento">
+  <div class="faixa">
+    <div class="miolo">
+      <div class="cabeca" data-rev>
+        <span class="rotulo">Como funciona o atendimento</span>
+        <h2>Quatro etapas, <em>todas explicadas.</em></h2>
+        <p>Você sabe em que fase o pedido está e o que falta para a próxima.</p>
+      </div>
+      <ol class="passos">
+        <li data-rev style="--i:0"><i>1</i><h3>Conversa inicial</h3><p>Você conta o caso e apresenta as certidões que já tem. Presencial ou por vídeo.</p></li>
+        <li data-rev style="--i:1"><i>2</i><h3>Análise dos registros</h3><p>Conferimos cada assento e indicamos o caminho: cartório ou via judicial.</p></li>
+        <li data-rev style="--i:2"><i>3</i><h3>Pedido formal</h3><p>Reunimos documentos, redigimos o requerimento e acompanhamos as exigências.</p></li>
+        <li data-rev style="--i:3"><i>4</i><h3>Averbação e entrega</h3><p>Concluído o pedido, você recebe as certidões já atualizadas.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Artigos -->
+<section id="artigos" style="padding-top:0">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Artigos</span>
+      <h2>Para entender antes de <em>decidir.</em></h2>
+    </div>
+    <div class="artigos-grade">
+      <a class="artigo grande" href="#artigos" data-rev>
+        <div class="foto"><img src="../fotos/quadro.webp" alt="Advogado de perfil escrevendo em um quadro branco" width="1100" height="1650" loading="lazy"></div>
+        <div class="artigo-corpo"><small>Retificação · 6 min de leitura</small><h3>Erro na certidão: quando o cartório resolve e quando é preciso ir ao juiz</h3><p>A lei separa os erros que não exigem investigação daqueles que dependem de prova. Veja como identificar cada situação.</p><span class="elo" style="justify-self:start">Ler artigo</span></div>
+      </a>
+      <a class="artigo" href="#artigos" data-rev style="--i:1">
+        <div class="artigo-corpo"><small>Nome · 4 min de leitura</small><h3>Mudança de prenome aos 18 anos: o que a lei permite hoje</h3><p>O pedido é feito no cartório e dispensa justificativa.</p><span class="elo" style="justify-self:start">Ler artigo</span></div>
+      </a>
+      <a class="artigo" href="#artigos" data-rev style="--i:2">
+        <div class="artigo-corpo"><small>Nacionalidade · 5 min de leitura</small><h3>Certidão em inteiro teor: para que serve e como pedir</h3><p>O documento mais exigido em processos de cidadania.</p><span class="elo" style="justify-self:start">Ler artigo</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section id="duvidas" style="padding-top:0">
+  <div class="miolo duvidas-grade">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Perguntas frequentes</span>
+      <h2>Dúvidas que chegam <em>toda semana.</em></h2>
+    </div>
+    <div data-rev style="--i:1">
+      <details open><summary>Preciso ir ao cartório onde fui registrado?</summary><p>Em muitos casos o pedido pode ser apresentado em qualquer cartório de registro civil, que encaminha ao cartório de origem por via eletrônica.</p></details>
+      <details><summary>Toda retificação depende de processo judicial?</summary><p>Erros que não exigem investigação podem ser corrigidos administrativamente. Mudanças que afetam filiação ou estado civil costumam seguir pela via judicial.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>O prazo varia conforme o tipo de pedido, o cartório e a necessidade de ouvir o Ministério Público. Na conversa inicial explicamos as etapas do seu caso.</p></details>
+      <details><summary>O atendimento pode ser a distância?</summary><p>Sim. A conversa pode ser por vídeo e os documentos podem ser enviados digitalizados. Originais são pedidos apenas quando o procedimento exige.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato" style="padding-top:0">
+  <div class="faixa">
+    <div class="miolo contato-grade">
+      <div data-rev>
+        <span class="rotulo">Contato</span>
+        <h2 style="margin-top:18px">Vamos olhar a sua <em>certidão.</em></h2>
+        <ul class="contato-dados">
+          <li><small>Endereço</small>Av. Exemplo, 000, sala 00 · Centro · Petrolina/PE</li>
+          <li><small>Telefone</small>(87) 0000-0000</li>
+          <li><small>E-mail</small>contato@exemplo.adv.br</li>
+          <li><small>Atendimento</small>Segunda a sexta, das 9h às 18h</li>
+        </ul>
+      </div>
+      <form class="ficha" id="ficha" data-rev style="--i:1" novalidate>
+        <div class="dupla">
+          <label>Nome<input name="nome" autocomplete="name" required></label>
+          <label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Assunto
+          <select name="assunto"><option>Retificação de registro</option><option>Nome e gênero</option><option>Nacionalidade</option><option>Registro tardio ou restauração</option></select>
+        </label>
+        <label>Conte em poucas linhas<textarea name="mensagem"></textarea></label>
+        <button class="botao" type="submit" style="justify-self:start">Enviar mensagem</button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span>Instituto Alves de Direito Registral · Rafael Alves · OAB/PE 00.000</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var raiz = document.documentElement;
+
+  // Título: embrulha cada palavra para subir com rotação
+  var n = 0;
+  function fatiar(no){
+    Array.from(no.childNodes).forEach(function(filho){
+      if (filho.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        filho.textContent.split(/(\s+)/).forEach(function(parte){
+          if (!parte) return;
+          if (/^\s+$/.test(parte)){ frag.appendChild(document.createTextNode(' ')); return; }
+          var fora = document.createElement('span'); fora.className = 'pal';
+          var dentro = document.createElement('span'); dentro.textContent = parte; dentro.style.setProperty('--i', n++);
+          fora.appendChild(dentro); frag.appendChild(fora);
+        });
+        no.replaceChild(frag, filho);
+      } else if (filho.nodeType === 1){ fatiar(filho); }
+    });
+  }
+  document.querySelectorAll('[data-palavras]').forEach(fatiar);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('pronto'); }); });
+
+  // Foto da capa desloca de leve com o ponteiro
+  var painel = document.getElementById('painel');
+  painel.addEventListener('pointermove', function(e){
+    var r = painel.getBoundingClientRect();
+    painel.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    painel.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  painel.addEventListener('pointerleave', function(){ painel.style.setProperty('--mx', 0); painel.style.setProperty('--my', 0); });
+
+  // Áreas: abas com teclado
+  var abas = Array.from(document.querySelectorAll('.areas-lista [role="tab"]'));
+  function escolher(aba, focar){
+    abas.forEach(function(a){
+      var ativa = a === aba;
+      a.setAttribute('aria-selected', ativa); a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    if (focar) aba.focus();
+  }
+  abas.forEach(function(aba, i){
+    aba.addEventListener('click', function(){ escolher(aba); });
+    aba.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); escolher(abas[(i + 1) % abas.length], true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); escolher(abas[(i - 1 + abas.length) % abas.length], true); }
+    });
+  });
+
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('[data-rev]');
+  function mostrarTudo(){ itens.forEach(function(el){ el.classList.add('visto'); }); }
+  if ('IntersectionObserver' in window){
+    var olho = new IntersectionObserver(function(entradas){
+      window.__viu = true; entradas.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('visto'); olho.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    itens.forEach(function(el){ olho.observe(el); });
+    setTimeout(function(){ if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+  } else { mostrarTudo(); }
+  window.addEventListener('load', function(){ setTimeout(function(){ document.body.classList.add('pronto'); }, 2500); });
+
+  // Formulário do modelo: não envia nada
+  document.getElementById('ficha').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

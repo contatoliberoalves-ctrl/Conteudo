@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Sá Advogados · Consumidor, bancário e planos de saúde</title>
+<meta name="description" content="Modelo de site em mosaico para advocacia do consumidor, bancária e de planos de saúde.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: a página inteira é um mosaico (bento) de células de tamanhos variados; cada célula explica uma coisa com uma micro-animação. */
+:root{
+  --fundo:#F2F2F0;
+  --papel:#FFFFFF;
+  --preto:#111111;
+  --acento:#FF5A1F;
+  --tinta:#141414;
+  --cinza:#77756F;
+  --linha:#E4E3DF;
+  --raio:28px;
+  --vao:16px;
+  --curva:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--fundo);color:var(--tinta);font-family:'Albert Sans',system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.2vw,4.6rem)}
+h2{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+h3{font-size:1.3rem}
+.caixa{width:min(100% - 32px,1280px);margin-inline:auto}
+.rotulo{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.cinza{color:var(--cinza)}
+
+/* Topo flutuante */
+.topo{position:sticky;top:12px;z-index:40;margin:12px auto 0}
+.topo .barra{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;height:60px;padding:0 10px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 1px 0 var(--linha)}
+.marca{font-weight:700;letter-spacing:-.03em;font-size:1.1rem}
+.marca b{color:var(--acento)}
+.menu{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+.menu a:hover{color:var(--acento)}
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--preto);color:#fff;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .3s var(--curva)}
+.botao:hover{transform:translateY(-2px)}
+.botao.laranja{background:var(--acento)}
+
+/* Mosaico */
+.mosaico{display:grid;gap:var(--vao);grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;margin-block:var(--vao) 0}
+.cel{position:relative;background:var(--papel);border-radius:var(--raio);padding:28px;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cel p{font-size:.98rem}
+.cel .pe{margin-top:auto}
+.escura{background:var(--preto);color:#fff}
+.escura .rotulo,.escura .cinza{color:#A9A69E}
+.laranja-cel{background:var(--acento);color:#fff}
+.laranja-cel .rotulo{color:#FFE1D4}
+@media (min-width:901px){
+  .mosaico{grid-template-areas:
+    "hero hero hero hero foto foto" "hero hero hero hero foto foto" "hero hero hero hero foto foto"
+    "cons cons banc banc foto foto" "cons cons banc banc foto foto"
+    "saude saude prazo prazo modo modo" "saude saude prazo prazo modo modo"
+    "etapas etapas etapas etapas mapa mapa" "etapas etapas etapas etapas mapa mapa"
+    "note note sobre sobre sobre sobre" "note note sobre sobre sobre sobre"
+    "note note docs docs faq1 faq1" "note note docs docs faq1 faq1"
+    "faq2 faq2 faq3 faq3 onde onde" "faq2 faq2 faq3 faq3 onde onde"
+    "fale fale form form form form" "fale fale form form form form" "fale fale form form form form"}
+  .a-hero{grid-area:hero}.a-foto{grid-area:foto}.a-cons{grid-area:cons}.a-banc{grid-area:banc}.a-saude{grid-area:saude}
+  .a-prazo{grid-area:prazo}.a-modo{grid-area:modo}.a-etapas{grid-area:etapas}.a-mapa{grid-area:mapa}.a-note{grid-area:note}
+  .a-sobre{grid-area:sobre}.a-docs{grid-area:docs}.a-faq1{grid-area:faq1}.a-faq2{grid-area:faq2}.a-faq3{grid-area:faq3}
+  .a-onde{grid-area:onde}.a-fale{grid-area:fale}.a-form{grid-area:form}
+}
+
+/* Hero */
+.a-hero{padding:clamp(28px,4vw,52px);justify-content:space-between}
+.a-hero h1 em{font-style:normal;color:var(--acento)}
+.a-hero p{font-size:1.12rem;max-width:52ch;color:#44423E}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+
+/* Células de foto */
+.foto{padding:0}
+.foto img{width:100%;height:100%;object-fit:cover}
+.a-foto img{object-position:50% 18%}
+.a-note img{object-position:50% 30%}
+.foto .etiqueta{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(255,255,255,.92);border-radius:18px;padding:12px 16px;font-size:.88rem;line-height:1.3}
+.foto .etiqueta b{display:block;font-size:1rem}
+
+/* Áreas: ícones animados */
+.icone{width:56px;height:56px;margin-bottom:6px}
+.icone *{fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icone .cheio{fill:var(--acento);stroke:none}
+.seta{position:absolute;right:22px;top:22px;width:38px;height:38px;border-radius:50%;background:var(--fundo);display:grid;place-items:center;transition:transform .4s var(--curva)}
+.seta svg{width:16px;height:16px;fill:none;stroke:var(--tinta);stroke-width:2}
+.cel:hover .seta{transform:rotate(45deg)}
+
+/* Prazo */
+.a-prazo{flex-direction:row;align-items:center;gap:22px}
+.relogio{flex:none;width:120px;height:120px}
+.relogio circle{fill:none;stroke:#3A3A3A;stroke-width:3}
+.relogio .ponteiro{stroke:var(--acento);stroke-width:4;stroke-linecap:round;transform-origin:60px 60px}
+.relogio .hora{stroke:#fff;stroke-width:4;stroke-linecap:round;transform-origin:60px 60px}
+.cel .dias{font-size:3.4rem;font-weight:700;letter-spacing:-.05em;line-height:1}
+.dias small{font-size:1rem;letter-spacing:0;font-weight:500;color:#A9A69E}
+
+/* Toggle presencial / online */
+.chave{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.18);border-radius:999px;padding:4px;margin-bottom:6px}
+.chave::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;transition:transform .5s var(--curva)}
+.chave[data-lado="1"]::before{transform:translateX(100%)}
+.chave button{position:relative;background:none;border:0;padding:9px 6px;font-weight:600;font-size:.92rem;cursor:pointer;border-radius:999px;color:#fff}
+.chave button[aria-pressed="true"]{color:var(--tinta)}
+
+/* Etapas */
+.trilho{position:relative;margin-top:auto}
+.trilho svg{display:block;width:100%;height:46px}
+.trilho path{fill:none;stroke:var(--acento);stroke-width:3;stroke-linecap:round}
+.trilho .base{stroke:var(--linha)}
+.lista-etapas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:e}
+.lista-etapas li{counter-increment:e;font-size:.92rem;color:var(--cinza)}
+.lista-etapas b{display:block;color:var(--tinta);font-size:1.02rem}
+.lista-etapas li::before{content:counter(e);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acento);color:#fff;font-weight:700;font-size:.85rem;margin-bottom:8px}
+
+/* Mapa de pontos */
+.mapa{position:absolute;inset:0;width:100%;height:100%}
+.mapa .grade{fill:#D9D8D3}
+.mapa .rio{fill:none;stroke:#BFD3DA;stroke-width:10;stroke-linecap:round}
+.mapa .ponto{fill:var(--acento)}
+.mapa .onda{fill:var(--acento);opacity:.25;transform-box:fill-box;transform-origin:center}
+.mapa text{font-size:11px;font-weight:600;fill:var(--tinta)}
+.a-mapa .texto{position:relative;margin-top:auto;background:rgba(255,255,255,.9);border-radius:16px;padding:10px 14px;font-size:.9rem}
+
+/* Documentos */
+.docs{list-style:none;display:grid;gap:8px;font-size:.95rem}
+.docs li{display:flex;align-items:center;gap:10px}
+.docs i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--fundo);position:relative}
+.docs i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--acento) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5 9 13.5l5.5-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100%}
+.progresso{height:6px;border-radius:6px;background:var(--fundo);overflow:hidden;margin-top:auto}
+.progresso b{display:block;height:100%;background:var(--acento);transform-origin:left}
+
+/* Pergunta que gira */
+.vira{padding:0;background:none;border:0;text-align:left;cursor:pointer;perspective:1200px;overflow:visible}
+.giro{position:relative;flex:1;display:grid;transform-style:preserve-3d;transition:transform .8s var(--curva)}
+.face{grid-area:1/1;border-radius:var(--raio);padding:28px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--papel)}
+.face.verso{background:var(--preto);color:#fff;transform:rotateY(180deg);font-size:.98rem}
+.vira[aria-pressed="true"] .giro{transform:rotateY(180deg)}
+.face .dica{margin-top:auto;font-size:.8rem;font-weight:600;color:var(--acento)}
+html:not(.js) .giro{display:block}
+html:not(.js) .face.verso{transform:none}
+
+/* Sobre, onde, contato */
+.a-sobre{padding:clamp(28px,3.4vw,44px);justify-content:center;gap:14px}
+.a-sobre p{max-width:62ch;color:#44423E}
+.a-onde dl{display:grid;gap:8px;font-size:.95rem}
+.a-onde dt{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A9A69E}
+.a-fale{justify-content:space-between}
+.a-fale h2{font-size:clamp(2rem,3.4vw,3rem)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;flex:1}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:600;color:var(--cinza)}
+.larga{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:1rem;font-weight:400;color:var(--tinta);background:var(--fundo);border:1px solid transparent;border-radius:14px;padding:13px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acento)}
+.aviso{font-weight:600;color:var(--acento);align-self:center}
+
+.rodape{padding:32px 0 44px;font-size:.88rem;color:var(--cinza)}
+.rodape .caixa{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+
+/* Movimento */
+@media (prefers-reduced-motion:no-preference){
+  html.js .cel{opacity:0;transform:scale(.94);transition:opacity .8s var(--curva),transform .8s var(--curva);transition-delay:calc(var(--i,0)*80ms)}
+  html.js .cel.on{opacity:1;transform:none}
+  @media (hover:hover){ html.js .cel.on.livre:hover{transform:translateY(-4px)} }
+  /* laços só rodam com a célula visível (.vivo) */
+  .cel:not(.vivo) *{animation-play-state:paused !important}
+  .relogio .ponteiro{animation:gira 6s linear infinite}
+  .relogio .hora{animation:gira 72s linear infinite}
+  .balanca{transform-origin:28px 8px;animation:balanca 3s ease-in-out infinite}
+  .barras rect{transform-box:fill-box;transform-origin:bottom;animation:sobe 2.4s var(--curva) infinite alternate}
+  .barras rect:nth-child(2){animation-delay:.3s}.barras rect:nth-child(3){animation-delay:.6s}
+  .pulso{animation:traca 3.2s var(--curva) infinite}
+  .trilho .cor{animation:traca 6s var(--curva) infinite}
+  .lista-etapas li::before{animation:acende 6s var(--curva) infinite;animation-delay:calc(var(--n)*1s)}
+  .mapa .onda{animation:onda 2.6s ease-out infinite}
+  .mapa .onda.b{animation-delay:.8s}.mapa .onda.c{animation-delay:1.6s}
+  .docs i::after{animation:marca 6s var(--curva) infinite;animation-delay:calc(var(--n)*.9s)}
+  .progresso b{animation:enche 6s linear infinite}
+  .troca{animation:entra .5s var(--curva)}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes balanca{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+  @keyframes sobe{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  @keyframes traca{0%{clip-path:inset(0 100% 0 0)}60%,88%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+  @keyframes acende{0%{opacity:.25;transform:scale(.8)}12%,80%{opacity:1;transform:scale(1)}100%{opacity:.25;transform:scale(.8)}}
+  @keyframes onda{from{transform:scale(1);opacity:.45}to{transform:scale(4.2);opacity:0}}
+  @keyframes marca{0%{opacity:0;transform:scale(.3)}10%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
+  @keyframes enche{0%{transform:scaleX(0)}60%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* Responsivo: 2 colunas no tablet, 1 no celular */
+@media (max-width:900px){
+  .menu{display:none}
+  .mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .cel{grid-column:span 2;min-height:230px}
+  .a-cons,.a-banc,.a-saude,.a-modo,.a-mapa,.a-docs,.a-faq1,.a-faq2,.a-faq3,.a-onde{grid-column:span 1;min-height:300px}
+  .foto{min-height:0;aspect-ratio:4/5}
+  .a-prazo{grid-column:span 2}
+}
+@media (max-width:620px){
+  .cel,.a-cons,.a-banc,.a-saude,.a-modo,.a-mapa,.a-docs,.a-faq1,.a-faq2,.a-faq3,.a-onde{grid-column:span 2;min-height:220px}
+  .a-mapa{min-height:320px}
+  .cel,.face{padding:22px}
+  .foto{padding:0}
+  .lista-etapas{grid-template-columns:1fr 1fr}
+  .trilho{display:none}
+  form{grid-template-columns:1fr}
+  .relogio{width:88px;height:88px}
+  .topo .barra{padding-left:18px}
+  .topo .botao{padding:10px 16px;font-size:.88rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo caixa">
+  <div class="barra">
+    <a class="marca" href="#inicio">Alves Sá<b>.</b></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#atendimento">Atendimento</a><a href="#sobre">Escritório</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main class="caixa mosaico" id="inicio">
+
+  <!-- Hero -->
+  <section class="cel a-hero">
+    <p class="rotulo">Alves Sá Advogados · Petrolina/PE</p>
+    <h1>Consumidor, banco e plano de saúde. <em>Em linguagem clara.</em></h1>
+    <div>
+      <p>Orientação e atuação em conflitos de consumo, contratos bancários e negativas de cobertura. Você entende cada etapa antes de decidir.</p>
+      <div class="acoes" style="margin-top:20px"><a class="botao laranja" href="#contato">Agende uma conversa</a><a class="botao" href="#areas">Conheça as áreas</a></div>
+    </div>
+  </section>
+
+  <!-- Foto alta -->
+  <figure class="cel foto a-foto">
+    <img src="../fotos/sorriso.webp" alt="Advogado de terno azul e óculos, de braços cruzados e sorrindo, em uma rua" width="1100" height="1650">
+    <figcaption class="etiqueta"><b>Rafael Alves</b>Advogado · OAB/PE 00.000</figcaption>
+  </figure>
+
+  <!-- Áreas de atuação -->
+  <article class="cel livre a-cons" id="areas">
+    <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+    <svg class="icone" viewBox="0 0 56 56" aria-hidden="true"><g class="balanca"><path d="M28 8v8"/><path d="M14 16h28l4 30H10z"/><circle class="cheio" cx="28" cy="24" r="3"/><path d="M20 34h16M20 40h10"/></g></svg>
+    <p class="rotulo">Área 01</p>
+    <h2>Direito do consumidor</h2>
+    <p class="cinza pe">Produto com defeito, cobrança indevida, cancelamento de serviço, atraso de entrega e negativação.</p>
+  </article>
+  <article class="cel livre a-banc">
+    <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+    <svg class="icone" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 48h44"/><g class="barras"><rect class="cheio" x="12" y="20" width="8" height="24" rx="2"/><rect class="cheio" x="24" y="12" width="8" height="32" rx="2"/><rect class="cheio" x="36" y="26" width="8" height="18" rx="2"/></g></svg>
+    <p class="rotulo">Área 02</p>
+    <h2>Direito bancário</h2>
+    <p class="cinza pe">Revisão de contratos, empréstimo consignado não reconhecido, tarifas, fraudes e renegociação de dívidas.</p>
+  </article>
+  <article class="cel livre a-saude">
+    <span class="seta" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span>
+    <svg class="icone" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 30h48" style="stroke:#E4E3DF"/><path class="pulso" d="M4 30h12l4-12 7 24 6-18 3 6h16" style="stroke:#FF5A1F;stroke-width:2.5"/></svg>
+    <p class="rotulo">Área 03</p>
+    <h2>Planos de saúde</h2>
+    <p class="cinza pe">Negativa de cobertura, reajustes, carência, cancelamento do contrato e reembolso de despesas.</p>
+  </article>
+
+  <!-- Prazo: relógio e contagem -->
+  <div class="cel escura a-prazo">
+    <svg class="relogio" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path class="hora" d="M60 60V34"/><path class="ponteiro" d="M60 60V16"/></svg>
+    <div>
+      <p class="rotulo">Prazos importam</p>
+      <p class="dias"><span data-conta="30">30</span> <small>dias</small></p>
+      <p class="cinza" style="font-size:.9rem;margin-top:6px">É o prazo do fornecedor para sanar o defeito do produto, pelo art. 18 do Código de Defesa do Consumidor.</p>
+    </div>
+  </div>
+
+  <!-- Toggle presencial / online (interativo) -->
+  <div class="cel laranja-cel a-modo">
+    <p class="rotulo">Como prefere ser atendido?</p>
+    <div class="chave" id="chave" data-lado="0">
+      <button type="button" aria-pressed="true" data-lado="0">Presencial</button>
+      <button type="button" aria-pressed="false" data-lado="1">Online</button>
+    </div>
+    <div id="modo" aria-live="polite">
+      <h3>No escritório, com hora marcada</h3>
+      <p style="margin-top:6px">Centro de Petrolina. Traga os documentos em papel ou no celular.</p>
+    </div>
+  </div>
+
+  <!-- Etapas do atendimento -->
+  <section class="cel a-etapas" id="atendimento">
+    <p class="rotulo">Como funciona o atendimento</p>
+    <h2>Quatro etapas, sem surpresa no caminho.</h2>
+    <div class="trilho" aria-hidden="true">
+      <svg viewBox="0 0 800 46" preserveAspectRatio="none"><path class="base" d="M10 30C120 -6 180 60 290 26S470 -4 560 28s150 20 230-10"/><path class="cor" d="M10 30C120 -6 180 60 290 26S470 -4 560 28s150 20 230-10"/></svg>
+    </div>
+    <ol class="lista-etapas">
+      <li style="--n:0"><b>Conversa</b>Você relata o problema.</li>
+      <li style="--n:1"><b>Documentos</b>Conferimos o que existe.</li>
+      <li style="--n:2"><b>Caminhos</b>Explicamos as opções.</li>
+      <li style="--n:3"><b>Atuação</b>Acordo ou processo.</li>
+    </ol>
+  </section>
+
+  <!-- Mapa de pontos de atendimento -->
+  <div class="cel a-mapa">
+    <svg class="mapa" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><pattern id="pts" width="14" height="14" patternUnits="userSpaceOnUse"><circle class="grade" cx="2" cy="2" r="1.4"/></pattern></defs>
+      <rect width="300" height="300" fill="url(#pts)"/>
+      <path class="rio" d="M-10 150C60 110 110 170 170 130S260 90 320 120"/>
+      <circle class="onda" cx="120" cy="118" r="7"/><circle class="ponto" cx="120" cy="118" r="7"/><text x="134" y="112">Petrolina</text>
+      <circle class="onda b" cx="176" cy="168" r="6"/><circle class="ponto" cx="176" cy="168" r="6"/><text x="188" y="174">Juazeiro</text>
+      <circle class="onda c" cx="58" cy="96" r="5"/><circle class="ponto" cx="58" cy="96" r="5"/><text x="70" y="92">Lagoa Grande</text>
+    </svg>
+    <p class="rotulo" style="position:relative">Onde atendemos</p>
+    <p class="texto"><b>Vale do São Francisco</b> e, por vídeo, clientes de todo o país.</p>
+  </div>
+
+  <!-- Foto no escritório -->
+  <figure class="cel foto a-note">
+    <img src="../fotos/notebook.webp" alt="Advogado sentado à mesa com notebook, sorrindo, com janela e árvores ao fundo" loading="lazy" width="1100" height="1650">
+    <figcaption class="etiqueta"><b>Atendimento com hora marcada</b>Segunda a sexta, das 8h às 18h</figcaption>
+  </figure>
+
+  <!-- Sobre -->
+  <section class="cel a-sobre" id="sobre">
+    <p class="rotulo">O escritório</p>
+    <h2>Um escritório pequeno, dedicado a problemas do dia a dia.</h2>
+    <p>O Alves Sá Advogados atua há 12 anos com relações de consumo. A rotina do escritório é feita de faturas, contratos de adesão e negativas por escrito, lidos linha por linha.</p>
+    <p>Cada cliente recebe uma explicação do caso em linguagem simples e é avisado a cada movimentação.</p>
+  </section>
+
+  <!-- Documentos conferidos -->
+  <div class="cel a-docs">
+    <p class="rotulo">O que pedimos na primeira conversa</p>
+    <ul class="docs">
+      <li style="--n:0"><i></i>Documento com foto e CPF</li>
+      <li style="--n:1"><i></i>Contrato, fatura ou apólice</li>
+      <li style="--n:2"><i></i>Protocolos de atendimento</li>
+      <li style="--n:3"><i></i>Comprovantes de pagamento</li>
+    </ul>
+    <div class="progresso" aria-hidden="true"><b></b></div>
+  </div>
+
+  <!-- Perguntas que giram ao clicar -->
+  <button type="button" class="cel vira a-faq1" id="perguntas" aria-pressed="false">
+    <span class="giro">
+      <span class="face"><span class="rotulo">Pergunta 1</span><h3>O plano negou um procedimento. O que eu guardo?</h3><span class="dica">Toque para ver a resposta</span></span>
+      <span class="face verso"><span class="rotulo">Resposta</span>Peça a negativa por escrito, com o motivo. Guarde o pedido médico, exames e os protocolos. Esses documentos permitem avaliar o caso.<span class="dica">Toque para voltar</span></span>
+    </span>
+  </button>
+  <button type="button" class="cel vira a-faq2" aria-pressed="false">
+    <span class="giro">
+      <span class="face"><span class="rotulo">Pergunta 2</span><h3>Apareceu um empréstimo que eu não fiz. E agora?</h3><span class="dica">Toque para ver a resposta</span></span>
+      <span class="face verso"><span class="rotulo">Resposta</span>Registre a contestação no banco e anote o protocolo. Reúna extratos do período. Com isso é possível analisar as medidas cabíveis.<span class="dica">Toque para voltar</span></span>
+    </span>
+  </button>
+  <button type="button" class="cel vira a-faq3" aria-pressed="false">
+    <span class="giro">
+      <span class="face"><span class="rotulo">Pergunta 3</span><h3>Preciso ir ao escritório para ser atendido?</h3><span class="dica">Toque para ver a resposta</span></span>
+      <span class="face verso"><span class="rotulo">Resposta</span>O atendimento pode ser por vídeo, com envio de documentos pelo celular e assinatura eletrônica. Quem prefere pode vir ao escritório.<span class="dica">Toque para voltar</span></span>
+    </span>
+  </button>
+
+  <!-- Endereço -->
+  <div class="cel escura a-onde">
+    <p class="rotulo">Endereço</p>
+    <dl>
+      <div><dt>Escritório</dt><dd>Rua Exemplo, 000, Centro, Petrolina/PE</dd></div>
+      <div><dt>Telefone</dt><dd>(87) 0000-0000</dd></div>
+      <div><dt>E-mail</dt><dd>contato@exemplo.adv.br</dd></div>
+    </dl>
+  </div>
+
+  <!-- Contato -->
+  <section class="cel laranja-cel a-fale" id="contato">
+    <p class="rotulo">Contato</p>
+    <h2>Conte o que aconteceu.</h2>
+    <p>Respondemos em horário comercial para marcar a primeira conversa.</p>
+  </section>
+  <div class="cel a-form">
+    <form id="form" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Telefone<input type="tel" name="telefone" autocomplete="tel"></label>
+      <label class="larga">Assunto
+        <select name="assunto"><option>Direito do consumidor</option><option>Direito bancário</option><option>Planos de saúde</option></select>
+      </label>
+      <label class="larga">Mensagem<textarea name="mensagem" rows="3"></textarea></label>
+      <button class="botao laranja" type="submit" style="justify-self:start">Enviar mensagem</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <span><strong>Alves Sá Advogados</strong> · Rafael Alves · OAB/PE 00.000</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var cels = $('.cel');
+
+  /* Entrada escalonada das células, com failsafe */
+  function mostra(el){
+    if (el.classList.contains('on')) return;
+    el.classList.add('on');
+    setTimeout(function(){ el.style.setProperty('--i', 0); }, 1200); /* libera o hover sem atraso */
+  }
+  cels.forEach(function(el, n){ el.style.setProperty('--i', n % 3); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ window.__viu = true; es.forEach(function(e){ if (e.isIntersecting){ mostra(e.target); io.unobserve(e.target); } }); }, {threshold:.1});
+    cels.forEach(function(el){ io.observe(el); });
+    /* micro-animações em laço só enquanto a célula está visível */
+    var vivo = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('vivo', e.isIntersecting); }); });
+    cels.forEach(function(el){ vivo.observe(el); });
+  } else cels.forEach(function(el){ mostra(el); el.classList.add('vivo'); });
+  setTimeout(function(){ if (!window.__viu) cels.forEach(mostra); }, 2500); // failsafe: só se o observador nunca disparou
+
+  /* Contagem do prazo */
+  var num = document.querySelector('[data-conta]');
+  if (!calmo && 'IntersectionObserver' in window) {
+    var ioN = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return; ioN.disconnect();
+      var fim = +num.dataset.conta, t0 = performance.now();
+      (function anda(t){ var p = Math.min(1, (t - t0) / 1600); num.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(anda); })(t0);
+    }, {threshold:.6});
+    ioN.observe(num);
+  }
+
+  /* Toggle presencial / online */
+  var textos = [
+    ['No escritório, com hora marcada', 'Centro de Petrolina. Traga os documentos em papel ou no celular.'],
+    ['Por vídeo, de onde você estiver', 'Reunião por chamada de vídeo, documentos por foto e assinatura eletrônica.']
+  ];
+  var chave = document.getElementById('chave'), modo = document.getElementById('modo');
+  $('#chave button').forEach(function(b){ b.addEventListener('click', function(){
+    var lado = b.dataset.lado;
+    chave.dataset.lado = lado;
+    $('#chave button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    modo.innerHTML = '<h3>' + textos[lado][0] + '</h3><p style="margin-top:6px">' + textos[lado][1] + '</p>';
+    modo.classList.remove('troca'); void modo.offsetWidth; modo.classList.add('troca');
+  }); });
+
+  /* Perguntas que giram */
+  $('.vira').forEach(function(b){ b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+
+  /* Formulário de demonstração */
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.'; });
+})();
+</script>
+</body>
+</html>

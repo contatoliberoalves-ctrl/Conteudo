@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Rodrigues Advocacia Pública · Direito Constitucional e Administrativo</title>
+<meta name="description" content="Modelo de site para escritório de Direito Público: constitucional, administrativo, concursos e licitações.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: bandas alternando verde-mata e papel, tudo em cantos retos, títulos em Antonio caixa alta e retrato recortado sobre grade. */
+:root{
+  --mata:#0B2619;
+  --musgo:#15301F;
+  --musgo-claro:#1F4A2E;
+  --verde:#1F9D5C;
+  --limonada:#DDEBA8;
+  --papel:#F3F8F5;
+  --branco:#FFFFFF;
+  --tinta:#0B2619;
+  --tinta-suave:#3F5A4A;
+  --claro-suave:#B9CDBF;
+  --linha-escura:rgba(221,235,168,.16);
+  --linha-clara:#D3E2D8;
+  --titulo:'Antonio',Impact,sans-serif;
+  --texto:'Poppins',system-ui,sans-serif;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --largura:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--limonada);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--verde)}
+.caixa{width:min(100% - 48px,var(--largura));margin-inline:auto}
+.banda{padding:clamp(72px,9vw,128px) 0}
+.escuro{background:var(--mata);color:var(--papel)}
+.claro{background:var(--papel);color:var(--tinta)}
+.rotulo{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--verde)}
+.escuro .rotulo{color:var(--limonada)}
+.titulo{font-family:var(--titulo);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;font-size:clamp(38px,5.2vw,76px);text-wrap:balance}
+.titulo em{font-style:normal;color:var(--verde)}
+.escuro .titulo em{color:var(--limonada)}
+.cabeca{display:grid;gap:18px;max-width:780px;margin-bottom:clamp(36px,5vw,64px)}
+.cabeca p{max-width:60ch;color:var(--tinta-suave)}
+.escuro .cabeca p{color:var(--claro-suave)}
+.botao{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;background:var(--verde);color:var(--branco);font-weight:600;font-size:15px;border:1px solid var(--verde);cursor:pointer;transition:background .3s var(--curva),color .3s var(--curva),transform .3s var(--curva)}
+.botao:hover{background:var(--limonada);border-color:var(--limonada);color:var(--mata);transform:translateY(-2px)}
+.botao svg{width:18px;height:18px;transition:transform .3s var(--curva)}
+.botao:hover svg{transform:translateX(4px)}
+.botao.vazado{background:transparent;border-color:var(--linha-escura);color:var(--papel)}
+.botao.vazado:hover{background:var(--papel);color:var(--mata);border-color:var(--papel)}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:50;background:var(--mata);color:var(--papel);border-bottom:1px solid var(--linha-escura)}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.marca{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:700;text-transform:uppercase;font-size:20px;line-height:1;letter-spacing:.02em}
+.marca i{display:grid;place-items:center;width:34px;height:34px;background:var(--limonada);color:var(--mata);font-style:normal;font-size:17px}
+.marca small{display:block;font-family:var(--texto);font-weight:500;font-size:10px;letter-spacing:.2em;color:var(--claro-suave);margin-top:4px}
+.menu{display:flex;gap:30px;font-size:14px;font-weight:500}
+.menu a{padding:6px 0;color:var(--claro-suave);transition:color .25s}
+.menu a:hover{color:var(--limonada)}
+.topo .botao{padding:11px 18px;font-size:13px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--mata) 0%,var(--musgo) 70%,var(--musgo-claro) 130%);color:var(--papel)}
+.hero .caixa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:stretch;min-height:min(820px,calc(100vh - 68px))}
+.hero-texto{display:grid;align-content:center;gap:26px;padding:64px 0 72px;position:relative;z-index:2}
+.hero h1{font-family:var(--titulo);font-weight:700;text-transform:uppercase;line-height:.95;font-size:clamp(46px,7.2vw,112px);letter-spacing:-.01em}
+.hero h1 .linha{display:block;overflow:hidden;padding:.17em 0 .12em;margin:-.07em 0 -.12em}
+.hero h1 .linha > span{display:inline-block}
+.hero h1 .destaque{color:var(--limonada)}
+.hero-texto > p{max-width:52ch;color:var(--claro-suave);font-size:17px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero-fatos{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--claro-suave);padding-top:22px;border-top:1px solid var(--linha-escura)}
+.hero-fatos b{color:var(--papel);font-weight:600}
+.hero-foto{position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hero-grade{position:absolute;inset:0 -12% 0 -12%;background-image:linear-gradient(rgba(221,235,168,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(221,235,168,.22) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(46% 42% at 62% 34%,#000 0%,transparent 100%),radial-gradient(40% 38% at 26% 78%,#000 0%,transparent 100%);mask-image:radial-gradient(46% 42% at 62% 34%,#000 0%,transparent 100%),radial-gradient(40% 38% at 26% 78%,#000 0%,transparent 100%)}
+.hero-halo{position:absolute;left:50%;top:38%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(31,157,92,.38),transparent)}
+.hero-foto img{position:relative;z-index:1;width:auto;max-height:min(720px,calc(100vh - 110px));object-fit:contain;object-position:bottom}
+.hero-selo{position:absolute;z-index:2;left:0;bottom:56px;background:var(--limonada);color:var(--mata);padding:14px 18px;font-size:12px;font-weight:600;line-height:1.35;letter-spacing:.04em}
+.hero-selo b{display:block;font-family:var(--titulo);font-size:22px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+
+/* Faixa marquee */
+.faixa{background:var(--limonada);color:var(--mata);overflow:hidden;border-block:1px solid var(--mata)}
+.faixa-trilho{display:flex;width:max-content}
+.faixa-grupo{display:flex;flex:none}
+.faixa-grupo span{font-family:var(--titulo);font-weight:700;text-transform:uppercase;font-size:clamp(20px,2.4vw,30px);line-height:1;padding:18px 30px;display:flex;align-items:center;gap:60px;white-space:nowrap}
+.faixa-grupo span::after{content:"";width:10px;height:10px;background:var(--verde)}
+
+/* Abas de áreas */
+.abas{display:grid;grid-template-columns:320px minmax(0,1fr);gap:1px;background:var(--linha-clara);border:1px solid var(--linha-clara)}
+.abas-lista{display:grid;align-content:start;background:var(--papel)}
+.aba{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:24px;background:var(--branco);border:0;border-radius:0;cursor:pointer;font-family:var(--titulo);font-weight:700;text-transform:uppercase;font-size:22px;line-height:1;border-bottom:1px solid var(--linha-clara);transition:background .3s var(--curva),color .3s var(--curva)}
+.aba small{font-family:var(--texto);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--verde)}
+.aba:hover{background:#E6F0EA}
+.aba[aria-selected="true"]{background:var(--mata);color:var(--papel)}
+.aba[aria-selected="true"] small{color:var(--limonada)}
+.painel{background:var(--branco);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.painel[hidden]{display:none}
+.painel h3{font-family:var(--titulo);font-weight:700;text-transform:uppercase;font-size:clamp(30px,3.4vw,48px);line-height:.95;margin-bottom:18px}
+.painel p{color:var(--tinta-suave);max-width:58ch}
+.painel ul{display:grid;gap:1px;background:var(--linha-clara);border:1px solid var(--linha-clara);margin-top:26px}
+.painel li{background:var(--branco);padding:14px 16px;font-size:15px;font-weight:500;display:flex;gap:14px}
+.painel li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--verde)}
+.quando{background:var(--papel);padding:26px;border-left:4px solid var(--verde);display:grid;gap:12px}
+.quando p{font-size:15px}
+
+/* Grade de números colada */
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linha-escura);border:1px solid var(--linha-escura)}
+.numero{background:var(--mata);padding:clamp(24px,3vw,44px);display:grid;gap:10px;align-content:start}
+.numero strong{font-family:var(--titulo);font-weight:700;font-size:clamp(58px,7.4vw,112px);line-height:.95;color:var(--limonada);font-variant-numeric:tabular-nums}
+.numero strong sup{font-size:.34em;vertical-align:top;margin-left:6px;color:var(--papel);letter-spacing:.04em}
+.numero > span{font-size:14px;color:var(--claro-suave);max-width:24ch}
+
+/* Sobre */
+.sobre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.sobre-foto{position:relative}
+.sobre-foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%}
+.sobre-foto::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--verde);z-index:-1}
+.sobre-foto{isolation:isolate}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto p{color:var(--tinta-suave);max-width:60ch}
+.ficha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--linha-clara);border:1px solid var(--linha-clara);margin-top:8px}
+.ficha div{background:var(--papel);padding:16px 18px;font-size:14px}
+.ficha b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde);margin-bottom:4px}
+
+/* Atendimento */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linha-escura);border:1px solid var(--linha-escura)}
+.passo{background:var(--musgo);padding:28px 24px 32px;display:grid;gap:14px;align-content:start;transition:background .35s var(--curva)}
+.passo:hover{background:var(--musgo-claro)}
+.passo i{font-style:normal;font-family:var(--titulo);font-size:56px;line-height:.95;color:var(--verde)}
+.passo h3{font-family:var(--titulo);text-transform:uppercase;font-size:24px;line-height:.95}
+.passo p{font-size:14.5px;color:var(--claro-suave)}
+
+/* Perguntas */
+.duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.perguntas{display:grid;gap:1px;background:var(--linha-clara);border:1px solid var(--linha-clara)}
+.perguntas details{background:var(--branco)}
+.perguntas summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:600;font-size:16.5px}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-family:var(--titulo);font-size:28px;line-height:1;color:var(--verde);transition:transform .3s var(--curva)}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 24px 24px;color:var(--tinta-suave);max-width:64ch}
+
+/* Contato */
+.contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.dados{display:grid;gap:1px;background:var(--linha-escura);border:1px solid var(--linha-escura);margin-top:32px}
+.dados div{background:var(--mata);padding:18px 20px}
+.dados b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--limonada);margin-bottom:4px}
+.form{background:var(--papel);color:var(--tinta);padding:clamp(24px,3vw,40px);display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-suave)}
+.form input,.form select,.form textarea{width:100%;padding:13px 14px;background:var(--branco);border:1px solid var(--linha-clara);border-radius:0;font-size:15px;letter-spacing:0;text-transform:none;color:var(--tinta)}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible{outline:2px solid var(--verde);outline-offset:0}
+.form textarea{min-height:110px;resize:vertical}
+.form .botao{justify-content:center}
+.aviso{font-size:14px;font-weight:500;color:var(--musgo-claro);min-height:1.5em}
+
+/* Rodapé */
+.rodape{background:#071A11;color:var(--claro-suave);padding:44px 0;font-size:13.5px}
+.rodape .caixa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
+.rodape .marca{color:var(--papel)}
+
+/* Movimento */
+@keyframes sobe{from{transform:translateY(108%)}to{transform:none}}
+@keyframes surge{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:no-preference){
+  html:focus-within{scroll-behavior:smooth}
+  html.js .hero h1 .linha > span{animation:sobe 1s var(--curva) both;animation-delay:calc(var(--i)*120ms + 150ms)}
+  html.js .hero .entra{animation:surge .9s var(--curva) both;animation-delay:calc(var(--i)*110ms + 500ms)}
+  html.js .hero-foto img{animation:surge 1.2s var(--curva) .35s both}
+  html.js .hero-grade{animation:surge 1.6s var(--curva) .2s both}
+  .faixa-trilho{animation:corre 32s linear infinite}
+  .faixa:hover .faixa-trilho{animation-play-state:paused}
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--curva),transform .8s var(--curva);transition-delay:calc(var(--d,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .painel.troca > *{animation:surge .55s var(--curva) both}
+  html.js .painel.troca > *:nth-child(2){animation-delay:.09s}
+}
+
+/* Telas menores */
+@media (max-width:980px){
+  .menu{display:none}
+  .hero .caixa{grid-template-columns:1fr;gap:0;min-height:0}
+  .hero-texto{padding:48px 0 12px}
+  .hero-foto{min-height:380px}
+  .hero-foto img{max-height:440px}
+  .hero-selo{bottom:28px}
+  .abas{grid-template-columns:1fr}
+  .abas-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aba{padding:18px 16px;font-size:18px}
+  .painel,.sobre,.duas,.contato{grid-template-columns:1fr}
+  .numeros,.passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sobre-foto{max-width:460px}
+  .sobre-foto::after{inset:12px -10px -12px 12px}
+}
+@media (max-width:520px){
+  .caixa{width:min(100% - 36px,var(--largura))}
+  .marca small{display:none}
+  .marca{font-size:17px;white-space:nowrap}
+  .topo .botao{padding:10px 14px;white-space:nowrap}
+  .abas-lista{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr}
+  .ficha{grid-template-columns:1fr}
+  .numero{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio" aria-label="Alves Rodrigues Advocacia Pública, início">
+      <i>AR</i>
+      <span>Alves Rodrigues<small>ADVOCACIA PÚBLICA</small></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a>
+      <a href="#escritorio">Escritório</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- Hero: troque título, texto e foto -->
+<section class="hero">
+  <div class="caixa">
+    <div class="hero-texto">
+      <p class="rotulo entra" style="--i:0">Direito Constitucional e Administrativo</p>
+      <h1>
+        <span class="linha"><span style="--i:0">A Constituição</span></span>
+        <span class="linha"><span style="--i:1">também vale</span></span>
+        <span class="linha"><span style="--i:2" class="destaque">para o Estado.</span></span>
+      </h1>
+      <p class="entra" style="--i:1">Atuamos em conflitos com a Administração Pública: atos ilegais, concursos, licitações e controle de constitucionalidade. Análise técnica do caso antes de qualquer medida.</p>
+      <div class="hero-acoes entra" style="--i:2">
+        <a class="botao" href="#contato">Agendar uma conversa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+        <a class="botao vazado" href="#areas">Ver áreas de atuação</a>
+      </div>
+      <div class="hero-fatos entra" style="--i:3">
+        <span><b>OAB/PE 00.000</b></span>
+        <span>Petrolina/PE</span>
+        <span>Atendimento presencial e on-line</span>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="hero-grade" aria-hidden="true"></div>
+      <div class="hero-halo" aria-hidden="true"></div>
+      <img src="../fotos/rec-serio.webp" width="802" height="1336" alt="Advogado de terno azul e óculos, de braços cruzados, olhando para a câmera">
+      <p class="hero-selo entra" style="--i:4"><b>Dr. Rafael Alves</b>Sócio responsável</p>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa com as áreas (o segundo grupo é cópia para o laço) -->
+<div class="faixa" aria-label="Áreas de atuação">
+  <div class="faixa-trilho">
+    <div class="faixa-grupo">
+      <span>Controle de constitucionalidade</span><span>Mandado de segurança</span><span>Concursos públicos</span><span>Licitações e contratos</span><span>Servidores públicos</span><span>Improbidade administrativa</span>
+    </div>
+    <div class="faixa-grupo" aria-hidden="true">
+      <span>Controle de constitucionalidade</span><span>Mandado de segurança</span><span>Concursos públicos</span><span>Licitações e contratos</span><span>Servidores públicos</span><span>Improbidade administrativa</span>
+    </div>
+  </div>
+</div>
+
+<!-- Áreas de atuação em abas -->
+<section class="banda claro" id="areas">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="rotulo">Áreas de atuação</p>
+      <h2 class="titulo">Quatro frentes do <em>Direito Público</em></h2>
+      <p>Escolha uma área para ver como o escritório atua e em que situações faz sentido procurar orientação.</p>
+    </div>
+    <div class="abas rv">
+      <div class="abas-lista" role="tablist" aria-label="Áreas de atuação">
+        <button class="aba" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true"><span>Controle de constitucionalidade</span><small>01</small></button>
+        <button class="aba" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1"><span>Mandado de segurança</span><small>02</small></button>
+        <button class="aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1"><span>Concursos públicos</span><small>03</small></button>
+        <button class="aba" role="tab" id="aba-4" aria-controls="painel-4" aria-selected="false" tabindex="-1"><span>Licitações e contratos</span><small>04</small></button>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1">
+        <div>
+          <h3>Controle de constitucionalidade</h3>
+          <p>Leis e atos normativos precisam respeitar a Constituição. Assessoramos entidades e pessoas na análise de normas e na construção da tese constitucional do caso.</p>
+          <ul>
+            <li>Pareceres sobre a constitucionalidade de leis municipais e estaduais</li>
+            <li>Atuação em ações diretas e arguições perante os tribunais</li>
+            <li>Incidentes de inconstitucionalidade em processos em curso</li>
+          </ul>
+        </div>
+        <aside class="quando">
+          <p class="rotulo">Quando procurar</p>
+          <p>Uma lei nova criou obrigação ou restrição que parece contrariar a Constituição, ou a sua entidade quer avaliar se pode questionar a norma.</p>
+        </aside>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" hidden>
+        <div>
+          <h3>Mandado de segurança</h3>
+          <p>É a ação usada contra ato ilegal ou abusivo de autoridade quando o direito pode ser provado por documentos. O prazo é de 120 dias a partir da ciência do ato.</p>
+          <ul>
+            <li>Análise de cabimento e da prova documental disponível</li>
+            <li>Impetração individual ou coletiva, com pedido de liminar quando cabível</li>
+            <li>Acompanhamento de recursos nos tribunais</li>
+          </ul>
+        </div>
+        <aside class="quando">
+          <p class="rotulo">Quando procurar</p>
+          <p>Um órgão público negou um pedido, deixou de responder ou praticou ato que você considera ilegal. O prazo é curto, vale buscar orientação cedo.</p>
+        </aside>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" hidden>
+        <div>
+          <h3>Concursos públicos</h3>
+          <p>Editais vinculam a Administração e os candidatos. Atuamos nas fases em que surgem controvérsias, da inscrição à nomeação.</p>
+          <ul>
+            <li>Recursos administrativos contra gabarito e correção</li>
+            <li>Eliminações em exame médico, físico, psicotécnico ou investigação social</li>
+            <li>Nomeação e posse de aprovados dentro do número de vagas</li>
+          </ul>
+        </div>
+        <aside class="quando">
+          <p class="rotulo">Quando procurar</p>
+          <p>Você foi eliminado em uma etapa e não recebeu a motivação do ato, ou foi aprovado nas vagas e a validade do concurso está acabando.</p>
+        </aside>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" hidden>
+        <div>
+          <h3>Licitações e contratos</h3>
+          <p>Assessoria a empresas que contratam com o poder público, com base na Lei 14.133/2021, do edital à execução do contrato.</p>
+          <ul>
+            <li>Impugnações a edital e recursos na fase de habilitação</li>
+            <li>Pedidos de reequilíbrio econômico-financeiro</li>
+            <li>Defesa em processos de sanção e de rescisão contratual</li>
+          </ul>
+        </div>
+        <aside class="quando">
+          <p class="rotulo">Quando procurar</p>
+          <p>O edital traz exigência que restringe a disputa, a empresa foi inabilitada ou o contrato ficou desequilibrado por fato novo.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Números (exemplos fictícios) -->
+<section class="banda escuro" aria-label="O escritório em números">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="rotulo">O escritório em números</p>
+      <h2 class="titulo">Estrutura enxuta, <em>dedicação integral</em> ao Direito Público</h2>
+    </div>
+    <div class="numeros rv">
+      <div class="numero"><strong><span data-conta="12">12</span></strong><span>anos de atuação em Direito Constitucional e Administrativo</span></div>
+      <div class="numero"><strong><span data-conta="4">4</span></strong><span>frentes de atuação, todas ligadas à Administração Pública</span></div>
+      <div class="numero"><strong><span data-conta="26">26</span></strong><span>municípios do Sertão com clientes atendidos</span></div>
+      <div class="numero"><strong><span data-conta="48">48</span><sup>H</sup></strong><span>úteis para o retorno ao primeiro contato</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="banda claro" id="escritorio">
+  <div class="caixa sobre">
+    <div class="sobre-foto rv">
+      <img src="../fotos/notebook.webp" width="1100" height="1650" loading="lazy" alt="Advogado sorrindo, sentado à mesa de trabalho com um notebook">
+    </div>
+    <div class="sobre-texto">
+      <p class="rotulo rv">O escritório</p>
+      <h2 class="titulo rv" style="--d:1">Um escritório dedicado a <em>um só ramo</em></h2>
+      <p class="rv" style="--d:2">A Alves Rodrigues Advocacia Pública trabalha apenas com Direito Constitucional e Administrativo. Essa escolha permite acompanhar de perto a jurisprudência dos tribunais superiores e a rotina dos órgãos públicos.</p>
+      <p class="rv" style="--d:3">O sócio responsável é advogado e professor de Direito Constitucional. Cada caso recebe um estudo escrito, com os caminhos possíveis e os riscos de cada um.</p>
+      <div class="ficha rv" style="--d:4">
+        <div><b>Responsável</b>Dr. Rafael Alves Rodrigues</div>
+        <div><b>Inscrição</b>OAB/PE 00.000</div>
+        <div><b>Formação</b>Especialista em Direito Público</div>
+        <div><b>Docência</b>Professor de Direito Constitucional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona o atendimento -->
+<section class="banda escuro" id="atendimento">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="rotulo">Como funciona</p>
+      <h2 class="titulo">Do primeiro contato ao <em>acompanhamento</em></h2>
+      <p>Um roteiro simples para você saber o que acontece em cada etapa.</p>
+    </div>
+    <ol class="passos">
+      <li class="passo rv"><i>01</i><h3>Conversa inicial</h3><p>Você relata o caso e envia os documentos que tiver. Presencial ou por vídeo.</p></li>
+      <li class="passo rv" style="--d:1"><i>02</i><h3>Estudo do caso</h3><p>Analisamos o ato, os prazos e a jurisprudência aplicável antes de indicar qualquer medida.</p></li>
+      <li class="passo rv" style="--d:2"><i>03</i><h3>Proposta escrita</h3><p>Você recebe os caminhos possíveis, os riscos de cada um e a proposta de honorários.</p></li>
+      <li class="passo rv" style="--d:3"><i>04</i><h3>Acompanhamento</h3><p>Com o trabalho contratado, enviamos informes a cada movimentação relevante.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="banda claro" id="perguntas">
+  <div class="caixa duas">
+    <div class="cabeca rv">
+      <p class="rotulo">Perguntas frequentes</p>
+      <h2 class="titulo">Dúvidas <em>comuns</em></h2>
+      <p>Respostas gerais e informativas. Cada situação precisa de análise própria.</p>
+    </div>
+    <div class="perguntas rv">
+      <details open>
+        <summary>Qual é o prazo para o mandado de segurança?</summary>
+        <p>São 120 dias contados da ciência do ato que se quer questionar. Passado esse prazo, o direito ainda pode ser discutido por outras ações, com rito diferente.</p>
+      </details>
+      <details>
+        <summary>Fui eliminado de um concurso. Posso recorrer?</summary>
+        <p>O edital costuma prever recurso administrativo com prazo curto. Se a eliminação contrariar o edital ou a lei, também é possível levar a questão ao Judiciário.</p>
+      </details>
+      <details>
+        <summary>O escritório atende órgãos públicos e empresas?</summary>
+        <p>Sim. Atendemos pessoas físicas, empresas que contratam com o poder público, entidades de classe e municípios, dentro das regras de impedimento da advocacia.</p>
+      </details>
+      <details>
+        <summary>O atendimento pode ser feito a distância?</summary>
+        <p>Pode. A conversa inicial ocorre por vídeo, os documentos são enviados em formato digital e os processos tramitam de forma eletrônica.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="banda escuro" id="contato">
+  <div class="caixa contato">
+    <div>
+      <div class="cabeca rv" style="margin-bottom:0">
+        <p class="rotulo">Contato</p>
+        <h2 class="titulo">Agende uma <em>conversa</em></h2>
+        <p>Conte em poucas linhas o que aconteceu. O retorno indica os documentos necessários e as datas disponíveis.</p>
+      </div>
+      <div class="dados rv">
+        <div><b>Endereço</b>Av. Exemplo, 000, sala 00, Centro, Petrolina/PE</div>
+        <div><b>Telefone</b>(87) 0000-0000</div>
+        <div><b>E-mail</b>contato@exemplo.adv.br</div>
+        <div><b>Horário</b>Segunda a sexta, das 8h às 18h</div>
+      </div>
+    </div>
+    <form class="form rv" id="form-contato" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Telefone ou e-mail<input type="text" name="contato" required></label>
+      <label>Assunto
+        <select name="assunto">
+          <option>Controle de constitucionalidade</option>
+          <option>Mandado de segurança</option>
+          <option>Concurso público</option>
+          <option>Licitação ou contrato</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label>Resumo do caso<textarea name="mensagem"></textarea></label>
+      <button class="botao" type="submit">Enviar mensagem</button>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <span class="marca"><i>AR</i><span>Alves Rodrigues</span></span>
+    <span>Alves Rodrigues Advocacia Pública · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var movimento = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('.rv');
+  function mostrarTudo() { itens.forEach(function (el) { el.classList.add('on'); }); }
+  if ('IntersectionObserver' in window) {
+    var disparou = false;
+    var io = new IntersectionObserver(function (entradas) {
+      disparou = true;
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    itens.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { if (!disparou) mostrarTudo(); }, 2500);
+  } else { mostrarTudo(); }
+
+  // Contadores com requestAnimationFrame
+  function contar(el) {
+    var fim = parseInt(el.dataset.conta, 10), inicio = null, dur = 1400;
+    function passo(t) {
+      if (inicio === null) inicio = t;
+      var p = Math.min((t - inicio) / dur, 1);
+      el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  var contadores = document.querySelectorAll('[data-conta]');
+  if (movimento && 'IntersectionObserver' in window) {
+    var ioN = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { contar(e.target); ioN.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    contadores.forEach(function (el) { ioN.observe(el); });
+  }
+
+  // Abas de áreas (clique e setas do teclado)
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
+  function ativar(aba, focar) {
+    abas.forEach(function (a) {
+      var ativa = a === aba, painel = document.getElementById(a.getAttribute('aria-controls'));
+      a.setAttribute('aria-selected', ativa ? 'true' : 'false');
+      a.tabIndex = ativa ? 0 : -1;
+      painel.hidden = !ativa;
+      painel.classList.toggle('troca', ativa);
+    });
+    if (focar) aba.focus();
+  }
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () { ativar(aba, false); });
+    aba.addEventListener('keydown', function (ev) {
+      var d = (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ? 1 : (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') ? -1 : 0;
+      if (!d) return;
+      ev.preventDefault();
+      ativar(abas[(i + d + abas.length) % abas.length], true);
+    });
+  });
+
+  // Formulário de demonstração
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    this.querySelector('.aviso').textContent = 'Modelo: aqui entra o envio da mensagem.';
+  });
+})();
+</script>
+</body>
+</html>

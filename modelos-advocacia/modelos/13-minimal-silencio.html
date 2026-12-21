@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves · Mediação e Advocacia Consensual</title>
+<meta name="description" content="Modelo de site para advocacia consensual em minimalismo japonês: muito espaço em branco, linhas finas e movimento lento.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Ideia: minimalismo japonês. Espaço em branco, assimetria, linhas finas, um ensō e um selo vermelho pequeno. Tudo lento. */
+:root {
+  color-scheme: light;
+  --fundo: #F7F6F2;
+  --tinta: #1A1A1A;
+  --cinza: #8C8A84;
+  --linha: #DEDCD5;
+  --selo: #B3261E;
+  --u: 8px;                               /* unidade de espaçamento: tudo é múltiplo dela */
+  --margem: clamp(24px, 6vw, 96px);
+  --vao: clamp(96px, 14vw, 200px);        /* respiro entre seções */
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --lento: 1.4s;
+  --titulo: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --texto: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Helvetica Neue', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 300 16px/1.9 var(--texto); letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 1px solid var(--tinta); outline-offset: 6px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; text-wrap: balance; }
+
+.caixa { padding-inline: var(--margem); max-width: 1480px; margin-inline: auto; }
+.grade { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: calc(var(--u) * 3); }
+.miudo { font: 400 11px/1.6 var(--texto); letter-spacing: .28em; text-transform: uppercase; color: var(--cinza); }
+.linha { height: 1px; background: var(--linha); transform-origin: left; }
+
+/* Topo */
+.topo { display: flex; justify-content: space-between; align-items: baseline; padding-block: calc(var(--u) * 4); }
+.marca { font: 500 18px/1 var(--titulo); letter-spacing: .08em; display: flex; align-items: center; gap: calc(var(--u) * 1.5); }
+.marca i { width: 6px; height: 6px; border-radius: 50%; background: var(--selo); }
+.topo nav { display: flex; gap: calc(var(--u) * 5); font-size: 13px; letter-spacing: .12em; }
+.topo nav a { color: var(--cinza); transition: color .6s; }
+.topo nav a:hover, .topo nav a:focus-visible { color: var(--tinta); }
+
+/* Hero: vertical à esquerda, texto contido, foto grande deslocada à direita */
+.hero { padding-top: clamp(40px, 7vw, 112px); align-items: start; }
+.vertical { grid-column: 1 / 2; writing-mode: vertical-rl; font: 400 11px/1 var(--texto); letter-spacing: .5em; text-transform: uppercase; color: var(--cinza); padding-top: calc(var(--u) * 1); white-space: nowrap; }
+.hero .fala { grid-column: 2 / 7; padding-top: calc(var(--u) * 2); }
+.enso { width: clamp(120px, 13vw, 184px); height: auto; display: block; margin-left: calc(var(--u) * -2); overflow: visible; }
+.enso path { fill: none; stroke: var(--tinta); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; }
+.hero h1 { font-size: clamp(32px, 4.3vw, 62px); line-height: 1.32; letter-spacing: .02em; margin-top: calc(var(--u) * 5); max-width: 12ch; }
+.hero .apoio { margin-top: calc(var(--u) * 4); max-width: 38ch; color: #4A4945; }
+.hero .acoes { margin-top: calc(var(--u) * 6); display: flex; align-items: center; gap: calc(var(--u) * 4); }
+.elo { display: inline-flex; align-items: center; gap: calc(var(--u) * 2); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; padding-block: var(--u); background: none; border: 0; color: var(--tinta); cursor: pointer; font-family: var(--texto); font-weight: 400; }
+.elo::after { content: ''; width: 48px; height: 1px; background: currentColor; transform-origin: left; transition: transform .9s var(--curva); }
+.elo:hover::after, .elo:focus-visible::after { transform: scaleX(1.6); }
+.hanko { width: 44px; height: 44px; border: 1.5px solid var(--selo); color: var(--selo); display: grid; place-items: center; font: 500 20px/1 var(--titulo); border-radius: 3px; transform: rotate(-4deg); }
+.hero figure { grid-column: 7 / 13; margin-top: clamp(0px, 5vw, 80px); }
+.foto { overflow: hidden; background: #E9E8E3; }
+.foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.02) brightness(1.03); }
+.hero .foto { aspect-ratio: 4 / 3.5; }
+.hero .foto img { object-position: 82% 46%; }
+figcaption { display: flex; justify-content: space-between; margin-top: calc(var(--u) * 2); }
+
+/* Seções: número discreto + título pequeno à esquerda, conteúdo deslocado */
+.secao { padding-top: var(--vao); }
+.secao .linha { margin-bottom: calc(var(--u) * 4); }
+.rotulo-sec { grid-column: 1 / 4; display: flex; gap: calc(var(--u) * 3); align-items: baseline; }
+.rotulo-sec h2 { font-size: 15px; letter-spacing: .2em; font-family: var(--texto); font-weight: 400; text-transform: uppercase; }
+.frase { font: 400 clamp(24px, 2.7vw, 38px)/1.5 var(--titulo); letter-spacing: .02em; max-width: 20ch; }
+
+/* Áreas: o item ativo desloca 12px e mostra a descrição */
+.areas { grid-column: 5 / 12; }
+.areas .frase { margin-bottom: calc(var(--u) * 8); }
+.area { border-top: 1px solid var(--linha); }
+.area:last-child { border-bottom: 1px solid var(--linha); }
+.area button { width: 100%; display: grid; grid-template-columns: 40px 1fr auto; align-items: baseline; gap: calc(var(--u) * 2); padding: calc(var(--u) * 3) 0; background: none; border: 0; color: var(--cinza); text-align: left; cursor: pointer; font: 400 clamp(19px, 1.9vw, 25px)/1.4 var(--titulo); letter-spacing: .03em; transition: transform 1s var(--curva), color .8s; }
+.area button .n { font: 400 11px var(--texto); letter-spacing: .2em; }
+.area button .ponto { width: 5px; height: 5px; border-radius: 50%; background: var(--selo); opacity: 0; transition: opacity .8s; align-self: center; }
+.area button:hover { transform: translateX(4px); color: var(--tinta); }
+.area.ativa button { transform: translateX(12px); color: var(--tinta); }
+.area.ativa .ponto { opacity: 1; }
+.area .desc { display: none; padding: 0 0 calc(var(--u) * 4) calc(40px + var(--u) * 2 + 12px); max-width: 58ch; color: #4A4945; }
+.area.ativa .desc { display: block; }
+
+/* Sobre: foto pequena, texto estreito, assimétrico */
+.sobre figure { grid-column: 5 / 8; }
+.sobre .foto { aspect-ratio: 3 / 4; }
+.sobre .foto img { object-position: 50% 28%; }
+.sobre .texto { grid-column: 9 / 13; padding-top: calc(var(--u) * 10); display: grid; gap: calc(var(--u) * 3); align-content: start; }
+.sobre .texto p { max-width: 36ch; }
+.sobre .nome { font: 400 22px/1.5 var(--titulo); letter-spacing: .04em; }
+
+/* Como funciona: quatro passos numa linha fina */
+.passos { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 4); position: relative; padding-top: calc(var(--u) * 4); }
+.passos::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--tinta); transform-origin: left; }
+.passo { position: relative; display: grid; gap: calc(var(--u) * 1.5); align-content: start; }
+.passo::before { content: ''; position: absolute; top: calc(var(--u) * -4 - 3px); left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--fundo); border: 1px solid var(--tinta); }
+.passo:first-child::before { background: var(--tinta); }
+.passo h3 { font-size: 19px; letter-spacing: .04em; }
+.passo p { font-size: 14.5px; color: #4A4945; }
+
+/* Perguntas */
+.faq { grid-column: 5 / 11; }
+.faq details { border-top: 1px solid var(--linha); }
+.faq details:last-child { border-bottom: 1px solid var(--linha); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: calc(var(--u) * 3); padding-block: calc(var(--u) * 3); font: 400 18px/1.6 var(--titulo); letter-spacing: .02em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 13px; height: 1px; background: var(--tinta); margin-top: .85em; box-shadow: 0 0 0 0 transparent; }
+.faq details p { padding-bottom: calc(var(--u) * 4); max-width: 54ch; color: #4A4945; }
+.faq details[open] summary { color: var(--tinta); }
+.faq details[open] summary::after { background: var(--selo); }
+
+/* Contato */
+.contato .dados { grid-column: 5 / 8; display: grid; gap: calc(var(--u) * 4); align-content: start; }
+.contato .dados p { line-height: 1.8; }
+.contato form { grid-column: 9 / 13; display: grid; gap: calc(var(--u) * 4); }
+.campo { display: grid; gap: var(--u); }
+.campo input, .campo textarea { font: 300 16px/1.6 var(--texto); color: var(--tinta); background: transparent; border: 0; border-bottom: 1px solid var(--linha); padding: var(--u) 0; border-radius: 0; transition: border-color .8s; }
+.campo textarea { min-height: 88px; resize: vertical; }
+.campo :is(input, textarea):focus { outline: 0; border-bottom-color: var(--tinta); }
+.aviso { font-size: 13px; color: var(--cinza); min-height: 1.9em; }
+
+/* Rodapé */
+.rodape { margin-top: var(--vao); padding-block: calc(var(--u) * 5) calc(var(--u) * 6); }
+.rodape .fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--u) * 2); padding-top: calc(var(--u) * 4); font-size: 12.5px; color: var(--cinza); letter-spacing: .04em; }
+
+@media (max-width: 900px) {
+  .topo nav { display: none; }
+  .grade { column-gap: calc(var(--u) * 2); }
+  .vertical { grid-column: 1 / 2; grid-row: 1; }
+  .hero .fala { grid-column: 3 / 13; grid-row: 1; }
+  .hero figure { grid-column: 3 / 13; margin-top: calc(var(--u) * 8); }
+  .rotulo-sec { grid-column: 1 / 13; margin-bottom: calc(var(--u) * 5); }
+  .areas, .faq, .passos { grid-column: 3 / 13; }
+  .passos { grid-template-columns: 1fr 1fr; row-gap: calc(var(--u) * 6); }
+  .passo:nth-child(n+3)::before { display: none; }
+  .sobre figure { grid-column: 3 / 9; }
+  .sobre .texto { grid-column: 3 / 13; padding-top: calc(var(--u) * 5); }
+  .contato .dados, .contato form { grid-column: 3 / 13; }
+  .contato form { margin-top: calc(var(--u) * 6); }
+  .area .desc { padding-left: calc(40px + var(--u) * 2); }
+}
+@media (max-width: 480px) { .passos { grid-template-columns: 1fr; } .passo::before { display: none; } }
+
+/* Motion: lento e silencioso. Linhas se desenham, texto sai do desfoque, o ensō se traça uma vez, o selo vem por último. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .linha, html.js .passos::before { transform: scaleX(0); transition: transform 1.6s var(--curva); }
+  html.js .linha.on, html.js .passos.on::before { transform: none; }
+  html.js .rv { opacity: 0; filter: blur(6px); transform: translateY(10px); transition: opacity var(--lento) var(--curva), filter var(--lento) var(--curva), transform var(--lento) var(--curva); transition-delay: calc(var(--d, 0) * 180ms); }
+  html.js .rv.on { opacity: 1; filter: none; transform: none; }
+  html.js .enso path { stroke-dashoffset: 1; }
+  html.js.pronto .enso path { animation: tracar 2.6s cubic-bezier(.5, .1, .2, 1) .5s forwards; }
+  @keyframes tracar { to { stroke-dashoffset: 0; } }
+  html.js .hanko { opacity: 0; transform: rotate(-4deg) scale(1.25); }
+  html.js.pronto .hanko { animation: carimbar .9s var(--curva) 3.2s forwards; }
+  @keyframes carimbar { to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+  html.js .foto.rv img { transform: scale(1.05); transition: transform 2.4s var(--curva); }
+  html.js .foto.rv.on img { transform: none; }
+  .area.ativa .desc { animation: surgir 1.2s var(--curva); }
+  @keyframes surgir { from { opacity: 0; filter: blur(4px); transform: translateY(-6px); } }
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="caixa">
+  <div class="topo">
+    <a class="marca" href="#inicio">Alves <i aria-hidden="true"></i></a>
+    <nav aria-label="Seções"><a href="#areas">Atuação</a><a href="#sobre">Sobre</a><a href="#caminho">Caminho</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
+  </div>
+  <div class="linha"></div>
+</header>
+
+<main id="inicio">
+  <!-- Hero -->
+  <section class="caixa grade hero">
+    <p class="vertical rv" aria-hidden="true">Mediação · Conciliação · Acordo</p>
+    <div class="fala">
+      <!-- Ensō: círculo traçado uma única vez -->
+      <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M128 30 C 78 12, 22 48, 22 104 C 22 156, 64 184, 106 182 C 152 180, 182 142, 178 98 C 175 66, 158 44, 138 36"/></svg>
+      <h1 class="rv" style="--d:1">Conversar antes de disputar.</h1>
+      <p class="apoio rv" style="--d:2">Mediação, conciliação e acordos de família e empresariais. Um espaço reservado para que as partes construam a própria solução, com apoio técnico.</p>
+      <div class="acoes rv" style="--d:3">
+        <a class="elo" href="#contato">Agendar uma conversa</a>
+        <span class="hanko" aria-hidden="true">A</span>
+      </div>
+    </div>
+    <figure>
+      <div class="foto rv" style="--d:1"><img src="../fotos/quadro.webp" alt="Advogado de perfil escrevendo num quadro branco, em preto e branco" width="1100" height="1650"></div>
+      <figcaption class="miudo rv" style="--d:2"><span>Alves · Mediação e Advocacia Consensual</span><span>Petrolina, PE</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- Áreas -->
+  <section class="caixa secao" id="areas">
+    <div class="linha"></div>
+    <div class="grade">
+      <div class="rotulo-sec rv"><span class="miudo">01</span><h2>Atuação</h2></div>
+      <div class="areas">
+        <p class="frase rv">Cada conflito pede um formato de conversa.</p>
+        <ul class="rv" style="--d:1">
+          <li class="area ativa">
+            <button type="button" aria-expanded="true"><span class="n">a</span><span>Mediação familiar</span><span class="ponto" aria-hidden="true"></span></button>
+            <p class="desc">Divórcio, guarda, convivência e alimentos tratados em sessões conduzidas com escuta e sigilo. O acordo é redigido e levado à homologação.</p>
+          </li>
+          <li class="area">
+            <button type="button" aria-expanded="false"><span class="n">b</span><span>Mediação empresarial</span><span class="ponto" aria-hidden="true"></span></button>
+            <p class="desc">Conflitos entre sócios, fornecedores e parceiros comerciais. As sessões preservam a relação de negócio enquanto as partes examinam alternativas.</p>
+          </li>
+          <li class="area">
+            <button type="button" aria-expanded="false"><span class="n">c</span><span>Conciliação e negociação assistida</span><span class="ponto" aria-hidden="true"></span></button>
+            <p class="desc">Representação do cliente em audiências de conciliação e em negociações diretas, com preparo prévio dos limites e das propostas.</p>
+          </li>
+          <li class="area">
+            <button type="button" aria-expanded="false"><span class="n">d</span><span>Acordos de família e sucessões</span><span class="ponto" aria-hidden="true"></span></button>
+            <p class="desc">Partilha de bens, inventário consensual e planejamento sucessório construídos com todos os envolvidos, em linguagem clara.</p>
+          </li>
+          <li class="area">
+            <button type="button" aria-expanded="false"><span class="n">e</span><span>Redação e homologação de acordos</span><span class="ponto" aria-hidden="true"></span></button>
+            <p class="desc">O que foi combinado vira documento com validade jurídica. Cuidamos da redação, da revisão e do pedido de homologação quando cabível.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="caixa secao" id="sobre">
+    <div class="linha"></div>
+    <div class="grade sobre">
+      <div class="rotulo-sec rv"><span class="miudo">02</span><h2>Sobre</h2></div>
+      <figure><div class="foto rv"><img src="../fotos/notebook.webp" alt="Advogado sentado à mesa com notebook, sorrindo, em preto e branco" width="1100" height="1650" loading="lazy"></div></figure>
+      <div class="texto">
+        <p class="nome rv">Rafael Alves</p>
+        <p class="rv" style="--d:1">Advogado e mediador, com formação em mediação de conflitos e prática em Direito de Família e Empresarial.</p>
+        <p class="rv" style="--d:2">Atende em Petrolina e por videoconferência. Trabalha com poucas sessões por dia, para que cada conversa tenha o tempo de que precisa.</p>
+        <p class="miudo rv" style="--d:3">OAB/PE 00.000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="caixa secao" id="caminho">
+    <div class="linha"></div>
+    <div class="grade">
+      <div class="rotulo-sec rv"><span class="miudo">03</span><h2>Caminho</h2></div>
+      <ol class="passos">
+        <li class="passo rv"><span class="miudo">Um</span><h3>Primeira conversa</h3><p>Você conta a situação. Explicamos como a mediação funciona e se ela se aplica.</p></li>
+        <li class="passo rv" style="--d:1"><span class="miudo">Dois</span><h3>Convite</h3><p>A outra parte é convidada a participar. A adesão é sempre voluntária.</p></li>
+        <li class="passo rv" style="--d:2"><span class="miudo">Três</span><h3>Sessões</h3><p>Encontros reservados e sigilosos, com pauta definida em conjunto.</p></li>
+        <li class="passo rv" style="--d:3"><span class="miudo">Quatro</span><h3>Termo de acordo</h3><p>O que for combinado é redigido e, quando cabível, homologado.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Perguntas -->
+  <section class="caixa secao" id="perguntas">
+    <div class="linha"></div>
+    <div class="grade">
+      <div class="rotulo-sec rv"><span class="miudo">04</span><h2>Perguntas</h2></div>
+      <div class="faq rv">
+        <details open><summary>A mediação é obrigatória?</summary><p>A participação é voluntária. Qualquer das partes pode encerrar o procedimento a qualquer momento, sem prejuízo de buscar outro caminho.</p></details>
+        <details><summary>O que é dito nas sessões fica em sigilo?</summary><p>Sim. A confidencialidade é uma regra da mediação prevista em lei e vale para as partes, os advogados e o mediador.</p></details>
+        <details><summary>O acordo tem validade jurídica?</summary><p>O termo assinado pelas partes é um título executivo extrajudicial. Quando homologado por um juiz, passa a ser título judicial.</p></details>
+        <details><summary>Preciso de advogado para participar?</summary><p>Na mediação extrajudicial a presença de advogado é recomendada. Se uma das partes comparecer acompanhada, a outra também deve estar assistida.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="caixa secao" id="contato">
+    <div class="linha"></div>
+    <div class="grade contato">
+      <div class="rotulo-sec rv"><span class="miudo">05</span><h2>Contato</h2></div>
+      <div class="dados rv">
+        <p class="frase">Agende uma conversa.</p>
+        <p><span class="miudo">Endereço</span><br>Rua Exemplo, 000, sala 00<br>Centro, Petrolina/PE</p>
+        <p><span class="miudo">Telefone</span><br>(87) 0000-0000</p>
+        <p><span class="miudo">E-mail</span><br>contato@exemplo.adv.br</p>
+      </div>
+      <form class="rv" style="--d:1" id="form" novalidate>
+        <label class="campo"><span class="miudo">Nome</span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span class="miudo">E-mail ou telefone</span><input type="text" name="contato" required></label>
+        <label class="campo"><span class="miudo">Em poucas linhas, o que você gostaria de conversar</span><textarea name="mensagem"></textarea></label>
+        <button class="elo" type="submit">Enviar</button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé -->
+<footer class="caixa rodape">
+  <div class="linha"></div>
+  <div class="fim"><span>Alves · Mediação e Advocacia Consensual · Rafael Alves, OAB/PE 00.000</span><span>Modelo de demonstração. Dados fictícios.</span></div>
+</footer>
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  // Carregamento: libera o traço do ensō e o selo
+  requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add('pronto'); }); });
+
+  // Reveals lentos, com failsafe
+  var alvos = document.querySelectorAll('.rv, .linha, .passos');
+  function mostrarTudo() { alvos.forEach(function (el) { el.classList.add('on'); }); raiz.classList.add('pronto'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) { window.__viu = true;
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+  } else { mostrarTudo(); }
+  setTimeout(function () { if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+
+  // Áreas: um item ativo por vez
+  var areas = document.querySelectorAll('.area');
+  areas.forEach(function (li) {
+    li.querySelector('button').addEventListener('click', function () {
+      areas.forEach(function (o) {
+        var ativa = o === li;
+        o.classList.toggle('ativa', ativa);
+        o.querySelector('button').setAttribute('aria-expanded', ativa);
+      });
+    });
+  });
+
+  // Formulário do modelo: sem envio real
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

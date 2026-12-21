@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALVES/ADV · Direito do entretenimento, imagem e autoral</title>
+<meta name="description" content="Modelo de site com tipografia cinética para advocacia de entretenimento, direito de imagem, autoral e influenciadores.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: a tipografia é a imagem. Fileiras de palavras gigantes deslizam com a rolagem e passam por trás e pela frente do retrato. */
+:root{
+  --fundo:#EDEBE6;
+  --tinta:#0D0D0D;
+  --acento:#2B2BFF;
+  --cinza:#9B988F;
+  --linha:rgba(13,13,13,.16);
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --titulo:'Syne',system-ui,sans-serif;
+  --largura:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--tinta);font-family:'Red Hat Text',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.pagina{overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:4px}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,6vw,5.4rem);text-wrap:balance}
+h3{font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.03em}
+p{max-width:58ch}
+.caixa{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+section{padding:clamp(72px,10vw,150px) 0}
+.botao{display:inline-flex;align-items:center;gap:12px;background:var(--tinta);color:var(--fundo);font-family:var(--titulo);font-weight:700;text-transform:uppercase;font-size:.9rem;letter-spacing:.02em;text-decoration:none;padding:17px 28px;border-radius:999px;border:0;cursor:pointer;transition:transform .35s var(--curva)}
+.botao:hover{transform:scale(1.05)}
+.botao.azul{background:var(--acento);color:#fff}
+
+/* Cursor personalizado (só ponteiro fino, criado pelo JS) */
+.cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--acento);mix-blend-mode:difference;pointer-events:none;z-index:100;opacity:0;transition:opacity .3s}
+.cursor i{position:absolute;inset:0;border-radius:50%;background:#fff;transition:transform .35s var(--curva)}
+.cursor.em-link i{transform:scale(3.6)}
+
+/* Topo */
+.topo{position:absolute;inset:0 0 auto 0;z-index:20}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.marca{font-family:var(--titulo);font-weight:800;font-size:1.15rem;letter-spacing:-.03em;text-decoration:none}
+.marca b{color:var(--acento)}
+.menu{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--acento)}
+
+/* Hero: letras entram uma a uma por máscara */
+.hero{padding:120px 0 40px;min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.hero .faixa-topo{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:clamp(16px,3vw,40px)}
+.hero .faixa-topo p{font-size:1.15rem;max-width:44ch}
+.hero h1{font-size:11.6vw;white-space:nowrap;display:flex;justify-content:center;line-height:.82;letter-spacing:-.05em;padding-inline:20px}
+.hero h1 .l{display:inline-block;overflow:hidden;padding:.12em 0 .14em;margin:-.12em 0 -.1em}
+.hero h1 .l i{display:inline-block;font-style:normal}
+.hero h1 .barra{color:var(--acento)}
+.hero .base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(20px,3vw,40px);padding-top:22px;border-top:2px solid var(--tinta)}
+.selo{width:clamp(96px,11vw,150px);height:auto;flex:none}
+.selo text{font-family:var(--titulo);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--tinta)}
+.selo .miolo{fill:var(--acento)}
+
+/* Fileiras de palavras gigantes ligadas à rolagem */
+.fileira{white-space:nowrap;width:max-content;margin-left:-30vw;font-family:var(--titulo);font-weight:800;font-size:clamp(4rem,17vw,22vw);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;will-change:transform}
+.fileira.contorno{color:transparent;-webkit-text-stroke:2px var(--tinta)}
+.fileira em{font-style:normal;color:var(--acento)}
+.faixas{padding:clamp(20px,4vw,60px) 0;display:grid;gap:.5vw}
+
+/* Palco: retrato no centro, uma fileira por trás e outra em contorno pela frente, na altura do tronco */
+.palco{position:relative;background:var(--tinta);color:var(--fundo);padding:0;height:clamp(560px,100vh,920px);overflow:hidden}
+.palco .fileira{position:absolute;left:0}
+.palco .atras{top:16%;color:var(--acento)}
+.palco .frente{top:57%;-webkit-text-stroke:2px var(--fundo);color:transparent;z-index:2}
+.palco img{position:absolute;left:50%;bottom:0;height:90%;width:auto;max-width:none;transform:translateX(-50%);z-index:1}
+.palco .legenda{position:absolute;left:20px;bottom:20px;z-index:3;font-size:.9rem;max-width:22ch}
+.palco .legenda b{display:block;font-family:var(--titulo);font-size:1.1rem;text-transform:uppercase}
+.palco .oab{position:absolute;right:20px;bottom:20px;z-index:3;font-size:.9rem;text-align:right}
+
+/* Áreas: linha que se preenche de azul da esquerda para a direita */
+.cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,4vw,56px)}
+.areas{border-top:2px solid var(--tinta)}
+.area{border-bottom:2px solid var(--tinta)}
+.area summary{position:relative;list-style:none;cursor:pointer;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:16px;padding:clamp(18px,2.6vw,34px) clamp(8px,1.5vw,24px);isolation:isolate;transition:color 0s .12s}
+.area summary::-webkit-details-marker{display:none}
+.area summary::before{content:"";position:absolute;inset:0;background:var(--acento);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--curva)}
+.area summary:hover,.area summary:focus-visible,.area[open] summary{color:#fff}
+.area summary:hover::before,.area summary:focus-visible::before,.area[open] summary::before{transform:scaleX(1)}
+.area .n{font-weight:700;font-size:.9rem}
+.area h3{font-size:clamp(1.5rem,4.4vw,3.6rem)}
+.area .mais{width:38px;height:38px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:1.3rem;line-height:1;transition:transform .5s var(--curva)}
+.area[open] .mais{transform:rotate(45deg)}
+.area .corpo{display:grid;grid-template-columns:70px 1fr 1fr;gap:16px;padding:22px clamp(8px,1.5vw,24px) 30px}
+.area .corpo p{grid-column:2}
+.area .corpo ul{list-style:none;font-weight:500;display:grid;gap:4px;align-content:start}
+
+/* Sobre */
+.sobre .caixa{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:end}
+.moldura{position:relative}
+.moldura::before{content:"";position:absolute;inset:8% -6% -6% 14%;background:var(--acento)}
+.moldura img{position:relative;aspect-ratio:3/4;width:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.08)}
+.sobre h2{margin:14px 0 24px;font-size:clamp(2rem,4.4vw,4rem)}
+.sobre p+p{margin-top:14px}
+.ficha{margin-top:30px;border-top:2px solid var(--tinta);display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding-top:18px;font-size:.92rem}
+.ficha b{display:block;font-family:var(--titulo);font-size:2.4rem;line-height:1;letter-spacing:-.04em}
+
+/* Como funciona */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--tinta)}
+.passo{padding:26px 22px 0 0}
+.passo+.passo{border-left:2px solid var(--tinta);padding-left:22px}
+.passo .n{font-family:var(--titulo);font-weight:800;font-size:clamp(3.4rem,7vw,6.4rem);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--tinta);display:block;margin-bottom:20px}
+.passo h3{margin-bottom:10px}
+
+/* Perguntas */
+.faq .grade{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,60px);border-top:2px solid var(--tinta)}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:1.12rem;display:flex;justify-content:space-between;gap:16px}
+.pergunta summary::-webkit-details-marker{display:none}
+.pergunta summary::after{content:"+";color:var(--acento);font-size:1.4rem;line-height:1;transition:transform .4s var(--curva)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta p{padding-bottom:22px}
+
+/* Contato */
+.contato{background:var(--acento);color:#fff;padding-bottom:clamp(56px,7vw,100px)}
+.contato .fileira{margin-bottom:clamp(28px,5vw,70px)}
+.contato .caixa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.dados{display:grid;gap:14px;margin-top:26px}
+.dados span{display:block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+form{background:var(--fundo);color:var(--tinta);padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+input,select,textarea{font:inherit;font-size:1.05rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--tinta);background:transparent;border:0;border-bottom:2px solid var(--tinta);border-radius:0;padding:10px 0;width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--acento);box-shadow:0 2px 0 var(--acento)}
+.aviso{font-weight:700;color:var(--acento);min-height:1.4em}
+
+.rodape{background:var(--tinta);color:var(--cinza);padding:34px 0 44px;font-size:.9rem}
+.rodape .caixa{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+.rodape strong{color:var(--fundo);font-family:var(--titulo)}
+
+/* Movimento */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .hero h1 .l i{transform:translateY(112%) rotate(6deg);transition:transform 1.1s var(--curva);transition-delay:calc(var(--n)*65ms + 150ms)}
+  html.js .hero.pronto h1 .l i{transform:none}
+}
+
+/* Responsivo */
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .faixa-topo{flex-direction:column;align-items:flex-start}
+  .sobre .caixa,.contato .caixa{grid-template-columns:1fr}
+  .moldura{max-width:400px;margin-right:6%}
+  .passos{grid-template-columns:1fr 1fr}
+  .passo{padding:22px 16px 30px 0}
+  .passo:nth-child(3){border-left:0;padding-left:0}
+  .passo:nth-child(n+3){border-top:2px solid var(--tinta)}
+  .faq .grade{grid-template-columns:1fr}
+  .area summary{grid-template-columns:34px 1fr auto}
+  .area .corpo{grid-template-columns:1fr}.area .corpo p{grid-column:1}
+  .palco img{height:82%}
+  .palco .frente{top:60%}
+  .palco .oab{display:none}
+}
+@media (max-width:480px){
+  .passos{grid-template-columns:1fr}.passo+.passo{border-left:0;padding-left:0;border-top:2px solid var(--tinta)}
+  .ficha{grid-template-columns:1fr 1fr}
+  .fileira.contorno,.palco .frente{-webkit-text-stroke-width:1.5px}
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<!-- Topo -->
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio">ALVES<b>/</b>ADV</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#sobre">Escritório</a><a href="#processo">Atendimento</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="caixa faixa-topo">
+    <p class="rv">Advocacia para quem cria, aparece e publica. Direito do entretenimento, de imagem e autoral, em Petrolina/PE e por vídeo.</p>
+    <p class="rotulo rv" style="--i:1">Est. 2014 · OAB/PE 00.000</p>
+  </div>
+  <h1 aria-label="Alves / ADV">
+    <span class="l" style="--n:0"><i>A</i></span><span class="l" style="--n:1"><i>L</i></span><span class="l" style="--n:2"><i>V</i></span><span class="l" style="--n:3"><i>E</i></span><span class="l" style="--n:4"><i>S</i></span><span class="l barra" style="--n:5"><i>/</i></span><span class="l" style="--n:6"><i>A</i></span><span class="l" style="--n:7"><i>D</i></span><span class="l" style="--n:8"><i>V</i></span>
+  </h1>
+  <div class="caixa base">
+    <a class="botao azul rv" style="--i:2" href="#contato">Agende uma conversa</a>
+    <!-- Selo que gira conforme a rolagem -->
+    <svg class="selo" id="selo" viewBox="0 0 150 150" aria-hidden="true">
+      <defs><path id="circ" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs>
+      <text><textPath href="#circ">imagem · autoral · música · audiovisual · influência ·</textPath></text>
+      <circle class="miolo" cx="75" cy="75" r="16"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Palco: fileira por trás e fileira em contorno pela frente do retrato -->
+<section class="palco" aria-label="Retrato do advogado">
+  <div class="fileira atras" data-vel="-.28" aria-hidden="true">imagem / voz / nome / obra / imagem / voz / nome / obra /</div>
+  <img src="../fotos/rec-tijolo.webp" alt="Advogado de terno azul e óculos, abotoando o paletó e sorrindo" width="913" height="1496">
+  <div class="fileira frente" data-vel=".3" aria-hidden="true">contratos / licenças / contratos / licenças / contratos /</div>
+  <p class="legenda"><b>Rafael Alves</b>Advogado de criadores, artistas e produtoras.</p>
+  <p class="oab">OAB/PE 00.000<br>Petrolina/PE</p>
+</section>
+
+<!-- Áreas de atuação (interativo: abre e fecha) -->
+<section id="areas">
+  <div class="caixa">
+    <div class="cabeca">
+      <h2 class="rv">Áreas de<br>atuação</h2>
+      <p class="rv" style="--i:1">Cinco frentes para proteger o que você cria e a forma como aparece.</p>
+    </div>
+    <div class="areas">
+      <details class="area rv" open>
+        <summary><span class="n">01</span><h3>Direito autoral</h3><span class="mais" aria-hidden="true">+</span></summary>
+        <div class="corpo"><p>Registro e proteção de obras, cessão e licenciamento de direitos, uso indevido de conteúdo e notificações a plataformas.</p><ul><li>Registro de obras</li><li>Licenças de uso</li><li>Remoção de conteúdo</li></ul></div>
+      </details>
+      <details class="area rv">
+        <summary><span class="n">02</span><h3>Imagem e voz</h3><span class="mais" aria-hidden="true">+</span></summary>
+        <div class="corpo"><p>Autorização de uso de imagem, voz e nome em campanhas, uso sem consentimento e conteúdo gerado por inteligência artificial.</p><ul><li>Termos de autorização</li><li>Uso não autorizado</li><li>Réplicas digitais</li></ul></div>
+      </details>
+      <details class="area rv">
+        <summary><span class="n">03</span><h3>Influenciadores</h3><span class="mais" aria-hidden="true">+</span></summary>
+        <div class="corpo"><p>Contratos de publicidade, agenciamento e exclusividade, identificação de conteúdo patrocinado e regras do Conar.</p><ul><li>Contratos com marcas</li><li>Agenciamento</li><li>Publicidade identificada</li></ul></div>
+      </details>
+      <details class="area rv">
+        <summary><span class="n">04</span><h3>Música e audiovisual</h3><span class="mais" aria-hidden="true">+</span></summary>
+        <div class="corpo"><p>Contratos de edição, gravação, distribuição digital e produção, liberação de trilhas e de imagens de terceiros.</p><ul><li>Edição e gravação</li><li>Distribuição digital</li><li>Liberação de direitos</li></ul></div>
+      </details>
+      <details class="area rv">
+        <summary><span class="n">05</span><h3>Marcas e nomes</h3><span class="mais" aria-hidden="true">+</span></summary>
+        <div class="corpo"><p>Registro de marca, nome artístico e identidade de canais, com acompanhamento do pedido no INPI.</p><ul><li>Busca prévia</li><li>Pedido de registro</li><li>Oposições</li></ul></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Fileiras deslizando para lados opostos -->
+<div class="faixas" aria-hidden="true">
+  <div class="fileira" data-vel="-.22">criar / publicar / <em>proteger</em> / criar / publicar / <em>proteger</em> /</div>
+  <div class="fileira contorno" data-vel=".22">licenciar / negociar / assinar / licenciar / negociar / assinar /</div>
+</div>
+
+<!-- Sobre -->
+<section class="sobre" id="sobre">
+  <div class="caixa">
+    <div class="moldura rv"><img src="../fotos/serio.webp" alt="Retrato em preto e branco do advogado, de braços cruzados e expressão séria" loading="lazy" width="1100" height="1650"></div>
+    <div>
+      <p class="rotulo rv">O escritório</p>
+      <h2 class="rv" style="--i:1">Jurídico que entende de palco, feed e estúdio.</h2>
+      <p class="rv" style="--i:2">O ALVES/ADV atende criadores de conteúdo, músicos, produtoras e agências. O trabalho começa antes do contrato, na conversa sobre como o projeto vai circular.</p>
+      <p class="rv" style="--i:3">Os documentos saem em linguagem direta, com um resumo de uma página para quem precisa decidir rápido entre uma gravação e outra.</p>
+      <div class="ficha rv" style="--i:4">
+        <div><b>12</b>anos de atuação</div>
+        <div><b>5</b>áreas de prática</div>
+        <div><b>PE</b>sede em Petrolina</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section id="processo" style="padding-top:0">
+  <div class="caixa">
+    <div class="cabeca"><h2 class="rv">Como<br>funciona</h2><p class="rv" style="--i:1">Quatro etapas, do briefing ao documento assinado.</p></div>
+    <div class="passos">
+      <div class="passo rv"><span class="n">1</span><h3>Briefing</h3><p>Você conta o projeto, quem participa e onde o conteúdo será usado.</p></div>
+      <div class="passo rv" style="--i:1"><span class="n">2</span><h3>Leitura</h3><p>Analisamos propostas, minutas e mensagens trocadas até ali.</p></div>
+      <div class="passo rv" style="--i:2"><span class="n">3</span><h3>Proposta</h3><p>Escopo e prazos por escrito, com os pontos de atenção do caso.</p></div>
+      <div class="passo rv" style="--i:3"><span class="n">4</span><h3>Entrega</h3><p>Contrato, parecer ou notificação, com acompanhamento até o fim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="faq" id="perguntas" style="padding-top:0">
+  <div class="caixa">
+    <div class="cabeca"><h2 class="rv">Perguntas<br>frequentes</h2></div>
+    <div class="grade rv">
+      <details class="pergunta"><summary>Preciso registrar minha obra para ter direito autoral?</summary><p>A proteção nasce com a criação. O registro não é obrigatório, mas serve como prova de autoria e de data, o que ajuda em caso de disputa.</p></details>
+      <details class="pergunta"><summary>Posso usar um trecho de música em um vídeo?</summary><p>Em regra o uso depende de autorização dos titulares. As licenças oferecidas pelas plataformas têm limites, que variam conforme o tipo de conteúdo e a finalidade comercial.</p></details>
+      <details class="pergunta"><summary>Uma marca usou minha foto sem pedir. O que guardo?</summary><p>Capturas de tela com data, endereço da publicação e qualquer conversa com a empresa. Esses registros permitem avaliar as medidas cabíveis.</p></details>
+      <details class="pergunta"><summary>O atendimento pode ser todo online?</summary><p>Sim. As reuniões são feitas por vídeo e os documentos são assinados eletronicamente. Quem prefere pode marcar horário no escritório.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="fileira" data-vel="-.2" aria-hidden="true">vamos conversar / vamos conversar / vamos conversar /</div>
+  <div class="caixa">
+    <div>
+      <h2 class="rv">Agende uma conversa</h2>
+      <div class="dados rv" style="--i:1">
+        <div><span>Endereço</span>Rua Exemplo, 000, sala 00, Centro, Petrolina/PE</div>
+        <div><span>Telefone</span>(87) 0000-0000</div>
+        <div><span>E-mail</span>contato@exemplo.adv.br</div>
+      </div>
+    </div>
+    <form class="rv" id="form" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Assunto
+        <select name="assunto"><option>Direito autoral</option><option>Imagem e voz</option><option>Influenciadores</option><option>Música e audiovisual</option><option>Marcas e nomes</option></select>
+      </label>
+      <label>Mensagem<textarea name="mensagem" rows="3"></textarea></label>
+      <button class="botao" type="submit" style="justify-self:start">Enviar</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <span><strong>ALVES/ADV</strong> · Rafael Alves · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* Hero: solta as letras ao carregar */
+  var hero = document.getElementById('hero');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add('pronto'); }); });
+
+  /* Reveals com failsafe */
+  var alvos = $('.rv');
+  function mostra(el){ el.classList.add('on'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ window.__viu = true; es.forEach(function(e){ if (e.isIntersecting){ mostra(e.target); io.unobserve(e.target); } }); }, {threshold:.1});
+    alvos.forEach(function(el){ io.observe(el); });
+  } else alvos.forEach(mostra);
+  setTimeout(function(){ hero.classList.add('pronto'); if (!window.__viu) alvos.forEach(mostra); }, 2500); // failsafe: só se o observador nunca disparou
+
+  /* Fileiras ligadas à rolagem: translateX proporcional à posição, com interpolação suave em rAF */
+  if (!calmo && 'IntersectionObserver' in window) {
+    var filas = $('.fileira').map(function(el){ return {el:el, vel:parseFloat(el.dataset.vel), x:0, alvo:0, visto:false}; });
+    var selo = document.getElementById('selo'), giro = 0, giroAlvo = 0, rodando = false;
+    var ioF = new IntersectionObserver(function(es){
+      es.forEach(function(e){ filas.forEach(function(f){ if (f.el === e.target) f.visto = e.isIntersecting; }); });
+      liga();
+    }, {rootMargin:'120px'});
+    filas.forEach(function(f){ ioF.observe(f.el); });
+    function quadro(){
+      var vh = innerHeight, mexeu = false;
+      filas.forEach(function(f){
+        if (!f.visto) return;
+        var pai = f.el.parentNode.getBoundingClientRect();
+        f.alvo = (pai.top + pai.height / 2 - vh / 2) * f.vel;
+        var d = f.alvo - f.x;
+        if (Math.abs(d) > .15){ f.x += d * .1; mexeu = true; f.el.style.transform = 'translate3d(' + f.x.toFixed(2) + 'px,0,0)'; }
+      });
+      giroAlvo = scrollY * .22;
+      var dg = giroAlvo - giro;
+      if (Math.abs(dg) > .05 && scrollY < innerHeight * 1.2){ giro += dg * .08; mexeu = true; selo.style.transform = 'rotate(' + giro.toFixed(2) + 'deg)'; }
+      if (mexeu) requestAnimationFrame(quadro); else rodando = false;
+    }
+    function liga(){ if (!rodando){ rodando = true; requestAnimationFrame(quadro); } }
+    addEventListener('scroll', liga, {passive:true});
+    addEventListener('resize', liga);
+    liga();
+  }
+
+  /* Cursor personalizado: só em ponteiro fino */
+  if (!calmo && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var cur = document.createElement('div'); cur.className = 'cursor'; cur.innerHTML = '<i></i>'; cur.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cur);
+    var cx = 0, cy = 0, pedido = false;
+    addEventListener('pointermove', function(e){
+      cx = e.clientX; cy = e.clientY; cur.style.opacity = 1;
+      cur.classList.toggle('em-link', !!(e.target.closest && e.target.closest('a,button,summary,input,select,textarea')));
+      if (!pedido){ pedido = true; requestAnimationFrame(function(){ pedido = false; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; }); }
+    }, {passive:true});
+    document.addEventListener('pointerleave', function(){ cur.style.opacity = 0; });
+  }
+
+  /* Formulário de demonstração */
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.'; });
+})();
+</script>
+</body>
+</html>

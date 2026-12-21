@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Digital · Direito para tecnologia</title>
+<meta name="description" content="Modelo de site para advocacia em tecnologia: LGPD, contratos de software, startups e propriedade intelectual.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: noite profunda com aurora em canvas atrás do hero, cartões de vidro com holofote no ponteiro e grade bento. */
+:root{
+  --fundo:#070B14;
+  --fundo-2:#0D1322;
+  --tinta:#E8EEF7;
+  --mudo:#8C97AB;
+  --acento:#2EE6C5;
+  --ambar:#FFB454;
+  --linha:rgba(255,255,255,.1);
+  --vidro:rgba(255,255,255,.045);
+  --raio:20px;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --titulo:'Outfit',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --largura:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--titulo);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h3{font-size:1.35rem;letter-spacing:-.02em}
+p{max-width:62ch}
+.caixa{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);font-weight:500}
+.mudo{color:var(--mudo)}
+section{padding:clamp(72px,10vw,130px) 0}
+.cabeca{display:grid;gap:16px;align-content:start;margin-bottom:48px;max-width:720px}
+
+/* Vidro: desfoque, borda de 1px em degradê e holofote que segue o ponteiro (--gx/--gy) */
+.vidro{position:relative;background:var(--vidro);border-radius:var(--raio);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);isolation:isolate;overflow:hidden}
+.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 40%,rgba(46,230,197,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:2}
+.vidro::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),rgba(46,230,197,.16),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.vidro:hover::after{opacity:1}
+
+/* Topo */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.marca{font-weight:600;letter-spacing:-.02em;font-size:1.1rem;display:flex;align-items:center;gap:10px}
+.marca i{width:10px;height:10px;border-radius:50%;background:var(--acento);box-shadow:0 0 14px var(--acento)}
+.menu{display:flex;gap:28px;font-size:.92rem;color:var(--mudo)}
+.menu a:hover{color:var(--tinta)}
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--acento);color:#04130F;font-weight:600;font-size:.95rem;padding:13px 22px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;transition:transform .3s var(--curva)}
+.botao:hover{transform:translateY(-2px)}
+.botao.fino{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha)}
+.topo .botao{padding:9px 16px;font-size:.88rem}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 90px;min-height:min(100svh,900px);display:flex;align-items:center;overflow:hidden}
+#aurora{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(transparent,var(--fundo));z-index:0}
+.hero .caixa{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.2rem);margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--acento)}
+.hero p{font-size:1.15rem;color:#C3CCDB}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Terminal de conformidade */
+.terminal{padding:0;font-family:var(--mono);font-size:.84rem}
+.terminal header{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--linha);color:var(--mudo)}
+.terminal header span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.terminal header b{margin-left:8px;font-weight:400}
+.lista-check{list-style:none;padding:18px;display:grid;gap:11px}
+.lista-check li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;color:var(--tinta)}
+.lista-check .caixinha{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);display:grid;place-items:center}
+.lista-check svg{width:12px;height:12px;stroke:var(--acento);stroke-width:2.4;fill:none}
+.lista-check .estado{color:var(--acento);font-size:.72rem}
+.lista-check .estado::after{content:"ok"}
+.barra{height:3px;background:rgba(255,255,255,.08);margin:0 18px 8px;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--acento),var(--ambar));transform-origin:left}
+.terminal footer{padding:6px 18px 18px;color:var(--mudo);font-size:.74rem}
+
+/* Números */
+.numeros{padding:0}
+.numeros .caixa{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--linha)}
+.numero{padding:30px 24px;border-left:1px solid var(--linha)}
+.numero:first-child{border-left:0;padding-left:0}
+.numero b{display:block;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.numero span{font-family:var(--mono);font-size:.74rem;color:var(--mudo);letter-spacing:.06em;text-transform:uppercase}
+
+/* Áreas em bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.celula{padding:30px;display:flex;flex-direction:column;gap:12px;min-height:230px}
+.celula p{color:var(--mudo);font-size:.98rem}
+.celula .rotulo{color:var(--ambar)}
+.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}.c6{grid-column:span 6}
+.fluxo{margin-top:auto;width:100%;height:84px}
+.fluxo line{stroke:rgba(255,255,255,.18);stroke-dasharray:4 6}
+.fluxo circle{fill:var(--acento)}
+.fluxo text{font-family:var(--mono);font-size:10px;fill:var(--mudo)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;font-family:var(--mono);font-size:.72rem;color:var(--mudo)}
+.tags span{padding:5px 10px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--linha)}
+/* Seletor de momento (interativo) */
+.momento{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:start}
+.abas{display:grid;gap:8px}
+.abas button{font:inherit;font-family:var(--mono);font-size:.82rem;text-align:left;color:var(--mudo);background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--linha);border-radius:10px;padding:13px 16px;cursor:pointer;transition:color .3s,background .3s}
+.abas button[aria-selected="true"]{color:#04130F;background:var(--acento);box-shadow:none;font-weight:500}
+.painel h3{margin-bottom:10px}
+.painel ul{list-style:none;display:grid;gap:8px;margin-top:16px;color:var(--mudo);font-size:.96rem}
+.painel li{padding-left:22px;position:relative}
+.painel li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--acento)}
+
+/* Sobre */
+.sobre .caixa{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.retrato{padding:10px}
+.retrato img{border-radius:12px;aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 40%}
+.retrato figcaption{font-family:var(--mono);font-size:.74rem;color:var(--mudo);padding:14px 8px 6px;display:flex;justify-content:space-between;gap:12px}
+.sobre h2{margin:14px 0 20px}
+.sobre p+p{margin-top:14px}
+.ficha{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-family:var(--mono);font-size:.82rem;border-top:1px solid var(--linha);padding-top:22px}
+.ficha dt{color:var(--mudo)}
+
+/* Processo */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;counter-reset:passo}
+.passos::before{content:"";position:absolute;left:0;right:0;top:19px;height:1px;background:linear-gradient(90deg,var(--acento),var(--ambar));transform-origin:left}
+.passo{position:relative;padding-top:60px;counter-increment:passo}
+.passo::before{content:"0" counter(passo);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--fundo-2);box-shadow:inset 0 0 0 1px var(--acento);display:grid;place-items:center;font-family:var(--mono);font-size:.76rem;color:var(--acento)}
+.passo p{color:var(--mudo);font-size:.96rem;margin-top:8px}
+
+/* Perguntas */
+.faq{background:var(--fundo-2)}
+.faq .caixa{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:1.12rem;font-weight:500;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--acento);font-size:1.2rem;transition:transform .4s var(--curva)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mudo);padding-bottom:22px}
+
+/* Contato */
+.contato .caixa{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.dados{display:grid;gap:18px;margin-top:30px;font-size:1rem}
+.dados span{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mudo);letter-spacing:.1em;text-transform:uppercase}
+form{padding:30px;display:grid;gap:16px}
+label{display:grid;gap:7px;font-family:var(--mono);font-size:.74rem;color:var(--mudo);letter-spacing:.06em;text-transform:uppercase}
+input,select,textarea{font:inherit;font-family:var(--titulo);font-size:1rem;text-transform:none;letter-spacing:0;color:var(--tinta);background:rgba(7,11,20,.6);border:1px solid var(--linha);border-radius:10px;padding:13px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acento);outline-offset:1px}
+.aviso{font-family:var(--mono);font-size:.82rem;color:var(--acento);min-height:1.3em}
+
+/* Rodapé */
+.rodape{border-top:1px solid var(--linha);padding:36px 0 48px;font-size:.88rem;color:var(--mudo)}
+.rodape .caixa{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+.rodape small{font-family:var(--mono);font-size:.74rem}
+
+/* Movimento */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .passos::before{transform:scaleX(0);transition:transform 1.6s var(--curva) .2s}
+  html.js .passos.on::before{transform:scaleX(1)}
+  .lista-check li{transition:opacity .5s var(--curva)}
+  .lista-check svg{transition:transform .5s var(--curva),opacity .3s}
+  .barra i{transition:transform .7s var(--curva)}
+  html.js .lista-check li.espera{opacity:.45}
+  html.js .lista-check li.espera svg{transform:scale(.2);opacity:0}
+  html.js .lista-check li.espera .estado::after{content:"..."}
+  .fluxo circle{animation:pulso 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .fluxo circle:nth-of-type(2){animation-delay:.5s}.fluxo circle:nth-of-type(3){animation-delay:1s}.fluxo circle:nth-of-type(4){animation-delay:1.5s}
+  .painel.troca{animation:entra .5s var(--curva)}
+  @keyframes pulso{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.7);opacity:1}}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+
+/* Responsivo */
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .caixa,.sobre .caixa,.faq .caixa,.contato .caixa{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:120px}
+  .numeros .caixa{grid-template-columns:1fr 1fr}
+  .numero{padding:24px 16px}.numero:nth-child(odd){border-left:0;padding-left:0}
+  .numero:nth-child(n+3){border-top:1px solid var(--linha)}
+  .c4,.c3,.c2{grid-column:span 6}
+  .momento{grid-template-columns:1fr}
+  .abas{grid-template-columns:repeat(3,1fr)}
+  .abas button{text-align:center;padding:12px 6px}
+  .passos{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .passos::before{display:none}
+  .retrato{max-width:420px}
+}
+@media (max-width:520px){
+  .passos{grid-template-columns:1fr}
+  .celula,form{padding:22px}
+  .ficha{grid-template-columns:1fr;gap:2px 0}.ficha dd{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio"><i></i>Alves Digital</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#sobre">Escritório</a><a href="#processo">Como funciona</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Hero com aurora em canvas -->
+<section class="hero">
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div class="caixa">
+    <div>
+      <p class="rotulo rv">Direito para tecnologia · Petrolina/PE</p>
+      <h1 class="rv" style="--i:1">Assessoria jurídica no ritmo do seu <em>produto</em>.</h1>
+      <p class="rv" style="--i:2">Proteção de dados, contratos de software, estruturação de startups e propriedade intelectual. Atendimento a empresas que desenvolvem, vendem ou usam tecnologia.</p>
+      <div class="acoes rv" style="--i:3">
+        <a class="botao" href="#contato">Agende uma conversa</a>
+        <a class="botao fino" href="#areas">Ver áreas de atuação</a>
+      </div>
+    </div>
+    <!-- Checklist que se marca sozinho -->
+    <div class="vidro terminal rv" style="--i:3" id="terminal" aria-label="Exemplo de checklist de adequação à LGPD">
+      <header><span></span><span></span><span></span><b>adequacao-lgpd.check</b></header>
+      <ul class="lista-check">
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Mapeamento de dados pessoais<span class="estado"></span></li>
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Bases legais por finalidade<span class="estado"></span></li>
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Política de privacidade revisada<span class="estado"></span></li>
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Contratos com operadores<span class="estado"></span></li>
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Plano de resposta a incidentes<span class="estado"></span></li>
+        <li><span class="caixinha"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Encarregado de dados indicado<span class="estado"></span></li>
+      </ul>
+      <div class="barra"><i id="barra"></i></div>
+      <footer>Etapas de um projeto de adequação. Ilustrativo.</footer>
+    </div>
+  </div>
+</section>
+
+<!-- Números (exemplos) -->
+<section class="numeros" aria-label="Números do escritório">
+  <div class="caixa">
+    <div class="numero rv"><b data-conta="12">12</b><span>anos de atuação</span></div>
+    <div class="numero rv" style="--i:1"><b data-conta="4">4</b><span>áreas de prática</span></div>
+    <div class="numero rv" style="--i:2"><b data-conta="140">140</b><span>contratos de software revisados</span></div>
+    <div class="numero rv" style="--i:3"><b data-conta="2">2</b><span>dias úteis para o primeiro retorno</span></div>
+  </div>
+</section>
+
+<!-- Áreas de atuação -->
+<section id="areas">
+  <div class="caixa">
+    <div class="cabeca">
+      <p class="rotulo rv">Áreas de atuação</p>
+      <h2 class="rv" style="--i:1">Quatro frentes para quem constrói com tecnologia.</h2>
+    </div>
+    <div class="bento">
+      <article class="vidro celula c4 rv">
+        <p class="rotulo">01 · LGPD</p>
+        <h3>Proteção de dados pessoais</h3>
+        <p>Diagnóstico, mapeamento de fluxos, políticas internas, relatórios de impacto e apoio em incidentes de segurança.</p>
+        <svg class="fluxo" viewBox="0 0 520 84" aria-hidden="true">
+          <line x1="40" y1="34" x2="480" y2="34"/>
+          <circle cx="40" cy="34" r="5"/><circle cx="187" cy="34" r="5"/><circle cx="333" cy="34" r="5"/><circle cx="480" cy="34" r="5"/>
+          <text x="40" y="66" text-anchor="middle">coleta</text><text x="187" y="66" text-anchor="middle">uso</text><text x="333" y="66" text-anchor="middle">compartilha</text><text x="480" y="66" text-anchor="middle">descarte</text>
+        </svg>
+      </article>
+      <article class="vidro celula c2 rv" style="--i:1">
+        <p class="rotulo">02 · Contratos</p>
+        <h3>Contratos de software</h3>
+        <p>SaaS, licenciamento, desenvolvimento sob encomenda, níveis de serviço e termos de uso.</p>
+        <div class="tags"><span>SaaS</span><span>SLA</span><span>Termos de uso</span></div>
+      </article>
+      <article class="vidro celula c3 rv">
+        <p class="rotulo">03 · Startups</p>
+        <h3>Estruturação societária</h3>
+        <p>Acordo de sócios, vesting, contratos de investimento e organização dos documentos para uma rodada.</p>
+        <div class="tags"><span>Acordo de sócios</span><span>Vesting</span><span>Mútuo conversível</span></div>
+      </article>
+      <article class="vidro celula c3 rv" style="--i:1">
+        <p class="rotulo">04 · Propriedade intelectual</p>
+        <h3>Marca, software e autoria</h3>
+        <p>Registro de marca e de programa de computador, cessão de direitos de quem desenvolve e cláusulas de confidencialidade.</p>
+        <div class="tags"><span>Marca</span><span>Registro de software</span><span>NDA</span></div>
+      </article>
+      <!-- Momento interativo: seletor que troca o painel -->
+      <div class="vidro celula c6 rv">
+        <p class="rotulo">Em que momento está a sua empresa?</p>
+        <div class="momento">
+          <div class="abas" role="tablist" aria-label="Momento da empresa">
+            <button role="tab" aria-selected="true" data-aba="0">ideia</button>
+            <button role="tab" aria-selected="false" data-aba="1">tração</button>
+            <button role="tab" aria-selected="false" data-aba="2">escala</button>
+          </div>
+          <div class="painel" id="painel" role="tabpanel" aria-live="polite">
+            <h3>Antes do primeiro cliente</h3>
+            <p class="mudo">O foco é organizar a base para que o crescimento não esbarre em pendências antigas.</p>
+            <ul><li>Acordo entre os fundadores</li><li>Titularidade do código e da marca</li><li>Termos de uso e política de privacidade iniciais</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="sobre" id="sobre">
+  <div class="caixa">
+    <figure class="vidro retrato rv">
+      <img src="../fotos/estudio.webp" alt="Advogado de terno azul e óculos, sentado em estúdio, conversando com as mãos junto ao queixo" loading="lazy" width="1100" height="1650">
+      <figcaption><span>Rafael Alves</span><span>OAB/PE 00.000</span></figcaption>
+    </figure>
+    <div>
+      <p class="rotulo rv">O escritório</p>
+      <h2 class="rv" style="--i:1">Um advogado que fala a língua do time de produto.</h2>
+      <p class="rv" style="--i:2">O Alves Digital atende empresas de tecnologia do Vale do São Francisco e de outros estados, com reuniões presenciais em Petrolina ou por vídeo.</p>
+      <p class="rv mudo" style="--i:3">Os documentos são escritos para serem lidos por quem vai usar: fundadores, desenvolvedores e equipes comerciais. Cada entrega vem com um resumo objetivo do que muda na rotina.</p>
+      <dl class="ficha rv" style="--i:4">
+        <dt>formação</dt><dd>Direito, com especialização em Direito Digital</dd>
+        <dt>atuação</dt><dd>Consultivo e contencioso em tecnologia</dd>
+        <dt>atendimento</dt><dd>Presencial e remoto, com hora marcada</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section id="processo">
+  <div class="caixa">
+    <div class="cabeca">
+      <p class="rotulo rv">Como funciona o atendimento</p>
+      <h2 class="rv" style="--i:1">Do primeiro contato à entrega, em quatro etapas.</h2>
+    </div>
+    <div class="passos" id="passos">
+      <div class="passo rv"><h3>Conversa inicial</h3><p>Você conta o contexto da empresa e a demanda. Reunião de 40 minutos, por vídeo ou no escritório.</p></div>
+      <div class="passo rv" style="--i:1"><h3>Diagnóstico</h3><p>Analisamos documentos, fluxos e contratos existentes e apontamos o que precisa de atenção.</p></div>
+      <div class="passo rv" style="--i:2"><h3>Proposta de trabalho</h3><p>Escopo, etapas e prazos por escrito, para você decidir com clareza.</p></div>
+      <div class="passo rv" style="--i:3"><h3>Execução e acompanhamento</h3><p>Entregas em ciclos curtos, com um canal direto para dúvidas do time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="faq" id="perguntas">
+  <div class="caixa">
+    <div class="cabeca">
+      <p class="rotulo rv">Perguntas frequentes</p>
+      <h2 class="rv" style="--i:1">Dúvidas comuns antes de começar.</h2>
+    </div>
+    <div class="rv">
+      <details open>
+        <summary>Minha empresa é pequena. A LGPD se aplica a ela?</summary>
+        <p>Sim. A lei alcança empresas de todos os portes que tratam dados pessoais. Há regras simplificadas para agentes de pequeno porte, e o projeto de adequação é dimensionado conforme o volume e o tipo de dado.</p>
+      </details>
+      <details>
+        <summary>Quem é dono do código feito por um prestador?</summary>
+        <p>Depende do contrato. Por isso a cessão dos direitos sobre o software deve estar escrita de forma expressa, tanto para empregados quanto para prestadores e sócios que programam.</p>
+      </details>
+      <details>
+        <summary>Vocês atendem empresas de fora de Pernambuco?</summary>
+        <p>Sim. O trabalho consultivo é feito de forma remota, com reuniões por vídeo e assinatura eletrônica dos documentos.</p>
+      </details>
+      <details>
+        <summary>O que levar para a primeira conversa?</summary>
+        <p>Contrato social, os principais contratos com clientes e fornecedores e uma descrição simples de como o produto funciona. Se ainda não houver documentos, a conversa serve para listar o que será preciso.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="caixa">
+    <div>
+      <p class="rotulo rv">Contato</p>
+      <h2 class="rv" style="--i:1">Agende uma conversa.</h2>
+      <p class="rv mudo" style="--i:2;margin-top:16px">Descreva a demanda em poucas linhas. O retorno é feito por e-mail ou telefone em até dois dias úteis.</p>
+      <div class="dados rv" style="--i:3">
+        <div><span>Endereço</span>Av. Exemplo, 000, sala 00, Centro, Petrolina/PE</div>
+        <div><span>Telefone</span>(87) 0000-0000</div>
+        <div><span>E-mail</span>contato@exemplo.adv.br</div>
+        <div><span>Horário</span>Segunda a sexta, das 9h às 18h</div>
+      </div>
+    </div>
+    <form class="vidro rv" id="form" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Assunto
+        <select name="assunto"><option>Proteção de dados (LGPD)</option><option>Contratos de software</option><option>Startups</option><option>Propriedade intelectual</option></select>
+      </label>
+      <label>Mensagem<textarea name="mensagem" rows="4"></textarea></label>
+      <button class="botao" type="submit">Enviar mensagem</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <div><strong>Alves Digital</strong> · Direito para tecnologia<br>Rafael Alves · OAB/PE 00.000</div>
+    <small>Modelo de demonstração. Dados fictícios.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Reveals com failsafe */
+  var alvos = $('.rv, #passos');
+  function mostra(el){ el.classList.add('on'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ window.__viu = true; es.forEach(function(e){ if (e.isIntersecting){ mostra(e.target); io.unobserve(e.target); } }); }, {threshold:.12});
+    alvos.forEach(function(el){ io.observe(el); });
+  } else alvos.forEach(mostra);
+  setTimeout(function(){ $('.hero .rv').forEach(mostra); }, 60);
+  setTimeout(function(){ if (!window.__viu) alvos.forEach(mostra); }, 2500); // failsafe: só se o observador nunca disparou
+
+  /* Aurora em canvas: manchas de cor em baixa resolução, pausa fora da tela */
+  var cv = document.getElementById('aurora'), cx = cv.getContext('2d'), visivel = true, quadro = 0;
+  var manchas = [
+    {c:'46,230,197', x:.22, y:.35, r:.55, vx:.9, vy:.6, f:0},
+    {c:'255,180,84', x:.78, y:.3, r:.42, vx:.6, vy:.8, f:2},
+    {c:'46,140,230', x:.6, y:.75, r:.6, vx:.5, vy:.4, f:4},
+    {c:'46,230,197', x:.92, y:.8, r:.35, vx:.7, vy:.9, f:1}
+  ];
+  function tamanho(){ cv.width = Math.max(160, Math.round(cv.clientWidth / 6)); cv.height = Math.max(90, Math.round(cv.clientHeight / 6)); }
+  function desenha(t){
+    var w = cv.width, h = cv.height;
+    cx.globalCompositeOperation = 'source-over';
+    cx.fillStyle = '#070B14'; cx.fillRect(0, 0, w, h);
+    cx.globalCompositeOperation = 'lighter';
+    manchas.forEach(function(m){
+      var x = (m.x + Math.sin(t * .00011 * m.vx + m.f) * .14) * w;
+      var y = (m.y + Math.cos(t * .00013 * m.vy + m.f) * .16) * h;
+      var r = m.r * Math.max(w, h) * (1 + Math.sin(t * .0002 + m.f) * .12);
+      var g = cx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(' + m.c + ',.34)'); g.addColorStop(1, 'rgba(' + m.c + ',0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+    });
+  }
+  function laco(t){ if (visivel && !document.hidden) desenha(t); quadro = requestAnimationFrame(laco); }
+  tamanho(); desenha(4000);
+  addEventListener('resize', function(){ tamanho(); desenha(performance.now()); });
+  if (!calmo) {
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }).observe(cv);
+    quadro = requestAnimationFrame(laco);
+  }
+
+  /* Holofote dos cartões de vidro */
+  if (matchMedia('(pointer:fine)').matches) $('.vidro').forEach(function(c){
+    c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--gx', (e.clientX - r.left) + 'px'); c.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
+  });
+
+  /* Checklist que vai marcando itens sozinho */
+  var itens = $('.lista-check li'), barra = document.getElementById('barra'), term = document.getElementById('terminal'), passo = 0, relogio = null;
+  function ciclo(){
+    if (passo === 0) itens.forEach(function(li){ li.classList.add('espera'); });
+    if (passo > 0 && passo <= itens.length) itens[passo - 1].classList.remove('espera');
+    barra.style.transform = 'scaleX(' + Math.min(passo, itens.length) / itens.length + ')';
+    passo = passo > itens.length + 3 ? 0 : passo + 1;
+  }
+  if (!calmo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      if (es[0].isIntersecting && !relogio){ ciclo(); relogio = setInterval(ciclo, 850); }
+      else if (!es[0].isIntersecting && relogio){ clearInterval(relogio); relogio = null; }
+    }, {threshold:.3}).observe(term);
+  }
+
+  /* Números que contam */
+  if (!calmo && 'IntersectionObserver' in window) {
+    var ioN = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!e.isIntersecting) return; ioN.unobserve(e.target);
+      var el = e.target, fim = +el.dataset.conta, t0 = performance.now();
+      (function anda(t){ var p = Math.min(1, (t - t0) / 1400), k = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(fim * k); if (p < 1) requestAnimationFrame(anda); })(t0);
+    }); }, {threshold:.6});
+    $('[data-conta]').forEach(function(el){ ioN.observe(el); });
+  }
+
+  /* Seletor de momento */
+  var conteudo = [
+    ['Antes do primeiro cliente', 'O foco é organizar a base para que o crescimento não esbarre em pendências antigas.', ['Acordo entre os fundadores', 'Titularidade do código e da marca', 'Termos de uso e política de privacidade iniciais']],
+    ['Primeiros contratos e equipe', 'Com clientes e time chegando, os contratos passam a sustentar a operação do dia a dia.', ['Contrato padrão de SaaS e níveis de serviço', 'Contratação de desenvolvedores e cessão de direitos', 'Mapeamento de dados e registro das operações']],
+    ['Investimento e novos mercados', 'A empresa precisa estar pronta para ser examinada por investidores e grandes clientes.', ['Organização dos documentos para auditoria', 'Contratos de investimento e plano de opções', 'Governança de privacidade e gestão de incidentes']]
+  ];
+  var painel = document.getElementById('painel'), abas = $('.abas button');
+  abas.forEach(function(b){ b.addEventListener('click', function(){
+    var c = conteudo[+b.dataset.aba];
+    abas.forEach(function(o){ o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+    painel.innerHTML = '<h3>' + c[0] + '</h3><p class="mudo">' + c[1] + '</p><ul>' + c[2].map(function(i){ return '<li>' + i + '</li>'; }).join('') + '</ul>';
+    painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
+  }); });
+
+  /* Formulário de demonstração */
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.'; });
+})();
+</script>
+</body>
+</html>

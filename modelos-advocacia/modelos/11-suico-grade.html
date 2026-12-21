@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Advogados · Tributário e Empresarial</title>
+<meta name="description" content="Modelo de site para advocacia no Estilo Internacional Suíço: grade de 12 colunas, numerais grandes e um bloco vermelho.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia: Estilo Suíço. Grade de 12 colunas com fios à mostra, tudo à esquerda, numerais enormes, um único bloco vermelho. */
+:root {
+  color-scheme: light;
+  --fundo: #FAFAF7;
+  --tinta: #0B0B0B;
+  --acento: #E10600;
+  --cinza: #8A8A85;
+  --fio: rgba(11, 11, 11, .14);
+  --margem: clamp(16px, 3vw, 44px);
+  --calha: clamp(8px, 1vw, 14px);
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --titulo: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --rotulo: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.5 var(--titulo); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* Grade: 12 colunas, cada filho com calha interna para não encostar no fio */
+.g { display: grid; grid-template-columns: repeat(12, 1fr); padding-inline: var(--margem); position: relative; z-index: 1; }
+.g > * { padding-inline: var(--calha); min-width: 0; }
+.rotulo { font: 600 13px/1.2 var(--rotulo); letter-spacing: .08em; text-transform: uppercase; }
+.rotulo.cz { color: var(--cinza); }
+
+/* Fios verticais fixos por trás de tudo */
+.fios { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: grid; grid-template-columns: repeat(12, 1fr); padding-inline: var(--margem); }
+.fios i { border-left: 1px solid var(--fio); transform-origin: top; }
+.fios i:last-child { border-right: 1px solid var(--fio); }
+.fioh { height: 1px; background: var(--tinta); transform-origin: left; margin-inline: var(--margem); position: relative; z-index: 1; }
+
+/* Topo */
+.topo { padding-block: 18px; align-items: baseline; }
+.marca { grid-column: 1 / 5; font: 800 20px/1 var(--titulo); font-stretch: 75%; letter-spacing: -.01em; }
+.marca b { color: var(--acento); }
+.nav { grid-column: 7 / 13; display: flex; gap: clamp(14px, 2vw, 34px); justify-content: space-between; }
+.nav a { position: relative; padding-block: 4px; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Hero */
+.hero { padding-top: clamp(28px, 5vw, 72px); row-gap: clamp(24px, 4vw, 56px); align-items: end; }
+.hero .num { grid-column: 1 / 3; align-self: start; }
+.hero h1 { grid-column: 1 / 9; grid-row: 2; font: 800 clamp(54px, 10.6vw, 172px)/.84 var(--titulo); font-stretch: 62%; letter-spacing: -.025em; }
+.hero h1 em { font-style: normal; color: var(--acento); }
+.hero .foto { grid-column: 9 / 13; grid-row: 1 / 3; align-self: stretch; }
+.foto { overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.28) brightness(1.02); }
+.hero .foto img { aspect-ratio: 4 / 5; object-position: 50% 22%; }
+.masc { display: block; overflow: hidden; padding-bottom: .06em; }
+.masc > span { display: block; }
+
+/* Faixa de dados com o bloco vermelho */
+.dados { margin-top: clamp(24px, 4vw, 56px); align-items: stretch; }
+.vermelho { grid-column: 1 / 5; background: var(--acento); color: #fff; padding: clamp(20px, 2.4vw, 36px) !important; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 260px; }
+.vermelho p { font: 800 clamp(26px, 2.9vw, 44px)/1 var(--titulo); font-stretch: 70%; letter-spacing: -.01em; }
+.btn { display: inline-flex; align-items: center; gap: 14px; font: 600 14px/1 var(--rotulo); letter-spacing: .1em; text-transform: uppercase; padding: 16px 18px; border: 2px solid currentColor; background: none; color: inherit; cursor: pointer; transition: background .25s, color .25s; align-self: flex-start; }
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--curva); }
+.btn:hover svg { transform: translateX(6px); }
+.vermelho .btn:hover { background: #fff; color: var(--acento); }
+.dados .txt { grid-column: 5 / 9; padding-block: 8px; display: flex; flex-direction: column; gap: 18px; justify-content: flex-end; }
+.dados .txt p { max-width: 44ch; }
+.fatos { grid-column: 9 / 13; display: grid; align-content: end; }
+.fatos li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--tinta); padding-block: 10px; }
+.fatos strong { font: 800 clamp(28px, 2.6vw, 40px)/1 var(--titulo); font-stretch: 62%; }
+
+/* Cabeçalho de seção: numeral enorme + título */
+.secao { padding-top: clamp(64px, 9vw, 140px); }
+.cab { align-items: end; padding-bottom: 20px; }
+.cab .numeral { grid-column: 1 / 4; font: 800 clamp(96px, 17vw, 270px)/.74 var(--titulo); font-stretch: 62%; letter-spacing: -.04em; }
+.cab .tit { grid-column: 4 / 13; display: flex; flex-direction: column; gap: 12px; }
+.cab h2 { font: 800 clamp(34px, 5vw, 76px)/.92 var(--titulo); font-stretch: 68%; letter-spacing: -.02em; max-width: 16ch; }
+
+/* 02 Áreas: linhas grandes, hover vermelho com miniatura no cursor, clique abre a descrição */
+.areas { padding-inline: var(--margem); position: relative; z-index: 1; }
+.area { border-bottom: 1px solid var(--tinta); }
+.area button { width: 100%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: baseline; padding: clamp(14px, 1.8vw, 26px) 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; transition: background .2s, color .2s; }
+.area button > * { padding-inline: var(--calha); }
+.area .idx { grid-column: 1 / 2; font: 600 13px var(--rotulo); letter-spacing: .08em; }
+.area .nome { grid-column: 2 / 10; font: 800 clamp(30px, 5.4vw, 84px)/.95 var(--titulo); font-stretch: 64%; letter-spacing: -.02em; }
+.area .tag { grid-column: 10 / 12; font: 600 13px var(--rotulo); letter-spacing: .08em; text-transform: uppercase; }
+.area .mais { grid-column: 12 / 13; justify-self: end; width: 22px; height: 22px; position: relative; padding: 0; }
+.area .mais::before, .area .mais::after { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: currentColor; transition: transform .35s var(--curva); }
+.area .mais::after { transform: rotate(90deg); }
+.area button[aria-expanded="true"] .mais::after { transform: rotate(0); }
+.area button:hover, .area button:focus-visible, .area button[aria-expanded="true"] { background: var(--acento); color: #fff; }
+.area .desc { display: none; grid-template-columns: repeat(12, 1fr); padding-block: 22px 30px; }
+.area .desc > * { padding-inline: var(--calha); }
+.area.aberta .desc { display: grid; }
+.area .desc p { grid-column: 2 / 8; max-width: 60ch; }
+.area .desc ul { grid-column: 9 / 13; font: 500 15px/1.5 var(--rotulo); letter-spacing: .03em; }
+.area .desc li { border-top: 1px solid var(--fio); padding-block: 6px; }
+.mini { position: fixed; left: 0; top: 0; width: 210px; height: 270px; z-index: 5; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .2s; background: #d9d9d4; }
+.mini.on { opacity: 1; }
+.mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.28); opacity: 0; transition: opacity .2s; }
+.mini img.on { opacity: 1; }
+
+/* 03 Escritório */
+.sobre { row-gap: 32px; align-items: start; padding-top: 28px; grid-template-rows: auto auto 1fr; }
+.sobre .foto { grid-column: 1 / 6; grid-row: 1 / span 3; }
+.sobre .foto img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+.sobre .lead { grid-column: 7 / 13; font: 800 clamp(26px, 3.2vw, 48px)/1.02 var(--titulo); font-stretch: 70%; letter-spacing: -.015em; }
+.sobre .col { grid-column: span 3; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.sobre .col.a { grid-column: 7 / 10; }
+.sobre .col.b { grid-column: 10 / 13; }
+.sobre .ficha { grid-column: 7 / 13; }
+.sobre .ficha li { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; border-top: 1px solid var(--tinta); padding-block: 10px; }
+
+/* 04 Atendimento: quatro passos em colunas */
+.passos { padding-top: 28px; row-gap: 28px; }
+.passo { grid-column: span 3; border-top: 6px solid var(--tinta); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.passo .n { font: 800 clamp(56px, 6vw, 96px)/.8 var(--titulo); font-stretch: 62%; }
+.passo:nth-child(2) { border-top-color: var(--acento); }
+.passo:nth-child(2) .n { color: var(--acento); }
+.passo h3 { font: 800 24px/1 var(--titulo); font-stretch: 72%; }
+.passo p { font-size: 16px; }
+
+/* 05 Perguntas */
+.faq { padding-top: 28px; }
+.faq .lista { grid-column: 4 / 13; }
+.faq details { border-top: 1px solid var(--tinta); }
+.faq details:last-child { border-bottom: 1px solid var(--tinta); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding-block: 18px; font: 800 clamp(20px, 2vw, 30px)/1.1 var(--titulo); font-stretch: 72%; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font: 400 28px/1 var(--titulo); color: var(--acento); }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { padding-bottom: 22px; max-width: 62ch; }
+
+/* 06 Contato */
+.contato { padding-top: 28px; row-gap: 40px; padding-bottom: clamp(56px, 8vw, 110px); }
+.contato .end { grid-column: 1 / 5; display: flex; flex-direction: column; gap: 22px; }
+.contato .end p strong { display: block; font: 800 clamp(24px, 2.4vw, 36px)/1.05 var(--titulo); font-stretch: 70%; }
+.contato form { grid-column: 6 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo.larga { grid-column: 1 / -1; }
+.campo input, .campo select, .campo textarea { font: 400 18px/1.4 var(--titulo); color: var(--tinta); background: transparent; border: 0; border-bottom: 2px solid var(--tinta); padding: 8px 0; border-radius: 0; }
+.campo textarea { min-height: 96px; resize: vertical; }
+.campo :is(input, select, textarea):focus { outline: 0; border-bottom-color: var(--acento); }
+.contato .btn { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); }
+.contato .btn:hover { background: var(--acento); border-color: var(--acento); }
+.aviso { grid-column: 1 / -1; font: 600 14px var(--rotulo); letter-spacing: .05em; min-height: 1.3em; color: var(--acento); }
+
+/* Rodapé */
+.rodape { background: var(--tinta); color: var(--fundo); position: relative; z-index: 1; padding-block: 36px; }
+.rodape .g { row-gap: 20px; align-items: end; }
+.rodape .nomezao { grid-column: 1 / 9; font: 800 clamp(48px, 9vw, 150px)/.8 var(--titulo); font-stretch: 62%; letter-spacing: -.03em; }
+.rodape .nomezao b { color: var(--acento); }
+.rodape .fim { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 6px; font: 500 14px/1.4 var(--rotulo); letter-spacing: .04em; }
+.rodape .fim span:last-child { color: var(--cinza); }
+
+/* Celular: a grade vira 4 colunas e os blocos ocupam a largura */
+@media (max-width: 860px) {
+  .fios { grid-template-columns: repeat(4, 1fr); }
+  .fios i:nth-child(n+5) { display: none; }
+  .fios i:nth-child(4) { border-right: 1px solid var(--fio); }
+  .g > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .nav { display: none; }
+  .hero .foto img { aspect-ratio: 1 / 1; }
+  .area .tag { display: none; }
+  .area .nome { grid-column: 2 / 12; }
+  .area .desc p, .area .desc ul { grid-column: 1 / -1; }
+  .area .desc { row-gap: 16px; }
+  .passos .passo { grid-column: span 6 !important; }
+  .contato form { grid-template-columns: 1fr; }
+  .mini { display: none; }
+}
+@media (max-width: 520px) { .passos .passo { grid-column: 1 / -1 !important; } }
+
+/* Motion: fios que se desenham, blocos que entram por máscara */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .fios i { transform: scaleY(0); transition: transform 1.2s var(--curva); transition-delay: calc(var(--i) * 45ms); }
+  html.js.pronto .fios i { transform: none; }
+  html.js .fioh { transform: scaleX(0); transition: transform 1.1s var(--curva) .15s; }
+  html.js.pronto .fioh.topo-fio, html.js .fioh.on { transform: none; }
+  html.js .masc > span { transform: translateY(108%); transition: transform 1s var(--curva); transition-delay: calc(var(--d, 0) * 90ms + 200ms); }
+  html.js.pronto .hero .masc > span, html.js .on .masc > span, html.js .masc.on > span { transform: none; }
+  html.js .cortina { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--curva) .25s; }
+  html.js.pronto .hero .cortina, html.js .cortina.on { clip-path: inset(0); }
+  html.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--curva), transform .7s var(--curva); transition-delay: calc(var(--d, 0) * 80ms); }
+  html.js .rv.on { opacity: 1; transform: none; }
+  html.js .vermelho.rv { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--curva) .5s; }
+  html.js .vermelho.rv.on { clip-path: inset(0); }
+  .area.aberta .desc { animation: desce .5s var(--curva); }
+  @keyframes desce { from { opacity: 0; transform: translateY(-10px); } }
+}
+</style>
+</head>
+<body>
+
+<!-- Fios da grade -->
+<div class="fios" aria-hidden="true">
+  <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
+  <i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+</div>
+
+<!-- Topo -->
+<header class="g topo">
+  <a class="marca" href="#inicio">Alves<b>.</b> Advogados</a>
+  <nav class="nav rotulo" aria-label="Seções">
+    <a href="#areas">02 Áreas</a><a href="#escritorio">03 Escritório</a><a href="#atendimento">04 Atendimento</a><a href="#perguntas">05 Perguntas</a><a href="#contato">06 Contato</a>
+  </nav>
+</header>
+<div class="fioh topo-fio"></div>
+
+<main id="inicio">
+  <!-- 01 Hero -->
+  <section class="g hero">
+    <p class="num rotulo">01 / Apresentação<br><span class="rotulo cz">Petrolina, PE</span></p>
+    <h1>
+      <span class="masc" style="--d:0"><span>Tributário</span></span>
+      <span class="masc" style="--d:1"><span>e empresarial,</span></span>
+      <span class="masc" style="--d:2"><span>com <em>método.</em></span></span>
+    </h1>
+    <div class="foto cortina"><img src="../fotos/serio.webp" alt="Advogado de terno azul e óculos, braços cruzados, em preto e branco" width="1100" height="1650"></div>
+  </section>
+
+  <div class="g dados">
+    <div class="vermelho rv">
+      <p>Cada decisão fiscal começa com uma leitura técnica dos números da empresa.</p>
+      <a class="btn" href="#contato">Agendar conversa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="txt rv" style="--d:1">
+      <p class="rotulo cz">O escritório</p>
+      <p>Assessoramos empresas e sócios em planejamento tributário, contencioso fiscal e organização societária. O trabalho é documentado, com prazos e responsáveis definidos desde o primeiro contato.</p>
+    </div>
+    <ul class="fatos rv" style="--d:2">
+      <li><span class="rotulo">Anos de atuação</span><strong>12</strong></li>
+      <li><span class="rotulo">Frentes de trabalho</span><strong>04</strong></li>
+      <li><span class="rotulo">Estados atendidos</span><strong>PE · BA</strong></li>
+      <li><span class="rotulo">Inscrição</span><strong>OAB/PE 00.000</strong></li>
+    </ul>
+  </div>
+
+  <!-- 02 Áreas -->
+  <section class="secao" id="areas">
+    <div class="g cab">
+      <div class="numeral masc"><span>02</span></div>
+      <div class="tit rv"><p class="rotulo cz">Áreas de atuação</p><h2>Quatro frentes, um mesmo rigor.</h2></div>
+    </div>
+    <div class="fioh"></div>
+    <ul class="areas">
+      <li class="area">
+        <button type="button" aria-expanded="false" data-foto="0"><span class="idx">A</span><span class="nome">Planejamento tributário</span><span class="tag">Consultivo</span><span class="mais" aria-hidden="true"></span></button>
+        <div class="desc"><p>Estudo do regime de tributação, revisão de créditos e análise de impacto antes de cada operação. A empresa recebe um parecer escrito, com cenários comparados e os riscos de cada um.</p>
+          <ul><li>Escolha de regime</li><li>Revisão de créditos</li><li>Pareceres e consultas</li></ul></div>
+      </li>
+      <li class="area">
+        <button type="button" aria-expanded="false" data-foto="1"><span class="idx">B</span><span class="nome">Contencioso fiscal</span><span class="tag">Administrativo e judicial</span><span class="mais" aria-hidden="true"></span></button>
+        <div class="desc"><p>Defesa em autos de infração, execuções fiscais e processos administrativos nas esferas municipal, estadual e federal. Você acompanha cada fase por relatório mensal.</p>
+          <ul><li>Autos de infração</li><li>Execução fiscal</li><li>Conselhos administrativos</li></ul></div>
+      </li>
+      <li class="area">
+        <button type="button" aria-expanded="false" data-foto="2"><span class="idx">C</span><span class="nome">Societário</span><span class="tag">Empresarial</span><span class="mais" aria-hidden="true"></span></button>
+        <div class="desc"><p>Constituição de sociedades, acordos de sócios, reorganizações e saída de sócio. Os documentos são redigidos para a realidade da empresa e revisados a cada mudança relevante.</p>
+          <ul><li>Contrato e acordo de sócios</li><li>Holding e sucessão</li><li>Fusões e cisões</li></ul></div>
+      </li>
+      <li class="area">
+        <button type="button" aria-expanded="false" data-foto="0"><span class="idx">D</span><span class="nome">Contratos empresariais</span><span class="tag">Empresarial</span><span class="mais" aria-hidden="true"></span></button>
+        <div class="desc"><p>Elaboração e revisão de contratos de fornecimento, distribuição, prestação de serviços e locação comercial, com atenção aos efeitos tributários de cada cláusula.</p>
+          <ul><li>Fornecimento e distribuição</li><li>Prestação de serviços</li><li>Locação comercial</li></ul></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 03 Escritório -->
+  <section class="secao" id="escritorio">
+    <div class="g cab">
+      <div class="numeral masc"><span>03</span></div>
+      <div class="tit rv"><p class="rotulo cz">O escritório</p><h2>Menos discurso, mais planilha conferida.</h2></div>
+    </div>
+    <div class="fioh"></div>
+    <div class="g sobre">
+      <div class="foto cortina"><img src="../fotos/notebook.webp" alt="Advogado sentado à mesa, trabalhando no notebook, em preto e branco" width="1100" height="1650" loading="lazy"></div>
+      <p class="lead rv">Rafael Alves fundou o escritório para atender empresas do Vale do São Francisco com a mesma disciplina de uma auditoria.</p>
+      <div class="col a rv"><p class="rotulo cz">Formação</p><p>Advogado com especialização em Direito Tributário e formação complementar em contabilidade societária.</p></div>
+      <div class="col b rv" style="--d:1"><p class="rotulo cz">Forma de trabalho</p><p>Cada cliente tem um responsável direto, um cronograma e um arquivo organizado de tudo o que foi feito.</p></div>
+      <ul class="ficha rv">
+        <li><span class="rotulo cz">Responsável</span><span>Rafael Alves, OAB/PE 00.000</span></li>
+        <li><span class="rotulo cz">Setores</span><span>Agronegócio, comércio, serviços e indústria</span></li>
+        <li><span class="rotulo cz">Atendimento</span><span>Presencial em Petrolina e por videoconferência</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 Atendimento -->
+  <section class="secao" id="atendimento">
+    <div class="g cab">
+      <div class="numeral masc"><span>04</span></div>
+      <div class="tit rv"><p class="rotulo cz">Como funciona</p><h2>Do primeiro contato ao relatório.</h2></div>
+    </div>
+    <div class="fioh"></div>
+    <ol class="g passos">
+      <li class="passo rv"><span class="n">1</span><h3>Conversa inicial</h3><p>Você apresenta a situação da empresa. Explicamos quais documentos são necessários para a análise.</p></li>
+      <li class="passo rv" style="--d:1"><span class="n">2</span><h3>Diagnóstico</h3><p>Lemos contratos, guias e balanços. O resultado é um documento escrito com os pontos de atenção.</p></li>
+      <li class="passo rv" style="--d:2"><span class="n">3</span><h3>Proposta de trabalho</h3><p>Escopo, etapas e responsáveis ficam definidos em contrato de honorários, por escrito.</p></li>
+      <li class="passo rv" style="--d:3"><span class="n">4</span><h3>Acompanhamento</h3><p>Relatórios periódicos e reuniões marcadas. Você sabe em que fase cada assunto está.</p></li>
+    </ol>
+  </section>
+
+  <!-- 05 Perguntas -->
+  <section class="secao" id="perguntas">
+    <div class="g cab">
+      <div class="numeral masc"><span>05</span></div>
+      <div class="tit rv"><p class="rotulo cz">Perguntas frequentes</p><h2>O que costumam nos perguntar.</h2></div>
+    </div>
+    <div class="fioh"></div>
+    <div class="g faq">
+      <div class="lista rv">
+        <details open><summary>O escritório atende empresas de qualquer porte?</summary><p>Sim. Atendemos de empresas do Simples Nacional a grupos com várias sociedades. O escopo do trabalho é ajustado ao tamanho e à complexidade de cada operação.</p></details>
+        <details><summary>Quais documentos levar para a primeira conversa?</summary><p>Contrato social atualizado, as últimas declarações fiscais e, se houver, notificações ou autos de infração recebidos. Se algo faltar, indicamos como obter.</p></details>
+        <details><summary>O atendimento pode ser feito a distância?</summary><p>Pode. Reuniões por videoconferência e troca de documentos por canal seguro fazem parte da rotina do escritório.</p></details>
+        <details><summary>Como são definidos os honorários?</summary><p>Em contrato escrito, conforme o escopo e os parâmetros da tabela da OAB. Os valores são apresentados depois do diagnóstico, antes de qualquer trabalho começar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Contato -->
+  <section class="secao" id="contato">
+    <div class="g cab">
+      <div class="numeral masc"><span>06</span></div>
+      <div class="tit rv"><p class="rotulo cz">Contato</p><h2>Agende uma conversa.</h2></div>
+    </div>
+    <div class="fioh"></div>
+    <div class="g contato">
+      <div class="end rv">
+        <p><span class="rotulo cz">Endereço</span><strong>Av. Exemplo, 000, sala 00<br>Centro, Petrolina/PE</strong></p>
+        <p><span class="rotulo cz">Telefone</span><strong>(87) 0000-0000</strong></p>
+        <p><span class="rotulo cz">E-mail</span><strong>contato@exemplo.adv.br</strong></p>
+        <p><span class="rotulo cz">Horário</span><strong>Seg. a sex., 8h às 18h</strong></p>
+      </div>
+      <form class="rv" style="--d:1" id="form" novalidate>
+        <label class="campo"><span class="rotulo">Nome</span><input type="text" name="nome" autocomplete="name" required></label>
+        <label class="campo"><span class="rotulo">Empresa</span><input type="text" name="empresa" autocomplete="organization"></label>
+        <label class="campo"><span class="rotulo">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="campo"><span class="rotulo">Assunto</span>
+          <select name="assunto"><option>Planejamento tributário</option><option>Contencioso fiscal</option><option>Societário</option><option>Contratos empresariais</option></select></label>
+        <label class="campo larga"><span class="rotulo">Mensagem</span><textarea name="mensagem"></textarea></label>
+        <button class="btn" type="submit">Enviar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="g">
+    <p class="nomezao">Alves<b>.</b></p>
+    <p class="fim"><span>Alves Advogados · OAB/PE 00.000</span><span>Av. Exemplo, 000, Petrolina/PE · (87) 0000-0000</span><span>Modelo de demonstração. Dados fictícios.</span></p>
+  </div>
+</footer>
+
+<!-- Miniatura que segue o cursor na lista de áreas -->
+<div class="mini" aria-hidden="true">
+  <img src="../fotos/serio.webp" alt=""><img src="../fotos/notebook.webp" alt=""><img src="../fotos/tijolo.webp" alt="">
+</div>
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  // Carregamento: desenha os fios e solta o hero
+  requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add('pronto'); }); });
+
+  // Reveals por IntersectionObserver, com failsafe
+  var alvos = document.querySelectorAll('.rv, .masc, .cortina, .fioh');
+  function mostrarTudo() { alvos.forEach(function (el) { el.classList.add('on'); }); raiz.classList.add('pronto'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) { window.__viu = true;
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+  } else { mostrarTudo(); }
+  setTimeout(function () { if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+
+  // Áreas: clique abre a descrição (acordeão, uma por vez)
+  var areas = document.querySelectorAll('.area');
+  areas.forEach(function (li) {
+    var botao = li.querySelector('button');
+    botao.addEventListener('click', function () {
+      var abrir = !li.classList.contains('aberta');
+      areas.forEach(function (o) { o.classList.remove('aberta'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      if (abrir) { li.classList.add('aberta'); botao.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  // Miniatura no cursor: só com mouse
+  var mini = document.querySelector('.mini');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var fotos = mini.querySelectorAll('img'), x = 0, y = 0, ax = 0, ay = 0, ativo = false;
+    function laco() {
+      ax += (x - ax) * 0.18; ay += (y - ay) * 0.18;
+      mini.style.transform = 'translate3d(' + (ax + 24) + 'px,' + (ay - 135) + 'px,0)';
+      if (ativo) requestAnimationFrame(laco);
+    }
+    areas.forEach(function (li) {
+      var botao = li.querySelector('button');
+      botao.addEventListener('mouseenter', function (e) {
+        fotos.forEach(function (f, i) { f.classList.toggle('on', i === +botao.dataset.foto); });
+        x = ax = e.clientX; y = ay = e.clientY;
+        mini.classList.add('on');
+        if (!ativo) { ativo = true; requestAnimationFrame(laco); }
+      });
+      botao.addEventListener('mousemove', function (e) { x = Math.min(e.clientX, window.innerWidth - 250); y = e.clientY; });
+      botao.addEventListener('mouseleave', function () { mini.classList.remove('on'); ativo = false; });
+    });
+  }
+
+  // Formulário do modelo: sem envio real
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

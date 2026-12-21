@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de site para advocacia</title>
+<meta name="claude:search" content="Catálogo com 20 modelos de site de uma página para escritórios de advocacia, cada um com estilo, paleta, fontes e animação próprios. Escolha um modelo na lista para vê-lo ao vivo em tamanho de computador ou de celular, ou em tela cheia. Mostruário de templates, landing pages jurídicas, vitrine de layouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: trilho de modelos à esquerda (lista numerada com amostras de cor), palco à direita com o modelo ao vivo em moldura de navegador ou de celular. */
+:root{
+  --fundo:#ECEBE6; --painel:#F7F6F2; --tinta:#16171A; --mudo:#6B6C70; --fio:#D5D3CB; --ativo:#16171A; --ativo-texto:#F7F6F2; --acento:#1F4BD8; --palco:#DAD8D0;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --corpo:"Geist","Segoe UI",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--fundo:#121316; --painel:#1A1B1F; --tinta:#ECEBE6; --mudo:#9A9BA1; --fio:#2E3036; --ativo:#ECEBE6; --ativo-texto:#121316; --acento:#8FA8FF; --palco:#0B0C0E; color-scheme:dark}
+}
+:root[data-theme="dark"]{--fundo:#121316; --painel:#1A1B1F; --tinta:#ECEBE6; --mudo:#9A9BA1; --fio:#2E3036; --ativo:#ECEBE6; --ativo-texto:#121316; --acento:#8FA8FF; --palco:#0B0C0E; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--fundo);color:var(--tinta);font:15px/1.45 var(--corpo);display:grid;grid-template-columns:340px minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+
+/* Trilho */
+.trilho{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--fio);background:var(--painel)}
+.cab{padding:22px 22px 16px;border-bottom:1px solid var(--fio)}
+.cab h1{font:700 26px/1.05 var(--display);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.cab p{margin:0;color:var(--mudo);font-size:13.5px}
+.filtros{display:flex;gap:6px;padding:12px 22px;border-bottom:1px solid var(--fio);flex-wrap:wrap}
+.filtros button{border:1px solid var(--fio);background:none;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mudo)}
+.filtros button[aria-pressed="true"]{background:var(--ativo);color:var(--ativo-texto);border-color:var(--ativo)}
+.lista{list-style:none;margin:0;padding:8px;overflow-y:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.lista button{width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;align-items:baseline}
+.lista button:hover{background:color-mix(in srgb,var(--tinta) 6%,transparent)}
+.lista button[aria-current="true"]{background:var(--ativo);color:var(--ativo-texto)}
+.num{font:500 12px var(--mono);opacity:.6;font-variant-numeric:tabular-nums}
+.nome{font:600 15px/1.2 var(--corpo)}
+.sub{grid-column:2;font-size:12.5px;opacity:.72}
+.cores{grid-column:2;display:flex;gap:0;margin-top:6px;height:8px;border-radius:2px;overflow:hidden;width:120px;outline:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.cores i{flex:1}
+
+/* Palco */
+.palco{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--palco)}
+.barra{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--painel);border-bottom:1px solid var(--fio);flex-wrap:wrap}
+.titulo{min-width:0;flex:1 1 220px}
+.titulo b{display:block;font:700 17px/1.15 var(--display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titulo span{display:block;font-size:12.5px;color:var(--mudo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grupo{display:flex;border:1px solid var(--fio);border-radius:9px;overflow:hidden}
+.grupo button{border:0;background:none;padding:7px 12px;font-size:13px;color:var(--mudo)}
+.grupo button+button{border-left:1px solid var(--fio)}
+.grupo button[aria-pressed="true"]{background:var(--ativo);color:var(--ativo-texto)}
+.bt{border:1px solid var(--fio);background:none;border-radius:9px;padding:7px 12px;font-size:13px}
+.bt:hover,.grupo button:hover{color:var(--tinta)}
+.grupo button[aria-pressed="true"]:hover{color:var(--ativo-texto)}
+.cena{flex:1;min-height:0;display:grid;place-items:center;padding:18px;overflow:auto}
+.moldura{width:100%;height:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.12);transition:width .45s cubic-bezier(.2,.8,.2,1),border-radius .45s}
+.moldura iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+body.cel .moldura{width:390px;max-width:100%;height:min(100%,844px);border-radius:34px;box-shadow:0 0 0 9px #16171A,0 30px 60px -20px rgba(0,0,0,.5)}
+.ficha{display:flex;gap:18px;flex-wrap:wrap;padding:9px 16px;background:var(--painel);border-top:1px solid var(--fio);font-size:12.5px;color:var(--mudo)}
+.ficha b{color:var(--tinta);font-weight:600}
+.ficha code{font:500 12px var(--mono);color:var(--tinta)}
+
+/* Tela cheia: some o trilho e a ficha */
+body.cheia{grid-template-columns:minmax(0,1fr)}
+body.cheia .trilho,body.cheia .ficha{display:none}
+body.cheia .cena{padding:0}
+body.cheia:not(.cel) .moldura{border-radius:0;box-shadow:none}
+
+@media (max-width:860px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .trilho{border-right:0;border-bottom:1px solid var(--fio)}
+  .cab{padding:14px 16px 10px}.cab h1{font-size:20px}.cab p{display:none}
+  .filtros{padding:8px 16px}
+  .lista{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px 12px;flex:none}
+  .lista li{flex:none;width:190px}
+  .cena{padding:8px}
+  .grupo.tam{display:none}
+  .ficha{display:none}
+}
+@media (prefers-reduced-motion:reduce){.moldura{transition:none}}
+</style>
+</head>
+<body>
+
+<aside class="trilho" aria-label="Lista de modelos">
+  <div class="cab">
+    <h1>Modelos de site para advocacia</h1>
+    <p>20 estilos prontos para replicar. Escolha um para ver ao vivo, com as animações.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar modelos">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="casa" aria-pressed="false">Da casa</button>
+    <button type="button" data-f="fora" aria-pressed="false">Inspirações de fora</button>
+  </div>
+  <ol class="lista" id="lista"></ol>
+</aside>
+
+<main class="palco">
+  <div class="barra">
+    <div class="titulo"><b id="t-nome"></b><span id="t-sub"></span></div>
+    <div class="grupo tam" role="group" aria-label="Tamanho da prévia">
+      <button type="button" id="b-comp" aria-pressed="true">Computador</button>
+      <button type="button" id="b-cel" aria-pressed="false">Celular</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Trocar de modelo">
+      <button type="button" id="b-ant" aria-label="Modelo anterior">&larr;</button>
+      <button type="button" id="b-prox" aria-label="Próximo modelo">&rarr;</button>
+    </div>
+    <button type="button" class="bt" id="b-rep">Repetir animação</button>
+    <button type="button" class="bt" id="b-cheia" aria-pressed="false">Tela cheia</button>
+  </div>
+  <div class="cena"><div class="moldura"><iframe id="quadro" title="Prévia do modelo"></iframe></div></div>
+  <div class="ficha">
+    <span><b>Para:</b> <span id="f-para"></span></span>
+    <span><b>Fontes:</b> <span id="f-fontes"></span></span>
+    <span><b>Movimento:</b> <span id="f-mov"></span></span>
+    <span><b>Arquivo:</b> <code id="f-arq"></code></span>
+  </div>
+</main>
+
+<script>
+// Cada modelo: arquivo em modelos/, de onde vem o estilo, para que tipo de escritório, fontes, movimento e 4 cores da paleta.
+const MODELOS = [
+  {id:'m01', arq:'01-mata-constitucional', nome:'Mata Constitucional', grupo:'casa', sub:'Do Constitucional Gabaritado', para:'Direito público e constitucional', fontes:'Antonio + Poppins', mov:'título por máscara, contadores, marquee', cores:['#0B2619','#1F9D5C','#DDEBA8','#F3F8F5']},
+  {id:'m02', arq:'02-azul-libero', nome:'Azul Líbero', grupo:'casa', sub:'Do site Líbero Filho', para:'Site pessoal de advogado', fontes:'Big Shoulders + Schibsted Grotesk', mov:'cartões 3D no ponteiro, fita inclinada', cores:['#0B4FD8','#14213A','#8FB0FF','#EEF3FF']},
+  {id:'m03', arq:'03-papel-passado', nome:'Papel Passado', grupo:'casa', sub:'Do REURB de Papel Passado', para:'Imobiliário e regularização', fontes:'Hanken Grotesk + IBM Plex Mono', mov:'documento que se preenche no scroll e carimbo', cores:['#10302A','#A5814F','#2B4A9C','#F3F1EC']},
+  {id:'m04', arq:'04-rose-familia', nome:'Rosé Família', grupo:'casa', sub:'Do site da Eduarda Caraciolo', para:'Família e sucessões', fontes:'Gilda Display + Inter Tight', mov:'selo girando, chips flutuando, acordeão', cores:['#6E2F3A','#E7A3AE','#F7E9EA','#FBF6F5']},
+  {id:'m05', arq:'05-cinema-grafite', nome:'Cinema Grafite', grupo:'casa', sub:'Do PratFlix', para:'Empresarial', fontes:'Manrope + Big Shoulders', mov:'trilhos arrastáveis, aros girando', cores:['#0F0F0E','#1B1A18','#B8975A','#E3D6B4']},
+  {id:'m06', arq:'06-portal-verde', nome:'Portal Verde', grupo:'casa', sub:'Da ARPEN Pernambuco', para:'Institucional e registro civil', fontes:'Fraunces + Instrument Sans', mov:'palavras subindo, foto que respira, selo', cores:['#063D2E','#006B4F','#DDEDAA','#F5F8F2']},
+  {id:'m07', arq:'07-azulejo-indigo', nome:'Azulejo Índigo', grupo:'casa', sub:'Da identidade ANOREG/PE', para:'Notarial', fontes:'Lexend', mov:'mural de azulejos que se monta', cores:['#0E1170','#2A2FA8','#E9EAF6','#FCF10C']},
+  {id:'m08', arq:'08-tinta-carimbo', nome:'Tinta e Carimbo', grupo:'casa', sub:'Do Cartório de Curral Queimado', para:'Advocacia extrajudicial', fontes:'Young Serif + Public Sans', mov:'carimbos batendo, assinatura que se desenha', cores:['#16181D','#23408F','#CFC9BA','#F4F1E8']},
+  {id:'m09', arq:'09-vinho-etica', nome:'Vinho Ética', grupo:'casa', sub:'Da Ética Gabaritada', para:'Ética e compliance', fontes:'Playfair Display + Figtree', mov:'cartas empilhadas no scroll', cores:['#7A2645','#B03060','#E8A020','#F9EFF3']},
+  {id:'m10', arq:'10-edital-dados', nome:'Edital em Dados', grupo:'casa', sub:'Do Edital à Prova e dos Mapas do Edital', para:'Concursos e servidores', fontes:'Big Shoulders + Sora', mov:'ficha que se preenche ao escolher a situação', cores:['#2A1B15','#2F62D9','#E9B77F','#F6F2EC']},
+  {id:'m11', arq:'11-suico-grade', nome:'Suíço em Grade', grupo:'fora', sub:'Estilo Internacional Suíço', para:'Tributário e empresarial', fontes:'Archivo', mov:'grade que se desenha, foto no cursor', cores:['#0B0B0B','#E10600','#8A8A85','#FAFAF7']},
+  {id:'m12', arq:'12-editorial-revista', nome:'Editorial Revista', grupo:'fora', sub:'Revistas de luxo', para:'Contencioso e arbitragem', fontes:'Bodoni Moda + Spectral', mov:'fotos em cortina, parallax de colunas', cores:['#111315','#0F4C5C','#A8894A','#F1F2EE']},
+  {id:'m13', arq:'13-minimal-silencio', nome:'Minimal Silêncio', grupo:'fora', sub:'Minimalismo japonês', para:'Mediação e acordos', fontes:'Shippori Mincho + Zen Kaku Gothic', mov:'lento: linhas, círculo traçado, selo', cores:['#1A1A1A','#8C8A84','#B3261E','#F7F6F2']},
+  {id:'m14', arq:'14-deco-tribunal', nome:'Déco Tribunal', grupo:'fora', sub:'Art Déco', para:'Tribunais superiores', fontes:'Marcellus + Jost', mov:'ornamentos que se desenham, raios girando', cores:['#0F2A23','#16382F','#C6A15B','#F1EADB']},
+  {id:'m15', arq:'15-brutal-amarelo', nome:'Brutal Amarelo', grupo:'fora', sub:'Neo-brutalismo', para:'Trabalhista', fontes:'Anton + JetBrains Mono', mov:'fitas opostas, botões que afundam, adesivos', cores:['#0A0A0A','#FFD400','#1F4BFF','#FF5C8A']},
+  {id:'m16', arq:'16-aurora-vidro', nome:'Aurora de Vidro', grupo:'fora', sub:'Sites de tecnologia', para:'Direito digital e startups', fontes:'Outfit + IBM Plex Mono', mov:'aurora em canvas, holofote no ponteiro', cores:['#070B14','#0D1322','#2EE6C5','#FFB454']},
+  {id:'m17', arq:'17-bento-mosaico', nome:'Bento Mosaico', grupo:'fora', sub:'Grades bento', para:'Consumidor e bancário', fontes:'Albert Sans', mov:'uma microanimação por célula', cores:['#111111','#FF5A1F','#FFFFFF','#F2F2F0']},
+  {id:'m18', arq:'18-rolagem-narrativa', nome:'Rolagem Narrativa', grupo:'fora', sub:'Reportagens interativas', para:'Previdenciário', fontes:'DM Serif Display + DM Sans', mov:'capítulos fixos com foto e gráfico no scroll', cores:['#0C2B33','#E4572E','#C9BFAE','#EDE6DA']},
+  {id:'m19', arq:'19-cinetico-tipografia', nome:'Tipografia Cinética', grupo:'fora', sub:'Estúdios de motion', para:'Entretenimento e autoral', fontes:'Syne + Red Hat Text', mov:'palavras gigantes ligadas ao scroll', cores:['#0D0D0D','#2B2BFF','#9B988F','#EDEBE6']},
+  {id:'m20', arq:'20-galeria-sertao', nome:'Galeria Sertão', grupo:'fora', sub:'Rolagem horizontal e xilogravura', para:'Agrário, Vale do São Francisco', fontes:'Bevan + Karla', mov:'página que anda de lado, sol girando', cores:['#20140F','#B4472B','#E9A23B','#EAD9BC']},
+];
+
+const $ = id => document.getElementById(id);
+const lista = $('lista'), quadro = $('quadro');
+let filtro = 'todos', atual = null;
+
+function visiveis(){ return MODELOS.filter(m => filtro === 'todos' || m.grupo === filtro); }
+
+function desenharLista(){
+  lista.textContent = '';
+  visiveis().forEach(m => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.dataset.id = m.id;
+    b.setAttribute('aria-current', m === atual ? 'true' : 'false');
+    const n = document.createElement('span'); n.className = 'num'; n.textContent = m.id.slice(1);
+    const t = document.createElement('span'); t.className = 'nome'; t.textContent = m.nome;
+    const s = document.createElement('span'); s.className = 'sub'; s.textContent = m.para;
+    const c = document.createElement('span'); c.className = 'cores'; c.setAttribute('aria-hidden', 'true');
+    m.cores.forEach(cor => { const i = document.createElement('i'); i.style.background = cor; c.append(i); });
+    b.append(n, t, s, c); li.append(b); lista.append(li);
+  });
+}
+
+function mostrar(m, rolar){
+  if (!m) return;
+  const mudou = m !== atual; atual = m;
+  $('t-nome').textContent = m.id.slice(1) + ' · ' + m.nome;
+  $('t-sub').textContent = m.sub + ' · ' + m.para;
+  $('f-para').textContent = m.para; $('f-fontes').textContent = m.fontes; $('f-mov').textContent = m.mov;
+  $('f-arq').textContent = 'modelos/' + m.arq + '.html';
+  if (mudou) quadro.src = 'modelos/' + m.arq + '.html';
+  lista.querySelectorAll('button').forEach(b => {
+    const eh = b.dataset.id === m.id; b.setAttribute('aria-current', eh ? 'true' : 'false');
+    if (eh && rolar) b.scrollIntoView({block:'nearest', inline:'nearest'});
+  });
+  if (location.hash !== '#' + m.id) { try { history.replaceState(null, '', '#' + m.id); } catch (e) { location.hash = m.id; } }
+}
+
+function passo(d){
+  const v = visiveis(); let i = v.indexOf(atual); if (i < 0) i = 0;
+  mostrar(v[(i + d + v.length) % v.length], true);
+}
+
+lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrar(MODELOS.find(m => m.id === b.dataset.id)); });
+document.querySelector('.filtros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filtro = b.dataset.f;
+  document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  desenharLista();
+  if (!visiveis().includes(atual)) mostrar(visiveis()[0]);
+});
+$('b-ant').onclick = () => passo(-1);
+$('b-prox').onclick = () => passo(1);
+$('b-rep').onclick = () => { if (atual) quadro.src = 'modelos/' + atual.arq + '.html'; };
+function tamanho(cel){
+  document.body.classList.toggle('cel', cel);
+  $('b-cel').setAttribute('aria-pressed', cel ? 'true' : 'false'); $('b-comp').setAttribute('aria-pressed', cel ? 'false' : 'true');
+}
+$('b-comp').onclick = () => tamanho(false);
+$('b-cel').onclick = () => tamanho(true);
+$('b-cheia').onclick = () => {
+  const on = document.body.classList.toggle('cheia');
+  $('b-cheia').setAttribute('aria-pressed', on ? 'true' : 'false'); $('b-cheia').textContent = on ? 'Sair da tela cheia' : 'Tela cheia';
+};
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { passo(1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { passo(-1); e.preventDefault(); }
+  if (e.key === 'Escape' && document.body.classList.contains('cheia')) $('b-cheia').click();
+});
+function daHash(){ return MODELOS.find(m => '#' + m.id === location.hash); }
+addEventListener('hashchange', () => { const m = daHash(); if (m) mostrar(m, true); });
+
+desenharLista();
+mostrar(daHash() || MODELOS[0], true);
+</script>
+</body>
+</html>

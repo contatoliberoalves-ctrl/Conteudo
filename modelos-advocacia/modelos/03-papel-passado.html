@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monteiro &amp; Sá Advocacia Imobiliária · Regularização de imóveis</title>
+<meta name="description" content="Modelo de site para advocacia imobiliária: regularização de imóveis, usucapião, contratos e registro.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: papel, tinta e verde de cartório; uma matrícula que se preenche com o scroll até receber o carimbo de registrado. */
+:root{
+  --pedra:#f3f1ec;
+  --branco:#fcfbf8;
+  --tinta:#151a18;
+  --tinta-suave:#56605b;
+  --verde:#10302a;
+  --verde-fundo:#0a1f1b;
+  --bronze:#a5814f;
+  --bronze-claro:#d8c3a0;
+  --carimbo:#2b4a9c;
+  --documento:#f6f1e1;
+  --linha:#dcd8cd;
+  --texto:'Hanken Grotesk',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --batida:cubic-bezier(.2,1.6,.4,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:84px}
+body{margin:0;background:var(--pedra);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+.caixa{width:min(100% - 48px,1240px);margin-inline:auto}
+.secao{padding:clamp(76px,9vw,136px) 0}
+.rotulo{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
+.titulo{font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:clamp(36px,5vw,72px);text-wrap:balance}
+.titulo em{font-style:normal;color:var(--bronze)}
+.cabeca{display:grid;gap:18px;max-width:760px;margin-bottom:clamp(36px,5vw,64px)}
+.cabeca p{color:var(--tinta-suave);max-width:58ch}
+.fio{height:1px;background:currentColor;opacity:.22;transform-origin:left center}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--verde);color:var(--branco);font-weight:500;font-size:16px;border:1px solid var(--verde);cursor:pointer;transition:background .3s var(--curva),color .3s var(--curva),transform .3s var(--curva)}
+.botao:hover{background:var(--bronze);border-color:var(--bronze);transform:translateY(-2px)}
+.botao.fino{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.botao.fino:hover{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+
+/* Nav verde com barra de progresso de leitura */
+.nav{position:sticky;top:0;z-index:50;background:var(--verde);color:var(--branco)}
+.nav .caixa{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.marca{font-weight:500;font-size:20px;letter-spacing:-.03em}
+.marca span{color:var(--bronze-claro)}
+.nav-links{display:flex;gap:30px;font-size:15px;color:#c9d3cf}
+.nav-links a:hover{color:var(--bronze-claro)}
+.nav .botao{padding:10px 20px;font-size:14.5px;background:var(--bronze-claro);border-color:var(--bronze-claro);color:var(--verde-fundo)}
+.nav .botao:hover{background:var(--branco);border-color:var(--branco)}
+.progresso{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--bronze);transform:scaleX(var(--p,0));transform-origin:left center}
+
+/* Hero dividido com cartão-retrato */
+.hero .caixa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.hero-texto{display:grid;gap:26px}
+.hero h1{font-weight:500;letter-spacing:-.045em;line-height:.98;font-size:clamp(44px,6.4vw,96px);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--bronze)}
+.hero-texto > p{color:var(--tinta-suave);max-width:50ch;font-size:19px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.hero-fatos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(20px,4vw,56px);padding-top:6px}
+.hero-fatos strong{display:block;font-weight:300;font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.05em}
+.hero-fatos span{font-size:14px;color:var(--tinta-suave)}
+.retrato{position:relative;justify-self:end;width:min(100%,500px)}
+.retrato-cartao{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,#245248 0%,transparent 70%),linear-gradient(165deg,#17423a 0%,var(--verde) 50%,var(--verde-fundo) 100%)}
+.retrato-cartao::before{content:"";position:absolute;left:50%;top:9%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(216,195,160,.45)}
+.retrato-cartao img{position:absolute;left:50%;bottom:0;height:93%;width:auto;max-width:none;transform:translateX(-50%)}
+.retrato-nota{position:absolute;left:-28px;bottom:42px;background:var(--documento);color:var(--tinta);font-family:var(--mono);font-size:12.5px;line-height:1.5;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(10,31,27,.55);transform:rotate(-2deg)}
+.retrato-nota b{color:var(--carimbo);font-weight:500}
+
+/* Áreas em linhas com numerais leves */
+.areas{background:var(--branco)}
+.area{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr) 52px;gap:clamp(16px,3vw,48px);align-items:center;padding:30px 0;transition:padding .4s var(--curva)}
+.area > b{font-weight:300;font-size:clamp(54px,6vw,84px);line-height:1;letter-spacing:-.05em;color:var(--bronze)}
+.area h3{font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1}
+.area p{color:var(--tinta-suave);font-size:16.5px}
+.area i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);transition:background .3s var(--curva),color .3s var(--curva),transform .4s var(--curva)}
+.area i svg{width:20px;height:20px}
+.area:hover i{background:var(--verde);color:var(--branco);transform:rotate(-45deg)}
+.area:hover{padding-left:14px}
+
+/* Linha do tempo: passos à esquerda, matrícula sticky à direita */
+.regular .caixa > .cabeca{margin-bottom:24px}
+.regular{overflow-x:clip}
+.trilho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.etapas{display:grid}
+.etapa{min-height:58vh;display:grid;align-content:center;gap:12px;padding:24px 0 24px 30px;border-left:1px solid var(--linha);position:relative;transition:opacity .5s var(--curva)}
+.etapa::before{content:"";position:absolute;left:-6px;top:50%;width:11px;height:11px;border-radius:50%;background:var(--pedra);border:1px solid var(--bronze);transition:background .4s var(--curva),transform .4s var(--curva)}
+.etapa small{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--bronze)}
+.etapa h3{font-weight:500;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1.05}
+.etapa p{color:var(--tinta-suave);max-width:44ch}
+html.js .etapa{opacity:.32}
+html.js .etapa.acesa,html.js .etapa.feita{opacity:1}
+html.js .etapa.acesa::before,html.js .etapa.feita::before{background:var(--bronze)}
+html.js .etapa.acesa::before{transform:scale(1.5)}
+.doc-area{position:sticky;top:calc(50vh - 250px);padding:20px 0}
+.doc{position:relative;background:var(--documento);color:#2a2f2c;font-family:var(--mono);font-size:13.5px;line-height:1.5;padding:30px 30px 34px;transform:rotate(-1deg);box-shadow:0 1px 0 #e4dcc4,0 34px 60px -34px rgba(21,26,24,.45)}
+.doc-topo{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #2a2f2c;font-weight:500;letter-spacing:.04em}
+.doc-linha{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.doc-linha .campo{flex:none;color:#7a735f;letter-spacing:.06em}
+.doc-linha .pontos{flex:1;min-width:16px;border-bottom:1px dotted #9d957d;transform:translateY(-3px)}
+.doc-linha .valor{flex:none;max-width:62%;text-align:right;font-weight:500}
+.doc-ato{margin-top:16px;padding-top:14px;border-top:1px dashed #9d957d;font-size:12.5px}
+.doc-rodape{margin-top:14px;font-size:11px;color:#8a836e;letter-spacing:.04em}
+.carimbo{position:absolute;right:22px;bottom:22px;padding:9px 16px 7px;border:3px solid var(--carimbo);border-radius:6px;color:var(--carimbo);font-weight:500;font-size:21px;letter-spacing:.14em;line-height:1.1;text-align:center;transform:rotate(-9deg);mix-blend-mode:multiply}
+.carimbo small{display:block;font-size:10px;letter-spacing:.12em;margin-top:2px}
+
+/* Sobre em banda verde */
+.sobre{background:var(--verde);color:var(--branco)}
+.sobre .caixa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sobre figure{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.sobre img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.sobre-texto{display:grid;gap:22px}
+.sobre-texto p{color:#c9d3cf;max-width:56ch}
+.sobre .titulo em,.sobre .rotulo{color:var(--bronze-claro)}
+.equipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:6px}
+.equipe li{display:grid;gap:8px;font-size:15.5px;color:#c9d3cf}
+.equipe b{font-weight:500;font-size:19px;color:var(--branco);letter-spacing:-.02em}
+
+/* Perguntas */
+.duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.perguntas details{border-bottom:1px solid var(--linha)}
+.perguntas details:first-child{border-top:1px solid var(--linha)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font-weight:500;font-size:20px;letter-spacing:-.02em}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"+";font-weight:300;font-size:32px;line-height:1;color:var(--bronze);transition:transform .35s var(--curva)}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 0 26px;color:var(--tinta-suave);max-width:60ch}
+
+/* Contato */
+.contato{background:var(--branco)}
+.contato .caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.dados{display:grid;gap:0;margin-top:30px}
+.dados li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--linha);font-size:16.5px}
+.dados b{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze);padding-top:4px}
+.form{background:var(--pedra);border-radius:28px;padding:clamp(22px,3.4vw,44px);display:grid;gap:18px}
+.form label{display:grid;gap:8px;font-size:14.5px;font-weight:500}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);font-size:16px}
+.form textarea{min-height:110px;resize:vertical}
+.form .botao{justify-content:center}
+.aviso{font-family:var(--mono);font-size:13px;color:var(--carimbo);min-height:1.5em}
+
+/* Rodapé */
+.rodape{background:var(--verde-fundo);color:#a9b5b0;padding:44px 0;font-size:14.5px}
+.rodape .caixa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:center}
+.rodape .marca{color:var(--branco)}
+
+/* Movimento */
+@keyframes surge{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes abre{from{clip-path:inset(100% 0 0 0 round 28px)}to{clip-path:inset(0 0 0 0 round 28px)}}
+@keyframes foto{from{opacity:0;transform:translateX(-50%) translateY(40px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes nota{from{opacity:0;transform:rotate(-2deg) translateY(20px)}to{opacity:1;transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:no-preference){
+  html:focus-within{scroll-behavior:smooth}
+  html.js .hero .entra{animation:surge .9s var(--curva) both;animation-delay:calc(var(--i)*110ms + 100ms)}
+  html.js .retrato-cartao{animation:abre 1.3s var(--curva) .2s both}
+  html.js .retrato-cartao img{animation:foto 1.2s var(--curva) .55s both}
+  html.js .retrato-nota{animation:nota .9s var(--curva) 1.2s both}
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--d,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .area.rv{transition:opacity .9s var(--curva),transform .9s var(--curva),padding .4s var(--curva)}
+  html.js .fio{transform:scaleX(0);transition:transform 1.3s var(--curva)}
+  html.js .fio.on{transform:scaleX(1)}
+  /* campos da matrícula: escondidos até o passo correspondente */
+  html.js .doc [data-p]{clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--curva)}
+  html.js .doc [data-p].cheio{clip-path:inset(0 0 0 0)}
+  html.js .doc .carimbo{clip-path:none;opacity:0;transform:rotate(-16deg) scale(2.3);transition:opacity .2s linear,transform .55s var(--batida)}
+  html.js .doc .carimbo.cheio{clip-path:none;opacity:1;transform:rotate(-9deg) scale(1);transition-delay:.25s}
+}
+
+/* Telas menores */
+@media (max-width:960px){
+  .nav-links{display:none}
+  .hero .caixa,.sobre .caixa,.duas,.contato .caixa{grid-template-columns:1fr}
+  .retrato{justify-self:start;width:min(100%,420px);margin-left:20px}
+  .area{grid-template-columns:70px minmax(0,1fr);gap:6px 18px;align-items:start}
+  .area p{grid-column:2}
+  .area i{display:none}
+  .trilho{grid-template-columns:1fr;gap:0}
+  .doc-area{order:-1;top:64px;z-index:2;padding:8px 0 14px;background:linear-gradient(var(--pedra) 88%,transparent)}
+  .doc{font-size:11px;padding:16px 16px 18px}
+  .doc-linha{padding:3px 0}
+  .doc-ato{margin-top:8px;padding-top:8px;font-size:10.5px}
+  .doc-rodape{display:none}
+  .carimbo{font-size:15px;right:12px;bottom:12px;border-width:2px}
+  .etapa{min-height:46vh}
+  .etapas{margin-left:6px}
+  .sobre figure{max-width:420px}
+}
+@media (max-width:520px){
+  .caixa{width:min(100% - 36px,1240px)}
+  .hero-fatos{gap:18px}
+  .equipe{grid-template-columns:1fr}
+  .dados li{grid-template-columns:1fr;gap:2px}
+  .retrato{margin-left:14px;width:calc(100% - 14px)}
+  .retrato-nota{left:-14px;font-size:11.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav com barra de progresso -->
+<header class="nav">
+  <div class="caixa">
+    <a class="marca" href="#inicio">Monteiro <span>&amp;</span> Sá</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#areas">Áreas</a>
+      <a href="#regular">Como funciona</a>
+      <a href="#escritorio">Escritório</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
+</header>
+
+<main id="inicio">
+
+<!-- Hero: troque título, texto, números e foto -->
+<section class="hero">
+  <div class="caixa">
+    <div class="hero-texto">
+      <p class="rotulo entra" style="--i:0">Advocacia imobiliária · Petrolina/PE</p>
+      <h1 class="entra" style="--i:1">O seu imóvel com o <em>papel passado</em>.</h1>
+      <p class="entra" style="--i:2">Regularização de imóveis, usucapião, contratos e registro. Cuidamos da parte jurídica e do diálogo com o cartório, etapa por etapa.</p>
+      <div class="hero-acoes entra" style="--i:3">
+        <a class="botao" href="#contato">Agendar uma conversa</a>
+        <a class="botao fino" href="#regular">Ver o passo a passo</a>
+      </div>
+      <div class="hero-fatos entra" style="--i:4">
+        <div><strong>14</strong><span>anos de atuação</span></div>
+        <div><strong>04</strong><span>áreas de trabalho</span></div>
+        <div><strong>02</strong><span>sócios à frente dos casos</span></div>
+      </div>
+    </div>
+    <div class="retrato">
+      <div class="retrato-cartao">
+        <img src="../fotos/rec-tijolo.webp" width="913" height="1496" alt="Advogado de terno azul e óculos, sorrindo enquanto abotoa o paletó">
+      </div>
+      <p class="retrato-nota">MATRÍCULA Nº 00.000<br>SITUAÇÃO: <b>EM ANÁLISE</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- Áreas de atuação -->
+<section class="secao areas" id="areas">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="rotulo">Áreas de atuação</p>
+      <h2 class="titulo">Do terreno sem escritura ao <em>registro em cartório</em></h2>
+    </div>
+    <div class="fio"></div>
+    <a class="area rv" href="#contato">
+      <b>01</b><h3>Regularização de imóveis</h3>
+      <p>Imóvel sem escritura, construção não averbada, área diferente da matrícula, loteamento antigo. Indicamos o procedimento adequado para cada situação.</p>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i>
+    </a>
+    <div class="fio"></div>
+    <a class="area rv" href="#contato">
+      <b>02</b><h3>Usucapião</h3>
+      <p>Análise dos requisitos de posse e condução do pedido em cartório ou na Justiça, com planta, memorial descritivo e ata notarial.</p>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i>
+    </a>
+    <div class="fio"></div>
+    <a class="area rv" href="#contato">
+      <b>03</b><h3>Contratos imobiliários</h3>
+      <p>Compra e venda, permuta, locação e incorporação. Redação e revisão de cláusulas e pesquisa de certidões antes da assinatura.</p>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i>
+    </a>
+    <div class="fio"></div>
+    <a class="area rv" href="#contato">
+      <b>04</b><h3>Registro e cartório</h3>
+      <p>Acompanhamento de protocolos, resposta a notas de exigência, retificação de área e suscitação de dúvida registral.</p>
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i>
+    </a>
+    <div class="fio"></div>
+  </div>
+</section>
+
+<!-- Passo a passo com a matrícula que se preenche (data-p = passo em que o campo aparece) -->
+<section class="secao regular" id="regular">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="rotulo">Como funciona o atendimento</p>
+      <h2 class="titulo">Como o seu imóvel <em>fica regular</em></h2>
+      <p>Role a página e acompanhe a matrícula ao lado. Exemplo ilustrativo: prazos e exigências variam conforme o caso e o cartório.</p>
+    </div>
+    <div class="trilho">
+      <ol class="etapas" id="etapas">
+        <li class="etapa">
+          <small>PASSO 01</small>
+          <h3>Diagnóstico dos documentos</h3>
+          <p>Você traz o que tem: recibo, contrato de gaveta, carnê de IPTU, certidões. Identificamos o imóvel e o que falta.</p>
+        </li>
+        <li class="etapa">
+          <small>PASSO 02</small>
+          <h3>Levantamento técnico</h3>
+          <p>Um profissional habilitado mede o terreno e prepara planta e memorial descritivo com área e confrontantes.</p>
+        </li>
+        <li class="etapa">
+          <small>PASSO 03</small>
+          <h3>Definição do título</h3>
+          <p>Escritura, usucapião, adjudicação ou outro caminho. Preparamos o pedido com os documentos que a lei exige.</p>
+        </li>
+        <li class="etapa">
+          <small>PASSO 04</small>
+          <h3>Protocolo no cartório</h3>
+          <p>O título é apresentado ao Registro de Imóveis. Acompanhamos a análise e respondemos às notas de exigência.</p>
+        </li>
+        <li class="etapa">
+          <small>PASSO 05</small>
+          <h3>Registro na matrícula</h3>
+          <p>Cumpridas as exigências, o cartório lança o ato na matrícula. Você recebe a certidão atualizada em seu nome.</p>
+        </li>
+      </ol>
+      <div class="doc-area">
+        <div class="doc" id="doc" role="img" aria-label="Exemplo ilustrativo de matrícula de imóvel sendo preenchida a cada passo, até o carimbo de registrado">
+          <div class="doc-topo"><span>REGISTRO DE IMÓVEIS</span><span>MATRÍCULA Nº 00.000</span></div>
+          <div class="doc-linha"><span class="campo">IMÓVEL</span><span class="pontos"></span><span class="valor" data-p="1">Lote 00, Quadra 00</span></div>
+          <div class="doc-linha"><span class="campo">LOCAL</span><span class="pontos"></span><span class="valor" data-p="1">Rua Exemplo, Petrolina/PE</span></div>
+          <div class="doc-linha"><span class="campo">ÁREA</span><span class="pontos"></span><span class="valor" data-p="2">360,00 m²</span></div>
+          <div class="doc-linha"><span class="campo">CONFRONTANTES</span><span class="pontos"></span><span class="valor" data-p="2">Lotes 00 e 00</span></div>
+          <div class="doc-linha"><span class="campo">TÍTULO</span><span class="pontos"></span><span class="valor" data-p="3">Usucapião extrajudicial</span></div>
+          <div class="doc-linha"><span class="campo">PROTOCOLO</span><span class="pontos"></span><span class="valor" data-p="4">Nº 000.000, prenotado</span></div>
+          <p class="doc-ato" data-p="5">R-1/00.000. Procede-se ao registro da aquisição do imóvel em favor de FULANO DE TAL, CPF 000.000.000-00.</p>
+          <p class="doc-rodape">DOCUMENTO ILUSTRATIVO · SEM VALOR LEGAL</p>
+          <div class="carimbo" data-p="5">REGISTRADO<small>LIVRO 2 · FOLHA 000</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre o escritório -->
+<section class="secao sobre" id="escritorio">
+  <div class="caixa">
+    <figure class="rv"><img src="../fotos/notebook.webp" width="1100" height="1650" loading="lazy" alt="Advogado sorrindo à mesa de trabalho, com um notebook aberto"></figure>
+    <div class="sobre-texto">
+      <p class="rotulo rv">O escritório</p>
+      <h2 class="titulo rv" style="--d:1">Advocacia que fala a <em>língua do cartório</em></h2>
+      <p class="rv" style="--d:2">A Monteiro &amp; Sá trabalha só com Direito Imobiliário e Registral. Conhecemos a rotina dos registros de imóveis e dos tabelionatos da região, o que ajuda a montar pedidos completos desde o primeiro protocolo.</p>
+      <div class="fio"></div>
+      <ul class="equipe rv" style="--d:3">
+        <li><b>Dr. Caio Monteiro</b>Sócio. Regularização fundiária e usucapião. OAB/PE 00.000</li>
+        <li><b>Dra. Helena Sá</b>Sócia. Contratos e incorporações. OAB/PE 00.000</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="secao" id="perguntas">
+  <div class="caixa duas">
+    <div class="cabeca rv">
+      <p class="rotulo">Perguntas frequentes</p>
+      <h2 class="titulo">O que mais <em>perguntam</em></h2>
+      <p>Respostas gerais. O seu imóvel precisa de análise dos documentos.</p>
+    </div>
+    <div class="perguntas rv">
+      <details open>
+        <summary>Contrato de gaveta vale como prova de propriedade?</summary>
+        <p>Ele prova o negócio entre as partes, mas a propriedade só se transfere com o registro do título na matrícula do imóvel. Sem registro, o imóvel continua em nome do vendedor.</p>
+      </details>
+      <details>
+        <summary>Usucapião pode ser feita em cartório?</summary>
+        <p>Pode. A usucapião extrajudicial corre no Registro de Imóveis, com advogado, ata notarial, planta e memorial. Havendo impugnação não resolvida, o caso segue para a Justiça.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença entre escritura e registro?</summary>
+        <p>A escritura é o contrato lavrado no tabelionato. O registro é o ato do cartório de imóveis que transfere a propriedade. São etapas e cartórios diferentes.</p>
+      </details>
+      <details>
+        <summary>Construí e nunca averbei. O que fazer?</summary>
+        <p>A construção precisa constar da matrícula. Em geral são exigidos habite-se ou certidão da prefeitura e a comprovação da regularidade previdenciária da obra.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="secao contato" id="contato">
+  <div class="caixa">
+    <div class="rv">
+      <div class="cabeca" style="margin-bottom:0">
+        <p class="rotulo">Contato</p>
+        <h2 class="titulo">Traga os papéis que <em>você tem</em></h2>
+        <p>Na primeira conversa olhamos os documentos e explicamos os caminhos possíveis para o seu imóvel.</p>
+      </div>
+      <ul class="dados">
+        <li><b>Endereço</b>Rua Exemplo, 000, sala 00, Centro, Petrolina/PE</li>
+        <li><b>Telefone</b>(87) 0000-0000</li>
+        <li><b>E-mail</b>contato@exemplo.adv.br</li>
+        <li><b>Horário</b>Segunda a sexta, das 8h às 18h</li>
+      </ul>
+    </div>
+    <form class="form rv" style="--d:1" id="form-contato" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Telefone ou e-mail<input type="text" name="contato" required></label>
+      <label>Situação do imóvel
+        <select name="assunto"><option>Sem escritura</option><option>Posse antiga (usucapião)</option><option>Compra ou venda em andamento</option><option>Exigência do cartório</option><option>Outra</option></select>
+      </label>
+      <label>Conte um pouco do caso<textarea name="mensagem"></textarea></label>
+      <button class="botao" type="submit">Enviar mensagem</button>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <span class="marca">Monteiro <span>&amp;</span> Sá</span>
+    <span>Monteiro &amp; Sá Advocacia Imobiliária · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Reveals (blocos e fios) com failsafe
+  var itens = document.querySelectorAll('.rv, .fio');
+  function mostrarTudo() { itens.forEach(function (el) { el.classList.add('on'); }); }
+  if ('IntersectionObserver' in window) {
+    var disparou = false;
+    var io = new IntersectionObserver(function (entradas) {
+      disparou = true;
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    itens.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { if (!disparou) mostrarTudo(); }, 2500);
+  } else { mostrarTudo(); }
+
+  // Barra de progresso de leitura + matrícula que se preenche conforme o passo
+  var barra = document.getElementById('progresso');
+  var etapas = Array.prototype.slice.call(document.querySelectorAll('.etapa'));
+  var campos = Array.prototype.slice.call(document.querySelectorAll('#doc [data-p]'));
+  var passoAtual = -1, pedido = false;
+
+  function atualizar() {
+    pedido = false;
+    var total = document.documentElement.scrollHeight - window.innerHeight;
+    barra.style.setProperty('--p', total > 0 ? (window.scrollY / total).toFixed(4) : 0);
+
+    // passo ativo = quantas etapas já passaram de 60% da altura da tela
+    var limite = window.innerHeight * 0.6, passo = 0;
+    etapas.forEach(function (et) {
+      var r = et.getBoundingClientRect();
+      if (r.top + r.height * 0.35 < limite) passo++;
+    });
+    if (passo === passoAtual) return;
+    passoAtual = passo;
+    etapas.forEach(function (et, i) {
+      et.classList.toggle('acesa', i === passo - 1);
+      et.classList.toggle('feita', i < passo - 1);
+    });
+    campos.forEach(function (c) {
+      c.classList.toggle('cheio', parseInt(c.dataset.p, 10) <= passo);
+    });
+  }
+  function aoRolar() { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  window.addEventListener('resize', aoRolar);
+  atualizar();
+
+  // Formulário de demonstração
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    this.querySelector('.aviso').textContent = 'Modelo: aqui entra o envio da mensagem.';
+  });
+})();
+</script>
+</body>
+</html>

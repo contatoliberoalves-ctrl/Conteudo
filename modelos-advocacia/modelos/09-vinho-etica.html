@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Bezerra · Ética e Compliance na advocacia</title>
+<meta name="description" content="Modelo de site para advocacia em ética profissional: defesa em processo ético-disciplinar, compliance para escritórios e pareceres.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+/* Ideia: degradê rosa → vinho alternando com branco. Capa com a figura recortada ancorada na base e, nas áreas, uma pilha de cartas que se sobrepõem com o scroll. */
+:root{
+  --rosa:#B03060; --vinho:#7A2645; --rosa-claro:#D4607A; --tinta:#180C10; --tinta-suave:#6A5560;
+  --tom:#F9EFF3; --fundo:#FDFBFC; --branco:#FFFFFF; --ouro:#E8A020; --linha:#EBD9E0;
+  --degrade:linear-gradient(135deg,var(--rosa) 0%,var(--vinho) 100%);
+  --sombra:0 30px 60px -32px rgba(122,38,69,.42);
+  --titulo:"Playfair Display",Georgia,serif; --texto:"Figtree",system-ui,sans-serif;
+  --curva:cubic-bezier(.2,.8,.2,1); --largura:1200px; --topo-pilha:104px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.62 var(--texto);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:italic}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:6px}
+.miolo{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.rotulo::before{content:"";width:22px;height:2px;background:var(--ouro)}
+section{padding:clamp(72px,9vw,124px) 0}
+.cabeca{display:grid;gap:16px;max-width:720px;margin-bottom:clamp(36px,5vw,56px)}
+.cabeca h2,.sobre h2{font-size:clamp(32px,4.2vw,54px)}
+.cabeca h2 em,.sobre h2 em{color:var(--rosa)}
+.cabeca p{color:var(--tinta-suave);max-width:58ch}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;background:var(--rosa);color:#fff;font:600 16px/1 var(--texto);border:0;cursor:pointer;box-shadow:var(--sombra);transition:transform .4s var(--curva),background-color .3s}
+.botao:hover{transform:translateY(-3px);background:var(--vinho)}
+.botao.branco{background:#fff;color:var(--vinho);box-shadow:0 24px 48px -28px rgba(24,12,16,.6)}
+.botao.branco:hover{background:var(--tom)}
+.botao.vidro{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.botao.vidro:hover{background:rgba(255,255,255,.22)}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(253,251,252,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.marca{display:flex;align-items:baseline;gap:10px;font:600 22px/1 var(--titulo)}
+.marca small{font:500 12.5px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500}
+.menu a{transition:color .3s}
+.menu a:hover{color:var(--rosa)}
+.topo .botao{padding:12px 20px;font-size:15px;box-shadow:none;white-space:nowrap}
+
+/* Capa em degradê com a figura ancorada na base */
+.capa{position:relative;overflow:hidden;background:var(--degrade);color:#fff;padding:0}
+.capa .miolo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,48px);min-height:min(86vh,760px)}
+.capa-texto{display:grid;gap:26px;justify-items:start;align-content:center;padding:clamp(56px,8vw,96px) 0}
+.capa .rotulo{color:#fff}
+.capa h1{font-size:clamp(40px,5.6vw,80px)}
+.capa h1 em{color:#FFE3EA}
+.capa-texto p{font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.86);max-width:50ch}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.figura{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.halo{position:absolute;left:50%;bottom:6%;width:min(118%,620px);aspect-ratio:1;margin-left:calc(min(118%,620px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4) 0%,rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 68%)}
+.halo::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(232,160,32,.7)}
+.figura img{position:relative;width:auto;height:min(74vh,660px);max-width:none}
+.nota{position:absolute;left:-6%;bottom:12%;background:#fff;color:var(--tinta);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);font-size:14.5px;line-height:1.35;max-width:210px;display:grid;gap:4px}
+.nota b{font:600 18px/1.15 var(--titulo);color:var(--vinho)}
+
+/* Faixa de referências */
+.normas{padding:0;background:#fff;border-bottom:1px solid var(--linha)}
+.normas ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.normas li{padding:26px 28px;border-left:1px solid var(--linha);display:grid;gap:2px;font-size:15px;color:var(--tinta-suave)}
+.normas li:first-child{border-left:0;padding-left:0}
+.normas b{font:600 20px/1.2 var(--titulo);color:var(--tinta)}
+
+/* Áreas: pilha de cartas (cada .carta é sticky e recebe --p do script) */
+.areas-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.areas-lado{position:sticky;top:var(--topo-pilha);display:grid;gap:18px}
+.areas-lado h2{font-size:clamp(32px,3.8vw,50px)}
+.areas-lado h2 em{color:var(--rosa)}
+.areas-lado p{color:var(--tinta-suave)}
+.progresso{display:flex;align-items:center;gap:16px;margin-top:12px;font:600 15px/1 var(--texto);color:var(--vinho);font-variant-numeric:tabular-nums}
+.progresso i{position:relative;flex:1;max-width:200px;height:3px;border-radius:3px;background:var(--linha);overflow:hidden}
+.progresso i::after{content:"";position:absolute;inset:0;background:var(--degrade);transform:scaleX(var(--prog,.2));transform-origin:left;transition:transform .3s linear}
+.pilha{display:grid;gap:28px}
+.carta{position:sticky;top:calc(var(--topo-pilha) + var(--n)*16px);min-height:350px;border-radius:18px;padding:clamp(26px,3.4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:10px clamp(20px,3vw,44px);align-content:start;background:#fff;border:1px solid var(--linha);box-shadow:var(--sombra);transform-origin:50% 0}
+.carta .numeral{grid-row:span 3;font:italic 600 clamp(72px,9vw,128px)/.85 var(--titulo);color:var(--rosa-claro)}
+.carta h3{font-size:clamp(26px,2.8vw,36px);align-self:end}
+.carta p{color:var(--tinta-suave);max-width:52ch}
+.carta ul{margin:10px 0 0;padding:16px 0 0;border-top:1px solid var(--linha);list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500}
+.carta li{display:flex;align-items:center;gap:8px}
+.carta li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ouro)}
+.carta.tom{background:var(--tom)}
+.carta.forte{background:var(--degrade);border-color:transparent;color:#fff}
+.carta.escura{background:var(--tinta);border-color:transparent;color:#fff}
+.carta.forte p,.carta.escura p{color:rgba(255,255,255,.82)}
+.carta.forte ul,.carta.escura ul{border-color:rgba(255,255,255,.22)}
+.carta.forte .numeral{color:rgba(255,255,255,.55)}
+.carta.escura .numeral{color:var(--ouro)}
+
+/* Sobre */
+.sobre{background:var(--tom)}
+.sobre-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.retrato{position:relative}
+.retrato img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%;border-radius:18px;box-shadow:var(--sombra)}
+.retrato::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:18px;background:var(--degrade);z-index:0}
+.retrato img{position:relative;z-index:1}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto p{color:var(--tinta-suave);max-width:58ch}
+.credenciais{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.credenciais li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--linha);font-size:15.5px}
+.credenciais b{font-weight:600;color:var(--vinho)}
+
+/* Atendimento em degradê */
+.atende{background:var(--degrade);color:#fff}
+.atende .rotulo{color:#fff}
+.atende .cabeca h2 em{color:#FFE3EA}
+.atende .cabeca p{color:rgba(255,255,255,.82)}
+.passos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.passos li{border-radius:16px;padding:26px 24px 28px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:grid;gap:10px;align-content:start;transition:transform .5s var(--curva),background-color .3s}
+.passos li:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
+.passos i{font:italic 600 46px/1 var(--titulo);color:var(--ouro)}
+.passos h3{font-size:23px}
+.passos p{font-size:15.5px;color:rgba(255,255,255,.82)}
+
+/* Perguntas */
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.duvidas-grade .cabeca{margin:0}
+.duvidas{display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--linha);border-radius:16px;transition:box-shadow .4s}
+details[open]{box-shadow:var(--sombra)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;font:600 clamp(19px,1.7vw,22px)/1.25 var(--titulo)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(var(--rosa),var(--rosa)) center/13px 2px no-repeat,linear-gradient(var(--rosa),var(--rosa)) center/2px 13px no-repeat,var(--tom);transition:transform .45s var(--curva)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 24px;color:var(--tinta-suave);max-width:62ch}
+
+/* Contato */
+.contato{padding-top:0}
+.contato-painel{border-radius:18px;background:var(--degrade);color:#fff;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:start;box-shadow:var(--sombra)}
+.contato .rotulo{color:#fff}
+.contato h2{font-size:clamp(32px,4.4vw,56px);margin:16px 0 26px}
+.contato h2 em{color:#FFE3EA}
+.dados{margin:0;padding:0;list-style:none;display:grid}
+.dados li{display:grid;gap:1px;padding:14px 0;border-top:1px solid rgba(255,255,255,.24)}
+.dados small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFE3EA}
+.ficha{background:#fff;color:var(--tinta);border-radius:16px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.ficha label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.ficha input,.ficha select,.ficha textarea{font:400 16px/1.4 var(--texto);color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;width:100%}
+.ficha textarea{min-height:100px;resize:vertical}
+.ficha .dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ficha .botao{box-shadow:none;justify-self:start}
+.aviso{font-size:14.5px;color:var(--rosa);min-height:1.5em}
+
+.rodape{background:var(--tinta);color:rgba(255,255,255,.7);font-size:14.5px;padding:36px 0}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+
+/* Movimento: cartas que encolhem ao serem cobertas, figura que sobe, reveals */
+@media (prefers-reduced-motion: no-preference){
+  .carta{transform:scale(calc(1 - var(--p,0)*.045))}
+  html.js .sobe{opacity:0;transform:translateY(24px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*110ms + 120ms)}
+  html.js .pronto .sobe{opacity:1;transform:none}
+  html.js .figura img{opacity:0;transform:translateY(48px);transition:opacity .8s var(--curva) .25s,transform 1.3s var(--curva) .25s}
+  html.js .pronto .figura img{opacity:1;transform:none}
+  html.js .halo{opacity:0;transform:scale(.7);transition:opacity 1.2s var(--curva) .1s,transform 1.6s var(--curva) .1s}
+  html.js .pronto .halo{opacity:1;transform:none}
+  html.js .nota{opacity:0;transform:translateY(20px) scale(.94);transition:opacity .7s var(--curva) 1s,transform .9s var(--curva) 1s}
+  html.js .pronto .nota{opacity:1;transform:none}
+  html.js [data-rev]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js [data-rev].visto{opacity:1;transform:none}
+}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .capa .miolo,.areas-grade,.sobre-grade,.duvidas-grade,.contato-painel{grid-template-columns:1fr}
+  .capa .miolo{min-height:0}
+  .capa-texto{padding-bottom:8px}
+  .figura img{height:min(58vh,460px)}
+  .nota{left:0}
+  .areas-lado{position:static}
+  .passos{grid-template-columns:1fr 1fr}
+  .retrato{max-width:440px;margin-right:18px}
+  :root{--topo-pilha:88px}
+}
+@media (max-width:600px){
+  .normas ul,.passos,.ficha .dupla{grid-template-columns:1fr}
+  .normas li{border-left:0;border-top:1px solid var(--linha);padding:18px 0}
+  .normas li:first-child{border-top:0}
+  .carta{grid-template-columns:1fr;min-height:0}
+  .carta .numeral{grid-row:auto;font-size:64px}
+  .carta{top:calc(var(--topo-pilha) + var(--n)*10px)}
+  .credenciais li{grid-template-columns:1fr;gap:0}
+  .marca small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio">Alves Bezerra <small>Ética e Compliance</small></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#advogado">O advogado</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Capa -->
+<section class="capa">
+  <div class="miolo">
+    <div class="capa-texto">
+      <span class="rotulo sobe" style="--i:0">Ética profissional · Petrolina/PE</span>
+      <h1 class="sobe" style="--i:1">Defesa técnica em processo <em>ético-disciplinar.</em></h1>
+      <p class="sobe" style="--i:2">Atuação perante os Tribunais de Ética e Disciplina da OAB, programas de compliance para escritórios e pareceres sobre publicidade e honorários.</p>
+      <div class="capa-acoes sobe" style="--i:3">
+        <a class="botao branco" href="#contato">Agendar uma conversa</a>
+        <a class="botao vidro" href="#areas">Conhecer as áreas</a>
+      </div>
+    </div>
+    <div class="figura">
+      <span class="halo" aria-hidden="true"></span>
+      <img src="../fotos/rec-sorriso.webp" alt="Advogado de terno azul e óculos, de braços cruzados, sorrindo" width="914" height="1481">
+      <div class="nota"><b>Sigilo em todas as etapas</b>O atendimento é reservado desde o primeiro contato.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa de referências normativas -->
+<section class="normas" aria-label="Normas de referência">
+  <div class="miolo">
+    <ul>
+      <li data-rev style="--i:0"><b>Estatuto da Advocacia</b>Lei 8.906/1994</li>
+      <li data-rev style="--i:1"><b>Código de Ética e Disciplina</b>Resolução 02/2015 do CFOAB</li>
+      <li data-rev style="--i:2"><b>Publicidade na advocacia</b>Provimento 205/2021</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Áreas: pilha de cartas. Para incluir outra, copie uma .carta e ajuste o --n -->
+<section id="areas">
+  <div class="miolo areas-grade">
+    <div class="areas-lado" data-rev>
+      <span class="rotulo">Áreas de atuação</span>
+      <h2>Cinco frentes, <em>um só tema.</em></h2>
+      <p>O escritório trabalha com a ética da profissão: na defesa de quem responde a um processo e na prevenção, dentro dos escritórios.</p>
+      <div class="progresso" id="progresso" aria-hidden="true"><span id="contador">01 / 05</span><i></i></div>
+    </div>
+    <div class="pilha" id="pilha">
+      <article class="carta" style="--n:0"><span class="numeral">1</span><h3>Defesa no Tribunal de Ética</h3><p>Defesa prévia, instrução, razões finais e sustentação oral em processos disciplinares na seccional da OAB.</p><ul><li>Defesa prévia</li><li>Audiências</li><li>Sustentação oral</li></ul></article>
+      <article class="carta tom" style="--n:1"><span class="numeral">2</span><h3>Recursos e revisões</h3><p>Recursos ao Conselho Seccional e ao Conselho Federal, pedidos de revisão e de reabilitação.</p><ul><li>Conselho Seccional</li><li>Conselho Federal</li><li>Reabilitação</li></ul></article>
+      <article class="carta forte" style="--n:2"><span class="numeral">3</span><h3>Compliance para escritórios</h3><p>Políticas internas de conflito de interesses, sigilo, proteção de dados, contratação de honorários e relacionamento com clientes.</p><ul><li>Diagnóstico</li><li>Políticas internas</li><li>Treinamento da equipe</li></ul></article>
+      <article class="carta" style="--n:3"><span class="numeral">4</span><h3>Pareceres e consultas</h3><p>Opinião fundamentada sobre situações concretas: sociedade entre advogados, impedimentos, substabelecimento, honorários.</p><ul><li>Parecer escrito</li><li>Consulta ao TED</li><li>Contratos de honorários</li></ul></article>
+      <article class="carta escura" style="--n:4"><span class="numeral">5</span><h3>Publicidade e presença digital</h3><p>Revisão de sites, perfis e campanhas de escritórios à luz do Provimento 205/2021, antes da publicação.</p><ul><li>Revisão de conteúdo</li><li>Manual de comunicação</li><li>Orientação à equipe</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="sobre" id="advogado">
+  <div class="miolo sobre-grade">
+    <div class="retrato" data-rev><img src="../fotos/tijolo.webp" alt="Advogado abotoando o paletó, sorrindo, diante de uma parede de tijolos" width="1100" height="1650" loading="lazy"></div>
+    <div class="sobre-texto" data-rev style="--i:1">
+      <span class="rotulo">O advogado</span>
+      <h2>Estudo diário das regras <em>da própria profissão.</em></h2>
+      <p>Daniel Alves Bezerra é advogado, OAB/PE 00.000, e professor de Ética Profissional. Dedica a atuação ao Estatuto da Advocacia, ao Código de Ética e à jurisprudência dos tribunais de ética.</p>
+      <p>O trabalho com colegas exige discrição. Por isso o escritório atende com hora marcada, em ambiente reservado ou por vídeo.</p>
+      <ul class="credenciais">
+        <li><b>Atuação</b>Processos disciplinares e consultoria a escritórios</li>
+        <li><b>Docência</b>Ética Profissional em cursos preparatórios</li>
+        <li><b>Inscrição</b>OAB/PE 00.000</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Atendimento -->
+<section class="atende" id="atendimento">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Como funciona o atendimento</span>
+      <h2>Do recebimento da notificação <em>à decisão.</em></h2>
+      <p>Prazos em processo disciplinar são curtos. O primeiro passo é ler a notificação e contar os dias.</p>
+    </div>
+    <ol class="passos">
+      <li data-rev style="--i:0"><i>1</i><h3>Conversa reservada</h3><p>Você apresenta a notificação ou a dúvida. Tudo fica sob sigilo.</p></li>
+      <li data-rev style="--i:1"><i>2</i><h3>Leitura dos autos</h3><p>Analisamos a representação, os documentos e os prazos em curso.</p></li>
+      <li data-rev style="--i:2"><i>3</i><h3>Estratégia por escrito</h3><p>Você recebe um plano com as etapas do processo e as provas a reunir.</p></li>
+      <li data-rev style="--i:3"><i>4</i><h3>Acompanhamento</h3><p>Peças, audiências e sessões de julgamento, com relato a cada movimentação.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section id="duvidas">
+  <div class="miolo duvidas-grade">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Perguntas frequentes</span>
+      <h2>O que colegas <em>costumam perguntar.</em></h2>
+    </div>
+    <div class="duvidas" data-rev style="--i:1">
+      <details open><summary>Recebi uma notificação do TED. Qual é o prazo?</summary><p>Em regra, o prazo para defesa prévia é de quinze dias úteis, contados do recebimento. Vale conferir a notificação, que indica o prazo aplicável.</p></details>
+      <details><summary>O processo disciplinar é público?</summary><p>O processo tramita em sigilo até o seu término. Têm acesso as partes, seus defensores e a autoridade competente.</p></details>
+      <details><summary>Posso me defender sozinho?</summary><p>Pode. O advogado representado tem capacidade para atuar em causa própria. Muitos preferem um defensor para manter distância do caso.</p></details>
+      <details><summary>O que é compliance em um escritório?</summary><p>É o conjunto de regras e rotinas internas que ajudam a equipe a cumprir os deveres éticos: sigilo, conflito de interesses, publicidade, guarda de valores.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="miolo">
+    <div class="contato-painel" data-rev>
+      <div>
+        <span class="rotulo">Contato</span>
+        <h2>Agende uma <em>conversa reservada.</em></h2>
+        <ul class="dados">
+          <li><small>Endereço</small>Av. Exemplo, 000, sala 00 · Centro · Petrolina/PE</li>
+          <li><small>Telefone</small>(87) 0000-0000</li>
+          <li><small>E-mail</small>contato@exemplo.adv.br</li>
+        </ul>
+      </div>
+      <form class="ficha" id="ficha" novalidate>
+        <div class="dupla">
+          <label>Nome<input name="nome" autocomplete="name" required></label>
+          <label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Assunto
+          <select name="assunto"><option>Processo ético-disciplinar</option><option>Compliance para escritório</option><option>Parecer ou consulta</option><option>Publicidade</option></select>
+        </label>
+        <label>Mensagem<textarea name="mensagem"></textarea></label>
+        <button class="botao" type="submit">Enviar mensagem</button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span>Alves Bezerra · Ética e Compliance · OAB/PE 00.000</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('pronto'); }); });
+
+  // Pilha de cartas: mede o quanto cada carta já foi coberta pelas seguintes e passa em --p
+  var cartas = Array.from(document.querySelectorAll('.carta'));
+  var progresso = document.getElementById('progresso');
+  var contador = document.getElementById('contador');
+  var agendado = false;
+  function medir(){
+    agendado = false;
+    var topos = cartas.map(function(c){ return c.getBoundingClientRect(); });
+    var cobertura = cartas.map(function(c, i){
+      if (i === 0) return 0;
+      var valor = 1 - (topos[i].top - topos[i - 1].top) / topos[i - 1].height;
+      return Math.min(1, Math.max(0, valor * 1.06));
+    });
+    var soma = 0;
+    for (var i = cartas.length - 1; i >= 0; i--){
+      cartas[i].style.setProperty('--p', soma.toFixed(3));
+      soma += cobertura[i];
+    }
+    var total = cartas.length - 1;
+    var atual = Math.min(cartas.length, 1 + Math.round(soma));
+    progresso.style.setProperty('--prog', ((1 + soma) / (total + 1)).toFixed(3));
+    contador.textContent = ('0' + atual).slice(-2) + ' / ' + ('0' + cartas.length).slice(-2);
+  }
+  function pedir(){ if (!agendado){ agendado = true; requestAnimationFrame(medir); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  medir();
+
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('[data-rev]');
+  function mostrarTudo(){ itens.forEach(function(el){ el.classList.add('visto'); }); document.body.classList.add('pronto'); }
+  if ('IntersectionObserver' in window){
+    var olho = new IntersectionObserver(function(entradas){
+      window.__viu = true; entradas.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('visto'); olho.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    itens.forEach(function(el){ olho.observe(el); });
+    setTimeout(function(){ if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+  } else { mostrarTudo(); }
+
+  // Formulário do modelo: não envia nada
+  document.getElementById('ficha').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

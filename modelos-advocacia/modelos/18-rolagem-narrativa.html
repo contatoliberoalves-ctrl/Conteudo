@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Previdência · Advocacia previdenciária</title>
+<meta name="description" content="Modelo de site com rolagem narrativa para advocacia previdenciária: aposentadorias, benefício por incapacidade, pensão e revisão.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: página calma e muito legível; no centro, uma seção alta com mídia fixa (sticky) que troca a cada capítulo enquanto o texto rola. */
+:root{
+  --petroleo:#0C2B33;
+  --petroleo-2:#123A44;
+  --areia:#EDE6DA;
+  --papel:#F6F1E8;
+  --tinta:#132024;
+  --acento:#E4572E;
+  --fio:#C9BFAE;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --serifa:'DM Serif Display',Georgia,serif;
+  --largura:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:var(--areia);color:var(--tinta);font-family:'DM Sans',system-ui,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,5rem)}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:1.5rem}
+p{max-width:64ch}
+.caixa{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acento)}
+section{padding:clamp(72px,9vw,120px) 0}
+.botao{display:inline-block;background:var(--acento);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;padding:16px 28px;border-radius:6px;border:0;cursor:pointer;font-family:inherit;transition:transform .3s var(--curva)}
+.botao:hover{transform:translateY(-2px)}
+.botao.linha{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* Topo */
+.topo{background:var(--petroleo);color:var(--areia)}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.marca{font-family:var(--serifa);font-size:1.45rem;text-decoration:none}
+.marca span{color:var(--acento)}
+.menu{display:flex;gap:30px;font-size:1rem}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:6px}
+
+/* Hero */
+.hero{background:var(--petroleo);color:var(--areia);padding:clamp(56px,8vw,110px) 0 0}
+.hero .caixa{display:grid;gap:28px}
+.hero h1 em{font-style:italic;color:var(--acento)}
+.hero p{font-size:1.25rem;color:#D8DDD8}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+/* Régua de anos: uma vida de trabalho em linha */
+.regua{margin-top:clamp(48px,7vw,90px);border-top:1px solid rgba(237,230,218,.25);display:grid;grid-template-columns:repeat(8,1fr);font-size:.85rem;color:#9DB0B0}
+.regua span{padding:14px 0 26px;border-left:1px solid rgba(237,230,218,.25);padding-left:10px}
+.regua span:last-child{color:var(--acento);font-weight:700}
+
+/* Números */
+.numeros{padding:0;background:var(--papel);border-bottom:1px solid var(--fio)}
+.numeros .caixa{display:grid;grid-template-columns:repeat(4,1fr)}
+.numero{padding:36px 24px 36px 0}
+.numero+.numero{border-left:1px solid var(--fio);padding-left:24px}
+.numero b{display:block;font-family:var(--serifa);font-weight:400;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--petroleo)}
+.numero span{font-size:1rem}
+
+/* Áreas */
+.cabeca{display:grid;gap:14px;margin-bottom:44px}
+.areas{list-style:none;border-top:2px solid var(--tinta)}
+.areas li{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--fio)}
+.areas .n{font-family:var(--serifa);font-size:1.5rem;color:var(--acento)}
+
+/* Rolagem narrativa: mídia fixa à esquerda, capítulos à direita */
+.historia{background:var(--petroleo);color:var(--areia);padding:0}
+.historia .abre{padding:clamp(72px,9vw,120px) 0 20px}
+.cena{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);width:min(100% - 40px,var(--largura));margin-inline:auto;align-items:start}
+.midia{position:sticky;top:0;height:100vh;height:100svh;padding:32px 0;display:grid;grid-template-rows:auto 1fr auto;gap:18px}
+.indicador{display:flex;align-items:center;gap:16px;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.indicador .trilho{flex:1;height:3px;background:rgba(237,230,218,.2);overflow:hidden}
+.indicador .trilho i{display:block;height:100%;background:var(--acento);transform-origin:left;transform:scaleX(0)}
+.palco{position:relative;border-radius:4px;overflow:hidden;background:var(--petroleo-2);min-height:0}
+.camada{position:absolute;inset:0}
+.camada img{width:100%;height:100%;object-fit:cover}
+.camada.c1 img{object-position:78% 38%}
+.camada.c2 img{object-position:50% 30%}
+.camada.c4 img{object-position:50% 16%}
+.camada.c5 img{object-position:50% 22%}
+/* cartão de simulação (capítulo 3) */
+.simula{background:var(--areia);color:var(--tinta);padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.simula h3{font-size:1.6rem}
+.regra{display:grid;gap:6px;font-size:1rem}
+.regra .faixa{height:14px;background:#DDD3C2;border-radius:2px;overflow:hidden}
+.regra .faixa i{display:block;height:100%;background:var(--petroleo);transform-origin:left}
+.regra:nth-child(3) .faixa i{background:var(--acento)}
+.simula small{font-size:.85rem;color:#5B666A}
+/* gráfico da vida contributiva, traçado conforme a rolagem */
+.grafico{position:relative;height:118px}
+.grafico svg{position:absolute;inset:0;width:100%;height:100%}
+.grafico .eixo{stroke:rgba(237,230,218,.3);stroke-width:1}
+.grafico text{font-size:11px;fill:#9DB0B0;font-family:'DM Sans',sans-serif}
+.grafico .linha{fill:none;stroke:var(--acento);stroke-width:3;stroke-linejoin:round}
+.grafico .area{fill:var(--acento);opacity:.3}
+.grafico .lacuna{fill:none;stroke:#9DB0B0;stroke-dasharray:4 4}
+.capitulos{padding:10vh 0 22vh}
+.capitulo{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.35}
+.capitulo.ativo{opacity:1}
+.capitulo .n{font-family:var(--serifa);font-size:4.5rem;line-height:1;color:var(--acento)}
+.capitulo h3{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+.capitulo p{font-size:1.15rem;color:#D8DDD8}
+.capitulo ul{list-style:none;display:grid;gap:8px;font-size:1.05rem}
+.capitulo li{padding-left:26px;position:relative}
+.capitulo li::before{content:"";position:absolute;left:0;top:.75em;width:14px;height:2px;background:var(--acento)}
+
+/* Sobre */
+.sobre .caixa{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,6vw,80px);align-items:center}
+.sobre img{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 14%;border-radius:4px}
+.sobre h2{margin:12px 0 20px}
+.sobre p+p{margin-top:14px}
+.assina{margin-top:24px;padding-top:20px;border-top:1px solid var(--fio);font-size:1rem}
+
+/* Perguntas */
+.faq{background:var(--papel);border-block:1px solid var(--fio)}
+.faq .caixa{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:start}
+details{border-bottom:1px solid var(--fio)}
+details:first-of-type{border-top:2px solid var(--tinta)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:1.25rem;font-weight:700;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;border-right:3px solid var(--acento);border-bottom:3px solid var(--acento);transform:rotate(45deg);transition:transform .4s var(--curva)}
+details[open] summary::after{transform:rotate(225deg)}
+details p{padding-bottom:24px}
+
+/* Contato */
+.contato .caixa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.dados{display:grid;gap:16px;margin-top:28px}
+.dados b{display:block;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#5B666A}
+form{display:grid;gap:18px;background:var(--papel);border:1px solid var(--fio);padding:clamp(22px,3vw,36px);border-radius:4px}
+label{display:grid;gap:8px;font-weight:700;font-size:1rem}
+input,select,textarea{font:inherit;font-weight:400;color:var(--tinta);background:#fff;border:2px solid var(--fio);border-radius:4px;padding:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acento);outline-offset:1px;border-color:var(--tinta)}
+.aviso{font-weight:700;color:var(--acento);min-height:1.4em}
+
+.rodape{background:var(--petroleo);color:#C7D0CE;padding:40px 0 52px;font-size:1rem}
+.rodape .caixa{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+
+/* Movimento */
+@media (prefers-reduced-motion:no-preference){
+  html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  .capitulo{transition:opacity .6s var(--curva)}
+  .camada{transition:clip-path 1s var(--curva)}
+  .regra .faixa i{transition:transform 1.2s var(--curva) .3s}
+  html.js .camada.c3:not(.vista) .faixa i{transform:scaleX(0)}
+}
+/* troca de mídia por recorte: as camadas acima da ativa ficam recolhidas (com ou sem animação) */
+html.js .camada.fora{clip-path:inset(100% 0 0 0)}
+html.js .camada{clip-path:inset(0 0 0 0)}
+
+/* Responsivo: no celular a mídia fica sticky no topo, mais baixa */
+@media (max-width:900px){
+  .menu{display:none}
+  .regua{grid-template-columns:repeat(4,1fr)}.regua span:nth-child(odd):not(:last-child){display:none}
+  .numeros .caixa{grid-template-columns:1fr 1fr}
+  .numero:nth-child(3){border-left:0;padding-left:0}
+  .numero:nth-child(n+3){border-top:1px solid var(--fio)}
+  .areas li{grid-template-columns:44px 1fr;gap:6px 14px}.areas li p{grid-column:2}
+  .cena{grid-template-columns:1fr;gap:0;width:100%}
+  .midia{height:46vh;height:46svh;padding:12px 20px;z-index:5;background:var(--petroleo);gap:10px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
+  .grafico{height:64px}
+  .simula{gap:10px}.simula h3{font-size:1.2rem}.simula small{display:none}
+  .capitulos{padding:6vh 20px 10vh}
+  .capitulo{min-height:52vh}
+  .capitulo .n{font-size:3.2rem}
+  .sobre .caixa,.faq .caixa,.contato .caixa{grid-template-columns:1fr}
+  .sobre img{max-width:420px}
+}
+@media (max-width:480px){ .numero{padding:24px 12px 24px 0}.numero+.numero{padding-left:14px} }
+</style>
+</head>
+<body>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio">Alves <span>Previdência</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#historia">Como trabalhamos</a><a href="#sobre">O advogado</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Hero -->
+<section class="hero">
+  <div class="caixa">
+    <p class="rotulo rv">Advocacia previdenciária · Petrolina/PE</p>
+    <h1 class="rv" style="--i:1">Uma vida inteira de trabalho, <em>conferida com calma.</em></h1>
+    <p class="rv" style="--i:2">Orientação em aposentadorias, benefício por incapacidade, pensão por morte e revisão de benefícios. Explicamos cada passo em linguagem simples.</p>
+    <div class="acoes rv" style="--i:3">
+      <a class="botao" href="#contato">Agende uma conversa</a>
+      <a class="botao linha" href="#historia">Veja como trabalhamos</a>
+    </div>
+    <div class="regua rv" style="--i:4" aria-hidden="true">
+      <span>1988</span><span>1993</span><span>1998</span><span>2003</span><span>2008</span><span>2013</span><span>2018</span><span>Hoje</span>
+    </div>
+  </div>
+</section>
+
+<!-- Números (exemplos) -->
+<section class="numeros" aria-label="Números do escritório">
+  <div class="caixa">
+    <div class="numero"><b data-conta="12">12</b><span>anos de atuação previdenciária</span></div>
+    <div class="numero"><b data-conta="5">5</b><span>etapas em cada atendimento</span></div>
+    <div class="numero"><b data-conta="40">40</b><span>minutos na primeira conversa</span></div>
+    <div class="numero"><b data-conta="3">3</b><span>cidades com atendimento presencial</span></div>
+  </div>
+</section>
+
+<!-- Áreas de atuação -->
+<section id="areas">
+  <div class="caixa">
+    <div class="cabeca">
+      <p class="rotulo rv">Áreas de atuação</p>
+      <h2 class="rv" style="--i:1">Em que podemos orientar você</h2>
+    </div>
+    <ul class="areas">
+      <li class="rv"><span class="n">01</span><h3>Aposentadorias</h3><p>Por idade, por tempo de contribuição nas regras de transição, especial e da pessoa com deficiência.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Benefício por incapacidade</h3><p>Auxílio por incapacidade temporária, aposentadoria por incapacidade permanente e auxílio-acidente.</p></li>
+      <li class="rv"><span class="n">03</span><h3>Pensão por morte</h3><p>Pedido do benefício para cônjuge, companheiro, filhos e outros dependentes.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Revisão de benefícios</h3><p>Conferência do cálculo, dos períodos considerados e dos salários usados pelo INSS.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Rolagem narrativa: como trabalhamos -->
+<section class="historia" id="historia">
+  <div class="caixa abre">
+    <p class="rotulo rv">Como funciona o atendimento</p>
+    <h2 class="rv" style="--i:1">Do primeiro documento à decisão, em cinco capítulos.</h2>
+  </div>
+  <div class="cena" id="cena">
+    <div class="midia">
+      <div class="indicador"><span id="conta-cap">Capítulo 1 de 5</span><span class="trilho"><i id="progresso"></i></span></div>
+      <div class="palco">
+        <div class="camada c1"><img src="../fotos/quadro.webp" alt="Advogado de perfil escrevendo em um quadro branco" width="1100" height="1650"></div>
+        <div class="camada c2"><img src="../fotos/notebook.webp" alt="Advogado sentado à mesa com notebook, sorrindo" width="1100" height="1650"></div>
+        <div class="camada c3 simula">
+          <p class="rotulo">Exemplo ilustrativo</p>
+          <h3>Comparação entre regras</h3>
+          <div class="regra"><span>Regra de pontos</span><span class="faixa"><i style="width:92%"></i></span></div>
+          <div class="regra"><span>Idade mínima progressiva</span><span class="faixa"><i style="width:78%"></i></span></div>
+          <div class="regra"><span>Pedágio de 50%</span><span class="faixa"><i style="width:64%"></i></span></div>
+          <small>As barras representam o tempo já cumprido em cada regra. Valores de demonstração.</small>
+        </div>
+        <div class="camada c4"><img src="../fotos/tijolo.webp" alt="Advogado abotoando o paletó, sorrindo, diante de uma parede de tijolos" width="1100" height="1650"></div>
+        <div class="camada c5"><img src="../fotos/sorriso.webp" alt="Advogado de braços cruzados, sorrindo, em uma rua" width="1100" height="1650"></div>
+      </div>
+      <!-- Linha do tempo da vida contributiva -->
+      <div class="grafico" role="img" aria-label="Gráfico ilustrativo da vida contributiva ao longo dos anos, com um período sem contribuição">
+        <svg viewBox="0 0 600 118" preserveAspectRatio="none" aria-hidden="true">
+          <line class="eixo" x1="0" y1="92" x2="600" y2="92"/>
+          <path class="lacuna" d="M250 92V30M330 92V30"/>
+        </svg>
+        <svg id="traco" viewBox="0 0 600 118" preserveAspectRatio="none" aria-hidden="true">
+          <path class="area" d="M0 92V74H80V62H170V50H250V92H330V44H430V30H520V20H600V92Z"/>
+          <path class="linha" d="M0 74H80V62H170V50H250V92H330V44H430V30H520V20H600"/>
+        </svg>
+        <svg viewBox="0 0 600 118" aria-hidden="true" style="overflow:visible">
+          <text x="0" y="112">1988</text><text x="170" y="112">1999</text><text x="262" y="24">sem registro</text><text x="430" y="112">2015</text><text x="600" y="112" text-anchor="end">hoje</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="capitulos">
+      <article class="capitulo ativo">
+        <span class="n">1</span>
+        <h3>Levantamos seu histórico</h3>
+        <p>Você conta onde trabalhou, por quanto tempo e em quais condições. Anotamos tudo em ordem, como uma linha do tempo.</p>
+        <ul><li>Carteiras de trabalho e carnês</li><li>Períodos rurais, militares ou no exterior</li><li>Atividades com exposição a agentes nocivos</li></ul>
+      </article>
+      <article class="capitulo">
+        <span class="n">2</span>
+        <h3>Conferimos o CNIS</h3>
+        <p>O CNIS é o extrato que o INSS mantém sobre a sua vida de trabalho. Comparamos esse extrato com os seus documentos.</p>
+        <ul><li>Vínculos sem data de saída</li><li>Salários lançados com valor diferente</li><li>Períodos que não aparecem no sistema</li></ul>
+      </article>
+      <article class="capitulo">
+        <span class="n">3</span>
+        <h3>Simulamos as regras</h3>
+        <p>Depois da reforma de 2019 existem várias regras de transição. Calculamos cada uma e mostramos, lado a lado, quando e como você pode pedir o benefício.</p>
+        <ul><li>Data prevista em cada regra</li><li>Estimativa do valor do benefício</li><li>O que ainda falta comprovar</li></ul>
+      </article>
+      <article class="capitulo">
+        <span class="n">4</span>
+        <h3>Protocolamos o pedido</h3>
+        <p>Com os documentos organizados, o requerimento é feito no INSS. Você recebe o número do protocolo e uma cópia de tudo o que foi enviado.</p>
+        <ul><li>Requerimento com os documentos em ordem</li><li>Pedido de acerto de vínculos, quando necessário</li></ul>
+      </article>
+      <article class="capitulo">
+        <span class="n">5</span>
+        <h3>Acompanhamos até a decisão</h3>
+        <p>Avisamos sobre cada movimentação: exigências, perícia e decisão. Se o pedido for negado, explicamos os caminhos possíveis, no INSS ou na Justiça.</p>
+        <ul><li>Aviso a cada andamento</li><li>Orientação antes da perícia</li><li>Análise da decisão com você</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="sobre" id="sobre">
+  <div class="caixa">
+    <img class="rv" src="../fotos/tijolo.webp" alt="Retrato do advogado Rafael Alves, de terno azul e óculos" loading="lazy" width="1100" height="1650">
+    <div>
+      <p class="rotulo rv">O advogado</p>
+      <h2 class="rv" style="--i:1">Atendimento feito por quem vai cuidar do seu caso.</h2>
+      <p class="rv" style="--i:2">Rafael Alves atua há 12 anos com direito previdenciário no Vale do São Francisco. O escritório atende trabalhadores urbanos e rurais, servidores e seus familiares.</p>
+      <p class="rv" style="--i:3">A conversa é sem pressa e os documentos são explicados um a um. Ao final de cada reunião você leva um resumo por escrito do que foi combinado.</p>
+      <p class="assina rv" style="--i:4"><strong>Rafael Alves</strong> · OAB/PE 00.000</p>
+    </div>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section class="faq" id="perguntas">
+  <div class="caixa">
+    <div class="cabeca">
+      <p class="rotulo rv">Perguntas frequentes</p>
+      <h2 class="rv" style="--i:1">Dúvidas que ouvimos todos os dias</h2>
+    </div>
+    <div class="rv">
+      <details open>
+        <summary>O que é o CNIS e como consigo o meu?</summary>
+        <p>É o Cadastro Nacional de Informações Sociais, o extrato com seus vínculos e contribuições. Ele pode ser emitido pelo aplicativo ou site Meu INSS, ou em uma agência.</p>
+      </details>
+      <details>
+        <summary>Quais documentos levo para a primeira conversa?</summary>
+        <p>Documento com foto, CPF, carteiras de trabalho, carnês de contribuição e, se tiver, o extrato do CNIS. Laudos e receitas ajudam nos casos de incapacidade.</p>
+      </details>
+      <details>
+        <summary>Trabalhei na roça. Esse tempo pode ser considerado?</summary>
+        <p>O tempo de atividade rural pode ser reconhecido quando há documentos e testemunhas que o comprovem. Cada situação precisa ser analisada com os papéis em mãos.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo o INSS leva para responder?</summary>
+        <p>O prazo varia conforme o tipo de benefício e a necessidade de perícia ou de documentos complementares. Durante a espera você é informado de cada andamento.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="caixa">
+    <div>
+      <p class="rotulo rv">Contato</p>
+      <h2 class="rv" style="--i:1">Agende uma conversa</h2>
+      <p class="rv" style="--i:2;margin-top:16px">Deixe seu nome e telefone. Ligamos de volta em horário comercial para marcar o dia e a hora.</p>
+      <div class="dados rv" style="--i:3">
+        <div><b>Endereço</b>Rua Exemplo, 000, Centro, Petrolina/PE</div>
+        <div><b>Telefone</b>(87) 0000-0000</div>
+        <div><b>E-mail</b>contato@exemplo.adv.br</div>
+        <div><b>Horário</b>Segunda a sexta, das 8h às 17h</div>
+      </div>
+    </div>
+    <form class="rv" id="form" novalidate>
+      <label>Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" required></label>
+      <label>Assunto
+        <select name="assunto"><option>Aposentadoria</option><option>Benefício por incapacidade</option><option>Pensão por morte</option><option>Revisão de benefício</option></select>
+      </label>
+      <label>Conte um pouco do seu caso<textarea name="mensagem" rows="4"></textarea></label>
+      <button class="botao" type="submit">Pedir contato</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <span><strong>Alves Previdência</strong> · Rafael Alves · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* Reveals com failsafe */
+  var alvos = $('.rv');
+  function mostra(el){ el.classList.add('on'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ window.__viu = true; es.forEach(function(e){ if (e.isIntersecting){ mostra(e.target); io.unobserve(e.target); } }); }, {threshold:.12});
+    alvos.forEach(function(el){ io.observe(el); });
+  } else alvos.forEach(mostra);
+  setTimeout(function(){ if (!window.__viu) alvos.forEach(mostra); }, 2500); // failsafe: só se o observador nunca disparou
+
+  /* Rolagem narrativa: capítulo ativo, troca de mídia, progresso e traçado do gráfico */
+  var cena = document.getElementById('cena'), caps = $('.capitulo'), camadas = $('.camada');
+  var barra = document.getElementById('progresso'), contador = document.getElementById('conta-cap'), traco = document.getElementById('traco');
+  var atual = -1, pedido = false, perto = false;
+  function ativa(n){
+    if (n === atual) return; atual = n;
+    caps.forEach(function(c, i){ c.classList.toggle('ativo', i === n); });
+    camadas.forEach(function(c, i){ c.classList.toggle('fora', i > n); c.classList.toggle('vista', i === n); });
+    contador.textContent = 'Capítulo ' + (n + 1) + ' de ' + caps.length;
+  }
+  function mede(){
+    pedido = false;
+    var vh = innerHeight, r = cena.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    barra.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (!calmo) traco.style.clipPath = 'inset(0 ' + ((1 - p) * 100).toFixed(2) + '% 0 0)';
+    /* capítulo cujo centro está mais perto da linha de leitura */
+    var linha = vh * (innerWidth <= 900 ? .72 : .5), melhor = 0, dist = Infinity;
+    caps.forEach(function(c, i){ var b = c.getBoundingClientRect(), d = Math.abs((b.top + b.height / 2) - linha); if (d < dist){ dist = d; melhor = i; } });
+    ativa(melhor);
+  }
+  function pede(){ if (perto && !pedido){ pedido = true; requestAnimationFrame(mede); } }
+  ativa(0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ perto = es[0].isIntersecting; pede(); }, {rootMargin:'200px'}).observe(cena);
+  else perto = true;
+  addEventListener('scroll', pede, {passive:true});
+  addEventListener('resize', pede);
+  mede();
+
+  /* Números que contam */
+  if (!calmo && 'IntersectionObserver' in window) {
+    var ioN = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!e.isIntersecting) return; ioN.unobserve(e.target);
+      var el = e.target, fim = +el.dataset.conta, t0 = performance.now();
+      (function anda(t){ var p = Math.min(1, (t - t0) / 1500); el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(anda); })(t0);
+    }); }, {threshold:.6});
+    $('[data-conta]').forEach(function(el){ ioN.observe(el); });
+  }
+
+  /* Formulário de demonstração */
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.'; });
+})();
+</script>
+</body>
+</html>

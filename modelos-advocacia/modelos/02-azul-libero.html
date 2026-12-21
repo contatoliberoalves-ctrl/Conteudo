@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henrique Alves, advogado · Cível e Consumidor</title>
+<meta name="description" content="Modelo de site pessoal de advogado: Direito Civil e do Consumidor em Petrolina/PE.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Mrs+Saint+Delafield&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: site pessoal em que o nome gigante é o cenário; azul elétrico, raios grandes, assinatura manuscrita e cartões que inclinam. */
+:root{
+  --fundo:#FFFFFF;
+  --gelo:#EEF3FF;
+  --azul:#0B4FD8;
+  --azul-vivo:#2A6BFF;
+  --ceu:#8FB0FF;
+  --navy:#14213A;
+  --navy-fundo:#0C1528;
+  --tinta:#14213A;
+  --tinta-suave:#4C5A75;
+  --linha:#D9E2F5;
+  --titulo:'Big Shoulders Display',Impact,sans-serif;
+  --texto:'Schibsted Grotesk',system-ui,sans-serif;
+  --mao:'Mrs Saint Delafield',cursive;
+  --curva:cubic-bezier(.2,.8,.2,1);
+  --raio-g:40px;
+  --raio-m:28px;
+  --raio-p:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:90px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul-vivo);outline-offset:3px;border-radius:8px}
+.caixa{width:min(100% - 48px,1320px);margin-inline:auto}
+.secao{padding:clamp(72px,9vw,130px) 0}
+.rotulo{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+.rotulo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--azul-vivo)}
+.titulo{font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.85;font-size:clamp(52px,7.6vw,118px);letter-spacing:-.005em;text-wrap:balance}
+.titulo em{font-style:normal;color:var(--azul)}
+.cabeca{display:grid;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
+.cabeca p{max-width:56ch;color:var(--tinta-suave)}
+.botao{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;background:var(--azul);color:#fff;font-weight:600;font-size:16px;border:0;cursor:pointer;transition:background .3s var(--curva),transform .3s var(--curva)}
+.botao:hover{background:var(--navy);transform:translateY(-2px)}
+.botao.claro{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.botao.claro:hover{background:var(--gelo)}
+
+/* Nav flutuante em pílula */
+.nav{position:fixed;z-index:60;top:16px;left:50%;transform:translateX(-50%);width:min(100% - 28px,860px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 24px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px rgba(20,33,58,.08),0 14px 40px -18px rgba(12,21,40,.35);transition:transform .5s var(--curva)}
+.nav.some{transform:translateX(-50%) translateY(-160%)}
+.nav-marca{font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:22px;line-height:1;letter-spacing:.01em}
+.nav-marca b{color:var(--azul)}
+.nav-links{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--azul)}
+.nav .botao{padding:11px 20px;font-size:14px}
+
+/* Hero: nome gigante, assinatura e foto encostada na base */
+.hero{--nome:clamp(70px,19.5vw,292px);position:relative;overflow:hidden;background:radial-gradient(60% 50% at 82% 100%,var(--gelo),transparent 70%),var(--fundo)}
+.hero-caixa{position:relative;min-height:min(900px,100vh);padding-top:118px;padding-bottom:56px;display:flex;flex-direction:column}
+.hero-rotulo{margin-bottom:14px}
+.nome{position:relative;font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.85;font-size:var(--nome);letter-spacing:-.012em;color:var(--navy)}
+.nome span{display:block;overflow:hidden;padding-top:.06em}
+.nome span > b{display:inline-block;font-weight:900}
+.nome .l2{color:var(--azul);margin-left:12vw}
+.assinatura{position:absolute;z-index:3;left:22%;top:calc(118px + var(--nome)*1.05);font-family:var(--mao);font-size:clamp(58px,9.4vw,142px);line-height:1;color:var(--navy-fundo);transform:rotate(-8deg);transform-origin:left center;white-space:nowrap;pointer-events:none}
+.hero-base{position:relative;z-index:3;margin-top:auto;padding-top:34px;display:grid;gap:24px;max-width:470px}
+.hero-base p{color:var(--tinta-suave)}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.hero-foto{position:absolute;z-index:2;right:3%;bottom:0;width:clamp(260px,32vw,470px);aspect-ratio:4/5;border-radius:var(--raio-g) var(--raio-g) 0 0;overflow:hidden;background:var(--gelo);box-shadow:0 0 0 8px #fff}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.hero-oab{position:absolute;z-index:4;right:calc(3% + clamp(260px,32vw,470px) - 30px);bottom:44px;padding:10px 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+
+/* Fita marquee inclinada */
+.fita-area{overflow:hidden;padding:26px 0 34px;margin-top:-30px;position:relative;z-index:5}
+.fita{width:106%;margin-left:-3%;background:var(--azul);color:#fff;transform:rotate(-1.2deg);overflow:hidden;box-shadow:0 18px 40px -20px rgba(11,79,216,.7)}
+.fita-trilho{display:flex;width:max-content}
+.fita-grupo{display:flex;flex:none}
+.fita-grupo span{display:flex;align-items:center;gap:36px;padding:16px 18px;font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,40px);line-height:1;white-space:nowrap}
+.fita-grupo span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ceu)}
+
+/* Áreas: cartões altos numerados que inclinam em 3D */
+.areas{background:var(--gelo);border-radius:var(--raio-g)}
+.cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cartoes > div{display:grid}
+.cartao{position:relative;min-height:430px;padding:26px;border-radius:var(--raio-m);background:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--linha);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--curva),box-shadow .4s var(--curva),background .4s var(--curva),color .4s var(--curva);will-change:transform}
+.cartao.mexendo{transition:box-shadow .4s var(--curva),background .4s var(--curva),color .4s var(--curva)}
+.cartao:hover{box-shadow:0 30px 60px -30px rgba(11,79,216,.55);background:var(--navy);color:#fff}
+.cartao-num{font-family:var(--titulo);font-weight:900;font-size:92px;line-height:.85;color:var(--ceu)}
+.cartao h3{font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:34px;line-height:.9;margin-top:auto}
+.cartao p{font-size:15.5px;color:var(--tinta-suave);transition:color .4s var(--curva);padding-right:8px}
+.cartao:hover p{color:#C4D2F2}
+.seta{align-self:flex-end;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--azul);color:#fff;transition:transform .45s var(--curva),background .3s}
+.seta svg{width:22px;height:22px}
+.cartao:hover .seta{transform:rotate(-45deg);background:var(--azul-vivo)}
+
+/* Sobre: mosaico de 3 fotos desalinhadas */
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:center}
+.mosaico{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.mosaico figure{overflow:hidden;border-radius:var(--raio-m);background:var(--gelo)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--curva)}
+.mosaico figure:hover img{transform:scale(1.09)}
+.m1{grid-row:span 2;aspect-ratio:3/4}
+.m1 img{object-position:50% 12%}
+.m2{aspect-ratio:1;margin-top:56px;border-radius:var(--raio-p) !important}
+.m2 img{object-position:50% 26%}
+.m3{aspect-ratio:5/4;margin-left:-64px;box-shadow:0 0 0 8px #fff;position:relative;z-index:1}
+.m3 img{object-position:82% 34%}
+.sobre-texto{display:grid;gap:22px}
+.sobre-texto p{color:var(--tinta-suave);max-width:58ch}
+.sobre-assina{font-family:var(--mao);font-size:68px;line-height:.9;color:var(--azul);transform:rotate(-4deg);transform-origin:left;margin-top:6px}
+.fatos{display:flex;flex-wrap:wrap;gap:10px}
+.fatos li{padding:9px 16px;border-radius:999px;background:var(--gelo);font-size:14px;font-weight:600;color:var(--navy)}
+
+/* Atendimento: bloco navy */
+.como{background:var(--navy-fundo);color:#fff;border-radius:var(--raio-g);overflow:hidden;position:relative}
+.como .titulo em{color:var(--ceu)}
+.como .rotulo{color:var(--ceu)}
+.como .cabeca p{color:#B4C2E2}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.passo{padding:26px;border-radius:var(--raio-p);background:var(--navy);display:grid;gap:12px;align-content:start;transition:transform .4s var(--curva),background .4s var(--curva)}
+.passo:hover{transform:translateY(-6px);background:#1B2C4E}
+.passo i{font-style:normal;font-family:var(--titulo);font-weight:900;font-size:64px;line-height:.85;color:var(--azul-vivo)}
+.passo h3{font-size:19px;font-weight:700;line-height:1.2}
+.passo p{font-size:15px;color:#B4C2E2}
+
+/* Perguntas */
+.duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.perguntas{display:grid;gap:12px}
+.perguntas details{border-radius:var(--raio-p);background:var(--gelo);transition:background .3s}
+.perguntas details[open]{background:#E1EAFF}
+.perguntas summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:600;font-size:18px;border-radius:var(--raio-p)}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .4s var(--curva)}
+.perguntas details[open] summary::after{transform:rotate(45deg)}
+.perguntas details p{padding:0 24px 24px;color:var(--tinta-suave);max-width:62ch}
+
+/* Contato: bloco azul */
+.contato{background:var(--azul);color:#fff;border-radius:var(--raio-g);padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contato .titulo em{color:var(--ceu)}
+.contato-texto{display:grid;gap:22px}
+.contato-texto > p{color:#DCE6FF;max-width:44ch}
+.dados{display:grid;gap:14px;margin-top:10px;font-size:16px}
+.dados li{display:grid;gap:2px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.dados b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ceu)}
+.form{background:#fff;color:var(--tinta);border-radius:var(--raio-m);padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.form label{display:grid;gap:7px;font-size:14px;font-weight:600}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--linha);background:var(--gelo);font-size:16px}
+.form textarea{min-height:110px;resize:vertical}
+.form .botao{justify-content:center}
+.aviso{font-size:14.5px;font-weight:600;color:var(--azul);min-height:1.4em}
+
+/* Rodapé */
+.rodape{padding:44px 0 56px;font-size:14.5px;color:var(--tinta-suave)}
+.rodape .caixa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 40px}
+.rodape strong{font-family:var(--titulo);font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;color:var(--navy)}
+
+/* Movimento */
+@keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
+@keyframes surge{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes foto-sobe{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes assina{from{opacity:0;clip-path:inset(-20% 100% -20% 0)}to{opacity:1;clip-path:inset(-20% -10% -20% 0)}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:no-preference){
+  html:focus-within{scroll-behavior:smooth}
+  html.js .nome span > b{animation:sobe 1.1s var(--curva) both}
+  html.js .nome .l2 > b{animation-delay:.14s}
+  html.js .hero-foto{animation:foto-sobe 1.2s var(--curva) .35s both}
+  html.js .assinatura{animation:assina 1.3s var(--curva) .95s both}
+  html.js .hero .entra{animation:surge .9s var(--curva) both;animation-delay:calc(var(--i)*120ms + 600ms)}
+  .fita-trilho{animation:corre 28s linear infinite}
+  html.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--d,0)*100ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .passo.rv.on:hover{transform:translateY(-6px);transition-delay:0s}
+}
+
+/* Telas menores */
+@media (max-width:1040px){
+  .cartoes,.passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cartao{min-height:340px}
+  .sobre,.duas,.contato{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .caixa{width:min(100% - 32px,1320px)}
+  .hero-caixa{min-height:0;padding-top:104px;padding-bottom:0}
+  .hero{--nome:25vw}
+  .assinatura{left:8%;top:calc(104px + 40px + var(--nome)*1.02);font-size:15vw}
+  .hero-base{margin-top:0;padding-top:44px}
+  .hero-foto{position:relative;right:auto;width:min(78%,330px);margin:36px 0 0 auto}
+  .hero-oab{right:auto;left:0;bottom:36px}
+  .fita-area{margin-top:-22px}
+  .areas,.como,.contato{border-radius:var(--raio-m)}
+  .m3{margin-left:-36px}
+  .m2{margin-top:32px}
+}
+@media (max-width:520px){
+  .cartoes,.passos{grid-template-columns:1fr}
+  .cartao{min-height:290px}
+  .sobre-assina{font-size:54px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav em pílula: some ao descer, volta ao subir -->
+<header class="nav" id="nav">
+  <a class="nav-marca" href="#inicio">Henrique <b>Alves</b></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#areas">Áreas</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#atendimento">Atendimento</a>
+    <a href="#perguntas">Dúvidas</a>
+  </nav>
+  <a class="botao" href="#contato">Agendar conversa</a>
+</header>
+
+<main id="inicio">
+
+<!-- Hero: troque o nome nas duas linhas, a assinatura e a foto -->
+<section class="hero">
+  <div class="caixa hero-caixa">
+    <p class="rotulo hero-rotulo entra" style="--i:0">Advogado · Cível e Consumidor</p>
+    <h1 class="nome" aria-label="Henrique Alves, advogado">
+      <span class="l1"><b>Henrique</b></span>
+      <span class="l2"><b>Alves</b></span>
+    </h1>
+    <span class="assinatura" aria-hidden="true">Henrique Alves</span>
+    <div class="hero-base">
+      <p class="entra" style="--i:1">Contratos, relações de consumo e responsabilidade civil. Explico o seu caso em linguagem simples e digo com franqueza quais caminhos existem.</p>
+      <div class="hero-acoes entra" style="--i:2">
+        <a class="botao" href="#contato">Agendar uma conversa</a>
+        <a class="botao claro" href="#areas">Áreas de atuação</a>
+      </div>
+    </div>
+    <figure class="hero-foto">
+      <img src="../fotos/sorriso.webp" width="1100" height="1650" alt="Henrique Alves, advogado, de terno azul e óculos, sorrindo de braços cruzados">
+    </figure>
+    <p class="hero-oab entra" style="--i:4">OAB/PE 00.000</p>
+  </div>
+</section>
+
+<!-- Fita com as áreas (o segundo grupo é cópia para o laço) -->
+<div class="fita-area">
+  <div class="fita" aria-label="Assuntos atendidos">
+    <div class="fita-trilho">
+      <div class="fita-grupo"><span>Contratos</span><span>Direito do consumidor</span><span>Responsabilidade civil</span><span>Cobrança e execução</span><span>Planos de saúde</span><span>Bancos e cartões</span><span>Locação</span></div>
+      <div class="fita-grupo" aria-hidden="true"><span>Contratos</span><span>Direito do consumidor</span><span>Responsabilidade civil</span><span>Cobrança e execução</span><span>Planos de saúde</span><span>Bancos e cartões</span><span>Locação</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Áreas de atuação -->
+<div class="caixa">
+<section class="secao areas" id="areas" style="padding-inline:clamp(20px,4vw,56px)">
+  <div class="cabeca rv">
+    <p class="rotulo">Áreas de atuação</p>
+    <h2 class="titulo">No que eu <em>posso ajudar</em></h2>
+    <p>Quatro frentes do dia a dia de pessoas e pequenas empresas.</p>
+  </div>
+  <div class="cartoes">
+    <div class="rv"><a class="cartao" href="#contato">
+      <span class="cartao-num">01</span>
+      <h3>Contratos</h3>
+      <p>Elaboração, revisão e negociação de contratos de compra e venda, prestação de serviço e locação.</p>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+    </a></div>
+    <div class="rv" style="--d:1"><a class="cartao" href="#contato">
+      <span class="cartao-num">02</span>
+      <h3>Consumidor</h3>
+      <p>Cobrança indevida, produto com defeito, negativa de plano de saúde, problemas com bancos e companhias aéreas.</p>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+    </a></div>
+    <div class="rv" style="--d:2"><a class="cartao" href="#contato">
+      <span class="cartao-num">03</span>
+      <h3>Responsabilidade civil</h3>
+      <p>Pedidos de reparação por danos materiais e morais em acidentes, falhas de serviço e ofensas.</p>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+    </a></div>
+    <div class="rv" style="--d:3"><a class="cartao" href="#contato">
+      <span class="cartao-num">04</span>
+      <h3>Cobrança e execução</h3>
+      <p>Recuperação de valores por acordo, protesto ou ação judicial, e defesa de quem é cobrado.</p>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+    </a></div>
+  </div>
+</section>
+</div>
+
+<!-- Sobre, com mosaico de fotos -->
+<section class="secao" id="sobre">
+  <div class="caixa sobre">
+    <div class="mosaico rv">
+      <figure class="m1"><img src="../fotos/tijolo.webp" width="1100" height="1650" loading="lazy" alt="Henrique abotoando o paletó diante de uma parede de tijolos"></figure>
+      <figure class="m2"><img src="../fotos/notebook.webp" width="1100" height="1650" loading="lazy" alt="Henrique à mesa de trabalho com um notebook"></figure>
+      <figure class="m3"><img src="../fotos/quadro.webp" width="1100" height="1650" loading="lazy" alt="Henrique de perfil, escrevendo em um quadro branco"></figure>
+    </div>
+    <div class="sobre-texto">
+      <p class="rotulo rv">Sobre</p>
+      <h2 class="titulo rv" style="--d:1">Direito sem <em>juridiquês</em></h2>
+      <p class="rv" style="--d:2">Sou advogado em Petrolina/PE e atendo pessoas e pequenas empresas em questões cíveis e de consumo. Trabalho com poucos casos por vez para acompanhar cada um de perto.</p>
+      <p class="rv" style="--d:3">Antes de propor qualquer medida, estudo os documentos e explico os riscos. Você decide com informação.</p>
+      <ul class="fatos rv" style="--d:4">
+        <li>OAB/PE 00.000</li>
+        <li>12 anos de advocacia</li>
+        <li>Pós-graduado em Direito Civil</li>
+        <li>Atendimento on-line</li>
+      </ul>
+      <p class="sobre-assina rv" style="--d:5" aria-hidden="true">Henrique Alves</p>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona o atendimento -->
+<div class="caixa">
+<section class="secao como" id="atendimento" style="padding-inline:clamp(20px,4vw,56px)">
+  <div class="cabeca rv">
+    <p class="rotulo">Como funciona</p>
+    <h2 class="titulo">Quatro passos, <em>sem surpresa</em></h2>
+    <p>Você sabe desde o início o que vai acontecer e quem cuida do seu caso.</p>
+  </div>
+  <ol class="passos">
+    <li class="passo rv"><i>01</i><h3>Você conta o caso</h3><p>Por mensagem ou formulário, em poucas linhas. Eu respondo com as datas disponíveis.</p></li>
+    <li class="passo rv" style="--d:1"><i>02</i><h3>Conversa de análise</h3><p>Presencial ou por vídeo. Vejo os documentos e tiro as primeiras dúvidas.</p></li>
+    <li class="passo rv" style="--d:2"><i>03</i><h3>Plano por escrito</h3><p>Envio os caminhos possíveis, os riscos e a proposta de honorários.</p></li>
+    <li class="passo rv" style="--d:3"><i>04</i><h3>Acompanhamento</h3><p>A cada andamento relevante você recebe um aviso com a explicação.</p></li>
+  </ol>
+</section>
+</div>
+
+<!-- Perguntas frequentes -->
+<section class="secao" id="perguntas">
+  <div class="caixa duas">
+    <div class="cabeca rv">
+      <p class="rotulo">Dúvidas</p>
+      <h2 class="titulo">Perguntas <em>frequentes</em></h2>
+      <p>Informações gerais. Cada caso precisa de análise própria.</p>
+    </div>
+    <div class="perguntas rv">
+      <details open>
+        <summary>Preciso de advogado no Juizado Especial?</summary>
+        <p>Em causas de até 20 salários mínimos a lei dispensa advogado na primeira fase. Acima disso, e em qualquer recurso, a presença de advogado é obrigatória.</p>
+      </details>
+      <details>
+        <summary>Que documentos devo separar para a primeira conversa?</summary>
+        <p>Contrato ou comprovante da compra, conversas com a empresa, protocolos de atendimento, faturas e qualquer notificação recebida.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo tenho para reclamar de um produto com defeito?</summary>
+        <p>O Código de Defesa do Consumidor prevê 30 dias para produtos não duráveis e 90 dias para duráveis, contados da entrega ou da descoberta do defeito oculto.</p>
+      </details>
+      <details>
+        <summary>O atendimento pode ser todo on-line?</summary>
+        <p>Pode. As reuniões ocorrem por vídeo, os documentos são assinados de forma eletrônica e os processos tramitam em meio digital.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<div class="caixa">
+<section class="contato" id="contato">
+  <div class="contato-texto rv">
+    <h2 class="titulo">Vamos <em>conversar</em></h2>
+    <p>Descreva a situação em poucas linhas. O retorno costuma sair em até dois dias úteis.</p>
+    <ul class="dados">
+      <li><b>Endereço</b>Rua Exemplo, 000, sala 00, Centro, Petrolina/PE</li>
+      <li><b>Telefone</b>(87) 0000-0000</li>
+      <li><b>E-mail</b>contato@exemplo.adv.br</li>
+    </ul>
+  </div>
+  <form class="form rv" style="--d:1" id="form-contato" novalidate>
+    <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+    <label>Telefone ou e-mail<input type="text" name="contato" required></label>
+    <label>Assunto
+      <select name="assunto"><option>Contratos</option><option>Consumidor</option><option>Responsabilidade civil</option><option>Cobrança e execução</option><option>Outro</option></select>
+    </label>
+    <label>Mensagem<textarea name="mensagem"></textarea></label>
+    <button class="botao" type="submit">Enviar mensagem</button>
+    <p class="aviso" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</div>
+
+</main>
+
+<!-- Rodapé -->
+<footer class="rodape">
+  <div class="caixa">
+    <strong>Henrique Alves</strong>
+    <span>Advogado · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var movimento = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('.rv');
+  function mostrarTudo() { itens.forEach(function (el) { el.classList.add('on'); }); }
+  if ('IntersectionObserver' in window) {
+    var disparou = false;
+    var io = new IntersectionObserver(function (entradas) {
+      disparou = true;
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    itens.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { if (!disparou) mostrarTudo(); }, 2500);
+  } else { mostrarTudo(); }
+
+  // Nav: some ao descer, volta ao subir
+  var nav = document.getElementById('nav'), ultimo = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - ultimo) < 8) return;
+    nav.classList.toggle('some', y > ultimo && y > 240);
+    ultimo = y;
+  }, { passive: true });
+  nav.addEventListener('focusin', function () { nav.classList.remove('some'); });
+
+  // Cartões inclinam em 3D com o ponteiro (até 6 graus)
+  if (movimento && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.cartao').forEach(function (c) {
+      c.addEventListener('pointermove', function (ev) {
+        var r = c.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        c.classList.add('mexendo');
+        c.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () {
+        c.classList.remove('mexendo');
+        c.style.setProperty('--rx', '0deg');
+        c.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Formulário de demonstração
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    this.querySelector('.aviso').textContent = 'Modelo: aqui entra o envio da mensagem.';
+  });
+})();
+</script>
+</body>
+</html>

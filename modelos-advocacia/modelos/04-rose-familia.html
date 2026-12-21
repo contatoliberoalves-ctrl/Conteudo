@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caraciolo Alves Advocacia de Família · Divórcio, guarda, alimentos e sucessões</title>
+<meta name="description" content="Modelo de site para advocacia de família: divórcio, guarda, alimentos, inventário e planejamento sucessório.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter+Tight:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Ideia do layout: papel pontilhado em tons de rosa, serifa delicada, molduras com alças de seleção, selo girando e cartões com sombra sólida. */
+:root{
+  --fundo:#FBF6F5;
+  --tinta:#241B1D;
+  --tinta-suave:#6B5A5D;
+  --rosa:#E7A3AE;
+  --rose:#C99A9D;
+  --queimado:#C48A86;
+  --vinho:#6E2F3A;
+  --blush:#F7E9EA;
+  --branco:#FFFFFF;
+  --faixa:linear-gradient(90deg,var(--rosa) 0 25%,var(--rose) 25% 50%,var(--queimado) 50% 75%,var(--vinho) 75% 100%);
+  --titulo:'Gilda Display',Georgia,serif;
+  --texto:'Inter Tight',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --curva:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:90px}
+body{margin:0;background-color:var(--fundo);background-image:radial-gradient(rgba(110,47,58,.17) 1px,transparent 1.4px);background-size:22px 22px;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vinho);outline-offset:3px;border-radius:6px}
+.caixa{width:min(100% - 48px,1180px);margin-inline:auto}
+.secao{padding:clamp(72px,9vw,124px) 0}
+.micro{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho)}
+.titulo{font-family:var(--titulo);font-weight:400;line-height:1.08;font-size:clamp(34px,4.6vw,62px);letter-spacing:-.01em;text-wrap:balance}
+.titulo em{font-style:italic;color:var(--vinho)}
+.cabeca{display:grid;gap:16px;max-width:680px;margin-bottom:clamp(36px,5vw,60px)}
+.cabeca p{color:var(--tinta-suave);max-width:56ch}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;background:var(--vinho);color:var(--branco);font-weight:500;font-size:16px;border:1.5px solid var(--tinta);box-shadow:5px 5px 0 var(--rosa);cursor:pointer;transition:transform .3s var(--curva),box-shadow .3s var(--curva)}
+.botao:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--rosa)}
+.botao.claro{background:var(--branco);color:var(--tinta);box-shadow:5px 5px 0 var(--rose)}
+.faixa{height:8px;background:var(--faixa)}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(251,246,245,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(110,47,58,.18)}
+.topo .caixa{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.marca{font-family:var(--titulo);font-size:23px;line-height:1}
+.marca small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--vinho);margin-top:5px}
+.menu{display:flex;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.menu a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+.menu a:hover{border-color:var(--vinho)}
+.topo .botao{padding:10px 16px;font-size:14px;box-shadow:3px 3px 0 var(--rosa)}
+
+/* Hero */
+.hero .caixa{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,90px);align-items:center;padding-block:clamp(44px,6vw,88px) clamp(60px,7vw,100px)}
+.hero-texto{display:grid;gap:26px}
+.hero h1{font-family:var(--titulo);font-weight:400;line-height:1.04;font-size:clamp(40px,5.8vw,82px);letter-spacing:-.015em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--vinho)}
+.hero-texto > p{color:var(--tinta-suave);max-width:48ch;font-size:19px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:16px}
+.hero-notas{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--tinta-suave)}
+.hero-notas span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rosa);margin-right:9px}
+
+/* Moldura com alças de seleção */
+.moldura{position:relative;padding:14px;border:1px solid var(--vinho)}
+.moldura > i{position:absolute;width:11px;height:11px;background:var(--branco);border:1.5px solid var(--vinho)}
+.moldura > i:nth-of-type(1){left:-6px;top:-6px}
+.moldura > i:nth-of-type(2){right:-6px;top:-6px}
+.moldura > i:nth-of-type(3){left:-6px;bottom:-6px}
+.moldura > i:nth-of-type(4){right:-6px;bottom:-6px}
+.moldura figure{overflow:hidden;background:var(--blush)}
+.moldura img{width:100%;height:100%;object-fit:cover}
+.moldura .faixa{margin-top:14px}
+.hero-foto{position:relative;width:min(100%,460px);justify-self:end}
+.hero-foto figure{aspect-ratio:4/5;border-radius:999px 999px 22px 22px}
+.hero-foto img{object-position:50% 30%}
+.arco{position:absolute;z-index:-1;left:-12%;top:-7%;width:124%;aspect-ratio:1/1.1;border:1px dashed var(--queimado);border-radius:999px 999px 0 0;border-bottom:0}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--branco);border:1.5px solid var(--tinta);box-shadow:4px 4px 0 var(--rosa);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vinho)}
+.chip.c1{right:-18px;top:16%}
+.chip.c2{left:-30px;top:52%}
+.selo{position:absolute;z-index:3;left:-62px;bottom:-46px;width:148px;height:148px;display:grid;place-items:center;border-radius:50%;background:var(--vinho);color:var(--blush)}
+.selo svg{position:absolute;inset:0;width:100%;height:100%}
+.selo text{font-family:var(--mono);font-size:10.6px;letter-spacing:.16em;fill:currentColor}
+.selo b{font-family:var(--titulo);font-weight:400;font-size:38px;line-height:1}
+
+/* Áreas: cartões com sombra sólida deslocada */
+.cartoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+.cartao{grid-column:span 2;position:relative;background:var(--branco);border:1.5px solid var(--tinta);border-radius:20px;padding:26px 24px 28px;display:grid;gap:12px;align-content:start;box-shadow:7px 7px 0 var(--sombra,var(--rosa));transition:transform .35s var(--curva),box-shadow .35s var(--curva)}
+.cartao:nth-child(4),.cartao:nth-child(5){grid-column:span 3}
+.cartao:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--sombra,var(--rosa))}
+.cartao .meia-lua{width:54px;height:27px;border-radius:54px 54px 0 0;background:var(--sombra,var(--rosa));margin-bottom:6px}
+.cartao h3{font-family:var(--titulo);font-weight:400;font-size:28px;line-height:1.1}
+.cartao p{color:var(--tinta-suave);font-size:16px}
+.cartao .micro{position:absolute;right:22px;top:24px}
+
+/* Sobre */
+.sobre{background:var(--blush);border-block:1px solid rgba(110,47,58,.18)}
+.sobre .caixa{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.sobre-foto{position:relative;width:min(100%,430px)}
+.sobre-foto figure{aspect-ratio:4/5;border-radius:26px}
+.sobre-foto img{object-position:50% 18%}
+.sobre-foto .chip{right:-22px;bottom:17%}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto p{color:var(--tinta-suave);max-width:56ch}
+.valores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.valores li{padding:16px;background:var(--branco);border:1px solid rgba(110,47,58,.25);border-radius:16px;font-size:15px;color:var(--tinta-suave)}
+.valores b{display:block;font-family:var(--titulo);font-weight:400;font-size:21px;color:var(--tinta);margin-bottom:2px}
+
+/* Atendimento: barras que crescem */
+.passos{display:grid;gap:0;border-top:1px solid rgba(110,47,58,.25)}
+.passo{display:grid;grid-template-columns:70px minmax(0,.9fr) minmax(0,1.2fr);gap:10px clamp(16px,4vw,56px);align-items:center;padding:26px 0;border-bottom:1px solid rgba(110,47,58,.25)}
+.passo > span{font-family:var(--mono);font-size:13px;color:var(--vinho)}
+.passo h3{font-family:var(--titulo);font-weight:400;font-size:27px;line-height:1.15}
+.passo p{color:var(--tinta-suave);font-size:16px}
+.barra{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(201,154,157,.28);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:8px;background:var(--faixa);background-size:calc(100%/var(--v)) 100%;transform-origin:left center;width:calc(var(--v)*100%)}
+
+/* Mitos e verdades: acordeão por grid-template-rows */
+.duas{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,90px);align-items:start}
+.mitos{display:grid;gap:14px}
+.mito{background:var(--branco);border:1.5px solid var(--tinta);border-radius:18px;box-shadow:5px 5px 0 var(--rose);transition:box-shadow .35s var(--curva)}
+.mito.aberto{box-shadow:5px 5px 0 var(--vinho)}
+.mito h3{font:inherit}
+.mito button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;padding:20px 22px;background:none;border:0;cursor:pointer;font-family:var(--titulo);font-size:22px;line-height:1.2;border-radius:18px}
+.etiqueta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:999px;background:var(--blush);color:var(--vinho);border:1px solid var(--rose)}
+.etiqueta.verdade{background:var(--vinho);color:var(--blush);border-color:var(--vinho)}
+.mais{position:relative;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--tinta);transition:transform .4s var(--curva),background .3s}
+.mais::before,.mais::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--tinta);transform:translate(-50%,-50%)}
+.mais::after{transform:translate(-50%,-50%) rotate(90deg)}
+.mito.aberto .mais{transform:rotate(45deg);background:var(--rosa)}
+.mito-corpo{display:grid;grid-template-rows:1fr}
+.mito-corpo > div{overflow:hidden}
+.mito-corpo p{padding:0 22px 22px;color:var(--tinta-suave);max-width:60ch}
+html.js .mito:not(.aberto) .mito-corpo{grid-template-rows:0fr}
+html.js .mito:not(.aberto) .mito-corpo > div{visibility:hidden}
+
+/* Contato */
+.contato{background:var(--vinho);color:var(--blush)}
+.contato .caixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.contato .micro{color:var(--rosa)}
+.contato .titulo em{color:var(--rosa)}
+.contato .cabeca p{color:#E6CFD2}
+.dados{display:grid;gap:14px;font-size:16.5px}
+.dados li{display:grid;gap:2px;padding-top:14px;border-top:1px solid rgba(247,233,234,.25)}
+.dados b{font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.form{background:var(--fundo);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:22px;box-shadow:8px 8px 0 var(--rosa);padding:clamp(22px,3.2vw,40px);display:grid;gap:16px}
+.form label{display:grid;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--vinho)}
+.form input,.form select,.form textarea{width:100%;padding:13px 15px;border:1px solid var(--rose);border-radius:12px;background:var(--branco);font-family:var(--texto);font-size:16px;letter-spacing:0;text-transform:none;color:var(--tinta)}
+.form textarea{min-height:104px;resize:vertical}
+.form .botao{justify-content:center}
+.aviso{font-size:14.5px;color:var(--vinho);min-height:1.5em}
+
+/* Rodapé */
+.rodape{padding:36px 0 44px;font-size:14.5px;color:var(--tinta-suave)}
+.rodape .caixa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 36px}
+
+/* Movimento */
+@keyframes surge{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes abre{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes flutua{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
+@keyframes pousa{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  html:focus-within{scroll-behavior:smooth}
+  html.js .hero .entra{animation:surge .95s var(--curva) both;animation-delay:calc(var(--i)*120ms + 100ms)}
+  html.js .hero-foto .moldura{animation:surge 1.1s var(--curva) .25s both}
+  html.js .hero-foto figure{animation:abre 1.3s var(--curva) .45s both}
+  html.js .selo{animation:pousa .9s cubic-bezier(.2,1.4,.4,1) 1.1s both}
+  .selo svg{animation:gira 24s linear infinite}
+  .chip{animation:flutua 3.4s ease-in-out infinite alternate}
+  .chip.c2,.sobre-foto .chip{animation-duration:4.2s;animation-delay:-1.6s}
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--d,0)*90ms)}
+  html.js .rv.on{opacity:1;transform:none}
+  html.js .cartao.rv.on:hover{transform:translate(-3px,-3px);transition-delay:0s}
+  html.js .barra i{transform:scaleX(0);transition:transform 1.5s var(--curva) .25s}
+  html.js .rv.on .barra i{transform:scaleX(1)}
+  .mito-corpo{transition:grid-template-rows .5s var(--curva)}
+  html.js .mito:not(.aberto) .mito-corpo > div{transition:visibility 0s .5s}
+}
+
+/* Telas menores */
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .caixa,.sobre .caixa,.duas,.contato .caixa{grid-template-columns:1fr}
+  .hero-foto{justify-self:center;width:min(78%,400px);margin-top:20px}
+  .cartao,.cartao:nth-child(4),.cartao:nth-child(5){grid-column:span 3}
+  .cartao:nth-child(5){grid-column:span 6}
+  .sobre-foto{margin-inline:auto 22px}
+  .passo{grid-template-columns:50px minmax(0,1fr)}
+  .passo p{grid-column:2}
+}
+@media (max-width:600px){
+  .caixa{width:min(100% - 40px,1180px)}
+  .marca small{display:none}
+  .cartao,.cartao:nth-child(4),.cartao:nth-child(5){grid-column:span 6}
+  .valores{grid-template-columns:1fr}
+  .selo{left:-34px;bottom:-40px;width:116px;height:116px}
+  .selo b{font-size:28px}
+  .chip.c1{right:-26px}
+  .chip.c2{left:-30px;top:60%}
+  .mito button{grid-template-columns:minmax(0,1fr) auto;font-size:20px;padding:18px}
+  .mito .etiqueta{grid-column:1/-1;justify-self:start}
+  .mito-corpo p{padding:0 18px 20px}
+  .sobre-foto{margin-inline:0 22px;width:calc(100% - 22px)}
+}
+</style>
+</head>
+<body>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="#inicio">Caraciolo Alves<small>ADVOCACIA DE FAMÍLIA</small></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a>
+      <a href="#sobre">Quem atende</a>
+      <a href="#atendimento">Como funciona</a>
+      <a href="#mitos">Mitos e verdades</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- Hero: troque título, texto, chips e foto -->
+<section class="hero">
+  <div class="caixa">
+    <div class="hero-texto">
+      <p class="micro entra" style="--i:0">Direito de Família e Sucessões · Petrolina/PE</p>
+      <h1 class="entra" style="--i:1">Decisões de família pedem <em>calma</em> e boa orientação.</h1>
+      <p class="entra" style="--i:2">Divórcio, guarda, alimentos, inventário e planejamento sucessório. Atendimento reservado, com escuta atenta e explicações claras em cada etapa.</p>
+      <div class="hero-acoes entra" style="--i:3">
+        <a class="botao" href="#contato">Agendar uma conversa</a>
+        <a class="botao claro" href="#mitos">Mitos e verdades</a>
+      </div>
+      <div class="hero-notas entra" style="--i:4">
+        <span>OAB/PE 00.000</span><span>Presencial e on-line</span><span>Sigilo profissional</span>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="arco" aria-hidden="true"></div>
+      <div class="moldura">
+        <i></i><i></i><i></i><i></i>
+        <figure><img src="../fotos/notebook.webp" width="1100" height="1650" alt="Advogado sorrindo, sentado à mesa com um notebook, em ambiente iluminado"></figure>
+        <div class="faixa" aria-hidden="true"></div>
+      </div>
+      <span class="chip c1">Atendimento reservado</span>
+      <span class="chip c2">Família e Sucessões</span>
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 148 148">
+          <defs><path id="circulo" d="M74 74 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs>
+          <text><textPath href="#circulo">ESCUTA · SIGILO · CUIDADO · ORIENTAÇÃO · </textPath></text>
+        </svg>
+        <b>CA</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Áreas de atuação -->
+<section class="secao" id="areas">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="micro">Áreas de atuação</p>
+      <h2 class="titulo">Para cada momento da família, <em>um caminho</em></h2>
+      <p>Sempre que possível, priorizamos o acordo. Quando ele não vem, conduzimos o processo com firmeza e respeito.</p>
+    </div>
+    <div class="cartoes">
+      <article class="cartao rv" style="--sombra:var(--rosa)">
+        <span class="micro">01</span><div class="meia-lua"></div>
+        <h3>Divórcio</h3>
+        <p>Consensual ou litigioso, em cartório ou na Justiça. Partilha de bens, uso do nome e dissolução de união estável.</p>
+      </article>
+      <article class="cartao rv" style="--sombra:var(--rose);--d:1">
+        <span class="micro">02</span><div class="meia-lua"></div>
+        <h3>Guarda e convivência</h3>
+        <p>Definição ou revisão da guarda e do plano de convivência, com foco na rotina e no bem-estar dos filhos.</p>
+      </article>
+      <article class="cartao rv" style="--sombra:var(--queimado);--d:2">
+        <span class="micro">03</span><div class="meia-lua"></div>
+        <h3>Alimentos</h3>
+        <p>Fixação, revisão e cobrança de pensão alimentícia, para filhos, ex-cônjuges e pais idosos.</p>
+      </article>
+      <article class="cartao rv" style="--sombra:var(--vinho)">
+        <span class="micro">04</span><div class="meia-lua"></div>
+        <h3>Inventário</h3>
+        <p>Levantamento de bens e dívidas, partilha entre herdeiros e inventário em cartório quando todos estão de acordo.</p>
+      </article>
+      <article class="cartao rv" style="--sombra:var(--rosa);--d:1">
+        <span class="micro">05</span><div class="meia-lua"></div>
+        <h3>Planejamento sucessório</h3>
+        <p>Testamento, doação em vida e escolha do regime de bens, para organizar o patrimônio e reduzir conflitos no futuro.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="secao sobre" id="sobre">
+  <div class="caixa">
+    <div class="sobre-foto rv">
+      <div class="moldura">
+        <i></i><i></i><i></i><i></i>
+        <figure><img src="../fotos/sorriso.webp" width="1100" height="1650" loading="lazy" alt="Advogado de terno azul e óculos, sorrindo de braços cruzados"></figure>
+        <div class="faixa" aria-hidden="true"></div>
+      </div>
+      <span class="chip">Dr. André Alves · OAB/PE 00.000</span>
+    </div>
+    <div class="sobre-texto">
+      <p class="micro rv">Quem atende</p>
+      <h2 class="titulo rv" style="--d:1">Um escritório pequeno, <em>por escolha</em></h2>
+      <p class="rv" style="--d:2">A Caraciolo Alves atende apenas Direito de Família e Sucessões. São assuntos que mexem com a vida inteira de uma pessoa, e por isso cada caso é acompanhado de perto pelos sócios.</p>
+      <p class="rv" style="--d:3">A Dra. Marina Caraciolo conduz os casos de guarda e alimentos. O Dr. André Alves cuida de divórcios, inventários e planejamento sucessório.</p>
+      <ul class="valores rv" style="--d:4">
+        <li><b>Escuta</b>Primeiro entendemos a sua história.</li>
+        <li><b>Clareza</b>Explicações sem termos difíceis.</li>
+        <li><b>Discrição</b>O que é dito aqui fica aqui.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona o atendimento (--v = fração da barra) -->
+<section class="secao" id="atendimento">
+  <div class="caixa">
+    <div class="cabeca rv">
+      <p class="micro">Como funciona</p>
+      <h2 class="titulo">Um passo de cada vez, <em>no seu ritmo</em></h2>
+    </div>
+    <ol class="passos">
+      <li class="passo rv"><span>01/04</span><h3>Primeira conversa</h3><p>Você conta o que está acontecendo, sem pressa. Ouvimos e tiramos as dúvidas iniciais.</p><div class="barra" aria-hidden="true"><i style="--v:.25"></i></div></li>
+      <li class="passo rv"><span>02/04</span><h3>Orientação por escrito</h3><p>Enviamos um resumo com os caminhos possíveis, os documentos necessários e a proposta de honorários.</p><div class="barra" aria-hidden="true"><i style="--v:.5"></i></div></li>
+      <li class="passo rv"><span>03/04</span><h3>Tentativa de acordo</h3><p>Buscamos a solução consensual sempre que ela protege os seus interesses e os dos filhos.</p><div class="barra" aria-hidden="true"><i style="--v:.75"></i></div></li>
+      <li class="passo rv"><span>04/04</span><h3>Formalização e acompanhamento</h3><p>Escritura em cartório ou processo judicial. Você recebe notícia de cada andamento.</p><div class="barra" aria-hidden="true"><i style="--v:1"></i></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Mitos e verdades (acordeão) -->
+<section class="secao sobre" id="mitos">
+  <div class="caixa duas">
+    <div class="cabeca rv">
+      <p class="micro">Mitos e verdades</p>
+      <h2 class="titulo">O que se ouve por aí e <em>o que diz a lei</em></h2>
+      <p>Informações gerais. A sua situação pode ter detalhes que mudam a resposta.</p>
+    </div>
+    <div class="mitos rv">
+      <div class="mito aberto">
+        <h3><button type="button" aria-expanded="true" aria-controls="mito-1"><span class="etiqueta">MITO</span><span>Quem sai de casa perde o direito aos bens.</span><span class="mais" aria-hidden="true"></span></button></h3>
+        <div class="mito-corpo" id="mito-1"><div><p>A saída do lar, por si só, não retira o direito à partilha. O que define a divisão é o regime de bens e o que foi adquirido durante a união.</p></div></div>
+      </div>
+      <div class="mito">
+        <h3><button type="button" aria-expanded="false" aria-controls="mito-2"><span class="etiqueta verdade">VERDADE</span><span>O divórcio pode ser feito em cartório.</span><span class="mais" aria-hidden="true"></span></button></h3>
+        <div class="mito-corpo" id="mito-2"><div><p>Quando há acordo, o divórcio pode ser feito por escritura pública, com a presença de advogado. Havendo filhos menores, guarda, convivência e alimentos precisam estar resolvidos antes na Justiça.</p></div></div>
+      </div>
+      <div class="mito">
+        <h3><button type="button" aria-expanded="false" aria-controls="mito-3"><span class="etiqueta">MITO</span><span>Guarda compartilhada dispensa a pensão.</span><span class="mais" aria-hidden="true"></span></button></h3>
+        <div class="mito-corpo" id="mito-3"><div><p>A guarda compartilhada trata das decisões sobre a vida do filho. Os alimentos dependem das necessidades da criança e das possibilidades de cada genitor.</p></div></div>
+      </div>
+      <div class="mito">
+        <h3><button type="button" aria-expanded="false" aria-controls="mito-4"><span class="etiqueta">MITO</span><span>A pensão é sempre 30% do salário.</span><span class="mais" aria-hidden="true"></span></button></h3>
+        <div class="mito-corpo" id="mito-4"><div><p>A lei não fixa percentual. O valor é definido caso a caso, a partir do que o filho precisa e do que quem paga pode oferecer.</p></div></div>
+      </div>
+      <div class="mito">
+        <h3><button type="button" aria-expanded="false" aria-controls="mito-5"><span class="etiqueta verdade">VERDADE</span><span>O inventário tem prazo para ser aberto.</span><span class="mais" aria-hidden="true"></span></button></h3>
+        <div class="mito-corpo" id="mito-5"><div><p>O Código de Processo Civil prevê dois meses a contar do falecimento. O atraso pode gerar multa sobre o imposto de transmissão, conforme a lei de cada estado.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="secao contato" id="contato">
+  <div class="caixa">
+    <div class="rv">
+      <div class="cabeca">
+        <p class="micro">Contato</p>
+        <h2 class="titulo">Quando quiser conversar, <em>estamos aqui</em></h2>
+        <p>Escreva em poucas linhas. O retorno é feito pela própria equipe de advogados, com discrição.</p>
+      </div>
+      <ul class="dados">
+        <li><b>Endereço</b>Rua Exemplo, 000, sala 00, Centro, Petrolina/PE</li>
+        <li><b>Telefone</b>(87) 0000-0000</li>
+        <li><b>E-mail</b>contato@exemplo.adv.br</li>
+      </ul>
+    </div>
+    <form class="form rv" style="--d:1" id="form-contato" novalidate>
+      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>Telefone ou e-mail<input type="text" name="contato" required></label>
+      <label>Assunto
+        <select name="assunto"><option>Divórcio</option><option>Guarda e convivência</option><option>Alimentos</option><option>Inventário</option><option>Planejamento sucessório</option></select>
+      </label>
+      <label>Mensagem<textarea name="mensagem"></textarea></label>
+      <button class="botao" type="submit">Enviar mensagem</button>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Rodapé -->
+<div class="faixa" aria-hidden="true"></div>
+<footer class="rodape">
+  <div class="caixa">
+    <span class="marca">Caraciolo Alves</span>
+    <span>Caraciolo Alves Advocacia de Família · OAB/PE 00.000 · Petrolina/PE</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('.rv');
+  function mostrarTudo() { itens.forEach(function (el) { el.classList.add('on'); }); }
+  if ('IntersectionObserver' in window) {
+    var disparou = false;
+    var io = new IntersectionObserver(function (entradas) {
+      disparou = true;
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    itens.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { if (!disparou) mostrarTudo(); }, 2500);
+  } else { mostrarTudo(); }
+
+  // Acordeão de mitos e verdades: abre um, fecha os outros
+  var mitos = Array.prototype.slice.call(document.querySelectorAll('.mito'));
+  mitos.forEach(function (mito) {
+    mito.querySelector('button').addEventListener('click', function () {
+      var abrir = !mito.classList.contains('aberto');
+      mitos.forEach(function (m) {
+        var ativo = m === mito && abrir;
+        m.classList.toggle('aberto', ativo);
+        m.querySelector('button').setAttribute('aria-expanded', ativo ? 'true' : 'false');
+      });
+    });
+  });
+
+  // Formulário de demonstração
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    this.querySelector('.aviso').textContent = 'Modelo: aqui entra o envio da mensagem.';
+  });
+})();
+</script>
+</body>
+</html>

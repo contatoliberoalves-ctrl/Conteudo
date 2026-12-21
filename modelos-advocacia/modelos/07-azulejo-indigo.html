@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves &amp; Valença Advocacia Notarial · Escrituras, inventário e divórcio em cartório</title>
+<meta name="description" content="Modelo de site para advocacia notarial: escrituras, inventário e divórcio em cartório, atas notariais e apostila.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia: azulejo pernambucano. Mural de azulejos em SVG montado peça a peça na capa, faixas de azulejo como divisórias, tudo em índigo e gelo. */
+:root{
+  --indigo:#0E1170; --indigo-claro:#2A2FA8; --indigo-fundo:#060845;
+  --gelo:#E9EAF6; --fundo:#F3F4F9; --branco:#FFFFFF; --tinta:#12143F; --tinta-suave:#55588A; --fio:#D5D7EC;
+  --vermelho:#E0070F; --amarelo:#FCF10C;
+  --degrade:linear-gradient(150deg,var(--indigo-claro),var(--indigo-fundo));
+  --fonte:"Lexend",system-ui,sans-serif;
+  --curva:cubic-bezier(.2,.8,.2,1); --largura:1200px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:300 17px/1.65 var(--fonte);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;box-shadow:0 0 0 6px var(--indigo)}
+.miolo{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.rotulo{font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-claro)}
+section{padding:clamp(72px,9vw,120px) 0}
+.cabeca{display:grid;gap:16px;max-width:720px;margin-bottom:clamp(36px,5vw,56px)}
+.cabeca h2{font-size:clamp(30px,4vw,50px)}
+.cabeca p{color:var(--tinta-suave);max-width:58ch}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:6px;background:var(--indigo);color:#fff;font:500 15.5px/1 var(--fonte);border:1px solid var(--indigo);cursor:pointer;transition:transform .35s var(--curva),background-color .3s}
+.botao:hover{transform:translateY(-2px);background:var(--indigo-claro)}
+.botao.gelo{background:var(--gelo);color:var(--indigo);border-color:var(--gelo)}
+.botao.gelo:hover{background:#fff}
+.botao.vazado{background:transparent;border-color:rgba(255,255,255,.45)}
+.botao.vazado:hover{background:rgba(255,255,255,.1)}
+.simbolos{position:absolute;width:0;height:0;overflow:hidden}
+.mini{width:44px;height:44px;border-radius:3px;display:block}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:-.03em}
+.marca svg{width:32px;height:32px;border-radius:3px}
+.marca b{font-weight:600}
+.marca b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vermelho);margin-left:4px}
+.menu{display:flex;gap:28px;font-size:14.5px;font-weight:400}
+.menu a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.menu a:hover{border-color:var(--indigo)}
+.topo .botao{padding:12px 18px}
+
+/* Capa: texto + mural de azulejos */
+.capa{background:var(--degrade);color:#fff;padding:clamp(48px,6vw,88px) 0}
+.capa .miolo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.capa-texto{display:grid;gap:24px;justify-items:start}
+.capa .rotulo{color:var(--gelo);display:grid;gap:12px}
+.capa .rotulo::after{content:"";width:56px;height:2px;background:var(--amarelo)}
+.capa h1{font-size:clamp(36px,5.1vw,70px)}
+.capa p{font-size:clamp(16.5px,1.35vw,19px);color:rgba(255,255,255,.8);max-width:50ch}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.capa-fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:14px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.2);list-style:none;width:100%;font-size:14px;color:rgba(255,255,255,.75)}
+.capa-fatos b{display:block;font-weight:600;font-size:15.5px;color:#fff}
+.mural{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;perspective:1200px}
+.mural>svg{grid-column:1/-1;width:100%;aspect-ratio:1;border-radius:3px}
+.az{aspect-ratio:1;border-radius:3px;overflow:hidden;backface-visibility:hidden}
+.az i{display:block;width:100%;height:100%;transition:transform .7s var(--curva)}
+.az svg{display:block;width:100%;height:100%}
+.az:hover i{transform:rotate(90deg)}
+
+/* Faixa de azulejos */
+.faixa-az{display:block;width:100%;height:64px}
+
+/* Áreas: grade de células com fio, como azulejos */
+.areas-grade{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--fio);border-left:1px solid var(--fio);background:#fff}
+.area{padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:start;border-right:1px solid var(--fio);border-bottom:1px solid var(--fio);transition:background-color .35s}
+.area:hover{background:var(--gelo)}
+.area .mini{transition:transform .7s var(--curva)}
+.area:hover .mini{transform:rotate(90deg)}
+.area .rotulo{font-size:11.5px}
+.area h3{font-size:22px}
+.area p{font-size:15.5px;color:var(--tinta-suave)}
+
+/* Seletor: o que você precisa resolver? */
+.seletor{background:var(--gelo)}
+.seletor-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.opcoes{display:grid;gap:8px}
+.opcoes button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border-radius:6px;background:#fff;border:1px solid var(--fio);font-weight:400;font-size:16.5px;transition:background-color .3s,color .3s,transform .35s var(--curva)}
+.opcoes button::after{content:"";width:10px;height:10px;border-radius:2px;border:1.5px solid currentColor;transform:rotate(45deg);flex:none;transition:transform .5s var(--curva)}
+.opcoes button:hover{transform:translateX(4px)}
+.opcoes button[aria-selected="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo);font-weight:500}
+.opcoes button[aria-selected="true"]::after{background:var(--amarelo);border-color:var(--amarelo);transform:rotate(135deg)}
+.opcoes button:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px;box-shadow:0 0 0 5px var(--indigo)}
+.painel{background:#fff;border:1px solid var(--fio);border-radius:14px;padding:clamp(24px,3.2vw,44px);display:grid;gap:22px}
+.painel h3{font-size:clamp(25px,2.6vw,34px)}
+.painel>p{color:var(--tinta-suave);max-width:60ch}
+.painel-colunas{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:22px;border-top:1px solid var(--fio)}
+.painel h4{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-claro);margin-bottom:12px}
+.painel ul,.painel ol{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px}
+.painel ul li{padding-left:20px;position:relative}
+.painel ul li::before{content:"";position:absolute;left:2px;top:.58em;width:7px;height:7px;background:var(--indigo);transform:rotate(45deg)}
+.painel ol{counter-reset:etapa}
+.painel ol li{counter-increment:etapa;display:grid;grid-template-columns:30px 1fr;align-items:baseline}
+.painel ol li::before{content:counter(etapa,decimal-leading-zero);font-weight:600;font-size:13px;color:var(--indigo-claro)}
+.painel-nota{font-size:14.5px;padding:14px 16px;border-radius:6px;background:var(--fundo);border-left:2px solid var(--indigo)}
+.painel-nota b{font-weight:500}
+
+/* Sobre: retrato em moldura de anel duplo */
+.sobre-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(40px,7vw,104px);align-items:center}
+.moldura{margin:15px;border-radius:10px;box-shadow:0 0 0 7px var(--fundo),0 0 0 8px var(--indigo),0 0 0 14px var(--fundo),0 0 0 15px var(--indigo);position:relative}
+.moldura img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%;border-radius:10px}
+.moldura .mini{position:absolute;right:-26px;bottom:-26px;width:72px;height:72px;box-shadow:0 0 0 6px var(--fundo)}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto h2{font-size:clamp(30px,4vw,50px)}
+.sobre-texto p{color:var(--tinta-suave);max-width:58ch}
+.socios{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border-top:1px solid var(--fio)}
+.socios div{padding:18px 0;display:grid;gap:2px}
+.socios div+div{padding-left:24px;border-left:1px solid var(--fio)}
+.socios b{font-weight:500;font-size:17px}
+.socios span{font-size:14px;color:var(--tinta-suave)}
+
+/* Atendimento em degradê, com foto */
+.atende{background:var(--degrade);color:#fff}
+.atende .rotulo{color:var(--gelo)}
+.atende .cabeca p{color:rgba(255,255,255,.75)}
+.atende-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,72px);align-items:start}
+.passos{margin:0;padding:0;list-style:none;display:grid}
+.passos li{display:grid;grid-template-columns:72px 1fr;gap:8px 20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.2)}
+.passos li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.passos b{font-weight:600;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--gelo);grid-row:span 2}
+.passos h3{font-size:21px}
+.passos p{font-size:15.5px;color:rgba(255,255,255,.75);max-width:52ch}
+.atende-foto{border-radius:10px;overflow:hidden;border:6px solid rgba(255,255,255,.12)}
+.atende-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 24%}
+
+/* Perguntas */
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.duvidas-grade .cabeca{margin:0}
+details{border-top:1px solid var(--fio)}
+details:last-child{border-bottom:1px solid var(--fio)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-weight:500;font-size:18.5px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:1.5px solid var(--indigo);border-radius:2px;transform:rotate(45deg);transition:transform .5s var(--curva),background-color .3s}
+details[open] summary::after{transform:rotate(135deg);background:var(--indigo)}
+details p{padding:0 40px 24px 0;color:var(--tinta-suave);max-width:62ch}
+
+/* Contato */
+.contato{background:#fff;border-top:1px solid var(--fio)}
+.contato-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contato h2{font-size:clamp(32px,4.4vw,56px);margin:16px 0 28px}
+.dados{margin:0;padding:0;list-style:none;display:grid}
+.dados li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--fio);font-size:16px}
+.dados small{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-claro);padding-top:4px}
+.ficha{background:var(--fundo);border:1px solid var(--fio);border-radius:14px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.ficha label{display:grid;gap:6px;font-size:13.5px;font-weight:500}
+.ficha input,.ficha select,.ficha textarea{font:300 16px/1.4 var(--fonte);color:var(--tinta);background:#fff;border:1px solid var(--fio);border-radius:6px;padding:13px 14px;width:100%}
+.ficha textarea{min-height:100px;resize:vertical}
+.ficha .dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.aviso{font-size:14.5px;color:var(--indigo-claro);min-height:1.5em}
+
+.rodape{background:var(--indigo-fundo);color:rgba(255,255,255,.7);font-size:14px;padding:36px 0}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+
+/* Movimento: mural montado peça a peça, azulejos que giram em laço, reveals */
+@media (prefers-reduced-motion: no-preference){
+  html.js .az{opacity:0;transform:rotateY(-92deg) scale(.9);transition:opacity .5s linear,transform .9s var(--curva);transition-delay:calc(var(--d,0)*75ms + 200ms)}
+  html.js .pronto .az{opacity:1;transform:none}
+  .az.gira svg{animation:quarto 24s var(--curva) infinite;animation-delay:calc(var(--d,0)*-1.3s)}
+  @keyframes quarto{0%,20%{transform:rotate(0)}25%,45%{transform:rotate(90deg)}50%,70%{transform:rotate(180deg)}75%,95%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+  html.js .sobe{opacity:0;transform:translateY(22px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*100ms + 100ms)}
+  html.js .pronto .sobe{opacity:1;transform:none}
+  html.js [data-rev]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*80ms)}
+  html.js [data-rev].visto{opacity:1;transform:none}
+  .painel.troca>*{animation:entra .55s var(--curva) both}
+  .painel.troca>*:nth-child(2){animation-delay:60ms}.painel.troca>*:nth-child(3){animation-delay:120ms}.painel.troca>*:nth-child(4){animation-delay:180ms}
+  @keyframes entra{from{opacity:0;transform:translateY(12px)}}
+}
+
+@media (max-width:940px){
+  .menu{display:none}
+  .capa .miolo,.seletor-grade,.sobre-grade,.atende-grade,.duvidas-grade,.contato-grade{grid-template-columns:1fr}
+  .mural .az:nth-child(n+16){display:none}
+  .areas-grade{grid-template-columns:1fr 1fr}
+  .moldura{max-width:420px}
+  .atende-foto{max-width:420px}
+}
+@media (max-width:620px){
+  .areas-grade,.painel-colunas,.ficha .dupla,.socios{grid-template-columns:1fr}
+  .socios div+div{padding-left:0;border-left:0;border-top:1px solid var(--fio)}
+  .passos li{grid-template-columns:52px 1fr}
+  .passos b{font-size:30px}
+  .dados li{grid-template-columns:1fr;gap:2px}
+  details p{padding-right:0}
+  .faixa-az{height:48px}
+  .moldura .mini{right:-10px}
+}
+</style>
+</head>
+<body>
+
+<!-- Desenhos dos azulejos (troque as cores aqui para mudar o mural inteiro) -->
+<svg class="simbolos" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="az-a" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0E1170"/><circle r="50" fill="#E9EAF6"/><circle cx="100" r="50" fill="#E9EAF6"/><circle cy="100" r="50" fill="#E9EAF6"/><circle cx="100" cy="100" r="50" fill="#E9EAF6"/><path d="M50 28 72 50 50 72 28 50z" fill="#2A2FA8"/><circle cx="50" cy="50" r="6" fill="#E9EAF6"/></symbol>
+    <symbol id="az-b" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E9EAF6"/><path d="M50 4 96 50 50 96 4 50z" fill="#2A2FA8"/><path d="M50 24 76 50 50 76 24 50z" fill="none" stroke="#E9EAF6" stroke-width="3"/><circle cx="50" cy="50" r="8" fill="#E9EAF6"/><path d="M0 0h22L0 22zM100 0v22L78 0zM0 100V78l22 22zM100 100H78l22-22z" fill="#0E1170"/></symbol>
+    <symbol id="az-c" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2A2FA8"/><g fill="none" stroke="#E9EAF6" stroke-width="6"><circle r="90"/><circle r="66"/><circle r="42"/></g><circle r="20" fill="#E9EAF6"/></symbol>
+    <symbol id="az-d" viewBox="0 0 100 100"><rect width="100" height="100" fill="#FFFFFF"/><circle cx="100" cy="100" r="100" fill="#0E1170"/><circle cx="100" cy="100" r="64" fill="#E9EAF6"/><circle cx="100" cy="100" r="30" fill="#2A2FA8"/></symbol>
+    <pattern id="padrao" width="128" height="64" patternUnits="userSpaceOnUse"><use href="#az-a" width="64" height="64"/><use href="#az-b" x="64" width="64" height="64"/></pattern>
+    <pattern id="padrao-mural" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#az-a" width="100" height="100"/><use href="#az-b" x="100" width="100" height="100"/><use href="#az-b" y="100" width="100" height="100"/><use href="#az-a" x="100" y="100" width="100" height="100"/></pattern>
+  </defs>
+</svg>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#az-b"/></svg><b>Alves &amp; Valença</b></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#resolver">O que resolver</a><a href="#escritorio">Escritório</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Capa -->
+<section class="capa">
+  <div class="miolo">
+    <div class="capa-texto">
+      <span class="rotulo sobe" style="--i:0">Advocacia notarial · Petrolina/PE</span>
+      <h1 class="sobe" style="--i:1">Inventário, divórcio e escritura pela via do cartório.</h1>
+      <p class="sobe" style="--i:2">Assessoria jurídica em atos notariais. Analisamos os documentos, redigimos as minutas e acompanhamos você até a assinatura no tabelionato.</p>
+      <div class="capa-acoes sobe" style="--i:3">
+        <a class="botao gelo" href="#resolver">O que você precisa resolver?</a>
+        <a class="botao vazado" href="#contato">Agendar uma conversa</a>
+      </div>
+      <ul class="capa-fatos sobe" style="--i:4">
+        <li><b>Escrituras</b>compra e venda, doação, permuta</li>
+        <li><b>Família e sucessões</b>inventário e divórcio</li>
+        <li><b>Provas e documentos</b>atas e apostila</li>
+      </ul>
+    </div>
+    <!-- Mural: o script troca o desenho fixo por 25 azulejos soltos -->
+    <div class="mural" id="mural" aria-hidden="true">
+      <svg viewBox="0 0 500 500"><rect width="500" height="500" fill="url(#padrao-mural)"/></svg>
+    </div>
+  </div>
+</section>
+
+<svg class="faixa-az" aria-hidden="true"><rect width="100%" height="100%" fill="url(#padrao)"/></svg>
+
+<!-- Áreas -->
+<section id="areas">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Áreas de atuação</span>
+      <h2>Seis frentes do direito notarial.</h2>
+      <p>Atos feitos em cartório de notas têm fé pública e dispensam, em muitos casos, o processo judicial. O escritório cuida da parte jurídica de cada um deles.</p>
+    </div>
+    <div class="areas-grade">
+      <article class="area" data-rev style="--i:0"><svg class="mini" aria-hidden="true"><use href="#az-a"/></svg><span class="rotulo">01</span><h3>Escrituras públicas</h3><p>Compra e venda, doação, permuta e instituição de usufruto, com análise prévia da matrícula.</p></article>
+      <article class="area" data-rev style="--i:1"><svg class="mini" aria-hidden="true"><use href="#az-c"/></svg><span class="rotulo">02</span><h3>Inventário em cartório</h3><p>Levantamento de bens, cálculo do imposto, plano de partilha e escritura de inventário.</p></article>
+      <article class="area" data-rev style="--i:2"><svg class="mini" aria-hidden="true"><use href="#az-b"/></svg><span class="rotulo">03</span><h3>Divórcio em cartório</h3><p>Divórcio e dissolução de união estável consensuais, com partilha no mesmo ato.</p></article>
+      <article class="area" data-rev style="--i:3"><svg class="mini" aria-hidden="true"><use href="#az-d"/></svg><span class="rotulo">04</span><h3>Atas notariais</h3><p>Registro de conversas, páginas da internet e situações de fato para uso como prova.</p></article>
+      <article class="area" data-rev style="--i:4"><svg class="mini" aria-hidden="true"><use href="#az-a"/></svg><span class="rotulo">05</span><h3>Apostila e legalização</h3><p>Preparação de documentos brasileiros para uso no exterior e de documentos estrangeiros no Brasil.</p></article>
+      <article class="area" data-rev style="--i:5"><svg class="mini" aria-hidden="true"><use href="#az-c"/></svg><span class="rotulo">06</span><h3>Testamentos e procurações</h3><p>Testamento público, diretivas antecipadas e procurações com poderes específicos.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Seletor: os textos de cada opção ficam no objeto "casos" do script -->
+<section class="seletor" id="resolver">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Guia rápido</span>
+      <h2>O que você precisa resolver?</h2>
+      <p>Escolha a situação e veja os documentos mais pedidos e as etapas do ato. A lista exata depende de cada caso.</p>
+    </div>
+    <div class="seletor-grade" data-rev>
+      <div class="opcoes" role="tablist" aria-label="Situações">
+        <button role="tab" aria-selected="true" aria-controls="painel" data-caso="inventario">Fazer um inventário</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-caso="divorcio" tabindex="-1">Formalizar um divórcio</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-caso="escritura" tabindex="-1">Comprar ou vender um imóvel</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-caso="ata" tabindex="-1">Registrar uma prova</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-caso="apostila" tabindex="-1">Usar um documento no exterior</button>
+      </div>
+      <div class="painel" id="painel" role="tabpanel" aria-live="polite">
+        <h3>Inventário por escritura pública</h3>
+        <p>Havendo consenso entre os herdeiros, o inventário pode ser feito por escritura em cartório de notas, sem processo judicial.</p>
+        <div class="painel-colunas">
+          <div><h4>Documentos mais pedidos</h4><ul><li>Certidão de óbito</li><li>Documentos dos herdeiros e do cônjuge</li><li>Matrículas e documentos dos bens</li><li>Certidões negativas de débitos</li></ul></div>
+          <div><h4>Etapas</h4><ol><li>Levantamento de bens e herdeiros</li><li>Declaração e pagamento do ITCMD</li><li>Minuta da escritura e plano de partilha</li><li>Assinatura e registro dos bens</li></ol></div>
+        </div>
+        <p class="painel-nota"><b>Advogado:</b> a presença é obrigatória neste ato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section id="escritorio">
+  <div class="miolo sobre-grade">
+    <div class="moldura" data-rev>
+      <img src="../fotos/tijolo.webp" alt="Advogado de terno azul abotoando o paletó, sorrindo, diante de uma parede de tijolos" width="1100" height="1650" loading="lazy">
+      <svg class="mini" aria-hidden="true"><use href="#az-b"/></svg>
+    </div>
+    <div class="sobre-texto" data-rev style="--i:1">
+      <span class="rotulo">O escritório</span>
+      <h2>Dois sócios, um balcão de cartório como rotina.</h2>
+      <p>O Alves &amp; Valença trabalha com atos notariais todos os dias. Conhecemos as exigências dos tabelionatos e preparamos a documentação para que a assinatura aconteça sem idas e vindas.</p>
+      <p>O atendimento é feito pelos próprios sócios, do primeiro contato à entrega do traslado.</p>
+      <div class="socios">
+        <div><b>Rafael Alves</b><span>OAB/PE 00.000 · Notarial e sucessões</span></div>
+        <div><b>Marina Valença</b><span>OAB/PE 00.000 · Família e imobiliário</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Atendimento -->
+<section class="atende" id="atendimento">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Como funciona o atendimento</span>
+      <h2>Da primeira conversa ao traslado.</h2>
+      <p>Cada etapa tem um responsável e um prazo estimado, informados por escrito.</p>
+    </div>
+    <div class="atende-grade">
+      <ol class="passos">
+        <li data-rev style="--i:0"><b>01</b><h3>Conversa inicial</h3><p>Entendemos a situação e dizemos se o ato pode ser feito em cartório.</p></li>
+        <li data-rev style="--i:1"><b>02</b><h3>Lista de documentos</h3><p>Você recebe a relação do que reunir e onde pedir cada certidão.</p></li>
+        <li data-rev style="--i:2"><b>03</b><h3>Minuta e conferência</h3><p>Redigimos a minuta, revisamos com você e enviamos ao tabelionato.</p></li>
+        <li data-rev style="--i:3"><b>04</b><h3>Assinatura e registro</h3><p>Acompanhamos a assinatura, presencial ou eletrônica, e os registros seguintes.</p></li>
+      </ol>
+      <div class="atende-foto" data-rev style="--i:2"><img src="../fotos/notebook.webp" alt="Advogado sentado à mesa com notebook, sorrindo" width="1100" height="1650" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<svg class="faixa-az" aria-hidden="true"><rect width="100%" height="100%" fill="url(#padrao)"/></svg>
+
+<!-- Perguntas frequentes -->
+<section id="duvidas">
+  <div class="miolo duvidas-grade">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Perguntas frequentes</span>
+      <h2>Antes de ir ao cartório.</h2>
+    </div>
+    <div data-rev style="--i:1">
+      <details open><summary>Posso escolher qualquer cartório de notas?</summary><p>Sim. A escolha do tabelionato é livre para escrituras, inventários e divórcios, qualquer que seja o endereço das partes ou dos bens.</p></details>
+      <details><summary>Quando o inventário precisa ir ao juiz?</summary><p>Quando há conflito entre os herdeiros. Havendo testamento ou herdeiro incapaz, a via do cartório depende de requisitos próprios, que analisamos na primeira conversa.</p></details>
+      <details><summary>A assinatura pode ser a distância?</summary><p>Pode. Os atos notariais eletrônicos são assinados por videoconferência, com certificado digital emitido pelo próprio cartório.</p></details>
+      <details><summary>O que é o traslado?</summary><p>É a primeira cópia fiel da escritura, entregue às partes logo após a assinatura. Tem o mesmo valor do ato lavrado no livro.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="contato" id="contato">
+  <div class="miolo contato-grade">
+    <div data-rev>
+      <span class="rotulo">Contato</span>
+      <h2>Agende uma conversa.</h2>
+      <ul class="dados">
+        <li><small>Endereço</small>Rua Exemplo, 000, sala 00 · Centro · Petrolina/PE</li>
+        <li><small>Telefone</small>(87) 0000-0000</li>
+        <li><small>E-mail</small>contato@exemplo.adv.br</li>
+        <li><small>Horário</small>Segunda a sexta, das 9h às 18h</li>
+      </ul>
+    </div>
+    <form class="ficha" id="ficha" data-rev style="--i:1" novalidate>
+      <div class="dupla">
+        <label>Nome<input name="nome" autocomplete="name" required></label>
+        <label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Assunto
+        <select name="assunto"><option>Inventário</option><option>Divórcio</option><option>Escritura de imóvel</option><option>Ata notarial</option><option>Apostila</option><option>Outro</option></select>
+      </label>
+      <label>Mensagem<textarea name="mensagem"></textarea></label>
+      <button class="botao" type="submit" style="justify-self:start">Enviar</button>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span>Alves &amp; Valença Advocacia Notarial · OAB/PE 00.000</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mural: 25 azulejos em grade 5x5. Cada letra é um desenho, cada número é o giro (x 90 graus).
+  var mapa = ['a0','b0','c0','a0','d1', 'b0','d2','a0','c1','b0', 'c3','a0','b0','a0','c2', 'a0','c0','d0','b0','a0', 'd3','b0','a0','c3','b0'];
+  var giram = [2, 6, 9, 13, 17, 20, 23];
+  var mural = document.getElementById('mural');
+  var ns = 'http://www.w3.org/2000/svg';
+  mural.textContent = '';
+  mapa.forEach(function(codigo, i){
+    var peca = document.createElement('div');
+    peca.className = 'az' + (giram.indexOf(i) > -1 ? ' gira' : '');
+    peca.style.setProperty('--d', (i % 5) + Math.floor(i / 5));
+    var giro = document.createElement('i');
+    giro.style.rotate = (Number(codigo[1]) * 90) + 'deg';
+    var svg = document.createElementNS(ns, 'svg');
+    var uso = document.createElementNS(ns, 'use');
+    uso.setAttribute('href', '#az-' + codigo[0]);
+    svg.appendChild(uso); giro.appendChild(svg); peca.appendChild(giro); mural.appendChild(peca);
+  });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('pronto'); }); });
+
+  // Seletor: troque aqui os textos de cada situação
+  var casos = {
+    inventario: { titulo: 'Inventário por escritura pública', resumo: 'Havendo consenso entre os herdeiros, o inventário pode ser feito por escritura em cartório de notas, sem processo judicial.',
+      docs: ['Certidão de óbito', 'Documentos dos herdeiros e do cônjuge', 'Matrículas e documentos dos bens', 'Certidões negativas de débitos'],
+      etapas: ['Levantamento de bens e herdeiros', 'Declaração e pagamento do ITCMD', 'Minuta da escritura e plano de partilha', 'Assinatura e registro dos bens'], nota: 'a presença é obrigatória neste ato.' },
+    divorcio: { titulo: 'Divórcio consensual em cartório', resumo: 'Quando há acordo, o divórcio pode ser lavrado em cartório de notas, com a partilha de bens no mesmo ato.',
+      docs: ['Certidão de casamento atualizada', 'Documentos pessoais do casal', 'Pacto antenupcial, se houver', 'Documentos dos bens a partilhar'],
+      etapas: ['Conversa sobre partilha, nome e pensão', 'Minuta do acordo', 'Assinatura no tabelionato', 'Averbação no registro civil'], nota: 'a presença é obrigatória neste ato.' },
+    escritura: { titulo: 'Escritura de compra e venda', resumo: 'A transferência de imóveis pede escritura pública na maior parte dos casos, seguida do registro na matrícula.',
+      docs: ['Matrícula atualizada do imóvel', 'Documentos de compradores e vendedores', 'Certidões fiscais e de ações', 'Guia do ITBI'],
+      etapas: ['Análise da matrícula e das certidões', 'Minuta e conferência das cláusulas', 'Lavratura no tabelionato', 'Registro no cartório de imóveis'], nota: 'a presença é facultativa. A análise prévia dos documentos é recomendável.' },
+    ata: { titulo: 'Ata notarial', resumo: 'A ata registra, com fé pública, aquilo que o tabelião constata: conversas, páginas da internet, o estado de um imóvel.',
+      docs: ['Documento de identidade', 'Aparelho ou endereço eletrônico a verificar', 'Indicação precisa do que deve constar'],
+      etapas: ['Definição do que será constatado', 'Agendamento com o tabelião', 'Constatação e lavratura', 'Uso da ata como prova'], nota: 'a presença é facultativa. A orientação ajuda a definir o que a ata deve conter.' },
+    apostila: { titulo: 'Apostila de Haia', resumo: 'A apostila valida documentos públicos brasileiros para uso nos países que assinaram a Convenção da Haia.',
+      docs: ['Documento original ou certidão recente', 'Tradução juramentada, quando exigida', 'Indicação do país de destino'],
+      etapas: ['Conferência das exigências do país de destino', 'Reconhecimento de firma, se preciso', 'Apostilamento em cartório autorizado', 'Entrega ou envio do documento'], nota: 'a presença é facultativa.' }
+  };
+  var painel = document.getElementById('painel');
+  var botoes = Array.from(document.querySelectorAll('.opcoes button'));
+  function lista(itens){ return itens.map(function(t){ return '<li>' + t + '</li>'; }).join(''); }
+  function escolher(botao, focar){
+    var c = casos[botao.dataset.caso];
+    botoes.forEach(function(b){ var ativo = b === botao; b.setAttribute('aria-selected', ativo); b.tabIndex = ativo ? 0 : -1; });
+    painel.innerHTML = '<h3>' + c.titulo + '</h3><p>' + c.resumo + '</p><div class="painel-colunas"><div><h4>Documentos mais pedidos</h4><ul>' + lista(c.docs) +
+      '</ul></div><div><h4>Etapas</h4><ol>' + lista(c.etapas) + '</ol></div></div><p class="painel-nota"><b>Advogado:</b> ' + c.nota + '</p>';
+    painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca');
+    if (focar) botao.focus();
+  }
+  botoes.forEach(function(botao, i){
+    botao.addEventListener('click', function(){ escolher(botao); });
+    botao.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); escolher(botoes[(i + 1) % botoes.length], true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); escolher(botoes[(i - 1 + botoes.length) % botoes.length], true); }
+    });
+  });
+
+  // Reveals com failsafe
+  var itens = document.querySelectorAll('[data-rev]');
+  function mostrarTudo(){ itens.forEach(function(el){ el.classList.add('visto'); }); document.body.classList.add('pronto'); }
+  if ('IntersectionObserver' in window){
+    var olho = new IntersectionObserver(function(entradas){
+      window.__viu = true; entradas.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('visto'); olho.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    itens.forEach(function(el){ olho.observe(el); });
+    setTimeout(function(){ if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+  } else { mostrarTudo(); }
+
+  // Formulário do modelo: não envia nada
+  document.getElementById('ficha').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

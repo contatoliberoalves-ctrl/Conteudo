@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodrigues Filho Advocacia Extrajudicial · Usucapião, inventário e retificação em cartório</title>
+<meta name="description" content="Modelo de site para advocacia extrajudicial: usucapião extrajudicial, retificação de registro, inventário extrajudicial e união estável.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&family=Spline+Sans+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Ideia: livro de registro. Cada seção é uma folha protocolada (01 a 06), com margem à esquerda, fios duplos, campos de formulário e carimbos azuis que batem na página. */
+:root{
+  --papel:#F4F1E8; --papel-fundo:#ECE8DB; --tinta:#16181D; --tinta-suave:#55574F;
+  --carimbo:#23408F; --fio:#CFC9BA; --protocolo:#B3261E;
+  --titulo:"Young Serif",Georgia,serif; --texto:"Public Sans",system-ui,sans-serif; --mono:"Spline Sans Mono",ui-monospace,monospace;
+  --curva:cubic-bezier(.2,.8,.2,1); --largura:1240px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.62 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--carimbo);outline-offset:3px}
+.miolo{width:min(100% - 40px,var(--largura));margin-inline:auto}
+.mono{font:400 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave)}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:2px;border:1.5px solid var(--carimbo);background:var(--carimbo);color:#fff;font:600 15.5px/1 var(--texto);cursor:pointer;transition:transform .35s var(--curva),background-color .3s,color .3s}
+.botao:hover{background:var(--tinta);border-color:var(--tinta);transform:translateY(-2px)}
+.botao.fino{background:transparent;color:var(--carimbo)}
+.botao.fino:hover{background:var(--carimbo);color:#fff;border-color:var(--carimbo)}
+.filtros{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(244,241,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:3px double var(--fio)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.marca{display:grid;line-height:1.1}
+.marca b{font:400 21px/1.1 var(--titulo)}
+.menu{display:flex;gap:26px;font-size:15px;font-weight:500}
+.menu a{position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--carimbo);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva)}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+.topo .botao{padding:12px 18px;white-space:nowrap}
+
+/* Folha: margem de livro à esquerda + conteúdo */
+.folha{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--fio)}
+.margem{border-right:3px double var(--fio);padding:clamp(48px,6vw,88px) 20px 40px 0}
+.margem-dentro{position:sticky;top:104px;display:grid;gap:10px}
+.margem b{font:400 52px/1 var(--titulo);color:var(--carimbo)}
+.conteudo{padding:clamp(48px,6vw,88px) 0 clamp(64px,8vw,112px) clamp(24px,4vw,56px);min-width:0}
+.cabeca{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(32px,4.5vw,56px)}
+.cabeca h2{font-size:clamp(30px,3.8vw,50px)}
+.cabeca p{color:var(--tinta-suave);max-width:60ch}
+/* Linha de formulário que se preenche */
+.linha{position:relative;height:1px;background:var(--fio)}
+.linha::after{content:"";position:absolute;inset:0;background:var(--tinta);transform-origin:left}
+
+/* 01 Capa */
+.capa-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
+.capa-texto{display:grid;gap:26px;justify-items:start}
+.campos{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0;width:100%}
+.campos div{display:grid;gap:4px;min-width:86px;position:relative;padding-bottom:7px}
+.campos dt{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+.campos dd{margin:0;font:500 17px/1.2 var(--mono)}
+.campos .linha{position:absolute;left:0;right:0;bottom:0}
+.campos .numero{color:var(--protocolo)}
+.capa h1{font-size:clamp(36px,4.7vw,68px)}
+.capa-texto>p{font-size:clamp(17px,1.35vw,19.5px);color:var(--tinta-suave);max-width:52ch}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.quadro{position:relative;border:1px solid var(--tinta);padding:10px;background:var(--papel)}
+.quadro img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.06);mix-blend-mode:multiply}
+.capa .quadro img{object-position:72% 40%}
+.quadro figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:9px}
+figure{margin:0}
+
+/* Carimbos */
+.carimbo{position:absolute;color:var(--carimbo);mix-blend-mode:multiply;filter:url(#falha);pointer-events:none;transform:rotate(var(--r,-8deg))}
+.carimbo.redondo{width:clamp(120px,13vw,172px);aspect-ratio:1}
+.carimbo.redondo svg{width:100%;height:100%;display:block}
+.carimbo.reto{display:grid;gap:3px;justify-items:center;padding:9px 16px 8px;border:3px double currentColor;border-radius:3px;font:800 clamp(17px,1.8vw,23px)/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.carimbo.reto small{font:500 10px/1 var(--mono);letter-spacing:.12em}
+
+/* 02 Áreas: tabela de livro */
+.livro{position:relative}
+.livro-topo,.ato{display:grid;grid-template-columns:86px minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr);gap:8px 28px;align-items:baseline}
+.livro-topo{padding:0 0 12px;border-bottom:3px double var(--tinta)}
+.ato{position:relative;padding:28px 0;border-bottom:1px solid var(--fio);transition:background-color .3s}
+.ato::before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:3px;background:var(--carimbo);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--curva)}
+.ato:hover::before{transform:scaleY(1)}
+.ato .termo{font:500 15px/1.4 var(--mono);color:var(--carimbo)}
+.ato h3{font-size:clamp(23px,2.2vw,29px)}
+.ato p{font-size:16px;color:var(--tinta-suave);max-width:54ch}
+.livro .carimbo{right:1%;top:-86px;--r:7deg}
+
+/* 03 Sobre */
+.sobre-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.sobre .quadro img{object-position:50% 14%}
+.sobre .carimbo{right:-34px;bottom:34px;--r:12deg}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto h2{font-size:clamp(30px,3.8vw,50px)}
+.sobre-texto p{color:var(--tinta-suave);max-width:58ch}
+.assinatura{display:grid;gap:6px;margin-top:8px;max-width:340px}
+.assinatura svg{width:320px;max-width:100%;height:auto;overflow:visible}
+.assinatura path{fill:none;stroke:var(--carimbo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* 04 Atendimento */
+.etapas{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.6vw,36px)}
+.etapas li{display:grid;gap:12px;align-content:start}
+.etapas .linha{margin-bottom:8px}
+.etapas h3{font-size:23px}
+.etapas p{font-size:15.5px;color:var(--tinta-suave)}
+.etapas .mono{display:flex;align-items:center;gap:10px}
+.etapas .mono svg{width:18px;height:18px;flex:none}
+.etapas .mono rect{fill:none;stroke:var(--tinta);stroke-width:1.2}
+.etapas .mono path{fill:none;stroke:var(--carimbo);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* 05 Perguntas */
+.duvidas{max-width:860px}
+details{border-bottom:1px solid var(--fio)}
+details:first-child{border-top:3px double var(--tinta)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr 24px;align-items:baseline;gap:8px;padding:22px 0;font:400 clamp(19px,1.8vw,23px)/1.25 var(--titulo)}
+summary::-webkit-details-marker{display:none}
+summary .mono{color:var(--carimbo);font-size:13.5px}
+summary::after{content:"+";font:400 24px/1 var(--mono);color:var(--carimbo);transition:transform .45s var(--curva);justify-self:center}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 32px 24px 72px;color:var(--tinta-suave);max-width:64ch}
+
+/* 06 Contato: requerimento */
+.contato-grade{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.requerimento{position:relative;background:#FBF9F3;border:1px solid var(--tinta);padding:clamp(22px,3vw,40px);display:grid;gap:22px}
+.requerimento label{display:grid;gap:4px;font:400 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+.requerimento input,.requerimento select,.requerimento textarea{font:400 17px/1.4 var(--texto);color:var(--tinta);background:transparent;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:8px 0;width:100%}
+.requerimento textarea{min-height:92px;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,var(--fio) 31px 32px);line-height:32px;padding:0;border-bottom:0}
+.requerimento .dupla{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.requerimento .carimbo{right:20px;bottom:20px;--r:-9deg;display:none}
+.requerimento.recebido .carimbo{display:grid}
+.aviso{font-size:14.5px;color:var(--carimbo);min-height:1.5em}
+.dados{margin:0;padding:0;list-style:none;display:grid}
+.dados li{display:grid;gap:3px;padding:16px 0;border-bottom:1px solid var(--fio)}
+.dados li:first-child{border-top:3px double var(--tinta)}
+
+.rodape{padding:30px 0 36px}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+
+/* Movimento: carimbo que bate, assinatura que se desenha, linhas que se preenchem */
+@media (prefers-reduced-motion: no-preference){
+  html.js [data-bate]{opacity:0}
+  html.js [data-bate].visto,.requerimento.recebido .carimbo{animation:bate .75s cubic-bezier(.3,1.45,.5,1) .3s both}
+  .requerimento.recebido .carimbo{animation-delay:0s}
+  @keyframes bate{0%{opacity:0;transform:scale(1.6) rotate(calc(var(--r,-8deg) - 14deg))}45%{opacity:1}60%{transform:scale(.95) rotate(var(--r,-8deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,-8deg))}}
+  html.js .linha::after{transform:scaleX(0);transition:transform 1.2s var(--curva);transition-delay:calc(var(--i,0)*110ms + 150ms)}
+  html.js .visto .linha::after,html.js .linha.visto::after,html.js .pronto .capa .linha::after{transform:scaleX(1)}
+  html.js .traco path{stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.3,1) .3s}
+  html.js .traco.visto path,html.js .visto .traco path{stroke-dashoffset:0}
+  html.js .etapas .traco path{transition-duration:.5s;transition-delay:calc(var(--i,0)*110ms + .9s)}
+  html.js .sobe{opacity:0;transform:translateY(20px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*100ms + 100ms)}
+  html.js .pronto .sobe{opacity:1;transform:none}
+  html.js [data-rev]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js [data-rev].visto{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .menu{display:none}
+  .folha{grid-template-columns:1fr}
+  .margem{border-right:0;border-bottom:3px double var(--fio);padding:22px 0 12px}
+  .margem-dentro{position:static;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px}
+  .margem b{font-size:34px}
+  .conteudo{padding-left:0;padding-top:36px}
+  .capa-grade,.sobre-grade,.contato-grade{grid-template-columns:1fr}
+  .capa .quadro,.sobre .quadro{max-width:440px}
+  .etapas{grid-template-columns:1fr 1fr}
+  .livro-topo{display:none}
+  .livro{border-top:3px double var(--tinta)}
+  .ato{grid-template-columns:64px 1fr}
+  .ato p,.ato>.mono{grid-column:2}
+  .ato::before{display:none}
+  .sobre .carimbo{right:-10px}
+  .livro .carimbo{top:auto;bottom:-44px;right:0}
+}
+@media (max-width:560px){
+  .etapas,.requerimento .dupla{grid-template-columns:1fr}
+  summary{grid-template-columns:44px 1fr 24px}
+  details p{padding:0 0 22px 52px}
+  .margem-dentro span:last-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Textura de tinta falhada dos carimbos -->
+<svg class="filtros" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="falha" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="ruido"/>
+      <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.45" result="mascara"/>
+      <feComposite in="SourceGraphic" in2="mascara" operator="in"/>
+    </filter>
+    <symbol id="redondo" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path id="arco" d="M100 100m-68 0a68 68 0 1 1 136 0a68 68 0 1 1-136 0" fill="none"/>
+      <text font-family="Public Sans,sans-serif" font-weight="600" font-size="11.5" letter-spacing="1.1" fill="currentColor"><textPath href="#arco">CONFERE COM O ORIGINAL · ADVOCACIA EXTRAJUDICIAL ·</textPath></text>
+      <text x="100" y="108" text-anchor="middle" font-family="Young Serif,serif" font-size="40" fill="currentColor">RF</text>
+      <text x="100" y="128" text-anchor="middle" font-family="Spline Sans Mono,monospace" font-weight="500" font-size="9.5" letter-spacing="1" fill="currentColor">OAB/PE 00.000</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Topo -->
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio"><b>Rodrigues Filho</b><span class="mono">Advocacia extrajudicial</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#areas">Áreas</a><a href="#advogado">O advogado</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Perguntas</a>
+    </nav>
+    <a class="botao fino" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio" class="miolo">
+
+<!-- 01 Capa -->
+<section class="folha capa">
+  <aside class="margem"><div class="margem-dentro"><b>01</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 001</span></div></aside>
+  <div class="conteudo capa-grade">
+    <div class="capa-texto">
+      <dl class="campos sobe" style="--i:0">
+        <div><dt>Livro</dt><dd>A-01</dd><span class="linha" style="--i:1"></span></div>
+        <div><dt>Folha</dt><dd>001</dd><span class="linha" style="--i:2"></span></div>
+        <div><dt>Termo</dt><dd class="numero">0001</dd><span class="linha" style="--i:3"></span></div>
+        <div><dt>Comarca</dt><dd>Petrolina/PE</dd><span class="linha" style="--i:4"></span></div>
+      </dl>
+      <h1 class="sobe" style="--i:1">O que o cartório pode resolver sem processo judicial.</h1>
+      <p class="sobe" style="--i:2">Usucapião, inventário, retificação de registro e união estável pela via extrajudicial, com acompanhamento jurídico em cada etapa.</p>
+      <div class="capa-acoes sobe" style="--i:3">
+        <a class="botao" href="#contato">Agendar uma conversa</a>
+        <a class="botao fino" href="#areas">Consultar o livro de áreas</a>
+      </div>
+    </div>
+    <figure class="quadro sobe" style="--i:2">
+      <img src="../fotos/quadro.webp" alt="Advogado de perfil escrevendo em um quadro branco" width="1100" height="1650">
+      <figcaption><span class="mono">Fl. 001</span><span class="mono">Rodrigues Filho, advogado</span></figcaption>
+      <span class="carimbo redondo" data-bate style="left:7%;top:9%;--r:-11deg" aria-hidden="true"><svg><use href="#redondo"/></svg></span>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 Áreas -->
+<section class="folha" id="areas">
+  <aside class="margem"><div class="margem-dentro"><b>02</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 014</span></div></aside>
+  <div class="conteudo">
+    <div class="cabeca" data-rev>
+      <span class="mono">Áreas de atuação</span>
+      <h2>Quatro atos, lançados um a um.</h2>
+      <p>O escritório atua apenas com procedimentos feitos em cartório. Cada linha abaixo é uma frente de trabalho.</p>
+    </div>
+    <div class="livro" data-rev>
+      <span class="carimbo reto" data-bate aria-hidden="true">Protocolado<small>Livro A · Nº 0002</small></span>
+      <div class="livro-topo"><span class="mono">Termo</span><span class="mono">Ato</span><span class="mono">Do que se trata</span><span class="mono">Onde tramita</span></div>
+      <article class="ato"><span class="termo">0001</span><h3>Usucapião extrajudicial</h3><p>Reconhecimento da propriedade de imóvel pela posse prolongada, com ata notarial, planta e anuência dos confrontantes.</p><span class="mono">Tabelionato de notas e registro de imóveis</span></article>
+      <article class="ato"><span class="termo">0002</span><h3>Retificação de registro</h3><p>Correção de medidas, confrontações e dados de proprietários na matrícula, além de erros em certidões civis.</p><span class="mono">Registro de imóveis e registro civil</span></article>
+      <article class="ato"><span class="termo">0003</span><h3>Inventário extrajudicial</h3><p>Partilha de bens por escritura pública quando há consenso entre os herdeiros, com cálculo e recolhimento do imposto.</p><span class="mono">Tabelionato de notas</span></article>
+      <article class="ato"><span class="termo">0004</span><h3>União estável</h3><p>Escritura declaratória, escolha do regime de bens, registro no livro E e dissolução consensual.</p><span class="mono">Tabelionato de notas e registro civil</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Sobre -->
+<section class="folha sobre" id="advogado">
+  <aside class="margem"><div class="margem-dentro"><b>03</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 027</span></div></aside>
+  <div class="conteudo sobre-grade">
+    <figure class="quadro" data-rev>
+      <img src="../fotos/serio.webp" alt="Retrato em preto e branco do advogado, de terno e óculos, braços cruzados" width="1100" height="1650" loading="lazy">
+      <figcaption><span class="mono">Fl. 027</span><span class="mono">OAB/PE 00.000</span></figcaption>
+      <span class="carimbo redondo" data-bate aria-hidden="true"><svg><use href="#redondo"/></svg></span>
+    </figure>
+    <div class="sobre-texto" data-rev style="--i:1">
+      <span class="mono">O advogado</span>
+      <h2>Quem lê a matrícula antes de você assinar.</h2>
+      <p>André Rodrigues Filho é advogado, OAB/PE 00.000, com atuação voltada aos registros públicos e ao direito notarial. Trabalha com tabelionatos e ofícios de registro de Petrolina e região.</p>
+      <p>O escritório é pequeno por escolha. Cada caso é conduzido pelo próprio advogado, que explica as exigências do cartório em linguagem simples.</p>
+      <div class="assinatura">
+        <svg class="traco" viewBox="0 0 300 100" role="img" aria-label="Assinatura do advogado">
+          <path pathLength="1" d="M12 62C28 20 46 12 44 44S30 92 56 58 78 22 86 50 72 88 100 52C110 34 124 36 121 56S136 72 150 46C160 30 168 60 184 48S214 42 236 50M30 84C96 72 190 70 284 78"/>
+        </svg>
+        <span class="linha"></span>
+        <span class="mono">André Rodrigues Filho · Advogado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Atendimento -->
+<section class="folha" id="atendimento">
+  <aside class="margem"><div class="margem-dentro"><b>04</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 033</span></div></aside>
+  <div class="conteudo">
+    <div class="cabeca" data-rev>
+      <span class="mono">Como funciona o atendimento</span>
+      <h2>Do primeiro documento ao registro.</h2>
+      <p>Quatro etapas, com uma lista de conferência entregue por escrito em cada uma.</p>
+    </div>
+    <ol class="etapas" data-rev>
+      <li style="--i:0"><span class="linha" style="--i:0"></span><span class="mono"><svg class="traco" viewBox="0 0 18 18" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="16.8"/><path pathLength="1" d="M4 9.5 7.8 13 14 5"/></svg>Etapa 01</span><h3>Conversa e triagem</h3><p>Você apresenta o caso. Verificamos se ele cabe na via extrajudicial.</p></li>
+      <li style="--i:1"><span class="linha" style="--i:1"></span><span class="mono"><svg class="traco" viewBox="0 0 18 18" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="16.8"/><path pathLength="1" d="M4 9.5 7.8 13 14 5"/></svg>Etapa 02</span><h3>Documentos</h3><p>Listamos certidões, plantas e declarações e indicamos onde pedir cada uma.</p></li>
+      <li style="--i:2"><span class="linha" style="--i:2"></span><span class="mono"><svg class="traco" viewBox="0 0 18 18" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="16.8"/><path pathLength="1" d="M4 9.5 7.8 13 14 5"/></svg>Etapa 03</span><h3>Requerimento</h3><p>Redigimos o pedido, protocolamos no cartório e respondemos às exigências.</p></li>
+      <li style="--i:3"><span class="linha" style="--i:3"></span><span class="mono"><svg class="traco" viewBox="0 0 18 18" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="16.8"/><path pathLength="1" d="M4 9.5 7.8 13 14 5"/></svg>Etapa 04</span><h3>Registro</h3><p>Concluído o ato, você recebe a certidão ou a matrícula atualizada.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 05 Perguntas -->
+<section class="folha" id="duvidas">
+  <aside class="margem"><div class="margem-dentro"><b>05</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 041</span></div></aside>
+  <div class="conteudo">
+    <div class="cabeca" data-rev>
+      <span class="mono">Perguntas frequentes</span>
+      <h2>O que mais perguntam no balcão.</h2>
+    </div>
+    <div class="duvidas" data-rev>
+      <details open><summary><span class="mono">Nº 1</span>Usucapião em cartório vale o mesmo que na Justiça?</summary><p>Sim. O registro feito ao final do procedimento extrajudicial transfere a propriedade com o mesmo efeito de uma sentença.</p></details>
+      <details><summary><span class="mono">Nº 2</span>Preciso de advogado para ir ao cartório?</summary><p>Na usucapião e no inventário extrajudiciais a lei exige advogado. Nos demais atos a presença é facultativa.</p></details>
+      <details><summary><span class="mono">Nº 3</span>E se um vizinho não assinar a planta?</summary><p>O cartório notifica o confrontante. O silêncio dele, depois do prazo legal, é tratado como concordância. Havendo impugnação, o caso pode seguir ao juiz.</p></details>
+      <details><summary><span class="mono">Nº 4</span>Quanto tempo leva um procedimento?</summary><p>Depende do ato, dos documentos e das exigências do cartório. Na primeira conversa apresentamos as etapas previstas para o seu caso.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Contato -->
+<section class="folha" id="contato">
+  <aside class="margem"><div class="margem-dentro"><b>06</b><span class="mono">Protocolo</span><span class="mono">Lv. A · Fl. 050</span></div></aside>
+  <div class="conteudo">
+    <div class="cabeca" data-rev>
+      <span class="mono">Contato</span>
+      <h2>Preencha o requerimento.</h2>
+      <p>Conte em poucas linhas o que precisa. O retorno é feito pelo próprio advogado.</p>
+    </div>
+    <div class="contato-grade">
+      <form class="requerimento" id="requerimento" data-rev novalidate>
+        <div class="dupla">
+          <label>Nome completo<input name="nome" autocomplete="name" required></label>
+          <label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Ato de interesse
+          <select name="ato"><option>Usucapião extrajudicial</option><option>Retificação de registro</option><option>Inventário extrajudicial</option><option>União estável</option></select>
+        </label>
+        <label>Relato<textarea name="relato"></textarea></label>
+        <button class="botao" type="submit" style="justify-self:start">Protocolar pedido</button>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+        <span class="carimbo reto" aria-hidden="true">Recebido<small>Modelo de demonstração</small></span>
+      </form>
+      <ul class="dados" data-rev style="--i:1">
+        <li><span class="mono">Endereço</span>Rua Exemplo, 000, sala 00 · Centro · Petrolina/PE</li>
+        <li><span class="mono">Telefone</span>(87) 0000-0000</li>
+        <li><span class="mono">E-mail</span>contato@exemplo.adv.br</li>
+        <li><span class="mono">Expediente</span>Segunda a sexta, das 8h às 17h</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span class="mono">Rodrigues Filho Advocacia Extrajudicial · OAB/PE 00.000</span>
+    <span class="mono">Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('pronto'); }); });
+
+  // Reveals, carimbos, linhas e traços: tudo recebe .visto ao entrar na tela (com failsafe)
+  var itens = document.querySelectorAll('[data-rev],[data-bate],.linha,.traco');
+  function mostrarTudo(){ itens.forEach(function(el){ el.classList.add('visto'); }); document.body.classList.add('pronto'); }
+  if ('IntersectionObserver' in window){
+    var olho = new IntersectionObserver(function(entradas){
+      window.__viu = true; entradas.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('visto'); olho.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    itens.forEach(function(el){ olho.observe(el); });
+    setTimeout(function(){ if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+  } else { mostrarTudo(); }
+
+  // Formulário do modelo: não envia nada, só bate o carimbo
+  var req = document.getElementById('requerimento');
+  req.addEventListener('submit', function(e){
+    e.preventDefault();
+    req.classList.remove('recebido'); void req.offsetWidth; req.classList.add('recebido');
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>

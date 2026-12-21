@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alves Advocacia do Servidor · Concursos públicos e servidores</title>
+<meta name="description" content="Modelo de site para advocacia em concursos públicos: recursos administrativos, nomeação e posse, PAD e remoção.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ideia: edital lido como dado. Títulos condensados em caixa alta, fios finos no lugar de cartões, numerais enormes e uma ficha que se preenche conforme a situação escolhida. */
+:root{
+  --cafe:#2A1B15; --cafe-claro:#36241C; --papel:#F6F2EC; --tinta:#1E1511; --tinta-suave:#6B5B52;
+  --cobalto:#2F62D9; --cobalto-escuro:#1D45A8; --espuma:#C9D8FA; --caramelo:#E9B77F; --borda:#E3DCD2;
+  --titulo:"Big Shoulders Display","Arial Narrow",sans-serif; --texto:"Sora",system-ui,sans-serif;
+  --curva:cubic-bezier(.2,.8,.2,1); --largura:1240px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16.5px/1.65 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--cobalto);outline-offset:3px}
+.escura :focus-visible{outline-color:var(--caramelo)}
+.miolo{width:min(100% - 40px,var(--largura));margin-inline:auto;position:relative}
+.rotulo{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalto)}
+.escura .rotulo{color:var(--caramelo)}
+section{padding:clamp(72px,9vw,120px) 0}
+.cabeca{display:grid;gap:16px;max-width:820px;margin-bottom:clamp(32px,4.5vw,56px)}
+.cabeca h2{font-size:clamp(44px,6.4vw,88px)}
+.cabeca p{color:var(--tinta-suave);max-width:58ch}
+.escura{position:relative;background:var(--cafe);color:var(--papel);overflow:hidden}
+.escura .cabeca p{color:rgba(246,242,236,.72)}
+.mosaico{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(100deg,rgba(0,0,0,.35),#000 70%)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.num{font-family:var(--titulo);font-weight:900;font-variant-numeric:tabular-nums;line-height:.85}
+.botao{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:4px;background:var(--cobalto);color:#fff;font:600 15px/1 var(--texto);border:1px solid var(--cobalto);cursor:pointer;white-space:nowrap;transition:transform .35s var(--curva),background-color .3s}
+.botao:hover{background:var(--cobalto-escuro);transform:translateY(-2px)}
+.botao.fio{background:transparent;border-color:rgba(246,242,236,.4)}
+.botao.fio:hover{background:rgba(246,242,236,.1)}
+
+/* Topo */
+.topo{position:sticky;top:0;z-index:40;background:var(--cafe);color:var(--papel);border-bottom:1px solid rgba(246,242,236,.14)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.marca{display:flex;align-items:baseline;gap:10px}
+.marca b{font:900 30px/1 var(--titulo);text-transform:uppercase;letter-spacing:.01em}
+.marca span{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--caramelo)}
+.menu{display:flex;gap:28px;font-size:14.5px;font-weight:500}
+.menu a{transition:color .3s}
+.menu a:hover{color:var(--caramelo)}
+.topo .botao{padding:12px 18px}
+
+/* Capa */
+.capa{padding:clamp(48px,6vw,88px) 0 clamp(56px,7vw,96px)}
+.capa .miolo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:center}
+.capa-texto{display:grid;gap:26px;justify-items:start}
+.capa h1{font-size:clamp(56px,9.6vw,136px)}
+.capa h1 em{display:block;font-style:normal;color:var(--caramelo)}
+.capa-texto p{font-size:clamp(16.5px,1.3vw,19px);color:rgba(246,242,236,.8);max-width:52ch}
+.capa-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.medalha{position:relative;justify-self:center;width:min(100%,380px)}
+.medalha img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 10%;border-radius:50%;filter:grayscale(1) contrast(1.05);box-shadow:0 0 0 8px var(--cafe),0 0 0 11px var(--cobalto)}
+.medalha span{position:absolute;right:0;bottom:6%;background:var(--caramelo);color:var(--tinta);padding:9px 14px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+
+/* Faixa de fatos, separados por fios */
+.fatos{padding:0;border-bottom:1px solid var(--borda)}
+.fatos ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.fatos li{padding:34px 24px 32px;border-left:1px solid var(--borda);display:grid;gap:10px;align-content:start}
+.fatos li:first-child{border-left:0;padding-left:0}
+.fatos .num{font-size:clamp(60px,6.4vw,92px);color:var(--cobalto)}
+.fatos .num small{font:600 14px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta);margin-left:8px}
+.fatos p{font-size:14.5px;color:var(--tinta-suave);max-width:28ch}
+
+/* Situação: seletor + ficha que se preenche */
+.situacao-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.opcoes{display:grid;border-top:2px solid var(--tinta)}
+.opcoes button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:8px;padding:19px 4px;border-bottom:1px solid var(--borda);font-weight:500;font-size:17px;color:var(--tinta-suave);transition:color .3s,transform .4s var(--curva)}
+.opcoes button span{font:900 22px/1 var(--titulo);font-variant-numeric:tabular-nums;color:var(--borda);transition:color .3s}
+.opcoes button::after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background-color .3s,transform .4s var(--curva)}
+.opcoes button:hover{color:var(--tinta);transform:translateX(6px)}
+.opcoes button[aria-selected="true"]{color:var(--tinta);font-weight:600}
+.opcoes button[aria-selected="true"] span{color:var(--cobalto)}
+.opcoes button[aria-selected="true"]::after{background:var(--cobalto);border-color:var(--cobalto);transform:scale(1.3)}
+.opcoes button:focus-visible{outline:3px solid var(--cobalto);outline-offset:-3px}
+.ficha-dados{margin:0;border-top:2px solid var(--tinta)}
+.ficha-dados>div{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--borda);align-items:start}
+.ficha-dados dt{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalto);padding-top:5px}
+.ficha-dados dd{margin:0}
+.ficha-dados ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.ficha-dados li{padding-left:16px;position:relative}
+.ficha-dados li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1.5px;background:var(--cobalto)}
+.prazo{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px}
+.prazo .num{font-size:clamp(88px,10vw,136px);color:var(--tinta);min-width:2.1ch}
+.prazo b{font:600 14px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;padding-bottom:12px}
+.prazo p{flex:1 1 220px;font-size:14.5px;color:var(--tinta-suave);padding-bottom:6px}
+.regua{margin-top:clamp(36px,5vw,56px)}
+.regua-topo{display:flex;justify-content:space-between;gap:12px;margin-bottom:34px}
+.regua-trilho{container-type:inline-size;position:relative;height:28px;border-bottom:2px solid var(--tinta);background:repeating-linear-gradient(90deg,var(--tinta) 0 1px,transparent 1px calc(100%/24))}
+.regua-trilho::after{content:"";position:absolute;right:0;bottom:0;width:1px;height:100%;background:var(--tinta)}
+.marcador{position:absolute;left:0;top:0;bottom:0;width:0;transform:translateX(calc(var(--pos,1)*100cqw));transition:transform 1s var(--curva)}
+.marcador i{position:absolute;left:-1.5px;bottom:-2px;width:3px;height:46px;background:var(--cobalto)}
+.marcador b{position:absolute;left:0;bottom:50px;transform:translateX(calc(var(--pos,1)*-100%));background:var(--cobalto);color:#fff;font:600 12px/1 var(--texto);padding:6px 8px;border-radius:2px;white-space:nowrap}
+.regua-marcas{position:relative;height:26px;margin-top:8px;font-size:12.5px;font-weight:500;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+.regua-marcas span{position:absolute;transform:translateX(-50%)}
+.regua-marcas span:first-child{transform:none}
+.regua-marcas span:last-child{transform:translateX(-100%)}
+.ressalva{margin-top:18px;font-size:13.5px;color:var(--tinta-suave);max-width:70ch}
+
+/* Áreas: linhas com numeral */
+.areas{border-top:1px solid var(--borda)}
+.area{display:grid;grid-template-columns:130px minmax(0,4fr) minmax(0,6fr);gap:12px 32px;align-items:baseline;padding:30px 0;border-top:1px solid var(--borda);transition:transform .5s var(--curva)}
+.area:first-of-type{border-top:2px solid var(--tinta)}
+.area:last-of-type{border-bottom:1px solid var(--borda)}
+.area .num{font-size:clamp(64px,7vw,100px);color:var(--espuma);transition:color .35s}
+.area:hover{transform:translateX(10px)}
+.area:hover .num{color:var(--cobalto)}
+.area h3{font-size:clamp(30px,3.4vw,46px)}
+.area p{color:var(--tinta-suave);max-width:58ch}
+
+/* Sobre, em banda escura */
+.sobre-grade{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.moldura{border:1px solid rgba(246,242,236,.3);padding:10px}
+.moldura img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:58% 30%;filter:grayscale(1) contrast(1.05)}
+.sobre-texto{display:grid;gap:20px}
+.sobre-texto h2{font-size:clamp(44px,6vw,84px)}
+.sobre-texto h2 em{font-style:normal;color:var(--caramelo)}
+.sobre-texto p{color:rgba(246,242,236,.78);max-width:58ch}
+.linhas{margin:10px 0 0;padding:0;list-style:none}
+.linhas li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:1px solid rgba(246,242,236,.2);font-size:15.5px}
+.linhas b{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--caramelo);padding-top:4px}
+
+/* Atendimento */
+.passos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--tinta)}
+.passos li{padding:26px 24px 0;border-left:1px solid var(--borda);display:grid;gap:12px;align-content:start}
+.passos li:first-child{border-left:0;padding-left:0}
+.passos .num{font-size:64px;color:var(--cobalto)}
+.passos h3{font-size:30px}
+.passos p{font-size:15px;color:var(--tinta-suave)}
+
+/* Perguntas */
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+.duvidas-grade .cabeca{margin:0}
+details{border-bottom:1px solid var(--borda)}
+details:first-child{border-top:2px solid var(--tinta)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:17.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--cobalto),var(--cobalto)) center/100% 2px no-repeat,linear-gradient(var(--cobalto),var(--cobalto)) center/2px 100% no-repeat;transition:transform .45s var(--curva)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;color:var(--tinta-suave);max-width:62ch}
+
+/* Contato */
+.contato-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.contato h2{font-size:clamp(48px,7vw,100px);margin:14px 0 28px}
+.envio{background:var(--papel);color:var(--tinta);padding:clamp(22px,3vw,38px);border-radius:4px;display:grid;gap:16px}
+.envio label{display:grid;gap:6px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.envio input,.envio select,.envio textarea{font:400 16px/1.4 var(--texto);color:var(--tinta);background:#fff;border:1px solid var(--borda);border-radius:4px;padding:13px 14px;width:100%}
+.envio textarea{min-height:100px;resize:vertical}
+.envio .dupla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.aviso{font-size:14px;color:var(--cobalto-escuro);min-height:1.5em}
+
+.rodape{background:var(--cafe-claro);color:rgba(246,242,236,.7);font-size:13.5px;padding:30px 0}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+
+/* Movimento: reveals discretos; aqui a assinatura é a ficha interativa */
+@media (prefers-reduced-motion: no-preference){
+  html.js .sobe{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*110ms + 100ms)}
+  html.js .pronto .sobe{opacity:1;transform:none}
+  html.js .capa h1.sobe{clip-path:inset(0 0 100% 0);opacity:1;transition:clip-path 1.1s var(--curva) .1s,transform 1.1s var(--curva) .1s}
+  html.js .pronto .capa h1.sobe{clip-path:inset(-10% -5% -10% -5%)}
+  html.js [data-rev]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+  html.js [data-rev].visto{opacity:1;transform:none}
+  .ficha-dados.troca dd{animation:entra .5s var(--curva) both}
+  .ficha-dados.troca>div:nth-child(2) dd{animation-delay:70ms}.ficha-dados.troca>div:nth-child(3) dd{animation-delay:140ms}.ficha-dados.troca>div:nth-child(4) dd{animation-delay:210ms}
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}}
+}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .capa .miolo,.situacao-grade,.sobre-grade,.duvidas-grade,.contato-grade{grid-template-columns:1fr}
+  .medalha{width:240px;justify-self:start;margin:8px}
+  .fatos ul,.passos{grid-template-columns:1fr 1fr}
+  .fatos li:nth-child(3),.passos li:nth-child(3){border-left:0;padding-left:0}
+  .fatos li:nth-child(n+3){border-top:1px solid var(--borda)}
+  .passos li{padding-bottom:26px}
+  .passos li:nth-child(n+3){border-top:1px solid var(--borda)}
+  .area{grid-template-columns:90px 1fr}
+  .area p{grid-column:2}
+  .moldura{max-width:400px}
+}
+@media (max-width:560px){
+  .ficha-dados>div,.linhas li,.envio .dupla{grid-template-columns:1fr}
+  .fatos li{padding:24px 14px 22px}
+  .fatos li:nth-child(odd){padding-left:0}
+  .area{grid-template-columns:1fr;gap:6px}
+  .area p{grid-column:1}
+  .passos{grid-template-columns:1fr}
+  .passos li{border-left:0;padding-left:0;border-top:1px solid var(--borda)}
+  .passos li:first-child{border-top:0}
+  .marca span{display:none}
+  details p{padding-right:0}
+  .regua-marcas span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Mosaico das bandas escuras (calçada portuguesa geométrica) -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="calcada" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0 22 22 0 44zM44 0 22 22 44 44z" fill="none" stroke="#F6F2EC" stroke-width="1.4"/>
+      <path d="M22 3 29 10 22 17 15 10zM22 27 29 34 22 41 15 34z" fill="#F6F2EC"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- Topo -->
+<header class="topo escura">
+  <div class="miolo">
+    <a class="marca" href="#inicio"><b>Alves</b><span>Advocacia do Servidor</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#situacao">Sua situação</a><a href="#areas">Áreas</a><a href="#advogado">O advogado</a><a href="#atendimento">Atendimento</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="botao" href="#contato">Agendar conversa</a>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- Capa -->
+<section class="capa escura">
+  <svg class="mosaico" aria-hidden="true"><rect width="100%" height="100%" fill="url(#calcada)"/></svg>
+  <div class="miolo">
+    <div class="capa-texto">
+      <span class="rotulo sobe" style="--i:0">Concursos públicos e servidores · Petrolina/PE</span>
+      <h1 class="sobe">O edital tem prazo. <em>A sua defesa também.</em></h1>
+      <p class="sobe" style="--i:3">Recursos administrativos, nomeação e posse, processo administrativo disciplinar e remoção. Atuação voltada a candidatos e servidores públicos.</p>
+      <div class="capa-acoes sobe" style="--i:4">
+        <a class="botao" href="#situacao">Qual é a sua situação?</a>
+        <a class="botao fio" href="#contato">Agendar uma conversa</a>
+      </div>
+    </div>
+    <div class="medalha sobe" style="--i:3">
+      <img src="../fotos/livro.webp" alt="Advogado em pé, de terno e óculos, segurando um livro" width="1100" height="1650">
+      <span>OAB/PE 00.000</span>
+    </div>
+  </div>
+</section>
+
+<!-- Fatos: prazos previstos em lei (o número anima de 0 até o valor de data-n) -->
+<section class="fatos" aria-label="Prazos legais de referência">
+  <div class="miolo">
+    <ul>
+      <li data-rev style="--i:0"><span class="num"><span data-n="120">120</span><small>dias</small></span><p>para impetrar mandado de segurança, contados da ciência do ato.</p></li>
+      <li data-rev style="--i:1"><span class="num"><span data-n="30">30</span><small>dias</small></span><p>para tomar posse depois da nomeação, na Lei 8.112/1990.</p></li>
+      <li data-rev style="--i:2"><span class="num"><span data-n="15">15</span><small>dias</small></span><p>para entrar em exercício depois da posse, na mesma lei.</p></li>
+      <li data-rev style="--i:3"><span class="num"><span data-n="10">10</span><small>dias</small></span><p>para a defesa escrita do servidor indiciado em PAD federal.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Situação: os textos de cada opção ficam no objeto "situacoes" do script -->
+<section id="situacao">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Guia rápido</span>
+      <h2>Qual é a sua situação?</h2>
+      <p>Escolha a que mais se parece com a sua. A ficha mostra o prazo de referência, a medida cabível e por onde começar.</p>
+    </div>
+    <div class="situacao-grade" data-rev>
+      <div class="opcoes" role="tablist" aria-label="Situações">
+        <button role="tab" aria-selected="true" aria-controls="ficha-dados" data-chave="taf"><span>01</span>Fui eliminado no TAF</button>
+        <button role="tab" aria-selected="false" aria-controls="ficha-dados" data-chave="nomeacao" tabindex="-1"><span>02</span>Passei e não fui nomeado</button>
+        <button role="tab" aria-selected="false" aria-controls="ficha-dados" data-chave="pad" tabindex="-1"><span>03</span>Respondo a um PAD</button>
+        <button role="tab" aria-selected="false" aria-controls="ficha-dados" data-chave="recurso" tabindex="-1"><span>04</span>Tive um recurso negado</button>
+        <button role="tab" aria-selected="false" aria-controls="ficha-dados" data-chave="remocao" tabindex="-1"><span>05</span>Quero remoção</button>
+      </div>
+      <dl class="ficha-dados" id="ficha-dados" role="tabpanel" aria-live="polite">
+        <div><dt>Prazo típico</dt><dd class="prazo"><span class="num" id="f-prazo">120</span><b>dias</b><p id="f-nota">para o mandado de segurança, contados da ciência da eliminação. O recurso à banca tem prazo próprio no edital, em geral de poucos dias.</p></dd></div>
+        <div><dt>Medida cabível</dt><dd id="f-medida">Recurso administrativo à banca. Se mantida a eliminação, mandado de segurança ou ação ordinária.</dd></div>
+        <div><dt>Documentos</dt><dd><ul id="f-docs"><li>Edital e retificações</li><li>Resultado do teste e ficha de avaliação</li><li>Gravação da prova, quando a banca filma</li><li>Atestados e exames, se houver</li></ul></dd></div>
+        <div><dt>Primeiro passo</dt><dd id="f-passo">Ler no edital o prazo do recurso e pedir à banca a gravação do teste.</dd></div>
+      </dl>
+    </div>
+    <!-- Régua de prazos: o marcador desliza até o prazo da situação escolhida -->
+    <div class="regua" data-rev>
+      <div class="regua-topo"><span class="rotulo">Régua de prazos, em dias</span></div>
+      <div class="regua-trilho"><div class="marcador" id="marcador" style="--pos:1"><i></i><b id="marcador-rotulo">120 dias</b></div></div>
+      <div class="regua-marcas" aria-hidden="true"><span style="left:0">0</span><span style="left:8.333%">10</span><span style="left:25%">30</span><span style="left:50%">60</span><span style="left:75%">90</span><span style="left:100%">120</span></div>
+      <p class="ressalva">Informação geral, com base na legislação federal. Editais, estatutos estaduais e municipais podem fixar prazos diferentes. A contagem do seu caso depende da leitura dos documentos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Áreas -->
+<section id="areas" style="padding-top:0">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Áreas de atuação</span>
+      <h2>Quatro frentes de trabalho.</h2>
+    </div>
+    <div class="areas">
+      <article class="area" data-rev><span class="num">01</span><h3>Recursos administrativos</h3><p>Recursos contra gabarito, prova discursiva, teste físico, avaliação médica, psicotécnico, investigação social e heteroidentificação.</p></article>
+      <article class="area" data-rev><span class="num">02</span><h3>Nomeação e posse</h3><p>Direito à nomeação dentro das vagas, preterição, contratação temporária no lugar de aprovados, prorrogação de posse e exigências de habilitação.</p></article>
+      <article class="area" data-rev><span class="num">03</span><h3>Processo disciplinar</h3><p>Acompanhamento de sindicâncias e PADs: defesa escrita, oitivas, perícias, recurso hierárquico e revisão.</p></article>
+      <article class="area" data-rev><span class="num">04</span><h3>Remoção e lotação</h3><p>Remoção a pedido, por motivo de saúde e para acompanhar cônjuge, redistribuição e licenças ligadas à lotação.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Sobre -->
+<section class="escura" id="advogado">
+  <svg class="mosaico" aria-hidden="true"><rect width="100%" height="100%" fill="url(#calcada)"/></svg>
+  <div class="miolo sobre-grade">
+    <div class="moldura" data-rev><img src="../fotos/microfone.webp" alt="Advogado de perfil falando ao microfone em uma sala de reunião, em preto e branco" width="1100" height="1650" loading="lazy"></div>
+    <div class="sobre-texto" data-rev style="--i:1">
+      <span class="rotulo">O advogado</span>
+      <h2>Quem lê edital <em>linha por linha.</em></h2>
+      <p>Lucas Alves é advogado, OAB/PE 00.000, e professor em cursos preparatórios para concursos. Conhece as bancas pelo lado de quem ensina e pelo lado de quem recorre.</p>
+      <p>O escritório atende candidatos e servidores de todo o país, com reuniões por vídeo e processos eletrônicos.</p>
+      <ul class="linhas">
+        <li><b>Atuação</b>Direito administrativo, com foco em concursos e servidores</li>
+        <li><b>Docência</b>Aulas e palestras sobre regime jurídico do servidor</li>
+        <li><b>Atendimento</b>Presencial em Petrolina/PE e por vídeo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Atendimento -->
+<section id="atendimento">
+  <div class="miolo">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Como funciona o atendimento</span>
+      <h2>Primeiro o prazo. Depois o resto.</h2>
+    </div>
+    <ol class="passos">
+      <li data-rev style="--i:0"><span class="num">1</span><h3>Triagem do prazo</h3><p>Você envia o edital e o ato questionado. Conferimos quanto tempo ainda há.</p></li>
+      <li data-rev style="--i:1"><span class="num">2</span><h3>Conversa</h3><p>Reunião por vídeo ou presencial para entender o caso e os documentos.</p></li>
+      <li data-rev style="--i:2"><span class="num">3</span><h3>Análise escrita</h3><p>Você recebe as medidas possíveis, os riscos e as etapas de cada caminho.</p></li>
+      <li data-rev style="--i:3"><span class="num">4</span><h3>Atuação</h3><p>Recurso, requerimento ou ação, com relato a cada movimentação.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Perguntas frequentes -->
+<section id="duvidas" style="padding-top:0">
+  <div class="miolo duvidas-grade">
+    <div class="cabeca" data-rev>
+      <span class="rotulo">Perguntas frequentes</span>
+      <h2>O que o edital não explica.</h2>
+    </div>
+    <div data-rev style="--i:1">
+      <details open><summary>Perdi o prazo do recurso administrativo. E agora?</summary><p>O recurso à banca fica prejudicado, mas a via judicial tem prazo próprio. É preciso verificar a data em que você tomou ciência do ato.</p></details>
+      <details><summary>Cadastro de reserva dá direito à nomeação?</summary><p>Em regra, gera expectativa de direito. A situação pode mudar quando surgem vagas e a Administração demonstra necessidade de pessoal durante a validade do concurso.</p></details>
+      <details><summary>Preciso de advogado no PAD?</summary><p>A lei não obriga. O acompanhamento técnico ajuda na produção de provas e no controle dos prazos da comissão.</p></details>
+      <details><summary>O atendimento é só para servidores federais?</summary><p>Não. Atendemos também servidores estaduais e municipais, cujos estatutos têm regras e prazos próprios.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="escura contato" id="contato">
+  <svg class="mosaico" aria-hidden="true"><rect width="100%" height="100%" fill="url(#calcada)"/></svg>
+  <div class="miolo contato-grade">
+    <div data-rev>
+      <span class="rotulo">Contato</span>
+      <h2>Envie o edital.</h2>
+      <ul class="linhas">
+        <li><b>Endereço</b>Av. Exemplo, 000, sala 00 · Centro · Petrolina/PE</li>
+        <li><b>Telefone</b>(87) 0000-0000</li>
+        <li><b>E-mail</b>contato@exemplo.adv.br</li>
+        <li><b>Horário</b>Segunda a sexta, das 9h às 18h</li>
+      </ul>
+    </div>
+    <form class="envio" id="envio" data-rev style="--i:1" novalidate>
+      <div class="dupla">
+        <label>Nome<input name="nome" autocomplete="name" required></label>
+        <label>Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Situação
+        <select name="situacao"><option>Eliminação em etapa do concurso</option><option>Nomeação e posse</option><option>Processo disciplinar</option><option>Recurso negado</option><option>Remoção</option></select>
+      </label>
+      <label>Concurso ou órgão<input name="orgao"></label>
+      <label>Mensagem<textarea name="mensagem"></textarea></label>
+      <button class="botao" type="submit" style="justify-self:start">Enviar</button>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span>Alves Advocacia do Servidor · Lucas Alves · OAB/PE 00.000</span>
+    <span>Modelo de demonstração. Dados fictícios.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('pronto'); }); });
+
+  // Contador: leva o número de 0 até o alvo
+  function contar(el, alvo){
+    if (calmo){ el.textContent = alvo; return; }
+    var inicio = null, duracao = 900;
+    cancelAnimationFrame(el._quadro);
+    function passo(t){
+      if (inicio === null) inicio = t;
+      var k = Math.min(1, (t - inicio) / duracao);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) el._quadro = requestAnimationFrame(passo);
+    }
+    el._quadro = requestAnimationFrame(passo);
+  }
+
+  // Situações: troque aqui prazos e textos (informativos, sem promessa de resultado)
+  var situacoes = {
+    taf: { prazo: 120, nota: 'para o mandado de segurança, contados da ciência da eliminação. O recurso à banca tem prazo próprio no edital, em geral de poucos dias.',
+      medida: 'Recurso administrativo à banca. Se mantida a eliminação, mandado de segurança ou ação ordinária.',
+      docs: ['Edital e retificações', 'Resultado do teste e ficha de avaliação', 'Gravação da prova, quando a banca filma', 'Atestados e exames, se houver'],
+      passo: 'Ler no edital o prazo do recurso e pedir à banca a gravação do teste.' },
+    nomeacao: { prazo: 120, nota: 'para o mandado de segurança. Para quem foi aprovado dentro das vagas, a contagem costuma partir do fim da validade do concurso.',
+      medida: 'Requerimento ao órgão e, sem resposta ou com negativa, mandado de segurança ou ação ordinária.',
+      docs: ['Edital, homologação e classificação final', 'Atos de prorrogação da validade', 'Nomeações já publicadas', 'Indícios de contratação temporária para o cargo'],
+      passo: 'Conferir a validade do concurso e o número de vagas previsto no edital.' },
+    pad: { prazo: 10, nota: 'para a defesa escrita depois da citação, na Lei 8.112/1990. São 20 dias quando há mais de um indiciado.',
+      medida: 'Defesa escrita, acompanhamento de oitivas e perícias e, depois do julgamento, recurso ou pedido de revisão.',
+      docs: ['Portaria de instauração', 'Termo de indiciação', 'Cópia integral dos autos', 'Documentos e nomes de testemunhas'],
+      passo: 'Anotar a data da citação e pedir cópia integral do processo.' },
+    recurso: { prazo: 30, nota: 'para pedido de reconsideração ou recurso do servidor federal, na Lei 8.112/1990. Candidatos seguem o edital e contam 120 dias para o mandado de segurança.',
+      medida: 'Recurso à autoridade superior, quando previsto. Esgotada a via administrativa, ação judicial.',
+      docs: ['Recurso apresentado e a decisão que o negou', 'Comprovante da data de ciência', 'Edital ou norma em que a decisão se apoia'],
+      passo: 'Guardar a decisão com a data de publicação ou de ciência.' },
+    remocao: { prazo: 30, nota: 'é o prazo da Administração federal para decidir o requerimento, depois de concluída a instrução (Lei 9.784/1999).',
+      medida: 'Requerimento de remoção a pedido, por motivo de saúde ou para acompanhar cônjuge. Em caso de negativa, recurso ou ação judicial.',
+      docs: ['Laudos médicos e parecer de junta oficial', 'Ato de deslocamento do cônjuge servidor', 'Certidão de casamento ou de união estável'],
+      passo: 'Identificar qual hipótese do art. 36 da Lei 8.112/1990 se aplica ao seu caso.' }
+  };
+  var ficha = document.getElementById('ficha-dados');
+  var botoes = Array.from(document.querySelectorAll('.opcoes button'));
+  var marcador = document.getElementById('marcador');
+  function escolher(botao, focar){
+    var s = situacoes[botao.dataset.chave];
+    botoes.forEach(function(b){ var ativo = b === botao; b.setAttribute('aria-selected', ativo); b.tabIndex = ativo ? 0 : -1; });
+    document.getElementById('f-nota').textContent = s.nota;
+    document.getElementById('f-medida').textContent = s.medida;
+    document.getElementById('f-passo').textContent = s.passo;
+    document.getElementById('f-docs').innerHTML = s.docs.map(function(d){ return '<li>' + d + '</li>'; }).join('');
+    contar(document.getElementById('f-prazo'), s.prazo);
+    marcador.style.setProperty('--pos', (s.prazo / 120).toFixed(4));
+    document.getElementById('marcador-rotulo').textContent = s.prazo + ' dias';
+    ficha.classList.remove('troca'); void ficha.offsetWidth; ficha.classList.add('troca');
+    if (focar) botao.focus();
+  }
+  botoes.forEach(function(botao, i){
+    botao.addEventListener('click', function(){ escolher(botao); });
+    botao.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); escolher(botoes[(i + 1) % botoes.length], true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); escolher(botoes[(i - 1 + botoes.length) % botoes.length], true); }
+    });
+  });
+
+  // Reveals com failsafe; os fatos contam ao aparecer
+  var itens = document.querySelectorAll('[data-rev]');
+  function ver(el){
+    if (el.classList.contains('visto')) return;
+    el.classList.add('visto');
+    el.querySelectorAll('[data-n]').forEach(function(n){ contar(n, Number(n.dataset.n)); });
+  }
+  function mostrarTudo(){ itens.forEach(ver); document.body.classList.add('pronto'); }
+  if ('IntersectionObserver' in window){
+    var olho = new IntersectionObserver(function(entradas){
+      window.__viu = true; entradas.forEach(function(en){ if (en.isIntersecting){ ver(en.target); olho.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    itens.forEach(function(el){ olho.observe(el); });
+    setTimeout(function(){ if (!window.__viu) mostrarTudo(); }, 2500); // failsafe: só se o observador nunca disparou
+  } else { mostrarTudo(); }
+
+  // Formulário do modelo: não envia nada
+  document.getElementById('envio').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('aviso').textContent = 'Modelo: aqui entra o envio do formulário.';
+  });
+})();
+</script>
+</body>
+</html>
