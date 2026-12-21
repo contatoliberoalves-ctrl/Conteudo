@@ -2,19 +2,19 @@
  "id": "mapas-rfb-analista",
  "tema": "fisco-menta",
  "estilo": "reto",
- "titulo_pagina": "Mapas do Edital Receita Federal Analista-Tributário · {N} mapas mentais",
- "descricao": "{N} mapas mentais das 11 disciplinas da prova objetiva de Analista-Tributário da Receita Federal (FGV), uma página por tema, para revisar até 21/03/2027.",
+ "titulo_pagina": "Mapas do Edital Receita Federal Analista-Tributário · 522 mapas mentais",
+ "descricao": "522 mapas mentais das 11 disciplinas da prova objetiva de Analista-Tributário da Receita Federal (FGV), uma página por tema, para revisar até 21/03/2027.",
  "prova": "2027-03-21",
  "marca": {
   "letra": "L",
   "sub": "Concurso com Líbero",
   "nome": "Mapas do Edital Receita Federal"
  },
- "fixa": "{N} mapas · 11 disciplinas",
+ "fixa": "522 mapas · 11 disciplinas",
  "hero": {
   "selo": "Receita Federal · Analista-Tributário · FGV",
   "titulo": "Onde a prova [[pesa o dobro.]]",
-  "lead": "Na Receita, as 80 questões de Conhecimentos Específicos valem 2 pontos cada: 160 dos 220 pontos da objetiva. Os {N} mapas resumem as 11 disciplinas do edital, de Fluência em Dados à Legislação Aduaneira, uma página por tema.",
+  "lead": "Na Receita, as 80 questões de Conhecimentos Específicos valem 2 pontos cada: 160 dos 220 pontos da objetiva. Os 522 mapas resumem as 11 disciplinas do edital, de Fluência em Dados à Legislação Aduaneira, uma página por tema.",
   "cta": "Quero os mapas",
   "cta_topo": "Garantir os mapas",
   "cta_fixa": "Quero os mapas",
@@ -32,10 +32,14 @@
    }
   ],
   "etiqueta": {
-   "n": 0,
+   "n": 522,
    "texto": "mapas, uma página por tema"
   },
-  "imagens": []
+  "imagens": [
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/png/10-legislacao-tributaria__46-cbs-extincao-e-split-payment.png",
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/png/11-legislacao-aduaneira__09-despacho-de-importacao.png",
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/pack/capa.png"
+  ]
  },
  "faixa": [
   "Legislação Tributária",
@@ -78,7 +82,7 @@
   "lead": "Os mapas seguem o Anexo I do edital do Analista-Tributário, com a legislação em vigor na publicação do edital, em 18/12/2026, e o que muda com a reforma tributária em 2027.",
   "numeros": [
    {
-    "n": 0,
+    "n": 522,
     "t": "mapas mentais"
    },
    {
@@ -94,14 +98,74 @@
     "t": "pontos na objetiva"
    }
   ],
-  "itens": []
+  "itens": [
+   {
+    "i": "23",
+    "t": "Língua Portuguesa",
+    "p": "Interpretação, tipos textuais, coesão e conectores, semântica, classes, sintaxe, concordância, regência, crase, pontuação, reescrita e variação."
+   },
+   {
+    "i": "12",
+    "t": "Língua Inglesa",
+    "p": "Leitura de textos em inglês: vocabulário em contexto, ideias principais, inferência, conectores, falsos cognatos e textos de economia e tributação."
+   },
+   {
+    "i": "57",
+    "t": "Raciocínio Lógico e Estatística",
+    "p": "Lógica, conjuntos, porcentagem, juros, contagem e probabilidade, geometria, estatística descritiva, distribuições, inferência, correlação e regressão."
+   },
+   {
+    "i": "59",
+    "t": "Direito Constitucional",
+    "p": "Teoria da Constituição, controle, direitos fundamentais, organização do Estado e dos Poderes, TCU, sistema tributário, orçamento e ordem econômica e social."
+   },
+   {
+    "i": "56",
+    "t": "Direito Administrativo",
+    "p": "Princípios, poderes, atos, organização, Lei 8.112, Lei 9.784, controle, responsabilidade, improbidade, Lei 14.133, serviços, bens, intervenção, LGPD e LAI."
+   },
+   {
+    "i": "35",
+    "t": "Adm. Geral e Pública e Finanças Públicas",
+    "p": "Abordagens, PODC, planejamento, pessoas, resultados, processos, projetos e riscos, modelos de administração pública, governança, governo digital, políticas públicas e finanças."
+   },
+   {
+    "i": "39",
+    "t": "Fluência em Dados",
+    "p": "Métricas e analytics, visualização, governança e qualidade de dados, Git, SQL, Python e R, bancos e big data, nuvem, ciência de dados, IA, LLMs e segurança da informação."
+   },
+   {
+    "i": "42",
+    "t": "Contabilidade Geral",
+    "p": "Estrutura conceitual, patrimônio, escrituração, provisões, depreciação, operações financeiras, mercadorias, intangível, resultado e as demonstrações contábeis."
+   },
+   {
+    "i": "75",
+    "t": "Direito Tributário e Previdenciário",
+    "p": "CTN completo, Código de Defesa do Contribuinte (LC 225/2026), PAF e, no previdenciário, seguridade, RGPS, segurados, custeio, salário de contribuição e crimes."
+   },
+   {
+    "i": "60",
+    "t": "Legislação Tributária",
+    "p": "IRPF, IRPJ (real, presumido, arbitrado), CSLL, PIS/Cofins, IPI, IOF, ITR, CIDE, CBS, Imposto Seletivo e Simples Nacional."
+   },
+   {
+    "i": "64",
+    "t": "Legislação Aduaneira",
+    "p": "Jurisdição, controle de veículos e mercadorias, despacho, regimes especiais e áreas especiais, tributos na importação e exportação, penalidades, perdimento e OEA."
+   }
+  ]
  },
  "dentro": {
   "rot": "Por dentro",
   "titulo": "Um tema, [[uma página]]",
   "lead": "Páginas reais do material.",
   "alt": "Mapa mental do pack Receita Federal Analista-Tributário",
-  "imagens": [],
+  "imagens": [
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/png/10-legislacao-tributaria__04-irpf-base-e-tabela-2026.png",
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/png/08-contabilidade-geral__41-dfc-metodo-direto-e-indireto.png",
+   "moldes/concurso-libero/kits/rfb-analista/mapas/saida/png/07-fluencia-em-dados__11-sql-joins-e-subconsultas.png"
+  ],
   "partes": [
    {
     "t": "Em uma frase",
@@ -156,7 +220,7 @@
  },
  "ofertas": {
   "rot": "O pack",
-  "titulo": "{N} mapas [[por menos de R$ 40]]",
+  "titulo": "522 mapas [[por menos de R$ 40]]",
   "lead": "Pagamento único e acesso imediato.",
   "lista": [
    {
@@ -167,7 +231,7 @@
     "destaque": true,
     "checkout": "",
     "itens": [
-     "{N} mapas em PDF, um por tema",
+     "522 mapas em PDF, um por tema",
      "As 11 disciplinas da objetiva",
      "Uma afirmativa para treinar em cada mapa",
      "PDF por disciplina e um PDF com tudo"
@@ -220,7 +284,7 @@
  ],
  "final": {
   "titulo": "Chegue em 21/03 [[com os Específicos revisados]]",
-  "lead": "{N} mapas, uma página por tema.",
+  "lead": "522 mapas, uma página por tema.",
   "cta": "Quero os mapas"
  },
  "rodape": "Mapas do Edital · Concurso com Líbero · material independente, sem vínculo com a Receita Federal do Brasil ou com a FGV"
