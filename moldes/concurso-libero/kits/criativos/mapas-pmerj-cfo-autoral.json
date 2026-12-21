@@ -1,0 +1,472 @@
+[
+ {
+  "nome": "ordem-de-missao",
+  "formato": "feed",
+  "layout": "missao",
+  "_angulo": "A revisão do edital como ordem de missão, com carimbo 'Cumpra-se'",
+  "titulo": "Sua próxima\n[[missão]]",
+  "numero": "{{mapas}}",
+  "campos": [
+   {
+    "rot": "Missão",
+    "val": "Revisar as **6 matérias** da objetiva do CFO"
+   },
+   {
+    "rot": "Objetivo",
+    "val": "**48 de 80**, sem zerar nenhuma matéria"
+   },
+   {
+    "rot": "Data e hora",
+    "val": "20/02/2027, das 9h às 13h\ndiscursiva em 21/02"
+   },
+   {
+    "rot": "Meios",
+    "val": "**{{mapas}} mapas**, um tema por página"
+   },
+   {
+    "rot": "Atenção",
+    "val": "Penal Militar e Direitos Humanos: 10 questões cada"
+   }
+  ],
+  "pc": 31,
+  "largCampos": 864,
+  "carimbo": "Cumpra-se",
+  "stampX": 110,
+  "stampY": 1030,
+  "print": {
+   "mapa": "06-direito-penal-militar__01",
+   "regiao": "comoCai"
+  },
+  "printX": 590,
+  "printY": 905,
+  "printW": 420,
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "cartao-resposta-48",
+  "formato": "feed",
+  "layout": "cartao",
+  "_angulo": "O corte da objetiva desenhado num cartão-resposta: 60% em cada matéria fecha os 48",
+  "titulo": "48 de 80.\n[[Sem zerar nada.]]",
+  "sub": "Exemplo: 60% em cada matéria fecha exatamente o corte da objetiva.",
+  "linhas": [
+   {
+    "t": "Administrativo",
+    "q": 15,
+    "ok": 9
+   },
+   {
+    "t": "Constitucional",
+    "q": 15,
+    "ok": 9
+   },
+   {
+    "t": "Penal",
+    "q": 15,
+    "ok": 9
+   },
+   {
+    "t": "Processo Penal",
+    "q": 15,
+    "ok": 9
+   },
+   {
+    "t": "Penal Militar",
+    "q": 10,
+    "ok": 6
+   },
+   {
+    "t": "Direitos Humanos",
+    "q": 10,
+    "ok": 6
+   }
+  ],
+  "nota": "Corte do edital: **48 pontos** e nenhuma matéria zerada. Os {{mapas}} mapas cobrem as 6.",
+  "total": "48",
+  "rodape": "80 questões · 1 ponto cada",
+  "cardY": 420
+ },
+ {
+  "nome": "escala-de-revisao",
+  "formato": "story",
+  "layout": "escala",
+  "_angulo": "Escala semanal de revisão até a objetiva, matéria por matéria",
+  "titulo": "Escala de revisão\n[[até 20/02]]",
+  "sub": "8 semanas, as {{disciplinas}} matérias, um mapa por tema.",
+  "cab": [
+   "Semana",
+   "Matéria",
+   "Mapas"
+  ],
+  "linhas": [
+   [
+    "S1",
+    "Administrativo (1 a 27)",
+    "27"
+   ],
+   [
+    "S2",
+    "Administrativo (28 a 53)",
+    "26"
+   ],
+   [
+    "S3",
+    "Constitucional",
+    "45"
+   ],
+   [
+    "S4",
+    "Penal",
+    "45"
+   ],
+   [
+    "S5",
+    "Leis Penais Especiais",
+    "33"
+   ],
+   [
+    "S6",
+    "Processo Penal (1 a 28)",
+    "28"
+   ],
+   [
+    "S7",
+    "Processo Penal (29 a 56)",
+    "28"
+   ],
+   [
+    "S8",
+    "Penal Militar e [[Direitos Humanos]]",
+    "45"
+   ]
+  ],
+  "fim": "Total até a prova",
+  "total": "{{mapas}}",
+  "rowH": 84,
+  "listaY": 630
+ },
+ {
+  "nome": "carreira-do-edital",
+  "formato": "story",
+  "layout": "carreira",
+  "_angulo": "Os degraus descritos no edital (Cadete, Aspirante, 2º Tenente) e a remuneração básica de cada um",
+  "titulo": "O primeiro degrau\n[[é a prova]]",
+  "sub": "A carreira que o edital descreve, com a remuneração básica:",
+  "degraus": [
+   {
+    "posto": "Candidato",
+    "info": "objetiva 20/02 · discursiva 21/02"
+   },
+   {
+    "posto": "Cadete PM",
+    "info": "durante o CFO",
+    "valor": "R$ 4.604,13"
+   },
+   {
+    "posto": "Aspirante",
+    "info": "após o CFO",
+    "valor": "R$ 10.389,61"
+   },
+   {
+    "posto": "2º Tenente",
+    "info": "oficial",
+    "valor": "R$ 11.544,00"
+   }
+  ],
+  "nota": "Valores do Edital nº 001/2026. Para o degrau 1: {{mapas}} mapas.",
+  "baseY": 1390,
+  "h": 146,
+  "passo": 60
+ },
+ {
+  "nome": "plantao-ec-142",
+  "formato": "story",
+  "layout": "plantao",
+  "_angulo": "Plantão de TV: a EC 142/2026 mexeu no art. 144 e entra na prova",
+  "tarja": "Plantão",
+  "manchete": "EC 142/2026 mexeu\nno [[art. 144]]",
+  "mts": 66,
+  "sub": "Segurança pública em cooperação federativa, e a polícia ferroviária federal saiu do rol. Já tá no mapa.",
+  "print": {
+   "mapa": "02-direito-constitucional__38",
+   "regiao": "cima"
+  },
+  "letreiro": [
+   "Objetiva do CFO em 20/02/2027",
+   "Cai a lei em vigor na publicação do edital",
+   "{{mapas}} mapas · R$ {{preco}}"
+  ],
+  "barraY": 960
+ },
+ {
+  "nome": "radio-qap",
+  "formato": "story",
+  "layout": "radio",
+  "_angulo": "Conversa de rádio central × candidato com datas da prova e o pack",
+  "titulo": "Na escuta,\n[[candidato?]]",
+  "canal": "Canal CFO · revisão",
+  "msgs": [
+   {
+    "de": "central",
+    "t": "Central chamando candidato do CFO. QAP?",
+    "hora": "21:40"
+   },
+   {
+    "de": "eu",
+    "t": "QAP, Central. Na escuta.",
+    "hora": "21:40"
+   },
+   {
+    "de": "central",
+    "t": "Objetiva em **20/02**, das 9h às 13h. Discursiva no dia **21**. QSL?",
+    "hora": "21:41"
+   },
+   {
+    "de": "eu",
+    "t": "QSL. E pra revisar as 6 matérias?",
+    "hora": "21:41"
+   },
+   {
+    "de": "central",
+    "t": "[[{{mapas}} mapas]], um por tema. Câmbio, desligo.",
+    "hora": "21:42"
+   }
+  ],
+  "painelY": 580
+ },
+ {
+  "nome": "quadro-nova-brasilia",
+  "formato": "feed",
+  "layout": "quadro",
+  "_angulo": "Quadro de investigação ligando o Caso Favela Nova Brasília à ADPF 635",
+  "titulo": "De Nova Brasília\nà [[ADPF 635]]",
+  "kicker": "Direitos Humanos · 10 questões no CFO",
+  "fichas": [
+   {
+    "x": 70,
+    "y": 300,
+    "w": 420,
+    "rot": -3,
+    "data": "1994 e 1995",
+    "t": "Incursões policiais na Favela Nova Brasília: **26 mortos**"
+   },
+   {
+    "x": 560,
+    "y": 280,
+    "w": 450,
+    "rot": 3,
+    "data": "16/2/2017 · Corte IDH",
+    "t": "Brasil condenado pela [[investigação falha]]",
+    "px": 26,
+    "print": {
+     "mapa": "07-direitos-humanos__19",
+     "regiao": "titulo"
+    }
+   },
+   {
+    "x": 80,
+    "y": 640,
+    "w": 440,
+    "rot": 2,
+    "data": "2019 · STF",
+    "t": "PSB ajuíza a **ADPF 635**, a \"ADPF das Favelas\""
+   },
+   {
+    "x": 580,
+    "y": 640,
+    "w": 430,
+    "rot": -2,
+    "data": "3/4/2025",
+    "t": "STF homologa [[em parte]] o plano do RJ",
+    "px": 26,
+    "print": {
+     "mapa": "07-direitos-humanos__18",
+     "regiao": "titulo"
+    }
+   },
+   {
+    "x": 240,
+    "y": 990,
+    "w": 560,
+    "rot": -1,
+    "data": "Na prova do CFO",
+    "t": "Direitos Humanos tem **10 questões**, e zerar elimina. São 27 mapas."
+   }
+  ],
+  "fio": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ {
+  "nome": "pm-x-policia-civil",
+  "formato": "feed",
+  "layout": "versus",
+  "_angulo": "PM × Polícia Civil: a troca de atribuições que a banca faz, pela tabela do mapa do art. 144",
+  "titulo": "A banca troca.\n[[O mapa separa.]]",
+  "lados": [
+   "Polícia Militar",
+   "Polícia Civil"
+  ],
+  "linhas": [
+   {
+    "rot": "Função",
+    "a": "[[polícia ostensiva]]",
+    "b": "[[polícia judiciária]]"
+   },
+   {
+    "rot": "Também",
+    "a": "preservação da ordem pública",
+    "b": "apura infrações, exceto as militares"
+   },
+   {
+    "rot": "Natureza",
+    "a": "força auxiliar e reserva do Exército",
+    "b": "dirigida por delegado de carreira"
+   },
+   {
+    "rot": "Subordinação",
+    "a": "Governador (§ 6º)",
+    "b": "Governador (§ 6º)"
+   }
+  ],
+  "print": {
+   "mapa": "02-direito-constitucional__38",
+   "regiao": "comoCai"
+  },
+  "printY": 880,
+  "printW": 440,
+  "nota": "Às PMs cabe a polícia judiciária? **Errado.** Tá no \"Como cai\" do mapa do art. 144.",
+  "notaY": 900,
+  "notaW": 450
+ },
+ {
+  "nome": "quem-julga-o-pm",
+  "formato": "story",
+  "layout": "fluxo",
+  "_angulo": "Árvore de decisão da competência no crime militar, pela tabela do mapa do art. 9º",
+  "titulo": "Quem julga\n[[o PM?]]",
+  "raiz": "Crime militar de PM do Estado",
+  "ramos": [
+   {
+    "se": "vítima civil",
+    "folhas": [
+     {
+      "se": "doloso contra a vida",
+      "vai": "Tribunal do Júri",
+      "ref": "CPM, art. 9º, § 1º"
+     },
+     {
+      "se": "demais crimes",
+      "vai": "juiz de direito, sozinho",
+      "ref": "CF, art. 125, § 5º"
+     }
+    ]
+   },
+   {
+    "se": "vítima militar",
+    "folhas": [
+     {
+      "se": "crimes militares",
+      "vai": "Conselho de Justiça",
+      "ref": "CF, art. 125, § 5º"
+     },
+     {
+      "se": "crime comum junto",
+      "vai": "Justiça comum",
+      "ref": "Súm. 90/STJ"
+     }
+    ]
+   }
+  ],
+  "extra": {
+   "t": "E o **civil** que atenta contra a PM?",
+   "vai": "Justiça comum estadual"
+  },
+  "fonte": "Súm. 53/STJ · tudo no mapa \"Crime militar e o art. 9º do CPM\"",
+  "fluxoY": 600
+ },
+ {
+  "nome": "prova-relampago",
+  "formato": "story",
+  "layout": "relampago",
+  "_angulo": "4 afirmativas do 'Como cai' dos mapas, gabarito no rodapé",
+  "titulo": "Prova relâmpago\n[[do CFO]]",
+  "sub": "Certo ou errado? Todas saíram do \"Como cai\" dos mapas.",
+  "itens": [
+   {
+    "t": "Condenação anterior por deserção gera reincidência se o agente depois comete furto do Código Penal.",
+    "g": "E",
+    "fonte": "Penal Militar"
+   },
+   {
+    "t": "Para a Lei 15.358/2026, facção criminosa exige ao menos quatro pessoas.",
+    "g": "E",
+    "fonte": "Leis Penais Especiais"
+   },
+   {
+    "t": "Aos militares dos Estados aplica-se a proibição de sindicalização e de greve.",
+    "g": "C",
+    "fonte": "Constitucional"
+   },
+   {
+    "t": "No Estatuto da PMERJ, posto é o grau do oficial, conferido por ato do Governador.",
+    "g": "C",
+    "fonte": "Administrativo"
+   }
+  ],
+  "itensY": 590,
+  "gabY": 1410
+ },
+ {
+  "nome": "termo-de-cautela",
+  "formato": "feed",
+  "layout": "cautela",
+  "_angulo": "O pack como material cautelado: itens, assinatura e carimbo com o preço",
+  "titulo": "Material cautelado\n[[para o CFO]]",
+  "itens": [
+   {
+    "q": "7",
+    "t": "PDFs, um por matéria"
+   },
+   {
+    "q": "1",
+    "t": "PDF com os {{mapas}} mapas"
+   },
+   {
+    "q": "277",
+    "t": "\"Como cai\" com gabarito, um por mapa"
+   },
+   {
+    "q": "6",
+    "t": "matérias da objetiva, do Administrativo ao Penal Militar"
+   },
+   {
+    "q": "✓",
+    "t": "Lei em vigor no edital, com a EC 142/2026",
+    "e": "em dia"
+   }
+  ],
+  "assinatura": "futuro cadete",
+  "carimbo": "R$ {{preco}}",
+  "cardY": 340,
+  "cardW": 600,
+  "capaX": 690,
+  "capaY": 600,
+  "capaW": 345
+ }
+]

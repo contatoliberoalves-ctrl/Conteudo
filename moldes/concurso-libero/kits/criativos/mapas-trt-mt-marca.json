@@ -1,0 +1,307 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Analista TRT-MT",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias de Analista Judiciário do TRT-MT, de Português a Previdenciário.",
+  "mapa": "09-direito-do-trabalho__04",
+  "mapa2": "10-processo-do-trabalho__45",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "peso-3",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "FCC · 60 questões · média ponderada",
+  "titulo": "Peso 3\n[[nos Específicos.]]",
+  "total": 100,
+  "blocos": [
+   {
+    "rot": "Básicos · % da nota",
+    "q": 20,
+    "peso": 1,
+    "pts": 25
+   },
+   {
+    "rot": "Específicos · % da nota",
+    "q": 40,
+    "peso": 3,
+    "pts": 75,
+    "destaque": true
+   }
+  ],
+  "nota": "Os Específicos são **3/4 da média**. E quem fica abaixo de **6,00** está fora.",
+  "mapas": [
+   "09-direito-do-trabalho__04",
+   "10-processo-do-trabalho__45",
+   "08-direito-administrativo__58"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a FCC cobra.]]",
+  "sub": "Uma afirmativa no estilo da prova, com gabarito.",
+  "mapa": "10-processo-do-trabalho__27",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Processo do Trabalho · mapa 27 de 51"
+ },
+ {
+  "nome": "clt-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler a CLT.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Súmula, OJ\ne artigo de novo"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "09-direito-do-trabalho__31"
+ },
+ {
+  "nome": "especificos-316",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "kicker": "Conhecimentos Específicos · peso 3",
+  "titulo": "O que vale o triplo\n[[tem 316 mapas.]]",
+  "total": {
+   "n": "316",
+   "t": "de {{mapas}} mapas"
+  },
+  "itens": [
+   {
+    "t": "Administrativo",
+    "n": 60
+   },
+   {
+    "t": "Trabalho",
+    "n": 58
+   },
+   {
+    "t": "Processo Civil",
+    "n": 52
+   },
+   {
+    "t": "Processo do Trabalho",
+    "n": 51
+   },
+   {
+    "t": "Constitucional",
+    "n": 46
+   },
+   {
+    "t": "Civil",
+    "n": 37
+   },
+   {
+    "t": "Previdenciário",
+    "n": 12
+   }
+  ],
+  "destaque": [
+   "Trabalho",
+   "Processo do Trabalho"
+  ],
+  "legenda": {
+   "destaque": "Justiça do Trabalho",
+   "outros": "demais Específicos"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "TRT-MT · Analista Judiciário",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "07-direito-constitucional__38",
+   "10-processo-do-trabalho__45"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** de Básicos e Específicos",
+   "**Súmulas e OJs do TST** em Trabalho e Processo do Trabalho",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "10-processo-do-trabalho__27",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "A mesma série,\n[[agora para o TRT-MT.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "Delegado PCPE",
+   "DPE-RN",
+   "Receita Federal"
+  ],
+  "novo": "TRT-MT · Analista",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "10-processo-do-trabalho__45",
+  "arquivo": "Processo do Trabalho.pdf",
+  "pagina": "45 / 51",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "455",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital de Analista,\n[[tema por tema.]]",
+  "mapas": [
+   "02-matematica-e-raciocinio-logico__08",
+   "08-direito-administrativo__58",
+   "07-direito-constitucional__38",
+   "10-processo-do-trabalho__27",
+   "09-direito-do-trabalho__04"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "TRT-MT · FCC",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "11/01/2027",
+    "t": "abrem as inscrições"
+   },
+   {
+    "data": "12/02/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "16/05/2027",
+    "t": "prova objetiva e estudo de caso",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "12-processo-civil__17",
+  "ctaNota": ""
+ },
+ {
+  "nome": "ec-141",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Legislação do edital",
+  "titulo": "Jornada de 40 horas:\n[[a EC 141 já está lá.]]",
+  "sub": "A EC 141/2026, em vigor na publicação do edital, com os números que a FCC deve cobrar.",
+  "mapa": "09-direito-do-trabalho__04",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "trabalho-58",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "09-direito-do-trabalho",
+  "colunas": 4,
+  "n": "58",
+  "rotulo": "mapas de\n[[Direito do Trabalho]]",
+  "titulo": "Do art. 7º\n[[aos cálculos.]]",
+  "sub": "Contrato, jornada com a EC 141, férias, FGTS, estabilidades, direito coletivo e teletrabalho."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 16/05",
+  "mapas": [
+   "09-direito-do-trabalho__04",
+   "10-processo-do-trabalho__27"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Com a **EC 141/2026** e as súmulas do TST",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a FCC\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "09-direito-do-trabalho__29",
+  "mapa2": "10-processo-do-trabalho__19",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

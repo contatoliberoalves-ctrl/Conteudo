@@ -1,0 +1,327 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Analista DPDF",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias do edital de Analista da Defensoria Pública do DF, de Português às normas da Defensoria.",
+  "mapa": "18-normas-da-defensoria__05",
+  "mapa2": "02-lodf-e-lc-828__05",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "peso-dobro",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "ACCESS · 70 questões · 119 pontos",
+  "titulo": "Onde a prova\n[[pesa o dobro.]]",
+  "blocos": [
+   {
+    "rot": "Conhecimentos Básicos",
+    "q": 21,
+    "peso": 1,
+    "pts": 21
+   },
+   {
+    "rot": "Conhecimentos Específicos",
+    "q": 49,
+    "peso": 2,
+    "pts": 98,
+    "destaque": true
+   }
+  ],
+  "nota": "**161 mapas** só dos Específicos: do Constitucional às normas da Defensoria.",
+  "mapas": [
+   "11-processo-civil__22",
+   "18-normas-da-defensoria__05",
+   "13-processo-penal__19"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Afirmativa no estilo da prova, com gabarito.",
+  "mapa": "18-normas-da-defensoria__05",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Normas da Defensoria · mapa 5 de 6"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler tudo.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e apostila"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "13-processo-penal__11"
+ },
+ {
+  "nome": "18-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Português\nà [[Defensoria.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "itens": [
+   {
+    "t": "Básicos (7 matérias)",
+    "n": 43
+   },
+   {
+    "t": "Constitucional",
+    "n": 17,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Administrativo",
+    "n": 14,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Civil",
+    "n": 18,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Processo Civil",
+    "n": 22,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Penal",
+    "n": 30,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Processo Penal",
+    "n": 22,
+    "grupo": "destaque"
+   },
+   {
+    "t": "ECA",
+    "n": 7,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Consumidor",
+    "n": 9,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Difusos e Coletivos",
+    "n": 5,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Direitos Humanos",
+    "n": 11,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Normas da Defensoria",
+    "n": 6,
+    "grupo": "destaque"
+   }
+  ],
+  "legenda": {
+   "destaque": "Específicos · peso 2",
+   "outros": "Básicos · peso 1"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "DPDF · Analista · Direito",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "18-normas-da-defensoria__02",
+   "08-constitucional__17"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** do edital",
+   "Lei em vigor na data do edital",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "18-normas-da-defensoria__05",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "Depois de 7 concursos,\n[[a vez da DPDF.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP"
+  ],
+  "novo": "DPDF · Analista",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "11-processo-civil__22",
+  "arquivo": "Processo Civil.pdf",
+  "pagina": "22 / 22",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "204",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital do Analista,\n[[tema por tema.]]",
+  "mapas": [
+   "08-constitucional__17",
+   "05-lei-maria-da-penha__03",
+   "18-normas-da-defensoria__05",
+   "13-processo-penal__19",
+   "10-direito-civil__08"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "DPDF · Instituto ACCESS",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "26/10/2026",
+    "t": "edital publicado"
+   },
+   {
+    "data": "07/01/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "21/02/2027",
+    "t": "objetiva e discursiva (data provável)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "10-direito-civil__08",
+  "ctaNota": ""
+ },
+ {
+  "nome": "maria-da-penha-2026",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Legislação atualizada",
+  "titulo": "Maria da Penha\n[[já com 2026.]]",
+  "sub": "Decadência de 12 meses e audiência só a pedido da vítima: lei em vigor no edital, de 26/10/2026.",
+  "mapa": "05-lei-maria-da-penha__04",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "penal-30",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "12-direito-penal",
+  "colunas": 4,
+  "n": "30",
+  "rotulo": "mapas de\n[[Direito Penal]]",
+  "titulo": "Dos princípios\nao [[trânsito.]]",
+  "sub": "Teoria do crime, penas, crimes em espécie, drogas, abuso de autoridade e desarmamento. Peso 2 na prova."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 21/02",
+  "mapas": [
+   "05-lei-maria-da-penha__03",
+   "13-processo-penal__19"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Legislação do DF e normas da Defensoria",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a banca\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "05-lei-maria-da-penha__04",
+  "mapa2": "18-normas-da-defensoria__02",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

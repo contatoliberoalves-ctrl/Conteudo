@@ -1,0 +1,648 @@
+[
+ {
+  "nome": "tweet-portugues-elimina",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Português elimina com 7 acertos (fato pouco notado) + print do 'O que a banca quer' de crase",
+  "texto": "ninguém comenta, mas no TJSP **7 acertos em Português eliminam**, mesmo gabaritando Direito.\n\nentão eu fiz um mapa por tema. esse é o de crase:",
+  "px": 48,
+  "print": {
+   "mapa": "01-lingua-portuguesa__14",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-eliminam",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pelos blocos que eliminam, com print do 'Como cai' do PAD",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão TJSP (prova 14/03)",
+  "texto": "Português e Direito eliminam. começar por eles:",
+  "itens": [
+   {
+    "t": "Língua Portuguesa · 16 mapas",
+    "feito": true
+   },
+   {
+    "t": "Direito Administrativo · 14 mapas",
+    "feito": true
+   },
+   {
+    "t": "Normas do TJSP · 16 mapas"
+   },
+   {
+    "t": "Processo Civil · 21 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "06-administrativo__11",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa: o tema numa frase, o esquema, o que a banca quer e um \"Como cai\" no estilo da Vunesp. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-normas",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos (legislação interna); a resposta é o print do mapa do eproc",
+  "grupo": "Grupo de estudos TJSP",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura escrevente",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 11 matérias até março??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro do interior",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem Normas da Corregedoria, eproc, teletrabalho… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "07-normas-do-tjsp__13",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o do eproc, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-amigo-intimo",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa (amigo íntimo é suspeição, não impedimento), trash com círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "AMIGO ÍNTIMO DO ADVOGADO",
+    "px": 74
+   },
+   {
+    "t": "NÃO É [[IMPEDIMENTO]].",
+    "px": 74
+   }
+  ],
+  "print": {
+   "mapa": "04-processo-civil__01",
+   "regiao": "comoCai",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 194,
+     "y": 852,
+     "w": 58,
+     "h": 16
+    },
+    {
+     "tipo": "risco",
+     "x": 264,
+     "y": 872,
+     "w": 58,
+     "h": 16
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "É suspeição. Tá no mapa de impedimento × suspeição.",
+    "px": 44
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-pad",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa do PAD impresso e grifado (prazos que a Vunesp adora)",
+  "mapa": "06-administrativo__11",
+  "foco": [
+   700,
+   380
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 516,
+    "y": 438,
+    "w": 358,
+    "h": 18
+   },
+   {
+    "tipo": "marca",
+    "x": 700,
+    "y": 376,
+    "w": 92,
+    "h": 16
+   }
+  ],
+  "postit": {
+   "texto": "PAD: 90 dias\nsindicância:\n60!",
+   "x": 700,
+   "y": 850,
+   "w": 320,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "o rito do PAD que a Vunesp adora\ntá [[grifado]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B58900",
+    "px": 48,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital TJSP · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 420,
+  "canetaY": 1200
+ },
+ {
+  "nome": "meme-normas",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: Normas da Corregedoria inteiras x um mapa de uma página",
+  "titulo": "eu revisando as\nNormas da Corregedoria:",
+  "ts": 76,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo Tomo I inteiro",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "07-normas-do-tjsp__03",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "senha não se empresta. nem pra colega.\n{{mapas}} mapas assim · link na bio",
+  "pl": 48,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 11 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · TJSP",
+  "info": "11 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-mandado",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmativa do 'Como cai' (mandado à noite) e o print com o gabarito",
+  "fundo": {
+   "mapa": "05-constitucional__02",
+   "blur": 30,
+   "veu": "rgba(30,20,15,.62)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Com ordem judicial, a polícia pode entrar à noite na casa do investigado, mesmo sem o consentimento do morador.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "05-constitucional__02",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#3A271E,#2A1B15)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova do TJSP:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova TJSP · Escrevente",
+    "data": "2027-03-14",
+    "rodape": "14/03/2027 · data prevista",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "11 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#E9B77F"
+   },
+   {
+    "t": "print",
+    "mapa": "08-informatica__06",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-peculato",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom no 'O que a banca quer' e na tabela 313-A × 313-B",
+  "aparelho": "celular",
+  "mapa": "02-direito-penal__07",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F1EEE6",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[peculato]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#2F62D9",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "313-A × 313-B e o que a Vunesp cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-corte",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre o mínimo por bloco + redação que elimina abaixo de 24",
+  "fundo": "linear-gradient(165deg,#2F62D9,#1D2A5C)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que 7 acertos em Português eliminam no TJSP?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "precisa de **8 de 16** em Português\ne **15 de 30** em Direito.\ne a redação elimina abaixo de 24.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "01-lingua-portuguesa__14",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "06-administrativo__11",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "16 mapas de Português e 90 de Direito:\nos dois blocos que eliminam, tema por tema",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-normas",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: a legislação interna está no edital; prints dos mapas de eproc, teletrabalho e Regimento colados",
+  "fundo": {
+   "mapa": "07-normas-do-tjsp__13",
+   "blur": 28,
+   "veu": "rgba(30,20,15,.62)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital do TJSP e tem\neproc, teletrabalho, LC 1.111\ne Regimento Interno",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "07-normas-do-tjsp__13",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "07-normas-do-tjsp__14",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "07-normas-do-tjsp__16",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\n16 só de Normas do TJSP",
+    "px": 46,
+    "fundo": "#E9B77F",
+    "cor": "#2A1B15",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "04-processo-civil__01",
+  "fundo": "linear-gradient(180deg,#E9B77F,#C98A45)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#2A1B15",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#2A1B15",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-informatica",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Informática (9 questões) assusta: print do mapa de Excel com referências e o 'Como cai'",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Informática no edital do TJSP:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "WORD, EXCEL, TEAMS…\nSOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#E9B77F"
+   },
+   {
+    "t": "print",
+    "mapa": "08-informatica__06",
+    "caixa": [
+     398,
+     222,
+     600,
+     222
+    ],
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "08-informatica__06",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 11 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-portugues",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Regra do corte (8 de 16 em Português) e desempate por Português, trash com círculo",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "NO TJSP, PORTUGUÊS [[ELIMINA]].",
+    "px": 86
+   },
+   {
+    "t": "e ainda desempata.",
+    "px": 86,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "01-lingua-portuguesa__14",
+   "caixa": [
+    365,
+    450,
+    335,
+    205
+   ],
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 420,
+     "y": 521,
+     "w": 84,
+     "h": 16
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Português tem 16 mapas.\nOs outros 120 também tão lá.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

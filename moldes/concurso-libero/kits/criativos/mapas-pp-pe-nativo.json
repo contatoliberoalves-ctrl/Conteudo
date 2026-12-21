@@ -1,0 +1,646 @@
+[
+ {
+  "nome": "tweet-execucao",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Execução Penal foi a matéria que mais caiu em 2017 e 2021 + print do 'O que a banca quer' do RDD",
+  "texto": "ninguém comenta, mas nas duas últimas provas da Polícia Penal PE a matéria que mais caiu foi **Execução Penal**: 17 de 120 questões.\n\nentão são 30 mapas só de LEP. esse é o do RDD:",
+  "px": 46,
+  "print": {
+   "mapa": "01-execucao-penal__10",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-p2",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pela Execução Penal, com print do 'Como cai' de remição",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão Polícia Penal (21/03)",
+  "texto": "LEP primeiro. é a matéria do cargo:",
+  "itens": [
+   {
+    "t": "Execução Penal · 30 mapas",
+    "feito": true
+   },
+   {
+    "t": "Penal · 29 mapas",
+    "feito": true
+   },
+   {
+    "t": "Processo Penal · 32 mapas"
+   },
+   {
+    "t": "Legislação Penal Especial · 29 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "01-execucao-penal__21",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa: o tema numa frase, o que a banca quer, a pegadinha e um \"Como cai\" no estilo do Cebraspe. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-11-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa da LC 422",
+  "grupo": "Grupo de estudos Polícia Penal PE",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futuro policial penal",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 11 matérias até março??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ PC PE e Penal",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem LEP, Código Penitenciário, LC 106, LC 422… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "02-legislacao-de-pe__17",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o da LC 422, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-brinde",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do Código de Ética de PE (brinde até R$ 100 por ano civil), estilo trash com círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "BRINDE ATÉ R$ 100.",
+    "px": 62
+   },
+   {
+    "t": "POR [[ANO]], NÃO POR BRINDE.",
+    "px": 62
+   }
+  ],
+  "print": {
+   "mapa": "03-etica__04",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 724,
+     "y": 836,
+     "w": 90,
+     "h": 15
+    },
+    {
+     "tipo": "circulo",
+     "x": 828,
+     "y": 836,
+     "w": 24,
+     "h": 15
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa do Código de Ética de PE.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-rdd",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa do RDD impresso e grifado: visitas quinzenais, grupos de até 4",
+  "mapa": "01-execucao-penal__10",
+  "foco": [
+   1150,
+   420
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.62,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1180,
+    "y": 326,
+    "w": 150,
+    "h": 16
+   },
+   {
+    "tipo": "marca",
+    "x": 1128,
+    "y": 367,
+    "w": 38,
+    "h": 15
+   }
+  ],
+  "postit": {
+   "texto": "visita é\nQUINZENAL!",
+   "x": 620,
+   "y": 150,
+   "w": 380,
+   "px": 52,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a pegadinha do RDD\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B9551A",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital Polícia Penal PE · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 36,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-progressao",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: a LEP inteira x a tabela de progressão do mapa",
+  "titulo": "eu revisando\nprogressão de regime:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pela LEP toda",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "01-execucao-penal__18",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "1/6 no caput, 70% a 85% nos hediondos.\n{{mapas}} mapas assim · link na bio",
+  "pl": 46,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 11 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · Polícia Penal PE",
+  "info": "11 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-saida",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado: saída temporária para visitar a família (Lei 14.843/2024)",
+  "fundo": {
+   "mapa": "01-execucao-penal__20",
+   "blur": 30,
+   "veu": "rgba(14,20,28,.68)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "O condenado no semiaberto pode obter saída temporária para visitar a família.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 42
+   },
+   {
+    "t": "print",
+    "mapa": "01-execucao-penal__20",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#2A3846,#141C24)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da Polícia Penal PE:",
+    "px": 48,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova Polícia Penal PE",
+    "data": "2027-03-21",
+    "rodape": "21/03/2027 · data provável",
+    "largura": 820,
+    "px": 42
+   },
+   {
+    "t": "texto",
+    "texto": "11 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#FF9A52"
+   },
+   {
+    "t": "print",
+    "mapa": "01-execucao-penal__21",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-progressao",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom na tabela 'Quanto cumprir' da progressão",
+  "aparelho": "celular",
+  "mapa": "01-execucao-penal__18",
+  "caixa": [
+   1003,
+   238,
+   377,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F3F1EC",
+  "antes": [
+   {
+    "texto": "dei zoom na tabela da [[progressão]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#B9551A",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "primário, reincidente, hediondo.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-lep",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: Execução Penal teve 10 das 40 questões da P2 em 2021 + prints dos mapas de LEP",
+  "fundo": "linear-gradient(165deg,#B9551A,#2A1206)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que Execução Penal teve 10 das 40 questões da P2 em 2021?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 46,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "órgãos da execução, resoluções,\nfaltas e **RDD** foram os que mais caíram.",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "01-execucao-penal__12",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "01-execucao-penal__10",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "30 mapas só de Execução Penal",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-leis-pe",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem Código Penitenciário, LC 106, LC 422; prints dos mapas colados",
+  "fundo": {
+   "mapa": "02-legislacao-de-pe__09",
+   "blur": 28,
+   "veu": "rgba(14,20,28,.66)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital da Polícia Penal\ne tem Código Penitenciário,\nLC 106, LC 422 e LC 150",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "02-legislacao-de-pe__09",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "02-legislacao-de-pe__15",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "02-legislacao-de-pe__17",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada uma.\n18 só de lei de Pernambuco",
+    "px": 46,
+    "fundo": "#FF9A52",
+    "cor": "#121A22",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "01-execucao-penal__10",
+  "fundo": "linear-gradient(180deg,#F6D2B4,#EDBB91)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#121A22",
+    "hl": "#B9551A",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#121A22",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-mandela",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Direitos Humanos no sistema prisional: Regras de Mandela, print da frase e do Como cai",
+  "fundo": "#0E141B",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Direitos Humanos na P2:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "DUDH, SÃO JOSÉ\nE MANDELA…",
+    "estilo": "forte",
+    "px": 76,
+    "cor": "#FF9A52"
+   },
+   {
+    "t": "print",
+    "mapa": "04-direitos-humanos__08",
+    "regiao": "frase",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "04-direitos-humanos__08",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "são 10 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-faccao",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Facção (3 ou mais) x orcrim (4 ou mais): trash com círculo no 'O que a banca quer' da Lei 15.358/2026",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "FACÇÃO: [[3]] OU MAIS. ORCRIM: 4 OU MAIS.",
+    "px": 80
+   },
+   {
+    "t": "e o Cebraspe troca.",
+    "px": 80,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "07-legislacao-penal-especial__25",
+   "regiao": "banca",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 1256,
+     "y": 304,
+     "w": 68,
+     "h": 14
+    },
+    {
+     "tipo": "circulo",
+     "x": 1032,
+     "y": 324,
+     "w": 134,
+     "h": 14
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "A Lei 15.358/2026\njá está nos mapas.",
+    "px": 52
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

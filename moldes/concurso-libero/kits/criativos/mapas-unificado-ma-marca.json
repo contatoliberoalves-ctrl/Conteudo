@@ -1,0 +1,268 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Unificado MA",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "Os Conhecimentos Gerais dos 41 cargos, do Português à História do Maranhão.",
+  "mapa": "05-historia-do-maranhao__10",
+  "mapa2": "04-geografia-do-maranhao__08",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "peso-gerais",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "FCC · 5 alternativas por questão",
+  "titulo": "Gerais é a parte\n[[comum aos 41 cargos.]]",
+  "blocos": [
+   {
+    "rot": "Conhecimentos Gerais · peso 1",
+    "q": 20,
+    "peso": 1,
+    "pts": 20,
+    "destaque": true
+   },
+   {
+    "rot": "Conhecimentos Específicos · peso 2",
+    "q": 30,
+    "peso": 2,
+    "pts": 60
+   }
+  ],
+  "nota": "Os **{{mapas}} mapas** cobrem as 5 matérias de Gerais. Específicos de cada cargo não estão incluídos.",
+  "mapas": [
+   "01-lingua-portuguesa__21",
+   "02-matematica-e-raciocinio-logico__15",
+   "05-historia-do-maranhao__10"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a FCC cobra.]]",
+  "sub": "Afirmação no estilo da banca, com gabarito.",
+  "mapa": "05-historia-do-maranhao__08",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "História do MA · mapa 8 de 19"
+ },
+ {
+  "nome": "livro-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler a apostila.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Capítulos inteiros\nde gramática"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "A crase inteira\n[[em uma página]]"
+  },
+  "mapa": "01-lingua-portuguesa__21"
+ },
+ {
+  "nome": "geografia-15",
+  "formato": "feed",
+  "layout": "grade",
+  "pasta": "04-geografia-do-maranhao",
+  "colunas": 5,
+  "n": "15",
+  "rotulo": "mapas de\n[[Geografia do Maranhão]]",
+  "titulo": "Dos Lençóis\n[[ao porto do Itaqui.]]",
+  "sub": "Relevo, biomas, bacias, Censo 2022, soja, babaçu e povos tradicionais. Mais 19 de História do MA."
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "Unificado MA · Conhecimentos Gerais",
+  "titulo": "Gerais inteiro\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "05-historia-do-maranhao__10",
+   "02-matematica-e-raciocinio-logico__05"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **5 matérias** de Gerais, comuns aos 41 cargos",
+   "**34 mapas** de Geografia e História do MA",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "05-historia-do-maranhao__10",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a FCC quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na questão"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "13 concursos,\n[[o mesmo método.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "Delegado PCPE",
+   "TRT-MT",
+   "DPE-RN",
+   "Receita Federal"
+  ],
+  "novo": "Unificado MA",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise a crase\n[[no celular.]]",
+  "mapa": "01-lingua-portuguesa__21",
+  "arquivo": "Língua Portuguesa.pdf",
+  "pagina": "21 / 35",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim de Gerais."
+ },
+ {
+  "nome": "133",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "Conhecimentos Gerais\ndo Unificado, [[tema por tema.]]",
+  "mapas": [
+   "03-informatica__32",
+   "02-matematica-e-raciocinio-logico__15",
+   "04-geografia-do-maranhao__08",
+   "01-lingua-portuguesa__08",
+   "05-historia-do-maranhao__10"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "Unificado MA · FCC",
+  "titulo": "A prova\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "17/11/2026",
+    "t": "edital publicado"
+   },
+   {
+    "data": "29/01/2027",
+    "t": "fim das inscrições"
+   },
+   {
+    "data": "04/04/2027",
+    "t": "provas, manhã e tarde (data prevista)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise Gerais inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "04-geografia-do-maranhao__08",
+  "ctaNota": ""
+ },
+ {
+  "nome": "porcentagem",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Matemática da FCC",
+  "titulo": "Sobe 10%, desce 10%.\n[[Não volta.]]",
+  "sub": "R$ 200 vira R$ 220 e depois R$ 198. O mapa de porcentagem mostra o fator de cada etapa.",
+  "mapa": "02-matematica-e-raciocinio-logico__05",
+  "zoom": {
+   "x": 0.745,
+   "y": 0.497,
+   "w": 0.238,
+   "h": 0.16
+  },
+  "rotulo": "Conta rápida"
+ },
+ {
+  "nome": "maranhao-34",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "05-historia-do-maranhao",
+  "colunas": 4,
+  "n": "19",
+  "rotulo": "mapas de\n[[História do Maranhão]]",
+  "titulo": "Da França\n[[Equinocial a Sarney.]]",
+  "sub": "Beckman, adesão em 1823, Balaiada, Atenas Brasileira, Vitorinismo e Alcântara. Mais 15 de Geografia do MA."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise Gerais\n[[inteiro]] até 04/04",
+  "mapas": [
+   "04-geografia-do-maranhao__08",
+   "01-lingua-portuguesa__21"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "IA generativa, LGPD e **governo digital**",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a FCC\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmação no estilo da prova.",
+  "mapa": "01-lingua-portuguesa__08",
+  "mapa2": "05-historia-do-maranhao__08",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

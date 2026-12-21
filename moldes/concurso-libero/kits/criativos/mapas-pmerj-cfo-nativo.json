@@ -1,0 +1,648 @@
+[
+ {
+  "nome": "tweet-nao-zerar",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Regra de não zerar + Penal Militar com 10 questões; print do 'O que a banca quer' do art. 9º",
+  "texto": "ninguém comenta, mas no CFO da PMERJ **zerar qualquer matéria elimina**. inclusive Penal Militar, que tem 10 questões.\n\nentão eu fiz um mapa por tema. esse é o de crime militar e o art. 9º do CPM:",
+  "px": 46,
+  "print": {
+   "mapa": "06-direito-penal-militar__01",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-revisao-cfo",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão pela distribuição de questões",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão CFO (objetiva 20/02)",
+  "texto": "80 questões, corte de 48. ordem da revisão:",
+  "itens": [
+   {
+    "t": "Processo Penal · 15 questões · 56 mapas",
+    "feito": true
+   },
+   {
+    "t": "Administrativo · 15 questões · 53 mapas",
+    "feito": true
+   },
+   {
+    "t": "Penal e leis especiais · 15 questões · 78 mapas"
+   },
+   {
+    "t": "Penal Militar · 10 questões · 18 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "05-processo-penal__18",
+   "regiao": "comoCai"
+  },
+  "ts": 56,
+  "px": 37,
+  "depois": "todo mapa fecha com um \"Como cai\" assim. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-penal-militar",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do grupo: nunca estudou Penal Militar; resposta é o print",
+  "grupo": "Grupo de estudos CFO PMERJ",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futuro cadete",
+    "cor": "#F15C6D",
+    "texto": "gente, eu nunca estudei Penal Militar e cai 10 questões",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseira RJ",
+    "cor": "#53BDEB",
+    "texto": "e não pode zerar nenhuma matéria… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "06-direito-penal-militar__02",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de crime próprio e impróprio, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-patente",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real: patente do oficial da PM é conferida pelo Governador",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "NÃO É O PRESIDENTE.",
+    "px": 80
+   },
+   {
+    "t": "É O [[GOVERNADOR]].",
+    "px": 80
+   }
+  ],
+  "print": {
+   "mapa": "02-direito-constitucional__37",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 720,
+     "y": 832,
+     "w": 82,
+     "h": 20
+    },
+    {
+     "tipo": "risco",
+     "x": 866,
+     "y": 832,
+     "w": 70,
+     "h": 14
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Quem confere a patente do oficial da PM: tá na pegadinha do mapa.",
+    "px": 44
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-quem-julga",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Mapa impresso do art. 9º com a tabela 'Quem julga o PM?' grifada",
+  "mapa": "06-direito-penal-militar__01",
+  "foco": [
+   1210,
+   600
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1116,
+    "y": 529,
+    "w": 100,
+    "h": 17
+   },
+   {
+    "tipo": "marca",
+    "x": 1232,
+    "y": 529,
+    "w": 84,
+    "h": 17
+   }
+  ],
+  "postit": {
+   "texto": "vida de civil:\nJÚRI!\nmilitar: Conselho",
+   "x": 660,
+   "y": 880,
+   "w": 360,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "quem julga o PM\ntá [[grifado]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#93701C",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital PMERJ · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 160,
+  "canetaY": 1170
+ },
+ {
+  "nome": "meme-progressao",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Lei inteira x mapa de 1 página (frações do art. 112)",
+  "titulo": "eu revisando a\nprogressão de regime:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pela LEP toda",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "05-processo-penal__34",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "1/6, 20, 25, 30, 70, 75, 80, 85.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-cfo",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 7 PDFs",
+  "voltar": "Mapas do Edital",
+  "pasta": "PMERJ · Oficial CFO",
+  "info": "7 PDFs · {{mapas}} mapas · um tema por página",
+  "prefixos": [
+   "01-direito-administrativo",
+   "02-direito-constitucional",
+   "03-direito-penal",
+   "04-legislacao-penal-especial",
+   "05-processo-penal",
+   "06-direito-penal-militar",
+   "07-direitos-humanos"
+  ],
+  "colunas": 4,
+  "ts": 58,
+  "pn": 25,
+  "abaixo": [
+   {
+    "texto": "as {{disciplinas}} matérias da objetiva · R$ {{preco}} · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 38
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-pm-pc",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo/errado com o Como cai de segurança pública (PM x Polícia Civil)",
+  "fundo": {
+   "mapa": "02-direito-constitucional__38",
+   "blur": 30,
+   "veu": "rgba(11,22,38,.68)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Às polícias militares cabem as funções de polícia judiciária e a apuração das infrações penais, exceto as militares.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "02-direito-constitucional__38",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a objetiva",
+  "fundo": "linear-gradient(170deg,#15253D,#0B1626)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a objetiva do CFO:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Objetiva PMERJ · CFO",
+    "data": "2027-02-20",
+    "rodape": "20/02/2027 · discursiva no dia 21",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "6 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#E8C063"
+   },
+   {
+    "t": "print",
+    "mapa": "06-direito-penal-militar__13",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-adpf",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "PDF no celular com zoom no 'O que a banca quer' e na tabela cautelar x mérito da ADPF 635",
+  "aparelho": "celular",
+  "mapa": "07-direitos-humanos__18",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F5F1E8",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa da [[ADPF 635]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#93701C",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "cautelar × mérito e o que a banca cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-zerar",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre a regra de não zerar",
+  "fundo": "linear-gradient(165deg,#93701C,#0B1626)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que zerar Penal Militar ou Direitos Humanos elimina?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "80 questões, corte de **48**.\ne não pode zerar nenhuma\ndas 6 matérias.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "06-direito-penal-militar__01",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "07-direitos-humanos__19",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "as duas de 10 questões:\ntudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-leis-da-pm",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital cobra as leis da própria PM; prints dos títulos colados",
+  "fundo": {
+   "mapa": "01-direito-administrativo__43",
+   "blur": 28,
+   "veu": "rgba(11,22,38,.64)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital do CFO e tem\nLei Orgânica das PMs, Estatuto\nda PMERJ e Constituição do RJ",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "01-direito-administrativo__41",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "01-direito-administrativo__43",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "02-direito-constitucional__42",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada uma.\nas leis da PM inteiras",
+    "px": 46,
+    "fundo": "#E8C063",
+    "cor": "#0B1626",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro no tablet",
+  "aparelho": "tablet",
+  "mapa": "06-direito-penal-militar__01",
+  "fundo": "linear-gradient(180deg,#E8C063,#C99A2E)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#0B1626",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#0B1626",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-direitos-humanos",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Direitos Humanos assusta (Corte IDH, Nova Brasília): print do mapa",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Direitos Humanos no edital do CFO:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "CORTE IDH, ADPF 635,\nNOVA BRASÍLIA…",
+    "estilo": "forte",
+    "px": 80,
+    "cor": "#E8C063"
+   },
+   {
+    "t": "print",
+    "mapa": "07-direitos-humanos__19",
+    "regiao": "banca",
+    "largura": 860,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "07-direitos-humanos__19",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 27 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-bacharel",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Requisito do CFO (bacharel em Direito) circulado na pegadinha do Estatuto",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "PRO CFO TEM QUE SER [[BACHAREL EM DIREITO]].",
+    "px": 84
+   },
+   {
+    "t": "e o Estatuto da PMERJ cai.",
+    "px": 74,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "01-direito-administrativo__43",
+   "regiao": "pegadinha",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 834,
+     "y": 832,
+     "w": 136,
+     "h": 20
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Estatuto da PMERJ: 3 mapas.\nOs outros 274 também tão lá.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

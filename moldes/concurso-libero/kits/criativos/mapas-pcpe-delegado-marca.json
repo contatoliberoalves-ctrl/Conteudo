@@ -1,0 +1,303 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Delegado PCPE",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias da objetiva de Delegado da PCPE, de Constitucional a Ambiental.",
+  "mapa": "04-processo-penal__58",
+  "mapa2": "07-medicina-legal__05",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "peca-70",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Discursiva P2 · 100 pontos",
+  "titulo": "A peça vale\n[[70 dos 100.]]",
+  "total": 100,
+  "blocos": [
+   {
+    "rot": "Questões · pontos",
+    "q": 2,
+    "peso": 15,
+    "pts": 30
+   },
+   {
+    "rot": "Peça · pontos",
+    "q": 1,
+    "peso": 70,
+    "pts": 70,
+    "destaque": true
+   }
+  ],
+  "nota": "Uma **representação do delegado**, na tarde da objetiva. O mapa 58 de Processo Penal traz **os requisitos da peça**.",
+  "mapas": [
+   "04-processo-penal__58",
+   "04-processo-penal__59",
+   "05-legislacao-extravagante__24"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[o Cebraspe cobra.]]",
+  "sub": "Uma afirmativa no estilo da prova, com gabarito.",
+  "mapa": "04-processo-penal__02",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Processo Penal · mapa 2 de 62"
+ },
+ {
+  "nome": "cpp-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler o CPP.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Artigo, súmula\ne prazo de novo"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "04-processo-penal__05"
+ },
+ {
+  "nome": "processo-penal-62",
+  "formato": "feed",
+  "layout": "grade",
+  "pasta": "04-processo-penal",
+  "colunas": 4,
+  "n": "62",
+  "rotulo": "mapas de\n[[Processo Penal]]",
+  "titulo": "Do inquérito\n[[à execução.]]",
+  "sub": "Flagrante, temporária, busca, cadeia de custódia, ANPP e as representações do delegado."
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "PCPE · Delegado de Polícia",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "01-direito-constitucional__37",
+   "04-processo-penal__20"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** da objetiva",
+   "**Medicina Legal e Criminologia** com pasta própria",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "04-processo-penal__20",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "A mesma série,\n[[agora para Delegado.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "TRT-MT",
+   "DPE-RN",
+   "Receita Federal"
+  ],
+  "novo": "PCPE · Delegado",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "05-legislacao-extravagante__14",
+  "arquivo": "Legislação Extravagante.pdf",
+  "pagina": "14 / 48",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "391",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital de Delegado,\n[[tema por tema.]]",
+  "mapas": [
+   "08-criminologia__03",
+   "07-medicina-legal__07",
+   "05-legislacao-extravagante__31",
+   "04-processo-penal__17",
+   "01-direito-constitucional__37"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "PCPE · Delegado · Cebraspe",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "22/02/2027",
+    "t": "saem os locais de prova"
+   },
+   {
+    "data": "14/03 · manhã",
+    "t": "objetiva: 100 questões, 5 horas"
+   },
+   {
+    "data": "14/03 · tarde",
+    "t": "discursiva: 2 questões e a peça",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "04-processo-penal__18",
+  "ctaNota": ""
+ },
+ {
+  "nome": "faccao-15358",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Legislação Extravagante",
+  "titulo": "Facção criminosa:\n[[os números estão lá.]]",
+  "sub": "Lei 15.358/2026: 3 ou mais pessoas, penas de 20 a 40 anos e inquérito de 90 dias com preso.",
+  "mapa": "05-legislacao-extravagante__31",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "as-de-5-questoes",
+  "formato": "story",
+  "layout": "disciplinas",
+  "kicker": "6 matérias · 5 questões cada",
+  "titulo": "As de 5 questões\n[[também têm mapa.]]",
+  "total": {
+   "n": "93",
+   "t": "mapas · 30 questões"
+  },
+  "destaque": [
+   "Direitos Humanos",
+   "Leg. Estadual",
+   "Medicina Legal",
+   "Tributário",
+   "Ambiental",
+   "Criminologia"
+  ],
+  "itens": [
+   {
+    "t": "Direitos Humanos",
+    "n": 32
+   },
+   {
+    "t": "Leg. Estadual",
+    "n": 16
+   },
+   {
+    "t": "Medicina Legal",
+    "n": 16
+   },
+   {
+    "t": "Tributário",
+    "n": 12
+   },
+   {
+    "t": "Ambiental",
+    "n": 9
+   },
+   {
+    "t": "Criminologia",
+    "n": 8
+   }
+  ]
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 14/03",
+  "mapas": [
+   "04-processo-penal__58",
+   "07-medicina-legal__05"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Os **requisitos das representações** do delegado",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a banca\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "07-medicina-legal__07",
+  "mapa2": "03-direito-penal__19",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

@@ -1,0 +1,410 @@
+[
+ {
+  "nome": "ficha-de-atendimento",
+  "formato": "feed",
+  "layout": "ficha",
+  "_angulo": "O candidato como assistido na triagem da Defensoria; o encaminhamento é o pack",
+  "titulo": "Atendimento\n[[do concurseiro]]",
+  "numero": "{{mapas}}",
+  "campos": [
+   {
+    "rot": "Assistido(a)",
+    "val": "Candidato(a) a Analista da DPDF"
+   },
+   {
+    "rot": "Demanda",
+    "val": "Revisar **18 matérias** até 21/02"
+   },
+   {
+    "rot": "Situação",
+    "val": "Hipossuficiência… [[de tempo]]"
+   },
+   {
+    "rot": "Encaminhamento",
+    "val": "**{{mapas}} mapas**, um por tema"
+   }
+  ],
+  "carimbo": "Deferido",
+  "print": {
+   "mapa": "18-normas-da-defensoria__05",
+   "regiao": "comoCai"
+  },
+  "printX": 540,
+  "printY": 930,
+  "cardY": 350,
+  "pc": 36,
+  "largCampos": 600,
+  "carimboY": 360,
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "senha-204",
+  "formato": "story",
+  "layout": "senha",
+  "_angulo": "Senha de guichê: a revisão do edital chamando o candidato",
+  "titulo": "Sua senha\n[[foi chamada]]",
+  "cabecalho": "ATENDIMENTO · REVISÃO DO EDITAL",
+  "senha": "{{mapas}}",
+  "linhas": [
+   {
+    "rot": "Cargo",
+    "val": "Analista · Direito"
+   },
+   {
+    "rot": "Guichê",
+    "val": "Mapas do Edital"
+   },
+   {
+    "rot": "Matérias",
+    "val": "18"
+   },
+   {
+    "rot": "Prova",
+    "val": "21/02/2027"
+   }
+  ],
+  "rodape": "um tema por página · R$ {{preco}}",
+  "print": {
+   "mapa": "11-processo-civil__22",
+   "regiao": "cima"
+  },
+  "printX": 420,
+  "printY": 1250,
+  "printW": 600,
+  "ticketY": 500,
+  "ctaNota": ""
+ },
+ {
+  "nome": "jornal-maria-da-penha",
+  "formato": "feed",
+  "layout": "jornal",
+  "_angulo": "Manchete: a lei distrital que põe Maria da Penha em concurso do DF, e o edital da DPDF cobra 3 questões",
+  "jornal": "O Diário da Revisão",
+  "data": "Brasília, 21 de dezembro de 2026",
+  "chapeu": "Legislação distrital",
+  "manchete": "Lei do DF põe a Maria da Penha [[na prova]]",
+  "fina": "A Lei Distrital 7.462/2024 exige ao menos 3 questões de Maria da Penha nos concursos. No edital da DPDF, são exatamente 3.",
+  "print": {
+   "mapa": "04-df-e-politica-para-mulheres__03",
+   "regiao": "cima"
+  },
+  "legenda": "Mapa \"Política para Mulheres no DF\", um dos {{mapas}} do pack.",
+  "texto": [
+   "Além das 3 questões da Lei Maria da Penha, o bloco de Conhecimentos Básicos ainda cobra a realidade do DF e o Plano Distrital de Políticas para as Mulheres.",
+   "Os mapas trazem as formas de violência, as medidas protetivas, o crime do art. 24-A e a atuação da Defensoria."
+  ],
+  "anuncio": "Mapas do Edital DPDF · R$ {{preco}}",
+  "cta": "link na bio",
+  "mts": 88,
+  "fts": 38,
+  "tts": 30,
+  "pw": 520
+ },
+ {
+  "nome": "edital-x-mapa",
+  "formato": "story",
+  "layout": "editalMapa",
+  "_angulo": "O item do Anexo I lado a lado com o mapa que responde",
+  "titulo": "O edital pede.\n[[O mapa responde.]]",
+  "rotEdital": "Anexo I · Normas da Defensoria",
+  "edital": "5 Defensoria Pública e justiça gratuita: [[distinções]]. 5.1 Pressupostos para a obtenção da gratuidade da justiça; [[presunção de hipossuficiência]]. (...) 6.1 A atuação da Defensoria Pública como [[custos vulnerabilis]].",
+  "fonte": "Edital nº 1 – DPDF, de 26/10/2026",
+  "rotMapa": "Normas da Defensoria · mapa 5 de 6",
+  "mapa": "18-normas-da-defensoria__05",
+  "editalY": 480,
+  "mapaY": 900,
+  "mw": 760
+ },
+ {
+  "nome": "tabela-questoes-mapas",
+  "formato": "story",
+  "layout": "tabela",
+  "_angulo": "Ranking: questões de peso 2 por matéria e mapas de cada uma",
+  "kicker": "Conhecimentos Específicos · peso 2",
+  "titulo": "49 questões.\n[[Todas com mapa.]]",
+  "cab": [
+   "matéria",
+   "questões",
+   "mapas"
+  ],
+  "linhas": [
+   [
+    "Civil",
+    "6",
+    "18"
+   ],
+   [
+    "Processo Civil",
+    "6",
+    "22"
+   ],
+   [
+    "Constitucional",
+    "5",
+    "17"
+   ],
+   [
+    "Penal",
+    "5",
+    "30"
+   ],
+   [
+    "Processo Penal",
+    "5",
+    "22"
+   ],
+   [
+    "Normas da Defensoria",
+    "5",
+    "6"
+   ],
+   [
+    "Administrativo",
+    "4",
+    "14"
+   ],
+   [
+    "ECA",
+    "4",
+    "7"
+   ],
+   [
+    "Consumidor",
+    "3",
+    "9"
+   ],
+   [
+    "Difusos e Coletivos",
+    "3",
+    "5"
+   ],
+   [
+    "Direitos Humanos",
+    "3",
+    "11"
+   ]
+  ],
+  "total": [
+   "Total",
+   "49",
+   "161"
+  ],
+  "rowH": 62,
+  "tabY": 640
+ },
+ {
+  "nome": "desafio-3-afirmativas",
+  "formato": "story",
+  "layout": "desafio",
+  "_angulo": "Desafio com 3 'Como cai' reais (LODF, Defensoria, superendividamento) e gabarito",
+  "kicker": "Desafio DPDF",
+  "titulo": "Certo ou errado?\n[[3 de 204]]",
+  "itens": [
+   {
+    "tema": "LODF",
+    "t": "A emenda à Lei Orgânica do DF é aprovada por dois terços dos Deputados Distritais, em dois turnos.",
+    "g": "E",
+    "por": "Desde a ELO 131/2024, são **3/5**, em 2 turnos."
+   },
+   {
+    "tema": "Normas da Defensoria",
+    "t": "A Constituição assegura aos defensores públicos a vitaliciedade e a inamovibilidade.",
+    "g": "E",
+    "por": "Só a **inamovibilidade** está no art. 134."
+   },
+   {
+    "tema": "Processo Civil",
+    "t": "O prazo em dobro da Defensoria alcança os escritórios de prática jurídica das faculdades de Direito reconhecidas.",
+    "g": "C",
+    "por": "Art. 186, § 3º, do CPC."
+   }
+  ],
+  "px": 34,
+  "itensY": 480
+ },
+ {
+  "nome": "cronograma-9-semanas",
+  "formato": "story",
+  "layout": "cronograma",
+  "_angulo": "Monte seu cronograma: 204 mapas divididos em 9 semanas até 21/02",
+  "kicker": "Sugestão de revisão",
+  "titulo": "9 semanas.\n[[204 mapas.]]",
+  "semanas": [
+   {
+    "s": "S1",
+    "datas": "21 a 27/12",
+    "t": "Português, LODF e LC 828, LC 840",
+    "n": "25"
+   },
+   {
+    "s": "S2",
+    "datas": "28/12 a 03/01",
+    "t": "DF e Mulheres, Maria da Penha, Informática, Socorros, Normas da DP",
+    "n": "24"
+   },
+   {
+    "s": "S3",
+    "datas": "04 a 10/01",
+    "t": "Constitucional e ECA",
+    "n": "24"
+   },
+   {
+    "s": "S4",
+    "datas": "11 a 17/01",
+    "t": "Administrativo e Consumidor",
+    "n": "23"
+   },
+   {
+    "s": "S5",
+    "datas": "18 a 24/01",
+    "t": "Civil e Difusos e Coletivos",
+    "n": "23"
+   },
+   {
+    "s": "S6",
+    "datas": "25 a 31/01",
+    "t": "Processo Civil",
+    "n": "22"
+   },
+   {
+    "s": "S7",
+    "datas": "01 a 07/02",
+    "t": "Penal",
+    "n": "30"
+   },
+   {
+    "s": "S8",
+    "datas": "08 a 14/02",
+    "t": "Processo Penal e Direitos Humanos",
+    "n": "33"
+   },
+   {
+    "s": "S9",
+    "datas": "15 a 20/02",
+    "t": "Revisão dos Específicos e dos [[Como cai]] que você errou",
+    "destaque": true
+   }
+  ],
+  "rowH": 84,
+  "listaY": 600,
+  "nota": "Uns 25 mapas por semana, cerca de 4 por dia."
+ },
+ {
+  "nome": "checklist-para-fixar",
+  "formato": "story",
+  "layout": "checklist",
+  "_angulo": "O rodapé 'Para fixar' de cada mapa como checklist de revisão",
+  "titulo": "Marque o que\n[[você já sabe]]",
+  "sub": "Todo mapa fecha com um \"Para fixar\". Três assim:",
+  "mapas": [
+   {
+    "mapa": "18-normas-da-defensoria__05",
+    "nome": "Gratuidade e custos vulnerabilis",
+    "itens": [
+     "Sei assistência × gratuidade",
+     "Sei a presunção do art. 99",
+     "Sei o custos vulnerabilis"
+    ]
+   },
+   {
+    "mapa": "13-processo-penal__19",
+    "nome": "Progressão de regime",
+    "itens": [
+     "Sei a tabela das frações",
+     "Sei o § 1º (exame)",
+     "Sei a interrupção do § 6º"
+    ]
+   },
+   {
+    "mapa": "02-lodf-e-lc-828__03",
+    "nome": "Processo legislativo na LODF",
+    "itens": [
+     "Sei o quórum de 3/5 da ELO",
+     "Sei o prazo de 15 dias úteis",
+     "Sei a iniciativa da DPDF"
+    ]
+   }
+  ],
+  "listaY": 660
+ },
+ {
+  "nome": "tres-passos",
+  "formato": "story",
+  "layout": "passos",
+  "_angulo": "Como usar os mapas até 21/02, em 3 passos, com o 'Como cai' no meio",
+  "titulo": "Até 21/02,\n[[um mapa por vez]]",
+  "passos": [
+   {
+    "t": "Estude o tema",
+    "p": "Na sua aula ou apostila, como sempre."
+   },
+   {
+    "t": "Feche com o mapa",
+    "p": "Leia e responda o [[Como cai]] sem olhar o gabarito.",
+    "print": {
+     "mapa": "05-lei-maria-da-penha__03",
+     "regiao": "comoCai",
+     "largura": 640
+    }
+   },
+   {
+    "t": "Peso 2 primeiro",
+    "p": "Na última semana, os ramos do Direito e as normas da Defensoria.",
+    "minis": [
+     "08-constitucional__17",
+     "10-direito-civil__08",
+     "18-normas-da-defensoria__02",
+     "12-direito-penal__17"
+    ]
+   }
+  ],
+  "passosY": 570,
+  "gapLinha": 26
+ },
+ {
+  "nome": "o-que-vem",
+  "formato": "feed",
+  "layout": "pack",
+  "_angulo": "O que vem no pack: capa, divisória por matéria e as páginas de mapa",
+  "kicker": "Mapas do Edital DPDF",
+  "titulo": "O que vem\n[[no pack]]",
+  "itens": [
+   {
+    "img": "capa",
+    "t": "PDF com **tudo** e um por matéria"
+   },
+   {
+    "img": "pack:divisoria-exemplo.png",
+    "t": "Divisória com o **resumo** de cada matéria"
+   },
+   {
+    "img": "08-constitucional__17",
+    "t": "**{{mapas}} mapas**, um tema por página"
+   }
+  ],
+  "legY": 1000,
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "numero-do-df",
+  "formato": "feed",
+  "layout": "numero",
+  "_angulo": "Dado gigante do mapa 'Realidade do DF': até o Censo cai",
+  "kicker": "Conhecimentos acerca do DF",
+  "numero": "2.817.381",
+  "unidade": "habitantes no DF · Censo 2022",
+  "titulo": "Até isso [[tá no mapa.]]",
+  "sub": "População, RAs, águas e economia: o DF que o edital cobra, numa página.",
+  "print": {
+   "mapa": "04-df-e-politica-para-mulheres__02",
+   "caixa": [
+    30,
+    450,
+    690,
+    262
+   ]
+  },
+  "printY": 790,
+  "printW": 952
+ }
+]

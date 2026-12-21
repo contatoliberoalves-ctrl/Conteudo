@@ -1,0 +1,384 @@
+[
+ {
+  "nome": "boletim-de-revisao",
+  "formato": "feed",
+  "layout": "boletim",
+  "_angulo": "Boletim de ocorrência como metáfora: o fato é a prova de 07/03, o histórico é o problema de revisar 12 matérias, o anexo é o mapa",
+  "titulo": "Boletim de revisão",
+  "numero": "232/2026",
+  "campos": [
+   {
+    "rot": "Natureza",
+    "t": "revisão do edital"
+   },
+   {
+    "rot": "Data do fato",
+    "t": "07/03/2027 (prova)"
+   },
+   {
+    "rot": "Cargos",
+    "t": "Agente e Escrivão · PC PE"
+   },
+   {
+    "rot": "Envolvidos",
+    "t": "**12 matérias** · {{mapas}} mapas"
+   }
+  ],
+  "historico": "O candidato relata que precisa revisar 12 matérias e 5 leis de Pernambuco até a prova. Foi apresentado um mapa por tema: a lei citada, o que a banca quer e como cai.",
+  "anexo": {
+   "mapa": "06-processo-penal__17",
+   "rot": "Anexo 1 · Processo Penal, mapa 17"
+  },
+  "anexoY": 640,
+  "carimbo": "Revisado"
+ },
+ {
+  "nome": "quadro-p1",
+  "formato": "story",
+  "layout": "quadro",
+  "_angulo": "Quadro de investigação: a ordem da P1 de 2023 (lei de PE, Constitucional, Administrativo, Penal, Processo Penal) com o mapa de cada bloco",
+  "titulo": "Caso P1:\n[[a ordem das 20 questões]]",
+  "pinos": [
+   {
+    "mapa": "01-legislacao-de-pe__01",
+    "x": 60,
+    "y": 560,
+    "w": 440,
+    "giro": -4,
+    "nota": "Q1 a 4: lei de PE"
+   },
+   {
+    "mapa": "02-constitucional__24",
+    "x": 590,
+    "y": 520,
+    "w": 430,
+    "giro": 3,
+    "nota": "Q5 a 7: Constitucional"
+   },
+   {
+    "mapa": "03-administrativo__16",
+    "x": 50,
+    "y": 1300,
+    "w": 430,
+    "giro": 3,
+    "nota": "Q8 a 10: Administrativo"
+   },
+   {
+    "mapa": "04-penal__19",
+    "x": 600,
+    "y": 1290,
+    "w": 420,
+    "giro": -3,
+    "nota": "Q11 a 15: Penal"
+   },
+   {
+    "mapa": "06-processo-penal__18",
+    "x": 330,
+    "y": 820,
+    "w": 420,
+    "giro": -2,
+    "nota": "Q16 a 20: Processo Penal"
+   }
+  ],
+  "centro": "P1 de 2023:\nmesma ordem\nnos 2 cargos",
+  "centroY": 1150,
+  "rodape": ""
+ },
+ {
+  "nome": "10-semanas",
+  "formato": "feed",
+  "layout": "semanas",
+  "_angulo": "Monte a reta final com os mapas: uma matéria por semana até 07/03, P1 primeiro, com o número real de mapas",
+  "kicker": "Plano com os mapas",
+  "titulo": "Até 07/03:\n[[10 semanas.]]",
+  "sub": "Uma matéria por semana, uns 4 mapas por dia. P1 primeiro.",
+  "semanas": [
+   {
+    "datas": "28/12 a 03/01",
+    "t": "Legislação de PE",
+    "n": 16,
+    "p1": true
+   },
+   {
+    "datas": "04/01 a 10/01",
+    "t": "Penal",
+    "n": 26,
+    "p1": true
+   },
+   {
+    "datas": "11/01 a 17/01",
+    "t": "Legislação Penal Especial",
+    "n": 24,
+    "p1": true
+   },
+   {
+    "datas": "18/01 a 24/01",
+    "t": "Processo Penal",
+    "n": 22,
+    "p1": true
+   },
+   {
+    "datas": "25/01 a 31/01",
+    "t": "Constitucional",
+    "n": 24,
+    "p1": true
+   },
+   {
+    "datas": "01/02 a 07/02",
+    "t": "Administrativo",
+    "n": 20,
+    "p1": true
+   },
+   {
+    "datas": "08/02 a 14/02",
+    "t": "Língua Portuguesa",
+    "n": 24
+   },
+   {
+    "datas": "15/02 a 21/02",
+    "t": "Informática",
+    "n": 18
+   },
+   {
+    "datas": "22/02 a 28/02",
+    "t": "Raciocínio Lógico",
+    "n": 18
+   },
+   {
+    "datas": "01/03 a 06/03",
+    "t": "Estatística + Contab./Arq.",
+    "n": 26
+   }
+  ],
+  "tabelaY": 450
+ },
+ {
+  "nome": "desafio-3",
+  "formato": "story",
+  "layout": "desafio",
+  "_angulo": "Desafio de 3 afirmações tiradas dos 'Como cai' dos mapas, com gabarito de cabeça para baixo",
+  "kicker": "Desafio · estilo Cebraspe",
+  "titulo": "3 afirmações.\n[[Quantas você acerta?]]",
+  "itens": [
+   {
+    "materia": "Direito Penal",
+    "t": "O erro sobre a ilicitude do fato, se evitável, isenta o agente de pena."
+   },
+   {
+    "materia": "Legislação Penal Especial",
+    "t": "Aplica-se a Lei Maria da Penha à agressão praticada por ex-namorado que nunca morou com a vítima."
+   },
+   {
+    "materia": "Processo Penal",
+    "t": "Pelo CPP, estando o indiciado solto, o inquérito deverá terminar no prazo de 10 dias."
+   }
+  ],
+  "gabarito": "1. ERRADO: evitável **reduz** a pena (art. 21)\n2. CERTO: independe de coabitação (Súm. 600/STJ)\n3. ERRADO: solto, **30 dias**; 10 é do preso"
+ },
+ {
+  "nome": "edital-x-mapa",
+  "formato": "feed",
+  "layout": "editalMapa",
+  "_angulo": "Lado a lado: as 5 leis de PE do edital e a página do mapa que cobre a primeira",
+  "kicker": "Legislação de PE",
+  "titulo": "5 leis de PE no edital.\n[[16 mapas.]]",
+  "edital": {
+   "rot": "No edital · Legislação de PE",
+   "itens": [
+    "Constituição de PE, arts. 101 a 105-B",
+    "Estatuto do Policial Civil (Lei 6.425/1972)",
+    "Estatuto do Servidor (Lei 6.123/1968)",
+    "LC 137/2008",
+    "LC 317/2015"
+   ]
+  },
+  "mapa": "01-legislacao-de-pe__01",
+  "mapaY": 690,
+  "legenda": "o item 1 virou **esta página**"
+ },
+ {
+  "nome": "agente-x-escrivao",
+  "formato": "feed",
+  "layout": "doisLados",
+  "_angulo": "Agente ou Escrivão? A P1 é igual e a P2 muda numa matéria; os mapas cobrem os dois",
+  "kicker": "Mesmo pack, dois cargos",
+  "titulo": "Agente ou Escrivão?\n[[Serve pros dois.]]",
+  "lados": [
+   {
+    "nome": "Agente",
+    "linhas": [
+     "**1.200** vagas",
+     "prova à tarde",
+     "P2 com **Contabilidade**"
+    ],
+    "mapa": "11-contabilidade__03",
+    "rot": "14 mapas de Contabilidade"
+   },
+   {
+    "nome": "Escrivão",
+    "linhas": [
+     "**70** vagas",
+     "prova de manhã",
+     "P2 com **Arquivologia**"
+    ],
+    "mapa": "12-arquivologia__04",
+    "rot": "14 mapas de Arquivologia"
+   }
+  ],
+  "ladosY": 370,
+  "faixa": "P1 igual e o resto da P2 também: **{{comuns}} mapas** servem pros dois cargos.",
+  "faixaY": 1040
+ },
+ {
+  "nome": "cordel",
+  "formato": "feed",
+  "layout": "cordel",
+  "_angulo": "Capa de folheto de cordel (Pernambuco) com xilogravura do mapa e uma sextilha sobre o edital",
+  "titulo": "A peleja do concurseiro com o [[edital da PC PE]]",
+  "ts": 58,
+  "mapa": "04-penal__19",
+  "caixa": [
+   300,
+   70,
+   980,
+   380
+  ],
+  "versos": [
+   "O edital tem doze matérias",
+   "e cinco leis do estado;",
+   "Penal, Processo, Português,",
+   "o Cebraspe cobra pesado.",
+   "São duzentos e trinta e dois mapas,",
+   "cada tema bem explicado."
+  ],
+  "autor": "Concurso com Líbero",
+  "selo": {
+   "a": "R$",
+   "b": "{{preco}}",
+   "c": "link na bio"
+  },
+  "seloY": 960,
+  "boneco": [
+   "16_estudando",
+   "21_mapa_mental"
+  ],
+  "figH": 360
+ },
+ {
+  "nome": "para-fixar",
+  "formato": "story",
+  "layout": "checklist",
+  "_angulo": "Checklist com itens reais dos quadros 'Para fixar' dos mapas: você marca todos?",
+  "titulo": "Você marca\n[[todos?]]",
+  "itens": [
+   {
+    "materia": "Processo Penal · flagrante",
+    "t": "Sei a ordem do art. 304",
+    "ok": true
+   },
+   {
+    "materia": "Penal · roubo",
+    "t": "Sei as Súmulas 603 e 610"
+   },
+   {
+    "materia": "Legislação de PE",
+    "t": "Sei onde fica a Polícia Penal",
+    "ok": true
+   },
+   {
+    "materia": "Lei de Drogas",
+    "t": "Sei o critério dos 40 g"
+   },
+   {
+    "materia": "Administrativo",
+    "t": "Sei risco adm. × integral"
+   },
+   {
+    "materia": "Português",
+    "t": "Faço o teste do masculino"
+   },
+   {
+    "materia": "Informática",
+    "t": "Sei phishing × pharming"
+   }
+  ],
+  "texto": "todo mapa termina com um\n[[Para fixar]] assim:",
+  "print": {
+   "mapa": "06-processo-penal__18",
+   "caixa": [
+    30,
+    932,
+    680,
+    50
+   ]
+  },
+  "printY": 1230
+ },
+ {
+  "nome": "interrogatorio",
+  "formato": "story",
+  "layout": "interrogatorio",
+  "_angulo": "Sala de interrogatório: o Passo mental do mapa de flagrante, as 4 perguntas que resolvem a questão",
+  "kicker": "Passo mental · Auto de flagrante",
+  "titulo": "4 perguntas que\n[[resolvem a questão.]]",
+  "mapa": "06-processo-penal__18",
+  "caixa": "passo",
+  "printY": 720,
+  "legenda": "Todo mapa tem o seu passo mental.\nSão **{{mapas}}**, um por tema."
+ },
+ {
+  "nome": "pc-pe-em-numeros",
+  "formato": "story",
+  "layout": "numeros",
+  "_angulo": "A PC PE em 4 números verdadeiros do edital + os 232 mapas",
+  "kicker": "Edital nº 1/2026",
+  "titulo": "PC PE em\n[[4 números]]",
+  "numeros": [
+   {
+    "n": "1.270",
+    "t": "vagas: **1.200** de Agente e **70** de Escrivão"
+   },
+   {
+    "n": "60",
+    "t": "questões de A a E, **sem desconto** por erro"
+   },
+   {
+    "n": "30",
+    "t": "pontos na redação, **um terço** da nota"
+   },
+   {
+    "n": "232",
+    "t": "mapas para revisar o edital inteiro",
+    "destaque": true
+   }
+  ],
+  "colN": 300,
+  "mapa": "05-legislacao-penal-especial__13"
+ },
+ {
+  "nome": "casos-em-pe",
+  "formato": "story",
+  "layout": "casos",
+  "_angulo": "Os exemplos dos mapas se passam em cidades de Pernambuco (Caruaru, Recife, Petrolina)",
+  "kicker": "Exemplo do Líbero",
+  "titulo": "Os casos acontecem\n[[em Pernambuco.]]",
+  "sub": "Todo mapa traz um exemplo, muitos em cidades do estado.",
+  "casos": [
+   {
+    "mapa": "06-processo-penal__18",
+    "cidade": "Caruaru"
+   },
+   {
+    "mapa": "04-penal__19",
+    "cidade": "Recife"
+   },
+   {
+    "mapa": "10-estatistica__10",
+    "cidade": "Petrolina"
+   }
+  ],
+  "casosY": 620,
+  "passo": 282,
+  "largura": 560
+ }
+]

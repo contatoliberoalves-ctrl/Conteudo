@@ -1,0 +1,417 @@
+[
+ {
+  "nome": "placa-rdd",
+  "formato": "feed",
+  "layout": "placa",
+  "_angulo": "Placa de regras no muro com os números do RDD que o Cebraspe mais pergunta",
+  "kicker": "Execução Penal · LEP, art. 52",
+  "titulo": "Os números\ndo [[RDD.]]",
+  "cabeca": "REGIME DISCIPLINAR DIFERENCIADO",
+  "itens": [
+   {
+    "n": "2 ANOS",
+    "t": "de duração, **no máximo**",
+    "px": 54
+   },
+   {
+    "n": "15 DIAS",
+    "t": "entre as visitas: **quinzenais**, 2 pessoas por 2 horas",
+    "px": 50
+   },
+   {
+    "n": "ATÉ 4",
+    "t": "presos por grupo no **banho de sol** de 2 h",
+    "px": 54
+   },
+   {
+    "n": "6 MESES",
+    "t": "sem visita: **telefonema** gravado",
+    "px": 44
+   }
+  ],
+  "colN": 200,
+  "print": {
+   "mapa": "01-execucao-penal__10",
+   "caixa": "banca",
+   "rot": "No mapa do RDD"
+  },
+  "nota": "o Cebraspe troca\n2 anos por 1\ne 4 por 6",
+  "placaDy": 230,
+  "printDy": 250,
+  "placaW": 650,
+  "printW": 300,
+  "rodape": "Segundo o mapa, é **o tema de LEP que o Cebraspe mais pergunta**. E ele está nos 30 mapas de Execução Penal."
+ },
+ {
+  "nome": "escada-art-112",
+  "formato": "story",
+  "layout": "regua",
+  "_angulo": "A escada das frações de progressão (art. 112), do menor ao maior, como está no mapa",
+  "kicker": "Execução Penal · progressão",
+  "titulo": "A escada\ndo [[art. 112.]]",
+  "degraus": [
+   {
+    "n": "1/6",
+    "t": "regra do caput: primário **sem violência**"
+   },
+   {
+    "n": "20%",
+    "t": "reincidente sem violência"
+   },
+   {
+    "n": "25%",
+    "t": "primário, **com violência** ou grave ameaça"
+   },
+   {
+    "n": "30%",
+    "t": "reincidente com violência"
+   },
+   {
+    "n": "70%",
+    "t": "primário em **hediondo**"
+   },
+   {
+    "n": "75%",
+    "t": "hediondo com morte, comando, milícia, feminicídio"
+   },
+   {
+    "n": "80%",
+    "t": "reincidente em hediondo"
+   },
+   {
+    "n": "85%",
+    "t": "reincidente em hediondo **com morte**"
+   }
+  ],
+  "passo": 96,
+  "escadaDy": 310,
+  "rodape": "Tá no mapa de progressão, já com a Lei 15.402/2026 e a Lei 15.358/2026."
+ },
+ {
+  "nome": "riscos-na-parede",
+  "formato": "feed",
+  "layout": "riscos",
+  "_angulo": "Riscos de giz na parede: 3 mapas por dia, 85 riscos e o edital inteiro revisado",
+  "kicker": "Polícia Penal PE · 21/03",
+  "titulo": "3 mapas\n[[por dia.]]",
+  "sub": "85 riscos na parede e os **{{mapas}} mapas** do edital estão revisados. Um tema por página.",
+  "dias": 85,
+  "porLinha": 6,
+  "riscosY": 520,
+  "nota": "85 × 3 = 255",
+  "notaY": 1080,
+  "riscoW": 150,
+  "gapRiscos": 34
+ },
+ {
+  "nome": "o-que-mudou",
+  "formato": "feed",
+  "layout": "mudou",
+  "_angulo": "O que mudou na lei e já está nos mapas: saída temporária, hediondos, latrocínio, facção",
+  "kicker": "Lei nova nos mapas",
+  "titulo": "O Cebraspe vai cobrar\n[[a lei nova.]]",
+  "ts": 80,
+  "linhas": [
+   {
+    "tema": "Execução Penal · saída temporária",
+    "antes": "visitar a família",
+    "agora": "só para **estudo**",
+    "lei": "Lei 14.843/2024 (LEP, art. 122)"
+   },
+   {
+    "tema": "Execução Penal · hediondo, primário",
+    "antes": "40%",
+    "agora": "**70%** da pena",
+    "lei": "Lei 15.358/2026 (LEP, art. 112)"
+   },
+   {
+    "tema": "Direito Penal · latrocínio",
+    "antes": "20 a 30 anos",
+    "agora": "**24 a 30** anos",
+    "lei": "Lei 15.397/2026 (CP, art. 157)"
+   },
+   {
+    "tema": "Legislação especial · facção criminosa",
+    "antes": "sem crime próprio",
+    "agora": "**20 a 40** anos",
+    "lei": "Lei 15.358/2026 (domínio social estruturado)"
+   }
+  ],
+  "livroDy": 250,
+  "rodape": "Os **{{mapas}} mapas** já estão com a lei atualizada."
+ },
+ {
+  "nome": "penal-x-pc-pe",
+  "formato": "feed",
+  "layout": "doisLados",
+  "_angulo": "Dobradinha PC PE (07/03) e Polícia Penal (21/03): o que serve para as duas e o que é só da Penal",
+  "kicker": "Mesma banca, 14 dias depois",
+  "titulo": "PC PE em 07/03.\n[[Penal em 21/03.]]",
+  "lados": [
+   {
+    "nome": "Nas duas",
+    "linhas": [
+     "Português e Informática",
+     "Constitucional e Administrativo",
+     "Penal, Processo Penal e **leis especiais**"
+    ],
+    "mapa": "05-penal__19",
+    "rot": "Direito Penal · 29 mapas"
+   },
+   {
+    "nome": "Só na Penal",
+    "linhas": [
+     "**Execução Penal**",
+     "Direitos Humanos e Ética",
+     "**Código Penitenciário** de PE"
+    ],
+    "mapa": "01-execucao-penal__10",
+    "rot": "Execução Penal · 30 mapas"
+   }
+  ],
+  "ladosY": 370,
+  "faixa": "Vai fazer as duas? Os mapas da Penal cobrem **o que só ela cobra**.",
+  "faixaY": 1040
+ },
+ {
+  "nome": "desafio-3",
+  "formato": "story",
+  "layout": "desafio",
+  "_angulo": "Desafio de 3 afirmações tiradas dos 'Como cai' dos mapas, com gabarito de cabeça para baixo",
+  "kicker": "Desafio · estilo Cebraspe",
+  "titulo": "3 afirmações.\n[[Quantas você acerta?]]",
+  "itens": [
+   {
+    "materia": "Execução Penal · RDD",
+    "t": "O preso incluído no RDD tem direito a visitas semanais, de até quatro pessoas, com duração de duas horas."
+   },
+   {
+    "materia": "Execução Penal · remição",
+    "t": "O tempo remido por estudo ganha 1/3 se o preso concluir o ensino médio na prisão, com certificação oficial."
+   },
+   {
+    "materia": "Legislação especial · facção",
+    "t": "Para a Lei 15.358/2026, facção criminosa exige ao menos quatro pessoas."
+   }
+  ],
+  "gabarito": "1. ERRADO: visitas **quinzenais**, de 2 pessoas\n2. CERTO: art. 126, § 5º, da LEP\n3. ERRADO: bastam **3 ou mais**"
+ },
+ {
+  "nome": "quadro-p1",
+  "formato": "story",
+  "layout": "quadro",
+  "_angulo": "Quadro de investigação: a ordem da P1 de 2021 (Português, Ética, lei de PE, Informática) com o mapa de cada bloco",
+  "titulo": "Caso P1:\n[[a ordem das 20 questões]]",
+  "pinos": [
+   {
+    "mapa": "10-lingua-portuguesa__01",
+    "x": 60,
+    "y": 560,
+    "w": 440,
+    "giro": -4,
+    "nota": "Q1 a 8: Português"
+   },
+   {
+    "mapa": "03-etica__04",
+    "x": 590,
+    "y": 520,
+    "w": 430,
+    "giro": 3,
+    "nota": "Q9 a 11: Ética"
+   },
+   {
+    "mapa": "02-legislacao-de-pe__17",
+    "x": 50,
+    "y": 1300,
+    "w": 430,
+    "giro": 3,
+    "nota": "Q12 a 14: lei de PE"
+   },
+   {
+    "mapa": "11-informatica__10",
+    "x": 600,
+    "y": 1290,
+    "w": 420,
+    "giro": -3,
+    "nota": "Q15 a 17: Informática"
+   }
+  ],
+  "centro": "Q18 a 20 eram\nde Lógica,\nque saiu do edital",
+  "centroY": 1000,
+  "rodape": ""
+ },
+ {
+  "nome": "pp-pe-em-numeros",
+  "formato": "story",
+  "layout": "numeros",
+  "_angulo": "A Polícia Penal PE em 4 números verdadeiros do edital + os 253 mapas",
+  "kicker": "Edital nº 1/2026",
+  "titulo": "Polícia Penal PE\nem [[4 números]]",
+  "numeros": [
+   {
+    "n": "700",
+    "t": "vagas: **537** na lista masculina e **163** na feminina"
+   },
+   {
+    "n": "60",
+    "t": "questões de A a E, **sem desconto** por erro"
+   },
+   {
+    "n": "86%",
+    "t": "da nota vem da **objetiva**; a redação vale 10"
+   },
+   {
+    "n": "253",
+    "t": "mapas para revisar o edital inteiro",
+    "destaque": true
+   }
+  ],
+  "colN": 300,
+  "mapa": "01-execucao-penal__21"
+ },
+ {
+  "nome": "casos-em-pe",
+  "formato": "story",
+  "layout": "casos",
+  "_angulo": "Os exemplos dos mapas se passam em unidades e cidades de Pernambuco",
+  "kicker": "Exemplo do Líbero",
+  "titulo": "Os casos acontecem\n[[em Pernambuco.]]",
+  "sub": "Todo mapa traz um exemplo, muitos em unidades e cidades do estado.",
+  "casos": [
+   {
+    "mapa": "01-execucao-penal__18",
+    "cidade": "Itamaracá"
+   },
+   {
+    "mapa": "01-execucao-penal__20",
+    "cidade": "Petrolina"
+   },
+   {
+    "mapa": "03-etica__04",
+    "cidade": "Caruaru"
+   }
+  ],
+  "casosY": 620,
+  "passo": 282,
+  "largura": 560
+ },
+ {
+  "nome": "para-fixar",
+  "formato": "story",
+  "layout": "checklist",
+  "_angulo": "Checklist com itens reais dos quadros 'Para fixar' dos mapas: quantos você já marca?",
+  "titulo": "Quantos você\n[[já marca?]]",
+  "itens": [
+   {
+    "materia": "Execução Penal · RDD",
+    "t": "Sei os números do RDD",
+    "ok": true
+   },
+   {
+    "materia": "Execução Penal · progressão",
+    "t": "Sei a tabela das frações"
+   },
+   {
+    "materia": "Execução Penal · remição",
+    "t": "Sei 3 dias e 12 horas",
+    "ok": true
+   },
+   {
+    "materia": "Execução Penal · saídas",
+    "t": "Sei permissão × saída"
+   },
+   {
+    "materia": "Código Penitenciário de PE",
+    "t": "Sei os 4 restringíveis"
+   },
+   {
+    "materia": "Código de Ética de PE",
+    "t": "Sei o limite do brinde"
+   },
+   {
+    "materia": "Lei 15.358/2026",
+    "t": "Sei o conceito de facção"
+   }
+  ],
+  "texto": "todo mapa termina com um\n[[Para fixar]] assim:",
+  "print": {
+   "mapa": "01-execucao-penal__10",
+   "caixa": [
+    30,
+    932,
+    680,
+    50
+   ]
+  },
+  "printY": 1230
+ },
+ {
+  "nome": "10-semanas",
+  "formato": "feed",
+  "layout": "semanas",
+  "_angulo": "Monte a reta final com os mapas: uma matéria por semana até 21/03, Execução Penal primeiro, com o número real de mapas",
+  "kicker": "Plano com os mapas",
+  "titulo": "Até 21/03:\n[[10 semanas.]]",
+  "sub": "Uma matéria por semana, de 04/01 a 14/03. Na semana da prova, só os quadros Para fixar.",
+  "semanas": [
+   {
+    "datas": "04/01 a 10/01",
+    "t": "Execução Penal",
+    "n": 30
+   },
+   {
+    "datas": "11/01 a 17/01",
+    "t": "Penal",
+    "n": 29
+   },
+   {
+    "datas": "18/01 a 24/01",
+    "t": "Processo Penal",
+    "n": 32
+   },
+   {
+    "datas": "25/01 a 31/01",
+    "t": "Legislação Penal Especial",
+    "n": 29
+   },
+   {
+    "datas": "01/02 a 07/02",
+    "t": "Língua Portuguesa",
+    "n": 24,
+    "p1": true
+   },
+   {
+    "datas": "08/02 a 14/02",
+    "t": "Legislação de PE + Ética",
+    "n": 25,
+    "p1": true
+   },
+   {
+    "datas": "15/02 a 21/02",
+    "t": "Constitucional",
+    "n": 30
+   },
+   {
+    "datas": "22/02 a 28/02",
+    "t": "Administrativo",
+    "n": 24
+   },
+   {
+    "datas": "01/03 a 07/03",
+    "t": "Informática",
+    "n": 20,
+    "p1": true
+   },
+   {
+    "datas": "08/03 a 14/03",
+    "t": "Direitos Humanos",
+    "n": 10
+   }
+  ],
+  "tabelaY": 450,
+  "legenda": {
+   "p1": "P1 · Conhecimentos gerais",
+   "p2": "P2 · Específicos"
+  }
+ }
+]

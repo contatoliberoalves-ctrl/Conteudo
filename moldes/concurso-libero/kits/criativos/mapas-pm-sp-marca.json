@@ -1,0 +1,307 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Soldado PM-SP",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "Do Português à Constituição de São Paulo, com a redação.",
+  "mapa": "06-administracao-publica__19",
+  "mapa2": "01-lingua-portuguesa__16",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "60-pontos",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Vunesp · 60 questões",
+  "titulo": "Onde estão\n[[os 60 pontos.]]",
+  "blocos": [
+   {
+    "rot": "Português",
+    "q": 20,
+    "peso": 1,
+    "pts": 20,
+    "destaque": true
+   },
+   {
+    "rot": "Matemática e Conhecimentos Gerais",
+    "q": 30,
+    "peso": 1,
+    "pts": 30
+   },
+   {
+    "rot": "Informática e Adm. Pública",
+    "q": 10,
+    "peso": 1,
+    "pts": 10
+   }
+  ],
+  "nota": "Faça **30** e a redação, que vale 40, é corrigida.",
+  "mapas": [
+   "01-lingua-portuguesa__10",
+   "02-matematica__02",
+   "06-administracao-publica__14"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a Vunesp cobra.]]",
+  "sub": "Afirmativa no estilo da prova, com gabarito.",
+  "mapa": "02-matematica__06",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Matemática · porcentagem"
+ },
+ {
+  "nome": "apostila-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler a apostila.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Capítulos e capítulos\nde apostila"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "05-informatica__07"
+ },
+ {
+  "nome": "7-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Português\nà [[redação.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "itens": [
+   {
+    "t": "Português",
+    "n": 14,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Matemática",
+    "n": 13,
+    "grupo": "destaque"
+   },
+   {
+    "t": "História",
+    "n": 8,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Geografia",
+    "n": 6,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Informática",
+    "n": 12,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Administração Pública",
+    "n": 19,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Redação",
+    "n": 3
+   }
+  ],
+  "legenda": {
+   "destaque": "objetiva · 60 questões",
+   "outros": "redação · 40 pontos"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "PM-SP · Soldado · Vunesp",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "06-administracao-publica__19",
+   "01-lingua-portuguesa__14"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **5 matérias** da objetiva e a redação",
+   "Uma questão estilo Vunesp por mapa",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "02-matematica__02",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a Vunesp quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "Agora é a vez\n[[da PM-SP.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA"
+  ],
+  "novo": "PM-SP · Soldado",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "01-lingua-portuguesa__14",
+  "arquivo": "Língua Portuguesa.pdf",
+  "pagina": "12 / 14",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "75",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital de Soldado,\n[[tema por tema.]]",
+  "mapas": [
+   "03-historia__05",
+   "06-administracao-publica__14",
+   "02-matematica__06",
+   "05-informatica__02",
+   "07-redacao__03"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "PM-SP · Soldado · Vunesp",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "09/11/2026",
+    "t": "inscrições abertas"
+   },
+   {
+    "data": "07/01/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "28/02/2027",
+    "t": "objetiva e redação (data prevista)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "04-geografia__04",
+  "ctaNota": ""
+ },
+ {
+  "nome": "redacao-nota-zero",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Redação · 0 a 40 pontos",
+  "titulo": "7 linhas\n[[zeram a redação.]]",
+  "sub": "Os casos de nota zero do edital, num mapa só.",
+  "mapa": "07-redacao__03",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Redação · mapa 3 de 3"
+ },
+ {
+  "nome": "adm-publica-19",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "06-administracao-publica",
+  "colunas": 4,
+  "n": "19",
+  "rotulo": "mapas de\n[[Adm. Pública]]",
+  "titulo": "Do art. 5º à\n[[Constituição de SP.]]",
+  "sub": "Direitos, art. 37, militares, art. 144, Constituição paulista e acesso à informação."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 28/02",
+  "mapas": [
+   "03-historia__05",
+   "02-matematica__06"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Do Português à Constituição de SP",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a Vunesp\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "05-informatica__07",
+  "mapa2": "02-matematica__06",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

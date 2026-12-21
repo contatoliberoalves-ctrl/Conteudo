@@ -1,0 +1,279 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Agente e Escrivão",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias do edital da PC PE, da legislação de Pernambuco à Arquivologia.",
+  "mapa": "06-processo-penal__18",
+  "mapa2": "05-legislacao-penal-especial__13",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "sem-desconto",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Cebraspe · 60 questões de A a E",
+  "titulo": "1 ponto por questão.\n[[Sem desconto por erro.]]",
+  "blocos": [
+   {
+    "rot": "P1 · Noções de Direito",
+    "q": 20,
+    "peso": 1,
+    "pts": 20
+   },
+   {
+    "rot": "P2 · Conhecimentos Específicos",
+    "q": 40,
+    "peso": 1,
+    "pts": 40,
+    "destaque": true
+   }
+  ],
+  "nota": "**{{p1Mapas}} mapas** para a P1 e **{{p2Mapas}}** para a P2. Nenhuma questão fica sem revisão.",
+  "mapas": [
+   "01-legislacao-de-pe__02",
+   "06-processo-penal__03",
+   "04-penal__19"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Afirmação no estilo do Cebraspe, com gabarito e artigo.",
+  "mapa": "06-processo-penal__18",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Processo Penal · mapa 18 de 22"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler o Código.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e apostila"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "04-penal__19"
+ },
+ {
+  "nome": "12-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Da lei de PE\nà [[Arquivologia.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Legislação de PE",
+   "Constitucional",
+   "Administrativo",
+   "Penal",
+   "Legislação Penal Especial",
+   "Processo Penal"
+  ],
+  "legenda": {
+   "destaque": "P1 · Noções de Direito",
+   "outros": "P2 · Específicos"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "PC PE · Agente e Escrivão",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "06-processo-penal__18",
+   "04-penal__19"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** do edital, P1 e P2",
+   "Contabilidade (Agente) e **Arquivologia** (Escrivão)",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "06-processo-penal__18",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "13 concursos,\n[[o mesmo método.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "Delegado PCPE",
+   "TRT-MT",
+   "DPE-RN",
+   "Receita Federal"
+  ],
+  "novo": "PC PE · Agente e Escrivão",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "05-legislacao-penal-especial__13",
+  "arquivo": "Legislação Penal Especial.pdf",
+  "pagina": "13 / 24",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "232",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital de Agente\ne Escrivão, [[tema por tema.]]",
+  "mapas": [
+   "02-constitucional__24",
+   "01-legislacao-de-pe__01",
+   "06-processo-penal__18",
+   "05-legislacao-penal-especial__16",
+   "04-penal__19"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "PC PE · Cebraspe",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "02/10/2026",
+    "t": "edital publicado"
+   },
+   {
+    "data": "16/12/2026",
+    "t": "inscrições encerradas"
+   },
+   {
+    "data": "07/03/2027",
+    "t": "provas (data provável)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "01-legislacao-de-pe__01",
+  "ctaNota": ""
+ },
+ {
+  "nome": "pena-nova",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Penal atualizado",
+  "titulo": "Roubo e latrocínio\n[[com a pena nova.]]",
+  "sub": "O mapa de roubo já traz a Lei 15.397/2026: roubo simples de 6 a 10 anos, latrocínio de 24 a 30.",
+  "mapa": "04-penal__19",
+  "zoom": {
+   "x": 0.021,
+   "y": 0.234,
+   "w": 0.265,
+   "h": 0.214
+  },
+  "rotulo": "Em uma frase"
+ },
+ {
+  "nome": "penal-especial-24",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "05-legislacao-penal-especial",
+  "colunas": 4,
+  "n": "24",
+  "rotulo": "mapas de\n[[Legislação Penal Especial]]",
+  "titulo": "Da Maria da Penha\nao [[Desarmamento.]]",
+  "sub": "Hediondos, abuso de autoridade, tortura, ECA, orcrim, trânsito e drogas. Um tema por página."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] na reta final",
+  "mapas": [
+   "04-penal__19",
+   "06-processo-penal__18"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "As **5 leis de Pernambuco** do edital",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde o Cebraspe\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmação no estilo da prova.",
+  "mapa": "04-penal__16",
+  "mapa2": "06-processo-penal__02",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

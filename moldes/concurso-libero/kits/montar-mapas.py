@@ -78,6 +78,10 @@ trocas = {
     'SIGLA': e(c['sigla']), 'CONCURSO': e(c['concurso']), 'BANCA': e(c['banca']), 'TOTAL': str(total),
     'MATERIAS_N': str(len(materias)), 'PRECO': e(a.preco), 'VALOR': valor, 'CHECKOUT': a.checkout, 'PIXEL': a.pixel,
     'KIT_URL': c['kit'], 'RODAPE': e(c['rodape']), 'LEQUE': leque, 'DENTRO': dentro, 'GALERIA': ''.join(gal), 'BARRAS': barras,
+    # Pack que não cobre o edital todo (tem 'cobertura' própria): o título e a descrição não dizem "edital inteiro".
+    'H1_FIM': 'do edital <em>tema por tema</em>' if c.get('cobertura') else 'do edital <em>inteiro</em>',
+    'H2_MAT': 'As matérias do pack, <em>tema por tema</em>' if c.get('cobertura') else 'Todas as matérias, <em>tema por tema</em>',
+    'DESC_DE': 'do edital' if c.get('cobertura') else 'de todo o edital',
     'COBERTURA': e(c.get('cobertura', f'Sim. São {total} mapas cobrindo as {len(materias)} matérias do edital, na ordem em que aparecem nele.')),
 }
 t = (KITS / 'site' / 'mapas.html').read_text('utf8')

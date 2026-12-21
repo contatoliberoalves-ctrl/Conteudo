@@ -1,0 +1,649 @@
+[
+ {
+  "nome": "tweet-leis-de-pe",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "As 4 primeiras questões da P1 de 2023 foram de lei de PE + print do 'O que a banca quer' do Estatuto do Policial",
+  "texto": "ninguém comenta, mas na PC PE de 2023 as **4 primeiras questões da P1** foram de lei de Pernambuco. nos dois cargos.\n\nentão tem mapa de cada lei. esse é o de deveres e transgressões do Estatuto do Policial Civil:",
+  "px": 46,
+  "print": {
+   "mapa": "01-legislacao-de-pe__06",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-p1",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pela P1 (lei de PE, Penal, Processo Penal), com print do 'Como cai'",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão PC PE (prova 07/03)",
+  "texto": "P1 primeiro. lei de PE abre a prova:",
+  "itens": [
+   {
+    "t": "Legislação de PE · 16 mapas",
+    "feito": true
+   },
+   {
+    "t": "Penal · 26 mapas",
+    "feito": true
+   },
+   {
+    "t": "Processo Penal · 22 mapas"
+   },
+   {
+    "t": "Legislação Penal Especial · 24 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "06-processo-penal__20",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa: o tema numa frase, o que a banca quer, a pegadinha e um \"Como cai\" no estilo do Cebraspe. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-12-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa",
+  "grupo": "Grupo de estudos PC PE",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futuro agente",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 12 matérias até março??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ escrivã em breve",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem 5 leis de Pernambuco… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "01-legislacao-de-pe__01",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o da Constituição de PE, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-honra",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa de crimes contra a honra (injúria x calúnia), estilo trash com círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "\"LADRÃO\" É UMA COISA.",
+    "px": 64
+   },
+   {
+    "t": "\"FURTOU O CELULAR\" É [[OUTRA]].",
+    "px": 64
+   }
+  ],
+  "print": {
+   "mapa": "04-penal__16",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 923,
+     "y": 818,
+     "w": 46,
+     "h": 16
+    },
+    {
+     "tipo": "circulo",
+     "x": 965,
+     "y": 855,
+     "w": 48,
+     "h": 16
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa de crimes contra a honra.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-drogas",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa do usuário de drogas (art. 28) impresso e grifado: a presunção dos 40 g é relativa",
+  "mapa": "05-legislacao-penal-especial__16",
+  "foco": [
+   860,
+   650
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.62,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 750,
+    "y": 561,
+    "w": 240,
+    "h": 18
+   },
+   {
+    "tipo": "marca",
+    "x": 722,
+    "y": 818,
+    "w": 290,
+    "h": 18
+   }
+  ],
+  "postit": {
+   "texto": "40 g é presunção\nRELATIVA!",
+   "x": 620,
+   "y": 150,
+   "w": 380,
+   "px": 52,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a pegadinha da Lei de Drogas\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B58900",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital PC PE · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-latrocinio",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: o Código inteiro x um mapa de uma página (latrocínio consumado ou tentado)",
+  "titulo": "eu revisando\nroubo e latrocínio:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo Código todo",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "04-penal__19",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "matou e não levou? é consumado.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 12 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · PC PE",
+  "info": "12 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-flagrante",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmação do 'Como cai' de flagrante e o print com o gabarito",
+  "fundo": {
+   "mapa": "06-processo-penal__18",
+   "blur": 30,
+   "veu": "rgba(14,14,18,.66)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "A falta de testemunhas da infração impede a lavratura do auto de prisão em flagrante.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 42
+   },
+   {
+    "t": "print",
+    "mapa": "06-processo-penal__18",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#2A2C33,#141518)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da PC PE:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova PC PE · Agente e Escrivão",
+    "data": "2027-03-07",
+    "rodape": "07/03/2027 · data provável",
+    "largura": 820,
+    "px": 42
+   },
+   {
+    "t": "texto",
+    "texto": "12 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#FF5E6B"
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-penal-especial__13",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-latrocinio",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom no quadro 'Latrocínio: consumou?'",
+  "aparelho": "celular",
+  "mapa": "04-penal__19",
+  "caixa": [
+   1000,
+   238,
+   380,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F1ECE4",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[latrocínio]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#A3192B",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "matou e não levou? consumado.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-leis-pe",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre a ordem fixa da P1 de 2023 (lei de PE nas 4 primeiras) + prints dos mapas de lei estadual",
+  "fundo": "linear-gradient(165deg,#A3192B,#2A0B10)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que as 4 primeiras questões da P1 de 2023 foram de lei de PE?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 46,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "Constituição de PE, Estatuto do Policial,\nEstatuto do Servidor e **LC 137**.\numa lei por questão, nos dois cargos.",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "01-legislacao-de-pe__01",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "01-legislacao-de-pe__16",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "16 mapas só das leis de Pernambuco do edital",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-lei-especial",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem abuso de autoridade, drogas, orcrim; prints dos mapas colados",
+  "fundo": {
+   "mapa": "05-legislacao-penal-especial__05",
+   "blur": 28,
+   "veu": "rgba(16,10,12,.64)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital da PC PE e tem\nabuso de autoridade, drogas,\norcrim e desarmamento",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-penal-especial__05",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-penal-especial__17",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-penal-especial__09",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\n24 só de lei penal especial",
+    "px": 46,
+    "fundo": "#FF5E6B",
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "06-processo-penal__18",
+  "fundo": "linear-gradient(180deg,#F1DFC2,#E5C9A0)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#141518",
+    "hl": "#D42A3C",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#141518",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-estatistica",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Estatística assusta (7 questões em cada cargo em 2023): print do mapa de quartis e boxplot",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Estatística na P2 da PC PE:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "BOXPLOT, BAYES, QUARTIL…\nSOCORRO",
+    "estilo": "forte",
+    "px": 80,
+    "cor": "#FF5E6B"
+   },
+   {
+    "t": "print",
+    "mapa": "10-estatistica__10",
+    "caixa": [
+     398,
+     222,
+     600,
+     205
+    ],
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "10-estatistica__10",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 12 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-arquivologia",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "A P2 muda numa matéria: Contabilidade (Agente) x Arquivologia (Escrivão); trash com círculo no ciclo das três idades",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "AGENTE TEM CONTABILIDADE. ESCRIVÃO TEM [[ARQUIVOLOGIA]].",
+    "px": 80
+   },
+   {
+    "t": "e tem mapa das duas.",
+    "px": 80,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "12-arquivologia__04",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 872,
+     "y": 401,
+     "w": 94,
+     "h": 17
+    }
+   ],
+   "caixa": [
+    398,
+    240,
+    600,
+    212
+   ]
+  },
+  "legenda": [
+   {
+    "t": "14 mapas de cada.\nOs outros {{comuns}} servem pros dois.",
+    "px": 52
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

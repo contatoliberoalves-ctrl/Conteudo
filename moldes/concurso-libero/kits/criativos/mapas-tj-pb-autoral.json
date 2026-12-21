@@ -1,0 +1,327 @@
+[
+ {
+  "nome": "raios",
+  "formato": "feed",
+  "layout": "raios",
+  "tag": "TJPB · Analista",
+  "kicker": "Mapas do Edital · TJPB",
+  "titulo": "Cada raio,\n[[uma matéria.]]",
+  "nota": "O tamanho do raio é o número de mapas.\nO maior é Processo Penal: **52**.",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "folha-de-resposta",
+  "formato": "feed",
+  "layout": "folhaResposta",
+  "tag": "TJPB · Analista",
+  "kicker": "Discursiva · estudo de caso",
+  "titulo": "30 linhas.\n[[40 pontos.]]",
+  "sub": "O edital diz o que o caso exige: contexto, problemas, lei e solução.",
+  "linhas": [
+   {
+    "tag": "contexto",
+    "texto": "Quem são as partes, o que aconteceu\ne qual é a pergunta jurídica."
+   },
+   {
+    "tag": "problemas",
+    "texto": "Um problema jurídico por parágrafo."
+   },
+   {
+    "tag": "lei",
+    "texto": "Artigo de lei, súmula ou tese\nem cada parágrafo."
+   },
+   {
+    "tag": "solução",
+    "texto": "O que o juiz, a serventia ou a parte\ndeve fazer."
+   }
+  ],
+  "visiveis": 9,
+  "folhaY": 480,
+  "nota": "Os mapas trazem a **lei citada** em cada tema.",
+  "notaY": 1040,
+  "notaW": 360,
+  "print": {
+   "mapa": "07-direito-penal__25",
+   "caixa": [
+    1095,
+    940,
+    282,
+    32
+   ]
+  },
+  "printY": 1060,
+  "cabecalho": "Folha de resposta · estudo de caso"
+ },
+ {
+  "nome": "fila-dos-300",
+  "formato": "feed",
+  "layout": "fila",
+  "tag": "TJPB · Analista",
+  "kicker": "Edital TJPB · item 10.13",
+  "titulo": "A discursiva tem\n[[fila de 300.]]",
+  "sub": "Só os 300 primeiros da objetiva da Área Judiciária têm a discursiva corrigida.",
+  "q": 28,
+  "g": 5,
+  "gradeY": 506,
+  "legendas": {
+   "destaque": "**25 vagas** na Área Judiciária",
+   "resto": "**300 discursivas** corrigidas: 12 por vaga"
+  }
+ },
+ {
+  "nome": "placar-100",
+  "formato": "story",
+  "layout": "placar",
+  "tag": "TJPB · Analista",
+  "kicker": "TJPB · FGV",
+  "titulo": "A nota vai\naté [[100.]]",
+  "placas": [
+   {
+    "rot": "Objetiva",
+    "n": 60,
+    "min": "mínimo **36**\n(60%)"
+   },
+   {
+    "rot": "Discursiva",
+    "n": 40,
+    "min": "mínimo **24**\n(60%)"
+   }
+  ],
+  "total": 100,
+  "nota": "{{mapas}} mapas para as 12 matérias,\ncom a lei citada em cada tema.",
+  "placarY": 700
+ },
+ {
+  "nome": "as-quatro",
+  "formato": "feed",
+  "layout": "quatro",
+  "tag": "TJPB · Analista",
+  "kicker": "FGV · TJDFT 2022 e TJMS 2024",
+  "titulo": "As quatro que\n[[mais caíram.]]",
+  "sub": "Nas provas de Analista da FGV nesses TJs, 58 das 80 específicas foram destas matérias.",
+  "itens": [
+   {
+    "t": "Processo Civil",
+    "n": 45,
+    "mapa": "06-processo-civil__06"
+   },
+   {
+    "t": "Direito Civil",
+    "n": 40,
+    "mapa": "04-direito-civil__10"
+   },
+   {
+    "t": "Direito Penal",
+    "n": 43,
+    "mapa": "07-direito-penal__25"
+   },
+   {
+    "t": "Processo Penal",
+    "n": 52,
+    "mapa": "09-processo-penal__02"
+   }
+  ],
+  "blocosY": 490,
+  "nota": "**{{mapasQuatro}} mapas** para essas quatro matérias."
+ },
+ {
+  "nome": "uma-palavra",
+  "formato": "feed",
+  "layout": "troca",
+  "tag": "TJPB · Analista",
+  "kicker": "O que a FGV troca",
+  "titulo": "Uma palavra\n[[muda o crime.]]",
+  "sub": "Está no mapa de crimes de funcionário, com o verbo de cada crime.",
+  "palavras": [
+   {
+    "p": "EXIGIR",
+    "rot": "concussão\n(art. 316)"
+   },
+   {
+    "p": "SOLICITAR",
+    "rot": "corrupção passiva\n(art. 317)"
+   }
+  ],
+  "print": {
+   "mapa": "07-direito-penal__25",
+   "regiao": "fluxo"
+  },
+  "palavrasY": 480,
+  "printY": 748
+ },
+ {
+  "nome": "janeiro",
+  "formato": "story",
+  "layout": "calendario",
+  "tag": "TJPB · Analista",
+  "kicker": "TJPB · Analista · FGV",
+  "titulo": "Faltam\n[[{{dias}} dias.]]",
+  "sub": "Objetiva e discursiva em 24/01/2027, das 13h às 18h.",
+  "ano": 2027,
+  "mes": 1,
+  "dia": 24,
+  "data": "2027-01-24",
+  "mesNome": "Janeiro",
+  "rotuloDia": "PROVA",
+  "calY": 740
+ },
+ {
+  "nome": "prazo-dias-uteis",
+  "formato": "feed",
+  "layout": "prazo",
+  "tag": "TJPB · Analista",
+  "kicker": "Exemplo de um mapa de Processo Civil",
+  "titulo": "Conte o prazo\n[[em dias úteis.]]",
+  "sub": "Disponibilizada no DJe na segunda, publicada na terça: o prazo de 15 dias úteis começa na quarta.",
+  "semanas": [
+   [
+    {
+     "t": "DJe",
+     "r": "disponibiliza",
+     "tipo": "evento"
+    },
+    {
+     "t": "DJe",
+     "r": "publica",
+     "tipo": "evento"
+    },
+    {
+     "t": "1",
+     "tipo": "ini"
+    },
+    "2",
+    "3",
+    "x",
+    "x"
+   ],
+   [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "x",
+    "x"
+   ],
+   [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "x",
+    "x"
+   ],
+   [
+    "14",
+    {
+     "t": "15",
+     "r": "vence",
+     "tipo": "fim"
+    },
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "quadroY": 530,
+  "nota": "Sem feriado no caminho, vence na terça da 4ª semana. Está no mapa de prazos (CPC, arts. 218 a 232)."
+ },
+ {
+  "nome": "estante",
+  "formato": "feed",
+  "layout": "estante",
+  "tag": "TJPB · Analista",
+  "kicker": "Mapas do Edital · TJPB",
+  "titulo": "Uma estante\n[[em 12 PDFs.]]",
+  "sub": "Um PDF por matéria, mais um com tudo. A altura de cada livro é o número de mapas.",
+  "nomes": {
+   "02-etica-e-gestao": "Ética e Gestão",
+   "03-informatica-e-lgpd": "Informática e LGPD",
+   "05-direito-do-consumidor": "Consumidor",
+   "08-legislacao-penal-especial": "Leg. Penal Especial",
+   "10-constitucional": "Constitucional",
+   "11-administrativo": "Administrativo",
+   "12-direitos-humanos-e-tutela-coletiva": "Direitos Humanos"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "para-fixar",
+  "formato": "story",
+  "layout": "fixar",
+  "tag": "TJPB · Analista",
+  "kicker": "O fim de cada mapa",
+  "titulo": "Marque o que\n[[já sabe.]]",
+  "cartaoY": 650,
+  "grupos": [
+   {
+    "rot": "Direito Penal · crimes de funcionário",
+    "mapa": "07-direito-penal__25",
+    "itens": [
+     "Sei o conceito do art. 327",
+     "Sei concussão × corrupção",
+     "Sei prevaricação × 317, § 2º"
+    ],
+    "feitos": 2
+   },
+   {
+    "rot": "Processo Penal · indiciamento e prazos",
+    "mapa": "09-processo-penal__05",
+    "itens": [
+     "Sei 10 e 30 dias",
+     "Sei os prazos especiais",
+     "Sei que indiciar é do delegado"
+    ],
+    "feitos": 1
+   }
+  ],
+  "nota": "Todo mapa termina com um \"Para fixar\".\nO que ficar sem marca, volta para a revisão.",
+  "notaY": 1340
+ },
+ {
+  "nome": "cinco-horas",
+  "formato": "feed",
+  "layout": "horas",
+  "tag": "TJPB · Analista",
+  "kicker": "24/01/2027 · João Pessoa",
+  "titulo": "5 horas para\n[[60 questões e 30 linhas.]]",
+  "ts": 64,
+  "sub": "Objetiva e discursiva no mesmo caderno e no mesmo tempo.",
+  "inicio": 12.5,
+  "fim": 18,
+  "marcos": [
+   {
+    "h": 12.5,
+    "t": "portões fecham",
+    "fora": true,
+    "w": 170
+   },
+   {
+    "h": 13,
+    "t": "começa a prova",
+    "destaque": true
+   },
+   {
+    "h": 15,
+    "t": "pode sair (depois de 2 h)"
+   },
+   {
+    "h": 17.5,
+    "t": "pode levar o caderno"
+   },
+   {
+    "h": 18,
+    "t": "fim da prova",
+    "destaque": true,
+    "w": 170
+   }
+  ],
+  "faixa": "5 horas de prova",
+  "reguaY": 740,
+  "nota": "Chegue com o edital revisado: **{{mapas}} mapas**, um tema por página.",
+  "notaY": 990
+ }
+]

@@ -1,0 +1,631 @@
+[
+ {
+  "nome": "tweet-peso-3",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Peso 3 nos Específicos (fato do edital) + print do O que a banca quer da EC 141",
+  "texto": "ninguém comenta, mas no TRT-MT a objetiva é **média ponderada**: as 40 de Específicos têm peso 3, as 20 de Básicos, peso 1.\n\nentão eu fiz um mapa por tema. esse é o da EC 141:",
+  "px": 46,
+  "print": {
+   "mapa": "09-direito-do-trabalho__04",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-especificos",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pelos Específicos (peso 3), com print do Como cai",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão TRT-MT (prova 16/05)",
+  "texto": "peso 3 primeiro. um por vez:",
+  "itens": [
+   {
+    "t": "Trabalho · 58 mapas",
+    "feito": true
+   },
+   {
+    "t": "Processo do Trabalho · 51 mapas",
+    "feito": true
+   },
+   {
+    "t": "Administrativo e Lei 8.112 · 60 mapas"
+   },
+   {
+    "t": "Constitucional · 46 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "10-processo-do-trabalho__14",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 38,
+  "depois": "cada mapa: o tema numa frase, o esquema, o que a banca quer e um \"Como cai\" no estilo da prova. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-13-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa",
+  "grupo": "Grupo de estudos TRT-MT",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura analista",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 13 matérias até maio??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro de Cuiabá",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem súmula e OJ do TST… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "10-processo-do-trabalho__45",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de recurso de revista, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-sumula-437",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Súmula cancelada é pegadinha: a 437 do TST caiu em 2025 e o mapa avisa",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "A SÚMULA 437",
+    "px": 82
+   },
+   {
+    "t": "FOI [[CANCELADA.]]",
+    "px": 82
+   }
+  ],
+  "print": {
+   "mapa": "09-direito-do-trabalho__31",
+   "regiao": "banca",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 1160,
+     "y": 381,
+     "w": 90,
+     "h": 28
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa dos intervalos.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-ec-141",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Mapa da EC 141 impresso na mesa, números grifados",
+  "mapa": "09-direito-do-trabalho__04",
+  "foco": [
+   1190,
+   360
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1097,
+    "y": 318,
+    "w": 108,
+    "h": 18
+   },
+   {
+    "tipo": "marca",
+    "x": 1077,
+    "y": 386,
+    "w": 68,
+    "h": 16
+   }
+  ],
+  "postit": {
+   "texto": "40h, 2 folgas\ne sem cortar\nsalário!",
+   "x": 600,
+   "y": 150,
+   "w": 400,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a lei nova da jornada\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#A4501A",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital TRT-MT · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-sumarissimo",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Meme: CLT inteira x um mapa (prazos do sumaríssimo)",
+  "titulo": "eu revisando\nsumaríssimo:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pela CLT inteira",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "10-processo-do-trabalho__27",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "15 dias, 5 dias, 30 dias: tá tudo ali.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 13 PDFs",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · TRT-MT",
+  "info": "13 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 5,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-intercorrente",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz com o Como cai da prescrição intercorrente",
+  "fundo": {
+   "mapa": "10-processo-do-trabalho__09",
+   "blur": 30,
+   "veu": "rgba(34,22,15,.68)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Pela CLT, a prescrição intercorrente ocorre em 5 anos e só a pedido do executado.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 42
+   },
+   {
+    "t": "print",
+    "mapa": "10-processo-do-trabalho__09",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#36251A,#22160F)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova do TRT-MT:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova TRT-MT · Analista",
+    "data": "2027-05-16",
+    "rodape": "16/05/2027 · à tarde, em Cuiabá",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "13 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#F0A24A"
+   },
+   {
+    "t": "print",
+    "mapa": "07-direito-constitucional__37",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-jus-postulandi",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "PDF no celular com zoom no jus postulandi",
+  "aparelho": "celular",
+  "mapa": "10-processo-do-trabalho__14",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#FBF5EA",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[jus postulandi]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#A4501A",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "Súmula 425, procuração em ata e o 855-B.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-peso-3",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: peso 3 nos Específicos + média 6",
+  "fundo": "linear-gradient(165deg,#A4501A,#22160F)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que no TRT-MT os Específicos têm peso 3?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "40 de Específicos, **peso 3**.\n20 de Básicos, peso 1.\nabaixo de 6,00 de média, você sai.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "09-direito-do-trabalho__04",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "10-processo-do-trabalho__45",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "Trabalho, Processo do Trabalho,\nLei 8.112, Lei 11.416: tudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-trt",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem EC 141, Lei 11.416 e resolução do CNJ; prints colados",
+  "fundo": {
+   "mapa": "08-direito-administrativo__58",
+   "blur": 28,
+   "veu": "rgba(34,22,15,.66)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital do TRT-MT e tem\nEC 141, Lei 11.416\ne resolução do CNJ",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "09-direito-do-trabalho__04",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "08-direito-administrativo__58",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "04-nocoes-de-legislacao__01",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\ncom a lei em vigor no edital",
+    "px": 46,
+    "fundo": "#F0A24A",
+    "cor": "#1E120A",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "10-processo-do-trabalho__45",
+  "fundo": "linear-gradient(180deg,#F0A24A,#C9661E)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#1E120A",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#22160F",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-resolucoes",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Noções de Legislação assusta (resoluções do CNJ e do CSJT): print do mapa",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Noções de Legislação no edital do TRT-MT:",
+    "px": 42,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "CNJ 351, CSJT 360,\nCNJ 492… SOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#F0A24A"
+   },
+   {
+    "t": "print",
+    "mapa": "04-nocoes-de-legislacao__01",
+    "regiao": "banca",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "04-nocoes-de-legislacao__01",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 7 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-media-ponderada",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "O mapa de média ponderada usa peso 1 e peso 3, como a prova",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "O MAPA DE [[MÉDIA PONDERADA]]",
+    "px": 84
+   },
+   {
+    "t": "usa peso 1 e peso 3.",
+    "px": 84,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "02-matematica-e-raciocinio-logico__08",
+   "regiao": "fluxo",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 874,
+     "y": 345,
+     "w": 96,
+     "h": 30
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Igual à nota da sua prova:\nBásicos peso 1, Específicos peso 3.",
+    "px": 50
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

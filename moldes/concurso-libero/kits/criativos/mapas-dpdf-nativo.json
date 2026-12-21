@@ -1,0 +1,652 @@
+[
+ {
+  "nome": "tweet-peso-dobro",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Peso 2 nos Específicos + print do 'O que a banca quer' de custos vulnerabilis",
+  "texto": "ninguém comenta, mas na DPDF os Específicos valem **98 dos 119 pontos** da objetiva.\n\nentão eu fiz um mapa por tema. esse é o de gratuidade e custos vulnerabilis, de Normas da Defensoria:",
+  "px": 46,
+  "print": {
+   "mapa": "18-normas-da-defensoria__05",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-especificos",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pelos Específicos com mais questões",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão DPDF (prova 21/02)",
+  "texto": "Específicos valem o dobro. começar pelos de mais questões:",
+  "itens": [
+   {
+    "t": "Civil · 6 questões · 18 mapas",
+    "feito": true
+   },
+   {
+    "t": "Processo Civil · 6 questões · 22 mapas",
+    "feito": true
+   },
+   {
+    "t": "Normas da Defensoria · 5 questões · 6 mapas"
+   },
+   {
+    "t": "Penal · 5 questões · 30 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "11-processo-civil__22",
+   "regiao": "comoCai"
+  },
+  "ts": 56,
+  "px": 37,
+  "depois": "todo mapa fecha com um \"Como cai\" assim. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-18-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do grupo de estudos (18 matérias, até primeiros socorros); resposta é o print",
+  "grupo": "Grupo de estudos DPDF",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura analista",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 18 matérias até fevereiro??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro do DF",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem LODF, LC 840 e primeiros socorros… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "07-primeiros-socorros__02",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de RCP, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-renuncia",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real (renúncia na Maria da Penha: recebimento x oferecimento)",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "NÃO É NO OFERECIMENTO.",
+    "px": 78
+   },
+   {
+    "t": "É NO [[RECEBIMENTO]].",
+    "px": 78
+   }
+  ],
+  "print": {
+   "mapa": "05-lei-maria-da-penha__04",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 808,
+     "y": 821,
+     "w": 146,
+     "h": 16
+    },
+    {
+     "tipo": "risco",
+     "x": 832,
+     "y": 876,
+     "w": 70,
+     "h": 17
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Renúncia na Maria da Penha: tá na pegadinha do mapa.",
+    "px": 44
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-progressao",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Mapa impresso das frações do art. 112 grifado",
+  "mapa": "13-processo-penal__19",
+  "foco": [
+   1000,
+   560
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1058,
+    "y": 546,
+    "w": 290,
+    "h": 18
+   },
+   {
+    "tipo": "marca",
+    "x": 1028,
+    "y": 356,
+    "w": 200,
+    "h": 20
+   }
+  ],
+  "postit": {
+   "texto": "reincidente\nc/ violência:\n30%, não 25%!",
+   "x": 60,
+   "y": 600,
+   "w": 360,
+   "px": 52,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "as frações do art. 112\ntão [[grifadas]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#0A8A4A",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital DPDF · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-processo-penal",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Material inteiro x mapa de 1 página (progressão de regime)",
+  "titulo": "eu revisando a\nprogressão de regime:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pela lei toda",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "13-processo-penal__19",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "1/6, 20, 25, 30, 70, 75, 80, 85.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-especificos",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta dos Específicos (peso 2), mapas por matéria",
+  "voltar": "Mapas do Edital",
+  "pasta": "DPDF · Específicos (peso 2)",
+  "info": "11 PDFs · 161 mapas · um tema por página",
+  "prefixos": [
+   "08-constitucional",
+   "09-administrativo",
+   "10-direito-civil",
+   "11-processo-civil",
+   "12-direito-penal",
+   "13-processo-penal",
+   "14-crianca-e-adolescente",
+   "15-direito-do-consumidor",
+   "16-difusos-e-coletivos",
+   "17-direitos-humanos",
+   "18-normas-da-defensoria"
+  ],
+  "colunas": 4,
+  "ts": 58,
+  "pn": 25,
+  "abaixo": [
+   {
+    "texto": "+ 43 mapas dos Básicos · R$ {{preco}} · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 38
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-lesao",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo/errado com o Como cai de Maria da Penha no Judiciário",
+  "fundo": {
+   "mapa": "05-lei-maria-da-penha__04",
+   "blur": 30,
+   "veu": "rgba(4,30,26,.66)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Na Maria da Penha, a vítima pode renunciar à representação no crime de lesão corporal, desde que o faça em audiência.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "05-lei-maria-da-penha__04",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + um tema por página",
+  "fundo": "linear-gradient(170deg,#0B453E,#04312C)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da DPDF:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova DPDF · Analista",
+    "data": "2027-02-21",
+    "rodape": "21/02/2027 · data provável",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "18 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#3DDC84"
+   },
+   {
+    "t": "print",
+    "mapa": "08-constitucional__17",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-defensor",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "PDF no celular com zoom no 'O que a banca quer' e na tabela defensor x advogado",
+  "aparelho": "celular",
+  "mapa": "18-normas-da-defensoria__05",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#EEF6F1",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[custos vulnerabilis]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#0A8A4A",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "defensor × advogado e o que a banca cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-peso",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre o peso 2 + regra do corte",
+  "fundo": "linear-gradient(165deg,#0A8A4A,#04312C)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que os Específicos valem 98 dos 119 pontos?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "49 questões com **peso 2**.\ne precisa de 50% em cada bloco,\nsem zerar Português.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "18-normas-da-defensoria__05",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "08-constitucional__17",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "do Constitucional às normas da Defensoria:\ntudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-leis-do-df",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem legislação do DF; prints dos títulos colados",
+  "fundo": {
+   "mapa": "02-lodf-e-lc-828__06",
+   "blur": 28,
+   "veu": "rgba(4,30,26,.62)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital da DPDF e tem\nLODF, LC 828, LC 840\ne Lei Distrital 4.516",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "02-lodf-e-lc-828__06",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "03-regime-juridico-lc-840__05",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "18-normas-da-defensoria__06",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada uma.\na legislação do DF inteira",
+    "px": 46,
+    "fundo": "#3DDC84",
+    "cor": "#04312C",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro no tablet",
+  "aparelho": "tablet",
+  "mapa": "08-constitucional__17",
+  "fundo": "linear-gradient(180deg,#3DDC84,#0BA457)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#04312C",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#04312C",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-primeiros-socorros",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Primeiros socorros num concurso de Direito assusta: print do mapa de RCP",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Primeiros Socorros no edital da Defensoria:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "RCP, DEA, ENGASGO…\nSOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#3DDC84"
+   },
+   {
+    "t": "print",
+    "mapa": "07-primeiros-socorros__02",
+    "regiao": "tabela",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "07-primeiros-socorros__02",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 3 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-portugues",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Regra do corte (não pode zerar Português) com pegadinha da vírgula circulada",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "NA DPDF NÃO PODE ZERAR [[PORTUGUÊS]].",
+    "px": 86
+   },
+   {
+    "t": "e são só 5 questões.",
+    "px": 76,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "01-lingua-portuguesa__13",
+   "regiao": "pegadinha",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 716,
+     "y": 832,
+     "w": 102,
+     "h": 18
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Português tem 13 mapas.\nOs outros 191 também tão lá.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

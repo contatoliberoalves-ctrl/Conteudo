@@ -1,0 +1,323 @@
+[
+ {
+  "nome": "ficha-atendimento",
+  "formato": "feed",
+  "layout": "ficha",
+  "_angulo": "Linguagem da Defensoria: o candidato é atendido como assistido; a demanda é revisar o edital",
+  "titulo": "Atendimento do dia:\n[[você.]]",
+  "campos": [
+   {
+    "rot": "Assistido(a)",
+    "t": "candidato(a) a Defensor DPE-RN"
+   },
+   {
+    "rot": "Demanda",
+    "t": "revisar 12 matérias até 04/04"
+   },
+   {
+    "rot": "Vulnerabilidade",
+    "t": "pouco tempo, muita lei"
+   }
+  ],
+  "encaminhamento": "{{mapas}} mapas, [[um tema por página]]",
+  "carimbo": "ATENDIDO",
+  "carimboY": 900,
+  "mapa": "03-principios-institucionais__23",
+  "mapaY": 820,
+  "carimboX": 110
+ },
+ {
+  "nome": "quatro-grupos",
+  "formato": "feed",
+  "layout": "grupos",
+  "_angulo": "Estrutura real da objetiva: 4 grupos de 25 questões e quantos mapas cobrem cada um",
+  "kicker": "Prova objetiva · 04/04/2027",
+  "titulo": "4 grupos de 25.\n[[Um mapa por tema.]]",
+  "grupos": [
+   {
+    "n": "I",
+    "mapas": 134,
+    "mats": "Constitucional, Administrativo e **Princípios Institucionais**",
+    "mapa": "03-principios-institucionais__13"
+   },
+   {
+    "n": "II",
+    "mapas": 157,
+    "mats": "Penal, Processo Penal e **Execução Penal**",
+    "mapa": "06-execucao-penal__19"
+   },
+   {
+    "n": "III",
+    "mapas": 144,
+    "mats": "Civil, Processo Civil e **Consumidor**",
+    "mapa": "09-direito-do-consumidor__14"
+   },
+   {
+    "n": "IV",
+    "mapas": 96,
+    "mats": "Direitos Humanos, Difusos e Coletivos e **ECA**",
+    "mapa": "12-crianca-e-adolescente__15"
+   }
+  ],
+  "cardH": 380,
+  "gradeY": 350
+ },
+ {
+  "nome": "desafio-3",
+  "formato": "story",
+  "layout": "desafio",
+  "_angulo": "Desafio com 3 afirmativas tiradas dos 'Como cai' dos mapas, gabarito comentado no pé",
+  "kicker": "desafio DPE-RN",
+  "titulo": "3 afirmativas.\n[[Quantas você acerta?]]",
+  "sub": "Tiradas do \"Como cai\" de 3 mapas do pack.",
+  "itens": [
+   {
+    "t": "O STF reconheceu a constitucionalidade do poder de **requisição** da Defensoria Pública previsto na LC 80/1994.",
+    "de": "Princípios Institucionais · mapa 13",
+    "g": "CERTO",
+    "por": "ADI 6.852: a requisição concretiza acesso à justiça e isonomia."
+   },
+   {
+    "t": "Na falta de vaga no **semiaberto**, o condenado pode aguardar no regime fechado até surgir vaga adequada.",
+    "de": "Execução Penal · mapa 15",
+    "g": "ERRADO",
+    "por": "SV 56: falta de vaga não autoriza regime mais gravoso."
+   },
+   {
+    "t": "Para o STJ, o ato infracional análogo ao **tráfico** conduz obrigatoriamente à internação.",
+    "de": "Criança e Adolescente · mapa 28",
+    "g": "ERRADO",
+    "por": "Súmula 492/STJ: por si só, não conduz à internação."
+   }
+  ],
+  "ts": 74,
+  "px": 35
+ },
+ {
+  "nome": "edital-x-mapa",
+  "formato": "feed",
+  "layout": "editalMapa",
+  "_angulo": "O trecho real do edital (item 10 de Princípios Institucionais) e o mapa que responde a ele",
+  "kicker": "Edital × mapa",
+  "titulo": "O edital pede.\n[[O mapa entrega.]]",
+  "item": "Edital DPE-RN · Princípios Institucionais · item 10",
+  "trecho": "\"Atuação do Defensor Público nos conflitos coletivos e nas [[ações possessórias multitudinárias]]. Atuação da Defensoria Pública como amicus curiae e [[custos vulnerabilis]].\"",
+  "trechoY": 330,
+  "trechoH": 210,
+  "mapa": "03-principios-institucionais__21",
+  "regiao": [
+   0,
+   60,
+   1400,
+   670
+  ]
+ },
+ {
+  "nome": "ritmo-ate-a-prova",
+  "formato": "story",
+  "layout": "ritmo",
+  "_angulo": "Conta real: mapas do pack ÷ dias até a prova (calculado no render), com os dias por grupo",
+  "kicker": "a conta até 04/04",
+  "prova": "2027-04-04",
+  "rotuloProva": "a prova",
+  "titulo": "Dá para revisar [[o edital inteiro]].",
+  "barras": [
+   {
+    "t": "Grupo I · Const., Adm. e Institucionais",
+    "n": 134
+   },
+   {
+    "t": "Grupo II · Penal, PP e Execução",
+    "n": 157
+   },
+   {
+    "t": "Grupo III · Civil, PC e Consumidor",
+    "n": 144
+   },
+   {
+    "t": "Grupo IV · DH, Coletivos e ECA",
+    "n": 96
+   }
+  ],
+  "nota": "Data provável da objetiva: 04/04/2027."
+ },
+ {
+  "nome": "ranking-materias",
+  "formato": "feed",
+  "layout": "ranking",
+  "_angulo": "Ranking das 12 matérias pelo número de mapas do pack",
+  "kicker": "{{mapas}} mapas · 12 matérias",
+  "titulo": "Onde o pack\n[[tem mais mapas]]"
+ },
+ {
+  "nome": "senha-531",
+  "formato": "story",
+  "layout": "senha",
+  "_angulo": "Senha de atendimento (fila da Defensoria): o número é o total de mapas; acesso imediato",
+  "titulo": "Sua senha\n[[foi chamada.]]",
+  "cabecalho": "MAPAS DO EDITAL · DPE-RN",
+  "senha": "{{mapas}}",
+  "linhas": [
+   {
+    "rot": "SERVIÇO",
+    "t": "revisão do edital"
+   },
+   {
+    "rot": "MATÉRIAS",
+    "t": "{{disciplinas}}"
+   },
+   {
+    "rot": "FORMATO",
+    "t": "PDF · 1 tema/página"
+   },
+   {
+    "rot": "ESPERA",
+    "t": "acesso imediato"
+   }
+  ],
+  "rodapeTicket": "PROVA OBJETIVA: 04/04/2027\nR$ {{preco}} · 7 DIAS DE GARANTIA",
+  "mapa": "03-principios-institucionais__20",
+  "mapaY": 1330
+ },
+ {
+  "nome": "custos-vulnerabilis",
+  "formato": "feed",
+  "layout": "versus",
+  "_angulo": "Tema-assinatura da Defensoria, direto do mapa (fórmula e esquema): custos legis x custos vulnerabilis",
+  "kicker": "Não confunda na prova",
+  "titulo": "Custos legis\n[[≠ custos vulnerabilis]]",
+  "a": {
+   "sub": "Ministério Público",
+   "t": "Custos legis",
+   "itens": [
+    "fiscal da **ordem jurídica**",
+    "não sai do processo: os dois **convivem**"
+   ]
+  },
+  "b": {
+   "sub": "Defensoria Pública",
+   "t": "Custos vulnerabilis",
+   "itens": [
+    "fala **em nome próprio**",
+    "defende o **grupo** vulnerável"
+   ]
+  },
+  "ladosY": 300,
+  "mapa": "03-principios-institucionais__21",
+  "regiao": "fluxo",
+  "printY": 640,
+  "legenda": "Print do mapa · Princípios Institucionais · Custos vulnerabilis e conflitos coletivos"
+ },
+ {
+  "nome": "autos-531",
+  "formato": "story",
+  "layout": "autos",
+  "_angulo": "Capa de autos: o candidato contra o edital, com carimbos de prioridade; folhas dos mapas saindo da capa",
+  "titulo": "O seu processo\n[[até 04/04.]]",
+  "classe": "REVISÃO DE EDITAL",
+  "numero": "{{mapas}}/2027",
+  "partes": [
+   {
+    "rot": "REQUERENTE",
+    "t": "você, candidato(a)"
+   },
+   {
+    "rot": "REQUERIDO",
+    "t": "edital DPE-RN"
+   },
+   {
+    "rot": "BANCA",
+    "t": "{{banca}}"
+   },
+   {
+    "rot": "VOLUME",
+    "t": "{{mapas}} mapas"
+   }
+  ],
+  "carimbos": [
+   "PRIORIDADE",
+   "12 MATÉRIAS"
+  ],
+  "mapas": [
+   "05-processo-penal__58",
+   "11-difusos-e-coletivos__03"
+  ],
+  "capaY": 640,
+  "capaH": 800
+ },
+ {
+  "nome": "polaroides",
+  "formato": "feed",
+  "layout": "polaroides",
+  "_angulo": "Três prints de grupos diferentes como polaroides com legenda à mão",
+  "kicker": "Grupos II, III e IV",
+  "titulo": "Do cárcere ao consumo,\n[[tudo em mapa.]]",
+  "fotos": [
+   {
+    "mapa": "06-execucao-penal__16",
+    "regiao": "inteiro",
+    "legenda": "ADPF 347"
+   },
+   {
+    "mapa": "09-direito-do-consumidor__14",
+    "regiao": "inteiro",
+    "legenda": "superendividamento"
+   },
+   {
+    "mapa": "12-crianca-e-adolescente__24",
+    "regiao": "inteiro",
+    "legenda": "depoimento especial"
+   }
+  ]
+ },
+ {
+  "nome": "caixinha-curadoria",
+  "formato": "story",
+  "layout": "caixinha",
+  "_angulo": "Caixinha de perguntas: 'tem mapa de curadoria especial?' e a resposta é o print do mapa",
+  "fundo": "linear-gradient(170deg,#0E3A44,#06262E)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "respondendo a caixinha:",
+    "px": 46,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "caixinha",
+    "pergunta": "tem mapa de curadoria especial no pack da DPE-RN?",
+    "largura": 820,
+    "px": 44
+   },
+   {
+    "t": "texto",
+    "texto": "tem. e de [[custos vulnerabilis]], honorários\ne LC 251 também. olha o \"Como cai\":",
+    "px": 42,
+    "cor": "#fff",
+    "hl": "#FF9A72"
+   },
+   {
+    "t": "print",
+    "mapa": "03-principios-institucionais__20",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "raio": 18
+   },
+   {
+    "t": "texto",
+    "texto": "24 mapas só de Princípios Institucionais",
+    "px": 42,
+    "fundo": "#FF9A72",
+    "cor": "#240A04"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ }
+]

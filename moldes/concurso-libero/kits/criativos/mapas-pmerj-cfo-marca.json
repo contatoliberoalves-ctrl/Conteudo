@@ -1,0 +1,303 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · PMERJ Oficial (CFO)",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias da objetiva do CFO, do Administrativo ao Penal Militar.",
+  "mapa": "06-direito-penal-militar__01",
+  "mapa2": "07-direitos-humanos__18",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "nota-100",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Cesgranrio · 80 + 20 pontos",
+  "titulo": "A nota do CFO\n[[em 100 pontos.]]",
+  "blocos": [
+   {
+    "rot": "Objetiva · 20/02",
+    "q": 80,
+    "peso": 1,
+    "pts": 80,
+    "destaque": true
+   },
+   {
+    "rot": "Discursiva · 21/02",
+    "q": 4,
+    "peso": 5,
+    "pts": 20
+   }
+  ],
+  "nota": "Corte: **48 de 80** na objetiva, sem zerar matéria, e 40% em cada discursiva.",
+  "mapas": [
+   "02-direito-constitucional__38",
+   "06-direito-penal-militar__01",
+   "05-processo-penal__18"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Afirmativa no estilo da prova, com gabarito.",
+  "mapa": "02-direito-constitucional__38",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Segurança pública · art. 144"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler o CPM.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Artigo por artigo\ndo Código Penal Militar"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "06-direito-penal-militar__13"
+ },
+ {
+  "nome": "6-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Administrativo\nao [[Penal Militar.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "itens": [
+   {
+    "t": "Administrativo",
+    "n": 53,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Constitucional",
+    "n": 45,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Penal",
+    "n": 45,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Leis Penais Especiais",
+    "n": 33,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Processo Penal",
+    "n": 56,
+    "grupo": "destaque"
+   },
+   {
+    "t": "Penal Militar",
+    "n": 18
+   },
+   {
+    "t": "Direitos Humanos",
+    "n": 27
+   }
+  ],
+  "legenda": {
+   "destaque": "15 questões e discursiva",
+   "outros": "10 questões"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "PMERJ · Oficial · CFO",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "01-direito-administrativo__43",
+   "02-direito-constitucional__37"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** da objetiva",
+   "Com a EC 142/2026 e o Estatuto da PMERJ",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "06-direito-penal-militar__01",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "Depois de 8 concursos,\n[[a vez do CFO.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF"
+  ],
+  "novo": "PMERJ · Oficial",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "05-processo-penal__18",
+  "arquivo": "Processo Penal.pdf",
+  "pagina": "18 / 56",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "277",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital do CFO,\n[[tema por tema.]]",
+  "mapas": [
+   "02-direito-constitucional__42",
+   "04-legislacao-penal-especial__31",
+   "06-direito-penal-militar__13",
+   "05-processo-penal__34",
+   "07-direitos-humanos__19"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "PMERJ · CFO · Cesgranrio",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "12/01/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "20/02/2027",
+    "t": "prova objetiva",
+    "destaque": true
+   },
+   {
+    "data": "21/02/2027",
+    "t": "prova discursiva",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "03-direito-penal__11",
+  "ctaNota": ""
+ },
+ {
+  "nome": "adpf-635",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Direitos Humanos · 10 questões",
+  "titulo": "ADPF 635\n[[já com o mérito.]]",
+  "sub": "O que o STF decidiu em 3/4/2025 e onde a banca troca a data.",
+  "mapa": "07-direitos-humanos__18",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "penal-militar-18",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "06-direito-penal-militar",
+  "colunas": 3,
+  "n": "18",
+  "rotulo": "mapas de\n[[Penal Militar]]",
+  "titulo": "Do art. 9º\nà [[disciplina.]]",
+  "sub": "Crime militar, penas, sursis, livramento e os crimes em espécie. 10 questões e não pode zerar."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 20/02",
+  "mapas": [
+   "06-direito-penal-militar__02",
+   "07-direitos-humanos__18"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Penal Militar e Direitos Humanos",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a banca\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "02-direito-constitucional__37",
+  "mapa2": "06-direito-penal-militar__02",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

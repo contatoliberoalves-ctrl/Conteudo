@@ -1,0 +1,320 @@
+[
+ {
+  "nome": "despacho",
+  "formato": "feed",
+  "layout": "despacho",
+  "titulo": "Conclusos para\n[[revisão.]]",
+  "conclusao": "Nesta data, faço conclusos os autos do(a) candidato(a) a Analista Judiciário do TRT-MT.",
+  "despacho": "Vistos. Defiro a revisão das [[13 matérias]] em {{mapas}} mapas, um tema por página, até 16/05/2027. Cumpra-se.",
+  "assinatura": "Líbero",
+  "carimbo": "DEFERIDO",
+  "mapa": "10-processo-do-trabalho__22",
+  "folhaY": 340,
+  "carimboX": 90,
+  "carimboY": 1000,
+  "mapaY": 840
+ },
+ {
+  "nome": "balanca",
+  "formato": "feed",
+  "layout": "balanca",
+  "kicker": "Média ponderada · FCC",
+  "titulo": "A prova pende\n[[para um lado.]]",
+  "esq": {
+   "rot": "Conhecimentos Básicos",
+   "peso": 1,
+   "q": "20 questões",
+   "mapas": "139 mapas no pack"
+  },
+  "dir": {
+   "rot": "Conhecimentos Específicos",
+   "peso": 3,
+   "q": "40 questões",
+   "mapas": "316 mapas no pack"
+  },
+  "nota": "Na média, os Específicos são **3/4 da nota**. E a média mínima é **6,00**.",
+  "y": 430
+ },
+ {
+  "nome": "a-conta-da-nota",
+  "formato": "feed",
+  "layout": "conta",
+  "kicker": "Matemática · mapa 8 de 31",
+  "titulo": "Sua nota é\n[[média ponderada.]]",
+  "fitaTit": "o exemplo do mapa",
+  "linhas": [
+   {
+    "t": "Básicos 7 × 1",
+    "v": "7"
+   },
+   {
+    "t": "Específicos 6 × 3",
+    "v": "18"
+   },
+   {
+    "t": "Soma",
+    "v": "25"
+   },
+   {
+    "t": "Pesos 1 + 3",
+    "v": "4"
+   },
+   {
+    "t": "25 ÷ 4",
+    "v": "6,25",
+    "on": true
+   }
+  ],
+  "mapa": "02-matematica-e-raciocinio-logico__08",
+  "regiao": "exemplo",
+  "fitaY": 430,
+  "printY": 470,
+  "legenda": "O exemplo do mapa é a regra da sua prova: **peso 1 e peso 3**, média mínima **6,00**.",
+  "fitaW": 400,
+  "pw": 500,
+  "fpx": 26
+ },
+ {
+  "nome": "edital-x-mapa",
+  "formato": "feed",
+  "layout": "editalMapa",
+  "kicker": "Anexo II do edital · observação 1",
+  "titulo": "O edital cobra\n[[súmula e OJ do TST.]]",
+  "item": "Edital nº 01/2026 · TRT da 23ª Região",
+  "trecho": "Considerar-se-á a legislação vigente, incluindo legislações complementares, [[súmulas, jurisprudências e/ou orientações jurisprudenciais (OJ)]] do STJ, STF, TCU e TST, [[até a data da publicação do Edital]].",
+  "mapa": "10-processo-do-trabalho__22",
+  "regiao": "cima",
+  "trechoY": 380,
+  "setaY": 700,
+  "printY": 790
+ },
+ {
+  "nome": "na-ponta-do-lapis",
+  "formato": "feed",
+  "layout": "holerite",
+  "titulo": "O cargo: R$ 16.040,88.\n[[A revisão: R$ {{preco}}.]]",
+  "ts": 60,
+  "cabecalho": "NA PONTA DO LÁPIS",
+  "cabSub": "dados do edital",
+  "linhas": [
+   {
+    "t": "Remuneração inicial",
+    "nota": "vencimento básico + GAJ",
+    "v": "R$ 16.040,88"
+   },
+   {
+    "t": "Auxílio-alimentação",
+    "nota": "valor atual citado no edital",
+    "v": "R$ 1.860,51"
+   },
+   {
+    "t": "Taxa de inscrição",
+    "nota": "de 11/01 a 12/02/2027",
+    "v": "R$ 120,00"
+   }
+  ],
+  "total": {
+   "t": "{{mapas}} mapas, 13 matérias",
+   "v": "R$ {{preco}}"
+  },
+  "mapa": "08-direito-administrativo__58",
+  "cardY": 400,
+  "mapaY": 880
+ },
+ {
+  "nome": "quadro-de-revisao",
+  "formato": "feed",
+  "layout": "quadro",
+  "titulo": "Revisão com\n[[quadro.]]",
+  "sub": "Um mapa por cartão, um tema por vez. São {{mapas}}.",
+  "subPx": 28,
+  "colunas": [
+   {
+    "t": "a revisar",
+    "itens": [
+     {
+      "mapa": "07-direito-constitucional__38",
+      "rot": "competência da JT"
+     },
+     {
+      "mapa": "08-direito-administrativo__45",
+      "rot": "posse e exercício"
+     }
+    ]
+   },
+   {
+    "t": "revisando",
+    "itens": [
+     {
+      "mapa": "09-direito-do-trabalho__04",
+      "rot": "EC 141!!"
+     },
+     {
+      "mapa": "10-processo-do-trabalho__27",
+      "rot": "sumaríssimo"
+     }
+    ]
+   },
+   {
+    "t": "revisado",
+    "itens": [
+     {
+      "mapa": "09-direito-do-trabalho__31",
+      "rot": "intervalos"
+     },
+     {
+      "mapa": "10-processo-do-trabalho__14",
+      "rot": "jus postulandi"
+     }
+    ]
+   }
+  ],
+  "quadroY": 470
+ },
+ {
+  "nome": "pauta-da-semana",
+  "formato": "story",
+  "layout": "pauta",
+  "titulo": "Sua pauta\n[[até 16/05.]]",
+  "cabecalho": "PAUTA DE REVISÃO",
+  "cabSub": "uma sugestão de rodízio",
+  "linhas": [
+   {
+    "h": "SEG",
+    "t": "Direito do Trabalho",
+    "s": "58 mapas, com a EC 141",
+    "tag": "peso 3",
+    "on": true
+   },
+   {
+    "h": "TER",
+    "t": "Processo do Trabalho",
+    "s": "51 mapas, súmulas e OJs",
+    "tag": "peso 3",
+    "on": true
+   },
+   {
+    "h": "QUA",
+    "t": "Administrativo",
+    "s": "60 mapas, Leis 8.112 e 11.416",
+    "tag": "peso 3",
+    "on": true
+   },
+   {
+    "h": "QUI",
+    "t": "Constitucional e Civil",
+    "s": "46 + 37 mapas",
+    "tag": "peso 3",
+    "on": true
+   },
+   {
+    "h": "SEX",
+    "t": "Processo Civil e Previdenciário",
+    "s": "52 + 12 mapas",
+    "tag": "peso 3",
+    "on": true
+   },
+   {
+    "h": "SÁB",
+    "t": "Conhecimentos Básicos",
+    "s": "6 matérias, 139 mapas",
+    "tag": "peso 1"
+   }
+  ],
+  "cardY": 600
+ },
+ {
+  "nome": "sumula-do-dia",
+  "formato": "story",
+  "layout": "sumula",
+  "titulo": "Súmula do dia:\n[[até onde vai sem advogado.]]",
+  "ts": 66,
+  "rotulo": "Súmula do dia",
+  "orgao": "TST",
+  "numero": "425",
+  "frase": "Sem advogado até o TRT. Mandado de segurança e recursos do TST, **não**.",
+  "mapa": "10-processo-do-trabalho__14",
+  "regiao": "comoCai",
+  "blocoY": 620,
+  "npx": 180,
+  "printY": 1140,
+  "pw": 700
+ },
+ {
+  "nome": "questao-a-e",
+  "formato": "story",
+  "layout": "questao",
+  "kicker": "Feita com 5 mapas · estilo da prova",
+  "titulo": "Qual está [[certa?]]",
+  "ts": 72,
+  "materia": "Processo do Trabalho",
+  "enunciado": "Assinale a alternativa correta.",
+  "alts": [
+   "A prescrição intercorrente ocorre em 5 anos e só a requerimento do executado.",
+   "O rito sumaríssimo vale até 40 salários mínimos, inclusive com autarquia federal como parte.",
+   "O jus postulandi não alcança o mandado de segurança nem os recursos de competência do TST.",
+   "As decisões interlocutórias admitem recurso imediato em qualquer hipótese.",
+   "No juízo de admissibilidade da revista, o presidente do TRT examina a transcendência."
+  ],
+  "certa": 2,
+  "px": 27,
+  "cardY": 560,
+  "gabarito": "Gabarito: **C** (Súm. 425 do TST). A: 2 anos, de ofício. B: autarquia fica fora. D: a regra é não recorrer na hora. E: transcendência é com o TST."
+ },
+ {
+  "nome": "a-tarde-da-prova",
+  "formato": "story",
+  "layout": "tarde",
+  "kicker": "16/05/2027 · à tarde · Cuiabá",
+  "titulo": "Uma tarde.\n[[4h30 para tudo.]]",
+  "rotulo": "4h30 de prova · a divisão do tempo é sua",
+  "blocos": [
+   {
+    "t": "20 questões de Básicos",
+    "s": "peso 1 na média"
+   },
+   {
+    "t": "40 questões de Específicos",
+    "s": "peso 3: 3/4 da média",
+    "on": true
+   },
+   {
+    "t": "1 estudo de caso",
+    "s": "de 20 a 30 linhas, sobre Específicos"
+   }
+  ],
+  "barraY": 860,
+  "altura": 560
+ },
+ {
+  "nome": "funil-200",
+  "formato": "story",
+  "layout": "funil",
+  "kicker": "Analista · ampla concorrência",
+  "titulo": "Passar de 6\n[[não basta.]]",
+  "etapas": [
+   {
+    "n": "60",
+    "t": "questões objetivas",
+    "s": "20 de Básicos (peso 1) e 40 de Específicos (peso 3)"
+   },
+   {
+    "n": "6,00",
+    "t": "média mínima para habilitar",
+    "s": "abaixo disso, exclusão do concurso"
+   },
+   {
+    "n": "200",
+    "t": "primeiros têm o estudo de caso corrigido",
+    "s": "na ampla; os demais são excluídos"
+   },
+   {
+    "n": "6",
+    "t": "nota mínima no estudo de caso",
+    "s": "1 questão prática, de 20 a 30 linhas"
+   }
+  ],
+  "nota": "Cotistas habilitados: todos têm o caso corrigido (item 12.5)",
+  "funilY": 650
+ }
+]

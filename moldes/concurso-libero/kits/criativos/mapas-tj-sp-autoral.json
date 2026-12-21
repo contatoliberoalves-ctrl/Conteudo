@@ -1,0 +1,346 @@
+[
+ {
+  "nome": "autos",
+  "formato": "feed",
+  "layout": "autos",
+  "_angulo": "O edital vira um processo autuado: capa de autos com os dados reais e o carimbo de conclusos para revisão",
+  "kicker": "Mapas do Edital · TJSP",
+  "titulo": "Seu edital,\n[[autuado.]]",
+  "capa": "AUTOS",
+  "numero": "{{mapas}} folhas",
+  "campos": [
+   {
+    "rot": "Classe",
+    "val": "Revisão do edital"
+   },
+   {
+    "rot": "Interessado",
+    "val": "Futuro(a) Escrevente"
+   },
+   {
+    "rot": "Assunto",
+    "val": "**11 matérias**, um mapa por tema"
+   },
+   {
+    "rot": "Audiência",
+    "val": "**14/03/2027**, objetiva e redação"
+   }
+  ],
+  "carimbo": "Conclusos p/ revisão",
+  "mapa": "07-normas-do-tjsp__03",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "certidao",
+  "formato": "feed",
+  "layout": "certidao",
+  "_angulo": "Certidão do que vem no pack, em linguagem de cartório, com o recorte do mapa grampeado",
+  "cabecalho": "Concurso com Líbero · Mapas do Edital",
+  "texto": "Certifico, a pedido de quem vai fazer o TJSP, que os Mapas do Edital de Escrevente reúnem **{{mapas}} mapas** das **{{disciplinas}} matérias**, um tema por página, cada um com o que a Vunesp cobra, a pegadinha e um \"Como cai\" com gabarito.",
+  "fecho": "O referido é verdade e dou fé.",
+  "local": "PDF A4 · celular, tablet ou impresso",
+  "assinatura": "Líbero Filho",
+  "cargo": "professor do Concurso com Líbero",
+  "print": {
+   "mapa": "07-normas-do-tjsp__05",
+   "regiao": "comoCai",
+   "largura": 400
+  },
+  "printY": 1010,
+  "cta": "R$ {{preco}} · link na bio",
+  "doc": "CERTIDÃO",
+  "titulo": "Certificado\ne [[conferido.]]",
+  "ts": 60
+ },
+ {
+  "nome": "despacho",
+  "formato": "story",
+  "layout": "despacho",
+  "_angulo": "Despacho datilografado com a contagem real de dias até a prova e a ordem de revisar pelos mapas",
+  "cabecalho": "TJSP · Escrevente",
+  "linhas": [
+   "Vistos.",
+   "Faltam **{{dias}} dias** para a objetiva e a redação (14/03/2027, data prevista).",
+   "Revisem-se as **11 matérias** pelos **{{mapas}} mapas**, um tema por página, começando por Português e Direito, que eliminam.",
+   "Intime-se. Cumpra-se."
+  ],
+  "assinatura": "Líbero Filho",
+  "data": "2027-03-14",
+  "mapa": "04-processo-civil__21",
+  "doc": "DESPACHO"
+ },
+ {
+  "nome": "pauta",
+  "formato": "feed",
+  "layout": "pauta",
+  "_angulo": "Pauta de audiências do cartório virando a pauta de revisão do dia, com quatro mapas reais",
+  "kicker": "Reta final do TJSP",
+  "titulo": "A pauta de\n[[revisão de hoje]]",
+  "cabecalho": "Pauta de revisão",
+  "data": "1 tema por audiência",
+  "linhas": [
+   {
+    "hora": "09h",
+    "mapa": "04-processo-civil__01",
+    "tema": "Impedimento × suspeição",
+    "materia": "Processo Civil"
+   },
+   {
+    "hora": "10h",
+    "mapa": "02-direito-penal__07",
+    "tema": "Peculato e suas espécies",
+    "materia": "Direito Penal"
+   },
+   {
+    "hora": "11h",
+    "mapa": "06-administrativo__11",
+    "tema": "Sindicância e PAD",
+    "materia": "Direito Administrativo"
+   },
+   {
+    "hora": "14h",
+    "mapa": "07-normas-do-tjsp__13",
+    "tema": "Resolução 963/2025: o eproc",
+    "materia": "Normas do TJSP"
+   }
+  ],
+  "nota": "Quatro temas, quatro páginas. São **{{mapas}} mapas** para montar a sua pauta até 14/03."
+ },
+ {
+  "nome": "indice-remissivo",
+  "formato": "story",
+  "layout": "indice",
+  "_angulo": "Índice remissivo: da norma que está no edital ao mapa que a explica",
+  "kicker": "Índice remissivo",
+  "titulo": "Do artigo\n[[ao mapa.]]",
+  "colA": "No edital",
+  "colB": "No mapa",
+  "itens": [
+   {
+    "norma": "CP, arts. 312 a 313-B",
+    "tema": "Peculato e suas espécies",
+    "materia": "Direito Penal"
+   },
+   {
+    "norma": "CPC, arts. 144 a 148",
+    "tema": "Impedimento × suspeição",
+    "materia": "Processo Civil"
+   },
+   {
+    "norma": "Lei 10.261/68, PAD",
+    "tema": "Sindicância e processo administrativo",
+    "materia": "Administrativo"
+   },
+   {
+    "norma": "Res. TJSP 963/2025",
+    "tema": "O eproc",
+    "materia": "Normas do TJSP"
+   },
+   {
+    "norma": "Res. TJSP 850/2021",
+    "tema": "O teletrabalho",
+    "materia": "Normas do TJSP"
+   },
+   {
+    "norma": "Lei 9.099/95 e 12.153/09",
+    "tema": "Juizados Cível × Fazenda",
+    "materia": "Processo Civil"
+   }
+  ],
+  "sub": "Cada mapa traz a lei no rodapé. São {{mapas}}, um por tema.",
+  "ts": 80
+ },
+ {
+  "nome": "regua-da-nota",
+  "formato": "feed",
+  "layout": "regua",
+  "_angulo": "A conta da nota (acertos × 10 ÷ 70) numa régua, com o mínimo de 35 e os mínimos por bloco",
+  "kicker": "A conta da objetiva",
+  "titulo": "Cada acerto vale\n[[0,143 ponto.]]",
+  "sub": "Nota = acertos × 10 ÷ 70. Todas as questões têm o mesmo peso.",
+  "total": 70,
+  "minimo": 35,
+  "minTxt": "35 = nota 5",
+  "foraTxt": "eliminado",
+  "dentroTxt": "habilitado",
+  "blocos": [
+   {
+    "rot": "Bloco I · Português",
+    "q": 16,
+    "min": 8
+   },
+   {
+    "rot": "Bloco II · Direito",
+    "q": 30,
+    "min": 15
+   }
+  ],
+  "mapas": [
+   "01-lingua-portuguesa__10",
+   "06-administrativo__08"
+  ]
+ },
+ {
+  "nome": "12-semanas",
+  "formato": "story",
+  "layout": "semanas",
+  "_angulo": "Monte a reta final com os mapas: 136 mapas em 10 semanas, sobram 2 para revisar (sugestão de ordem)",
+  "kicker": "Sugestão de reta final",
+  "titulo": "{{mapas}} mapas em\n[[10 semanas]]",
+  "sub": "De 21/12 a 14/03 são 12 semanas: sobram 2 para revisar.",
+  "colunas": 2,
+  "semanas": [
+   {
+    "s": "Semana 1",
+    "t": "Língua Portuguesa",
+    "n": 16
+   },
+   {
+    "s": "Semana 2",
+    "t": "Direito Administrativo",
+    "n": 14
+   },
+   {
+    "s": "Semana 3",
+    "t": "Normas do TJSP",
+    "n": 16
+   },
+   {
+    "s": "Semana 4",
+    "t": "Processo Civil I",
+    "n": 11
+   },
+   {
+    "s": "Semana 5",
+    "t": "Processo Civil II",
+    "n": 10
+   },
+   {
+    "s": "Semana 6",
+    "t": "Direito Penal",
+    "n": 14
+   },
+   {
+    "s": "Semana 7",
+    "t": "Processo Penal",
+    "n": 14
+   },
+   {
+    "s": "Semana 8",
+    "t": "Constitucional + PcD",
+    "n": 14
+   },
+   {
+    "s": "Semana 9",
+    "t": "Informática",
+    "n": 11
+   },
+   {
+    "s": "Semana 10",
+    "t": "RLM + Matemática",
+    "n": 16
+   },
+   {
+    "s": "Semanas 11 e 12",
+    "t": "Revisão: o \"Para fixar\" que ficou em branco",
+    "livre": true
+   }
+  ],
+  "nota": "Menos de 2 mapas por dia. É sugestão.",
+  "ts": 84
+ },
+ {
+  "nome": "podio",
+  "formato": "feed",
+  "layout": "podio",
+  "_angulo": "Ranking das matérias por número de mapas, em pódio, com a página de cada uma",
+  "kicker": "Ranking do pack",
+  "titulo": "O pódio\n[[do edital]]",
+  "sub": "Quem tem mais temas tem mais páginas. Normas do TJSP empata com Português.",
+  "podio": [
+   {
+    "pos": 2,
+    "t": "Língua Portuguesa",
+    "n": 16,
+    "mapa": "01-lingua-portuguesa__14"
+   },
+   {
+    "pos": 1,
+    "t": "Processo Civil",
+    "n": 21,
+    "mapa": "04-processo-civil__01"
+   },
+   {
+    "pos": 3,
+    "t": "Normas do TJSP",
+    "n": 16,
+    "mapa": "07-normas-do-tjsp__13"
+   }
+  ]
+ },
+ {
+  "nome": "desafio-3",
+  "formato": "story",
+  "layout": "desafio",
+  "_angulo": "Desafio com 3 afirmativas tiradas dos 'Como cai' dos mapas; gabarito de cabeça para baixo",
+  "kicker": "Desafio no estilo Vunesp",
+  "titulo": "Certo ou errado?\n[[3 de 136.]]",
+  "itens": [
+   {
+    "materia": "Processo Civil",
+    "t": "O juiz amigo íntimo do advogado do réu está impedido de atuar no processo."
+   },
+   {
+    "materia": "Normas do TJSP",
+    "t": "Escrevente que já cumpriu o primeiro ano de estágio probatório pode, em tese, ser autorizado ao teletrabalho."
+   },
+   {
+    "materia": "Processo Penal",
+    "t": "Pela Lei 9.099, depende de representação a ação penal nos crimes de lesão corporal leve e de lesão culposa."
+   }
+  ],
+  "sub": "Responde nos comentários.",
+  "gabarito": "Gabarito: E · C · C",
+  "ts": 80
+ },
+ {
+  "nome": "edital-x-mapa",
+  "formato": "feed",
+  "layout": "editalMapa",
+  "_angulo": "Uma linha do Anexo do edital (eproc) ao lado do recorte do mapa que a explica",
+  "kicker": "Legislação interna",
+  "titulo": "Uma linha no edital,\n[[uma página no mapa.]]",
+  "editalRot": "O edital diz",
+  "edital": "\"6.2. Resolução TJSP nº 963/2025 (Dispõe sobre a governança e utilização do sistema **eproc** nas unidades do Poder Judiciário do Estado de São Paulo...)\"",
+  "mapaRot": "O mapa mostra",
+  "print": {
+   "mapa": "07-normas-do-tjsp__13",
+   "regiao": "fluxo"
+  },
+  "mapa": "07-normas-do-tjsp__13",
+  "nota": "Processo novo no eproc, antigo no legado até o fim. E o que a Vunesp cobrou em 2025.",
+  "notaY": 900
+ },
+ {
+  "nome": "carimbo-14-03",
+  "formato": "story",
+  "layout": "carimboProva",
+  "_angulo": "Carimbo caramelo da identidade do kit com a data da prova sobre o leque de mapas; dias contados no render",
+  "kicker": "TJSP · Escrevente · Vunesp",
+  "titulo": "Faltam\n[[{{dias}} dias.]]",
+  "data": "2027-03-14",
+  "carimbo": {
+   "topo": "PROVA OBJETIVA",
+   "centro": "14/03",
+   "sub": "DOMINGO",
+   "base": "DATA PREVISTA"
+  },
+  "mapas": [
+   "05-constitucional__02",
+   "02-direito-penal__07",
+   "07-normas-do-tjsp__14"
+  ],
+  "sub": "Dá para revisar as 11 matérias:\n**{{mapas}} mapas**, um por tema.",
+  "cta": "R$ {{preco}} · link na bio"
+ }
+]

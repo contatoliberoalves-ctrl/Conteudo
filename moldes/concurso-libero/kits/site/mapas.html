@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapas do Edital {{SIGLA}}</title>
-<meta name="description" content="{{TOTAL}} mapas mentais de todo o edital de {{CONCURSO}} ({{BANCA}}), em PDF A4: {{MATERIAS_N}} matérias, cada mapa com o que a banca quer, como cai na questão e a pegadinha. Por Líbero Filho.">
+<meta name="description" content="{{TOTAL}} mapas mentais {{DESC_DE}} de {{CONCURSO}} ({{BANCA}}), em PDF A4: {{MATERIAS_N}} matérias, cada mapa com o que a banca quer, como cai na questão e a pegadinha. Por Líbero Filho.">
 <meta property="og:title" content="Mapas do Edital · {{SIGLA}}">
-<meta property="og:description" content="{{TOTAL}} mapas mentais do edital inteiro, em PDF.">
+<meta property="og:description" content="{{TOTAL}} mapas mentais do edital, em PDF, um tema por página.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;600;800&family=Sora:wght@600;700&display=swap">
@@ -161,7 +161,7 @@ details p{margin:10px 0 0;color:var(--corpo);max-width:72ch}
 <section class="banda escura hero" id="inicio"><div class="in">
   <div>
     <span class="selo">Mapas do Edital · {{SIGLA}}</span>
-    <h1><span class="n">{{TOTAL}} mapas</span> do edital <em>inteiro</em></h1>
+    <h1><span class="n">{{TOTAL}} mapas</span> {{H1_FIM}}</h1>
     <p class="lead">{{CONCURSO}}, {{BANCA}}. Cada tema do edital virou uma página: o conteúdo em uma frase, o que a {{BANCA}} costuma perguntar, como cai na questão e a pegadinha. Para revisar em minutos o que levaria uma tarde no livro.</p>
     <div class="compra"><a class="btn" data-checkout href="#oferta">Quero os mapas</a><p><b>R$ {{PRECO}}</b>{{MATERIAS_N}} matérias · PDF A4</p></div>
   </div>
@@ -178,7 +178,7 @@ details p{margin:10px 0 0;color:var(--corpo);max-width:72ch}
 <section class="banda"><div class="in mat">
   <div>
     <p class="rot">O que vem</p>
-    <h2>Todas as matérias, <em>tema por tema</em></h2>
+    <h2>{{H2_MAT}}</h2>
     <p class="lead">Os mapas seguem a ordem do edital. Cada matéria vem num PDF próprio, com os mapas numerados, e um PDF único com tudo.</p>
   </div>
   <ul class="barras">{{BARRAS}}</ul>

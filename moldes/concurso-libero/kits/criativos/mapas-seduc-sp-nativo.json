@@ -1,0 +1,655 @@
+[
+ {
+  "nome": "tweet-gestao-para-todos",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "As 10 de gestão de sala são iguais para todos os componentes + print do 'O que a banca quer' do olhar de radar",
+  "texto": "pouca gente percebe, mas na SEDUC-SP as **10 questões de gestão de sala** são as mesmas para todos os componentes.\n\nentão eu fiz um mapa por técnica. esse é o do olhar de radar:",
+  "px": 46,
+  "print": {
+   "mapa": "02-bibliografia__14",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-lemov",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist da parte comum começando pelo Lemov (13 das 20 pedagógicas do PSS 2026), com print do 'Como cai' da Técnica 2",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão SEDUC (prova 25/04)",
+  "texto": "no PSS 2026 o Lemov respondeu por 13 das 20 questões pedagógicas. começar por ele:",
+  "itens": [
+   {
+    "t": "Técnicas do Lemov · 19 mapas",
+    "feito": true
+   },
+   {
+    "t": "Gestão de Sala · 18 mapas",
+    "feito": true
+   },
+   {
+    "t": "Weinstein, Wiggins e Willingham · 15"
+   },
+   {
+    "t": "o meu componente"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "02-bibliografia__01",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa tem um \"Como cai\" com gabarito. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-de-surpresa",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do grupo de estudos (confundir as técnicas do Lemov); a resposta é o print da tabela De surpresa × Sem escapatória",
+  "grupo": "Estudos SEDUC-SP",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ prof. de português",
+    "cor": "#F15C6D",
+    "texto": "gente, qual a diferença entre De surpresa e Sem escapatória??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ futura efetiva",
+    "cor": "#53BDEB",
+    "texto": "eu confundo todas as técnicas do Lemov… são 19 no edital",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "02-bibliografia__10",
+     "caixa": [
+      1035,
+      450,
+      335,
+      176
+     ]
+    },
+    "texto": "uma página por técnica. olha a tabela do mapa da Técnica 34",
+    "hora": "21:45"
+   }
+  ],
+  "px": 35
+ },
+ {
+  "nome": "trash-caza",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa de psicogênese (CAZA é alfabética), trash com risco e círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "CAZA PARA \"CASA\":",
+    "px": 74
+   },
+   {
+    "t": "NÃO É [[SILÁBICO-ALFABÉTICA]].",
+    "px": 54
+   }
+  ],
+  "print": {
+   "mapa": "03-anos-iniciais__18",
+   "regiao": "comoCai",
+   "marcas": [
+    {
+     "tipo": "risco",
+     "x": 181,
+     "y": 826,
+     "w": 54,
+     "h": 14
+    },
+    {
+     "tipo": "risco",
+     "x": 52,
+     "y": 841,
+     "w": 52,
+     "h": 14
+    },
+    {
+     "tipo": "circulo",
+     "x": 54,
+     "y": 865,
+     "w": 50,
+     "h": 14
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Representa todos os sons: é alfabética. O erro é ortográfico. Tá no mapa de psicogênese.",
+    "px": 42
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ },
+ {
+  "nome": "mesa-fracoes",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa de frações e porcentagem impresso e grifado (o erro 1/2 + 1/3 = 2/5)",
+  "mapa": "06-matematica__02",
+  "foco": [
+   1060,
+   360
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1161,
+    "y": 303,
+    "w": 107,
+    "h": 16
+   },
+   {
+    "tipo": "marca",
+    "x": 1165,
+    "y": 370,
+    "w": 153,
+    "h": 15
+   }
+  ],
+  "postit": {
+   "texto": "1/2 + 1/3\nnão é 2/5!",
+   "x": 700,
+   "y": 850,
+   "w": 320,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "o erro do aluno que a FGV cobra\ntá [[grifado]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B23259",
+    "px": 48,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital SEDUC-SP · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 420,
+  "canetaY": 1200
+ },
+ {
+  "nome": "meme-lemov",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: o livro do Lemov x um mapa de uma página por técnica",
+  "titulo": "eu revisando as\ntécnicas do Lemov:",
+  "ts": 76,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo livro",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "02-bibliografia__10",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "pergunta antes, nome depois. a FGV sabe disso.\n{{mapas}} mapas assim · link na bio",
+  "pl": 48,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 7 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · SEDUC-SP",
+  "info": "7 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-caa",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmativa do 'Como cai' da CAA e o print com o gabarito",
+  "fundo": {
+   "mapa": "04-educacao-especial__33",
+   "blur": 30,
+   "veu": "rgba(14,34,29,.66)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "A comunicação alternativa (CAA) só deve entrar depois de esgotadas as tentativas de desenvolver a fala, pois pode inibi-la.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 38
+   },
+   {
+    "t": "print",
+    "mapa": "04-educacao-especial__33",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#1D3C34,#16302A)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da SEDUC-SP:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova SEDUC-SP · Professor",
+    "data": "2027-04-25",
+    "rodape": "25/04/2027 · data provável",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "7 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#F3E27C"
+   },
+   {
+    "t": "print",
+    "mapa": "01-gestao-de-sala__13",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-de-surpresa",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom no 'O que a banca quer' e na tabela De surpresa × Sem escapatória",
+  "aparelho": "celular",
+  "mapa": "02-bibliografia__10",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#FBEFF3",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa da [[Técnica 34]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#E0527E",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "pergunta antes, nome depois.\ne o que a FGV cobra. tudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-video",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: o vídeo de aula vai antes da prova escrita; a rubrica cita técnicas do Lemov",
+  "fundo": "linear-gradient(165deg,#B23259,#16302A)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que o vídeo de aula vai ANTES da prova escrita?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "vídeo: envio de **19/03 a 02/04**.\nprova escrita: 25/04.\ne o vídeo vale 30 dos 100 pontos.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "02-bibliografia__14",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "02-bibliografia__11",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "a rubrica do vídeo cita técnicas do Lemov.\ntem um mapa para cada uma das 19",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-bibliografia",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: a bibliografia do Bloco I tem quatro autores; prints dos mapas colados",
+  "fundo": {
+   "mapa": "02-bibliografia__26",
+   "blur": 28,
+   "veu": "rgba(14,34,29,.66)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre a bibliografia do edital e tem\nLemov, Weinstein, Wiggins e McTighe\ne Willingham",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "02-bibliografia__06",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "02-bibliografia__26",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "02-bibliografia__30",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\n34 só da bibliografia",
+    "px": 46,
+    "fundo": "#F3E27C",
+    "cor": "#16302A",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "05-lingua-portuguesa__19",
+  "fundo": "linear-gradient(180deg,#F7EEA8,#F3E27C)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#16302A",
+    "hl": "#E0527E",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#16302A",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-matematica",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Matemática (28 mapas): print do esquema de frações e o 'Como cai'",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Matemática no edital de Professor:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "FRAÇÃO, FUNÇÃO, PROBABILIDADE…\nSOCORRO",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#F3E27C"
+   },
+   {
+    "t": "print",
+    "mapa": "06-matematica__02",
+    "caixa": [
+     398,
+     222,
+     600,
+     222
+    ],
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "06-matematica__02",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 28 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-erro-do-aluno",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "A FGV cobra o erro do aluno (1/2 + 1/3 = 2/5) e a intervenção: print do 'O que a banca quer' com círculo",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "1/2 + 1/3 = [[2/5]]?",
+    "px": 96
+   },
+   {
+    "t": "a FGV cobra esse erro.",
+    "px": 80,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "06-matematica__02",
+   "regiao": "banca",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 1156,
+     "y": 297,
+     "w": 116,
+     "h": 22
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "E pergunta qual intervenção do professor faz sentido.\nTá no mapa de frações e porcentagem.",
+    "px": 46
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

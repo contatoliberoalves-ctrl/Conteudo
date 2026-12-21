@@ -1,0 +1,647 @@
+[
+ {
+  "nome": "tweet-maranhao",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "A FCC só tem 18 questões de Maranhão no histórico, o programa é longo + print do 'O que a banca quer' do litoral",
+  "texto": "ninguém comenta, mas a FCC só fez **18 questões** de Geografia e História do Maranhão (2018 e 2019).\n\no programa do Unificado é bem maior. por isso são 34 mapas só de Maranhão. esse é o do litoral:",
+  "px": 44,
+  "print": {
+   "mapa": "04-geografia-do-maranhao__08",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-gerais",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão das 5 matérias de Gerais, com print do 'Como cai' de crase",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão Unificado MA (04/04)",
+  "texto": "Gerais é igual pros 41 cargos:",
+  "itens": [
+   {
+    "t": "Português · 35 mapas",
+    "feito": true
+   },
+   {
+    "t": "Matemática e RL · 29 mapas",
+    "feito": true
+   },
+   {
+    "t": "Informática · 35 mapas"
+   },
+   {
+    "t": "Geografia e História do MA · 34"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "01-lingua-portuguesa__21",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa: o tema numa frase, o que a FCC quer, a pegadinha e um \"Como cai\" com gabarito. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-maranhao",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos: História do Maranhão; a resposta é o print do mapa da Balaiada",
+  "grupo": "Unificado MA · estudos",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura professora",
+    "cor": "#F15C6D",
+    "texto": "alguém tem material de História do Maranhão?? não acho nada",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ SEAD 2027",
+    "cor": "#53BDEB",
+    "texto": "Beckman, Balaiada, adesão em 1823… eu nem sabia que isso caía",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "05-historia-do-maranhao__10",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o da Balaiada, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-lencois",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa do litoral: lagoas dos Lençóis são de água da chuva, não do mar",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "LAGOA DOS LENÇÓIS",
+    "px": 64
+   },
+   {
+    "t": "É DE [[CHUVA]], NÃO DE MAR.",
+    "px": 64
+   }
+  ],
+  "print": {
+   "mapa": "04-geografia-do-maranhao__08",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 722,
+     "y": 836,
+     "w": 50,
+     "h": 15
+    },
+    {
+     "tipo": "circulo",
+     "x": 767,
+     "y": 836,
+     "w": 28,
+     "h": 15
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa do litoral e do Golfão.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-crase",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa de crase impresso e grifado: volto da = crase",
+  "mapa": "01-lingua-portuguesa__21",
+  "foco": [
+   1200,
+   560
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.62,
+  "postit": {
+   "texto": "volto DA?\ntem crase!",
+   "x": 690,
+   "y": 70,
+   "w": 330,
+   "px": 52,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "o teste da crase\ntá [[nessa tabela]]",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#0A6F6B",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital Unificado MA · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 36,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1230,
+    "y": 554,
+    "w": 80,
+    "h": 15
+   }
+  ]
+ },
+ {
+  "nome": "meme-porcentagem",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: o capítulo de porcentagem x a tabela 'Conta rápida' do mapa",
+  "titulo": "eu revisando\nporcentagem:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo livro todo",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "02-matematica-e-raciocinio-logico__05",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "−20% e −10% não dá −30%: dá −28%.\n{{mapas}} mapas assim · link na bio",
+  "pl": 46,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 5 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · Unificado MA",
+  "info": "5 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 3,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "um PDF por matéria\ne um PDF com tudo",
+    "fundo": "#F2F2F7",
+    "cor": "#111",
+    "px": 44
+   },
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44,
+  "pn": 30,
+  "pp": 26
+ },
+ {
+  "nome": "story-quiz-ia",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado: IA generativa dispensa conferência humana? (item novo no edital)",
+  "fundo": {
+   "mapa": "03-informatica__32",
+   "blur": 30,
+   "veu": "rgba(8,43,69,.70)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Como é treinada com grande volume de dados, a IA generativa dispensa a conferência humana do que produz.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica__32",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "IA generativa é item novo no edital.\ntem mapa. são {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#12507A,#082B45)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova do Unificado MA:",
+    "px": 48,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova Unificado MA",
+    "data": "2027-04-04",
+    "rodape": "04/04/2027 · data prevista",
+    "largura": 820,
+    "px": 42
+   },
+   {
+    "t": "texto",
+    "texto": "5 matérias de Gerais nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 42,
+    "cor": "#fff",
+    "hl": "#3FD3C9"
+   },
+   {
+    "t": "print",
+    "mapa": "02-matematica-e-raciocinio-logico__15",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-tratamento",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom no quadro 'Quem é quem' dos pronomes de tratamento",
+  "aparelho": "celular",
+  "mapa": "01-lingua-portuguesa__08",
+  "caixa": [
+   1005,
+   240,
+   362,
+   475
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F7F2E6",
+  "antes": [
+   {
+    "texto": "dei zoom no quadro dos [[pronomes de tratamento]]",
+    "px": 46,
+    "cor": "#111",
+    "hl": "#0A6F6B",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "Vossa fala com ela, Sua fala dela.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-portugues",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: interpretação é 27% do Português da FCC + prints dos mapas de interpretação e reescrita",
+  "fundo": "linear-gradient(165deg,#0E9A94,#062033)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que 27% do Português da FCC é interpretação de texto?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 46,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "173 de 648 questões.\ndepois vem a **reescrita**: 70.",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "01-lingua-portuguesa__01",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "01-lingua-portuguesa__27",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "35 mapas só de Português",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-informatica",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital de Informática tem IA generativa, LGPD e governo digital, que a FCC nunca cobrou",
+  "fundo": {
+   "mapa": "03-informatica__34",
+   "blur": 28,
+   "veu": "rgba(8,43,69,.68)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital de Informática\ne tem IA generativa, LGPD\ne governo digital",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica__32",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica__19",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica__34",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\n35 só de Informática",
+    "px": 46,
+    "fundo": "#3FD3C9",
+    "cor": "#071E30",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "05-historia-do-maranhao__10",
+  "fundo": "linear-gradient(180deg,#F1DDB0,#E3C88E)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#071E30",
+    "hl": "#0A6F6B",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a FCC quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#071E30",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-1823",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "História do MA: o Maranhão só aderiu à Independência em 28/7/1823; print da frase e do Como cai",
+  "fundo": "#061F33",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "7 de setembro de 1822?",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "NO MARANHÃO,\nSÓ EM 28/7/1823",
+    "estilo": "forte",
+    "px": 76,
+    "cor": "#3FD3C9"
+   },
+   {
+    "t": "print",
+    "mapa": "05-historia-do-maranhao__08",
+    "regiao": "frase",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "05-historia-do-maranhao__08",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "são 19 mapas de História do MA",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-vossa",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Vossa Excelência pede seu, não vosso: trash com o 'O que a banca quer' dos pronomes de tratamento",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "VOSSA EXCELÊNCIA PEDE [[SEU]]. NÃO VOSSO.",
+    "px": 78
+   },
+   {
+    "t": "e a FCC troca.",
+    "px": 80,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "01-lingua-portuguesa__08",
+   "regiao": "banca",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 1062,
+     "y": 363,
+     "w": 54,
+     "h": 15
+    },
+    {
+     "tipo": "circulo",
+     "x": 1215,
+     "y": 348,
+     "w": 34,
+     "h": 15
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Redação oficial\ntambém tá nos mapas.",
+    "px": 52
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

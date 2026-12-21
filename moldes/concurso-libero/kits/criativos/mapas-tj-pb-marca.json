@@ -1,0 +1,271 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · TJPB Analista",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias do edital de Analista Judiciário do TJPB, de Língua Portuguesa a Direitos Humanos.",
+  "mapa": "07-direito-penal__25",
+  "mapa2": "06-processo-civil__06",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "onde-estao-40",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "FGV · 60 questões · 1 ponto cada",
+  "titulo": "Onde estão\n[[40 das 60.]]",
+  "blocos": [
+   {
+    "rot": "Conhecimentos gerais",
+    "q": 20,
+    "peso": 1,
+    "pts": 20
+   },
+   {
+    "rot": "Conhecimentos específicos",
+    "q": 40,
+    "peso": 1,
+    "pts": 40,
+    "destaque": true
+   }
+  ],
+  "nota": "As 40 específicas são de Direito: **{{mapasDireito}} mapas** para elas.",
+  "mapas": [
+   "09-processo-penal__02",
+   "07-direito-penal__25",
+   "06-processo-civil__06"
+  ],
+  "total": 60
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Uma afirmativa sobre o tema, com gabarito.",
+  "mapa": "09-processo-penal__02",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Processo Penal · mapa 2 de 52"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler tudo.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e súmula"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "07-direito-penal__25"
+ },
+ {
+  "nome": "12-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Português\naos [[Direitos Humanos.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Direito Civil",
+   "Direito do Consumidor",
+   "Processo Civil",
+   "Direito Penal",
+   "Leg. Penal Especial",
+   "Processo Penal",
+   "Constitucional",
+   "Administrativo",
+   "Direitos Humanos"
+  ],
+  "legenda": {
+   "destaque": "Específicos · 40 questões",
+   "outros": "Gerais · 20 questões"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "TJPB · Analista Judiciário",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "07-direito-penal__25",
+   "06-processo-civil__06"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** do edital",
+   "**52 mapas** de Processo Penal",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "07-direito-penal__25",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "processo-penal-52",
+  "formato": "feed",
+  "layout": "grade",
+  "pasta": "09-processo-penal",
+  "colunas": 4,
+  "n": "52",
+  "rotulo": "mapas de\n[[Processo Penal]]",
+  "titulo": "Do inquérito\naos [[recursos.]]",
+  "sub": "A maior matéria do pack: inquérito, provas, prisões, procedimentos, nulidades e recursos."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "Um PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "06-processo-civil__06",
+  "arquivo": "Processo Civil.pdf",
+  "pagina": "6 / 45",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "386",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital do Analista,\n[[tema por tema.]]",
+  "mapas": [
+   "10-constitucional__06",
+   "04-direito-civil__10",
+   "07-direito-penal__25",
+   "09-processo-penal__02",
+   "06-processo-civil__06"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "TJPB · FGV",
+  "titulo": "A prova\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "18/11/2026",
+    "t": "inscrições encerradas"
+   },
+   {
+    "data": "24/01/2027",
+    "t": "objetiva e discursiva, das 13h às 18h",
+    "destaque": true
+   },
+   {
+    "data": "depois da prova",
+    "t": "gabarito preliminar; recursos em 2 dias úteis"
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "06-processo-civil__06",
+  "ctaNota": ""
+ },
+ {
+  "nome": "fgv-troca",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "O que a banca quer",
+  "titulo": "A FGV troca\n[[uma palavra.]]",
+  "sub": "Exigir é concussão. Solicitar é corrupção passiva. Está no mapa de crimes de funcionário.",
+  "mapa": "07-direito-penal__25",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "processo-civil-45",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "06-processo-civil",
+  "colunas": 4,
+  "n": "45",
+  "rotulo": "mapas de\n[[Processo Civil]]",
+  "titulo": "Dos prazos\nà [[arbitragem.]]",
+  "sub": "Prazos em dias úteis, citação, tutela, recursos, precedentes, execução, Juizados e processo coletivo."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 24/01",
+  "mapas": [
+   "10-constitucional__06",
+   "07-direito-penal__25"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "**{{mapasDireito}} mapas** de Direito",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a FGV\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "10-constitucional__06",
+  "mapa2": "08-legislacao-penal-especial__02",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

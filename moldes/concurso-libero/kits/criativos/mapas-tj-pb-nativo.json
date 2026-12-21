@@ -1,0 +1,643 @@
+[
+ {
+  "nome": "tweet-discursiva-300",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Só os 300 primeiros têm a discursiva corrigida + print do 'O que a banca quer' de crimes de funcionário",
+  "texto": "pouca gente percebe, mas no TJPB **só os 300 primeiros** da objetiva têm a discursiva corrigida.\n\nentão eu fiz um mapa por tema. esse é o de crimes de funcionário:",
+  "px": 48,
+  "print": {
+   "mapa": "07-direito-penal__25",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-especificas",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão pelas quatro matérias que mais caíram nos TJs da FGV, com print do 'Como cai' de prazos",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão TJPB (prova 24/01)",
+  "texto": "as 40 específicas são de Direito. começar pelas que mais caíram nos TJs da FGV:",
+  "itens": [
+   {
+    "t": "Processo Civil · 45 mapas",
+    "feito": true
+   },
+   {
+    "t": "Direito Civil · 40 mapas",
+    "feito": true
+   },
+   {
+    "t": "Direito Penal · 43 mapas"
+   },
+   {
+    "t": "Processo Penal · 52 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "06-processo-civil__06",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa tem um \"Como cai\" com gabarito. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-anticorrupcao",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos (matérias fora do Direito clássico); a resposta é o print do mapa da Lei Anticorrupção",
+  "grupo": "Grupo de estudos TJPB",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura analista",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 12 matérias até 24 de janeiro??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro do interior",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem Lei Anticorrupção, LGPD, Direitos Humanos… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "02-etica-e-gestao__11",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o da Lei Anticorrupção, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-inquerito-solto",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa (prazo do inquérito com indiciado solto), trash com risco e círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "INDICIADO SOLTO:",
+    "px": 74
+   },
+   {
+    "t": "NÃO SÃO [[10 DIAS]].",
+    "px": 74
+   }
+  ],
+  "print": {
+   "mapa": "09-processo-penal__05",
+   "regiao": "comoCai",
+   "marcas": [
+    {
+     "tipo": "risco",
+     "x": 188,
+     "y": 855,
+     "w": 56,
+     "h": 14
+    },
+    {
+     "tipo": "circulo",
+     "x": 156,
+     "y": 870,
+     "w": 44,
+     "h": 17
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "São 30. Os 10 são do preso. Tá no mapa de prazos do inquérito.",
+    "px": 44
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-prazos",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa de prazos em dias úteis impresso e grifado (DJe: dia 1, 2 e 3)",
+  "mapa": "06-processo-civil__06",
+  "foco": [
+   700,
+   330
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 722,
+    "y": 304,
+    "w": 115,
+    "h": 16
+   },
+   {
+    "tipo": "marca",
+    "x": 542,
+    "y": 410,
+    "w": 134,
+    "h": 16
+   }
+  ],
+  "postit": {
+   "texto": "DJe: dia 1\npublica: 2\nconta: 3!",
+   "x": 700,
+   "y": 850,
+   "w": 320,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a contagem de prazo que a FGV cobra\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#8A5A00",
+    "px": 48,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital TJPB · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 420,
+  "canetaY": 1200
+ },
+ {
+  "nome": "meme-funcionario",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: os crimes contra a Administração no Código Penal x um mapa de uma página",
+  "titulo": "eu revisando crimes\ncontra a Administração:",
+  "ts": 76,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo Código Penal",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "07-direito-penal__25",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "exigir ≠ solicitar. a FGV sabe disso.\n{{mapas}} mapas assim · link na bio",
+  "pl": 48,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 12 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · TJPB",
+  "info": "12 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-usuario",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmativa do 'Como cai' (usuário de drogas e fiança) e o print com o gabarito",
+  "fundo": {
+   "mapa": "08-legislacao-penal-especial__16",
+   "blur": 30,
+   "veu": "rgba(20,16,44,.64)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "O usuário flagrado com droga para consumo pessoal deve ser preso em flagrante e liberado após pagar fiança.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "08-legislacao-penal-especial__16",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#2A2552,#1C1838)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova do TJPB:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova TJPB · Analista",
+    "data": "2027-01-24",
+    "rodape": "24/01/2027 · 13h · João Pessoa",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "12 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#F2B230"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica-e-lgpd__19",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-funcionario",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom no 'O que a banca quer' e na tabela concussão × corrupção",
+  "aparelho": "celular",
+  "mapa": "07-direito-penal__25",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F3F0F9",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[crimes de funcionário]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#5B4BC4",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "concussão × corrupção e o que a FGV cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-300",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre a fila de 300 discursivas corrigidas + mínimo de 36",
+  "fundo": "linear-gradient(165deg,#5B4BC4,#1C1838)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que só os 300 primeiros têm a discursiva corrigida no TJPB?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "objetiva: mínimo de **36 de 60**.\ndiscursiva: só dos 300 primeiros.\ne ela vale 40 dos 100 pontos.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "09-processo-penal__02",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "06-processo-civil__06",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "{{mapasDireito}} mapas de Direito para as 40 específicas,\ntema por tema",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-fora-do-direito",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem Lei Anticorrupção, LGPD e tratados de direitos humanos; prints dos mapas colados",
+  "fundo": {
+   "mapa": "02-etica-e-gestao__11",
+   "blur": 28,
+   "veu": "rgba(20,16,44,.64)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital do TJPB e tem\nLei Anticorrupção, LGPD\ne tratados de direitos humanos",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "02-etica-e-gestao__11",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica-e-lgpd__19",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "12-direitos-humanos-e-tutela-coletiva__03",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\n{{mapas}} no total",
+    "px": 46,
+    "fundo": "#F2B230",
+    "cor": "#1C1838",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "10-constitucional__06",
+  "fundo": "linear-gradient(180deg,#F5CE7A,#F2B230)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#1C1838",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#1C1838",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-informatica",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Informática e LGPD (5 questões, 24 mapas): print do mapa de malware e o 'Como cai'",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Informática no edital do TJPB:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "NUVEM, MALWARE, LGPD…\nSOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#F2B230"
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica-e-lgpd__08",
+    "caixa": [
+     398,
+     222,
+     600,
+     222
+    ],
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "03-informatica-e-lgpd__08",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 24 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-dolo-acidental",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "A FGV já cobrou dolo acidental na discursiva do TJDFT: print do 'O que a banca quer' com círculo",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "A FGV JÁ COBROU [[DOLO ACIDENTAL]]",
+    "px": 86
+   },
+   {
+    "t": "na discursiva.",
+    "px": 86,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "04-direito-civil__10",
+   "regiao": "banca",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 1024,
+     "y": 319,
+     "w": 78,
+     "h": 20
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa de defeitos do negócio jurídico.\nE a discursiva vale 40 dos 100 pontos.",
+    "px": 50
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

@@ -1,0 +1,346 @@
+[
+ {
+  "nome": "boletim",
+  "formato": "feed",
+  "layout": "boletim",
+  "_angulo": "O edital de Delegado registrado como ocorrência; a providência é a revisão em mapas",
+  "titulo": "Registre a\n[[ocorrência.]]",
+  "campos": [
+   {
+    "rot": "Natureza",
+    "t": "Prova objetiva · 100 questões"
+   },
+   {
+    "rot": "Data do fato",
+    "t": "14/03/2027, manhã"
+   },
+   {
+    "rot": "Envolvidos",
+    "t": "[[12 matérias]], de Constitucional a Ambiental",
+    "largo": true
+   }
+  ],
+  "historico": "Candidato a Delegado relata que, além de Penal e Processo Penal, o edital cobra Medicina Legal, Criminologia e lei estadual. E abaixo de [[50 pontos]], está fora.",
+  "providencia": "Revisão em {{mapas}} mapas, [[um tema por página]].",
+  "mapa": "06-legislacao-estadual__02",
+  "cardY": 330,
+  "mapaY": 915,
+  "mapaX": 700,
+  "mapaW": 330
+ },
+ {
+  "nome": "portaria",
+  "formato": "feed",
+  "layout": "portaria",
+  "_angulo": "Portaria de instauração da revisão: considerandos com fatos do edital e o método da página de venda",
+  "titulo": "Instaure-se\n[[a revisão.]]",
+  "cabecalho": "PORTARIA DE REVISÃO",
+  "cabSub": "Delegado de Polícia · PCPE · Cebraspe",
+  "considerandos": [
+   "que a objetiva e a discursiva são em [[14/03/2027]]",
+   "que menos de 50 pontos na objetiva eliminam o candidato"
+  ],
+  "resolve": [
+   "Estudar o tema e fechar com o mapa.",
+   "Responder o [[Como cai]] sem olhar o gabarito.",
+   "Na última semana, passar pelas [[12 matérias]]."
+  ],
+  "assinatura": "Líbero",
+  "mapa": "04-processo-penal__03",
+  "cardY": 330,
+  "mapaX": 640,
+  "mapaY": 910
+ },
+ {
+  "nome": "material-apreendido",
+  "formato": "story",
+  "layout": "evidencias",
+  "_angulo": "Mapas como evidências lacradas: volume do pack e matérias que pouca gente revisa",
+  "titulo": "Material\n[[apreendido.]]",
+  "sub": "{{mapas}} mapas mentais, um por tema, das {{disciplinas}} matérias do edital.",
+  "sacos": [
+   {
+    "mapa": "07-medicina-legal__05",
+    "n": "01",
+    "t": "Medicina Legal",
+    "s": "16 mapas",
+    "x": 40,
+    "y": 0,
+    "w": 540
+   },
+   {
+    "mapa": "08-criminologia__03",
+    "n": "02",
+    "t": "Criminologia",
+    "s": "8 mapas",
+    "x": 480,
+    "y": 215,
+    "w": 540
+   },
+   {
+    "mapa": "04-processo-penal__17",
+    "n": "03",
+    "t": "Processo Penal",
+    "s": "62 mapas",
+    "x": 70,
+    "y": 425,
+    "w": 540
+   }
+  ],
+  "sacosY": 650
+ },
+ {
+  "nome": "quadro-de-investigacao",
+  "formato": "feed",
+  "layout": "investigacao",
+  "_angulo": "Quadro de cortiça com recortes de títulos de mapas ligados pelo fio vermelho à data da prova",
+  "titulo": "Todas as pistas\nlevam a [[14/03.]]",
+  "centro": {
+   "t": "14/03/2027",
+   "s": "objetiva de manhã,\ndiscursiva à tarde"
+  },
+  "centroX": 510,
+  "centroY": 390,
+  "pistas": [
+   {
+    "mapa": "04-processo-penal__20",
+    "rot": "temporária: 5 + 5",
+    "x": 30,
+    "y": 30,
+    "w": 330,
+    "giro": -4
+   },
+   {
+    "mapa": "07-medicina-legal__07",
+    "rot": "laço ou mãos?",
+    "x": 650,
+    "y": 40,
+    "w": 320,
+    "giro": 3
+   },
+   {
+    "mapa": "05-legislacao-extravagante__31",
+    "rot": "3 ou mais",
+    "x": 40,
+    "y": 500,
+    "w": 320,
+    "giro": 3
+   },
+   {
+    "mapa": "08-criminologia__06",
+    "rot": "Mendelsohn!",
+    "x": 660,
+    "y": 510,
+    "w": 310,
+    "giro": -3
+   }
+  ],
+  "quadroY": 330,
+  "quadroH": 790
+ },
+ {
+  "nome": "qual-representacao",
+  "formato": "story",
+  "layout": "representacoes",
+  "_angulo": "A peça (70 pontos) é uma representação: as espécies do edital e o mapa de cada uma",
+  "kicker": "Discursiva · peça de 70 pontos",
+  "titulo": "Qual representação\n[[vai cair?]]",
+  "sub": "O edital lista as opções. Os requisitos de cada uma estão nos mapas.",
+  "itens": [
+   {
+    "t": "Prisão preventiva",
+    "m": "PP · mapa 19"
+   },
+   {
+    "t": "Prisão temporária",
+    "m": "PP · mapa 20"
+   },
+   {
+    "t": "Busca e apreensão",
+    "m": "PP · mapa 15"
+   },
+   {
+    "t": "Interceptação telefônica e telemática",
+    "m": "LE · mapa 24"
+   },
+   {
+    "t": "Captação ambiental e sigilo de dados",
+    "m": "PP · mapa 59"
+   }
+  ],
+  "listaY": 700,
+  "mapa": "04-processo-penal__58",
+  "regiao": "titulo",
+  "printY": 1270
+ },
+ {
+  "nome": "procura-se",
+  "formato": "feed",
+  "layout": "procurase",
+  "_angulo": "Cartaz de procurado: a pegadinha de Medicina Legal (orla × zona), desmascarada no print do mapa",
+  "titulo": "Ela está [[em todo mapa.]]",
+  "sub": "Cada um dos {{mapas}} mapas mostra onde a banca tenta enganar.",
+  "vulgo": "orla ou zona",
+  "modus": "Troca a [[orla]] (efeito do projétil, a qualquer distância) pela [[zona]] (efeito dos gases, só a curta distância).",
+  "mapa": "07-medicina-legal__05",
+  "regiao": "banca",
+  "pw": 400,
+  "ladoY": 170,
+  "printY": 560,
+  "procurado": "A pegadinha"
+ },
+ {
+  "nome": "prazo-e-o-alvo",
+  "formato": "feed",
+  "layout": "prazos",
+  "_angulo": "Painel de LED com os prazos que a banca cobra, todos tirados de mapas do pack",
+  "titulo": "Prazo é\n[[o alvo.]]",
+  "linhas": [
+   {
+    "t": "Inquérito, indiciado preso",
+    "v": "10",
+    "u": "dias",
+    "m": "Processo Penal · mapa 5"
+   },
+   {
+    "t": "Inquérito, indiciado solto",
+    "v": "30",
+    "u": "dias",
+    "m": "Processo Penal · mapa 5"
+   },
+   {
+    "t": "Prisão temporária",
+    "v": "5+5",
+    "u": "dias",
+    "m": "Processo Penal · mapa 20"
+   },
+   {
+    "t": "Temporária em hediondo",
+    "v": "30+30",
+    "u": "dias",
+    "m": "Processo Penal · mapa 20"
+   },
+   {
+    "t": "Interceptação telefônica",
+    "v": "15",
+    "u": "dias",
+    "m": "Leg. Extravagante · mapa 24 · renovável"
+   },
+   {
+    "t": "Protetivas da Maria da Penha ao juiz",
+    "v": "48",
+    "u": "horas",
+    "m": "Leg. Extravagante · mapa 14"
+   }
+  ],
+  "painelY": 370
+ },
+ {
+  "nome": "laudo",
+  "formato": "story",
+  "layout": "laudo",
+  "_angulo": "Laudo pericial com quesitos de Medicina Legal respondidos pelo mapa; o Como cai vai como anexo",
+  "kicker": "Medicina Legal · 5 questões",
+  "titulo": "O laudo\n[[já saiu.]]",
+  "cabSub": "Medicina Legal · mapa 7 de 16",
+  "quesitos": [
+   {
+    "q": "Esganadura usa laço?",
+    "r": "Não. Esganadura é com as [[mãos]]."
+   },
+   {
+    "q": "E o enforcamento?",
+    "r": "Usa o [[peso do corpo]]; o estrangulamento, a força de alguém."
+   },
+   {
+    "q": "Mãos de lavadeira provam afogamento?",
+    "r": "Não. Só mostram tempo na água."
+   }
+  ],
+  "mapa": "07-medicina-legal__07",
+  "regiao": "comoCai",
+  "anexo": "Anexo · Como cai",
+  "cardY": 620,
+  "printY": 1100,
+  "pw": 720
+ },
+ {
+  "nome": "mandado",
+  "formato": "feed",
+  "layout": "mandado",
+  "_angulo": "Mandado de busca e apreensão dos mapas; o horário de cumprimento vem do mapa de busca e apreensão",
+  "titulo": "Expeça-se\n[[o mandado.]]",
+  "campos": [
+   {
+    "rot": "Objeto",
+    "t": "{{mapas}} mapas mentais das {{disciplinas}} matérias do edital"
+   },
+   {
+    "rot": "Local",
+    "t": "seu celular, tablet ou impressora"
+   },
+   {
+    "rot": "Cumprimento",
+    "t": "de dia: depois das [[21h]] ou antes das [[5h]] é abuso de autoridade"
+   },
+   {
+    "rot": "Prazo",
+    "t": "até 14/03/2027"
+   }
+  ],
+  "carimbo": "CUMPRA-SE",
+  "carimboX": 100,
+  "carimboY": 830,
+  "mapa": "04-processo-penal__15",
+  "regiao": "banca",
+  "pw": 520,
+  "cardW": 780,
+  "cardY": 360,
+  "printY": 870
+ },
+ {
+  "nome": "termo-de-declaracoes",
+  "formato": "story",
+  "layout": "termo",
+  "_angulo": "Termo de declarações: 3 perguntas que caem sobre o poder do delegado, respostas dos mapas",
+  "titulo": "Três perguntas\n[[ao delegado.]]",
+  "cabSub": "Processo Penal",
+  "pares": [
+   {
+    "p": "O delegado pode arquivar o inquérito?",
+    "r": "[[Não.]] Pelo art. 17 do CPP, a autoridade policial não manda arquivar.",
+    "m": "Processo Penal · mapa 2"
+   },
+   {
+    "p": "O juiz decreta a temporária de ofício?",
+    "r": "[[Não.]] Só por representação do delegado ou requerimento do MP.",
+    "m": "Processo Penal · mapa 20"
+   },
+   {
+    "p": "Qualquer policial pode indiciar?",
+    "r": "[[Não.]] Indiciar é privativo do delegado, por ato fundamentado.",
+    "m": "Processo Penal · mapa 7"
+   }
+  ],
+  "cardY": 620
+ },
+ {
+  "nome": "reconhecimento",
+  "formato": "story",
+  "layout": "reconhecimento",
+  "_angulo": "Linha de reconhecimento: 5 afirmativas dos mapas, uma está errada",
+  "kicker": "Reconhecimento",
+  "titulo": "Aponte\n[[a errada.]]",
+  "placas": [
+   "A zona de esfumaçamento pode ser removida com a lavagem, ao contrário da zona de tatuagem.",
+   "A busca pessoal independe de mandado quando houver fundada suspeita de posse de arma proibida.",
+   "Pelo CPP, com o indiciado solto, o inquérito deve terminar em 10 dias.",
+   "Homicídio qualificado e roubo com arma de fogo são hediondos, ainda que tentados.",
+   "Para a Escola Positiva, o crime decorre de fatores que determinam o agente, não do livre-arbítrio."
+  ],
+  "errada": 2,
+  "resposta": "A nº 3: solto, são [[30 dias]]. Os 10 são do preso. Tudo saiu dos mapas.",
+  "paredeY": 640,
+  "px": 27
+ }
+]

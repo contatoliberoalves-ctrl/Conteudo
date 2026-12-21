@@ -1,0 +1,270 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · TJSP Escrevente",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias do edital de Escrevente do TJSP, da Língua Portuguesa às Normas da Corregedoria.",
+  "mapa": "02-direito-penal__07",
+  "mapa2": "07-normas-do-tjsp__03",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "onde-elimina",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Vunesp · 70 questões · mesmo peso",
+  "titulo": "Onde a prova\n[[elimina.]]",
+  "blocos": [
+   {
+    "rot": "Português · mínimo 8",
+    "q": 16,
+    "peso": 1,
+    "pts": 16,
+    "destaque": true
+   },
+   {
+    "rot": "Direito · mínimo 15",
+    "q": 30,
+    "peso": 1,
+    "pts": 30,
+    "destaque": true
+   }
+  ],
+  "nota": "Conhecimentos Gerais (24 questões) só classificam. **106 mapas** para os dois blocos que eliminam.",
+  "mapas": [
+   "01-lingua-portuguesa__14",
+   "06-administrativo__11",
+   "07-normas-do-tjsp__13"
+  ],
+  "total": 70
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Uma afirmativa no estilo da Vunesp, com gabarito.",
+  "mapa": "07-normas-do-tjsp__14",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Normas do TJSP · mapa 14 de 16"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler tudo.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e Normas"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "06-administrativo__11"
+ },
+ {
+  "nome": "11-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Português\nàs [[Normas do TJSP.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Língua Portuguesa",
+   "Direito Penal",
+   "Processo Penal",
+   "Processo Civil",
+   "Direito Constitucional",
+   "Direito Administrativo",
+   "Normas do TJSP"
+  ],
+  "legenda": {
+   "destaque": "Blocos I e II · eliminam",
+   "outros": "Bloco III · classifica"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "TJSP · Escrevente",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "02-direito-penal__07",
+   "07-normas-do-tjsp__13"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** do edital",
+   "**16 mapas** só de Normas do TJSP",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "02-direito-penal__07",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "normas-16",
+  "formato": "feed",
+  "layout": "grade",
+  "pasta": "07-normas-do-tjsp",
+  "colunas": 4,
+  "n": "16",
+  "rotulo": "mapas de\n[[Normas do TJSP]]",
+  "titulo": "Da Corregedoria\nao [[eproc.]]",
+  "sub": "Correições, ofícios e certidões, processo eletrônico, eproc, teletrabalho, LC 1.111 e Regimento Interno."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "Um PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "07-normas-do-tjsp__13",
+  "arquivo": "Normas do TJSP.pdf",
+  "pagina": "13 / 16",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "136",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital do Escrevente,\n[[tema por tema.]]",
+  "mapas": [
+   "05-constitucional__02",
+   "06-administrativo__11",
+   "02-direito-penal__07",
+   "07-normas-do-tjsp__13",
+   "04-processo-civil__01"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "TJSP · Vunesp",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "10/12/2026",
+    "t": "inscrições encerradas"
+   },
+   {
+    "data": "14/03/2027",
+    "t": "objetiva e redação (data prevista)",
+    "destaque": true
+   },
+   {
+    "data": "17/03/2027",
+    "t": "gabarito (data prevista)"
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "04-processo-civil__21",
+  "ctaNota": ""
+ },
+ {
+  "nome": "eproc",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Resolução TJSP 963/2025",
+  "titulo": "O eproc já\n[[tem mapa.]]",
+  "sub": "Caiu em 2025 e está no edital de 2026, com teletrabalho, LC 1.111 e Regimento.",
+  "mapa": "07-normas-do-tjsp__13",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "processo-civil-21",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "04-processo-civil",
+  "colunas": 4,
+  "n": "21",
+  "rotulo": "mapas de\n[[Processo Civil]]",
+  "titulo": "Do impedimento\naos [[Juizados.]]",
+  "sub": "Atos e prazos, citação, tutela provisória, sentença, cumprimento, recursos e Juizados Cível e da Fazenda."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] na reta final",
+  "mapas": [
+   "05-constitucional__02",
+   "07-normas-do-tjsp__14"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "**16 mapas** de Normas do TJSP",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a Vunesp\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "04-processo-civil__01",
+  "mapa2": "05-constitucional__02",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

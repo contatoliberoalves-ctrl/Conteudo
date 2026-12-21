@@ -1,0 +1,250 @@
+[
+ {
+  "nome": "licao-na-lousa",
+  "formato": "feed",
+  "layout": "lousa",
+  "kicker": "Lição de hoje · Técnica 34",
+  "titulo": "Pergunta antes,\n[[nome depois.]]",
+  "passos": [
+   "pergunta para todos",
+   "pausa: todos pensam",
+   "só agora o nome",
+   "o aluno responde"
+  ],
+  "giz": "a turma toda pensa.",
+  "nota": "Uma página por técnica: as **19 do Lemov** que o edital lista.",
+  "mapa": "02-bibliografia__10"
+ },
+ {
+  "nome": "chamada",
+  "formato": "feed",
+  "layout": "chamada",
+  "kicker": "Diário de classe",
+  "titulo": "Chamada:\n[[7 matérias presentes.]]",
+  "sub": "A parte comum e 5 componentes. As demais disciplinas específicas não estão no pack."
+ },
+ {
+  "nome": "boletim",
+  "formato": "feed",
+  "layout": "boletim",
+  "kicker": "Edital nº 01/2026 · FGV",
+  "titulo": "O boletim da\n[[nota final.]]",
+  "linhas": [
+   {
+    "etapa": "Objetiva: 10 de gestão + 20 do componente",
+    "vale": "30",
+    "min": "15",
+    "quando": "25/04",
+    "mapa": "tem mapa: gestão e 5 componentes"
+   },
+   {
+    "etapa": "Discursiva: 2 questões",
+    "vale": "20",
+    "min": "10, sem zerar",
+    "quando": "25/04"
+   },
+   {
+    "etapa": "Vídeo de aula",
+    "vale": "30",
+    "min": "15",
+    "quando": "19/03 a 02/04"
+   },
+   {
+    "etapa": "Títulos",
+    "vale": "20",
+    "min": "não tem",
+    "quando": "19/03 a 02/04"
+   }
+  ],
+  "total": "100",
+  "nota": "Sem 15 na objetiva, a discursiva, o vídeo e os títulos **nem são corrigidos**."
+ },
+ {
+  "nome": "avaliacao-corrigida",
+  "formato": "feed",
+  "layout": "correcao",
+  "kicker": "Afirmativas dos mapas",
+  "titulo": "Corrija como\na [[FGV corrige.]]",
+  "itens": [
+   {
+    "t": "Na Técnica 34, o professor diz primeiro o nome do aluno e depois a pergunta.",
+    "g": "E"
+   },
+   {
+    "t": "Um aumento de 20% seguido de um desconto de 20% deixa o preço 4% abaixo do inicial.",
+    "g": "C"
+   },
+   {
+    "t": "Quem escreve CAZA para \"casa\" está na hipótese silábico-alfabética.",
+    "g": "E"
+   },
+   {
+    "t": "Pela LDB, a educação especial é oferecida preferencialmente na rede regular.",
+    "g": "C"
+   }
+  ],
+  "comentario": "o gabarito está no \"Como cai\" de cada mapa"
+ },
+ {
+  "nome": "mural-do-video",
+  "formato": "story",
+  "layout": "mural",
+  "kicker": "Rubrica do vídeo de aula",
+  "titulo": "As técnicas que\na [[rubrica]] cita.",
+  "sub": "Cada uma tem um mapa.",
+  "mapas": [
+   "02-bibliografia__14",
+   "02-bibliografia__11",
+   "02-bibliografia__12",
+   "02-bibliografia__10",
+   "02-bibliografia__03"
+  ]
+ },
+ {
+  "nome": "gravando",
+  "formato": "story",
+  "layout": "gravando",
+  "kicker": "Vídeo de aula · 5 a 7 min",
+  "titulo": "O vídeo vale 30:\n[[4 notas de 7,5.]]",
+  "sub": "Rubrica dos componentes. Envio de 19/03 a 02/04/2027.",
+  "dims": [
+   {
+    "n": "7,5",
+    "t": "Clareza das orientações"
+   },
+   {
+    "n": "7,5",
+    "t": "Engajamento e participação"
+   },
+   {
+    "n": "7,5",
+    "t": "Mediação didática"
+   },
+   {
+    "n": "7,5",
+    "t": "Verificação da aprendizagem"
+   }
+  ],
+  "frase": "\"Entenderam?\" não conta.",
+  "mapa": "02-bibliografia__03"
+ },
+ {
+  "nome": "agenda-marco-abril",
+  "formato": "story",
+  "layout": "agenda",
+  "kicker": "SEDUC-SP · 2027",
+  "titulo": "Vídeo em março.\n[[Prova em abril.]]",
+  "janela": [
+   "2027-03-19",
+   "2027-04-02"
+  ],
+  "prova": "2027-04-25",
+  "legenda": [
+   {
+    "t": "**19/03 a 02/04**: envio do vídeo e dos títulos"
+   },
+   {
+    "tipo": "prova",
+    "t": "**25/04**: objetiva e discursiva (data provável)"
+   }
+  ],
+  "faltam": "Faltam {n} dias para a prova."
+ },
+ {
+  "nome": "regua-4-4",
+  "formato": "feed",
+  "layout": "regua",
+  "kicker": "PSS 2026 · questões pedagógicas",
+  "titulo": "Média dos aprovados:\n[[4,4 de 10.]]",
+  "valor": "4,4",
+  "max": 10,
+  "rotValor": "média dos aprovados",
+  "rotMax": "10 pedagógicas",
+  "nota": "Agora as 10 são de gestão de sala, iguais para todos os componentes: **{{mapasComum}} mapas** para elas.",
+  "fonte": "PSS 2026 da FGV para a rede (128.150 aprovados). A prova nova tem outra bibliografia: é régua, não previsão."
+ },
+ {
+  "nome": "lapis-de-cor",
+  "formato": "feed",
+  "layout": "lapis",
+  "kicker": "Mapas do Edital · SEDUC-SP",
+  "titulo": "{{mapas}} mapas,\n[[7 matérias.]]",
+  "sub": "A parte comum e 5 componentes, uma página por tema."
+ },
+ {
+  "nome": "plano-de-aula",
+  "formato": "story",
+  "layout": "plano",
+  "kicker": "Como usar os mapas",
+  "titulo": "Plano de aula\nda [[sua revisão.]]",
+  "cabecalho": "Plano de aula · revisão SEDUC-SP",
+  "campos": [
+   {
+    "rot": "Material",
+    "t": "{{mapasComum}} mapas da parte comum,\nno celular ou impresso"
+   },
+   {
+    "rot": "Tempo",
+    "t": "5 minutos no mapa,\ndepois as questões"
+   },
+   {
+    "rot": "Errou?",
+    "t": "volte à [[pegadinha]] do mapa"
+   },
+   {
+    "rot": "Avaliação",
+    "t": "o \"Como cai\" e o \"Para fixar\""
+   },
+   {
+    "rot": "Reta final",
+    "t": "uma matéria por dia,\nsó pelos mapas"
+   }
+  ]
+ },
+ {
+  "nome": "caderno-de-castigo",
+  "formato": "feed",
+  "layout": "caderno",
+  "kicker": "Rubrica do vídeo de aula",
+  "titulo": "“Entenderam?”\n[[não conta.]]",
+  "frase": "Não vou perguntar \"Entenderam?\"",
+  "vezes": 5,
+  "nota": "Está na rubrica do vídeo. E a **Técnica 6** do Lemov tem mapa.",
+  "mapa": "02-bibliografia__03"
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "ofertaCapa",
+  "kicker": "SEDUC-SP · Professor PEFM",
+  "titulo": "Gestão de sala\ne [[5 disciplinas.]]",
+  "mapas": [
+   "02-bibliografia__06",
+   "04-educacao-especial__33"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "**{{mapasComum}} mapas** da parte comum",
+   "As **19 técnicas** do Lemov do edital",
+   "Anos Iniciais, Ed. Especial, Português, Matemática e História"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "ofertaCapa",
+  "titulo": "Revise a gestão\nde sala [[até 25/04]]",
+  "mapas": [
+   "02-bibliografia__10",
+   "01-gestao-de-sala__13"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "**{{mapasComum}} mapas** da parte comum",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ }
+]

@@ -1,0 +1,597 @@
+[
+ {
+  "nome": "tweet-peca-70",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "A peça vale 70 dos 100 da discursiva (fato do edital) + print do O que a banca quer do mapa da representação",
+  "texto": "ninguém comenta, mas na discursiva de Delegado da PCPE a **peça vale 70 dos 100 pontos**. e é na mesma tarde da objetiva.\n\nentão o mapa da representação diz o que a banca quer:",
+  "px": 46,
+  "print": {
+   "mapa": "04-processo-penal__58",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-processo-penal",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pelas matérias com mais questões, com print do Como cai",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão Delegado (prova 14/03)",
+  "texto": "as de 15 questões primeiro. um por vez:",
+  "itens": [
+   {
+    "t": "Processo Penal · 62 mapas",
+    "feito": true
+   },
+   {
+    "t": "Penal · 57 mapas",
+    "feito": true
+   },
+   {
+    "t": "Constitucional · 53 mapas"
+   },
+   {
+    "t": "Leg. Extravagante · 48 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "04-processo-penal__05",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 38,
+  "depois": "cada mapa: o tema numa frase, o esquema, o que a banca quer e um \"Como cai\" no estilo da prova. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-12-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa",
+  "grupo": "Grupo de estudos Delta PCPE",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura delegada",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu reviso 12 matérias até 14 de março??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro de Caruaru",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem Medicina Legal… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "07-medicina-legal__05",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de projéteis, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-delegado-nao-arquiva",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha clássica: o delegado não arquiva inquérito (art. 17 do CPP); print do Como cai",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "O DELEGADO",
+    "px": 82
+   },
+   {
+    "t": "[[NÃO ARQUIVA]] INQUÉRITO.",
+    "px": 82
+   }
+  ],
+  "print": {
+   "mapa": "04-processo-penal__02",
+   "regiao": "comoCai"
+  },
+  "legenda": [
+   {
+    "t": "Art. 17 do CPP. Tá no mapa do inquérito.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-temporaria",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Mapa da prisão temporária impresso na mesa, prazos grifados",
+  "mapa": "04-processo-penal__20",
+  "foco": [
+   700,
+   330
+  ],
+  "escala": 2300,
+  "giro": -5,
+  "cy": 0.6,
+  "postit": {
+   "texto": "5 + 5\nhediondo:\n30 + 30!",
+   "x": 660,
+   "y": 640,
+   "w": 340,
+   "px": 46,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "o relógio da temporária\ntá [[todo]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#A82C23",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital PCPE Delegado · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-flagrante",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Meme: CPP inteiro x um mapa (espécies de flagrante)",
+  "titulo": "eu revisando\nflagrante:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo CPP inteiro",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "04-processo-penal__17",
+     "regiao": "fluxo"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "próprio, impróprio, presumido: tá tudo ali.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 12 PDFs",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · Delegado PCPE",
+  "info": "12 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-temporaria",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz com o Como cai da prisão temporária",
+  "fundo": {
+   "mapa": "04-processo-penal__20",
+   "blur": 30,
+   "veu": "rgba(20,20,22,.70)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Investigado por roubo, o suspeito pode ter a prisão temporária decretada pelo juiz de ofício, por cinco dias.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "04-processo-penal__20",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#2A2A30,#141416)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova de Delegado:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova PCPE · Delegado",
+    "data": "2027-03-14",
+    "rodape": "14/03/2027 · objetiva e discursiva",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "12 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#F06A55"
+   },
+   {
+    "t": "print",
+    "mapa": "01-direito-constitucional__37",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-orlas",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "PDF no celular com zoom no O que a banca quer de projéteis",
+  "aparelho": "celular",
+  "mapa": "07-medicina-legal__05",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F3F0EA",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[projéteis]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#A82C23",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "orla × zona, Hoffmann, Bonnet.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-50",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: abaixo de 50 pontos na objetiva, nem corrigem a discursiva",
+  "fundo": "linear-gradient(165deg,#A82C23,#141416)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que com menos de 50 na objetiva você sai do concurso?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 46,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "100 questões, **1 ponto cada**.\nerrar não desconta,\nmas abaixo de 50, você sai.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "04-processo-penal__17",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "07-medicina-legal__08",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "das 12 matérias, nenhuma fica\nsem mapa: {{mapas}} no total",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-delegado",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital tem Medicina Legal, Criminologia e lei estadual; prints colados",
+  "fundo": {
+   "mapa": "06-legislacao-estadual__02",
+   "blur": 28,
+   "veu": "rgba(20,20,22,.68)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital de Delegado e tem\nMedicina Legal, Criminologia\ne lei estadual de PE",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "07-medicina-legal__07",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "08-criminologia__03",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "06-legislacao-estadual__02",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\ncom a lei em vigor no edital",
+    "px": 46,
+    "fundo": "#F06A55",
+    "cor": "#1A0806",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "04-processo-penal__59",
+  "fundo": "linear-gradient(180deg,#F06A55,#C8372D)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#1A0806",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#141416",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-extravagante",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Legislação Extravagante assusta (muitas leis): print do mapa",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Legislação Extravagante no edital de Delegado:",
+    "px": 42,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "drogas, armas, Maria da Penha,\nfacção, abuso… SOCORRO",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#F06A55"
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-extravagante__16",
+    "regiao": "banca",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "05-legislacao-extravagante__16",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 48 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-asfixias",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Pegadinha de Medicina Legal: esganadura é com as mãos, não com laço",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "ESGANADURA É [[COM AS MÃOS.]]",
+    "px": 84
+   },
+   {
+    "t": "não com laço.",
+    "px": 84,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "07-medicina-legal__07",
+   "regiao": "banca",
+   "largura": 952
+  },
+  "legenda": [
+   {
+    "t": "Medicina Legal tem 5 questões\ne 16 mapas no pack.",
+    "px": 50
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

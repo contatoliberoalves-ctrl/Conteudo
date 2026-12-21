@@ -1,0 +1,486 @@
+[
+ {
+  "nome": "duas-portas",
+  "formato": "feed",
+  "layout": "portas",
+  "kicker": "Como a nota funciona · edital DP-4/321/26",
+  "titulo": "A prova tem\n[[duas portas.]]",
+  "portas": [
+   {
+    "n": "30",
+    "de": "de 60",
+    "rot": "Porta 1 · objetiva",
+    "t": "Sem 30 pontos, a redação nem é corrigida."
+   },
+   {
+    "n": "20",
+    "de": "de 40",
+    "rot": "Porta 2 · redação",
+    "t": "Corrigida, precisa de 20 ou mais."
+   },
+   {
+    "n": "100",
+    "de": "pontos",
+    "rot": "Depois · a soma",
+    "t": "Os 12.000 melhores seguem.",
+    "p": "Objetiva e redação somadas."
+   }
+  ],
+  "listaY": 400,
+  "print": {
+   "mapa": "07-redacao__01",
+   "regiao": "titulo"
+  },
+  "printW": 420,
+  "printX": 600,
+  "printY": 1090,
+  "cta": "Mapas do Edital · link na bio"
+ },
+ {
+  "nome": "folha-de-redacao",
+  "formato": "feed",
+  "layout": "folha",
+  "kicker": "Redação · máximo de 30 linhas",
+  "titulo": "Cada linha\n[[conta ponto.]]",
+  "escritas": 7,
+  "faixas": [
+   {
+    "ate": 7,
+    "t": "7 ou menos: [[nota zero]]",
+    "cor": "v"
+   },
+   {
+    "ate": 15,
+    "t": "até 15: perde 1 ponto em Língua e Coesão",
+    "cor": "l"
+   },
+   {
+    "ate": 20,
+    "t": "até 20: sem nota máxima nesses critérios",
+    "cor": "a"
+   },
+   {
+    "ate": 30,
+    "t": "30: o limite da folha",
+    "cor": "ok"
+   }
+  ],
+  "folhaY": 430,
+  "lh": 22,
+  "ctaNota": "3 mapas de redação"
+ },
+ {
+  "nome": "calculadora-25",
+  "formato": "feed",
+  "layout": "calculadora",
+  "sol": true,
+  "kicker": "Matemática · porcentagem",
+  "titulo": "−20% não volta\ncom [[+20%.]]",
+  "visor": [
+   "100 × 0,80 = 80",
+   "80 × 1,25 ="
+  ],
+  "resultado": "100",
+  "notas": [
+   {
+    "rot": "Errado",
+    "t": "80 + 20% = **96**. Não volta."
+   },
+   {
+    "rot": "Certo",
+    "t": "Para voltar, [[+25%]]: 80 × 1,25 = 100."
+   },
+   {
+    "rot": "No mapa",
+    "t": "Fatores, descontos sucessivos e a pegadinha da base."
+   }
+  ],
+  "print": {
+   "mapa": "02-matematica__06",
+   "regiao": "pegadinha"
+  },
+  "printW": 400,
+  "printX": 600,
+  "printY": 1000,
+  "calcY": 400
+ },
+ {
+  "nome": "teclado-atalhos",
+  "formato": "feed",
+  "layout": "teclado",
+  "kicker": "Informática · Windows 10",
+  "titulo": "O atalho que\n[[a Vunesp cobra.]]",
+  "atalhos": [
+   {
+    "k": [
+     "Win",
+     "L"
+    ],
+    "t": "[[bloqueia]] a sessão, sem fechar nada",
+    "destaque": true
+   },
+   {
+    "k": [
+     "Win",
+     "V"
+    ],
+    "t": "histórico da área de transferência"
+   },
+   {
+    "k": [
+     "Win",
+     "D"
+    ],
+    "t": "mostra a área de trabalho"
+   },
+   {
+    "k": [
+     "Win",
+     "E"
+    ],
+    "t": "abre o Explorador de Arquivos"
+   },
+   {
+    "k": [
+     "Ctrl",
+     "X"
+    ],
+    "t": "recorta: só sai do lugar ao colar"
+   },
+   {
+    "k": [
+     "Shift",
+     "Del"
+    ],
+    "t": "[[exclui de vez]], sem Lixeira"
+   }
+  ],
+  "colK": 300,
+  "listaY": 380,
+  "print": {
+   "mapa": "05-informatica__02",
+   "regiao": "tabela"
+  },
+  "printW": 330,
+  "printX": 700,
+  "printY": 1040
+ },
+ {
+  "nome": "planilha-contar-somar",
+  "formato": "feed",
+  "layout": "planilha",
+  "sol": true,
+  "kicker": "Informática · Excel 2016",
+  "titulo": "Contar\n[[não é somar.]]",
+  "valores": [
+   3,
+   8,
+   5,
+   9,
+   2,
+   7
+  ],
+  "maiorQue": 5,
+  "barra": "=CONT.SE(A1:A6;\">5\")",
+  "formulas": [
+   {
+    "f": "=CONT.SE(A1:A6;\">5\")",
+    "r": "3",
+    "t": "células maiores que 5"
+   },
+   {
+    "f": "=SOMASE(A1:A6;\">5\")",
+    "r": "24",
+    "t": "a soma delas: 8 + 9 + 7",
+    "cor": "#1D4ED8"
+   }
+  ],
+  "nota": "No Excel em português, argumento separado por **ponto e vírgula**. Tá no mapa de funções.",
+  "gradeY": 400
+ },
+ {
+  "nome": "sinalizacao-da-crase",
+  "formato": "story",
+  "layout": "placa",
+  "sol": true,
+  "kicker": "Português · 20 das 60 questões",
+  "titulo": "Sinalização\nda [[crase.]]",
+  "placas": [
+   {
+    "tipo": "proibido",
+    "rot": "Nunca tem",
+    "itens": [
+     "antes de **masculino**: a pé, a prazo",
+     "antes de **verbo**: a partir de",
+     "\"a\" singular + **plural**: falou a pessoas"
+    ]
+   },
+   {
+    "tipo": "atencao",
+    "rot": "Facultativa",
+    "itens": [
+     "antes de **possessivo**: a/à sua mãe",
+     "antes de **nome de mulher**: a/à Bia",
+     "depois de **até**: até a/à porta"
+    ]
+   },
+   {
+    "tipo": "sempre",
+    "rot": "Sempre tem",
+    "itens": [
+     "**horas**: às 9h, à 1h",
+     "**locuções femininas**: às vezes, à noite",
+     "**à moda de**: bife à milanesa"
+    ]
+   }
+  ],
+  "listaY": 630
+ },
+ {
+  "nome": "boletim-concordancia",
+  "formato": "feed",
+  "layout": "bo",
+  "titulo": "Ocorrência na\nprova de [[Português.]]",
+  "numero": "010",
+  "campos": [
+   {
+    "rot": "Natureza",
+    "val": "Concordância verbal"
+   },
+   {
+    "rot": "Relato",
+    "val": "Candidato marcou \"vende-se casas\" como certo."
+   },
+   {
+    "rot": "Correção",
+    "val": "[[Vendem-se casas]]: voz passiva, o verbo vai ao plural."
+   },
+   {
+    "rot": "Atenção",
+    "val": "\"Precisa-se **de** voluntários\" fica no singular."
+   }
+  ],
+  "pc": 30,
+  "carimbo": "Resolvido no mapa",
+  "stampX": 80,
+  "stampY": 900,
+  "cardY": 350,
+  "print": {
+   "mapa": "01-lingua-portuguesa__10",
+   "regiao": "comoCai"
+  },
+  "printW": 400,
+  "printX": 610,
+  "printY": 960
+ },
+ {
+  "nome": "relogio-60-questoes",
+  "formato": "story",
+  "layout": "relogio",
+  "kicker": "28/02/2027 · à tarde · 5 horas",
+  "titulo": "60 questões\n[[e a redação.]]",
+  "centro": "5h",
+  "centroSub": "objetiva e\n[[redação juntas]]",
+  "fatias": [
+   {
+    "t": "Português",
+    "q": 20,
+    "mapas": "14 mapas"
+   },
+   {
+    "t": "Matemática",
+    "q": 15,
+    "mapas": "13 mapas"
+   },
+   {
+    "t": "Conhecimentos Gerais",
+    "q": 15,
+    "mapas": "14 mapas"
+   },
+   {
+    "t": "Informática",
+    "q": 5,
+    "mapas": "12 mapas"
+   },
+   {
+    "t": "Adm. Pública",
+    "q": 5,
+    "mapas": "19 mapas"
+   }
+  ],
+  "relY": 615,
+  "R": 220,
+  "rowPad": 7,
+  "cores": [
+   "#D7262E",
+   "#FFFFFF",
+   "#F7B3B6",
+   "#8A8A96",
+   "#55555F"
+  ]
+ },
+ {
+  "nome": "linha-do-tempo-vargas",
+  "formato": "story",
+  "layout": "tempo",
+  "kicker": "História · Era Vargas",
+  "titulo": "A Petrobras não é\n[[do Estado Novo.]]",
+  "marcos": [
+   {
+    "ano": "1930",
+    "t": "Revolução: fim da República Velha e do café com leite"
+   },
+   {
+    "ano": "1932",
+    "t": "Código Eleitoral: [[voto feminino]]"
+   },
+   {
+    "ano": "1937",
+    "t": "Estado Novo: DIP e Constituição de 1937"
+   },
+   {
+    "ano": "1943",
+    "t": "CLT, ainda no Estado Novo"
+   },
+   {
+    "ano": "1945",
+    "t": "Fim da Era Vargas"
+   },
+   {
+    "ano": "1953",
+    "t": "Petrobras: governo [[eleito]] de Vargas (1951 a 1954)",
+    "fora": true
+   }
+  ],
+  "corte": 80,
+  "listaY": 600,
+  "print": {
+   "mapa": "03-historia__05",
+   "regiao": "comoCai"
+  },
+  "printW": 360,
+  "printX": 660,
+  "printY": 1268,
+  "cta": "8 mapas de História · link na bio"
+ },
+ {
+  "nome": "numeros-do-censo",
+  "formato": "story",
+  "layout": "numeros",
+  "sol": true,
+  "kicker": "Geografia · população brasileira",
+  "titulo": "Geografia cobra\n[[o Censo 2022.]]",
+  "numeros": [
+   {
+    "n": "203,1 mi",
+    "t": "habitantes no Censo 2022"
+   },
+   {
+    "n": "0,52%",
+    "t": "de crescimento ao ano desde 2010, o menor da série"
+   },
+   {
+    "n": "35 anos",
+    "t": "idade mediana (era 29 em 2010)"
+   },
+   {
+    "n": "10,9%",
+    "t": "com 65 anos ou mais (era 7,4%)"
+   }
+  ],
+  "fonte": "Dados do IBGE, como estão no mapa",
+  "fonteY": 1222,
+  "gradeY": 740,
+  "print": {
+   "mapa": "04-geografia__04",
+   "regiao": "tabela"
+  },
+  "printW": 260,
+  "printX": 700,
+  "printY": 1262
+ },
+ {
+  "nome": "calendario-lai",
+  "formato": "feed",
+  "layout": "calendario",
+  "kicker": "Adm. Pública · Lei 12.527/2011",
+  "titulo": "Pediu informação?\n[[20 + 10 dias.]]",
+  "dias": 30,
+  "ate": 20,
+  "mes": "Prazo de resposta",
+  "mesNota": "art. 11 da LAI",
+  "marcas": [
+   {
+    "dia": 20,
+    "t": "resposta",
+    "cor": "a"
+   },
+   {
+    "dia": 30,
+    "t": "+10 com motivo",
+    "cor": "b"
+   }
+  ],
+  "notas": [
+   {
+    "rot": "Sem motivo",
+    "t": "O órgão [[não pode]] exigir o motivo do pedido.",
+    "cor": "a"
+   },
+   {
+    "rot": "Recurso",
+    "t": "**10 dias** da ciência da negativa.",
+    "cor": "b"
+   },
+   {
+    "rot": "Grátis",
+    "t": "Só se cobra a reprodução.",
+    "cor": "c"
+   }
+  ],
+  "calY": 420,
+  "notasY": 900
+ },
+ {
+  "nome": "cf-x-constituicao-sp",
+  "formato": "feed",
+  "layout": "colunas",
+  "sol": true,
+  "kicker": "Adm. Pública · Constituição de SP",
+  "titulo": "A PM na\n[[Constituição de SP.]]",
+  "cab": [
+   "CF · art. 144",
+   "CE-SP"
+  ],
+  "linhas": [
+   {
+    "rot": "Bombeiros",
+    "a": "listados ao lado da PM",
+    "b": "[[integram a PM]]",
+    "dif": true
+   },
+   {
+    "rot": "Chefe",
+    "a": "Governador",
+    "b": "Governador",
+    "dif": false
+   },
+   {
+    "rot": "Função da PM",
+    "a": "polícia ostensiva e ordem pública",
+    "b": "polícia ostensiva e ordem pública",
+    "dif": false
+   }
+  ],
+  "nota": "E na CE-SP o Comandante-Geral é oficial **da ativa** do último posto. Da reserva, **não**. Pegadinha do mapa.",
+  "listaY": 380,
+  "print": {
+   "mapa": "06-administracao-publica__19",
+   "regiao": "tabela"
+  },
+  "printW": 340,
+  "printX": 690,
+  "printY": 1010,
+  "ts": 64
+ }
+]

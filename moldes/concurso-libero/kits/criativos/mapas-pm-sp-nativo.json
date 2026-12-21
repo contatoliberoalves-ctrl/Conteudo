@@ -1,0 +1,648 @@
+[
+ {
+  "nome": "tweet-30-acertos",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Regra dos 30 acertos para a redação ser corrigida; print do 'O que a banca quer' da redação",
+  "texto": "ninguém fala isso, mas na PM-SP a redação vale 40 pontos e **só é corrigida se você fizer 30 na objetiva**.\n\nentão eu fiz um mapa por tema. até da redação tem:",
+  "px": 46,
+  "print": {
+   "mapa": "07-redacao__01",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-revisao-soldado",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão pela distribuição de questões",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão PM-SP (prova 28/02)",
+  "texto": "60 questões, meta de 30. ordem da revisão:",
+  "itens": [
+   {
+    "t": "Português · 20 questões · 14 mapas",
+    "feito": true
+   },
+   {
+    "t": "Matemática · 15 questões · 13 mapas",
+    "feito": true
+   },
+   {
+    "t": "História e Geografia · 15 questões · 14 mapas"
+   },
+   {
+    "t": "Informática e Adm. Pública · 10 questões · 31 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "01-lingua-portuguesa__10",
+   "regiao": "comoCai"
+  },
+  "ts": 56,
+  "px": 37,
+  "depois": "todo mapa fecha com um \"Como cai\" assim. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-crase",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do grupo: crase; resposta é o print do Como cai",
+  "grupo": "Grupo de estudos Soldado PM-SP",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futuro soldado",
+    "cor": "#F15C6D",
+    "texto": "gente, crase eu erro TODA vez",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseira SP",
+    "cor": "#53BDEB",
+    "texto": "e Português é 20 das 60 questões… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "01-lingua-portuguesa__14",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de crase, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-menos-20",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real de porcentagem: −20% não volta com +20%",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "−20% NÃO VOLTA COM +20%.",
+    "px": 80
+   },
+   {
+    "t": "VOLTA COM [[+25%]].",
+    "px": 80
+   }
+  ],
+  "print": {
+   "mapa": "02-matematica__06",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 956,
+     "y": 853,
+     "w": 46,
+     "h": 20
+    },
+    {
+     "tipo": "risco",
+     "x": 752,
+     "y": 871,
+     "w": 38,
+     "h": 14
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "A pegadinha de porcentagem que a Vunesp adora: tá no mapa.",
+    "px": 44
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-conta-rapida",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Mapa impresso de porcentagem com a tabela 'Conta rápida' grifada",
+  "mapa": "02-matematica__06",
+  "foco": [
+   1200,
+   600
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1222,
+    "y": 578,
+    "w": 88,
+    "h": 17
+   },
+   {
+    "tipo": "marca",
+    "x": 1222,
+    "y": 614,
+    "w": 94,
+    "h": 17
+   }
+  ],
+  "postit": {
+   "texto": "−20% e −10%\nNÃO é −30%!\né −28%",
+   "x": 660,
+   "y": 880,
+   "w": 360,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "desconto sucessivo\ntá [[grifado]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B51C24",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital PM-SP · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 160,
+  "canetaY": 1170
+ },
+ {
+  "nome": "meme-crase",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Gramática inteira x mapa de 1 página (crase)",
+  "titulo": "eu revisando\ncrase:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pela gramática toda",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "01-lingua-portuguesa__14",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "casa, terra e distância.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-soldado",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 7 PDFs",
+  "voltar": "Mapas do Edital",
+  "pasta": "PM-SP · Soldado",
+  "info": "7 PDFs · {{mapas}} mapas · um tema por página",
+  "prefixos": [
+   "01-lingua-portuguesa",
+   "02-matematica",
+   "03-historia",
+   "04-geografia",
+   "05-informatica",
+   "06-administracao-publica",
+   "07-redacao"
+  ],
+  "colunas": 4,
+  "ts": 58,
+  "pn": 25,
+  "abaixo": [
+   {
+    "texto": "todo o edital, com a redação · R$ {{preco}} · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 38
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-pm-pc",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo/errado com o Como cai do art. 144 (PM x Polícia Civil)",
+  "fundo": {
+   "mapa": "06-administracao-publica__14",
+   "blur": 30,
+   "veu": "rgba(11,11,13,.70)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Às polícias militares cabem as funções de polícia judiciária e a apuração das infrações penais, exceto as militares.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 40
+   },
+   {
+    "t": "print",
+    "mapa": "06-administracao-publica__14",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova",
+  "fundo": "linear-gradient(170deg,#1A1A1F,#0B0B0D)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova de Soldado:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova PM-SP · Soldado",
+    "data": "2027-02-28",
+    "rodape": "28/02/2027 · data prevista no edital",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "o edital inteiro nesse tempo só cabe\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#FF5A5F"
+   },
+   {
+    "t": "print",
+    "mapa": "03-historia__05",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-excel",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "PDF no celular com zoom no 'O que a banca quer' e na tabela CONT.SE x SOMASE",
+  "aparelho": "celular",
+  "mapa": "05-informatica__07",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F4F3F0",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[Excel]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#B51C24",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "CONT.SE × SOMASE e o que a Vunesp cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-redacao",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre a regra dos 30 acertos",
+  "fundo": "linear-gradient(165deg,#B51C24,#0B0B0D)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que a redação só é corrigida com 30 acertos na objetiva?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "60 questões, redação de **0 a 40**.\nsem 30 pontos na objetiva,\na redação nem é corrigida.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "07-redacao__01",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "07-redacao__03",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "objetiva e redação:\ntudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-constituicao-sp",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital cobra a Constituição de SP; prints dos títulos colados",
+  "fundo": {
+   "mapa": "06-administracao-publica__19",
+   "blur": 28,
+   "veu": "rgba(11,11,13,.66)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital de Soldado\ne tem Constituição de São Paulo,\nLei de Acesso e decreto paulista",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "06-administracao-publica__15",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "06-administracao-publica__19",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "06-administracao-publica__22",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada uma.\n19 de Administração Pública",
+    "px": 46,
+    "fundo": "#FF5A5F",
+    "cor": "#0B0B0D",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro no tablet",
+  "aparelho": "tablet",
+  "mapa": "02-matematica__02",
+  "fundo": "linear-gradient(180deg,#FF5A5F,#D7262E)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#fff",
+    "hl": "#121214",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#0B0B0D",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-era-vargas",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "História: Era Vargas e a pegadinha da Petrobras",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "História no edital de Soldado:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "CLT É DO ESTADO NOVO.\nPETROBRAS NÃO.",
+    "estilo": "forte",
+    "px": 80,
+    "cor": "#FF5A5F"
+   },
+   {
+    "t": "print",
+    "mapa": "03-historia__05",
+    "regiao": "banca",
+    "largura": 860,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "03-historia__05",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "8 mapas de História, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-comandante",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Pegadinha da Constituição de SP: Comandante-Geral tem de ser da ativa",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "OFICIAL [[DA RESERVA]] NÃO PODE SER COMANDANTE-GERAL.",
+    "px": 80
+   },
+   {
+    "t": "e a Constituição de SP cai.",
+    "px": 74,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "06-administracao-publica__19",
+   "regiao": "pegadinha",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 768,
+     "y": 812,
+     "w": 88,
+     "h": 20
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Constituição de SP: 5 mapas.\nOs outros 70 também tão lá.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

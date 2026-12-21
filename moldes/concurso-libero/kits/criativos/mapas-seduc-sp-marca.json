@@ -1,0 +1,256 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · SEDUC-SP Professor",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "Gestão de sala, a bibliografia do Lemov e 5 disciplinas do edital de Professor da SEDUC-SP.",
+  "mapa": "02-bibliografia__06",
+  "mapa2": "06-matematica__04",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "10-iguais-para-todos",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "FGV · 30 questões · 1 ponto cada",
+  "titulo": "10 questões\n[[iguais para todos.]]",
+  "blocos": [
+   {
+    "rot": "Gestão de sala de aula",
+    "q": 10,
+    "peso": 1,
+    "pts": 10,
+    "destaque": true
+   },
+   {
+    "rot": "Componente",
+    "q": 20,
+    "peso": 1,
+    "pts": 20
+   }
+  ],
+  "nota": "Qualquer componente faz as 10 de gestão: **{{mapasComum}} mapas** para elas.",
+  "mapas": [
+   "02-bibliografia__06",
+   "01-gestao-de-sala__13",
+   "02-bibliografia__14"
+  ],
+  "total": 30
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Uma afirmativa sobre o tema, com gabarito.",
+  "mapa": "02-bibliografia__10",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Lemov · Técnica 34, De surpresa"
+ },
+ {
+  "nome": "livro-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler o livro.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Quatro livros\nna bibliografia"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "Cada técnica\n[[em uma página]]"
+  },
+  "mapa": "02-bibliografia__14"
+ },
+ {
+  "nome": "7-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Da gestão de sala\nà [[História.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Gestão de Sala",
+   "Bibliografia (Lemov e outros)"
+  ],
+  "legenda": {
+   "destaque": "Parte comum · 10 questões",
+   "outros": "Componentes · 20 questões"
+  }
+ },
+ {
+  "nome": "pegadinha-marcada",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Educação Especial · 37 mapas",
+  "titulo": "A pegadinha\n[[vem marcada.]]",
+  "sub": "Em todo mapa, um box só para ela.",
+  "mapa": "04-educacao-especial__33",
+  "zoom": {
+   "x": 0.5,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Educação Especial · CAA"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "06-matematica__04",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "bibliografia-34",
+  "formato": "feed",
+  "layout": "grade",
+  "pasta": "02-bibliografia",
+  "colunas": 4,
+  "n": "34",
+  "rotulo": "mapas da\n[[bibliografia]]",
+  "titulo": "Do Lemov\nao [[Willingham.]]",
+  "sub": "As 19 técnicas do Aula Nota 10 3.0 e os capítulos de Weinstein, Wiggins e McTighe e Willingham listados no edital."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "Um PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "04-educacao-especial__06",
+  "arquivo": "Educação Especial.pdf",
+  "pagina": "6 / 37",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, na ordem do edital."
+ },
+ {
+  "nome": "243",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "A prova de Professor,\n[[tema por tema.]]",
+  "mapas": [
+   "07-historia__03",
+   "05-lingua-portuguesa__19",
+   "03-anos-iniciais__18",
+   "06-matematica__02",
+   "02-bibliografia__06"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "SEDUC-SP · FGV",
+  "titulo": "Três datas\n[[para marcar.]]",
+  "marcos": [
+   {
+    "data": "15/02/2027",
+    "t": "último dia de inscrição, até as 16h"
+   },
+   {
+    "data": "19/03 a 02/04",
+    "t": "envio do vídeo de aula e dos títulos"
+   },
+   {
+    "data": "25/04/2027",
+    "t": "objetiva e discursiva (data provável)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise a gestão de sala até lá:\n**{{mapasComum}} mapas**, um por tema.",
+  "mapa": "02-bibliografia__14",
+  "ctaNota": ""
+ },
+ {
+  "nome": "cena-de-sala",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "O que a banca quer",
+  "titulo": "A FGV conta\n[[uma cena de sala.]]",
+  "sub": "No PSS 2026, 17 das 20 de gestão foram cenas curtas de sala.",
+  "mapa": "02-bibliografia__14",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "historia-58",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "07-historia",
+  "colunas": 5,
+  "n": "58",
+  "rotulo": "mapas de\n[[História]]",
+  "titulo": "Do Paleolítico\nà [[Nova República.]]",
+  "sub": "A maior matéria do pack: fontes e ensino de História, Antiguidade, colonização, escravidão, revoluções, Império e República."
+ },
+ {
+  "nome": "educacao-especial-37",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "04-educacao-especial",
+  "colunas": 4,
+  "n": "37",
+  "rotulo": "mapas de\n[[Educação Especial]]",
+  "titulo": "Da inclusão\nao [[TEA.]]",
+  "sub": "Legislação, AEE, DUA, PEI, deficiência intelectual, TEA e dupla excepcionalidade."
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a FGV\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "04-educacao-especial__33",
+  "mapa2": "03-anos-iniciais__18",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

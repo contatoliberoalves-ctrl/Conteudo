@@ -1,0 +1,638 @@
+[
+ {
+  "nome": "tweet-nao-desconta",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Errar não desconta, mas abaixo de 6,00 elimina (fato do edital) + print do 'O que a banca quer' de custos vulnerabilis",
+  "texto": "ninguém comenta, mas na objetiva de Defensor da DPE-RN **errar não desconta**: cada questão vale 0,10. só que abaixo de 6,00 você sai.\n\nentão eu fiz um mapa por tema. esse é o de custos vulnerabilis:",
+  "px": 46,
+  "print": {
+   "mapa": "03-principios-institucionais__21",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-4-grupos",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão pelos 4 grupos de 25 questões, com print do 'Como cai'",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão DPE-RN (prova 04/04)",
+  "texto": "4 grupos de 25 questões. um por vez:",
+  "itens": [
+   {
+    "t": "Grupo I · Const., Adm. e Institucionais · 134",
+    "feito": true
+   },
+   {
+    "t": "Grupo II · Penal, PP e Execução · 157",
+    "feito": true
+   },
+   {
+    "t": "Grupo III · Civil, PC e Consumidor · 144"
+   },
+   {
+    "t": "Grupo IV · DH, Coletivos e ECA · 96"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "03-principios-institucionais__13",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 38,
+  "depois": "cada mapa: o tema numa frase, o esquema, o que a banca quer e um \"Como cai\" no estilo da prova. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-12-materias",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa",
+  "grupo": "Grupo de estudos DPE-RN",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura defensora",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 12 matérias até abril??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro potiguar",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem LC 80, LC 251, prerrogativa… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "03-principios-institucionais__13",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de garantias e prerrogativas, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-insignificancia",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa (pequeno valor não é valor ínfimo), estilo trash com círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "PEQUENO VALOR",
+    "px": 82
+   },
+   {
+    "t": "NÃO É [[VALOR ÍNFIMO.]]",
+    "px": 82
+   }
+  ],
+  "print": {
+   "mapa": "04-direito-penal__03",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 745,
+     "y": 855,
+     "w": 84,
+     "h": 16
+    },
+    {
+     "tipo": "risco",
+     "x": 833,
+     "y": 875,
+     "w": 62,
+     "h": 16
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa da insignificância.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-progressao",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa de progressão impresso e grifado (25% x 30%)",
+  "mapa": "06-execucao-penal__19",
+  "foco": [
+   1190,
+   600
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.6,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1124,
+    "y": 553,
+    "w": 58,
+    "h": 16
+   },
+   {
+    "tipo": "marca",
+    "x": 1230,
+    "y": 553,
+    "w": 82,
+    "h": 16
+   }
+  ],
+  "postit": {
+   "texto": "reincidente\ncom violência:\n30%, não 25%!",
+   "x": 600,
+   "y": 150,
+   "w": 400,
+   "px": 50,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a pegadinha da progressão\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B8402A",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital DPE-RN · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-insignificancia",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: material inteiro x um mapa de uma página (insignificância)",
+  "titulo": "eu revisando\ninsignificância:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo material todo",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "04-direito-penal__03",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "ínfimo é atípico. pequeno valor é privilegiado.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 12 PDFs e a contagem de mapas por matéria",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · DPE-RN",
+  "info": "12 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-insignificancia",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmativa do 'Como cai' e o print com o gabarito",
+  "fundo": {
+   "mapa": "04-direito-penal__03",
+   "blur": 30,
+   "veu": "rgba(6,38,46,.66)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Para o STF, a reincidência impede, por si só, a insignificância no furto.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 42
+   },
+   {
+    "t": "print",
+    "mapa": "04-direito-penal__03",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#0E3A44,#06262E)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da DPE-RN:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova DPE-RN · Defensor",
+    "data": "2027-04-04",
+    "rodape": "04/04/2027 · data provável",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "12 matérias nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#FF9A72"
+   },
+   {
+    "t": "print",
+    "mapa": "11-difusos-e-coletivos__05",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-prerrogativas",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom em garantia x prerrogativa",
+  "aparelho": "celular",
+  "mapa": "03-principios-institucionais__13",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F7F2E8",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa de [[prerrogativas]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#B8402A",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "garantia, prerrogativa e a ADI 6.852.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-nao-desconta",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete: errar não desconta + regra da nota 6 (eliminação)",
+  "fundo": "linear-gradient(165deg,#B8402A,#06262E)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que na objetiva da DPE-RN errar não desconta?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "cada questão vale **0,10**.\nmas quem fica abaixo de 6,00\nno conjunto é eliminado.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "03-principios-institucionais__13",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "06-execucao-penal__16",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "Institucionais, Execução Penal, ECA,\nDifusos e Coletivos: tudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-defensoria",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: o edital de Defensor tem custos vulnerabilis, ADPF 347 e Regras de Bangkok; prints colados",
+  "fundo": {
+   "mapa": "03-principios-institucionais__21",
+   "blur": 28,
+   "veu": "rgba(6,38,46,.64)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital da DPE-RN e tem\ncustos vulnerabilis, ADPF 347\ne Regras de Bangkok",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "03-principios-institucionais__21",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "06-execucao-penal__16",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "06-execucao-penal__33",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\ncom a lei em vigor no edital",
+    "px": 46,
+    "fundo": "#FF9A72",
+    "cor": "#240A04",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "03-principios-institucionais__21",
+  "fundo": "linear-gradient(180deg,#FF9A72,#E2573A)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#240A04",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#06262E",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-lc-251",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Lei estadual no edital (LC 251/2003 do RN) assusta: print do mapa da estrutura e do Como cai",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Princípios Institucionais no edital da DPE-RN:",
+    "px": 42,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "LC 80, LC 251,\nLC 785… SOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#FF9A72"
+   },
+   {
+    "t": "print",
+    "mapa": "03-principios-institucionais__17",
+    "regiao": "banca",
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "03-principios-institucionais__17",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 24 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-criminologia",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "O edital de Defensor cobra criminologia crítica; trash com círculo no fluxo do etiquetamento",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "NA DPE-RN CAI [[CRIMINOLOGIA]] CRÍTICA.",
+    "px": 84
+   },
+   {
+    "t": "e etiquetamento.",
+    "px": 84,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "04-direito-penal__10",
+   "regiao": "fluxo",
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 566,
+     "y": 340,
+     "w": 108,
+     "h": 40
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Criminologia crítica tem mapa.\nTeorias da justiça também.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]

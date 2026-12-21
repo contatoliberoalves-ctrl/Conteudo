@@ -1,0 +1,276 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Defensor DPE-RN",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} matérias da objetiva de Defensor da DPE-RN, de Princípios Institucionais a Criança e Adolescente.",
+  "mapa": "04-direito-penal__03",
+  "mapa2": "03-principios-institucionais__21",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "matérias"
+  },
+  "cta": "R$ {{preco}} · link na bio",
+  "ts": 82
+ },
+ {
+  "nome": "nota-6",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "Cebraspe · 100 questões · A a E",
+  "titulo": "Nota 6\n[[ou está fora.]]",
+  "total": 100,
+  "blocos": [
+   {
+    "rot": "Mínimo para não ser eliminado",
+    "q": 60,
+    "peso": 1,
+    "pts": 60,
+    "destaque": true
+   },
+   {
+    "rot": "A prova inteira",
+    "q": 100,
+    "peso": 1,
+    "pts": 100
+   }
+  ],
+  "nota": "Cada questão vale **0,10** e errar **não desconta**. Mas abaixo de 6,00 no conjunto, você sai.",
+  "mapas": [
+   "03-principios-institucionais__13",
+   "06-execucao-penal__19",
+   "12-crianca-e-adolescente__15"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Uma afirmativa no estilo da prova, com o gabarito e o julgado.",
+  "mapa": "04-direito-penal__03",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Direito Penal · mapa 3 de 65"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler a LEP.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e apostila"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "06-execucao-penal__19"
+ },
+ {
+  "nome": "12-materias",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Da LC 80\nao [[ECA.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Princípios Institucionais"
+  ],
+  "legenda": {
+   "destaque": "matéria própria de Defensoria",
+   "outros": "demais matérias"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "DPE-RN · Defensor Público",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "03-principios-institucionais__21",
+   "06-execucao-penal__16"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} matérias** da objetiva",
+   "Lei em vigor no edital, com **súmulas e teses** do STF e do STJ",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "04-direito-penal__03",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "A mesma série,\n[[agora para Defensor.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "Delegado PCPE",
+   "TRT-MT",
+   "Receita Federal"
+  ],
+  "novo": "DPE-RN · Defensor",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por matéria",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "06-execucao-penal__19",
+  "arquivo": "Execução Penal.pdf",
+  "pagina": "19 / 34",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "531",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital de Defensor,\n[[tema por tema.]]",
+  "mapas": [
+   "01-direito-constitucional__51",
+   "06-execucao-penal__16",
+   "04-direito-penal__03",
+   "03-principios-institucionais__21",
+   "12-crianca-e-adolescente__15"
+  ],
+  "sub": "{{disciplinas}} matérias · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "DPE-RN · Cebraspe",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "02/12/2026",
+    "t": "edital publicado"
+   },
+   {
+    "data": "13/01/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "04/04/2027",
+    "t": "prova objetiva (data provável)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "05-processo-penal__29",
+  "ctaNota": ""
+ },
+ {
+  "nome": "progressao-2026",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Legislação atualizada",
+  "titulo": "Progressão já com\n[[as leis de 2026.]]",
+  "sub": "As frações do art. 112 da LEP pela lei em vigor no edital, de 02/12/2026.",
+  "mapa": "06-execucao-penal__19",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "institucionais-24",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "03-principios-institucionais",
+  "colunas": 4,
+  "n": "24",
+  "rotulo": "mapas de\n[[Princípios Institucionais]]",
+  "titulo": "A matéria que\n[[é só de Defensoria.]]",
+  "sub": "LC 80/1994, LC estadual 251/2003, garantias, prerrogativas, curadoria especial e custos vulnerabilis."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] até 04/04",
+  "mapas": [
+   "04-direito-penal__03",
+   "12-crianca-e-adolescente__15"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} matérias",
+   "Lei em vigor no edital de **02/12/2026**",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde o Cebraspe\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "12-crianca-e-adolescente__15",
+  "mapa2": "06-execucao-penal__16",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]
