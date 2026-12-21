@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Visão geral · exemplo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+/* Mesmos tokens do painel Casa & Cartórios, para a prévia ficar igual ao painel. */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--soft:#F4F6FA;--line:#E6E9F0;--ink:#0E1320;--ink2:#566074;--ink3:#6B7588;--accent:#2457E6;--accent-soft:#E6EDFF;
+  --good:#0E8A4B;--warn:#A86400;--bad:#CC2C3B;--good-soft:#E2F5EA;--warn-soft:#FFF1D6;--bad-soft:#FDE7E9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0E14;--card:#141923;--soft:#1C2230;--line:#262D3B;--ink:#EEF1F7;--ink2:#A7B0C4;--ink3:#8D97AB;--accent:#7398FF;--accent-soft:#1C2848;
+  --good:#3DCB84;--warn:#F0B34A;--bad:#FF6B78;--good-soft:#12301F;--warn-soft:#33270F;--bad-soft:#3A161B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0E14;--card:#141923;--soft:#1C2230;--line:#262D3B;--ink:#EEF1F7;--ink2:#A7B0C4;--ink3:#8D97AB;--accent:#7398FF;--accent-soft:#1C2848;
+  --good:#3DCB84;--warn:#F0B34A;--bad:#FF6B78;--good-soft:#12301F;--warn-soft:#33270F;--bad-soft:#3A161B;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font:700 28px 'Inter Tight',Inter,sans-serif;margin:0;flex:1}
+.top button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Visão geral</h1><button id="tema" type="button">Trocar tema</button></div>
+  <div id="vg"></div>
+</main>
+<div id="aviso" hidden></div>
+<script src="visao-geral.js"></script>
+<script>
+// Dados fictícios montados em volta da data de hoje, só para mostrar o módulo funcionando.
+const pad=n=>String(n).padStart(2,'0');
+const hojeD=new Date(),HOJE=`${hojeD.getFullYear()}-${pad(hojeD.getMonth()+1)}-${pad(hojeD.getDate())}`;
+const mes=(n)=>{const d=new Date(hojeD.getFullYear(),hojeD.getMonth()+n,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const dia=(m,d)=>`${m}-${pad(Math.min(d,28))}`;
+const somaDias=n=>{const d=new Date(hojeD);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+let seq=0;const L=[];
+const lanc=(painel,tipo,data,valor,desc,cat,extra={})=>{if(data<=HOJE)L.push({id:'l'+(++seq),painel,tipo,data,valor,desc,cat,pago:true,tags:[],...extra})};
+for(let i=5;i>=0;i--){const m=mes(-i),f=1+((i*37)%17)/100;
+  lanc('casa','rec',dia(m,5),14500,'Salário','Salário');lanc('casa','rec',dia(m,10),9000,'Retirada do cartório','Retirada do cartório',{interno:true});
+  lanc('casa','desp',dia(m,3),2658.83,`Carro ${28+6-i}/48, parcela`,'Transporte');lanc('casa','desp',dia(m,5),3200,'Aluguel','Moradia');
+  lanc('casa','desp',dia(m,8),1180*f,'Supermercado','Mercado');lanc('casa','desp',dia(m,15),640*f,'Supermercado','Mercado');lanc('casa','desp',dia(m,12),420,'Plano de saúde','Saúde');
+  lanc('casa','desp',dia(m,18),380*f,'Restaurantes','Alimentação fora');lanc('casa','desp',dia(m,20),1450,'Dízimo','Dízimos e ofertas');lanc('casa','desp',dia(m,22),290*f,'Combustível','Transporte');
+  lanc('c1','rec',dia(m,9),5600*f,'FERC','FERC');lanc('c1','rec',dia(m,20),820*f,'Rateio SICASE','Rateio SICASE');lanc('c1','desp',dia(m,16),701,'Sistema','Sistema e informática');
+  lanc('c1','desp',dia(m,19),1499.43,'Folha de pagamento','Folha de pagamento');lanc('c1','desp',dia(m,18),630,'INSS e FGTS','Encargos (INSS, FGTS)');lanc('c1','desp',dia(m,16),600,'Contabilidade','Contabilidade');
+  lanc('c1','desp',dia(m,18),350,'Aluguel do imóvel','Aluguel do imóvel');lanc('c1','desp',dia(m,10),9000,'Retirada do titular','Retirada do titular',{interno:true});
+  if(i<2){lanc('c2','desp',dia(m,16),914,'Sistema','Sistema e informática');lanc('c2','desp',dia(m,18),780,'Selos','Selos e papel de segurança');lanc('c2','rec',dia(m,22),2100*f,'Emolumentos','Emolumentos')}}
+lanc('c2','desp',dia(mes(0),3),3801.03,'Móveis para o cartório','Móveis e equipamentos',{tags:['a conferir']});
+lanc('c1','desp',dia(mes(0),11),633.07,'Contribuição individual','INSS do titular',{tags:['a conferir']});
+const contas=[
+  {id:'k1',painel:'casa',desc:'Internet',cat:'Contas da casa',valor:129.9,venc:somaDias(-2)},
+  {id:'k2',painel:'c1',desc:'DeMaria',cat:'Sistema e informática',valor:701,venc:somaDias(0)},
+  {id:'k3',painel:'casa',desc:'Energia',cat:'Contas da casa',valor:420,venc:somaDias(1)},
+  {id:'k4',painel:'c1',desc:'Contabilidade',cat:'Contabilidade',valor:825,venc:somaDias(3)},
+  {id:'k5',painel:'c2',desc:'Tarifa bancária',cat:'Tarifas bancárias',valor:155,venc:somaDias(5)},
+  {id:'k6',painel:'casa',desc:'Condomínio',cat:'Moradia',valor:780,venc:somaDias(9)},
+  {id:'k7',painel:'c1',desc:'Salário da escrevente',cat:'Folha de pagamento',valor:1499.43,venc:somaDias(12)}];
+const aviso=t=>{const a=document.getElementById('aviso');a.textContent=t;a.hidden=false;clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.hidden=true,2200)};
+const dados=()=>({hoje:HOJE,nome:'Você',
+  paineis:[{id:'casa',nome:'Casa',curto:'Casa',cor:'#2F6BFF',tipo:'casa'},{id:'c1',nome:'Cartório A',curto:'Cartório A',cor:'#14A05A',tipo:'cartorio'},{id:'c2',nome:'Cartório B',curto:'Cartório B',cor:'#E0812B',tipo:'cartorio'}],
+  lancamentos:L,contas,investimentos:{total:86450.12,variacaoMes:812.4},
+  acoes:{pagar:id=>{const c=contas.find(x=>x.id===id);if(c)c.pago=true;aviso('Marcado como pago: '+(c?c.desc:''));setTimeout(()=>VisaoGeral.render(el,dados()),500)},
+    novo:(t,p)=>aviso('Abrir lançamento rápido: '+t+(p?' · '+p:'')),irPara:(t,x)=>aviso('Ir para: '+t+(x?' · '+x:''))}});
+const el=document.getElementById('vg');VisaoGeral.render(el,dados());
+document.getElementById('tema').onclick=()=>{const r=document.documentElement,esc=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=esc?'light':'dark'};
+</script>
+</body>
+</html>
