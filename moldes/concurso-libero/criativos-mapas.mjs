@@ -13,7 +13,7 @@ import { marca, simbolo } from './template.mjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const [id, soFam, soNome] = process.argv.slice(2);
 if (!id) { console.log('uso: node criativos-mapas.mjs <id> [familia] [nome]'); process.exit(1); }
-const FAMILIAS = ['marca', 'nativo'];
+const FAMILIAS = ['marca', 'nativo', 'autoral'];
 const dirMapas = path.join(root, 'kits', id, 'mapas');
 const pack = JSON.parse(fs.readFileSync(path.join(dirMapas, 'pack.json'), 'utf8'));
 const saidaMapas = path.join(dirMapas, 'saida');
@@ -37,6 +37,16 @@ const mapa = nome => {
 const capa = () => 'file://' + path.join(saidaMapas, 'pack', 'capa.png');
 const boneco = n => { const f = fs.readdirSync(path.join(root, 'mapas', 'bonecos')).find(x => x.startsWith(n)); if (!f) throw new Error('boneco: ' + n); return 'file://' + path.join(root, 'mapas', 'bonecos', f); };
 const listaMapas = pasta => todos.filter(f => f.startsWith(pasta)).map(f => f.replace(/\.png$/, ''));
+// Os layouts nasceram na paleta da Receita (fisco-menta). Para outro concurso, os tons fixos dessa paleta
+// são trocados pelos de fatos.cores (acento, acentoClaro, fundo, lilas): basta o fatos.json trazer as cores do tema.
+const rgb = h => { const x = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)).join(','); };
+const BASE = { '95,227,182': 'acentoClaro', '31,184,137': 'acento', '26,20,48': 'fundo', '140,110,240': 'lilas' };
+const recolor = html => {
+  const c = fatos.cores;
+  for (const [k, nome] of Object.entries(BASE)) if (c[nome]) html = html.replaceAll(`rgba(${k},`, `rgba(${rgb(c[nome])},`);
+  if (c.acento) html = html.replaceAll('#25C996', c.acentoClaro || c.acento).replaceAll('#159E74', c.acentoTexto || c.acento).replaceAll('#CFCAE6', c.suave || '#CFCAE6');
+  return html;
+};
 const ctx = { esc, r, sub, fatos, pack, mapa, capa, boneco, listaMapas, marca, simbolo, cores: fatos.cores };
 
 const FONTES = 'https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Comic+Neue:wght@700&family=Caveat:wght@600;700&display=swap';
@@ -51,7 +61,8 @@ fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(path.join(root, 'build'), {
 let n = 0, avisos = 0, num = 0;
 const feitos = [];
 for (const fam of FAMILIAS) {
-  const fj = path.join(root, 'kits', 'criativos', `mapas-${id}-${fam}.json`), fl = path.join(root, 'criativos-mapas', fam + '.mjs');
+  // a família "autoral" tem layouts próprios de cada concurso: criativos-mapas/autoral-<id>.mjs
+  const fj = path.join(root, 'kits', 'criativos', `mapas-${id}-${fam}.json`), fl = path.join(root, 'criativos-mapas', fam === 'autoral' ? `autoral-${id}.mjs` : fam + '.mjs');
   if (!existe(fj) || !existe(fl)) continue;
   const { layouts } = await import(fl + '?t=' + Date.now());
   const lista = JSON.parse(fs.readFileSync(fj, 'utf8'));
@@ -63,8 +74,8 @@ for (const fam of FAMILIAS) {
     const st = d.formato === 'story', W = 1080, H = st ? 1920 : 1350;
     if (!layouts[d.layout]) { console.log('! layout inexistente', fam, d.layout); avisos++; continue; }
     let corpo;
-    try { corpo = layouts[d.layout](d, { ...ctx, W, H, st }); } catch (e) { console.log('!', nn, d.nome, e.message); avisos++; continue; }
-    const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0}</style></head><body><div id="a" style="position:relative;width:${W}px;height:${H}px;overflow:hidden">${corpo}</div>
+    try { corpo = recolor(layouts[d.layout](d, { ...ctx, W, H, st })); } catch (e) { console.log('!', nn, d.nome, e.message); avisos++; continue; }
+    const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet">${fatos.fontes ? `<link href="${fatos.fontes}" rel="stylesheet">` : ''}<style>*{box-sizing:border-box}body{margin:0}</style></head><body><div id="a" style="position:relative;width:${W}px;height:${H}px;overflow:hidden">${corpo}</div>
 <script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(o=>{i.onload=i.onerror=o}))]).then(()=>{const a=document.getElementById('a').getBoundingClientRect();window.__fora=[...document.querySelectorAll('#a *')].filter(e=>{if(e.closest('[data-livre]')||e.tagName==='IMG'||e.closest('svg'))return false;const b=e.getBoundingClientRect();return b.width&&(b.right>a.right+2||b.bottom>a.bottom+2||b.left<a.left-2)}).length;window.__quebrada=[...document.images].filter(i=>!i.naturalWidth).length;window.__pronto=true})</script></body></html>`;
     const f = path.join(root, 'build', `criativo-mapas-${id}-${fam}.html`); fs.writeFileSync(f, html);
     const page = await browser.newPage({ viewport: { width: W, height: H } });
