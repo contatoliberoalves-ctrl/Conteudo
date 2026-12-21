@@ -7,7 +7,7 @@ const abs = (css, inner = '') => `<div style="position:absolute;${css}">${inner}
 
 // 1. Macro do recheio, tela cheia, Anton
 const macro = (w, h, st) => pg(w, h, `background:#000;font-family:'DM Sans'`,
-  abs(`top:${st ? 310 : 40}px;left:0;right:0;height:${st ? 720 : 680}px;${bg(FOTO.chocAbertoMaos, 'center center')};filter:brightness(1.08) contrast(1.05)`) +
+  abs(`top:${st ? 310 : 40}px;left:0;right:0;height:${st ? 720 : 680}px;${bg('ensaio/112.jpg', '50% 50%')};filter:brightness(1.12) contrast(1.06) saturate(1.08)`) +
   abs(`top:${st ? 310 : 40}px;left:0;right:0;height:${st ? 720 : 680}px;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 78%,#000 100%)`) +
   abs('inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 100%)') +
   abs(`top:${st ? 245 : 46}px;left:0;right:0;display:flex;justify-content:center`, marca('#fff', st ? 44 : 40)) +
@@ -51,8 +51,7 @@ const revista = (w, h, st) => {
     abs(`top:${st ? 335 : 136}px;left:0;right:0;text-align:center;${IS};font-style:italic;font-size:${st ? 176 : 176}px;line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35)`, 'Edição<br>de Natal') +
     abs(`left:56px;right:56px;bottom:${st ? 330 : 50}px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px`,
       `<div style="max-width:640px">
-        <div style="font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#D8E6B0">Matéria de capa</div>
-        <div style="${IS};font-size:${st ? 76 : 86}px;line-height:.95;margin-top:10px">O verdadeiro ${st ? '' : '<br>'}<i style="color:#D8E6B0">pistache</i></div>
+                <div style="${IS};font-size:${st ? 76 : 86}px;line-height:.95;margin-top:10px">O verdadeiro ${st ? '' : '<br>'}<i style="color:#D8E6B0">pistache</i></div>
         <div style="font-size:26px;line-height:1.35;margin-top:14px">${P.pist.nome} · ${P.pist.peso}<br>${P.pist.txt} · <b>R$ ${P.pist.preco}</b></div>
         ${st ? '' : '<div style="font-size:20px;line-height:1.4;margin-top:16px;opacity:.85;border-top:1px solid rgba(255,255,255,.45);padding-top:12px">Também nesta edição: Chocotone Recheado · Panetone Dubai · Mini Panetone · Torta Marlene</div>'}
       </div>
@@ -73,8 +72,7 @@ const revistaSt = (w, h) => {
       `${marca('#fff', 30)}<div style="font-size:21px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;text-align:right;line-height:1.5">Dezembro 2026<br>Petrolina · Juazeiro</div>`) +
     abs(`top:350px;left:40px;right:40px;text-align:center;${IS};font-style:italic;font-size:150px;line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35)`, 'Edição de Natal') +
     abs(`top:540px;left:56px;right:56px;text-align:center`,
-      `<div style="font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#D8E6B0">Matéria de capa</div>
-       <div style="${IS};font-size:88px;line-height:.95;margin-top:8px">O verdadeiro <i style="color:#D8E6B0">pistache</i></div>
+      `       <div style="${IS};font-size:88px;line-height:.95;margin-top:8px">O verdadeiro <i style="color:#D8E6B0">pistache</i></div>
        <div style="font-size:27px;line-height:1.35;margin-top:12px">${P.pist.nome} · ${P.pist.peso} · <b>R$ ${P.pist.preco}</b><br>${P.pist.txt}</div>`) +
     abs(`right:56px;bottom:330px;background:#fff;color:#111;padding:14px 16px 10px;text-align:center`,
       `<div style="white-space:nowrap;line-height:0">${barras}</div>
@@ -119,7 +117,7 @@ const torta = (w, h, st) => {
   const selo = (s) => `<div style="width:${s}px;height:${s}px;position:relative;transform:rotate(-12deg)">
     <svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%"><defs><path id="cir" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
       <circle cx="100" cy="100" r="98" fill="#F6C3CF"/><circle cx="100" cy="100" r="88" fill="none" stroke="#2B140C" stroke-width="2" stroke-dasharray="4 5"/>
-      <text style="font-family:'Bebas Neue';font-size:22px;letter-spacing:5px" fill="#2B140C"><textPath href="#cir" textLength="462" lengthAdjust="spacing">TORTA MARLENE · GELADA · 1,8 KG ·</textPath></text></svg>
+      <text style="font-family:'Bebas Neue';font-size:22px;letter-spacing:5px" fill="#2B140C"><textPath href="#cir" textLength="462" lengthAdjust="spacing">TORTA MARLENE · GELADA · 2 KG · SEM TRIGO ·</textPath></text></svg>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;${BB};color:#2B140C;line-height:.86;text-align:center"><span style="font-size:${s * .23}px">SEM</span><span style="font-size:${s * .3}px">TRIGO</span></div></div>`;
   const ganache = `background:radial-gradient(ellipse 60% 30% at 20% 70%,rgba(120,62,34,.45),transparent 70%),radial-gradient(ellipse 50% 25% at 85% 40%,rgba(110,55,30,.4),transparent 70%),repeating-linear-gradient(172deg,rgba(255,255,255,0) 0 46px,rgba(255,220,190,.045) 46px 50px,rgba(0,0,0,0) 50px 96px),linear-gradient(180deg,#3A1B10 0%,#2B140C 60%,#1C0C06 100%)`;
   const ph = st ? { t: 705, h: 670 } : { t: 440, h: 620 };
@@ -131,7 +129,7 @@ const torta = (w, h, st) => {
     abs(`right:46px;top:${st ? 400 : 130}px`, selo(st ? 290 : 270)) +
     abs(`left:40px;right:40px;top:${ph.t}px;height:${ph.h}px;border-radius:30px;border:6px solid #F6C3CF;box-shadow:0 24px 50px rgba(0,0,0,.45);${bg(FOTO.tortaHD, 'center 60%')}`) +
     abs(`left:50px;right:50px;top:${ph.t + ph.h + (st ? 18 : 14)}px;display:flex;align-items:center;justify-content:space-between;gap:24px`,
-      `<div style="font-size:${st ? 30 : 27}px;line-height:1.3">Peça sua torta gelada de chocolate.<br>1,8 kg pra dividir em família.</div>
+      `<div style="font-size:${st ? 30 : 27}px;line-height:1.3">Peça sua torta gelada de chocolate.<br>${P.torta.peso} pra dividir em família.</div>
        <div style="${BB};font-size:${st ? 104 : 96}px;line-height:1;color:#FFF4EA;flex:none">${rs(P.torta.preco, .8)}</div>`) +
     abs(`left:50px;right:50px;bottom:${st ? 330 : 30}px;height:${st ? 100 : 92}px;border-radius:99px;background:#F6C3CF;color:#2B140C;display:flex;align-items:center;justify-content:center;gap:22px`,
       `${zap('#2B140C', 46)}<div style="${BB};font-size:${st ? 48 : 46}px;letter-spacing:.04em;line-height:1">Encomende pelo WhatsApp · ${WHATS}</div>`));
@@ -182,11 +180,108 @@ const grade = (w, h, st) => {
       cel('01', FOTO.chocotone2, 'Chocotone Recheado', P.choco.peso, `<span style="font-size:.62em;color:#111">a partir de</span> R$ ${P.choco.preco}`, 'center 45%') +
       cel('02', FOTO.dubai2, 'Panetone Dubai', P.dubai.peso, P.dubai.preco, 'center 40%') +
       cel('03', FOTO.pistacheClose, 'Panetone de Pistache', P.pist.peso, P.pist.preco, 'center 40%') +
-      cel('04', null, 'Mini Panetone', P.mini.peso, P.mini.preco, '')) +
+      cel('04', FOTO.miniChoc, 'Mini Panetone', P.mini.peso, P.mini.preco, '50% 45%')) +
     abs(`left:50px;right:50px;bottom:${st ? 330 : 40}px;height:96px;background:#111;color:#F3F0EA;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 36px`,
       `<div style="font-size:26px;font-weight:700;letter-spacing:.06em">ENCOMENDE PELO WHATSAPP</div>
        <div style="display:flex;align-items:center;gap:12px;background:#25D366;color:#111;border-radius:99px;padding:12px 24px 12px 18px;font-size:34px;font-weight:700">${zap('#111', 40)}${WHATS}</div>`));
 };
+
+// 9/10. Mais conversas de WhatsApp (zap-2 escuro, zap-3 claro): pergunta do cliente, resposta da loja com foto.
+const chat = (cfg) => (w, h, st) => {
+  const dk = cfg.tema === 'escuro', top = st ? 230 : 0;
+  const T = dk ? { bg: '#0B141A', dot: 'rgba(255,255,255,.035)', head: '#1F2C34', tin: '#202C33', tout: '#005C4B', tx: '#E9EDEF', meta: '#8696A0', card: '#1F2C34', sub: '#8696A0', bar: '#1F2C34' }
+    : { bg: '#EFE7DE', dot: 'rgba(160,140,110,.12)', head: '#008069', tin: '#FFFFFF', tout: '#D9FDD3', tx: '#111B21', meta: '#667781', card: '#FFFFFF', sub: '#54656F', bar: '#FFFFFF' };
+  const check = `<svg viewBox="0 0 18 12" style="width:26px;height:18px;vertical-align:-2px"><path d="M1 6.5l3.2 3.2L11 2.6M7 9.7l1 .9L15.8 2.6" fill="none" stroke="#53BDEB" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const fs = st ? 38 : 33;
+  const msg = m => {
+    const cli = m.de === 'cli';
+    return `<div style="align-self:${cli ? 'flex-end' : 'flex-start'};max-width:${st ? 800 : 720}px;${m.foto ? `width:${st ? 800 : 720}px;` : ''}background:${cli ? T.tout : T.tin};color:${T.tx};border-radius:${cli ? '22px 6px 22px 22px' : '6px 22px 22px 22px'};padding:${m.foto ? '10px' : '14px 22px 8px'};margin-top:18px;box-shadow:0 2px 3px rgba(0,0,0,.13)">
+      ${m.foto ? `<div style="height:${st ? m.fotoH[1] : m.fotoH[0]}px;border-radius:14px;${bg(m.foto, m.pos || 'center')}"></div>` : ''}
+      <div style="font-size:${fs}px;line-height:1.3;${m.foto ? 'padding:12px 12px 0' : ''}">${m.texto}</div>
+      <div style="text-align:right;font-size:20px;color:${T.meta};padding:${m.foto ? '0 10px 4px' : '0'}">${m.hora}${cli ? ' ' + check : ''}</div></div>`;
+  };
+  return pg(w, h, `background-color:${T.bg};background-image:radial-gradient(circle at 20px 20px,${T.dot} 3px,transparent 4px),radial-gradient(circle at 60px 70px,${T.dot} 6px,transparent 7px);background-size:90px 90px;font-family:'DM Sans',sans-serif;color:${T.tx}`,
+    (st ? abs(`top:0;left:0;right:0;height:${top}px;background:${T.head}`) : '') +
+    abs(`top:${top}px;left:0;right:0;height:120px;background:${T.head};color:#fff;display:flex;align-items:center;gap:22px;padding:0 40px`,
+      `<svg viewBox="0 0 24 24" style="width:40px;height:40px" fill="#fff"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+       <div style="width:80px;height:80px;border-radius:50%;background:#FBF1F1;display:flex;align-items:center;justify-content:center;flex:none"><span class="f" style="font-weight:800;font-size:32px;color:${C.vi}">GD</span></div>
+       <div style="line-height:1.2"><div style="font-size:34px;font-weight:700">Gran Dooces Confeitaria</div><div style="font-size:24px;opacity:.8">online</div></div>`) +
+    abs(`top:${top + 140}px;left:40px;right:40px;display:flex;flex-direction:column`,
+      `<div style="align-self:center;background:${T.card};border-radius:20px;padding:18px 30px 20px;text-align:center;box-shadow:0 2px 3px rgba(0,0,0,.12)">
+        <div style="font-weight:800;font-size:${st ? 54 : 44}px;line-height:1.08;letter-spacing:-.01em">${cfg.titulo}</div>
+        ${cfg.sub ? `<div style="font-size:${st ? 28 : 24}px;margin-top:8px;color:${T.sub}">${cfg.sub}</div>` : ''}</div>` + cfg.msgs.map(msg).join('')) +
+    abs(`left:40px;right:40px;bottom:${st ? 330 : 28}px;background:${T.bar};border-radius:99px;height:100px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;box-shadow:0 2px 3px rgba(0,0,0,.1)`,
+      `<div style="display:flex;align-items:center;gap:18px">${zap('#00A884', 54)}<div style="line-height:1.15"><div style="font-size:19px;font-weight:700;color:#00A884;text-transform:uppercase;letter-spacing:.12em">${cfg.cta}</div><div style="font-size:38px;font-weight:800;color:${T.tx}">${WHATS}</div></div></div>
+       <div style="flex:none;padding-left:16px;border-left:2px solid ${dk ? '#2A3942' : '#E9EDEF'}">${marca(dk ? '#F6C3CF' : '#6D0F1E', 27)}</div>`));
+};
+const lista = `<div style="font-size:.82em;line-height:1.45;margin-top:8px">🍫 Chocotone: a partir de R$ ${P.choco.preco}<br>🟤 Dubai: R$ ${P.dubai.preco}<br>💚 Pistache: R$ ${P.pist.preco}<br>🎁 Mini (150 g): R$ ${P.mini.preco}</div>`;
+const zap2 = chat({ tema: 'escuro', titulo: 'Encomendas de Natal abertas 🎄', sub: '', cta: 'Encomende pelo WhatsApp', msgs: [
+  { de: 'cli', texto: 'Oi! Ainda dá tempo de encomendar pro Natal?', hora: '10:02' },
+  { de: 'loja', foto: FOTO.caixaVermelha, fotoH: [420, 440], pos: 'center 62%', texto: `Dá sim! 😊 Chocotone, Dubai, Pistache e Mini:${lista}`, hora: '10:03' },
+  { de: 'cli', texto: 'Quero um Dubai! 😍', hora: '10:04' },
+] });
+const zap3 = chat({ tema: 'claro', titulo: 'Peça sua torta gelada de chocolate', sub: 'Torta Marlene · ' + P.torta.peso + ' · não leva trigo', cta: 'Peça pelo WhatsApp', msgs: [
+  { de: 'cli', texto: 'Oi! Vocês têm a Torta Marlene? 🍫', hora: '15:10' },
+  { de: 'loja', foto: FOTO.tortaHD, fotoH: [480, 470], pos: 'center 60%', texto: `Temos! Torta gelada de chocolate, ${P.torta.peso}, não leva trigo.<br><b>R$ ${P.torta.preco}</b>`, hora: '15:11' },
+  { de: 'cli', texto: 'Quero uma pra ceia! 😋', hora: '15:12' },
+] });
+
+// 11. Faça seu pedido em 3 passos: verde de Natal, Fraunces
+const pedido1 = (w, h, st) => {
+  const thumb = (f, pos) => `<div style="width:${st ? 140 : 100}px;height:${st ? 140 : 100}px;border-radius:50%;border:4px solid #FAF3EA;${bg(f, pos)}"></div>`;
+  const passo = (n, tit, sub, extra = '') => `<div style="display:flex;gap:30px;align-items:flex-start;position:relative">
+    <div style="width:${st ? 124 : 110}px;height:${st ? 124 : 110}px;flex:none;border-radius:50%;background:#E8261C;color:#fff;display:flex;align-items:center;justify-content:center" class="f"><span style="font-weight:900;font-size:${st ? 72 : 64}px">${n}</span></div>
+    <div style="padding-top:6px"><div class="f" style="font-weight:800;font-size:${st ? 54 : 48}px;line-height:1.05">${tit}</div>
+      <div style="font-size:${st ? 32 : 28}px;margin-top:8px;opacity:.88;line-height:1.3">${sub}</div>${extra}</div></div>`;
+  return pg(w, h, `background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.07) 0 3px,transparent 4px) 0 0/70px 70px,radial-gradient(circle at 60% 50%,rgba(255,255,255,.05) 0 2px,transparent 3px) 0 0/50px 50px,linear-gradient(180deg,#0E4A2F,#08331F);color:#FAF3EA;font-family:'DM Sans'`,
+    abs(`top:${st ? 245 : 40}px;left:0;right:0;display:flex;justify-content:center`, marca('#FAF3EA', 36)) +
+    abs(`top:${st ? 350 : 130}px;left:60px;right:60px`, `<div class="f" style="font-weight:900;font-size:${st ? 112 : 96}px;line-height:.98;letter-spacing:-.02em">Faça seu pedido<br><i style="font-weight:600;color:#F6C3CF">em 3 passos</i></div>`) +
+    abs(`top:${st ? 640 : 380}px;left:60px;right:60px;display:flex;flex-direction:column;gap:${st ? 96 : 44}px`,
+      `<div style="position:absolute;left:${st ? 60 : 53}px;top:40px;bottom:40px;border-left:4px dashed rgba(250,243,234,.35)"></div>` +
+      passo(1, 'Escolha o sabor', 'Chocotone, Dubai, Pistache ou Mini', `<div style="display:flex;gap:14px;margin-top:16px">${thumb(FOTO.chocotone2, 'center 45%')}${thumb(FOTO.dubai2, 'center 50%')}${thumb(FOTO.pistacheClose, 'center 40%')}${thumb(FOTO.miniChoc, '50% 45%')}</div>`) +
+      passo(2, 'Chame no WhatsApp', `${WHATS}`) +
+      passo(3, 'Combine retirada ou entrega', 'É só acertar os detalhes com a gente pelo WhatsApp.')) +
+    (st ? '' : abs(`left:60px;right:60px;top:925px;height:250px;border-radius:26px;border:4px solid #FAF3EA;${bg(FOTO.caixaLarga2, 'center 60%')}`)) +
+    abs(`left:60px;right:60px;bottom:${st ? 330 : 40}px;height:${st ? 112 : 104}px;border-radius:99px;background:#FAF3EA;color:#0E4A2F;display:flex;align-items:center;justify-content:center;gap:20px`,
+      `${zap('#0E4A2F', 52)}<div style="font-weight:800;font-size:${st ? 42 : 40}px">Peça já: ${WHATS}</div>`));
+};
+
+// 12. Cupom de pedido com os preços, JetBrains Mono
+const pedido2 = (w, h, st) => {
+  const M = `font-family:'JetBrains Mono',monospace`;
+  const li = (a, b, sub) => `<div style="display:flex;align-items:baseline;gap:10px;${sub ? 'font-size:.86em;color:#555;padding-left:22px' : 'font-weight:700'}"><span style="white-space:nowrap">${a}</span><span style="flex:1;border-bottom:3px dotted #999;transform:translateY(-6px)"></span><span style="white-space:nowrap">${b}</span></div>`;
+  const barras = Array.from({ length: 46 }, (_, i) => `<i style="display:inline-block;width:${[2, 4, 2, 6, 2, 3][i % 6]}px;height:64px;background:#111;margin-right:3px"></i>`).join('');
+  const zig = `<div style="height:26px;background:linear-gradient(135deg,#FFFDF8 50%,transparent 50%) 0 0/26px 26px,linear-gradient(225deg,#FFFDF8 50%,transparent 50%) 0 0/26px 26px"></div>`;
+  return pg(w, h, `background:#1a0d08;font-family:'DM Sans'`,
+    abs(`inset:-40px;${bg(FOTO.caixaLarga, 'center')};filter:blur(14px) brightness(.55)`) +
+    abs(`top:${st ? 250 : 36}px;left:40px;right:40px;text-align:center;color:#fff;font-weight:800;font-size:${st ? 92 : 74}px;letter-spacing:-.02em;line-height:1`, 'Faça seu pedido 🎄') +
+    abs(`top:${st ? 370 : 136}px;left:${st ? 50 : 60}px;right:${st ? 50 : 60}px;transform:rotate(-1.5deg);filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))`,
+      `<div style="background:#FFFDF8;color:#1a1a1a;padding:${st ? '40px 46px 30px' : '30px 40px 22px'};${M};font-size:${st ? 46 : 41}px;line-height:1.48">
+        <div style="display:flex;justify-content:center">${marca('#1a1a1a', 34)}</div>
+        <div style="text-align:center;margin-top:12px;font-weight:700;letter-spacing:.2em">PEDIDO DE NATAL</div>
+        <div style="border-top:3px dashed #999;margin:14px 0"></div>
+        ${li('CHOCOTONE 650G', P.choco.preco)}${li('NINHO/KINDER/NUTELLA', '129,99', 1)}
+        ${li('PANETONE DUBAI 650G', P.dubai.preco)}
+        ${li('PISTACHE 650G', P.pist.preco)}
+        ${li('MINI PANETONE 150G', P.mini.preco)}${li('MINI DE PISTACHE', '39,99', 1)}
+        ${li('TORTA MARLENE 2KG', P.torta.preco)}
+        <div style="border-top:3px dashed #999;margin:14px 0"></div>
+        <div style="text-align:center;font-weight:800;font-size:1.2em">PEÇA PELO WHATSAPP</div>
+        <div style="text-align:center;font-weight:800;font-size:1.7em;line-height:1.2;display:flex;justify-content:center;align-items:center;gap:14px">${zap('#1a1a1a', st ? 52 : 44)}${WHATS}</div>
+        <div style="text-align:center;margin-top:14px;line-height:0;white-space:nowrap;overflow:hidden">${barras}</div>
+        <div style="text-align:center;font-size:.75em;margin-top:8px;letter-spacing:.2em">OBRIGADO E FELIZ NATAL!</div>
+      </div>${zig}`));
+};
+
+// 13. Foto grande do panetone diante da árvore, Fraunces itálico
+const pedido3 = (w, h, st) => pg(w, h, `${bg(FOTO.panetoneArvore, st ? '50% 50%' : '50% 58%')};color:#fff;font-family:'DM Sans'`,
+  abs(`inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) ${st ? 32 : 30}%,rgba(0,0,0,0) 44%,rgba(0,0,0,0) 66%,rgba(0,0,0,.8) ${st ? 82 : 86}%,rgba(0,0,0,.9) 100%)`) +
+  abs(`top:${st ? 245 : 40}px;left:0;right:0;display:flex;justify-content:center`, marca('#fff', 36)) +
+  abs(`top:${st ? 340 : 120}px;left:40px;right:40px;text-align:center`,
+    `<div class="f" style="font-style:italic;font-weight:800;font-size:${st ? 150 : 132}px;line-height:.92;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.5)">Faça seu<br>pedido</div>`) +
+  abs(`left:50px;right:50px;bottom:${st ? 330 : 40}px;text-align:center`,
+    `<div style="font-size:${st ? 36 : 32}px;font-weight:700;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.6)">Chocotone · Dubai · Pistache · Mini<br><span style="font-weight:500">panetones de Natal a partir de</span> <span style="white-space:nowrap;color:#FFD400">R$ ${P.mini.preco}</span></div>
+     <div style="margin-top:22px;height:${st ? 108 : 100}px;border-radius:99px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;gap:20px">${zap('#25D366', 54)}<div style="font-weight:800;font-size:${st ? 42 : 40}px">Encomende: ${WHATS}</div></div>`));
 
 await render('b', [
   { id: 'macro-recheio', fn: macro },
@@ -197,4 +292,9 @@ await render('b', [
   { id: 'mapa-vale', fn: mapa('Petrolina') },
   { id: 'mapa-vale-juazeiro', fn: mapa('Juazeiro') },
   { id: 'grade-sabores', fn: grade },
+  { id: 'zap-2', fn: zap2 },
+  { id: 'zap-3', fn: zap3 },
+  { id: 'pedido-1', fn: pedido1 },
+  { id: 'pedido-2', fn: pedido2 },
+  { id: 'pedido-3', fn: pedido3 },
 ]);

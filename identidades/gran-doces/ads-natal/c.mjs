@@ -42,15 +42,16 @@ const itens = [
     </div>`); } },
 
   // 3. Foto em tela cheia com texto num cartão branco flutuante.
-  { id: 'chocotone-ninho-nutella', fn: (w, h, st) => pg(w, h, `${bg(FOTO.abertoMaos2, st ? '50% 30%' : '50% 22%')}`, `
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%)"></div>
-    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca('#fff', 40)}</div>
-    <div style="position:absolute;left:56px;right:56px;bottom:${B(st)}px;background:#fff;border-radius:34px;padding:44px 48px 42px;box-shadow:0 30px 70px rgba(0,0,0,.45)">
-      <div style="position:absolute;top:-44px;right:44px;background:${C.vm};color:#fff;border-radius:99px;padding:10px 30px 12px;text-align:center;line-height:1"><div class="caps" style="font-size:14px">a partir de</div><div class="f" style="font-weight:800;font-size:40px">${rs(P.choco.preco)}</div></div>
-      <div class="caps" style="font-size:20px;color:${C.vm}">Chocotone Recheado · 650 g</div>
-      <div class="f" style="font-weight:800;font-size:${st ? 66 : 60}px;line-height:1.04;color:${C.choc};margin:12px 0 14px">Ninho, Kinder ou <span style="font-style:italic;color:${C.vm}">Ninho c/ Nutella</span></div>
-      <div style="font-size:26px;line-height:1.35;color:#6a5050;margin-bottom:24px">Chocolate Nobre R$ 119,99 · demais sabores R$ 129,99.<br>Na caixa de presente decorada.</div>
-      <div style="display:flex;align-items:center;gap:16px;border-top:2px solid #eee;padding-top:24px">${zap('#25A244', 46)}<div><div class="caps" style="font-size:16px;color:#777">Quero esse · peça no WhatsApp</div><div class="f" style="font-weight:800;font-size:40px;color:${C.choc}">${WHATS}</div></div></div>
+  { id: 'chocotone-ninho-nutella', fn: (w, h, st) => pg(w, h, `${bg(FOTO.chocotone, '50% 100%')}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,4,10,.75) 0%,rgba(40,4,10,0) ${st ? 40 : 34}%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca('#fff', 36)}</div>
+    <div style="position:absolute;left:56px;right:56px;top:${st ? 360 : 140}px;background:#fff;border-radius:28px;padding:${st ? '34px 40px' : '26px 34px'};box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;gap:26px;align-items:center">
+      <div style="flex:1">
+        <div class="caps" style="font-size:17px;color:${C.vm}">Chocotone Recheado · 650 g</div>
+        <div class="f" style="font-weight:800;font-size:${st ? 50 : 42}px;line-height:1.04;color:${C.choc};margin:8px 0 12px">Ninho, Kinder ou <span style="font-style:italic;color:${C.vm}">Ninho c/ Nutella</span></div>
+        <div style="display:flex;align-items:center;gap:12px">${zap('#25A244', 34)}<span class="f" style="font-weight:800;font-size:32px;color:${C.choc}">${WHATS}</span></div>
+      </div>
+      <div style="background:${C.vm};color:#fff;border-radius:20px;padding:16px 20px;text-align:center;line-height:1"><div class="caps" style="font-size:13px">a partir de</div><div class="f" style="font-weight:800;font-size:44px;margin-top:4px">${rs(P.choco.preco)}</div><div style="font-size:14px;margin-top:6px;opacity:.9">Nobre 119,99<br>demais 129,99</div></div>
     </div>`) },
 
   // 4. Faixa diagonal estilo promoção sobre a foto da caixa vermelha.
@@ -126,7 +127,7 @@ const itens = [
       <span style="font-family:'Playfair Display';font-weight:900;font-style:italic;font-size:${st ? 112 : 88}px;line-height:.98">Só chocolate.</span><br><span style="font-family:'Playfair Display';font-weight:900;font-size:${st ? 112 : 88}px;line-height:.98;color:${C.ou}">Trigo nenhum.</span>
     </div>
     <div style="position:absolute;left:56px;right:56px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:${C.cr}">
-      <div style="line-height:1"><div class="caps" style="font-size:17px;color:#EAD9C9">Gelada · sem trigo · 1,8 kg</div><div class="f" style="font-weight:800;font-size:68px;color:${C.ou}">${rs(P.torta.preco)}</div></div>
+      <div style="line-height:1"><div class="caps" style="font-size:17px;color:#EAD9C9">Gelada · sem trigo · 2 kg</div><div class="f" style="font-weight:800;font-size:68px;color:${C.ou}">${rs(P.torta.preco)}</div></div>
       ${pedido(C.cr, C.choc, 'Peça a sua')}
     </div>`) },
 
@@ -138,7 +139,7 @@ const itens = [
     <div style="position:absolute;top:${T(st) - (st ? 14 : 22)}px;left:0;right:0">${marca(C.vi, st ? 34 : 28)}</div>
     <div style="position:absolute;left:${ax}px;top:${ay}px;width:${aw}px;height:${ah}px;border-radius:${aw / 2.6}px ${aw / 2.6}px 20px 20px;${bg(FOTO.tortaHD, '40% 55%')};box-shadow:0 26px 50px rgba(80,20,20,.3);border:8px solid #fff"></div>
     <div style="position:absolute;left:80px;right:80px;top:${ay + ah + (st ? 50 : 34)}px;text-align:center">
-      <div style="font-family:Fraunces;font-weight:900;font-size:${st ? 170 : 140}px;line-height:.85;color:${C.vi};letter-spacing:-.03em">1,8<span style="font-family:'Instrument Serif';font-weight:400;font-style:italic;font-size:.55em;letter-spacing:0"> kg</span></div>
+      <div style="font-family:Fraunces;font-weight:900;font-size:${st ? 170 : 140}px;line-height:.85;color:${C.vi};letter-spacing:-.03em">2<span style="font-family:'Instrument Serif';font-weight:400;font-style:italic;font-size:.55em;letter-spacing:0"> kg</span></div>
       <div style="width:80px;height:3px;background:${C.ou2};margin:${st ? 30 : 20}px auto"></div>
       <div style="font-family:'Instrument Serif';font-size:${st ? 72 : 60}px;line-height:1.05;color:${C.choc}">Uma torta inteira pra dividir em <i style="color:${C.vi}">família</i></div>
       <div class="caps" style="font-size:18px;letter-spacing:.24em;margin-top:${st ? 26 : 16}px;color:#7a5446">Torta Marlene · gelada · sem trigo</div>
@@ -163,6 +164,110 @@ const itens = [
       <div style="font-size:27px;margin-top:14px;color:#D8E6DC">Panetones recheados e Torta Marlene sem trigo.</div>
     </div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido(C.ou, C.ve, 'Fale no WhatsApp')}</div>`); } },
+
+  // 11. Cupom destacável: brinde Mini Jesus (Bebas Neue + Fraunces).
+  { id: 'jesus-1', fn: (w, h, st) => {
+    const fh = st ? 1150 : 800;
+    return pg(w, h, `background:${C.vi3}`, `
+    <div style="position:absolute;top:0;left:0;right:0;height:${fh}px;${bg(FOTO.jesusPist, st ? '30% 70%' : '30% 75%')}"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:${fh}px;background:linear-gradient(180deg,rgba(40,4,10,.7) 0%,rgba(40,4,10,0) 30%,rgba(63,6,16,0) 75%,${C.vi3} 100%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ou, 38)}</div>
+    <div style="position:absolute;left:56px;right:56px;top:${fh - 60}px;background:${C.ou};color:${C.vi3};border-radius:18px;padding:${st ? '40px 44px' : '30px 40px'};-webkit-mask:radial-gradient(circle 26px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px dashed rgba(63,6,16,.35);padding-bottom:${st ? 22 : 14}px">
+        <span style="font-family:'Bebas Neue';font-size:${st ? 64 : 54}px;letter-spacing:.06em">Brinde de Natal</span>
+        <span style="font-family:'Bebas Neue';font-size:30px;letter-spacing:.1em;background:${C.vi3};color:${C.ou};padding:6px 16px;border-radius:8px">Mini Jesus</span>
+      </div>
+      <div class="f" style="font-weight:800;font-size:${st ? 62 : 50}px;line-height:1.05;margin-top:${st ? 24 : 16}px">Comprou um panetone de 650 g, <i style="color:${C.vm}">ganhou um Mini Jesus</i></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido(C.cr, C.vi3, 'Encomende pelo WhatsApp')}</div>`); } },
+
+  // 12. Equação: panetone + Mini Jesus (Space Grotesk + Instrument Serif).
+  { id: 'jesus-2', fn: (w, h, st) => {
+    const ph = st ? 720 : 560, pw = st ? 440 : 420, top = st ? 640 : 300;
+    const card = (f, pos, rot, lbl) => `<div style="width:${pw}px;transform:rotate(${rot}deg)"><div style="height:${ph}px;border-radius:24px;${bg(f, pos)};box-shadow:0 22px 44px rgba(20,40,25,.35)"></div><div style="font-family:'Space Grotesk';font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-top:16px;color:${C.ve}">${lbl}</div></div>`;
+    return pg(w, h, `background:#EFF2E6`, `
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0%,rgba(255,255,255,0) 60%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ve, 38)}</div>
+    <div style="position:absolute;top:${st ? 360 : 150}px;left:64px;right:64px;text-align:center;font-family:'Instrument Serif';font-size:${st ? 92 : 70}px;line-height:1;color:${C.ve}">Seu panetone <i>vem com</i> companhia</div>
+    <div style="position:absolute;top:${top}px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px">
+      ${card(FOTO.caixaVermelha, '60% 70%', -2, 'Panetone 650 g')}
+      <div style="font-family:'Space Grotesk';font-weight:700;font-size:110px;color:${C.vm};margin-top:-50px">+</div>
+      ${card(FOTO.jesus, '30% 60%', 2, 'Mini Jesus de brinde')}
+    </div>
+    <div style="position:absolute;left:64px;right:64px;bottom:${B(st)}px;text-align:center">
+      <div style="font-family:'Space Grotesk';font-weight:500;font-size:28px;color:${C.tx};margin-bottom:20px">Na compra de um panetone de 650 g, o Mini Jesus vai junto.</div>
+      ${pedido(C.ve, '#fff', 'Garanta o seu')}
+    </div>`); } },
+
+  // 13. Checklist de vantagens para pedidos em quantidade (Archivo Black).
+  { id: 'quantidade-1', fn: (w, h, st) => {
+    const fh = st ? 700 : 470;
+    const item = (n, t, d) => `<div style="display:flex;gap:22px;align-items:flex-start;padding:${st ? 40 : 18}px 0;border-bottom:2px solid rgba(63,6,16,.15)"><div style="flex:none;width:58px;height:58px;border-radius:50%;background:${C.vm};color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:28px">${n}</div><div><div style="font-family:'Archivo Black';font-size:${st ? 46 : 36}px;line-height:1.05;color:${C.vi3};text-transform:uppercase">${t}</div><div style="font-size:${st ? 30 : 24}px;color:#6a4a44;margin-top:4px">${d}</div></div></div>`;
+    return pg(w, h, `background:${C.cr}`, `
+    <div style="position:absolute;top:0;left:0;right:0;height:${fh}px;${bg(FOTO.miniCaixa, '45% 60%')}"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:${st ? 420 : 200}px;background:linear-gradient(180deg,rgba(40,4,10,.75),rgba(40,4,10,0))"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca('#fff', 36)}</div>
+    <div style="position:absolute;top:${fh - 46}px;left:64px;background:${C.vi3};color:${C.ou};padding:16px 28px;border-radius:10px;font-family:'Archivo Black';font-size:${st ? 40 : 34}px;text-transform:uppercase">Pedidos em quantidade</div>
+    <div style="position:absolute;top:${fh + (st ? 60 : 40)}px;left:64px;right:${st ? 64 : 300}px">
+      ${item(1, '10% de desconto', 'a partir de 10 unidades')}
+      ${item(2, 'Mini Jesus de brinde', 'na compra do panetone de 650 g')}
+      ${item(3, 'Brinde com a sua marca', 'personalizado para a sua empresa')}
+    </div>
+    <div style="position:absolute;right:56px;top:${fh + (st ? 520 : 150)}px;text-align:center;${st ? 'display:none' : ''}">
+      <div style="width:210px;height:210px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25)"><div style="width:100%;height:100%;${bg(FOTO.chaveiro, '45% 52%')};filter:blur(4px);transform:scale(1.15)"></div></div>
+      <div style="font-family:Caveat;font-weight:700;font-size:30px;color:${C.vi};margin-top:8px;line-height:1">ex.: chaveiro<br>com a sua marca</div>
+    </div>
+    <div style="position:absolute;left:64px;right:64px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:${st ? 'center' : 'flex-start'};gap:24px">${pedido(C.vm, '#fff', 'Peça seu orçamento')}${st ? `<div style="text-align:center"><div style="width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.25)"><div style="width:100%;height:100%;${bg(FOTO.chaveiro, '45% 52%')};filter:blur(4px);transform:scale(1.15)"></div></div><div style="font-family:Caveat;font-weight:700;font-size:26px;color:${C.vi};line-height:1;margin-top:4px">ex.: brinde<br>com a sua marca</div></div>` : ''}</div>`); } },
+
+  // 14. Número gigante: 10% (Anton) sobre foto escura.
+  { id: 'quantidade-2', fn: (w, h, st) => pg(w, h, `${bg(FOTO.caixaLarga, st ? '45% 50%' : '50% 50%')}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,2,5,.88) 0%,rgba(15,2,5,.55) 45%,rgba(15,2,5,.25) 62%,rgba(15,2,5,.92) 100%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ou, 36)}</div>
+    <div style="position:absolute;top:${st ? 330 : 120}px;left:0;right:0;text-align:center;color:#fff">
+      <div style="font-family:Anton;font-size:${st ? 380 : 300}px;line-height:1;color:${C.ou};letter-spacing:-.01em">10%<span style="font-size:.28em;color:#fff;letter-spacing:.02em"> OFF</span></div>
+      <div style="font-family:Anton;font-size:${st ? 62 : 52}px;letter-spacing:.04em;text-transform:uppercase;margin-top:-10px">a partir de 10 unidades</div>
+      <div style="font-size:26px;margin-top:10px;color:#EAD9C9">Para empresas, equipes e família</div>
+    </div>
+    <div style="position:absolute;left:56px;right:56px;bottom:${B(st) + 120}px;display:flex;gap:18px;justify-content:center">
+      ${['+ Mini Jesus de brinde', '+ brinde com a sua marca'].map(t => `<div style="background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:2px solid ${C.ou};color:#fff;border-radius:99px;padding:14px 26px;font-family:Anton;font-size:30px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap">${t}</div>`).join('')}
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido(C.ou, C.vi3, 'Peça pelo WhatsApp')}</div>`) },
+
+  // 15. Mosaico de embalagens (Instrument Serif), fundo verde com filetes dourados.
+  { id: 'embalagem-1', fn: (w, h, st) => {
+    const g = st ? 900 : 720, gt = st ? 590 : 290, gw = 952;
+    const cel = (f, pos, x, y, cw, ch) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;${bg(f, pos)};border:2px solid ${C.ou}"></div>`;
+    const h1 = g * .55, h2 = g - h1 - 14, c1 = gw * .5 - 7;
+    return pg(w, h, `background:radial-gradient(circle at 50% 30%,#16603F 0%,${C.ve} 55%,#082E1D 100%)`, `
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca(C.ou, 38)}</div>
+    <div style="position:absolute;top:${st ? 360 : 140}px;left:64px;right:64px;text-align:center;color:${C.cr};font-family:'Instrument Serif';font-size:${st ? 76 : 64}px;line-height:1">Embalagens <i style="color:${C.ou}">personalizadas</i><div style="font-family:'DM Sans';font-size:${st ? 30 : 26}px;color:#D8E6DC;margin-top:14px">Caixa de presente de alto padrão, já inclusa</div></div>
+    ${cel(FOTO.caixaVermelha, '45% 40%', 64, gt, c1, h1)}
+    ${cel(FOTO.caixaBranca, '40% 45%', 64 + c1 + 14, gt, c1, h1)}
+    ${cel(FOTO.caixaLarga, '50% 55%', 64, gt + h1 + 14, c1, h2)}
+    ${cel(FOTO.miniJanela, '50% 50%', 64 + c1 + 14, gt + h1 + 14, c1, h2)}
+    <div style="position:absolute;left:64px;right:64px;bottom:${B(st)}px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:${C.cr}">
+      <div style="font-size:26px;line-height:1.3">Caixa de presente decorada<br>em todos os panetones.</div>
+      ${pedido(C.ou, C.ve, 'Escolha o seu')}
+    </div>`); } },
+
+  // 16. Etiqueta de presente pendurada na foto da caixa (Playfair).
+  { id: 'embalagem-2', fn: (w, h, st) => pg(w, h, `${bg(FOTO.caixaBranca2, st ? '40% 50%' : '40% 70%')}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,4,8,.6) 0%,rgba(30,4,8,0) 22%,rgba(30,4,8,0) 70%,rgba(30,4,8,.85) 100%)"></div>
+    <div style="position:absolute;top:${T(st) - 10}px;left:0;right:0">${marca('#fff', 38)}</div>
+    <svg style="position:absolute;left:${st ? 650 : 660}px;top:${st ? 230 : 110}px" width="200" height="${st ? 180 : 110}"><path d="M10 0 C 60 ${st ? 90 : 50}, 120 ${st ? 60 : 40}, 150 ${st ? 180 : 110}" stroke="${C.ou}" stroke-width="4" fill="none"/></svg>
+    <div style="position:absolute;right:${st ? 60 : 56}px;top:${st ? 400 : 210}px;width:${st ? 460 : 420}px;transform:rotate(8deg);transform-origin:50% 0">
+      <div style="background:#FFFDF6;color:${C.vi};padding:${st ? '70px 40px 40px' : '60px 34px 32px'};clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);box-shadow:0 20px 40px rgba(0,0,0,.4);text-align:center;position:relative">
+        <div style="position:absolute;top:22px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#3a1a1a;box-shadow:inset 0 0 0 5px ${C.ou}"></div>
+        <div class="caps" style="font-size:16px;color:${C.vm}">Caixa de presente inclusa</div>
+        <div style="font-family:'Playfair Display';font-weight:900;font-size:${st ? 58 : 50}px;line-height:1.02;margin-top:12px">Embalagem personalizada, <i>pronta pra presentear</i></div>
+        <div style="width:60px;height:2px;background:${C.ou2};margin:18px auto"></div>
+        <div style="font-size:22px;color:#6a4a44;line-height:1.35">Embalagem de alto padrão em todo panetone de 650 g</div>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">
+      <div class="f" style="font-weight:800;font-size:44px;color:#fff;margin-bottom:18px"><span style="font-size:.55em;font-weight:600">panetones a partir de </span>${rs(P.choco.preco)}</div>
+      ${pedido(C.ou, C.vi3, 'Peça no WhatsApp')}
+    </div>`) },
 ];
 
 await render('c', itens);

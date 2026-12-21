@@ -45,16 +45,18 @@ const cidade = (nome, w, h, st) => { const d = st ? 680 : 640, cy = st ? 620 : 3
   </div>`); };
 
 const itens = [
-  // 1 · Presente pronto: foto da caixa de presente em tela cheia, cartão creme embaixo com laço.
-  { id: 'panetone-caixa-presente', fn: (w, h, st) => pg(w, h, `${bg(FOTO.caixaVermelha, st ? '50% 30%' : '50% 34%')};background-size:${st ? 'auto 125%' : 'cover'}`, `
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,6,16,.85) 0%,rgba(63,6,16,0) 22%)"></div>
-    <div style="position:absolute;top:${T(st)}px;left:60px;right:60px">${marca(C.cr, 40)}</div>
-    <div style="position:absolute;left:56px;right:56px;bottom:${st ? 300 : 56}px;background:${C.cr};border-radius:36px;padding:${st ? '70px 56px 56px' : '58px 50px 46px'};text-align:center;color:${C.vi};box-shadow:0 30px 70px rgba(0,0,0,.45)">
-      <div class="caps" style="position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:${C.vm};color:${C.cr};padding:14px 30px;border-radius:99px;font-size:22px;white-space:nowrap">🎁 Presente de Natal</div>
-      <div class="tit" style="font-size:${st ? 96 : 84}px">Presente <i style="color:${C.vm}">pronto</i><br>pra quem você ama</div>
-      <div style="font-size:${st ? 32 : 28}px;margin-top:18px;color:#6B4A50">Panetone recheado na caixa de presente</div>
-      <div style="margin-top:${st ? 36 : 28}px">${pedido(C.vi, C.cr)}</div>
-    </div>`) },
+  // 1 · Presente pronto: foto larga do panetone ao lado da caixa (inteiros) em cima, cartão creme embaixo.
+  { id: 'panetone-caixa-presente', fn: (w, h, st) => { const fh = st ? 1040 : 820;
+    return pg(w, h, `background:${C.vi3}`, `
+    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;${bg(FOTO.caixaLarga, st ? '38% 50%' : '45% 50%')}"></div>
+    <div style="position:absolute;left:0;right:0;top:${fh - 140}px;height:140px;background:linear-gradient(180deg,rgba(63,6,16,0),${C.vi3})"></div>
+    <div style="position:absolute;left:56px;right:56px;top:${fh - 20}px;bottom:${B(st)}px;background:${C.cr};border-radius:36px;padding:${st ? '56px 50px 40px' : '44px 44px 34px'};display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:${C.vi};box-shadow:0 30px 70px rgba(0,0,0,.45)">
+      <div class="caps" style="position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:${C.vm};color:${C.cr};padding:13px 28px;border-radius:99px;font-size:21px;white-space:nowrap">🎁 Presente de Natal</div>
+      ${st ? marca(C.vi, 34) : ''}
+      <div><div class="tit" style="font-size:${st ? 92 : 80}px">Presente <i style="color:${C.vm}">pronto</i><br>pra quem você ama</div>
+      <div style="font-size:${st ? 30 : 25}px;margin-top:${st ? 18 : 12}px;color:#6B4A50">Panetone recheado na caixa de presente</div></div>
+      <div style="display:flex;align-items:center;gap:30px">${st ? '' : marca(C.vi, 28)}${pedido(C.vi, C.cr)}</div>
+    </div>`); } },
 
   // 2 · Pergunta: fundo creme, pergunta enorme em cima e foto do panetone dentro de um arco.
   { id: 'ja-encomendou', fn: (w, h, st) => { const top = T(st), arco = st ? 820 : 790;
@@ -70,23 +72,22 @@ const itens = [
 
   // 3 · Cardápio: os 4 panetones em cartões 2×2 com recortes e preços.
   { id: 'cardapio-panetones', fn: (w, h, st) => {
-    const ch = st ? 470 : 400, img = st ? 260 : 210;
-    const card = (f, p, extra = '') => `<div style="background:${C.cr};color:${C.vi};border-radius:28px;height:${ch}px;padding:22px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center">
-      <div style="height:${img}px;display:flex;align-items:flex-end;justify-content:center">${f}</div>
-      <div class="f" style="font-weight:800;font-size:30px;line-height:1.05;margin-top:12px">${p.nome}</div>
-      <div style="font-size:19px;color:#7A5A60;margin-top:6px">${p.peso}</div>
-      <div style="margin-top:auto;display:flex;align-items:baseline;gap:10px"><span class="f" style="font-weight:900;font-size:46px;color:${C.vm}">${rs(p.preco)}</span></div>
+    const ch = st ? 500 : 456, img = st ? 316 : 296;
+    const card = (f, p, extra = '') => `<div style="background:${C.cr};color:${C.vi};border-radius:28px;height:${ch}px;padding:18px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      ${f}
+      <div class="f" style="font-weight:800;font-size:29px;line-height:1.05;margin-top:10px">${p.nome}</div>
+      <div style="margin-top:auto;display:flex;align-items:baseline;gap:14px"><span style="font-size:19px;color:#7A5A60">${p.peso}</span><span class="f" style="font-weight:900;font-size:44px;color:${C.vm}">${rs(p.preco)}</span></div>
       ${extra ? `<div style="font-size:19px;color:#7A5A60;margin-top:2px">${extra}</div>` : ''}</div>`;
-    const im = (f, s) => `<img src="${U(f)}" style="height:${s}px;filter:drop-shadow(0 14px 16px rgba(63,6,16,.35))">`;
-    const mini = `<div style="width:${img}px;height:${img}px;border-radius:50%;background:${C.vi};color:${C.ou};display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="f" style="font-weight:900;font-style:italic;font-size:${st ? 76 : 60}px;line-height:1">mini</div><div class="caps" style="font-size:18px;margin-top:6px;color:${C.cr}">150 g</div></div>`;
+    // Foto real em cover (sem deformar), enquadrada no produto inteiro.
+    const im = (f, pos) => `<div style="align-self:stretch;height:${img}px;border-radius:18px;flex:none;${bg(f, pos)}"></div>`;
     return pg(w, h, `background:radial-gradient(90% 60% at 50% 30%,${C.vi} 0%,${C.vi3} 85%);color:${C.cr}`, `
     <div style="position:absolute;top:${T(st)}px;left:60px;right:60px;text-align:center">
       ${marca(C.ou, 34)}
-      <div class="tit" style="font-size:${st ? 86 : 68}px;margin-top:${st ? 34 : 20}px">Panetones <i style="color:${C.ou}">de Natal</i></div>
+      <div class="tit" style="font-size:${st ? 80 : 60}px;margin-top:${st ? 20 : 12}px">Panetones <i style="color:${C.ou}">de Natal</i></div>
     </div>
-    <div style="position:absolute;left:50px;right:50px;top:${st ? 520 : 282}px;display:grid;grid-template-columns:1fr 1fr;gap:${st ? 26 : 20}px">
-      ${card(im(FOTO.recPist, img), P.pist)}${card(im(FOTO.recDubai, img * .92), P.dubai)}
-      ${card(im(FOTO.recChoc, img), P.choco, 'Ninho, Kinder ou Ninho c/ Nutella: R$ 129,99')}${card(mini, P.mini, 'pistache: R$ 39,99')}
+    <div style="position:absolute;left:50px;right:50px;top:${st ? 452 : 222}px;display:grid;grid-template-columns:1fr 1fr;gap:${st ? 24 : 16}px">
+      ${card(im(FOTO.pistache2, '50% 53%'), P.pist)}${card(im(FOTO.dubai, '50% 53%'), P.dubai)}
+      ${card(im(FOTO.chocotone, '50% 58%'), P.choco, 'Ninho, Kinder ou Ninho c/ Nutella: R$ 129,99')}${card(im(FOTO.miniJanela, '50% 50%'), P.mini, 'pistache: R$ 39,99')}
     </div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido()}</div>`); } },
 
@@ -104,7 +105,7 @@ const itens = [
       <div>
         ${st ? `<div style="margin-bottom:24px">${marca(C.ou, 30).replace('text-align:center', 'text-align:left').replace('margin-right:-.42em', '')}</div>` : ''}
         <div class="tit" style="font-size:${st ? 82 : 66}px">Você já provou a torta de chocolate que <i style="color:${C.ou}">não leva trigo?</i></div>
-        <div style="display:flex;gap:12px;align-items:center;margin-top:${st ? 26 : 20}px">${pil('Sem trigo')}${pil('1,8 kg')}${pil('❄ Gelada')}${st ? '' : `<div style="margin-left:auto">${marca(C.ou, 30)}</div>`}</div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:${st ? 26 : 20}px">${pil('Sem trigo')}${pil('2 kg')}${pil('❄ Gelada')}${st ? '' : `<div style="margin-left:auto">${marca(C.ou, 30)}</div>`}</div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between">
         <div><div class="f" style="font-weight:800;font-size:${st ? 34 : 30}px">${P.torta.nome}</div><div class="f" style="font-weight:900;font-size:${st ? 56 : 50}px;color:${C.ou};line-height:1">${rs(P.torta.preco)}</div></div>
@@ -124,7 +125,7 @@ const itens = [
     </div>
     <div style="position:absolute;left:${(w - mw) / 2}px;top:${mt}px;width:${mw}px;height:${mh}px;border-radius:26px;border:12px solid ${C.ou};outline:2px solid ${C.ou};outline-offset:8px;background:url(${U(FOTO.tortaLado)}) 62% 74%/cover;box-shadow:0 30px 60px rgba(28,12,7,.45)"></div>
     <div class="selo" style="position:absolute;left:${(w - mw) / 2 - 50}px;top:${mt - 40}px;width:${st ? 190 : 170}px;height:${st ? 190 : 170}px;background:${C.vm};color:${C.cr};transform:rotate(-10deg);flex-direction:column;font-size:17px;box-shadow:0 14px 30px rgba(0,0,0,.35)">
-      <div>1,8 kg</div><div class="f" style="font-size:${st ? 44 : 40}px;letter-spacing:0;text-transform:none;color:${C.ou};margin-top:4px">${rs(P.torta.preco)}</div></div>
+      <div>2 kg</div><div class="f" style="font-size:${st ? 44 : 40}px;letter-spacing:0;text-transform:none;color:${C.ou};margin-top:4px">${rs(P.torta.preco)}</div></div>
     <div style="position:absolute;left:60px;right:60px;top:${mt + mh + (st ? 46 : 34)}px;bottom:${B(st)}px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center">
       <div>
         <div class="tit" style="font-size:${st ? 84 : 66}px">A melhor torta de chocolate <i style="color:${C.vm}">(sem trigo)</i> chegou no Vale</div>
@@ -135,7 +136,7 @@ const itens = [
 
   // 8 · Torta (peça gelada): foto de frente em tela cheia, título em cima e CTA embaixo sobre degradê.
   { id: 'torta-peca-gelada', fn: (w, h, st) => {
-    const info = `<div class="caps" style="font-size:${st ? 22 : 20}px;color:${C.ou};letter-spacing:.14em">Sem trigo · 1,8 kg · ${'R$ ' + P.torta.preco}</div>`;
+    const info = `<div class="caps" style="font-size:${st ? 22 : 20}px;color:${C.ou};letter-spacing:.14em">Sem trigo · 2 kg · ${'R$ ' + P.torta.preco}</div>`;
     const ft = st ? 560 : 330, fh = st ? 1010 : 890, fs = fh / 1333;
     return pg(w, h, `background:linear-gradient(180deg,${C.vi} 0%,${C.vi3} 100%);color:${C.cr}`, `
     <div style="position:absolute;left:0;right:0;top:${ft}px;height:${fh}px;background:url(${U(FOTO.tortaHD)}) 50% 50%/${2000 * fs}px ${fh}px no-repeat"></div>
@@ -145,6 +146,77 @@ const itens = [
       <div class="tit" style="font-size:${st ? 92 : 78}px;margin-top:${st ? 20 : 12}px">Peça sua torta <i style="color:${C.ou}">gelada</i><br>de chocolate</div>
       <div style="margin-top:${st ? 18 : 12}px">${info}</div></div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido()}</div>`); } },
+
+  // ===== FATIAS: "aceitamos pedidos de fatias" (fatias de panetone recheado; sabores só os das fotos: chocolate e pistache) =====
+
+  // F1 · Lousa de padaria: quadro-negro com moldura de madeira, letra de giz (Caveat) e duas polaroides das fatias.
+  { id: 'fatias-lousa', fn: (w, h, st) => {
+    const pol = (f, pos, leg, rot, sz) => `<div style="background:#fff;padding:14px 14px 0;transform:rotate(${rot}deg);box-shadow:0 18px 30px rgba(0,0,0,.5)">
+      <div style="width:${sz}px;height:${sz}px;${bg(f, pos)}"></div>
+      <div style="font-family:Caveat;font-weight:700;font-size:${st ? 44 : 38}px;color:#333;text-align:center;padding:6px 0 10px">${leg}</div></div>`;
+    const sz = st ? 380 : 330;
+    return pg(w, h, `background:#5A3A22`, `
+    <div style="position:absolute;inset:22px;border-radius:10px;background:radial-gradient(70% 50% at 30% 30%,rgba(255,255,255,.07),transparent 70%),radial-gradient(60% 40% at 80% 80%,rgba(255,255,255,.05),transparent 70%),#1F2A25;box-shadow:inset 0 0 60px rgba(0,0,0,.6)"></div>
+    <div style="position:absolute;left:70px;right:70px;top:${T(st)}px;bottom:${B(st)}px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#F4F1E8">
+      <div>
+        ${marca('#F4F1E8', st ? 40 : 34)}
+        <div style="font-family:Caveat;font-weight:700;font-size:${st ? 210 : 170}px;line-height:.85;margin-top:${st ? 20 : 6}px">Fatias</div>
+        <div style="font-family:Caveat;font-weight:600;font-size:${st ? 52 : 44}px;margin-top:4px">de panetone recheado</div>
+        <div style="font-family:'Bebas Neue';font-size:${st ? 76 : 64}px;letter-spacing:.06em;color:#F2D16B;margin-top:${st ? 18 : 8}px;border-top:3px dashed rgba(244,241,232,.5);border-bottom:3px dashed rgba(244,241,232,.5);padding:6px 24px 0">Aceitamos pedidos</div>
+      </div>
+      <div style="display:flex;gap:${st ? 40 : 50}px;align-items:center">${pol(FOTO.fatiaDrizzle, '50% 50%', 'chocolate', -4, sz)}${pol(FOTO.fatiaPist, '50% 45%', 'pistache', 4, sz)}</div>
+      ${pedido('#F4F1E8', '#1F2A25', 'Faça seu pedido no WhatsApp')}
+    </div>`); } },
+
+  // F2 · Etiqueta de balcão: foto do pistache aberto em cima, etiqueta kraft pendurada por barbante, tipografia Archivo Black.
+  { id: 'fatias-etiqueta', fn: (w, h, st) => { const fh = st ? 1000 : 700;
+    return pg(w, h, `background:linear-gradient(180deg,#8E1A22,#5E0E15)`, `
+    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;${bg(FOTO.abertoPist2, st ? '50% 82%' : '50% 72%')}"></div>
+    <div style="position:absolute;left:0;right:0;top:${fh - 120}px;height:120px;background:linear-gradient(180deg,rgba(142,26,34,0),#8E1A22)"></div>
+    <div style="position:absolute;left:50%;top:${fh - 60}px;width:3px;height:70px;background:#D9C3A0;transform:translateX(-50%)"></div>
+    <div style="position:absolute;left:50%;top:${fh}px;transform:translateX(-50%) rotate(-2deg);width:${st ? 820 : 780}px;background:#D7B98C;color:#3A2414;padding:${st ? '64px 50px 44px' : '50px 44px 34px'};text-align:center;clip-path:polygon(9% 0,91% 0,100% 12%,100% 100%,0 100%,0 12%);box-shadow:0 20px 40px rgba(0,0,0,.4)">
+      <div style="position:absolute;left:50%;top:18px;width:26px;height:26px;border-radius:50%;background:#8E1A22;transform:translateX(-50%);box-shadow:inset 0 0 0 4px #B8956A"></div>
+      <div style="font-family:'Space Grotesk';font-weight:700;font-size:${st ? 26 : 22}px;letter-spacing:.3em;text-transform:uppercase">Aceitamos pedidos de</div>
+      <div style="font-family:'Archivo Black';font-size:${st ? 150 : 124}px;line-height:1;letter-spacing:-.02em;margin-top:6px">FATIAS</div>
+      <div style="font-family:'Space Grotesk';font-weight:500;font-size:${st ? 30 : 26}px;margin-top:8px">de panetone recheado · chocolate e pistache</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;display:flex;flex-direction:column;align-items:center;gap:${st ? 34 : 18}px">${st ? marca(C.ou, 34) : ''}<div style="display:flex;align-items:center;gap:34px">${st ? '' : marca(C.ou, 30)}${pedido()}</div></div>`); } },
+
+  // F3 · Close com tipografia gigante: pistache aberto em tela cheia, "FATIAS" enorme em Anton sobre o vestido preto.
+  { id: 'fatias-close', fn: (w, h, st) => pg(w, h, `${bg(FOTO.pistAberto2, '50% 0%')};color:${C.cr}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) ${st ? 66 : 70}%,rgba(20,4,8,.9) ${st ? 76 : 82}%,rgba(20,4,8,.95) 100%)"></div>
+    <div style="position:absolute;top:${st ? 236 : 40}px;left:40px;right:40px;text-align:center">
+      <div style="font-family:Anton;font-size:${st ? 230 : 250}px;line-height:.9;letter-spacing:.02em;color:${C.cr}">FATIAS</div>
+    </div>
+    <div style="position:absolute;left:60px;right:60px;bottom:${B(st)}px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+      <div><div style="font-family:Anton;font-size:${st ? 64 : 58}px;line-height:1;color:${C.pist};text-transform:uppercase">Aceitamos pedidos</div>
+        <div style="font-size:${st ? 26 : 23}px;margin-top:10px;opacity:.9">Fatias de panetone recheado</div>
+        <div style="margin-top:${st ? 22 : 16}px">${marca(C.cr, 28).replace('text-align:center', 'text-align:left').replace('margin-right:-.42em', '')}</div></div>
+      <div style="flex:none">${pedido(C.pist, C.ve)}</div>
+    </div>`) },
+
+  // F4 · Pedido anotado: bloquinho pautado com letra de mão (Caveat), foto presa com clipe, sobre toalha vermelha.
+  { id: 'fatias-bloquinho', fn: (w, h, st) => {
+    const lh = st ? 92 : 78;
+    const item = t => `<div style="display:flex;align-items:center;gap:18px;height:${lh}px"><span style="display:inline-flex;flex:none;width:${st ? 46 : 40}px;height:${st ? 46 : 40}px;border:3px solid #2B3A8C;border-radius:6px;align-items:center;justify-content:center;color:#C0262D;font-size:${st ? 40 : 34}px">✓</span>${t}</div>`;
+    return pg(w, h, `background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px),linear-gradient(160deg,#B3141E,#7A0C14)`, `
+    <div style="position:absolute;left:90px;right:90px;top:${T(st)}px;bottom:${B(st)}px;display:flex;flex-direction:column;align-items:center;justify-content:space-between">
+      ${marca(C.cr, 34)}
+      <div style="position:relative;align-self:stretch;transform:rotate(-2deg);background:repeating-linear-gradient(180deg,#FFFDF6 0 ${lh - 2}px,#BFD3EC ${lh - 2}px ${lh}px);background-position:0 ${st ? 50 : 40}px;box-shadow:0 26px 50px rgba(0,0,0,.4);border-radius:6px;padding:${st ? '70px 40px 50px 100px' : '54px 36px 40px 96px'};font-family:Caveat;font-weight:700;color:#2B3A8C">
+        <div style="position:absolute;left:72px;top:0;bottom:0;width:3px;background:#E59AA0"></div>
+        <div style="position:absolute;left:0;right:0;top:-16px;display:flex;justify-content:space-evenly">${Array.from({ length: 9 }, () => `<div style="width:22px;height:38px;border-radius:11px;border:5px solid #9AA3AD"></div>`).join('')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+          <div style="font-size:${st ? 84 : 70}px;line-height:1">Fatias de<br>panetone<br>recheado</div>
+          <div style="position:relative;flex:none;transform:rotate(6deg);background:#fff;padding:10px;box-shadow:0 14px 24px rgba(0,0,0,.35);margin-right:-60px">
+            <div style="width:${st ? 420 : 380}px;height:${st ? 300 : 270}px;${bg(FOTO.chocAbertoMaos, '58% 50%')}"></div>
+            <div style="position:absolute;left:40px;top:-26px;width:26px;height:70px;border:5px solid #8C949C;border-radius:14px"></div></div>
+        </div>
+        <div style="font-size:${st ? 44 : 38}px;color:#7A869A;margin-top:${st ? 40 : 24}px">Pedido anotado:</div>
+        <div style="font-size:${st ? 58 : 50}px">${item('Fatia de panetone de chocolate')}${item('Fatia de panetone de pistache')}</div>
+        <div style="color:#C0262D;font-size:${st ? 74 : 62}px;margin-top:${st ? 26 : 14}px;transform:rotate(-2deg)">Aceitamos pedidos de fatias!</div>
+      </div>
+      ${pedido(C.cr, C.vi, 'Anote seu pedido no WhatsApp')}
+    </div>`); } },
 ];
 
 await render('a', itens);

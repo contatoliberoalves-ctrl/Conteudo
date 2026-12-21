@@ -17,7 +17,7 @@ export const P = {
   dubai: { nome: 'Panetone Dubai', peso: '650 g', preco: '129,99', txt: 'chocolate, grãos e recheio de pistache' },
   pist: { nome: 'Panetone de Pistache', peso: '650 g', preco: '139,99', txt: 'cobertura, recheio e grãos de pistache' },
   mini: { nome: 'Mini Panetone', peso: '150 g', preco: '29,99', obs: 'pistache: R$ 39,99' },
-  torta: { nome: 'Torta Marlene', peso: '1,8 kg', preco: '209,00', txt: 'torta gelada de chocolate, não leva trigo' },
+  torta: { nome: 'Torta Marlene', peso: '2 kg', preco: '209,00', txt: 'torta gelada de chocolate, não leva trigo' },
 };
 // Fotos reais (caminho relativo a fotos-natal/).
 export const FOTO = {
@@ -43,6 +43,14 @@ export const FOTO = {
   panetoneArvore: 'novas/panetone-arvore.jpg', // chocotone na mão diante de árvore de Natal iluminada (noite, praça); 1336×2000
   chocAbertoMaos: 'novas/choc-aberto-maos.jpg', // chocotone rasgado nas mãos, fundo preto; 2000×1336
   miniConfete: 'novas/mini-confete.jpg', // mini panetone com confeito vermelho/verde na mão, luzes; 1336×2000 (sabor não confirmado)
+  // Mini panetone 150 g (ensaio)
+  miniChoc: 'ensaio/039.jpg', // mini de chocolate com ursinho, paisagem 2000×1336
+  miniJanela: 'ensaio/101.jpg', // mini na caixinha com janela "Feliz Natal", vertical 1336×2000
+  miniCaixa: 'ensaio/104.jpg', miniCaixa2: 'ensaio/107.jpg', // mini de chocolate ao lado da caixa carrossel, paisagem
+  // Brinde Mini Jesus (bonequinho)
+  jesusPist: 'ensaio/066.jpg', // mini Jesus em primeiro plano, panetone de pistache desfocado atrás, vertical
+  jesus: 'ensaio/133.jpg', // mini Jesus sentado na beira de um móvel, árvore ao fundo, vertical
+  chaveiro: 'novas/chaveiro-brinde.jpg', // exemplo de brinde personalizado: chaveiro 3D com a marca de um cliente (na mão), 1500×2000
   fatiaPist: 'feira/pistache-print.jpg', fatiaDrizzle: 'feira/drizzle-print.jpg',
 };
 export const U = f => 'file://' + path.join(root, '..', 'fotos-natal', f);
