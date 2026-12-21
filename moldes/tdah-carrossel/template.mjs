@@ -9,7 +9,7 @@ const topo = (m, f, i, n) => `<div style="position:absolute;left:96px;right:96px
 const p = (t, f, px) => `<p style="font-size:${px}px;font-weight:500;line-height:1.4;color:${f.txt}">${rico(t, f)}</p>`;
 
 const TIPOS = {
-  capa: (s, f) => `${espiral(760, f.agua, f.agua, 8, 'position:absolute;right:-150px;bottom:-170px')}${area(`${kicker(s, f)}${titulo(s, f, 116)}${s.texto ? p(s.texto, f, 42) : ''}`, 'justify-content:center')}
+  capa: (s, f) => `${espiral(820, f.agua, 'position:absolute;right:-150px;bottom:-190px')}${area(`${kicker(s, f)}${titulo(s, f, 116)}${s.texto ? p(s.texto, f, 42) : ''}`, 'justify-content:center')}
     <div style="position:absolute;left:96px;bottom:92px;font-weight:600;font-size:28px;color:${f.txt}">${esc(s.rodape || 'Arraste para o lado')} →</div>`,
   texto: (s, f) => area(`${kicker(s, f)}${titulo(s, f, 84)}${lista(s.texto).map(t => p(t, f, s.corpo || 42)).join('')}`, 'justify-content:center'),
   lista: (s, f) => area(`${kicker(s, f)}${titulo(s, f, 84)}<div style="display:flex;flex-direction:column;gap:26px;margin-top:6px">${lista(s.itens).map((t, i) => `<div style="display:flex;gap:28px;align-items:baseline;padding-bottom:24px;border-bottom:2px solid ${f.linha}"><span style="${D};font-size:40px;color:${f.num}">${String(i + 1).padStart(2, '0')}</span><span style="font-size:${s.corpo || 40}px;font-weight:500;line-height:1.32;color:${f.txt}">${rico(t, f)}</span></div>`).join('')}</div>`, 'justify-content:center'),
