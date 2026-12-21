@@ -17,7 +17,9 @@ function topo() {
   $('#nav').innerHTML = MENU.map((m, k) => m.itens
     ? `<div class="dd ${m.itens.some(i => i[0] === r) ? 'on' : ''}"><button aria-expanded="false" data-dd="${k}">${m.t}${ic('baixo')}</button><div class="menu">${m.itens.map(([h, t, d, i, c]) => `<a href="#/${h}"><span class="ico ${c}">${ic(i)}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('')}</div></div>`
     : `<a class="lk ${m.op ? 'op' : ''} ${r === m.r ? 'on' : ''}" href="#/${m.r}">${m.t}</a>`).join('')
-    + `<a class="btn sm" href="#/aluno">${ic('user')}Área do aluno</a>`;
+    + `<button class="btn sm membros-bt" data-membros>${ic('chave')}Área de membros</button>`;
+  if (typeof MODO_MEMBROS !== 'undefined') $('#nav').innerHTML = `<a class="lk ${r === 'aluno' ? 'on' : ''}" href="#/aluno">Área do aluno</a><a class="lk ${r === 'admin' ? 'on' : ''}" href="#/admin">Painel da Eduarda</a><button class="btn sm membros-bt" data-membros>${ic('chave')}Área de membros</button>`;
+  $$('[data-membros]').forEach(b => b.onclick = e => { e.stopPropagation(); abreMembros(); });
   if (!$('#hamb')) { const b = document.createElement('button'); b.id = 'hamb'; b.className = 'hamb'; b.setAttribute('aria-label', 'Abrir o menu'); b.innerHTML = ic('menu'); $('#topo .wrap').append(b); b.onclick = abreGaveta; }
   $$('[data-dd]').forEach(b => { const dd = b.parentElement;
     b.onclick = e => { e.stopPropagation(); const ab = !dd.classList.contains('aberto'); $$('.dd.aberto').forEach(x => x.classList.remove('aberto')); dd.classList.toggle('aberto', ab); b.setAttribute('aria-expanded', ab); };
@@ -35,7 +37,8 @@ function abreGaveta() {
     <h5>OAB</h5>${a('1-fase', '1ª fase da OAB')}${a('2-fase', '2ª fase da OAB')}${a('repescagem', 'Repescagem')}
     <h5>Conteúdo</h5>${a('estatisticas', 'Estatísticas sobre a OAB')}${a('artigos', 'Artigos')}${a('por-que-civil', 'Por que escolher Civil na OAB')}${a('depoimentos', 'Depoimentos')}
     <h5>Materiais</h5>${a('gratuitos', 'Materiais gratuitos')}${a('indico', 'O que eu indico')}
-    <div style="margin-top:22px"><a class="btn" href="#/aluno" style="display:flex">${ic('user')}Área do aluno</a></div></div>`;
+    <div style="margin-top:22px"><button class="btn" data-membros style="display:flex;width:100%">${ic('chave')}Área de membros</button></div></div>`;
+  g.querySelectorAll('[data-membros]').forEach(b => b.onclick = () => { g.classList.remove('on'); abreMembros(); });
   requestAnimationFrame(() => g.classList.add('on'));
 }
 
@@ -44,7 +47,7 @@ const rodape = () => `<footer class="rodape">${faixa()}<div class="wrap cols">
     <a class="redes" href="${INSTA}" target="_blank" rel="noopener" aria-label="Instagram">${ic('insta')}</a></div>
   <div><h4>OAB</h4><a href="#/1-fase">1ª fase</a><a href="#/2-fase">2ª fase</a><a href="#/repescagem">Repescagem</a><a href="#/estatisticas">Estatísticas sobre a OAB</a><a href="#/por-que-civil">Por que escolher Civil</a></div>
   <div><h4>Estudar</h4><a href="#/artigos">Artigos</a><a href="#/gratuitos">Materiais gratuitos</a><a href="#/indico">O que eu indico</a><a href="#/depoimentos">Depoimentos</a></div>
-  <div><h4>Plataforma</h4><a href="#/aluno">Área do aluno</a><a href="#/aluno">Cadastro gratuito</a><a href="${INSTA}" target="_blank" rel="noopener">Instagram @eduardacaraciolo</a><a href="#/admin">Administração</a></div>
+  <div><h4>Área de membros</h4><a href="#/aluno">Área do aluno</a><a href="#/aluno">Cadastro gratuito</a><a href="${INSTA}" target="_blank" rel="noopener">Instagram @eduardacaraciolo</a><a href="#/admin">Painel da Eduarda</a></div>
   </div><div class="wrap fim"><span>© 2026 Eduarda Caraciolo</span><span>Advogada · Direito Civil e ECA</span></div></footer>`;
 
 // ---------- perguntas de boas-vindas ----------
@@ -78,4 +81,17 @@ function boasVindas(forcar) {
   m.onclick = e => { if (e.target === m) { store.set('ec-onb', { pulou: true, em: Date.now() }); fecha(); } };
   document.addEventListener('keydown', tecla);
   document.body.append(m); passo('inicio', 1);
+}
+
+// ---------- área de membros: escolha entre aluno e painel ----------
+const cartaoMembro = (h, cls, i, t, d, itens) => `<a class="mb-card ${cls}" href="#/${h}"><span class="mb-ic">${ic(i)}</span><b>${t}</b><small>${d}</small><ul>${itens.map(x => `<li>${ic('check')}${x}</li>`).join('')}</ul><span class="mb-ir">Entrar ${ic('seta')}</span></a>`;
+const cartoesMembros = () => cartaoMembro('aluno', 'c-al', 'user', 'Área do aluno', 'Para quem estuda Civil com a Eduarda. Cadastro gratuito.', ['Missão do dia e meta da semana', 'Relâmpago, Qual é a peça? e Mito ou verdade', 'Trilha do Código, caderno de erros e selos'])
+  + cartaoMembro('admin', 'c-ad', 'grafico', 'Painel da Eduarda', 'Só para quem administra o site.', ['Alunos, filtros e exportação', 'Como a turma vai em cada jogo', 'Conteúdo, depoimentos e agenda']);
+function abreMembros() {
+  let m = $('.modal.membros'); if (m) m.remove();
+  m = document.createElement('div'); m.className = 'modal membros';
+  m.innerHTML = `<div class="mcx" role="dialog" aria-label="Área de membros"><button class="x" aria-label="Fechar">${ic('x')}</button>${simbolo()}<h2>Área de <em class="it">membros</em></h2><p class="lede">Por onde você quer entrar?</p><div class="mb-grid">${cartoesMembros()}</div></div>`;
+  document.body.append(m);
+  m.onclick = e => { if (e.target === m || e.target.closest('.x') || e.target.closest('a')) m.remove(); };
+  addEventListener('keydown', function f(e) { if (e.key === 'Escape') { m.remove(); removeEventListener('keydown', f); } });
 }

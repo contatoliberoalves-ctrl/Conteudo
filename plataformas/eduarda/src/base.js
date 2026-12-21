@@ -119,6 +119,8 @@ function caps() {
   if (!capsProntas) capsProntas = (async () => {
     try { USER = await window.claude?.use?.('user'); } catch { USER = null; }
     try { DB = await window.claude?.use?.('db'); } catch { DB = null; }
+    // fora do Claude (zip, outro servidor): banco e usuário deste aparelho
+    if (!window.claude?.use && typeof MEMDB !== 'undefined') { DB = MEMDB; USER = USER_LOCAL; }
   })();
   return capsProntas;
 }

@@ -8,7 +8,7 @@ const nivelDe = xp => { let i = 0; NIVEIS.forEach(([m], k) => { if (xp >= m) i =
 const XP_ACERTO = 10, XP_ERRO = 2, XP_DESAFIO = 20;
 
 // todas as questões: as 30 do PDF + as autorais que a Eduarda cadastrar no painel
-const todasQ = () => [...QUESTOES.map(q => ({ ...q, desafio: q.area, serie: '30 questões de Civil' })), ...daArea('questao').map(q => ({ ...q, serie: q.serie || 'Questões autorais' }))];
+const todasQ = () => [...QUESTOES.map(q => ({ ...q, desafio: q.area, serie: '30 questões de Civil' })), ...daArea('questao').map(q => ({ ...q, serie: q.serie || 'Questões autorais' })), ...itensJogos()];
 const desafios = () => { const m = new Map(); todasQ().forEach(q => { const k = q.desafio || 'Avulsas'; if (!m.has(k)) m.set(k, { nome: k, serie: q.serie, qs: [] }); m.get(k).qs.push(q); }); return [...m.values()]; };
 
 let EU = null, modoAluno = 'carregando', alunoAba = 'painel', quiz = null, salvarT = null, uidAluno = null, avisoAluno = '';
@@ -24,6 +24,7 @@ const SELOS = [
   ['Mira certeira', '80% de acerto em 20+ questões', a => { const s = statsDe(a); return s.n >= 20 && s.pc >= 80; }, 'alvo'],
   ['Perfil completo', 'Cadastro com todos os dados', a => !!(a?.nome && a?.estado && a?.whats && a?.email), 'user'],
 ];
+SELOS.push(...SELOS_JOGOS);
 
 async function iniciaAluno() {
   if (modoAluno !== 'carregando') return;
@@ -52,13 +53,13 @@ PAG['aluno'] = sub => {
   if (sub === 'depoimento' && EU) alunoAba = 'depoimento';
   if (!EU) return cadastroAluno(sub === 'depoimento');
   const s = statsDe(EU), nv = nivelDe(EU.xp || 0), nome = String(EU.nome || '').split(' ')[0];
-  const tabs = [['painel', 'Meu painel', 'grafico'], ['desafios', 'Desafios', 'raio'], ['materiais', 'Materiais de apoio', 'livro'], ['aulas', 'Aulas extras', 'play'], ['conquistas', 'Conquistas', 'medalha'], ['perfil', 'Meu perfil', 'user']];
+  const nErr = errosAbertos().length, tabs = [['painel', 'Meu painel', 'grafico'], ['desafios', 'Jogos e desafios', 'raio'], ['relampago', 'Relâmpago', 'fogo'], ['trilha', 'Trilha do Código', 'mapa'], ['caderno', `Caderno de erros${nErr ? ' · ' + nErr : ''}`, 'repete'], ['conquistas', 'Conquistas', 'medalha'], ['materiais', 'Materiais', 'livro'], ['aulas', 'Aulas extras', 'play'], ['perfil', 'Meu perfil', 'user']];
   return `<div class="al"><div class="al-top"><div class="wrap">
       <div><h1>${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'}, <em>${esc(nome)}</em></h1><p>${s.n ? `Você já respondeu ${s.n} ${s.n === 1 ? 'questão' : 'questões'}. Bora para a próxima?` : 'Comece pelo primeiro desafio. Leva poucos minutos.'}</p></div>
       <div class="nivel" data-anima>${anelNivel(nv.frac, nv.n)}<div><small>Nível ${nv.n}</small><strong>${nv.nome}</strong><span>${EU.xp || 0} pontos${nv.prox ? ` · faltam ${nv.prox - (EU.xp || 0)} para o nível ${nv.n + 1}` : ''}</span></div></div>
     </div><div class="wrap"><div class="al-tabs" role="tablist">${tabs.map(([k, t, i]) => `<button role="tab" data-alaba="${k}" class="${alunoAba === k ? 'on' : ''}" aria-selected="${alunoAba === k}">${ic(i)}${t}</button>`).join('')}</div></div></div>
-    <div class="wrap al-corpo">${avisoAluno || modoAluno === 'local' ? `<p class="aviso" style="margin-bottom:18px">${esc(avisoAluno || 'Seu progresso fica salvo neste aparelho. Para acompanhar de qualquer lugar, abra a área do aluno com a sua conta no link enviado pela Eduarda.')}</p>` : ''}
-    ${quiz ? telaQuiz() : alunoAba === 'painel' ? painelAluno() : alunoAba === 'desafios' ? listaDesafios() : alunoAba === 'materiais' ? materiaisAluno() : alunoAba === 'aulas' ? aulasAluno() : alunoAba === 'conquistas' ? conquistas() : alunoAba === 'depoimento' ? formDepoimento() : perfilAluno()}</div></div>`;
+    <div class="wrap al-corpo">${avisoAluno || modoAluno === 'local' || DB?.local ? `<p class="aviso" style="margin-bottom:18px">${esc(avisoAluno || 'Versão deste aparelho: seu progresso fica salvo aqui. Para acompanhar de qualquer lugar, use a área do aluno no link do site.')}</p>` : ''}
+    ${quiz ? telaQuiz() : alunoAba === 'painel' ? painelAluno() : alunoAba === 'desafios' ? listaDesafios() : alunoAba === 'relampago' ? telaRelampago() : alunoAba === 'trilha' ? trilhaAluno() : alunoAba === 'caderno' ? cadernoAluno() : alunoAba === 'materiais' ? materiaisAluno() : alunoAba === 'aulas' ? aulasAluno() : alunoAba === 'conquistas' ? conquistas() : alunoAba === 'depoimento' ? formDepoimento() : perfilAluno()}</div></div>`;
 };
 
 function cadastroAluno(depo) {
@@ -93,7 +94,8 @@ function painelAluno() {
   const dias = [...Array(14)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - 13 + k); const iso = isoDe(d); const n = Object.values(EU.resp || {}).filter(x => x.t && isoDe(new Date(x.t)) === iso).length; return { r: k === 13 ? 'hoje' : k % 2 ? '' : `${d.getDate()}/${d.getMonth() + 1}`, v: n, t: n || '' }; });
   const fraca = porArea.filter(a => a.n).sort((a, b) => a.ac / a.n - b.ac / b.n)[0];
   const prox = desafios().find(d => !EU.desafios?.[d.nome]) || desafios()[0];
-  return `<div class="kp4">
+  const mis = missaoHoje(), misFeita = !!EU.missoes?.[hojeISO()], misN = mis.filter(q => EU.resp?.[q.id] && isoDe(new Date(EU.resp[q.id].t)) === hojeISO()).length, sem = respSemana(EU);
+  return `${faixaJogo(mis, misFeita, misN, sem)}<div class="kp4">
       <div class="kp rv"><span class="ico c1">${ic('check')}</span><div><b data-conta="${s.n}">0</b><span>questões respondidas</span></div></div>
       <div class="kp rv d1"><span class="ico c2">${ic('alvo')}</span><div><b data-conta="${s.pc}" data-suf="%">0</b><span>de acerto</span></div></div>
       <div class="kp rv d2"><span class="ico c3">${ic('fogo')}</span><div><b data-conta="${sequencia(EU.dias)}">0</b><span>${sequencia(EU.dias) === 1 ? 'dia seguido' : 'dias seguidos'}</span></div></div>
@@ -110,42 +112,47 @@ function painelAluno() {
       </div></div>`;
 }
 function listaDesafios() {
-  const ds = desafios(), series = [...new Set(ds.map(d => d.serie))];
-  return series.map(se => `<div class="sec-h" style="margin-top:8px"><div><h2 style="font-size:26px">${esc(se)}</h2><p>${se === '30 questões de Civil' ? 'Questões no estilo FGV, com gabarito comentado. Cada acerto vale 10 pontos; terminar um desafio vale mais 20.' : 'Questões autorais da Eduarda.'}</p></div></div>
+  const ds = desafios(), series = [...new Set(ds.map(d => d.serie))].sort((a, b) => (a === 'Jogos' ? -1 : b === 'Jogos' ? 1 : 0));
+  return modosJogo() + series.map(se => `<div class="sec-h" style="margin-top:8px"><div><h2 style="font-size:26px">${esc(se)}</h2><p>${se === '30 questões de Civil' ? 'Questões no estilo FGV, com gabarito comentado. Cada acerto vale 10 pontos; terminar um desafio vale mais 20.' : 'Questões autorais da Eduarda.'}</p></div></div>
     <div class="desafios" style="margin-bottom:34px">${ds.filter(d => d.serie === se).map((d, k) => { const feitos = d.qs.filter(q => EU.resp?.[q.id]).length, info = EU.desafios?.[d.nome];
       return `<button class="dsf ${info ? 'feito' : ''} rv d${k % 3}" data-desafio="${esc(d.nome)}">${info?.melhor === 100 ? `<span class="med" title="Gabaritou">${ic('trofeu')}</span>` : ''}
         <div class="tp"><span class="tg">${d.qs.length} ${d.qs.length === 1 ? 'questão' : 'questões'}</span></div><h3>${esc(d.nome)}</h3><p>${esc([...new Set(d.qs.map(q => q.tema))].slice(0, 4).join(' · '))}</p>
         <div class="pb"><i style="width:${pct(feitos, d.qs.length)}%"></i></div><div class="rod"><span>${info ? `Melhor resultado: ${info.melhor}%` : feitos ? `${feitos} de ${d.qs.length} respondidas` : 'Ainda não começou'}</span><span>${ic('seta')}</span></div></button>`; }).join('')}</div>`).join('');
 }
-function abreDesafio(nome) { const d = desafios().find(x => x.nome === nome); if (!d) return; quiz = { nome, qs: d.qs, i: 0, esc: {}, ganho: 0 }; alunoAba = 'desafios'; render(true); scrollTo({ top: 0, behavior: 'smooth' }); }
+function abreDesafio(nome) { const d = desafios().find(x => x.nome === nome); if (!d) return; quiz = { nome, qs: d.qs, i: 0, esc: {}, ganho: 0, combo: 0 }; alunoAba = 'desafios'; render(true); scrollTo({ top: 0, behavior: 'smooth' }); }
 function telaQuiz() {
   const z = quiz;
   if (z.i >= z.qs.length) { const ac = z.qs.filter(q => z.esc[q.id] === q.r).length, p = pct(ac, z.qs.length);
     return `<div class="resultado"><span class="sob" style="justify-content:center">${sob('Desafio concluído')}</span><h2>${esc(z.nome)}</h2>
       ${donut([{ r: 'Acertos', v: ac, cor: 'var(--wine)' }, { r: 'Erros', v: z.qs.length - ac, cor: 'var(--rosa)' }], p + '%', `${ac} de ${z.qs.length}`)}
-      <p class="lede" style="margin-inline:auto">${p === 100 ? 'Gabaritou! Selo garantido.' : p >= 70 ? 'Mandou bem. Leia os comentários das que errou e siga em frente.' : 'Cada erro aqui é um acerto na prova. Releia os comentários e tente de novo.'}</p>
+      ${z.tipo === 'missao' ? `<p class="status">${EU.missoes?.[hojeISO()] ? 'Missão de hoje cumprida! Volte amanhã para manter a sequência.' : ''}</p>` : ''}<p class="lede" style="margin-inline:auto">${p === 100 ? 'Gabaritou! Selo garantido.' : p >= 70 ? 'Mandou bem. Leia os comentários das que errou e siga em frente.' : 'Cada erro aqui é um acerto na prova. Releia os comentários e tente de novo.'}</p>
       <p style="margin-top:12px;font:700 18px Inter Tight;color:var(--wine)">+${z.ganho} pontos</p>
-      <div class="acoes" style="justify-content:center"><button class="btn" data-quiz="sair">${ic('volta')}Voltar aos desafios</button><button class="btn out" data-desafio="${esc(z.nome)}">${ic('repete')}Refazer</button></div></div>`; }
+      <div class="acoes" style="justify-content:center"><button class="btn" data-quiz="sair">${ic('volta')}Voltar aos desafios</button>${z.tipo ? '' : `<button class="btn out" data-desafio="${esc(z.nome)}">${ic('repete')}Refazer</button>`}</div></div>`; }
   const q = z.qs[z.i], e = z.esc[q.id], resp = e !== undefined;
-  return `<div class="quiz"><div class="topo-q"><button class="btn ghost sm" data-quiz="sair">${ic('volta')}Sair</button><div class="trilha" aria-hidden="true">${z.qs.map((x, k) => `<i class="${z.esc[x.id] !== undefined ? (z.esc[x.id] === x.r ? 'ok' : 'no') : k === z.i ? 'at' : ''}"></i>`).join('')}</div><span class="status">${z.i + 1} de ${z.qs.length}</span></div>
+  return `<div class="quiz"><div class="topo-q"><button class="btn ghost sm" data-quiz="sair">${ic('volta')}Sair</button><div class="trilha" aria-hidden="true">${z.qs.map((x, k) => `<i class="${z.esc[x.id] !== undefined ? (z.esc[x.id] === x.r ? 'ok' : 'no') : k === z.i ? 'at' : ''}"></i>`).join('')}</div><span class="combo ${(z.combo || 0) >= 3 ? 'on' : ''}" title="Acertos seguidos">${ic('fogo')} ${z.combo || 0}</span><span class="status">${z.i + 1} de ${z.qs.length}</span></div>
     <div class="qcard" aria-live="polite"><div class="qt"><b>${esc(q.area)} · ${esc(q.tema)}</b><span>${esc(z.nome)}</span></div>
-      <p class="enun">${esc(q.enunciado)}</p><p class="cmd">${esc(q.comando || 'Assinale a afirmativa correta.')}</p>
-      <div class="alts">${q.alt.map((a, k) => `<button class="alt ${resp ? (k === q.r ? 'ok' : k === e ? 'no' : '') : ''}" data-alt="${k}" ${resp ? 'disabled' : ''}><span class="l">${'ABCD'[k]}</span><span>${esc(a)}</span></button>`).join('')}</div>
-      ${resp ? `<div class="explic"><b class="r ${e === q.r ? 'ok' : 'no'}">${e === q.r ? 'Acertou' : `Resposta: letra ${'ABCD'[q.r]}`}</b><div>${esc(q.coment)}</div></div>
+      <p class="enun ${ehMito(q) ? 'frase' : ''}">${mdl(q.enunciado)}</p><p class="cmd">${esc(q.comando || 'Assinale a afirmativa correta.')}</p>
+      <div class="alts ${ehMito(q) ? 'mv' : ''}">${q.alt.map((a, k) => `<button class="alt ${resp ? (k === q.r ? 'ok' : k === e ? 'no' : '') : ''}" data-alt="${k}" ${resp ? 'disabled' : ''}>${ehMito(q) ? '' : `<span class="l">${'ABCD'[k]}</span>`}<span>${mdl(a)}</span></button>`).join('')}</div>
+      ${resp ? `<div class="explic"><b class="r ${e === q.r ? 'ok' : 'no'}">${e === q.r ? (z.combo >= 3 ? `Acertou · combo ${z.combo}!` : 'Acertou') : ehMito(q) ? `É ${q.alt[q.r].toLowerCase()}` : `Resposta: letra ${'ABCD'[q.r]}`}</b><div>${mdl(q.coment)}</div></div>
         <div class="acoes" style="justify-content:flex-end"><button class="btn" data-quiz="prox">${z.i + 1 < z.qs.length ? 'Próxima questão' : 'Ver resultado'} ${ic('seta')}</button></div>` : ''}</div></div>`;
 }
 function responde(k, el) {
   const z = quiz, q = z.qs[z.i]; if (z.esc[q.id] !== undefined) return; z.esc[q.id] = k;
   const ok = k === q.r; EU.resp = EU.resp || {};
   let ganho = 0;
+  z.combo = ok ? (z.combo || 0) + 1 : 0; EU.maiorCombo = Math.max(EU.maiorCombo || 0, z.combo);
   if (!EU.resp[q.id]) { ganho = ok ? XP_ACERTO : XP_ERRO; EU.resp[q.id] = { e: k, ok, t: Date.now() }; }
+  else if (z.tipo === 'revisao' && ok && !EU.resp[q.id].ok && !EU.resp[q.id].rev) { ganho = 3; EU.resp[q.id].rev = Date.now(); }
+  if (ok && z.combo >= 3) ganho += 2;
   const nvAntes = nivelDe(EU.xp || 0).n;
   if (z.i + 1 === z.qs.length) { const ac = z.qs.filter(x => z.esc[x.id] === x.r).length, p = pct(ac, z.qs.length), d = EU.desafios?.[z.nome];
-    EU.desafios = EU.desafios || {}; if (!d) ganho += XP_DESAFIO; EU.desafios[z.nome] = { melhor: Math.max(d?.melhor || 0, p), vezes: (d?.vezes || 0) + 1, t: Date.now() }; }
+    if (z.tipo === 'missao') { EU.missoes = EU.missoes || {}; if (!EU.missoes[hojeISO()]) { EU.missoes[hojeISO()] = p; ganho += XP_MISSAO; setTimeout(confete, 300); toast(`${ic('cal')} Missão de hoje cumprida: <b>+${XP_MISSAO} pontos</b>`); } }
+    else if (!z.tipo || z.tipo === 'trilha') { EU.desafios = EU.desafios || {}; if (!d) ganho += XP_DESAFIO; EU.desafios[z.nome] = { melhor: Math.max(d?.melhor || 0, p), vezes: (d?.vezes || 0) + 1, t: Date.now() }; }
+    if (p === 100 && z.qs.length >= 3) setTimeout(confete, 300); }
   EU.xp = (EU.xp || 0) + ganho; z.ganho += ganho; registraDia(); salvaAluno();
   render(false);
   if (ganho && el) { const r = el.getBoundingClientRect(), v = document.createElement('div'); v.className = 'xp-voa'; v.textContent = `+${ganho}`; v.style.left = (r.right - 70) + 'px'; v.style.top = (r.top) + 'px'; document.body.append(v); setTimeout(() => v.remove(), 1300); }
-  const nv = nivelDe(EU.xp).n; if (nv > nvAntes) toast(`${ic('medalha')} Você subiu para o <b>nível ${nv}: ${esc(nivelDe(EU.xp).nome)}</b>`);
+  const nv = nivelDe(EU.xp).n; if (nv > nvAntes) confete(); if (nv > nvAntes) toast(`${ic('medalha')} Você subiu para o <b>nível ${nv}: ${esc(nivelDe(EU.xp).nome)}</b>`);
 }
 function materiaisAluno() { const pdfs = typeof PDFS !== 'undefined' ? PDFS : [], extra = daArea('material');
   return `<div class="g2b" style="margin-top:0"><div><h3 style="font-size:20px;margin-bottom:14px">PDFs da Eduarda</h3><div class="lista-m">${pdfs.map(p => `<button class="lm" style="text-align:left;width:100%" data-baixa="${esc(p.arquivo)}" data-nome="${esc(p.nome)}"><span class="ico c1">${ic('baixar')}</span><span><b>${esc(p.titulo)}</b><small>${esc(p.fase)} · ${p.paginas} páginas</small></span><span class="ir">${ic('baixar')}</span></button>`).join('')}</div></div>
@@ -172,7 +179,8 @@ function formDepoimento() { return `<form class="cx" id="fDep" style="max-width:
   <p class="erro-f" id="dErro" role="alert"></p><button class="btn" type="submit">${ic('coracao')}Enviar depoimento</button></div></form>`; }
 
 function ligaAluno() {
-  $$('[data-alaba]').forEach(b => b.onclick = () => { alunoAba = b.dataset.alaba; quiz = null; render(true); });
+  ligaJogos();
+  $$('[data-alaba]').forEach(b => b.onclick = () => { alunoAba = b.dataset.alaba; quiz = null; if (alunoAba !== 'relampago') { rel = null; clearInterval(relT); } render(true); });
   $$('[data-desafio]').forEach(b => b.onclick = () => abreDesafio(b.dataset.desafio));
   $$('[data-alt]').forEach(b => b.onclick = () => responde(+b.dataset.alt, b));
   $$('[data-quiz]').forEach(b => b.onclick = () => { if (b.dataset.quiz === 'sair') { quiz = null; alunoAba = 'desafios'; } else quiz.i++; render(true); });
@@ -192,4 +200,25 @@ function ligaAluno() {
     const doc = { texto, detalhe: $('#dDet').value.trim(), nome: String(EU.nome || '').split(' ')[0], estado: EU.estado || '', criado: Date.now() };
     if (modoAluno === 'db') { try { await DB.collection('envios').doc(uidAluno).set(doc); toast(`${ic('coracao')} Recebido! A Eduarda vai ler o seu depoimento.`); alunoAba = 'painel'; render(true); return; } catch {} }
     $('#dErro').innerHTML = `Não consegui enviar daqui. Mande pelo Instagram: <a href="${INSTA}" target="_blank" rel="noopener" style="color:var(--wine)">@eduardacaraciolo</a>.`; };
+}
+
+// faixa do topo do painel: missão do dia, meta da semana e relâmpago
+function faixaJogo(mis, feita, n, sem) {
+  return `<div class="faixa-jogo">
+    <div class="fj missao rv ${feita ? 'feita' : ''}"><span class="est-m">${feita ? ic('check') : ic('cal')}</span><div><small>Missão de hoje</small><b>${feita ? 'Cumprida!' : `${mis.length} desafios rápidos`}</b><span>${feita ? 'Volte amanhã para manter a sequência.' : `1 questão FGV, 1 caso de peça e 1 mito ou verdade · +${XP_MISSAO} pontos`}</span></div>${feita ? '' : `<button class="btn sm" data-missao="1">${n ? 'Continuar' : 'Começar'}</button>`}</div>
+    <div class="fj meta rv d1"><div class="anel-meta" style="--p:${Math.min(100, pct(sem, META_SEMANA))}%"><b>${sem}</b></div><div><small>Meta da semana</small><b>${sem >= META_SEMANA ? 'Meta batida!' : `${sem} de ${META_SEMANA} questões`}</b><span>${sem >= META_SEMANA ? 'Siga treinando, cada uma conta.' : `Faltam ${META_SEMANA - sem}. A semana vira na segunda.`}</span></div></div>
+    <div class="fj rel rv d2"><span class="est-m">${ic('raio')}</span><div><small>Relâmpago</small><b>Recorde: ${EU.relampago || 0}</b><span>60 segundos de mito ou verdade</span></div><button class="btn sm rosa" data-alaba="relampago">Jogar</button></div></div>`;
+}
+// cartões dos modos de jogo no topo da aba de desafios
+function modosJogo() {
+  const qs = todasQ(), r = EU.resp || {}, conta = f => { const l = qs.filter(f); return [l.filter(q => r[q.id]).length, l.length]; };
+  const [pf, pt] = conta(q => q.tipo === 'peca'), [mf, mt] = conta(ehMito), [ff, ft] = conta(q => !q.tipo), err = errosAbertos().length;
+  const card = (cls, i, t, d, rod, attr) => `<button class="modo ${cls} rv" ${attr}><span class="mi">${ic(i)}</span><b>${t}</b><small>${d}</small><span class="mr">${rod}</span></button>`;
+  return `<div class="sec-h" style="margin-top:0"><div><h2 style="font-size:30px">Escolha o seu <span class="a1">jogo</span></h2><p>Tudo vale pontos, selos e sobe o seu nível.</p></div></div>
+  <div class="modos">${card('m1', 'cal', 'Missão de hoje', '3 desafios rápidos que mudam todo dia', EU.missoes?.[hojeISO()] ? 'Cumprida ✓' : `+${XP_MISSAO} pontos`, 'data-missao="1"')}
+    ${card('m2', 'raio', 'Relâmpago', '60 segundos de mito ou verdade, com combo', `Recorde ${EU.relampago || 0}`, 'data-alaba="relampago"')}
+    ${card('m3', 'busca', 'Qual é a peça?', 'Casos autorais da Eduarda: descubra a medida cabível', `${pf}/${pt} casos`, `data-desafio="Qual é a peça? · casos 1 a 8"`)}
+    ${card('m4', 'estrela', 'Mito ou verdade', 'Frases de Civil e ECA com o artigo na resposta', `${mf}/${mt} frases`, `data-desafio="Mito ou verdade · Código Civil"`)}
+    ${card('m5', 'balanca', 'Questões FGV', `${ft} questões no estilo da prova, por tema`, `${ff}/${ft} questões`, `data-alaba="trilha"`)}
+    ${card('m6', 'repete', 'Caderno de erros', 'Refaça o que errou e transforme em acerto', err ? `${err} para refazer` : 'Em dia', `data-alaba="caderno"`)}</div>`;
 }
