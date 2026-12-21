@@ -23,7 +23,7 @@ for (const bruto of dados) {
   if (filtro && bruto.id !== filtro) continue;
   const c = bruto.de ? { ...porId[bruto.de], ...bruto } : bruto;
   const { html, largura, altura, avisos } = renderCriativo({ ...c, _fotos });
-  for (const k of ['foto', 'avatar']) if (c[k] && !_fotos[c[k]]) avisos.push(`foto não encontrada: fotos/${c[k]}`);
+  for (const k of ['foto', 'avatar', 'tela', 'boneco']) if (c[k] && !_fotos[c[k]]) avisos.push(`foto não encontrada: fotos/${c[k]}`);
   const htmlPath = path.join(root, 'build', `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
   const page = await browser.newPage({ viewport: { width: largura, height: altura } });

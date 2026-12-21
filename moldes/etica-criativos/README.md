@@ -13,7 +13,9 @@ layout. O mesmo criativo em outro formato: `{"id": "...-story", "titulo": "...",
 (herda tudo e troca só o que vier junto).
 
 Marcação nos textos: `**negrito**` e `{{destaque}}` (cor de destaque do layout). `app` (opcional) muda a tela do
-celular: `{dia, tema, progresso, feitas, missoes: [[emoji, rótulo, título], …]}`.
+celular: `{dia, tema, progresso, feitas, missoes: [[emoji, rótulo, título], …]}`. `tela` (opcional, nome de
+arquivo em `fotos/`) põe um print real do app no celular no lugar do desenho (telas `tela-*.webp` do app
+Desafio Ética Gabaritada, fora do git).
 
 | layout | referência | campos |
 |---|---|---|
@@ -23,5 +25,7 @@ celular: `{dia, tema, progresso, feitas, missoes: [[emoji, rótulo, título], �
 | `tweet` | tweet ("Os 10k…") | `frase`, `fecho`, `nome`, `arroba`, `avatar` (foto opcional; sem ela, "ÉG" no degradê), `tf` |
 | `oferta` | "Inscrições abertas" | `linhas`, `caixa` (contornada), `sub`, `prova` (linhas), `acao` (painel da base) |
 | `plano` | missões do app | `kicker`, `linhas`, `sub`, `botao` |
+| `numero` | número gigante | `kicker`, `numero`, `tn` (px), `rotulo` (linhas), `texto`, `boneco` (fotos/; sem ele, o celular), `acao` |
+| `lista` | o que vem no desafio | `kicker`, `linhas`, `ts`, `itens` (com ✓), `ti` (px), `botao` |
 
 Fotos (de pessoas) ficam em `fotos/`, fora do git (repositório público).

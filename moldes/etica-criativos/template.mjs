@@ -24,8 +24,9 @@ const foto = (c, n) => (c._fotos || {})[n] || '';
 
 // Tela do app Ética Gabaritada (390×844, como um iPhone), reproduzindo o card do desafio e as missões.
 function telaApp(a = {}) {
+  if (a._img) return `<img src="${a._img}" style="display:block;width:390px;height:884px;object-fit:cover;object-position:top">`;
   const v = a.progresso ?? 60, r = 34, circ = 2 * Math.PI * r;
-  const missoes = lista(a.missoes || [['📖', 'Estatuto + Código de Ética', 'Leia os artigos'], ['📝', 'Banco de questões', 'Resolva 56 questões'], ['⚡', 'Revisão', 'Revise 10 dicas']]);
+  const missoes = lista(a.missoes || [['📖', 'Leitura direcionada', 'Os artigos que mais caem'], ['📝', 'Banco de questões', 'Resolva 20 questões'], ['⚡', 'Revisão', 'Revise 10 dicas']]);
   return `<div style="width:390px;height:844px;background:#FBF7F9;${TEXTO};overflow:hidden;position:relative">
     <div style="height:150px;background:linear-gradient(160deg,${COR.vinho},${COR.vinhoEscuro});padding:62px 22px 0;color:#fff">
       <div style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${COR.rosaSuave}">Desafio · OAB</div>
@@ -34,14 +35,14 @@ function telaApp(a = {}) {
     <div style="margin:-22px 14px 0;background:linear-gradient(160deg,${COR.rosaClaro},#fff 70%);border-radius:22px;padding:20px;box-shadow:0 10px 26px rgba(90,20,48,.14);position:relative">
       <div style="display:flex;justify-content:space-between;gap:10px">
         <div style="flex:1">
-          <div style="font-size:12px;font-weight:800;letter-spacing:.14em;color:${COR.magenta}">✦ ${esc(a.dia || 'DIA 5 DE 5')}</div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.14em;color:${COR.magenta}">✦ ${esc(a.dia || 'DIA 5 DE 14')}</div>
           <div style="font-size:21px;font-weight:800;line-height:1.15;color:${COR.tinta};margin-top:8px">${esc(a.tema || 'Sanções, processo disciplinar e OAB')}</div>
           <div style="font-size:13px;color:${COR.cinza};margin-top:6px">Estatuto + Código de Ética</div>
         </div>
         <div style="position:relative;width:84px;height:84px;flex:none"><svg width="84" height="84" style="transform:rotate(-90deg)"><circle cx="42" cy="42" r="${r}" fill="none" stroke="${COR.rosaClaro}" stroke-width="9"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${COR.magenta}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ * v / 100} ${circ}"/></svg>
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:${COR.vinho}">${v}%</div></div>
       </div>
-      <div style="display:inline-block;margin-top:14px;background:${COR.rosaClaro};color:${COR.vinho};border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700">Rota 5 dias · 56 questões/dia</div>
+      <div style="display:inline-block;margin-top:14px;background:${COR.rosaClaro};color:${COR.vinho};border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700">Rota 14 dias · 20 questões/dia</div>
     </div>
     <div style="padding:20px 14px 0;font-size:13px;font-weight:800;letter-spacing:.12em;color:${COR.vinho}">MISSÕES DE HOJE</div>
     ${missoes.map(([ic, rot, tit], i) => `<div style="margin:12px 14px 0;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #F3D9E4;border-left:6px solid ${COR.magenta};border-radius:16px;padding:14px">
@@ -168,9 +169,43 @@ const LAYOUTS = {
       ${story ? '' : `<div style="position:absolute;left:80px;bottom:56px;${TEXTO};font-size:24px;font-weight:700;letter-spacing:.08em;color:${COR.vinho};z-index:6">${PERFIL}</div>`}
       ${textura(.25, 'multiply')}`;
   },
+  // Número gigante (dado verdadeiro do desafio ou da prova), rótulo, texto, boneco do Líbero ou o celular com a
+  // tela do app e a ação no pé. Campos: kicker, numero, tn (px), rotulo, texto, boneco (fotos/), tela, acao.
+  numero(p, c, H, story) {
+    const bon = p.boneco && foto(c, p.boneco);
+    const lado = bon ? `<img src="${bon}" style="position:absolute;right:${story ? 30 : 10}px;bottom:${story ? 330 : 150}px;height:${story ? 680 : 600}px;filter:drop-shadow(0 30px 40px rgba(20,4,12,.5));z-index:3">`
+      : `<div style="position:absolute;right:${story ? 30 : -40}px;bottom:${story ? 420 : 140}px;transform:rotate(8deg);z-index:3">${celular(story ? 360 : 400, p.app)}</div>`;
+    return `<div style="position:absolute;inset:0;background:${DEGRADE}"></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.6px,transparent 1.8px);background-size:34px 34px;-webkit-mask:linear-gradient(180deg,#000,transparent 60%)"></div>
+      ${lado}
+      <div data-area style="position:absolute;left:80px;right:${story ? 80 : 80}px;top:${story ? 300 : 100}px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;z-index:4">
+        <span style="background:#fff;color:${COR.vinho};${TEXTO};font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 24px;border-radius:999px">${esc(p.kicker || 'Ética na OAB')}</span>
+        <div style="${TITULO};font-size:${p.tn || (story ? 460 : 400)}px;line-height:.8;margin-top:18px;background:linear-gradient(180deg,#fff,${COR.rosaSuave});-webkit-background-clip:text;background-clip:text;color:transparent">${esc(p.numero)}</div>
+        <div style="${TITULO};font-size:${p.ts || (story ? 104 : 92)}px;line-height:.92;color:#fff;max-width:600px">${lista(p.rotulo).map(l => rico(l, COR.rosaSuave)).join('<br>')}</div>
+        ${p.texto ? `<div style="${TEXTO};font-size:${story ? 40 : 34}px;font-weight:600;line-height:1.3;color:#FDEEF4;max-width:${story ? 620 : 560}px;margin-top:8px">${rico(p.texto, COR.rosaSuave)}</div>` : ''}
+      </div>
+      <div style="position:absolute;left:80px;bottom:${story ? 300 : 70}px;background:#fff;color:${COR.vinho};${TEXTO};font-size:${story ? 40 : 36}px;font-weight:800;border-radius:48px 48px 48px 0;padding:22px 40px;box-shadow:0 18px 36px rgba(20,4,12,.35);z-index:6">${rico(p.acao || 'Toque em Saiba mais', COR.magenta)}</div>
+      ${textura(.3)}`;
+  },
+  // Lista com vistos: o que vem no desafio. Título, itens com ✓, celular com a tela do app e o botão.
+  // Campos: kicker, linhas, ts, itens, ti (px), tela, botao.
+  lista(p, c, H, story) {
+    const its = lista(p.itens).map(i => `<div style="display:flex;gap:18px;align-items:flex-start"><span style="flex:none;width:50px;height:50px;border-radius:50%;background:${COR.magenta};color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-top:2px">✓</span><span style="${TEXTO};font-size:${p.ti || (story ? 42 : 40)}px;font-weight:500;line-height:1.25;color:${COR.tinta}">${rico(i, COR.magenta)}</span></div>`).join('');
+    return `<div style="position:absolute;inset:0;background:linear-gradient(165deg,${COR.rosaClaro} 0%,#FFF6FA 50%,#fff 100%)"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,${COR.rosa},${COR.vinho});z-index:5"></div>
+      <div style="position:absolute;${story ? 'right:-60px;bottom:250px' : 'right:-70px;top:330px'};transform:rotate(${story ? -6 : 7}deg);z-index:2">${celular(story ? 470 : 430, p.app)}</div>
+      <div data-area style="position:absolute;left:80px;right:${story ? 80 : 400}px;top:${story ? 290 : 90}px;display:flex;flex-direction:column;gap:${story ? 30 : 24}px;z-index:4">
+        <div style="${TEXTO};font-size:28px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${COR.magenta}">✦ ${esc(p.kicker || 'Desafio Ética Gabaritada')}</div>
+        <div style="${TITULO};font-size:${p.ts || (story ? 136 : 112)}px;line-height:.88;color:${COR.vinho};${story ? '' : 'margin-right:-320px'}">${lista(p.linhas).map(l => rico(l, COR.magenta)).join('<br>')}</div>
+        <div style="display:flex;flex-direction:column;gap:${story ? 26 : 20}px;margin-top:10px;${story ? 'max-width:560px' : ''}">${its}</div>
+      </div>
+      <div style="position:absolute;left:80px;bottom:${story ? 330 : 70}px;z-index:6"><span style="display:inline-block;background:${COR.vinho};color:#fff;${TEXTO};font-size:${story ? 42 : 36}px;font-weight:800;border-radius:48px 48px 48px 0;padding:22px 40px;box-shadow:0 18px 36px rgba(90,20,48,.3)">${esc(p.botao || 'Toque em Saiba mais')}</span></div>
+      ${textura(.25, 'multiply')}`;
+  },
 };
 
 export function renderCriativo(c) {
+  if (c.tela) c = { ...c, app: { ...(c.app || {}), _img: (c._fotos || {})[c.tela] } };
   const story = c.formato === 'story';
   const H = ALTURA[c.formato] || ALTURA.feed;
   const avisos = [];

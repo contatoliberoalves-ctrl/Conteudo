@@ -11,7 +11,7 @@ Pasta: `moldes/etica-criativos/`. O visual está em `template.mjs`; para criar, 
 
 1. Escolha o layout pela referência (tabela do README) e escreva a copy:
    - **Gancho** forte na primeira linha (dor, urgência, curiosidade, número), **uma** ideia por criativo e **CTA** claro ("Comenta ÉTICA", "Toque em Saiba mais", "Corre pro Desafio").
-   - Use só fatos verdadeiros: Ética tem 8 questões na 1ª fase da OAB; o app tem a rota de 5 dias e 56 questões por dia. **Não invente** preço, desconto, número de alunos, depoimentos ou prazos: peça ao usuário.
+   - Use só fatos verdadeiros: Ética tem 8 questões na 1ª fase da OAB; o Desafio tem cronograma de 7 ou 14 dias, 280 questões com correção, 140 dicas, 30 mapas mentais e 12 aulas bônus. **Não invente** preço, desconto, número de alunos, depoimentos ou prazos: peça ao usuário.
    - Destaque 1 trecho por frase com `{{...}}`.
 2. Crie o item de feed e o de stories (`"de": "<id-feed>"`, `"formato": "story"`).
 3. Gere: `cd moldes/etica-criativos && CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs <id>`. Precisa terminar com ✓.
