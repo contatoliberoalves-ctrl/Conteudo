@@ -1,0 +1,277 @@
+[
+ {
+  "nome": "uma-pagina-por-tema",
+  "formato": "feed",
+  "layout": "heroMapa",
+  "kicker": "Mapas do Edital · Analista-Tributário",
+  "titulo": "{{mapas}} mapas.\n[[Uma página por tema.]]",
+  "sub": "As {{disciplinas}} disciplinas do edital da Receita Federal, da Língua Portuguesa à Legislação Aduaneira.",
+  "mapa": "10-legislacao-tributaria__46",
+  "mapa2": "11-legislacao-aduaneira__09",
+  "rot": -5,
+  "selo": {
+   "n": "{{disciplinas}}",
+   "t": "disciplinas"
+  },
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "peso-dobro",
+  "formato": "feed",
+  "layout": "peso",
+  "kicker": "FGV · 140 questões · 220 pontos",
+  "titulo": "Onde a prova\n[[pesa o dobro.]]",
+  "blocos": [
+   {
+    "rot": "Conhecimentos Básicos",
+    "q": 60,
+    "peso": 1,
+    "pts": 60
+   },
+   {
+    "rot": "Conhecimentos Específicos",
+    "q": 80,
+    "peso": 2,
+    "pts": 160,
+    "destaque": true
+   }
+  ],
+  "nota": "**241 mapas** só dos Específicos: Contabilidade, Tributário e Previdenciário, Legislação Tributária e Aduaneira.",
+  "mapas": [
+   "08-contabilidade-geral__37",
+   "10-legislacao-tributaria__40",
+   "11-legislacao-aduaneira__54"
+  ]
+ },
+ {
+  "nome": "como-cai",
+  "formato": "feed",
+  "layout": "lupa",
+  "kicker": "Print real de um dos {{mapas}} mapas",
+  "titulo": "Todo mapa termina\ncomo [[a prova cobra.]]",
+  "sub": "Uma afirmativa no estilo da FGV, com o gabarito e o artigo.",
+  "mapa": "10-legislacao-tributaria__40",
+  "zoom": {
+   "x": 0.02,
+   "y": 0.772,
+   "w": 0.24,
+   "h": 0.168
+  },
+  "rotulo": "Legislação Tributária · mapa 40 de 60"
+ },
+ {
+  "nome": "lei-x-mapa",
+  "formato": "feed",
+  "layout": "antesDepois",
+  "titulo": "Reta final não é hora\nde [[reler tudo.]]",
+  "antes": {
+   "rot": "Sem mapa",
+   "t": "Páginas e páginas\nde lei e apostila"
+  },
+  "depois": {
+   "rot": "Com o mapa",
+   "t": "O tema inteiro\n[[em uma página]]"
+  },
+  "mapa": "09-direito-tributario-e-previdenciario__23"
+ },
+ {
+  "nome": "11-disciplinas",
+  "formato": "feed",
+  "layout": "disciplinas",
+  "titulo": "Do Português\nà [[Aduaneira.]]",
+  "total": {
+   "n": "{{mapas}}",
+   "t": "mapas no total"
+  },
+  "destaque": [
+   "Contabilidade Geral",
+   "Tributário e Previdenciário",
+   "Legislação Tributária",
+   "Legislação Aduaneira"
+  ],
+  "legenda": {
+   "destaque": "Específicos · peso 2",
+   "outros": "Básicos · peso 1"
+  }
+ },
+ {
+  "nome": "oferta",
+  "formato": "feed",
+  "layout": "oferta",
+  "kicker": "Receita Federal · Analista",
+  "titulo": "Todo o edital\nem [[{{mapas}} mapas.]]",
+  "mapas": [
+   "10-legislacao-tributaria__46",
+   "09-direito-tributario-e-previdenciario__01"
+  ],
+  "precoNota": "PDF · uma página por tema",
+  "itens": [
+   "As **{{disciplinas}} disciplinas** do edital",
+   "Lei em vigor no edital, com a **reforma tributária**",
+   "No celular, no tablet ou impresso"
+  ],
+  "garantia": "{{garantia}}"
+ },
+ {
+  "nome": "cada-pagina",
+  "formato": "feed",
+  "layout": "anatomia",
+  "kicker": "Anatomia de um mapa",
+  "titulo": "O que tem em\n[[cada página]]",
+  "mapa": "10-legislacao-tributaria__40",
+  "pontos": [
+   {
+    "x": 0.035,
+    "y": 0.256,
+    "t": "O tema **em uma frase**"
+   },
+   {
+    "x": 0.3,
+    "y": 0.3,
+    "t": "O **esquema** do tema"
+   },
+   {
+    "x": 0.73,
+    "y": 0.27,
+    "t": "**O que a banca quer**"
+   },
+   {
+    "x": 0.035,
+    "y": 0.795,
+    "t": "**Como cai** na prova"
+   }
+  ]
+ },
+ {
+  "nome": "serie",
+  "formato": "feed",
+  "layout": "serie",
+  "kicker": "Série Mapas do Edital",
+  "titulo": "Depois de 12 concursos,\n[[a vez da Receita.]]",
+  "itens": [
+   "TJSP",
+   "TJPB",
+   "PC PE",
+   "Polícia Penal PE",
+   "SEDUC-SP",
+   "Unificado MA",
+   "PM-SP",
+   "DPDF",
+   "PMERJ",
+   "Delegado PCPE",
+   "TRT-MT",
+   "DPE-RN"
+  ],
+  "novo": "Receita Federal · Analista",
+  "sub": "A mesma estrutura em todos: tema, esquema, o que a banca quer e como cai."
+ },
+ {
+  "nome": "no-celular",
+  "formato": "story",
+  "layout": "celular",
+  "kicker": "PDF por disciplina",
+  "titulo": "Revise o edital\n[[no celular.]]",
+  "mapa": "10-legislacao-tributaria__46",
+  "arquivo": "Legislação Tributária.pdf",
+  "pagina": "46 / 60",
+  "sub": "Celular, tablet ou impresso.\nUm tema por página, do começo ao fim do edital."
+ },
+ {
+  "nome": "522",
+  "formato": "story",
+  "layout": "pilha",
+  "n": "{{mapas}}",
+  "unidade": "mapas mentais em PDF",
+  "titulo": "O edital do Analista,\n[[tema por tema.]]",
+  "mapas": [
+   "04-direito-constitucional__49",
+   "08-contabilidade-geral__37",
+   "10-legislacao-tributaria__46",
+   "11-legislacao-aduaneira__54",
+   "09-direito-tributario-e-previdenciario__23"
+  ],
+  "sub": "{{disciplinas}} disciplinas · uma página por tema",
+  "cta": "R$ {{preco}} · link na bio"
+ },
+ {
+  "nome": "datas",
+  "formato": "story",
+  "layout": "marcos",
+  "kicker": "Receita Federal · FGV",
+  "titulo": "A reta final\n[[já tem data.]]",
+  "marcos": [
+   {
+    "data": "18/12/2026",
+    "t": "edital publicado"
+   },
+   {
+    "data": "04/02/2027",
+    "t": "último dia de inscrição"
+   },
+   {
+    "data": "21/03/2027",
+    "t": "prova (data provável)",
+    "destaque": true
+   }
+  ],
+  "sub": "Revise o edital inteiro até lá:\n**{{mapas}} mapas**, um por tema.",
+  "mapa": "08-contabilidade-geral__37",
+  "ctaNota": ""
+ },
+ {
+  "nome": "ec-143",
+  "formato": "story",
+  "layout": "lupa",
+  "kicker": "Legislação atualizada",
+  "titulo": "Reforma tributária\n[[já com EC 143.]]",
+  "sub": "CBS, IBS e Imposto Seletivo pela lei em vigor no edital, de 18/12/2026.",
+  "mapa": "10-legislacao-tributaria__40",
+  "zoom": {
+   "x": 0.712,
+   "y": 0.236,
+   "w": 0.268,
+   "h": 0.215
+  },
+  "rotulo": "O que a banca quer"
+ },
+ {
+  "nome": "aduaneira-64",
+  "formato": "story",
+  "layout": "grade",
+  "pasta": "11-legislacao-aduaneira",
+  "colunas": 4,
+  "n": "64",
+  "rotulo": "mapas de\n[[Legislação Aduaneira]]",
+  "titulo": "Do despacho\nao [[perdimento.]]",
+  "sub": "Regimes especiais, valor aduaneiro, tributos na importação, penalidades e OEA. Peso 2 na prova."
+ },
+ {
+  "nome": "oferta-story",
+  "formato": "story",
+  "layout": "oferta",
+  "titulo": "Revise o edital\n[[inteiro]] na reta final",
+  "mapas": [
+   "10-legislacao-tributaria__40",
+   "11-legislacao-aduaneira__54"
+  ],
+  "itens": [
+   "**{{mapas}} mapas**, {{disciplinas}} disciplinas",
+   "Reforma tributária já com **EC 143**",
+   "No celular ou impresso"
+  ],
+  "garantia": "{{garantia}}",
+  "precoNota": "PDF · uma página por tema"
+ },
+ {
+  "nome": "pegadinha",
+  "formato": "story",
+  "layout": "heroMapa",
+  "kicker": "Em cada um dos {{mapas}} mapas",
+  "titulo": "Onde a FGV\n[[tenta enganar.]]",
+  "sub": "O que a banca quer, a pegadinha do tema e uma afirmativa no estilo da prova.",
+  "mapa": "11-legislacao-aduaneira__54",
+  "mapa2": "09-direito-tributario-e-previdenciario__01",
+  "rot": -6,
+  "boneco": "13_pegadinha"
+ }
+]

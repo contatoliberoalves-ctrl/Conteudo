@@ -1,0 +1,648 @@
+[
+ {
+  "nome": "tweet-peso-dobro",
+  "formato": "feed",
+  "layout": "tweet",
+  "_angulo": "Peso 2 nos Específicos (fato pouco notado) + print do 'O que a banca quer' de split payment",
+  "texto": "ninguém comenta, mas na Receita os Específicos valem **160 dos 220 pontos** da objetiva.\n\nentão eu fiz um mapa por tema. esse é o de split payment, de Legislação Tributária:",
+  "px": 48,
+  "print": {
+   "mapa": "10-legislacao-tributaria__46",
+   "regiao": "banca"
+  },
+  "hora": "21 de dez de 2026"
+ },
+ {
+  "nome": "notas-especificos",
+  "formato": "feed",
+  "layout": "notas",
+  "_angulo": "Checklist de revisão começando pelos Específicos (peso 2), com print do 'Como cai'",
+  "data": "21 de dezembro de 2026 às 22:10",
+  "titulo": "revisão Receita (prova 21/03)",
+  "texto": "Específicos valem o dobro. começar por eles:",
+  "itens": [
+   {
+    "t": "Legislação Tributária · 60 mapas",
+    "feito": true
+   },
+   {
+    "t": "Tributário e Previdenciário · 75 mapas",
+    "feito": true
+   },
+   {
+    "t": "Legislação Aduaneira · 64 mapas"
+   },
+   {
+    "t": "Contabilidade Geral · 42 mapas"
+   }
+  ],
+  "riscar": true,
+  "print": {
+   "mapa": "10-legislacao-tributaria__53",
+   "regiao": "comoCai"
+  },
+  "ts": 60,
+  "px": 40,
+  "depois": "cada mapa: o tema numa frase, o esquema, o que a banca quer e um \"Como cai\" no estilo da FGV. {{mapas}} no total"
+ },
+ {
+  "nome": "zap-11-disciplinas",
+  "formato": "feed",
+  "layout": "zap",
+  "_angulo": "Dor do candidato no grupo de estudos; a resposta é o print do mapa",
+  "grupo": "Grupo de estudos Receita",
+  "sub": "toque para dados do grupo",
+  "data": "HOJE",
+  "msgs": [
+   {
+    "de": "outro",
+    "nome": "~ futura analista",
+    "cor": "#F15C6D",
+    "texto": "gente, como eu vou revisar 11 disciplinas até março??",
+    "hora": "21:42"
+   },
+   {
+    "de": "outro",
+    "nome": "~ concurseiro aduaneiro",
+    "cor": "#53BDEB",
+    "texto": "e ainda tem CBS, IBS, split payment… socorro",
+    "hora": "21:43"
+   },
+   {
+    "de": "eu",
+    "print": {
+     "mapa": "10-legislacao-tributaria__46",
+     "regiao": "comoCai"
+    },
+    "texto": "uma página por tema. olha o de split payment, até o \"Como cai\" tá aí",
+    "hora": "21:45"
+   }
+  ],
+  "px": 37
+ },
+ {
+  "nome": "trash-prescricao",
+  "formato": "feed",
+  "layout": "trash",
+  "_angulo": "Pegadinha real do mapa (prescrição no Tributário x Civil), estilo trash com círculo",
+  "fundo": "#FFE600",
+  "linhas": [
+   {
+    "t": "NO CIVIL É UMA COISA.",
+    "px": 78
+   },
+   {
+    "t": "NO [[TRIBUTÁRIO]] É OUTRA.",
+    "px": 78
+   }
+  ],
+  "print": {
+   "mapa": "09-direito-tributario-e-previdenciario__26",
+   "regiao": "pegadinha",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 721,
+     "y": 837,
+     "w": 64,
+     "h": 16
+    },
+    {
+     "tipo": "risco",
+     "x": 780,
+     "y": 857,
+     "w": 74,
+     "h": 17
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Tá no mapa de decadência e prescrição.",
+    "px": 46
+   },
+   {
+    "t": "{{mapas}} mapas assim · R$ {{preco}} · link na bio",
+    "px": 42,
+    "fundo": "#000",
+    "b": "#FFE600",
+    "cor": "#fff",
+    "hl": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 48
+ },
+ {
+  "nome": "mesa-irpf",
+  "formato": "feed",
+  "layout": "mesa",
+  "_angulo": "Foto de mesa com o mapa de IRPF 2026 impresso e grifado (pegadinha da faixa de 0%)",
+  "mapa": "10-legislacao-tributaria__04",
+  "foco": [
+   860,
+   700
+  ],
+  "escala": 2500,
+  "giro": -5,
+  "cy": 0.62,
+  "marcas": [
+   {
+    "tipo": "marca",
+    "x": 1058,
+    "y": 529,
+    "w": 290,
+    "h": 18
+   },
+   {
+    "tipo": "marca",
+    "x": 722,
+    "y": 860,
+    "w": 290,
+    "h": 18
+   }
+  ],
+  "postit": {
+   "texto": "faixa de 0%\nsegue até\nR$ 2.428,80!",
+   "x": 640,
+   "y": 150,
+   "w": 360,
+   "px": 52,
+   "giro": 6
+  },
+  "cafe": true,
+  "legenda": [
+   {
+    "texto": "a pegadinha do IRPF 2026\ntá [[grifada]] aqui",
+    "fundo": "#fff",
+    "cor": "#111",
+    "hl": "#B58900",
+    "px": 50,
+    "alinha": "left"
+   }
+  ],
+  "pe": [
+   {
+    "texto": "Mapas do Edital Receita · link na bio",
+    "fundo": "#111",
+    "cor": "#fff",
+    "px": 40,
+    "alinha": "left"
+   }
+  ],
+  "cafeX": -150,
+  "cafeY": 1010,
+  "canetaX": 700,
+  "canetaY": 1120
+ },
+ {
+  "nome": "meme-reforma",
+  "formato": "feed",
+  "layout": "meme",
+  "_angulo": "Comparativo meme: material inteiro x um mapa de uma página (reforma tributária)",
+  "titulo": "eu revisando a\nreforma tributária:",
+  "ts": 80,
+  "lado": true,
+  "paineis": [
+   {
+    "rotulo": "pelo material todo",
+    "largura": 330,
+    "pilha": {
+     "altura": 493
+    },
+    "px": 44
+   },
+   {
+    "rotulo": "pelo mapa de [[1 página]]",
+    "largura": 622,
+    "print": {
+     "mapa": "10-legislacao-tributaria__40",
+     "regiao": "tabela"
+    },
+    "px": 44
+   }
+  ],
+  "legenda": "2026 testa, 2027 cobra, 2033 completa.\n{{mapas}} mapas assim · link na bio",
+  "pl": 50,
+  "gap": 44
+ },
+ {
+  "nome": "arquivos-pack",
+  "formato": "feed",
+  "layout": "arquivos",
+  "_angulo": "Prova de volume: a pasta com os 11 PDFs e a contagem de mapas por disciplina",
+  "voltar": "Downloads",
+  "pasta": "Mapas do Edital · Receita",
+  "info": "11 PDFs · {{mapas}} mapas · um tema por página",
+  "colunas": 4,
+  "ts": 60,
+  "abaixo": [
+   {
+    "texto": "R$ {{preco}} · 7 dias de garantia · link na bio",
+    "fundo": "#0A84FF",
+    "cor": "#fff",
+    "px": 40
+   }
+  ],
+  "areaPe": 44
+ },
+ {
+  "nome": "story-quiz-prescricao",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Quiz certo ou errado com a afirmativa do 'Como cai' e o print com o gabarito",
+  "fundo": {
+   "mapa": "09-direito-tributario-e-previdenciario__26",
+   "blur": 30,
+   "veu": "rgba(16,12,30,.62)"
+  },
+  "gap": 36,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "certo ou errado?",
+    "estilo": "forte",
+    "px": 74,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "quiz",
+    "pergunta": "Lei ordinária estadual pode fixar em dez anos o prazo de prescrição do ICMS.",
+    "opcoes": [
+     "Certo",
+     "Errado"
+    ],
+    "certa": 1,
+    "revela": true,
+    "px": 42
+   },
+   {
+    "t": "print",
+    "mapa": "09-direito-tributario-e-previdenciario__26",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": -2,
+    "moldura": 0
+   },
+   {
+    "t": "texto",
+    "texto": "todo mapa tem um \"Como cai\" assim.\nsão {{mapas}}. link na bio",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   }
+  ]
+ },
+ {
+  "nome": "story-contagem",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Contagem regressiva para a prova + 'um tema por página'",
+  "fundo": "linear-gradient(170deg,#2C2350,#1A1430)",
+  "gap": 34,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "o tempo até a prova da Receita:",
+    "px": 50,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "contagem",
+    "titulo": "Prova Receita · Analista",
+    "data": "2027-03-21",
+    "rodape": "21/03/2027 · data provável",
+    "largura": 820
+   },
+   {
+    "t": "texto",
+    "texto": "11 disciplinas nesse tempo só cabem\nse cada tema couber em [[uma página]]",
+    "px": 44,
+    "cor": "#fff",
+    "hl": "#5FE3B6"
+   },
+   {
+    "t": "print",
+    "mapa": "07-fluencia-em-dados__10",
+    "regiao": "inteiro",
+    "largura": 880,
+    "giro": 2,
+    "raio": 14
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-leitor-seletivo",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "Print do PDF aberto no celular com zoom na tabela de alíquotas do Imposto Seletivo",
+  "aparelho": "celular",
+  "mapa": "10-legislacao-tributaria__53",
+  "caixa": [
+   1002,
+   238,
+   378,
+   480
+  ],
+  "altura": 1100,
+  "largura": 760,
+  "fundo": "#F1EEE6",
+  "antes": [
+   {
+    "texto": "dei zoom no mapa do [[Imposto Seletivo]]",
+    "px": 48,
+    "cor": "#111",
+    "hl": "#13805F",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "MP 1.399/2026 e o que a FGV cobra.\ntudo numa página",
+    "px": 42,
+    "fundo": "#111",
+    "cor": "#fff"
+   }
+  ],
+  "distribui": "center",
+  "gap": 40
+ },
+ {
+  "nome": "story-enquete-peso",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Enquete sobre o peso 2 + regra do corte (50% por bloco, sem zerar)",
+  "fundo": "linear-gradient(165deg,#13805F,#0E2A20)",
+  "gap": 30,
+  "itens": [
+   {
+    "t": "figurinha",
+    "tipo": "enquete",
+    "pergunta": "Você sabia que os Específicos valem 160 dos 220 pontos?",
+    "opcoes": [
+     "sabia",
+     "como assim??"
+    ],
+    "largura": 820,
+    "px": 48,
+    "po": 42
+   },
+   {
+    "t": "texto",
+    "texto": "80 questões com **peso 2**.\ne precisa de 50% em cada bloco,\nsem zerar nenhuma disciplina.",
+    "px": 46,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "print",
+    "mapa": "11-legislacao-aduaneira__54",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "08-contabilidade-geral__20",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": 2.5,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "texto",
+    "texto": "Contabilidade, Tributário e Previdenciário,\nLegislação Tributária e Aduaneira: tudo em mapa",
+    "px": 40,
+    "cor": "#fff"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-pov-reforma",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "pov: a reforma tributária está no edital; prints dos mapas de CBS, IS e transição colados",
+  "fundo": {
+   "mapa": "10-legislacao-tributaria__46",
+   "blur": 28,
+   "veu": "rgba(8,24,18,.6)"
+  },
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "pov:",
+    "px": 110,
+    "cor": "#fff",
+    "alinha": "left"
+   },
+   {
+    "t": "texto",
+    "texto": "você abre o edital da Receita e tem\nCBS, IBS, Imposto Seletivo\ne split payment",
+    "px": 48,
+    "fundo": "#fff",
+    "cor": "#111",
+    "alinha": "left"
+   },
+   {
+    "t": "print",
+    "mapa": "10-legislacao-tributaria__46",
+    "regiao": "titulo",
+    "largura": 900,
+    "giro": -3,
+    "raio": 12,
+    "alinha": "flex-start"
+   },
+   {
+    "t": "print",
+    "mapa": "10-legislacao-tributaria__53",
+    "regiao": "titulo",
+    "largura": 860,
+    "giro": 2,
+    "raio": 12,
+    "alinha": "flex-end"
+   },
+   {
+    "t": "print",
+    "mapa": "10-legislacao-tributaria__40",
+    "regiao": "titulo",
+    "largura": 880,
+    "giro": -2,
+    "raio": 12
+   },
+   {
+    "t": "texto",
+    "texto": "tem mapa de cada um.\ncom EC 143 de 2026 e tudo",
+    "px": 46,
+    "fundo": "#5FE3B6",
+    "cor": "#0E2A20",
+    "alinha": "left"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-tablet-um-tema",
+  "formato": "story",
+  "layout": "leitor",
+  "_angulo": "O mapa inteiro aberto no tablet: o que tem em cada página",
+  "aparelho": "tablet",
+  "mapa": "10-legislacao-tributaria__46",
+  "fundo": "linear-gradient(180deg,#5FE3B6,#1FB889)",
+  "antes": [
+   {
+    "texto": "isso aqui é [[um]] tema:",
+    "estilo": "forte",
+    "px": 70,
+    "cor": "#0E2A20",
+    "hl": "#fff",
+    "sombra": false
+   }
+  ],
+  "depois": [
+   {
+    "texto": "o tema numa frase, o esquema,\no que a banca quer e uma questão\nno estilo da prova (o \"Como cai\")",
+    "px": 42,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "texto": "são {{mapas}} páginas assim · R$ {{preco}}",
+    "px": 42,
+    "fundo": "#0E2A20",
+    "cor": "#fff"
+   }
+  ],
+  "figurinhas": [
+   {
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-fluencia-dados",
+  "formato": "story",
+  "layout": "story",
+  "_angulo": "Fluência em Dados (SQL, Python, IA) assusta: print do mapa de SQL",
+  "fundo": "#0D0D0F",
+  "gap": 28,
+  "itens": [
+   {
+    "t": "texto",
+    "texto": "Fluência em Dados no edital da Receita:",
+    "px": 44,
+    "cor": "#fff"
+   },
+   {
+    "t": "texto",
+    "texto": "SQL, PYTHON, IA…\nSOCORRO",
+    "estilo": "forte",
+    "px": 84,
+    "cor": "#5FE3B6"
+   },
+   {
+    "t": "print",
+    "mapa": "07-fluencia-em-dados__10",
+    "caixa": [
+     1035,
+     450,
+     345,
+     196
+    ],
+    "largura": 900,
+    "giro": -2,
+    "raio": 16
+   },
+   {
+    "t": "print",
+    "mapa": "07-fluencia-em-dados__10",
+    "regiao": "comoCai",
+    "largura": 900,
+    "giro": 1.5,
+    "raio": 16
+   },
+   {
+    "t": "texto",
+    "texto": "calma: são 39 mapas, um por tema",
+    "px": 44,
+    "fundo": "#fff",
+    "cor": "#111"
+   },
+   {
+    "t": "figurinha",
+    "tipo": "link",
+    "texto": "Mapas do Edital"
+   }
+  ]
+ },
+ {
+  "nome": "story-trash-ingles",
+  "formato": "story",
+  "layout": "trash",
+  "_angulo": "Regra do corte (não pode zerar disciplina) aplicada a Inglês, trash com círculo",
+  "fundo": "#fff",
+  "linhas": [
+   {
+    "t": "NA RECEITA NÃO PODE ZERAR [[NENHUMA]] DISCIPLINA.",
+    "px": 86
+   },
+   {
+    "t": "nem Inglês.",
+    "px": 86,
+    "cor": "#E3171B"
+   }
+  ],
+  "print": {
+   "mapa": "02-lingua-inglesa__01",
+   "caixa": [
+    700,
+    450,
+    335,
+    182
+   ],
+   "largura": 952,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 740,
+     "y": 539,
+     "w": 262,
+     "h": 15
+    }
+   ]
+  },
+  "legenda": [
+   {
+    "t": "Inglês tem 12 mapas.\nOs outros 510 também tão lá.",
+    "px": 54
+   },
+   {
+    "t": "link na bio",
+    "px": 54,
+    "fundo": "#FFE600"
+   }
+  ],
+  "distribui": "center",
+  "gap": 44
+ }
+]
