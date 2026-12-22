@@ -11474,69 +11474,118 @@
     "slides": [
       {
         "tipo": "capa",
-        "estilo": "jogo",
-        "tema": "blue",
-        "pre": "Direito Constitucional",
-        "xp": "+100 XP",
+        "estilo": "esquema",
+        "tema": "light",
+        "pre": "cola no caderno:",
         "titulo": [
-          "Zere a [[CPI]]",
-          "em 6 fases"
+          "A CPI inteira",
+          "em [[1 esquema]]"
         ],
-        "ts": 142,
-        "inicio": "START",
-        "botao": "▶ PRESS START",
-        "fases": [
+        "sigla": "CPI",
+        "sub": "art. 58 da CF",
+        "centro": [
+          540,
+          800
+        ],
+        "rodapeNota": "arrasta que eu explico →",
+        "ramos": [
           {
-            "t": "Requerimento",
-            "icone": "pencil.png"
+            "t": "Quem cria",
+            "cor": "navy",
+            "pos": [
+              250,
+              470
+            ],
+            "w": 330,
+            "itens": [
+              "Câmara",
+              "Senado",
+              "as duas (CPMI)"
+            ],
+            "curva": -60,
+            "rot": -3
           },
           {
-            "t": "Criação",
-            "icone": "scroll.png"
+            "t": "Requisitos",
+            "cor": "azul",
+            "pos": [
+              830,
+              470
+            ],
+            "w": 330,
+            "itens": [
+              "1/3 dos membros",
+              "fato determinado",
+              "prazo certo"
+            ],
+            "curva": 60,
+            "rot": 3
           },
           {
-            "t": "Composição",
-            "icone": "classical_building.png"
+            "t": "Pode",
+            "cor": "azul",
+            "pos": [
+              215,
+              780
+            ],
+            "w": 300,
+            "alinhar": "centro",
+            "itens": [
+              "quebrar sigilo",
+              "ouvir testemunhas",
+              "pedir documentos"
+            ],
+            "curva": 0,
+            "rot": -2
           },
           {
-            "t": "Investigação",
-            "icone": "magnifying_glass_tilted_left.png",
-            "tam": 130
+            "t": "Não pode",
+            "cor": "vermelho",
+            "pos": [
+              865,
+              780
+            ],
+            "w": 300,
+            "itens": [
+              "prender",
+              "grampear",
+              "busca em casa"
+            ],
+            "curva": 0,
+            "rot": 2,
+            "nota": "só juiz!"
           },
           {
-            "t": "Relatório",
-            "icone": "books.png"
+            "t": "Quem depõe",
+            "cor": "amarelo",
+            "pos": [
+              260,
+              1030
+            ],
+            "w": 320,
+            "itens": [
+              "silêncio",
+              "advogado"
+            ],
+            "curva": 50,
+            "rot": 2
           },
           {
-            "t": "Ministério Público",
-            "icone": "balance_scale.png"
+            "t": "No fim",
+            "cor": "navy",
+            "pos": [
+              820,
+              1020
+            ],
+            "w": 320,
+            "itens": [
+              "relatório",
+              "→ Ministério Público"
+            ],
+            "curva": -50,
+            "rot": -2,
+            "nota": "não julga ninguém"
           }
-        ],
-        "pontos": [
-          [
-            180,
-            680
-          ],
-          [
-            540,
-            730
-          ],
-          [
-            890,
-            670
-          ],
-          [
-            880,
-            1000
-          ],
-          [
-            530,
-            1050
-          ],
-          [
-            190,
-            1000
-          ]
         ]
       },
       {

@@ -430,6 +430,34 @@ const CAPAS = {
       </div>
       ${s.botao ? `<div style="position:absolute;right:70px;bottom:62px;background:#FFD23F;color:${COR.navy};${TITULO};font-size:44px;padding:14px 30px 8px;border-radius:14px;box-shadow:0 8px 0 #C9A21F;z-index:6">${esc(s.botao)}</div>` : ''}${s.botao ? pe(TEMAS.blue).split('\n')[0] : pe(TEMAS.blue)}`;
   },
+  // Esquema: mapa mental de estudo no papel quadriculado. Nó central (sigla) com galhos traçados à mão
+  // (SVG com leve tremor) até 6 nós coloridos; cada nó tem itens em etiquetas e notas manuscritas (Caveat).
+  esquema(s, t) {
+    const R = lista(s.ramos).slice(0, 6), [cx, cy] = s.centro || [540, 790];
+    const cores = { azul: [COR.azul, '#fff'], vermelho: [COR.vermelho, '#fff'], navy: [COR.navy, '#fff'], amarelo: ['#FFD23F', COR.navy] };
+    const MAO = "font-family:'Caveat',cursive;font-weight:700";
+    const galho = r => { const [x, y] = r.pos, mx = (cx + x) / 2 + (r.curva || 0), my = (cy + y) / 2 - (r.curva || 0) * .4;
+      return `<path d="M ${cx} ${cy} Q ${mx} ${my} ${x} ${y}" fill="none" stroke="${(cores[r.cor] || cores.azul)[0]}" stroke-width="9" stroke-linecap="round" filter="url(#tremor)"/>`; };
+    const no = r => { const [x, y] = r.pos, [bg, fg] = cores[r.cor] || cores.azul, w = r.w || 300;
+      const esq = r.alinhar === 'dir' ? x - w + 40 : r.alinhar === 'esq' ? x - 40 : x - w / 2;
+      return `<div style="position:absolute;left:${esq}px;top:${y - 34}px;width:${w}px;z-index:4;display:flex;flex-direction:column;align-items:${r.alinhar === 'dir' ? 'flex-end' : r.alinhar === 'esq' ? 'flex-start' : 'center'};gap:8px">
+        <div style="background:${bg};color:${fg};${TITULO};font-size:40px;line-height:1;padding:12px 18px 8px;border-radius:12px;transform:rotate(${r.rot || 0}deg);box-shadow:0 6px 0 rgba(20,33,58,.22)">${esc(r.t)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:${r.alinhar === 'dir' ? 'flex-end' : r.alinhar === 'esq' ? 'flex-start' : 'center'}">${lista(r.itens).map(i => `<span style="background:#fff;border:2.5px solid ${bg === '#FFD23F' ? COR.navy : bg};color:${COR.navy};font-size:23px;font-weight:700;line-height:1.1;padding:5px 10px;border-radius:8px">${rico(i, t)}</span>`).join('')}</div>
+        ${r.nota ? `<div style="${MAO};font-size:34px;line-height:1;color:${COR.vermelho};transform:rotate(-3deg)">${esc(r.nota)}</div>` : ''}</div>`; };
+    return `<div style="position:absolute;inset:0;background:${COR.off};background-image:linear-gradient(rgba(11,79,216,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(11,79,216,.09) 2px,transparent 2px);background-size:54px 54px;z-index:0"></div>
+      <div style="position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(255,45,85,.35);z-index:0"></div>
+      <svg width="1080" height="1350" style="position:absolute;inset:0;z-index:2"><defs><filter id="tremor"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>${R.map(galho).join('')}</svg>
+      <div style="position:absolute;left:${cx - 150}px;top:${cy - 150}px;width:300px;height:300px;border-radius:50%;background:${COR.navy};box-shadow:0 0 0 14px ${COR.off},0 0 0 24px ${COR.vermelho},0 24px 50px rgba(20,33,58,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5">
+        <div style="${TITULO};font-size:${s.tc || 150}px;line-height:.85;color:#fff">${esc(s.sigla)}</div>
+        ${s.sub ? `<div style="${MAO};font-size:36px;color:#FFD23F;margin-top:6px">${esc(s.sub)}</div>` : ''}</div>
+      ${R.map(no).join('')}
+      <div data-area style="position:absolute;left:130px;right:70px;top:${s.tituloY || 70}px;padding-bottom:10px;z-index:6">
+        ${s.pre ? `<div style="${MAO};font-size:44px;line-height:1;color:${COR.vermelho};transform:rotate(-2deg);margin-bottom:6px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 112}px;line-height:.98;color:${COR.navy}">${lista(s.titulo).map(l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="color:${COR.azul};background:linear-gradient(transparent 58%,#FFD23F 58%,#FFD23F 90%,transparent 90%)">$1</span>`)).join('<br>')}</h1>
+      </div>
+      ${s.rodapeNota ? `<div style="position:absolute;right:70px;bottom:66px;${MAO};font-size:40px;color:${COR.navy};z-index:6">${esc(s.rodapeNota)}</div>` : ''}
+      <div style="position:absolute;left:110px;bottom:72px;background:${COR.azul};color:#fff;font-size:30px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
@@ -1374,7 +1402,7 @@ export function renderCarrossel(c) {
     if (!TEMAS[s.tema]) avisos.push(`slide ${i + 1}: tema "${s.tema}" não existe (use blue, light ou dark)`);
   });
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@500;600;700;800&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Schibsted+Grotesk:wght@500;600;700;800&family=Anton&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;font-family:'Schibsted Grotesk',sans-serif;-webkit-font-smoothing:antialiased}</style></head><body>
 <div id="painel" style="position:relative;width:${n * 1080}px;height:1350px">
 ${slides.map((s, i) => {
