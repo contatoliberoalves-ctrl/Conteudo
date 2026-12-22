@@ -25,7 +25,7 @@ const itens = [
     </div>
     <div style="position:absolute;right:${st ? 60 : 56}px;bottom:${st ? 560 : 250}px">${selo(st ? 330 : 290)}</div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center;color:${C.cr}">
-      <div class="caps" style="font-size:20px;color:${C.ou};margin-bottom:20px">Torta gelada de chocolate · não leva trigo</div>
+      <div class="caps" style="font-size:20px;color:${C.ou};margin-bottom:20px">Torta gelada de chocolate</div>
       ${pedido(C.ou, C.vi3, 'Peça a sua no WhatsApp')}
     </div>`) },
 
@@ -58,7 +58,7 @@ const itens = [
       </div>
     </div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center;color:${C.cr}">
-      <div class="f" style="font-style:italic;font-weight:500;font-size:36px;margin-bottom:22px">Gelada, de chocolate e sem trigo.</div>
+      <div class="f" style="font-style:italic;font-weight:500;font-size:36px;margin-bottom:22px">Gelada e cheia de chocolate.</div>
       ${pedido(C.ou, C.vi3, 'Garanta a sua no WhatsApp')}
     </div>`) },
 
