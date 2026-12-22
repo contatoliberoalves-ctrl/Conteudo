@@ -436,26 +436,34 @@ const CAPAS = {
     const R = lista(s.ramos).slice(0, 6), [cx, cy] = s.centro || [540, 790];
     const cores = { azul: [COR.azul, '#fff'], vermelho: [COR.vermelho, '#fff'], navy: [COR.navy, '#fff'], amarelo: ['#FFD23F', COR.navy] };
     const MAO = "font-family:'Caveat',cursive;font-weight:700";
+    const esc_ = ['lousa', 'azul'].includes(s.fundo);
     const galho = r => { const [x, y] = r.pos, mx = (cx + x) / 2 + (r.curva || 0), my = (cy + y) / 2 - (r.curva || 0) * .4;
-      return `<path d="M ${cx} ${cy} Q ${mx} ${my} ${x} ${y}" fill="none" stroke="${(cores[r.cor] || cores.azul)[0]}" stroke-width="9" stroke-linecap="round" filter="url(#tremor)"/>`; };
-    const no = r => { const [x, y] = r.pos, [bg, fg] = cores[r.cor] || cores.azul, w = r.w || 300;
+      return `<path d="M ${cx} ${cy} Q ${mx} ${my} ${x} ${y}" fill="none" stroke="${esc_ && (r.cor === 'navy' || r.cor === 'azul') ? (r.cor === 'navy' ? '#fff' : COR.azulClaro) : (cores[r.cor] || cores.azul)[0]}" stroke-width="9" stroke-linecap="round" filter="url(#tremor)"/>`; };
+    const no = r => { const [x, y] = r.pos, w = r.w || 300; let [bg, fg] = cores[r.cor] || cores.azul; if (esc_ && r.cor === 'navy') [bg, fg] = ['#fff', COR.navy]; if (s.fundo === 'azul' && r.cor === 'azul') [bg, fg] = [COR.navyFundo, '#fff'];
       const esq = r.alinhar === 'dir' ? x - w + 40 : r.alinhar === 'esq' ? x - 40 : x - w / 2;
       return `<div style="position:absolute;left:${esq}px;top:${y - 34}px;width:${w}px;z-index:4;display:flex;flex-direction:column;align-items:${r.alinhar === 'dir' ? 'flex-end' : r.alinhar === 'esq' ? 'flex-start' : 'center'};gap:8px">
         <div style="background:${bg};color:${fg};${TITULO};font-size:40px;line-height:1;padding:12px 18px 8px;border-radius:12px;transform:rotate(${r.rot || 0}deg);box-shadow:0 6px 0 rgba(20,33,58,.22)">${esc(r.t)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:${r.alinhar === 'dir' ? 'flex-end' : r.alinhar === 'esq' ? 'flex-start' : 'center'}">${lista(r.itens).map(i => `<span style="background:#fff;border:2.5px solid ${bg === '#FFD23F' ? COR.navy : bg};color:${COR.navy};font-size:23px;font-weight:700;line-height:1.1;padding:5px 10px;border-radius:8px">${rico(i, t)}</span>`).join('')}</div>
-        ${r.nota ? `<div style="${MAO};font-size:34px;line-height:1;color:${COR.vermelho};transform:rotate(-3deg)">${esc(r.nota)}</div>` : ''}</div>`; };
-    return `<div style="position:absolute;inset:0;background:${COR.off};background-image:linear-gradient(rgba(11,79,216,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(11,79,216,.09) 2px,transparent 2px);background-size:54px 54px;z-index:0"></div>
-      <div style="position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(255,45,85,.35);z-index:0"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:${r.alinhar === 'dir' ? 'flex-end' : r.alinhar === 'esq' ? 'flex-start' : 'center'}">${lista(r.itens).map(i => `<span style="background:#fff;border:2.5px solid ${bg === '#FFD23F' || bg === '#fff' ? COR.navy : bg};color:${COR.navy};font-size:23px;font-weight:700;line-height:1.1;padding:5px 10px;border-radius:8px">${rico(i, t)}</span>`).join('')}</div>
+        ${r.nota ? `<div style="${MAO};font-size:34px;line-height:1;color:${nota};transform:rotate(-3deg)">${esc(r.nota)}</div>` : ''}</div>`; };
+    const F = { papel: [COR.off, 'linear-gradient(rgba(11,79,216,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(11,79,216,.09) 2px,transparent 2px)', '54px 54px', false],
+      pontos: ['#fff', 'radial-gradient(rgba(20,33,58,.18) 2.5px,transparent 3px)', '40px 40px', false],
+      lousa: [`radial-gradient(120% 90% at 50% 40%,#22324F 0%,${COR.navyFundo} 70%)`, 'linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px)', '54px 54px', true],
+      azul: [`linear-gradient(170deg,${COR.azul},${COR.azulFundo})`, 'linear-gradient(rgba(255,255,255,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.08) 2px,transparent 2px)', '54px 54px', true] }[s.fundo || 'papel'];
+    const tinta = esc_ ? '#fff' : COR.navy, nota = esc_ ? '#FFD23F' : COR.vermelho;
+    return `<div style="position:absolute;inset:0;background:${F[0]};z-index:0"></div><div style="position:absolute;inset:0;background-image:${F[1]};background-size:${F[2]};z-index:0"></div>
+      ${s.fundo && s.fundo !== 'papel' ? '' : `<div style="position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(255,45,85,.35);z-index:0"></div>`}
       <svg width="1080" height="1350" style="position:absolute;inset:0;z-index:2"><defs><filter id="tremor"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>${R.map(galho).join('')}</svg>
-      <div style="position:absolute;left:${cx - 150}px;top:${cy - 150}px;width:300px;height:300px;border-radius:50%;background:${COR.navy};box-shadow:0 0 0 14px ${COR.off},0 0 0 24px ${COR.vermelho},0 24px 50px rgba(20,33,58,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5">
-        <div style="${TITULO};font-size:${s.tc || 150}px;line-height:.85;color:#fff">${esc(s.sigla)}</div>
-        ${s.sub ? `<div style="${MAO};font-size:36px;color:#FFD23F;margin-top:6px">${esc(s.sub)}</div>` : ''}</div>
+      ${s.centroEstilo === 'postit' ? `<div style="position:absolute;left:${cx - 160}px;top:${cy - 150}px;width:320px;height:300px;background:#FFD23F;transform:rotate(-4deg);box-shadow:0 24px 40px rgba(8,16,40,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5"><span style="position:absolute;top:-22px;left:105px;width:110px;height:40px;background:rgba(255,255,255,.55);transform:rotate(3deg)"></span>
+        <div style="${TITULO};font-size:${s.tc || 150}px;line-height:.85;color:${COR.navy}">${esc(s.sigla)}</div>${s.sub ? `<div style="${MAO};font-size:36px;color:${COR.vermelho};margin-top:6px">${esc(s.sub)}</div>` : ''}</div>` : `
+      <div style="position:absolute;left:${cx - 150}px;top:${cy - 150}px;width:300px;height:300px;border-radius:50%;background:${esc_ ? '#fff' : COR.navy};box-shadow:0 0 0 14px ${esc_ ? 'transparent' : COR.off},0 0 0 24px ${COR.vermelho},0 24px 50px rgba(8,16,40,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5">
+        <div style="${TITULO};font-size:${s.tc || 150}px;line-height:.85;color:${esc_ ? COR.navy : '#fff'}">${esc(s.sigla)}</div>
+        ${s.sub ? `<div style="${MAO};font-size:36px;color:${esc_ ? COR.vermelho : '#FFD23F'};margin-top:6px">${esc(s.sub)}</div>` : ''}</div>`}
       ${R.map(no).join('')}
-      <div data-area style="position:absolute;left:130px;right:70px;top:${s.tituloY || 70}px;padding-bottom:10px;z-index:6">
-        ${s.pre ? `<div style="${MAO};font-size:44px;line-height:1;color:${COR.vermelho};transform:rotate(-2deg);margin-bottom:6px">${esc(s.pre)}</div>` : ''}
-        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 112}px;line-height:.98;color:${COR.navy}">${lista(s.titulo).map(l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="color:${COR.azul};background:linear-gradient(transparent 58%,#FFD23F 58%,#FFD23F 90%,transparent 90%)">$1</span>`)).join('<br>')}</h1>
+      <div data-area style="position:absolute;left:${s.fundo && s.fundo !== 'papel' ? 80 : 130}px;right:70px;${s.tituloBaixo ? `bottom:${s.tituloBaixo}px` : `top:${s.tituloY || 70}px`};text-align:${s.tituloAlinhar || 'left'};padding-bottom:10px;z-index:6">
+        ${s.pre ? `<div style="${MAO};font-size:44px;line-height:1;color:${nota};transform:rotate(-2deg);margin-bottom:6px">${esc(s.pre)}</div>` : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 112}px;line-height:.98;color:${tinta}">${lista(s.titulo).map(l => esc(l).replace(/\[\[(.+?)\]\]/g, (esc_ ? `<span style="color:${COR.navy};background:#FFD23F;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone">$1</span>` : `<span style="color:${COR.azul};background:linear-gradient(transparent 58%,#FFD23F 58%,#FFD23F 90%,transparent 90%)">$1</span>`))).join('<br>')}</h1>
       </div>
-      ${s.rodapeNota ? `<div style="position:absolute;right:70px;bottom:66px;${MAO};font-size:40px;color:${COR.navy};z-index:6">${esc(s.rodapeNota)}</div>` : ''}
+      ${s.rodapeNota ? `<div style="position:absolute;right:70px;bottom:66px;${MAO};font-size:40px;color:${tinta};z-index:6">${esc(s.rodapeNota)}</div>` : ''}
       <div style="position:absolute;left:110px;bottom:72px;background:${COR.azul};color:#fff;font-size:30px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
   },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
