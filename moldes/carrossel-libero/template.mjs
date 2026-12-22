@@ -402,6 +402,34 @@ const CAPAS = {
         <div style="${TITULO};font-size:${s.tt || 64}px;line-height:1.06;color:#fff;margin-top:14px">${lista(s.titulo).map(l => rico(l, { ...t, caixa: COR.vermelho })).join('<br>')}</div>
       </div>${lupa}${pe(TEMAS.blue)}`;
   },
+  // Jogo: mapa de fases de videogame. Título no alto e, embaixo, uma trilha pontilhada em S passando por
+  // 6 fases numeradas (ilhas), com objetos 3D (assets/), o "jogador" na fase 1 e o troféu na última.
+  jogo(s, t) {
+    const fases = lista(s.fases).slice(0, 6);
+    const P = s.pontos || [[180, 640], [540, 690], [890, 630], [880, 960], [530, 1010], [190, 960]];
+    let d = `M ${P[0][0]} ${P[0][1]}`;
+    for (let i = 1; i < fases.length; i++) {
+      const [x0, y0] = P[i - 1], [x1, y1] = P[i];
+      d += i === 3 ? ` C ${x0 + 190} ${y0 + 40}, ${x1 + 190} ${y1 - 40}, ${x1} ${y1}` : ` C ${(x0 + x1) / 2} ${y0 + (i % 2 ? 90 : -90)}, ${(x0 + x1) / 2} ${y1 + (i % 2 ? 90 : -90)}, ${x1} ${y1}`;
+    }
+    const ilhas = `<div style="position:absolute;left:40px;right:40px;top:${P[0][1] - 130}px;height:250px;border-radius:125px;background:rgba(255,255,255,.08);border:3px dashed rgba(255,255,255,.18)"></div>
+      <div style="position:absolute;left:40px;right:40px;top:${P[3][1] - 120}px;height:250px;border-radius:125px;background:rgba(255,255,255,.08);border:3px dashed rgba(255,255,255,.18)"></div>`;
+    const nos = fases.map((f, i) => { const [x, y] = P[i], fim = i === fases.length - 1, ini = i === 0;
+      const cor = fim ? '#FFD23F' : COR.vermelho;
+      return `<div style="position:absolute;left:${x - 62}px;top:${y - 62}px;width:124px;height:124px;border-radius:50%;background:#fff;border:10px solid ${cor};box-shadow:0 14px 0 ${fim ? '#C9A21F' : '#B81E3F'},0 26px 40px rgba(8,16,40,.45);display:flex;align-items:center;justify-content:center;${TITULO};font-size:66px;color:${COR.navy};z-index:3">${fim ? '★' : i + 1}</div>
+        <div style="position:absolute;left:${x - 120}px;top:${y + 78}px;width:240px;text-align:center;z-index:4"><span style="display:inline-block;background:${COR.navyFundo};color:#fff;font-size:25px;font-weight:800;padding:6px 14px;border-radius:8px;white-space:nowrap">${esc(f.t)}</span></div>
+        ${f.icone ? `<img src="../assets/${esc(f.icone)}" style="position:absolute;left:${x + 26}px;top:${y - 120}px;width:${f.tam || 110}px;transform:rotate(${i % 2 ? 10 : -10}deg);filter:drop-shadow(0 14px 18px rgba(8,16,40,.4));z-index:5">` : ''}
+        ${ini ? `<div style="position:absolute;left:${x - 150}px;top:${y - 150}px;background:#FFD23F;color:${COR.navy};font-size:22px;font-weight:900;letter-spacing:.12em;padding:6px 12px;border-radius:8px;transform:rotate(-8deg);z-index:6">${esc(s.inicio || 'START')}</div>` : ''}`; }).join('');
+    return `<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.06) 2px,transparent 2px);background-size:60px 60px;z-index:1"></div>
+      <div style="position:absolute;inset:0;z-index:2">${ilhas}
+        <svg width="1080" height="1350" style="position:absolute;inset:0"><path d="${d}" fill="none" stroke="rgba(8,16,40,.35)" stroke-width="26" stroke-linecap="round" transform="translate(0,10)"/><path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 30"/></svg>
+        ${nos}</div>
+      <div data-area style="position:absolute;left:70px;right:70px;top:${s.tituloY || 80}px;padding-bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:6">
+        <div style="display:flex;gap:12px;align-items:center">${s.pre ? `<span style="background:${COR.navyFundo};color:#fff;font-size:26px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:8px">${esc(s.pre)}</span>` : ''}${s.xp ? `<span style="background:#FFD23F;color:${COR.navy};font-size:26px;font-weight:900;padding:9px 16px;border-radius:8px">${esc(s.xp)}</span>` : ''}</div>
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 120}px;line-height:1.02;color:#fff;text-shadow:0 8px 0 rgba(8,16,40,.25)">${lista(s.titulo).map(l => rico(l, { ...t, caixa: COR.vermelho })).join('<br>')}</h1>
+      </div>
+      ${s.botao ? `<div style="position:absolute;right:70px;bottom:62px;background:#FFD23F;color:${COR.navy};${TITULO};font-size:44px;padding:14px 30px 8px;border-radius:14px;box-shadow:0 8px 0 #C9A21F;z-index:6">${esc(s.botao)}</div>` : ''}${s.botao ? pe(TEMAS.blue).split('\n')[0] : pe(TEMAS.blue)}`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>

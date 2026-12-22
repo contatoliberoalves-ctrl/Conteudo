@@ -11474,18 +11474,70 @@
     "slides": [
       {
         "tipo": "capa",
-        "estilo": "vaivem",
+        "estilo": "jogo",
         "tema": "blue",
-        "imagem": "cpi-crime-mesa-ab.jpg",
-        "imagemPos": "62% center",
-        "fotoH": 800,
         "pre": "Direito Constitucional",
+        "xp": "+100 XP",
         "titulo": [
-          "CPI: o que ela",
-          "[[pode]] e o que",
-          "não pode fazer"
+          "Zere a [[CPI]]",
+          "em 6 fases"
         ],
-        "ts": 118
+        "ts": 142,
+        "inicio": "START",
+        "botao": "▶ PRESS START",
+        "fases": [
+          {
+            "t": "Requerimento",
+            "icone": "pencil.png"
+          },
+          {
+            "t": "Criação",
+            "icone": "scroll.png"
+          },
+          {
+            "t": "Composição",
+            "icone": "classical_building.png"
+          },
+          {
+            "t": "Investigação",
+            "icone": "magnifying_glass_tilted_left.png",
+            "tam": 130
+          },
+          {
+            "t": "Relatório",
+            "icone": "books.png"
+          },
+          {
+            "t": "Ministério Público",
+            "icone": "balance_scale.png"
+          }
+        ],
+        "pontos": [
+          [
+            180,
+            680
+          ],
+          [
+            540,
+            730
+          ],
+          [
+            890,
+            670
+          ],
+          [
+            880,
+            1000
+          ],
+          [
+            530,
+            1050
+          ],
+          [
+            190,
+            1000
+          ]
+        ]
       },
       {
         "tipo": "mapa",
