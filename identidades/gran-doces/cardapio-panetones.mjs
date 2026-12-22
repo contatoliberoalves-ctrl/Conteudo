@@ -10,7 +10,9 @@ const U = f => 'file://' + path.join(root, 'fotos-natal', f);
 const bg = (f, pos = 'center') => `background:url(${U(f)}) ${pos}/cover`;
 const C = { vi: '#6D0F1E', vi3: '#3F0610', ou: '#E8CF95', ou2: '#C9A050', cr: '#FAF3EA', rose: '#FBF1F1', choc: '#2B1610', tx: '#2A1216', ve: '#0E3B27', vm: '#B3141E' };
 const WHATS = '(87) 99975-0430', INSTA = '@grandooces';
-const W = 794, H = 1240;
+// node cardapio-panetones.mjs stories → versão 1080×1920 (margens livres no topo e embaixo para a interface do Insta).
+const ST = process.argv[2] === 'stories';
+const W = 794, H = ST ? 1411 : 1240, SB = ST ? 110 : 0;
 
 const PAN = [
   { n: 'Chocotone Recheado', peso: '650 g', f: 'ensaio/033.jpg', g: 1, precos: [['Chocolate Nobre', '119,99'], ['Ninho, Kinder ou Ninho c/ Nutella', '129,99']] },
@@ -38,7 +40,7 @@ const TEMAS = {
 };
 
 function pagina(t, id) {
-  const heroH = 420;
+  const heroH = ST ? 490 : 420;
   const titulo = id.startsWith('v3') ? 'Panetones<br>recheados' : id.startsWith('v5') ? 'Panetones <i style="color:' + C.ou + '">recheados</i>' : 'Panetones <i style="font-weight:400;color:' + C.ou + '">recheados</i>';
   const seloJesus = `<span class="caps" style="font-size:8.5px;letter-spacing:.12em;background:${t.selo[0]};color:${t.selo[1]};padding:3px 8px;border-radius:99px;margin-left:8px;vertical-align:.3em;white-space:nowrap">🎁 + Mini Jesus</span>`;
   const linhas = PAN.map(p => `<div style="display:flex;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid ${t.linha}">
@@ -53,16 +55,16 @@ function pagina(t, id) {
     ${t.moldura ? `<div style="position:absolute;inset:18px;border:1.5px solid ${C.ou2};z-index:3;pointer-events:none"></div>` : ''}
     <div style="position:absolute;top:0;left:0;right:0;height:${heroH}px;${bg(HERO, '50% 45%')}">
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(${t.heroCor},.7) 0%,rgba(${t.heroCor},0) 30%,rgba(${t.heroCor},0) 50%,rgba(${t.heroCor},.95) 100%)"></div>
-      <div style="position:absolute;top:40px;left:0;right:0">${marca(t.marca, 30)}</div>
+      <div style="position:absolute;top:${ST ? 130 : 40}px;left:0;right:0">${marca(t.marca, 30)}</div>
       <div style="position:absolute;left:48px;right:48px;bottom:26px;color:${C.cr};display:flex;align-items:flex-end;justify-content:space-between;gap:20px">
         <div><div class="caps" style="font-size:11px;color:${C.ou};letter-spacing:.35em">Natal 2026 · sob encomenda</div><div style="${t.tit};font-size:${id.startsWith('v3') ? 50 : 62}px;line-height:.95;margin-top:8px">${titulo}</div></div>
         <div style="text-align:right;font-size:13px;line-height:1.35;max-width:210px;opacity:.95">Recheio cremoso<br>do primeiro ao<br>último pedaço 🍫</div></div></div>
     <div style="position:absolute;top:${heroH + 14}px;left:48px;right:48px">${linhas}</div>
-    <div style="position:absolute;top:${heroH + 14 + 5 * 89 + 22}px;left:48px;right:48px;display:flex;gap:14px;height:205px">
+    <div style="position:absolute;top:${heroH + 14 + 5 * 89 + 22}px;left:48px;right:48px;display:flex;gap:14px;height:${ST ? 215 : 205}px">
       ${card(CAIXA, '62% 50%', 'Embalagem inclusa', 'Caixa de presente de alto padrão')}
       ${card(JESUS, '50% 50%', 'Brinde', 'Mini Jesus na compra de um panetone de 650&nbsp;g')}</div>
-    <div style="position:absolute;bottom:${id.startsWith('v1') ? 92 : 84}px;left:0;right:0;text-align:center;font-size:14px"><b style="color:${t.ac}">10% de desconto</b> a partir de 10 unidades</div>
-    <div style="position:absolute;bottom:${id.startsWith('v1') ? 42 : 30}px;left:48px;right:48px;display:flex;align-items:center;justify-content:center;gap:12px;${id.startsWith('v3') ? `background:${C.vi};color:#fff;border-radius:14px;padding:10px` : `border-top:1px solid ${t.linha};padding-top:12px`}">
+    <div style="position:absolute;bottom:${(id.startsWith('v1') ? 92 : 84) + SB}px;left:0;right:0;text-align:center;font-size:14px"><b style="color:${t.ac}">10% de desconto</b> a partir de 10 unidades</div>
+    <div style="position:absolute;bottom:${(id.startsWith('v1') ? 42 : 30) + SB}px;left:48px;right:48px;display:flex;align-items:center;justify-content:center;gap:12px;${id.startsWith('v3') ? `background:${C.vi};color:#fff;border-radius:14px;padding:10px` : `border-top:1px solid ${t.linha};padding-top:12px`}">
       ${zap(id.startsWith('v3') ? '#fff' : t.ac, 20)}<span style="font-size:13px">Peça pelo WhatsApp</span><b style="font-size:20px">${WHATS}</b><span style="opacity:.5">•</span><span class="caps" style="font-size:10px">${INSTA}</span></div></div>`;
 }
 
@@ -70,12 +72,12 @@ const OUT = path.join(root, 'saida', 'cardapios-png'), BUILD = path.join(root, '
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(BUILD, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, proxy: process.env.RENDER_PROXY ? { server: process.env.RENDER_PROXY } : undefined });
 for (const [id, t] of Object.entries(TEMAS)) {
-  const arq = path.join(BUILD, id + '.html');
+  const arq = path.join(BUILD, id + (ST ? '-stories' : '') + '.html');
   fs.writeFileSync(arq, `<!doctype html><html><head>${HEAD}</head><body>${pagina(t, id)}</body></html>`);
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: ST ? 1080 / W : 2 });
   await page.goto('file://' + arq, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('.pg').screenshot({ path: path.join(OUT, `panetones-${id}.png`) });
+  await page.locator('.pg').screenshot({ path: path.join(OUT, `panetones-${id}${ST ? '-stories' : ''}.png`) });
   await page.close(); console.log('✓', id);
 }
 await browser.close();
