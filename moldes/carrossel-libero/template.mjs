@@ -381,6 +381,27 @@ const CAPAS = {
         <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 120}px;line-height:1.04;color:#fff">${lista(s.titulo).map(l => rico(l, { ...TEMAS.dark, caixa: COR.vermelho })).join('<br>')}</h1>
       </div>${pe(TEMAS.dark, true)}`;
   },
+  // Investigação: quadro de pistas. Sigla gigante no meio, 4 bilhetes presos com alfinete nos cantos e
+  // ligados ao centro por linhas vermelhas, e uma lupa 3D (assets/) sobre a sigla.
+  investigacao(s, t) {
+    const notas = lista(s.notas).slice(0, 4);
+    const pos = [[50, 120, -6], [690, 140, 5], [60, 1010, 4], [700, 990, -5]];
+    const cx = 540, cy = s.centroY || 560;
+    const fim = [[250, cy - 170], [830, cy - 170], [200, cy + 330], [880, cy + 330]];
+    const fios = notas.map((_, i) => { const [x, y] = pos[i]; return `<line x1="${x + 165}" y1="${y + 18}" x2="${fim[i][0]}" y2="${fim[i][1]}" stroke="${COR.vermelho}" stroke-width="5" stroke-linecap="round" opacity=".9"/>`; }).join('');
+    const bil = notas.map((n, i) => { const [x, y, r] = pos[i]; return `<div style="position:absolute;left:${x}px;top:${y}px;width:330px;transform:rotate(${r}deg);background:#fff;padding:30px 24px 22px;box-shadow:0 22px 44px rgba(8,16,40,.4);z-index:3">
+        <span style="position:absolute;left:150px;top:-14px;width:30px;height:30px;border-radius:50%;background:${COR.vermelho};box-shadow:0 4px 8px rgba(0,0,0,.35),inset -4px -4px 0 rgba(0,0,0,.18)"></span>
+        <div style="${TITULO};font-size:44px;line-height:.95;color:${COR.azul}">${esc(n.t)}</div>
+        <div style="font-size:24px;font-weight:600;line-height:1.25;color:${COR.navy};margin-top:8px">${esc(n.d)}</div></div>`; }).join('');
+    const lupa = s.lupa ? `<img src="../assets/${esc(s.lupa)}" style="position:absolute;left:${s.lupaX ?? 600}px;top:${s.lupaY ?? 300}px;width:${s.lupaTam || 330}px;transform:rotate(-12deg);filter:drop-shadow(0 30px 40px rgba(8,16,40,.45));z-index:5">` : '';
+    return `<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.5px);background-size:44px 44px;z-index:1"></div>
+      <svg width="1080" height="1350" style="position:absolute;inset:0;z-index:2">${fios}${fim.slice(0, notas.length).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${COR.vermelho}"/>`).join('')}</svg>${bil}
+      <div data-area style="position:absolute;left:80px;right:80px;top:${s.tituloY || 400}px;padding-bottom:16px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:4">
+        ${s.pre ? `<div style="background:${COR.navyFundo};color:#fff;font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:10px 22px">${esc(s.pre)}</div>` : ''}
+        <div data-titulo style="${TITULO};font-size:${s.ts || 330}px;line-height:.86;color:#fff;text-shadow:0 18px 40px rgba(8,16,40,.35);margin-top:10px">${esc(s.sigla)}</div>
+        <div style="${TITULO};font-size:${s.tt || 64}px;line-height:1.06;color:#fff;margin-top:14px">${lista(s.titulo).map(l => rico(l, { ...t, caixa: COR.vermelho })).join('<br>')}</div>
+      </div>${lupa}${pe(TEMAS.blue)}`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
@@ -1104,7 +1125,7 @@ const TIPOS = {
     porSlide.forEach((grupo, g) => xs(grupo.length).forEach((x0, i) => {
       const e = grupo[i], x = g * 1080 + x0, cima = (num % 2) === 0, cor = corLado(e.lado), n = ++num;
       const left = Math.min(Math.max(x - W / 2, g * 1080 + 50), g * 1080 + 1080 - 50 - W);
-      const ultimo = n === et.length;
+      const ultimo = n === et.length && m.aqui !== false;
       est += `<div style="position:absolute;left:${x - 3}px;top:${cima ? Y - 92 : Y}px;width:6px;height:92px;background:${cor}"></div>
         <div style="position:absolute;left:${x - 42}px;top:${Y - 42}px;width:84px;height:84px;border-radius:50%;background:${cor};border:8px solid ${ultimo ? '#FFD23F' : '#fff'};display:flex;align-items:center;justify-content:center;${TITULO};font-size:46px;line-height:1;color:#fff;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.35)">${n}</div>
         <div data-card style="position:absolute;left:${left}px;${cima ? `bottom:${1350 - (Y - 92)}px` : `top:${Y + 92}px`};width:${W}px;background:#fff;border-top:12px solid ${cor};padding:18px 20px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:2">
