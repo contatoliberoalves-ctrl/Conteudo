@@ -38,13 +38,13 @@ function alunosFiltrados() {
 
 PAG['admin'] = () => {
   if (admAcesso === 'carregando') { abreAdmin(); return `<div class="interna"><div class="wrap lock">${simbolo()}<h2>Abrindo o painel…</h2><p class="status">Conferindo o seu acesso.</p></div></div>`; }
-  if (admAcesso !== 'ok') return `<div class="interna"><div class="wrap lock">${simbolo()}<h2>Painel da Eduarda</h2><p class="status">${admAcesso === 'erro' ? esc(admErro) + ' ' : ''}Esta parte é só para quem administra o site. Entre com uma conta que tenha permissão de edição.</p><p style="margin-top:18px"><a class="btn out sm" href="#/">${ic('volta')}Voltar ao site</a></p></div></div>`;
+  if (admAcesso !== 'ok') return `<div class="interna"><div class="wrap lock">${simbolo()}<h2>Painel da Eduarda</h2><p class="status">${admAcesso === 'erro' ? esc(admErro) + ' ' : ''}${USER?.local ? 'Esta é a versão para abrir no computador: o painel funciona com os dados guardados neste aparelho. Para ver o painel, entre abaixo; ele vem com alunos de exemplo (fictícios) para você conhecer as telas.' : 'Esta parte é só para quem administra o site. Entre com uma conta que tenha permissão de edição.'}</p><p style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${USER?.local ? `<button class="btn" data-admlocal>${ic('chave')}Entrar no painel neste aparelho</button>` : ''}<a class="btn out sm" href="#/">${ic('volta')}Voltar</a></p></div></div>`;
   const novosEnv = ENVIOS.filter(e => !e.visto).length;
   const tabs = [['geral', 'Visão geral', 'grafico'], ['alunos', `Alunos · ${ALUNOS.length}`, 'users'], ['conteudo', 'Conteúdo da área', 'livro'], ['depoimentos', `Depoimentos${novosEnv ? ' · ' + novosEnv : ''}`, 'coracao'], ['agenda', 'Agenda', 'cal'], ['site', 'Site', 'config']];
   const corpo = { geral: admGeral, alunos: admAlunos, conteudo: admConteudo, depoimentos: admDepo, agenda: admAgenda, site: admSite }[admAba] || admGeral;
   return `<div class="interna adm"><div class="wrap">
     <div class="sec-h"><div><h2>${new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite'}, <em class="it">Eduarda</em></h2><p>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })} · painel do site</p></div><a class="btn ghost sm" href="#/">${ic('olho')}Ver o site</a></div>
-    <div class="tabs" role="tablist">${tabs.map(([k, t, i]) => `<button role="tab" data-adm="${k}" aria-selected="${admAba === k}">${ic(i)}${t}</button>`).join('')}</div>${corpo()}</div></div>`;
+    ${DB?.local ? `<p class="aviso demo">${ic('pergunta')}<span>Painel neste aparelho${ALUNOS.some(a => a.origem === 'exemplo') ? ': os alunos marcados como <b>exemplo</b> são fictícios, para você ver as telas funcionando' : ''}. Os alunos que se cadastrarem neste mesmo navegador aparecem aqui.</span>${ALUNOS.some(a => a.origem === 'exemplo') ? '<button class="btn ghost sm" data-apaga-ex>Apagar exemplos</button>' : '<button class="btn ghost sm" data-semeia>Carregar exemplos</button>'}<button class="btn ghost sm" data-sai-local>Sair</button></p>` : ''}<div class="tabs" role="tablist">${tabs.map(([k, t, i]) => `<button role="tab" data-adm="${k}" aria-selected="${admAba === k}">${ic(i)}${t}</button>`).join('')}</div>${corpo()}</div></div>`;
 };
 
 function admGeral() {
@@ -68,7 +68,7 @@ function admGeral() {
       <div class="cx rv d1" style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center"><h3 style="margin:0;align-self:flex-start">Por etapa</h3>${donut(fases.map(([r, v], k) => ({ r, v, cor: PAL[k % PAL.length] })), ALUNOS.length, 'alunos')}${legenda(fases.map(([r, v], k) => ({ r, v, cor: PAL[k % PAL.length] })))}</div></div>
     <div class="g2"><div class="cx rv"><h3>Estados com mais alunos</h3>${barras(est.map(([r, v], k) => ({ r, v, t: v, cls: CORES[k % 4] })))}</div>
       <div class="cx rv d1"><h3>Questões que mais derrubam <small>mín. 3 respostas</small></h3>${dificeis.length ? `<div class="chart">${dificeis.map((x, k) => `<div class="br c${(k % 4) + 1}"><div class="nm"><span>${esc(x.q.area)} · ${esc(x.q.tema)}</span><small>${pct(x.ac, x.n)}% de acerto</small></div><div class="b"><i style="width:${pct(x.ac, x.n)}%"></i></div></div>`).join('')}</div>` : '<p class="status">Ainda poucas respostas para comparar.</p>'}</div></div>
-    <div class="cx rv" style="margin-top:18px"><h3>Destaques <small>mais pontos</small></h3><div class="itens-adm">${top.map((a, k) => `<div class="ia"><span class="av">${k + 1}º</span><div><b>${esc(a.nome)}</b><small>${esc(a.estado || '')} · ${esc(FASES[a.fase] || '')} · nível ${nivelDe(a.xp || 0).n}</small></div><b>${a.xp || 0} pts</b></div>`).join('')}</div></div>`}`;
+    ${admJogos()}<div class="cx rv" style="margin-top:18px"><h3>Destaques <small>mais pontos</small></h3><div class="itens-adm">${top.map((a, k) => `<div class="ia"><span class="av">${k + 1}º</span><div><b>${esc(a.nome)}</b><small>${esc(a.estado || '')} · ${esc(FASES[a.fase] || '')} · nível ${nivelDe(a.xp || 0).n}</small></div><b>${a.xp || 0} pts</b></div>`).join('')}</div></div>`}`;
 }
 
 function admAlunos() {
@@ -200,6 +200,10 @@ function admSite() {
 const salvaConfig = async patch => { CONFIG = { ...CONFIG, ...patch }; try { await DB.collection('area').doc('config').set({ tipo: 'config', simbolo: CONFIG.simbolo ?? 0, links: CONFIG.links || {} }); return true; } catch { toast('Não consegui salvar agora.'); return false; } };
 
 function ligaAdmin() {
+  $$('[data-admlocal]').forEach(b => b.onclick = async () => { store.set('ec-adm-local', true); const s = await MEMDB.collection('alunos').doc('exemplo-1').get(); if (!s.exists && !store.get('ec-ex-apagados', false)) semearExemplos(); admAcesso = 'carregando'; admOuvindo = false; render(true); });
+  $$('[data-apaga-ex]').forEach(b => b.onclick = () => { MEMDB.apagarExemplos('alunos'); store.set('ec-ex-apagados', true); toast('Exemplos apagados'); });
+  $$('[data-semeia]').forEach(b => b.onclick = () => { store.set('ec-ex-apagados', false); semearExemplos(); toast('Exemplos carregados'); });
+  $$('[data-sai-local]').forEach(b => b.onclick = () => { store.set('ec-adm-local', false); location.hash = '#/'; location.reload(); });
   $$('[data-adm]').forEach(b => b.onclick = () => { admAba = b.dataset.adm; store.set('ec-adm-aba', admAba); render(true); });
   // alunos
   const bu = $('#fBusca'); if (bu) bu.oninput = () => { filAl.busca = bu.value; const p = bu.selectionStart; render(false); const n = $('#fBusca'); n.focus(); n.setSelectionRange(p, p); };
@@ -237,4 +241,22 @@ function ligaAdmin() {
   $$('[data-simb]').forEach(b => b.onclick = async () => { const k = +b.dataset.simb; SIMB_ATUAL = k; store.set('ec-simb', k); topo(); if (await salvaConfig({ simbolo: k })) toast(`${ic('check')} Símbolo <b>${esc(SIMBOLOS[k].nome)}</b> aplicado`); render(false); });
   const fl = $('#fLinks'); if (fl) fl.onsubmit = async e => { e.preventDefault(); const links = {}; let ruim = false; $$('[data-lk]').forEach(i => { const v = i.value.trim(); if (v && !urlOk(v)) ruim = true; else if (v) links[i.dataset.lk] = v; }); if (ruim) { toast('Os links precisam começar com https://'); return; } if (await salvaConfig({ links })) toast(`${ic('check')} Links salvos`); };
   const vo = $('#verOnb'); if (vo) vo.onclick = () => boasVindas(true);
+}
+
+// jogos: acerto por modo, peças e mitos que mais derrubam, missões e recordes
+function admJogos() {
+  const qs = todasQ(), porId = Object.fromEntries(qs.map(q => [q.id, q])), modo = q => q.tipo === 'peca' ? 'Qual é a peça?' : ehMito(q) ? 'Mito ou verdade' : 'Questões FGV';
+  const m = {}, porQ = {}; let misHoje = 0, misTot = 0;
+  ALUNOS.forEach(a => { Object.entries(a.resp || {}).forEach(([id, r]) => { const q = porId[id]; if (!q) return; const k = modo(q); m[k] = m[k] || { n: 0, ac: 0 }; m[k].n++; if (r.ok) m[k].ac++;
+      if (q.tipo) { porQ[id] = porQ[id] || { n: 0, ac: 0 }; porQ[id].n++; if (r.ok) porQ[id].ac++; } });
+    const ms = Object.keys(a.missoes || {}); misTot += ms.length; if (a.missoes?.[hojeISO()]) misHoje++; });
+  const modos = ['Questões FGV', 'Qual é a peça?', 'Mito ou verdade'].map(k => ({ k, ...(m[k] || { n: 0, ac: 0 }) }));
+  const derruba = Object.entries(porQ).filter(([, v]) => v.n >= 2).map(([id, v]) => ({ q: porId[id], ...v })).sort((a, b) => a.ac / a.n - b.ac / b.n).slice(0, 4);
+  const rel = [...ALUNOS].filter(a => a.relampago).sort((a, b) => b.relampago - a.relampago).slice(0, 3);
+  if (!ALUNOS.length) return '';
+  return `<div class="cx rv" style="margin-top:18px"><h3>Jogos <small>como a turma está indo em cada modo</small></h3>
+    <div class="jg-modos">${modos.map(x => `<div class="jg"><small>${x.k}</small><b>${x.n ? pct(x.ac, x.n) : 0}%</b><span>de acerto · ${x.n} respostas</span><div class="bar"><i style="width:${x.n ? pct(x.ac, x.n) : 0}%"></i></div></div>`).join('')}
+      <div class="jg"><small>Missão do dia</small><b>${misHoje}</b><span>cumpriram hoje · ${misTot} no total</span></div></div>
+    <div class="jg-2"><div><h4>Casos e frases que mais derrubam</h4>${derruba.length ? derruba.map(x => `<div class="ia"><span class="av">${pct(x.ac, x.n)}%</span><div><b>${esc(x.q.desafio || '')}</b><small>${esc(String(x.q.enunciado || '').replace(/\*\*/g, '').slice(0, 110))}…</small></div></div>`).join('') : '<p class="status">Ainda poucas respostas.</p>'}</div>
+      <div><h4>Recordes do Relâmpago</h4>${rel.length ? rel.map((a, k) => `<div class="ia"><span class="av">${k + 1}º</span><div><b>${esc(a.nome)}</b><small>maior combo ${a.maiorCombo || 0}</small></div><b>${a.relampago}</b></div>`).join('') : '<p class="status">Ninguém jogou ainda.</p>'}</div></div></div>`;
 }

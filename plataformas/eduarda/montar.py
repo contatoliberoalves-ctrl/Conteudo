@@ -9,7 +9,7 @@ def dado(nome, arq):
     return f"const {nome} = " + json.dumps(json.loads((S / arq).read_text()), ensure_ascii=False).replace('<', '\\u003c') + ';'
 desc = ("Site da Eduarda Caraciolo, advogada e professora de Direito Civil para a OAB, em rosa chiclete, vinho-amora e creme com papel quadriculado, "
         "títulos em Inter Tight, asterisco, selo-estrela e molduras de seleção. Páginas da 1ª e 2ª fase, repescagem, estatísticas da OAB, artigos em galeria, "
-        "materiais gratuitos em PDF, o que eu indico, depoimentos, perguntas de boas-vindas, área do aluno gamificada com desafios, "
+        "materiais gratuitos em PDF, o que eu indico, depoimentos, perguntas de boas-vindas, área de membros com área do aluno gamificada (missão do dia, relâmpago de mito ou verdade, qual é a peça, trilha do Código, caderno de erros, combo, selos), "
         "gráficos e selos, e painel administrador com alunos, filtros, exportação, conteúdo e agenda.")
 html = f"""<title>Eduarda Caraciolo</title>
 <meta name="claude:search" content="{desc}">
@@ -30,9 +30,12 @@ html = f"""<title>Eduarda Caraciolo</title>
 {dado('ARTIGOS', 'artigos.json')}
 {dado('FATOS', 'fatos.json')}
 {dado('PDFS', 'pdfs.json')}
+{dado('JOGOS', 'jogos.json')}
 {js('base.js')}
+{js('memdb.js')}
 {js('nav.js')}
 {js('paginas.js')}
+{js('jogos.js')}
 {js('aluno.js')}
 {js('admin.js')}
 {js('main.js')}
@@ -41,3 +44,7 @@ html = f"""<title>Eduarda Caraciolo</title>
 """
 (R / 'index.html').write_text(html)
 print('index.html', len(html) // 1024, 'KB')
+# versão só da área de membros (aluno + painel), para abrir fora do Claude
+m = html.replace('<title>Eduarda Caraciolo</title>', '<title>Área de membros · Eduarda Caraciolo</title>').replace('<script>\n{', '<script>\nconst MODO_MEMBROS = true;\n{', 1)
+(R / 'membros.html').write_text(m)
+print('membros.html', len(m) // 1024, 'KB')

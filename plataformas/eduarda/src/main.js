@@ -1,10 +1,12 @@
 // ---------- render e início ----------
+// página inicial da versão só de membros (zip): os dois cartões de entrada
+const membrosHome = () => `<section class="s mb-home"><div class="wrap"><p class="pil sel">Eduarda Caraciolo · Civil para a OAB</p><h1>Área de <em class="it">membros</em>${ast('ah')}</h1><p class="lede">Escolha por onde entrar: a área do aluno, com os jogos de Civil, ou o painel da Eduarda.</p><div class="mb-grid">${cartoesMembros()}</div></div></section>`;
 const TITULOS = { '': 'Eduarda Caraciolo · Direito Civil para a OAB', '1-fase': '1ª fase da OAB', '2-fase': '2ª fase da OAB', repescagem: 'Repescagem', estatisticas: 'Estatísticas sobre a OAB', 'por-que-civil': 'Por que escolher Civil na OAB', indico: 'O que eu indico', gratuitos: 'Materiais gratuitos', artigos: 'Artigos', depoimentos: 'Depoimentos', aluno: 'Área do aluno', admin: 'Painel' };
 function render(anim) {
   const app = $('#app'), y = scrollY, [r, p] = rota(), pag = PAG[r] ? r : '';
   topo();
-  const html = PAG[pag](p);
-  app.innerHTML = html + (pag === 'admin' || pag === 'aluno' ? '' : rodape());
+  const html = typeof MODO_MEMBROS !== 'undefined' && pag === '' ? membrosHome() : PAG[pag](p);
+  app.innerHTML = html + (pag === 'admin' || pag === 'aluno' || typeof MODO_MEMBROS !== 'undefined' ? '' : rodape());
   document.title = pag === 'artigo' ? (artigosDe().find(a => a.id === p)?.titulo || 'Artigo') + ' · Eduarda Caraciolo' : (pag ? TITULOS[pag] + ' · Eduarda Caraciolo' : TITULOS['']);
   liga(app);
   if (!anim) { app.classList.add('sem-anim'); app.querySelectorAll('.rv').forEach(e => e.classList.add('vis'));
@@ -31,5 +33,5 @@ let rvT = 0;
 addEventListener('scroll', () => { $('#topo').classList.toggle('sc', scrollY > 8);
   if (!rvT) rvT = setTimeout(() => { rvT = 0; $$('.rv:not(.vis)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight) { e.classList.add('vis'); e.querySelectorAll('[data-conta]').forEach(contar); } }); }, 250); }, { passive: true });
 render(true);
-if (rota()[0] === '') setTimeout(() => boasVindas(false), 700);
+if (rota()[0] === '' && typeof MODO_MEMBROS === 'undefined') setTimeout(() => boasVindas(false), 700);
 caps().then(() => { if (DB) ouvirArea(); });
