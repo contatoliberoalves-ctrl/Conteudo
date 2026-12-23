@@ -18,8 +18,9 @@ cada uma, para quem for gerar ou revisar posts saber o que copiar.
 5. **Sempre um objeto gráfico:** moldura de seleção com alças nos cantos, cards de post do Instagram
    inclinados, celular, janela de programa com barra de título, pasta de arquivo, ficha/crachá,
    tira de cabine de fotos, nuvem, selo-estrela, asterisco gordo, microtexto em colunas nas bordas.
-6. **Foto da pessoa recortada** (sem fundo), grande, saindo pela borda de baixo, sobre um selo-estrela
-   ou bloco de cor; ou foto inteira dentro de uma moldura (janela, polaroid, tríptico com alças).
+6. **Foto da pessoa** reta, inteira, numa moldura (retângulo com alças, janela, polaroid, tríptico), como na
+   ref-03. Para a Eduarda, não usamos recorte de fundo nem selo atrás dela: o recorte automático das fotos
+   dela fica com sobra e cara de montagem.
    **Nunca** uma faixa de foto de ponta a ponta cortando a cabeça, e nunca texto em cima do rosto.
 7. **Cabeçalho e rodapé discretos:** nome à esquerda, selo-estrela pequeno no centro, frase à direita;
    rodapé com @ e página.
