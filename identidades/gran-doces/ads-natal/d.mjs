@@ -80,6 +80,21 @@ const itens = [
       </div>
     </div>
     <div style="position:absolute;left:0;right:0;bottom:${B(st)}px;text-align:center">${pedido(C.vi, C.cr, 'Peça no WhatsApp')}<div class="caps" style="font-size:18px;color:${C.vi};margin-top:16px">${INSTA}</div></div>`); } },
+  // 5. Aviso: fatias esgotadas, nova fornada amanhã (23/12).
+  { id: 'marlene-esgotada', fn: (w, h, st) => pg(w, h, `${bg(FOTO.tortaLado, st ? 'center 55%' : 'center 62%')}`, `
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,5,12,.88) 0%,rgba(40,5,12,.35) ${st ? 34 : 30}%,rgba(40,5,12,.35) 55%,rgba(40,5,12,.94) 100%)"></div>
+    <div style="position:absolute;top:${T(st)}px;left:0;right:0;text-align:center;color:${C.cr}">
+      ${marca(C.ou, 36)}
+      <div class="f" style="font-weight:900;font-size:${st ? 92 : 82}px;line-height:1;margin-top:${st ? 60 : 36}px">Fatias da<br><i style="font-weight:600;color:${C.ou}">${NOME.replace('Torta ', '')}</i></div>
+    </div>
+    <div style="position:absolute;top:${st ? 760 : 470}px;left:0;right:0;display:flex;justify-content:center">
+      <div style="transform:rotate(-9deg);border:10px solid ${C.vm};color:${C.vm};background:rgba(255,248,240,.93);padding:${st ? '22px 46px' : '18px 40px'};border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.45);outline:3px solid ${C.vm};outline-offset:-22px">
+        <div style="font-family:Anton;font-size:${st ? 150 : 128}px;line-height:1;letter-spacing:.04em">ESGOTADAS</div></div></div>
+    <div style="position:absolute;left:60px;right:60px;bottom:${B(st)}px;text-align:center;color:${C.cr}">
+      <div class="f" style="font-weight:800;font-size:${st ? 60 : 52}px;line-height:1.08">Amanhã teremos uma<br><i style="font-weight:500;color:${C.ou}">nova fornada!</i></div>
+      <div style="font-size:${st ? 32 : 28}px;margin:${st ? 22 : 16}px 0 ${st ? 34 : 26}px;opacity:.95">Encomende e garanta a sua 🍫</div>
+      ${pedido(C.ou, C.vi3, 'Encomende pelo WhatsApp')}
+    </div>`) },
 ];
 
 await render('d', itens);
