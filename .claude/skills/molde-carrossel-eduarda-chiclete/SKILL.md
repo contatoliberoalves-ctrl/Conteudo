@@ -8,6 +8,9 @@ description: Gera carrosséis e posts de tela única da Eduarda Caraciolo (Advog
 Pasta: `moldes/carrossel-eduarda-chiclete/`. O visual está em `template.mjs`; para gerar posts só se edita `dados.json`. Campos de cada tipo de slide: `README.md` da pasta.
 
 ## Regras da marca
+- **Siga as referências.** Antes de criar ou mudar um post, leia `moldes/carrossel-eduarda-chiclete/REFERENCIAS.md` (regras e as 20 telas; as imagens ficam em `referencias/`, fora do git). Mudar só se for para melhor. Depois de gerar, rode a revisão (agente `revisor-eduarda`, em `.claude/agents/`) e aplique o que ele apontar antes de mostrar.
+- **Fotos dela com recorte.** Rode `python3 recortar.py` (precisa de `pip install rembg onnxruntime scipy`) para criar `fotos/recorte-*.png`. Em `capa` com `foto` e em `fotoCheia`, a foto dela vira pessoa recortada sobre um selo-estrela, com o título em cima e o `texto` (ou o `kicker`) numa moldura de seleção ao lado (`fotoLado: "esq"` inverte). Fotos sem recorte bom (filme, lugar, `apontando`, `duvida`, `escrevendo`, `brinde`, casal) entram numa janela de programa com barra de título (`janela: "nome"` troca o nome do arquivo); `estiloFoto: "janela"` força a janela mesmo com recorte. Nunca uma faixa de foto de ponta a ponta.
+- Sem emoji: o molde tira emojis dos textos.
 - Só as cores do molde (rosa chiclete, rosa forte, vinho-amora, creme, blush, tinta) e as fontes dele (Inter Tight, Space Mono, Caveat só na `*cursiva*`). Não traga cor nem fonte nova.
 - Alterne os fundos para dar ritmo no feed: capa `rosa` (ou `creme`/`vinho` com foto), miolo alternando `creme`, `rosa`, `blush` e `vinho`, CTA `vinho`. Evite dois slides seguidos com o mesmo fundo forte.
 - Título curto e grande, com 1 ou 2 palavras em `{destaque}`. O asterisco `(*)` entre palavras do título é um enfeite da marca: no máximo um por slide, e só na capa ou em frase de efeito.

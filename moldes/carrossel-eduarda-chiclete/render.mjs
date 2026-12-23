@@ -19,6 +19,8 @@ fs.mkdirSync(buildDir, { recursive: true });
 const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat(['carrossel-eduarda-pop', 'carrossel-eduarda', 'carrossel-eduarda-diva', 'post-eduarda', 'carrossel-eduarda-moderno'].flatMap(m => ['fotos', 'imagens'].map(p => path.join(root, '..', m, p))));
 const achar = nome => pastas.map(p => path.join(p, nome)).find(f => fs.existsSync(f));
 
+// recortes que saem com sobra de mesa ou sem fundo de verdade (selfie, silhueta): ficam como foto inteira
+const RUINS = new Set(['apontando', 'duvida', 'escrevendo', 'brinde', 'casal-por-do-sol', 'casamento-amigos']);
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
@@ -31,6 +33,7 @@ for (const c of dados) {
   for (const s of c.slides) { for (const k of ['foto', 'foto2']) if (s[k]) nomes.add(s[k]); for (const x of s.fotos || []) if (x.foto) nomes.add(x.foto); }
   const imgs = {};
   for (const n of nomes) { const f = achar(n); if (f) imgs[n] = 'file://' + f; }
+  for (const n of nomes) { const r = n.match(/^eduarda-(.+)\.\w+$/); const f = r && achar(`recorte-${r[1]}.png`); if (f && !RUINS.has(r[1])) imgs['#r:' + n] = 'file://' + f; }
   const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
@@ -63,6 +66,9 @@ for (const c of dados) {
       const base = corpo.map(e => parseFloat(getComputedStyle(e).fontSize));
       for (let k = 1; estoura(a) && base.some(b => b - k >= 24); k++) corpo.forEach((e, j) => (e.style.fontSize = Math.max(24, base[j] - k) + 'px'));
       if (estoura(a)) out.push(`slide ${n}: o texto não cabe (encurte ou divida o slide)`);
+      // cresce o título quando sobra muito espaço (as referências usam o título enorme, ocupando o slide)
+      if (t && !estoura(a)) { const base = parseFloat(t.style.fontSize), alto = () => { const r = a.getBoundingClientRect(); let h = 0; [...a.children].forEach(c => { const q = c.getBoundingClientRect(); h += q.height; }); return h / r.height; };
+        let px = base; while (px < base * 2.2 && alto() < 0.86) { px += 4; t.style.fontSize = px + 'px'; if (estoura(a)) { px -= 4; t.style.fontSize = px + 'px'; break; } } }
       });
     });
     return out;
