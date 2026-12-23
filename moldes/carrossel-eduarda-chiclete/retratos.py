@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 R = pathlib.Path(__file__).parent / 'fotos'
 # nome: (estúdio?, uso)  uso: 'aula' = posts de aula/OAB; 'vida' = bastidores e vida pessoal
-FOTOS = {'gesticulando': (True, 'aula'), 'joinha': (True, 'aula'), 'duvida': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
+FOTOS = {'blazer': (False, 'aula'), 'rindo': (True, 'aula'), 'gesticulando': (True, 'aula'), 'joinha': (True, 'aula'), 'duvida': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
          'casamento-amigos': (False, 'vida'), 'brinde': (False, 'vida'), 'noiva': (False, 'vida')}
 casc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 casc2 = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')

@@ -38,8 +38,9 @@ const svg = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 const barraIG = () => `<div class="barra-ig">${['casa', 'lupa', 'mais', 'cor', 'user'].map(k => svg(k)).join('')}</div>`;
 
 // área com ajuste automático: título (data-titulo) e corpo (data-corpo)
+let TS_FIXO = false;
 const semEmoji = s => String(s ?? '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/ +\n/g, '\n').trim();
-const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
+const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo ${TS_FIXO ? 'data-fixo' : ''} style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
 const par = (t, cls = 'txt') => t ? `<p class="${cls}" data-corpo>${fmt(t)}</p>` : '';
 const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><i></i><p data-corpo>${fmt(t)}</p></div>` : '';
 const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
@@ -62,7 +63,7 @@ function fotoLayout(s, f, imgs, ehCapa) {
   // ela recortada ao lado do título, como em "Seja bem-vinda!" (referência 21)
   if (est === 'pessoa' && P) return `<div class="ps-blocos"><i></i><i></i></div>${ast(COR.rosa, 'ps-ast')}
     ${s.texto ? `<div class="tracejado ps-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p></div>` : ''}
-    <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}">
+    <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}" style="${s.alturaPessoa ? `height:${s.alturaPessoa}px;bottom:${s.baixoPessoa ?? -40}px` : ''}">
     <div class="area ps-tit ${s.fotoLado === 'esq' ? 'esq' : ''}" data-area>${tit(s.titulo, s.ts || 136)}${par(s.sub, 'txt ps-sub')}</div>`;
   // ela grande no centro, título branco em cima do corpo, nunca do rosto (referência 22, "Eu sou a Dani")
   if (est === 'apresenta' && P) return `${ast(COR.rosa, 'ap-ast')}<div class="ap-cores"><i></i><i></i><i></i></div>${micro(s.titulo, 'ap-micro')}
@@ -88,6 +89,7 @@ function fotoLayout(s, f, imgs, ehCapa) {
 }
 
 function corpo(s, c, imgs, n, total, avisos) {
+  TS_FIXO = !!s.ts;
   const t = s.tipo || 'texto';
   const F = k => s[k] ? (imgs[s[k]] || (avisos.push(`slide ${n}: falta a foto ${s[k]}`), '')) : null;
   switch (t) {
