@@ -7,7 +7,7 @@
       {
         "tipo": "capa",
         "fundo": "creme",
-        "kicker": "Lei 11.804/2008 **sem juridiquês**",
+        "kicker": "Lei 11.804/2008",
         "titulo": "Alimentos gravídicos:\npensão {antes} do\nbebê (*) nascer"
       },
       {
@@ -63,15 +63,11 @@
     "origem": "carrossel-eduarda-pop/repescagem-mito-verdade",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "vinho",
-        "foto": "eduarda-surpresa.jpg",
-        "fotoPos": "57% 35%",
         "kicker": "6 frases sobre a **repescagem**",
         "titulo": "Mito\nou {verdade?}",
-        "ts": 150,
-        "selo2": "OAB 48",
-        "janela": "repescagem"
+        "ts": 150
       },
       {
         "tipo": "item",
@@ -133,14 +129,11 @@
     "origem": "carrossel-eduarda-pop/recursos-vde-correcao-injusta",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "rosa",
-        "foto": "eduarda-surpresa.jpg",
         "kicker": "Recursos · 2ª fase da OAB",
         "titulo": "Sua correção\n{foi injusta?}",
-        "texto": "O Método VDE pode te ajudar",
-        "fotoLado": "esq",
-        "janela": "recursos"
+        "texto": "O Método VDE pode te ajudar"
       },
       {
         "tipo": "texto",
@@ -288,13 +281,11 @@
     "origem": "carrossel-eduarda-pop/heranca-segunda-fase-capa-foto",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "creme",
-        "foto": "eduarda-guarda-chuva.jpg",
         "kicker": "Sucessões na 2ª fase",
         "titulo": "4 temas de herança que a {banca adora}",
-        "texto": "e o artigo de cada um",
-        "janela": "heranca"
+        "texto": "e o artigo de cada um"
       },
       {
         "tipo": "texto",
@@ -353,14 +344,11 @@
     "origem": "carrossel-eduarda-pop/adocao-mito-verdade-capa-foto",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "vinho",
-        "foto": "eduarda-joinha.jpg",
         "kicker": "ECA",
         "titulo": "Adoção: {mito} ou verdade?",
-        "texto": "5 frases que eu mais escuto",
-        "fotoLado": "esq",
-        "janela": "adocao"
+        "texto": "5 frases que eu mais escuto"
       },
       {
         "tipo": "texto",
@@ -430,7 +418,7 @@
         "foto": "filme-cher-dionne-telefone.jpg",
         "kicker": "Direito de Família",
         "titulo": "União estável\n{ou} casamento?",
-        "texto": "O que muda de verdade entre os dois.",
+        "texto": "O que muda entre os dois.",
         "janela": "uniao_ou_casamento"
       },
       {
@@ -491,7 +479,7 @@
         "kicker": "Ficou em dúvida sobre a sua situação?",
         "titulo": "Vamos {conversar}",
         "texto": "Me chama no direct.",
-        "botao": "Link na bio",
+        "botao": "Me chama no direct",
         "fundo": "vinho"
       }
     ]
@@ -555,7 +543,7 @@
         "foto": "filme-cher-computador.jpg",
         "fotoPos": "55% center",
         "fundo": "creme",
-        "titulo": "4 coisas que você NUNCA deve fazer na 2ª fase de Civil 💅 📚",
+        "titulo": "4 hábitos que {tiram ponto}\nna 2ª fase de Civil",
         "ts": 84
       },
       {
@@ -604,7 +592,7 @@
         "tipo": "destaque",
         "fundo": "rosa",
         "titulo": "qual desses você {já} fez?",
-        "texto": "Sem julgamentos! Me conta aqui 👇"
+        "texto": "Me conta aqui."
       }
     ]
   },
@@ -678,7 +666,7 @@
         "fundo": "creme",
         "kicker": "Direito Civil",
         "titulo": "Prescrição ou\n{decadência}?",
-        "texto": "O truque de **1 segundo** pra nunca mais confundir.",
+        "texto": "Como eu separo os dois na hora da prova.",
         "itens": [
           "Onde a lei esconde **cada prazo**",
           "O que **cada uma** extingue",
@@ -745,7 +733,6 @@
         "fundo": "vinho",
         "kicker": "2ª fase de Civil",
         "titulo": "4 erros que\n{tiram ponto}\nna sua peça",
-        "texto": "E dá pra evitar com **5 minutos** de revisão.",
         "itens": [
           "Errar o **endereçamento**",
           "Copiar o **artigo inteiro**",
@@ -754,32 +741,32 @@
         ]
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-surpresa.jpg",
-        "fotoPos": "center 20%",
-        "legenda": "**Errar o endereçamento,**\na peça começa por ele e o\nerro aparece logo na 1ª linha.",
-        "fundo": "creme"
+        "tipo": "item",
+        "fundo": "creme",
+        "numero": 1,
+        "titulo": "Errar o endereçamento",
+        "texto": "A peça começa por ele e o erro aparece logo na 1ª linha."
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-duvida.jpg",
-        "fotoPos": "center 20%",
-        "legenda": "**Copiar o artigo inteiro,**\ncite e explique como ele\nse aplica ao caso.",
-        "fundo": "rosa"
+        "tipo": "item",
+        "fundo": "rosa",
+        "numero": 2,
+        "titulo": "Copiar o artigo inteiro",
+        "texto": "Cite e explique como ele se aplica ao caso."
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-explicando.jpg",
-        "fotoPos": "center 20%",
-        "legenda": "**Inventar dados,** use só o que\no enunciado dá e deixe o resto\ncom reticências.",
-        "fundo": "creme"
+        "tipo": "item",
+        "fundo": "creme",
+        "numero": 3,
+        "titulo": "Inventar dados",
+        "texto": "Use só o que o enunciado dá e deixe o resto com reticências."
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-apontando.jpg",
-        "fotoPos": "center 30%",
-        "legenda": "**Pedidos genéricos,**\nfaça um por um, como\nno seu checklist.",
-        "fundo": "vinho"
+        "tipo": "item",
+        "fundo": "vinho",
+        "numero": 4,
+        "titulo": "Pedidos genéricos",
+        "texto": "Faça um por um, como no seu checklist."
       },
       {
         "tipo": "destaque",
@@ -799,7 +786,6 @@
         "fundo": "rosa",
         "kicker": "OAB 2ª fase",
         "titulo": "Por que escolher\n{Direito Civil}?",
-        "texto": "E mais **4 motivos** pra escolher a matéria sem medo.",
         "itens": [
           "Você já estudou a matéria **inteira**",
           "As peças **se repetem**",
@@ -809,7 +795,6 @@
       {
         "tipo": "item",
         "numero": 1,
-        "fala": "Achei que ia começar do zero, mas eu já sabia muita coisa!",
         "titulo": "Você já estudou Civil a faculdade inteira",
         "texto": "Parte geral, obrigações, contratos, família e sucessões: você chega na 2ª fase com **anos de base**.",
         "tags": [
@@ -824,7 +809,6 @@
       {
         "tipo": "item",
         "numero": 2,
-        "fala": "Então dá pra treinar o que mais cai!",
         "titulo": "As peças se repetem",
         "texto": "Do 2º ao 46º exame, a **apelação caiu 8 vezes**, os embargos de terceiro 5, o agravo de instrumento e a contestação 4 cada.",
         "tags": [
@@ -838,7 +822,6 @@
       {
         "tipo": "item",
         "numero": 3,
-        "fala": "Parece história de gente que eu conheço.",
         "titulo": "Os casos são do dia a dia",
         "texto": "Contrato, aluguel, família, herança, indenização: você entende o problema **na primeira leitura**.",
         "tags": [
@@ -853,7 +836,6 @@
       {
         "tipo": "item",
         "numero": 4,
-        "fala": "Estudo uma vez e uso pra sempre.",
         "titulo": "Serve pra advocacia toda",
         "texto": "O que você treina para a prova é **o que chega no escritório** depois da carteira.",
         "tags": [
@@ -868,7 +850,6 @@
       {
         "tipo": "item",
         "numero": 5,
-        "fala": "Eu só preciso saber onde procurar!",
         "titulo": "O Vade Mecum vira seu mapa",
         "texto": "Código Civil e CPC organizados por tema: na prova, você **consulta** em vez de depender só da memória.",
         "tags": [
@@ -881,7 +862,6 @@
       {
         "tipo": "item",
         "numero": 6,
-        "fala": "Treino não vai faltar.",
         "titulo": "Tem prova de sobra pra treinar",
         "texto": "São **45 peças** cobradas do 2º ao 46º exame, todas com o padrão de resposta da FGV pra você corrigir o seu treino.",
         "tags": [
@@ -894,7 +874,6 @@
       {
         "tipo": "item",
         "numero": 7,
-        "fala": "Entendi a lógica, achei a peça.",
         "titulo": "A lógica das peças se repete",
         "texto": "Decisão interlocutória pede **agravo de instrumento**; sentença pede **apelação**; terceiro com bem constrito vai de **embargos de terceiro**.",
         "tags": [
@@ -907,7 +886,7 @@
       {
         "tipo": "cta",
         "kicker": "Já decidiu?",
-        "titulo": "Civil é pra {você} sim",
+        "titulo": "Vai de {Civil} comigo?",
         "texto": "Comenta CIVIL se essa é a sua matéria da 2ª fase.",
         "botao": "Comentar CIVIL (*)",
         "fundo": "vinho"
@@ -924,7 +903,7 @@
         "fundo": "creme",
         "kicker": "OAB 2ª fase",
         "titulo": "Civil na 2ª fase\né {difícil}?",
-        "texto": "Vamos desmontar 5 mitos que afastam você da melhor matéria."
+        "texto": "5 coisas que eu ouço sobre Civil e que não são verdade."
       },
       {
         "tipo": "texto",
@@ -936,14 +915,14 @@
       {
         "tipo": "texto",
         "kicker": "Mito 2: “Processo Civil assusta”",
-        "titulo": "O CPC vira {seu aliado}",
-        "texto": "Endereçamento, cabimento e pedidos seguem uma **estrutura que se repete** de prova em prova. Com treino, vira automático.",
+        "titulo": "O CPC tem {estrutura fixa}",
+        "texto": "Endereçamento, cabimento e pedidos seguem uma **estrutura que se repete** de prova em prova.",
         "fundo": "rosa"
       },
       {
         "tipo": "texto",
         "kicker": "Mito 3: “Só passa quem já advoga”",
-        "titulo": "Método ganha de {experiência}",
+        "titulo": "Cabimento se aprende {treinando}",
         "texto": "O que mais faz diferença é **reconhecer o cabimento da peça** antes de decorar esqueleto. Isso se aprende treinando.",
         "fundo": "creme"
       },
@@ -978,7 +957,7 @@
       {
         "tipo": "cta",
         "kicker": "E aí, vai de Civil?",
-        "titulo": "Bora de {Civil} comigo",
+        "titulo": "Vai de {Civil} comigo?",
         "texto": "Salva e manda pra quem ainda está em dúvida.",
         "botao": "Salvar e compartilhar (*)",
         "fundo": "vinho"
@@ -995,7 +974,7 @@
         "fundo": "vinho",
         "kicker": "Direito Civil",
         "titulo": "15 casos\n{autorais}",
-        "texto": "Treine a 2ª fase de Civil: leia o caso e descubra **qual é a peça**."
+        "texto": "Leia o caso e responda: **qual é a peça?**"
       },
       {
         "tipo": "caso",
@@ -1107,7 +1086,7 @@
         "fundo": "rosa",
         "kicker": "Direito Civil",
         "titulo": "Gabarito dos\n{casos autorais}",
-        "texto": "Confere as 15 respostas e conta quantas você acertou."
+        "texto": "Confira as respostas dos 15 casos."
       },
       {
         "tipo": "gabarito",
@@ -1270,7 +1249,7 @@
         "tipo": "cta",
         "kicker": "Me conta nos comentários",
         "titulo": "Qual ampliação {você quer} que a banca faça?",
-        "texto": "👇",
+        "texto": "Responde aqui nos comentários.",
         "fundo": "vinho"
       }
     ]
@@ -1281,12 +1260,10 @@
     "origem": "carrossel-eduarda-pop/recursos-civeis-capa",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "rosa",
-        "foto": "eduarda-sorrindo.jpg",
         "kicker": "2ª fase da OAB",
-        "titulo": "Como recorrer\n{do resultado}",
-        "janela": "recursos"
+        "titulo": "Como recorrer\n{do resultado}"
       },
       {
         "tipo": "texto",
@@ -1317,7 +1294,7 @@
       },
       {
         "tipo": "texto",
-        "kicker": "O segredo",
+        "kicker": "Na prática",
         "titulo": "Mostre {onde está}",
         "texto": "Não basta dizer que merece a nota. Aponte a **página e as linhas** em que você escreveu o que o padrão pede e explique por que sua resposta **equivale** a ele.",
         "fundo": "vinho"
@@ -1333,7 +1310,7 @@
       {
         "tipo": "cta",
         "kicker": "Quer ajuda com o seu?",
-        "titulo": "Submeta sua prova pra {análise do Método VDE}",
+        "titulo": "Quer a {análise do Método VDE}?",
         "texto": "Clica no link da bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
@@ -1346,19 +1323,16 @@
     "origem": "carrossel-eduarda-pop/vde-civil-motivos",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "creme",
-        "foto": "eduarda-joinha.jpg",
         "kicker": "Repescagem OAB 48",
-        "titulo": "6 motivos pra entrar no\n{VDE Civil}",
-        "fotoLado": "esq",
-        "janela": "vde_civil"
+        "titulo": "6 motivos pra entrar no\n{VDE Civil}"
       },
       {
         "tipo": "texto",
         "kicker": "Sua segunda chance",
         "titulo": "Você já {passou} na 1ª fase",
-        "texto": "Na repescagem, quem passou na 1ª fase do 47º faz **só a 2ª fase** do 48º, em **28/02/2027**. Agora é hora de estudar Civil **com método**, não de recomeçar do zero.",
+        "texto": "Na repescagem, quem passou na 1ª fase do 47º faz **só a 2ª fase** do 48º, em **28/02/2027**. Agora é estudar Civil **com método**, a partir do que você já sabe.",
         "fundo": "creme"
       },
       {
@@ -1386,14 +1360,14 @@
         "tipo": "item",
         "numero": 4,
         "titulo": "Treino extra",
-        "texto": "Atividades de treino de **TODO o conteúdo do edital**, pra fixar de verdade.",
+        "texto": "Atividades de treino de **TODO o conteúdo do edital**, pra fixar o conteúdo.",
         "fundo": "creme"
       },
       {
         "tipo": "item",
         "numero": 5,
         "titulo": "Suporte integral",
-        "texto": "Dúvida não fica parada: **suporte na plataforma** durante toda a preparação.",
+        "texto": "**suporte na plataforma** durante toda a preparação.",
         "fundo": "creme"
       },
       {
@@ -1407,7 +1381,7 @@
         "tipo": "cta",
         "kicker": "Ainda dá tempo",
         "titulo": "Entre no {VDE Repescagem Civil}",
-        "texto": "Clica no link da bio e garanta sua vaga.",
+        "texto": "O link da turma está na bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
       }
@@ -1431,7 +1405,7 @@
         "tipo": "texto",
         "kicker": "Faz as contas",
         "titulo": "Até a prova: {cerca de 9 semanas}",
-        "texto": "Dá tempo de estudar **Civil inteiro**, com cronograma, treino e simulados. O que não dá é estudar **sem plano**.",
+        "texto": "Dá tempo de estudar **Civil inteiro**, com cronograma, treino e simulados.",
         "fundo": "creme"
       },
       {
@@ -1460,7 +1434,7 @@
         "tipo": "cta",
         "kicker": "Ainda dá tempo",
         "titulo": "Entre no {VDE Repescagem Civil}",
-        "texto": "Clica no link da bio e garanta sua vaga.",
+        "texto": "O link da turma está na bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
       }
@@ -1472,12 +1446,10 @@
     "origem": "carrossel-eduarda-pop/vde-civil-repescagem-depoimentos",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "rosa",
-        "foto": "eduarda-toscana.jpg",
         "kicker": "Repescagem · VDE Civil",
-        "titulo": "Vieram da repescagem\n{e passaram}",
-        "fotoLado": "esq"
+        "titulo": "Vieram da repescagem\n{e passaram}"
       },
       {
         "tipo": "texto",
@@ -1516,9 +1488,9 @@
       },
       {
         "tipo": "cta",
-        "kicker": "A próxima pode ser você",
+        "kicker": "Vai fazer a repescagem?",
         "titulo": "Entre no {VDE Repescagem Civil}",
-        "texto": "Clica no link da bio e garanta sua vaga.",
+        "texto": "O link da turma está na bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
       }
@@ -1534,9 +1506,9 @@
         "fundo": "creme",
         "foto": "eduarda-explicando.jpg",
         "kicker": "2ª fase de Civil",
-        "titulo": "Reprovou na 2ª fase?\n{Não comece do zero}",
-        "fotoLado": "esq",
-        "janela": "vde_civil"
+        "titulo": "Reprovou na 2ª fase?\n{Comece pela sua prova}",
+        "janela": "vde_civil",
+        "texto": "Quem passou na 1ª fase do 47º faz só a 2ª fase do 48º."
       },
       {
         "tipo": "texto",
@@ -1588,9 +1560,9 @@
       },
       {
         "tipo": "cta",
-        "kicker": "A próxima pode ser você",
+        "kicker": "Vai fazer a repescagem?",
         "titulo": "Entre no {VDE Repescagem Civil}",
-        "texto": "Clica no link da bio e garanta sua vaga.",
+        "texto": "O link da turma está na bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
       }
@@ -1620,7 +1592,7 @@
         "tipo": "item",
         "numero": 1,
         "titulo": "Você não começa do zero",
-        "texto": "Peças, prazos e institutos de Civil você **já estudou**. Na repescagem, é **ajustar**, não recomeçar.",
+        "texto": "Peças, prazos e institutos de Civil você **já estudou**. Na repescagem, você **ajusta** o que já sabe.",
         "fundo": "rosa"
       },
       {
@@ -1633,7 +1605,7 @@
       {
         "tipo": "item",
         "numero": 3,
-        "titulo": "Seu erro mostra o caminho",
+        "titulo": "Sua prova mostra {onde ajustar}",
         "texto": "A sua prova corrigida diz **onde** você perdeu pontos. É por aí que o estudo começa.",
         "fundo": "vinho"
       },
@@ -1649,7 +1621,7 @@
         "tipo": "cta",
         "kicker": "Continue em Civil com método",
         "titulo": "Entre no {VDE Repescagem Civil}",
-        "texto": "Clica no link da bio e garanta sua vaga.",
+        "texto": "O link da turma está na bio.",
         "botao": "Link na bio (*)",
         "fundo": "vinho"
       }
@@ -1661,13 +1633,10 @@
     "origem": "carrossel-eduarda-pop/questao-autoral-heranca-habitacao",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "rosa",
-        "foto": "eduarda-joinha.jpg",
         "kicker": "OAB 1ª fase",
-        "titulo": "Questão autoral:\n{Você acertaria?}",
-        "fotoLado": "esq",
-        "janela": "questao"
+        "titulo": "Questão autoral:\n{Você acertaria?}"
       },
       {
         "tipo": "texto",
@@ -1721,38 +1690,35 @@
     "slides": [
       {
         "tipo": "capa",
-        "foto": "eduarda-surpresa.jpg",
-        "fotoPos": "50% 35%",
         "fundo": "creme",
-        "janela": "repescagem",
         "titulo": "3 erros de quem reprovou\ne {repete na repescagem}"
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-explicando.jpg",
-        "fotoPos": "45% 40%",
-        "legenda": "**Recomeçar tudo do zero,**\nvocê já sabe muita coisa:\ncomece pelo que te tirou ponto. 🔁 🧠",
-        "fundo": "rosa"
+        "tipo": "item",
+        "fundo": "rosa",
+        "numero": 1,
+        "titulo": "Recomeçar tudo do zero",
+        "texto": "Você já sabe muita coisa: comece pelo que te tirou ponto. 🔁 🧠"
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-escrevendo.jpg",
-        "fotoPos": "45% center",
-        "legenda": "**Não olhar a correção da sua prova,**\nela mostra exatamente\nonde você perdeu nota. 🔎 📝",
-        "fundo": "creme"
+        "tipo": "item",
+        "fundo": "creme",
+        "numero": 2,
+        "titulo": "Não olhar a correção da sua prova",
+        "texto": "Ela mostra exatamente onde você perdeu nota. 🔎 📝"
       },
       {
-        "tipo": "foto",
-        "foto": "eduarda-sorrindo.jpg",
-        "fotoPos": "45% 40%",
-        "legenda": "**Só ler peça pronta,**\ntreino de verdade é escrever\ne corrigir com o gabarito. ✍️ 💅",
-        "fundo": "vinho"
+        "tipo": "item",
+        "fundo": "vinho",
+        "numero": 3,
+        "titulo": "Só ler peça pronta",
+        "texto": "Escreva a peça e corrija com o gabarito. ✍️ 💅"
       },
       {
         "tipo": "destaque",
         "fundo": "rosa",
         "titulo": "qual desses {você} já cometeu?",
-        "texto": "Comenta aqui que eu te ajudo a ajustar a rota até a **repescagem**."
+        "texto": "Comenta aqui qual foi o seu, que eu te respondo."
       }
     ]
   },
@@ -1826,7 +1792,7 @@
         "kicker": "Motivo 1",
         "numero": "2ª",
         "titulo": "Disciplina que\nmais aprova",
-        "texto": "Civil é a **segunda disciplina que mais aprova** no Exame da Ordem. Contra fatos, não há argumentos: e é a **primeira em utilidade** depois da prova.",
+        "texto": "Civil é a **segunda disciplina que mais aprova** no Exame da Ordem. E é a **primeira em utilidade** depois da prova.",
         "fundo": "creme"
       },
       {
@@ -1847,7 +1813,7 @@
         "tipo": "texto",
         "kicker": "Motivo 4",
         "titulo": "Previsibilidade\nda {banca}",
-        "texto": "Bola de cristal? Não, mas parece 😅 As provas de Civil seguem um padrão, e a gente costuma **acertar a aposta da peça** e os assuntos das questões. Sem surpresas no dia 🙏",
+        "texto": "As provas de Civil seguem um padrão, e a gente costuma **acertar a aposta da peça** e os assuntos das questões.",
         "fundo": "vinho"
       },
       {
@@ -1870,7 +1836,7 @@
       },
       {
         "tipo": "cta",
-        "titulo": "Bora escolher\n{Civil} comigo?",
+        "titulo": "Vai de\n{Civil} comigo?",
         "botao": "Ainda em dúvida? Me chama no direct 💌",
         "fundo": "vinho"
       }
@@ -1885,9 +1851,9 @@
         "tipo": "fotoCheia",
         "fundo": "creme",
         "foto": "eduarda-gesticulando.jpg",
-        "fotoPos": "center 0%",
         "titulo": "Você decora {esqueleto}\nou reconhece o que\na banca {pede}?",
-        "janela": "decora"
+        "janela": "decora",
+        "texto": "Mesma peça, **teses diferentes**."
       },
       {
         "tipo": "lista",
@@ -1935,17 +1901,16 @@
         "tipo": "capa",
         "fundo": "vinho",
         "kicker": "2ª fase de Civil",
-        "titulo": "{Não} basta\ncitar o {artigo}",
+        "titulo": "A resposta tem\n{3 partes}",
         "itens": [
           "**Conclusão** direta",
           "**Fato** decisivo do enunciado",
           "**Artigo** aplicado ao caso"
-        ],
-        "texto": "A fórmula que **pontua** na 2ª fase."
+        ]
       },
       {
         "tipo": "texto",
-        "titulo": "A fórmula da\n{resposta}",
+        "titulo": "Como montar a\n{resposta}",
         "texto": "**Conclusão** direta → **fato** decisivo do enunciado → **regra** aplicada → **efeito** concreto.",
         "fundo": "creme"
       },
@@ -1995,7 +1960,7 @@
           "O **prazo**",
           "O **pedido**"
         ],
-        "texto": "Não decore o Código. **Aprenda a achar** isso aqui."
+        "texto": "E onde cada uma está no **Código**."
       },
       {
         "tipo": "item",
@@ -2055,14 +2020,10 @@
     "origem": "carrossel-eduarda/sucessoes-succession",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "vinho",
-        "foto": "eduarda-gesticulando.jpg",
-        "fotoPos": "50% 22%",
         "titulo": "Sucessões\ncom {Succession}",
-        "texto": "Se Logan Roy morresse no Brasil, quem ficaria com a herança?",
-        "fotoLado": "esq",
-        "janela": "sucessoes"
+        "texto": "Se Logan Roy morresse no Brasil, quem ficaria com a herança?"
       },
       {
         "tipo": "passos",
@@ -2122,7 +2083,7 @@
       {
         "tipo": "cta",
         "titulo": "Se os {Roy} fossem do {Brasil…}",
-        "texto": "Connor, Kendall, Roman e Shiv seriam herdeiros **necessários**. Logan **não** poderia simplesmente excluí-los da herança. Direito das {Sucessões} não precisa ser complicado.",
+        "texto": "Connor, Kendall, Roman e Shiv seriam herdeiros **necessários**. Logan **não** poderia simplesmente excluí-los da herança.",
         "botao": "{Salve} este post para revisar antes da prova."
       }
     ]
@@ -2133,14 +2094,10 @@
     "origem": "carrossel-eduarda/vde-civil-repescagem",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "capa",
         "fundo": "vinho",
-        "foto": "eduarda-sorrindo.jpg",
-        "fotoPos": "center 30%",
         "kicker": "Turma da repescagem",
-        "titulo": "O que você encontra na {2ª fase de Civil} do VDE",
-        "texto": "Coisas que só tem aqui",
-        "janela": "vde_civil"
+        "titulo": "O que você encontra na {2ª fase de Civil} do VDE"
       },
       {
         "tipo": "lista",
@@ -2192,15 +2149,13 @@
           "**Banco de questões discursivas** (OAB e inéditas)",
           "**Atividades de treino diárias** para testar seus conhecimentos",
           "**10 simulados inéditos**, sendo 5 com correção personalizada",
-          "**Correção individualizada** de simulados (de verdade), com feedbacks e indicação dos pontos de melhoria",
+          "**Correção individualizada** de simulados, com feedbacks e indicação dos pontos de melhoria",
           "**Suporte integral** com respostas ágeis pelo time, todos os dias, até a prova"
         ]
       },
       {
         "tipo": "cta",
-        "foto": "eduarda-joinha.jpg",
-        "fotoPos": "35% 40%",
-        "titulo": "Bora para a {repescagem} juntos?",
+        "titulo": "Vamos juntos para a {repescagem}?",
         "texto": "Comenta **VDE** que eu te mando o link da turma.",
         "botao": "Comenta VDE 👇"
       }
@@ -2232,7 +2187,7 @@
         "quem": "você",
         "fala": "Oi, Eduarda! Comentei PENSÃO 🙋‍♀️",
         "resposta": "Oii! Já te mandei no direct 💌",
-        "texto": "Separei as perguntas que eu mais recebo sobre pensão, com respostas **sem juridiquês**."
+        "texto": "Separei as perguntas que eu mais recebo sobre pensão."
       }
     ]
   },
@@ -2262,18 +2217,11 @@
         "fotos": [
           {
             "foto": "eduarda-coliseu.jpg",
-            "rotulo": "Coliseu",
-            "fotoPos": "50% 40%"
+            "rotulo": "Coliseu"
           },
           {
-            "foto": "eduarda-guarda-chuva.jpg",
-            "rotulo": "Toscana",
-            "fotoPos": "50% 35%"
-          },
-          {
-            "foto": "eduarda-trevi.jpg",
-            "rotulo": "Fontana di Trevi",
-            "fotoPos": "50% 45%"
+            "foto": "eduarda-toscana.jpg",
+            "rotulo": "Toscana"
           }
         ]
       },
@@ -2281,7 +2229,7 @@
         "tipo": "trio",
         "fundo": "vinho",
         "kicker": "momentos",
-        "titulo": "Gente que {eu amo}",
+        "titulo": "Dias que eu {guardo}",
         "texto": "Texto da Eduarda aqui.",
         "fotos": [
           {
@@ -2293,7 +2241,7 @@
             "fotoPos": "50% 25%"
           },
           {
-            "foto": "eduarda-casal-por-do-sol.jpg",
+            "foto": "eduarda-guarda-chuva.jpg",
             "fotoPos": "60% 50%"
           }
         ]
@@ -2309,7 +2257,6 @@
       },
       {
         "tipo": "cta",
-        "foto": "eduarda-toscana.jpg",
         "fotoPos": "50% 30%",
         "titulo": "Me conta {o seu}",
         "texto": "Texto da Eduarda aqui.",

@@ -41,10 +41,10 @@ Confira, slide a slide:
   linha estranha (uma palavra sozinha, "é" isolado)?
 - **Espaço:** área vazia grande, conteúdo espremido num canto, texto pequeno demais para ler no celular
   (corpo abaixo de ~36 px num slide de 1080).
-- **Fotos:** cabeça ou rosto cortado, foto desfocada ou esticada, recorte com sobra de fundo (mesa,
+- **Fotos (prioridade):** só as aprovadas em `moldes/carrossel-eduarda-chiclete/retratos.py` (lista `FOTOS`), retas, em moldura 4:5 com alças, enquadradas pelo rosto, duotom nas de estúdio; aponte foto torta, recorte de fundo, selo atrás da pessoa, foto de careta, foto de vida pessoal em post técnico, cabeça ou rosto cortado, foto desfocada ou esticada, recorte com sobra de fundo (mesa,
   teclado, contorno), foto sem relação com o assunto do slide, texto em cima de rosto (proibido).
 - **Cor:** carrossel todo da mesma cor, rosa claro sobre rosa, contraste fraco.
-- **Cara de IA:** emoji em título, frases genéricas, ícones aleatórios, o mesmo layout repetido em todos
+- **Cara de IA:** frases-fórmula ("Não decore o Código. Aprenda a achar isso aqui.", "não é X, é Y", "truque", "segredo", "sem juridiquês"), emoji em título, frases genéricas, ícones aleatórios, o mesmo layout repetido em todos
   os slides, elementos decorativos sem função.
 - **Conteúdo jurídico:** artigos e gabaritos devem estar exatamente como no material; não corrija o
   Direito por conta própria, só aponte se algo parecer incoerente. Nada de preço ou fato inventado.

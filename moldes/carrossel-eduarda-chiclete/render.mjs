@@ -20,7 +20,8 @@ const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat(['carros
 const achar = nome => pastas.map(p => path.join(p, nome)).find(f => fs.existsSync(f));
 
 // recortes que saem com sobra de mesa ou sem fundo de verdade (selfie, silhueta): ficam como foto inteira
-const RUINS = new Set(['apontando', 'duvida', 'escrevendo', 'brinde', 'casal-por-do-sol', 'casamento-amigos']);
+const APROVADAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'fotos', 'retratos.json'), 'utf8')); } catch { return {}; } })();
+const avisosFoto = [];
 const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
@@ -33,7 +34,10 @@ for (const c of dados) {
   for (const s of c.slides) { for (const k of ['foto', 'foto2']) if (s[k]) nomes.add(s[k]); for (const x of s.fotos || []) if (x.foto) nomes.add(x.foto); }
   const imgs = {};
   for (const n of nomes) { const f = achar(n); if (f) imgs[n] = 'file://' + f; }
-  for (const n of nomes) { const r = n.match(/^eduarda-(.+)\.\w+$/); const f = r && achar(`recorte-${r[1]}.png`); if (f && !RUINS.has(r[1])) imgs['#r:' + n] = 'file://' + f; }
+  // fotos dela: só as aprovadas em fotos/retratos.json (python3 retratos.py), no recorte de retrato (duotom nas de estúdio)
+  for (const n of nomes) { const r = n.match(/^eduarda-(.+)\.\w+$/); if (!r) continue;
+    const ap = APROVADAS[r[1]]; if (!ap) { delete imgs[n]; avisosFoto.push(`${c.id}: a foto ${n} não está aprovada (veja retratos.py)`); continue; }
+    const f = achar(`retrato-${r[1]}${ap.estudio ? '-duo' : ''}.jpg`); if (f) { imgs[n] = 'file://' + f; imgs['#ed:' + n] = 1; } }
   const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
@@ -73,7 +77,7 @@ for (const c of dados) {
     });
     return out;
   });
-  const todos = [...avisos, ...checagem];
+  const todos = [...avisos, ...checagem, ...avisosFoto.splice(0)];
 
   const outDir = path.join(root, 'saida', c.id);
   fs.rmSync(outDir, { recursive: true, force: true });
