@@ -20,7 +20,7 @@ const NUVEM = (() => { const p = []; for (let i = 0; i < 360; i += 4) { const r 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const ast = (cor = 'currentColor', cls = '') => `<svg class="ast ${cls}" viewBox="0 0 100 100" aria-hidden="true">${[0, 45, 90, 135].map(r => `<rect x="40" y="3" width="20" height="94" rx="10" fill="${cor}" transform="rotate(${r} 50 50)"/>`).join('')}</svg>`;
 // marcação: **negrito**, {destaque na cor do fundo}, *cursiva*, __sublinhado__, (*) asterisco, \n quebra
-export const fmt = s => esc(s)
+export const fmt = s => esc(String(s ?? '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/ +$/gm, ''))
   .replace(/\(\*\)/g, '<i class="astx">' + ast() + '</i>')
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
   .replace(/\{(.+?)\}/g, '<span class="hl">$1</span>')
@@ -38,7 +38,8 @@ const svg = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 const barraIG = () => `<div class="barra-ig">${['casa', 'lupa', 'mais', 'cor', 'user'].map(k => svg(k)).join('')}</div>`;
 
 // área com ajuste automático: título (data-titulo) e corpo (data-corpo)
-const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo style="font-size:${px}px">${fmt(t)}</h1>` : '';
+const semEmoji = s => String(s ?? '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/ +\n/g, '\n').trim();
+const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
 const par = (t, cls = 'txt') => t ? `<p class="${cls}" data-corpo>${fmt(t)}</p>` : '';
 const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><i></i><p data-corpo>${fmt(t)}</p></div>` : '';
 const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
@@ -47,21 +48,39 @@ const foto = (src, cls = '', s = {}) => src
   ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
   : `<div class="foto ${cls} vazia"><span>foto</span></div>`;
 
+// Foto da Eduarda com recorte (fotos/recorte-*.png): ela recortada no canto, sobre um selo-estrela, com o título
+// em cima e o texto numa moldura de seleção ao lado (referências 3, 8, 15). Sem recorte (cena de filme, lugar):
+// janela de programa com barra de título, a foto inteira com borda e o texto dentro (referência 16).
+// Nunca há texto em cima de rosto: título e texto ficam em áreas separadas da foto.
+function fotoLayout(s, f, imgs, ehCapa) {
+  const r = imgs['#r:' + s.foto], lado = s.fotoLado === 'esq' ? 'esq' : 'dir';
+  const caixa = s.texto || s.kicker;
+  if (r && s.estiloFoto !== 'janela') return `<div class="area rc-tit ${lado}" data-area>${s.texto ? sel(s.kicker, 'k') : ''}${tit(s.titulo, s.ts || (ehCapa ? 150 : 124))}</div>
+    <div class="rc-estrela ${lado}">${s.selo2 ? `<span>${fmt(s.selo2)}</span>` : ''}</div><div class="rc-pessoa ${lado}"><img src="${r}"></div>
+    ${caixa ? `<div class="area rc-txt ${lado}" data-area>${sel(caixa, 'cheio')}</div>` : ''}`;
+  const nome = (s.janela || (s.foto || 'foto').replace(/\.\w+$/, '').replace(/^(eduarda|filme)-/, '')) + '.png';
+  return `<div class="janela"><div class="jt"><span>${esc(nome)}</span><i></i><i></i><i></i></div>
+    <div class="area jn" data-area>${sel(s.kicker, 'k centro')}${tit(s.titulo, s.ts || (ehCapa ? 124 : 104), 'centro')}
+      <div class="jf">${foto(f, 'moldura', s)}${s.legendaFoto ? `<span class="etq-filme">${fmt(s.legendaFoto)}</span>` : ''}${s.selo2 ? `<span class="est est-foto"><span>${fmt(s.selo2)}</span></span>` : ''}</div>
+      ${par(s.texto, 'txt centro')}</div></div>${micro(s.titulo, 'm1 jm')}`;
+}
+
 function corpo(s, c, imgs, n, total, avisos) {
   const t = s.tipo || 'texto';
   const F = k => s[k] ? (imgs[s[k]] || (avisos.push(`slide ${n}: falta a foto ${s[k]}`), '')) : null;
   switch (t) {
     case 'capa': {
       const f = F('foto');
-      if (f !== null) return `<div class="area capa-f" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 112)}${par(s.texto, 'txt grande')}</div>
-        <div class="capa-foto">${foto(f, 'moldura', s)}${s.selo2 ? `<span class="est est-foto"><span>${fmt(s.selo2)}</span></span>` : ''}</div>${ast(FUNDOS[s.fundo || 'rosa'].el, 'deco d1')}`;
-      return `<div class="area capa" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 132)}${s.itens ? `<ul class="itens">${s.itens.map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>` : ''}${par(s.texto, 'txt grande')}${s.botao ? sel(s.botao, 'cheio') : ''}</div>
-        ${micro(s.titulo, 'm1')}${micro(s.titulo, 'm2')}${ast(FUNDOS[s.fundo || 'rosa'].el, 'deco d2')}`;
+      if (f !== null) return fotoLayout(s, f, imgs, true);
+      // manchete (referências 2, 6, 9, 11): título gigante centralizado em duas cores, moldura de seleção em cima, objeto embaixo
+      const obj = s.a && s.b ? `<div class="duo-cards capa-cards">${[s.a, s.b].map((x, k) => `<div class="card c${k}"><span class="pts">•••</span><p data-corpo><span>${fmt(x)}</span></p>${barraIG()}</div>`).join('')}</div>` : '';
+      return `<div class="area capa manchete ${obj ? 'com-obj' : ''}" data-area>${sel(s.kicker, 'k centro')}${tit(s.titulo, s.ts || 150, 'centro')}${s.itens ? `<ul class="itens">${s.itens.map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>` : ''}${par(s.texto, 'txt grande centro')}${s.botao ? sel(s.botao, 'cheio centro') : ''}${obj}</div>
+        ${micro(s.titulo, 'm1')}${micro(s.titulo, 'm2')}${obj || s.itens || s.texto ? '' : ast(FUNDOS[s.fundo || 'rosa'].el, 'deco d-capa')}`;
     }
     case 'texto':
-      return `<div class="area texto" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 108)}${(s.paragrafos || [s.texto]).filter(Boolean).map(p => par(p)).join('')}${sel(s.nota, s.notaCheia ? 'cheio' : '')}</div>`;
+      return `<div class="area texto ${s.centro ? 'centro' : ''}" data-area>${sel(s.kicker, 'k' + (s.centro ? ' centro' : ''))}${tit(s.titulo, s.ts || 108)}${(s.paragrafos || [s.texto]).filter(Boolean).map(p => par(p)).join('')}${sel(s.nota, s.notaCheia ? 'cheio' : '')}</div>`;
     case 'lista':
-      return `<div class="area lista" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 104)}${par(s.texto)}
+      return `<div class="area lista ${(s.itens || []).length >= 4 && (s.itens || []).every(i => i.length < 28) ? 'duas' : ''}" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 104)}${par(s.texto)}
         <ul class="itens">${(s.itens || []).map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>${sel(s.nota, 'cheio')}</div>`;
     case 'cards':
       return `<div class="area cards" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 104)}
@@ -75,11 +94,11 @@ function corpo(s, c, imgs, n, total, avisos) {
     }
     case 'item':
       return `<div class="area item" data-area><div class="item-top"><span class="est est-num"><span>${esc(s.numero ?? n - 1)}</span></span>${sob(s.kicker)}</div>
-        ${tit(s.titulo, s.ts || 150)}${s.fala ? `<div class="bal" data-corpo>${svg('user', 'ico-b')}${fmt(s.fala)}</div>` : ''}${par(s.texto)}${s.tags ? `<div class="tags">${s.tags.map(x => `<span>${fmt(x)}</span>`).join('')}</div>` : ''}
+        ${tit(s.titulo, s.ts || 150, 'centro')}${s.fala ? `<div class="bal" data-corpo>${svg('user', 'ico-b')}${fmt(s.fala)}</div>` : ''}${s.texto ? sel(s.texto, 'centro' + (n % 2 ? ' cheio' : '')) : ''}${s.tags ? `<div class="tags">${s.tags.map(x => `<span>${fmt(x)}</span>`).join('')}</div>` : ''}
         ${s.dica ? `<div class="dica"><span class="rot">${ast()}${esc(s.rotulo || 'dica')}</span><p data-corpo>${fmt(s.dica)}</p></div>` : ''}</div>`;
     case 'caso':
       return `<div class="area caso" data-area><div class="item-top"><span class="est est-num"><span>${esc(s.numero ?? n - 1)}</span></span><p class="sob">${ast()}caso ${esc(s.numero ?? '')}${s.area ? ` · ${esc(s.area)}` : ''}</p></div>
-        <div class="folha"><p class="txt" data-corpo style="font-size:${s.tc || 40}px">${fmt(s.texto)}</p></div>
+        <div class="folha"><p class="txt" data-corpo style="font-size:${s.tc || 52}px">${fmt(s.texto)}</p></div>
         <div class="barra-perg">${ast()}<b data-corpo>${fmt(s.pergunta || 'Qual a medida judicial cabível?')}</b></div></div>`;
     case 'gabarito':
       return `<div class="area gabarito" data-area>${sob(s.kicker || 'gabarito')}${tit(s.titulo, s.ts || 104)}
@@ -94,12 +113,8 @@ function corpo(s, c, imgs, n, total, avisos) {
       const f = F('foto');
       return `<div class="area foto-s" data-area>${tit(s.titulo, s.ts || 72)}<div class="foto-g">${foto(f, 'moldura grande', s)}</div>${sel(s.legenda, 'cheio leg')}</div>`;
     }
-    case 'fotoCheia': {
-      // foto ocupando o alto (ou o pé) do slide, de ponta a ponta; o texto fica num painel liso, nunca em cima da foto
-      const f = F('foto'), baixo = s.fotoEmbaixo;
-      return `<div class="fc-foto ${baixo ? 'baixo' : ''}" style="height:${s.fotoAltura || 700}px">${foto(f, '', s)}${s.selo2 ? `<span class="est est-fc"><span>${fmt(s.selo2)}</span></span>` : ''}${s.legendaFoto ? `<span class="etq-foto">${fmt(s.legendaFoto)}</span>` : ''}</div>
-        <div class="area fc ${baixo ? 'baixo' : ''}" data-area style="${baixo ? `top:160px;bottom:${(s.fotoAltura || 700) + 130}px` : `top:${(s.fotoAltura || 700) + 190}px`}">${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 104)}${par(s.texto)}</div>`;
-    }
+    case 'fotoCheia':
+      return fotoLayout(s, F('foto'), imgs, false);
     case 'filme': {
       // cena de filme (ou foto) num quadro inclinado com fita e etiqueta; texto ao lado ou embaixo
       const f = F('foto');
@@ -119,6 +134,15 @@ function corpo(s, c, imgs, n, total, avisos) {
         <div class="trio">${fs.map(({ src, x }) => `<div class="tr">${foto(src, s.duotom ? 'duo' : '', { ...x, duotom: s.duotom })}${x.rotulo ? `<span class="etq-trio">${fmt(x.rotulo)}</span>` : ''}</div>`).join('')}<i></i><i></i><i></i><i></i></div>
         <div class="area trio-baixo" data-area>${par(s.texto, 'txt centro')}</div>`;
     }
+    case 'pasta':
+      // pasta de arquivo vinho com clipe (referências 15 e 19): título dentro e itens com asterisco
+      return `<div class="pasta-obj"><div class="aba"></div><div class="clipe"></div></div><div class="area pasta" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 120)}${par(s.texto)}
+        ${s.itens ? `<ul class="itens">${s.itens.map(i => `<li>${ast()}<p data-corpo>${fmt(i)}</p></li>`).join('')}</ul>` : ''}${sel(s.nota, 'cheio')}</div>`;
+    case 'celular':
+      // título enorme à esquerda e celular rosa inclinado com a frase dentro (referência 7)
+      return `<div class="area cel-tit" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 140)}${par(s.texto)}</div>
+        <div class="celular"><div class="cel-tela"><div class="cel-av">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div><div class="area cel-in" data-area><p class="cel-frase" data-corpo>${fmt(s.frase)}</p></div>
+        <div class="cel-ic">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div></div>`;
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
         <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
@@ -128,7 +152,7 @@ function corpo(s, c, imgs, n, total, avisos) {
       const f = F('foto');
       return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
         <div class="acoes-ig">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div>
-        ${f !== null ? `<div class="cta-foto">${foto(f, 'moldura', s)}</div>${ast(COR.rosa, 'deco d3')}` : ''}`;
+        ${f !== null ? (imgs['#r:' + s.foto] ? `<div class="rc-estrela cta-e"></div><div class="rc-pessoa cta-p"><img src="${imgs['#r:' + s.foto]}"></div>` : `<div class="cta-foto">${foto(f, 'moldura', s)}</div>${ast(COR.rosa, 'deco d3')}`) : ''}`;
     }
     default:
       avisos.push(`slide ${n}: tipo "${t}" não existe`);
@@ -144,7 +168,8 @@ export function renderCarrossel(c) {
     if (!FUNDOS[fundo]) avisos.push(`slide ${n}: fundo "${fundo}" não existe (creme, blush, rosa, vinho)`);
     const f = FUNDOS[fundo] || FUNDOS.creme;
     const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
-    return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'}" style="left:${i * 1080}px;${estilo}">
+    const temR = s.foto && imgs['#r:' + s.foto] && ['capa', 'fotoCheia', 'cta'].includes(s.tipo) && s.estiloFoto !== 'janela';
+    return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''}" style="left:${i * 1080}px;${estilo}">
       <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
       ${corpo(s, c, imgs, n, total, avisos)}
       <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span><em>${String(n).padStart(2, '0')}/${String(total).padStart(2, '0')}</em></footer>
@@ -178,11 +203,12 @@ b{font-weight:800}.hl{color:var(--hl)}u{text-decoration-thickness:3px;text-under
 .rod em{font:700 15px 'Space Mono',monospace;font-style:normal;opacity:.7}.ico-s{width:20px;height:20px}
 /* área de conteúdo */
 .area{position:absolute;left:84px;right:84px;top:170px;bottom:120px;display:flex;flex-direction:column;justify-content:center;gap:30px;z-index:2}
-.tit{color:var(--tit);font-weight:800;letter-spacing:-.055em;line-height:.93}
+.tit{color:var(--tit);font-weight:800;letter-spacing:-.042em;word-spacing:.04em;line-height:.92;text-wrap:balance}
+.tit.centro{text-align:center}
 .tit b{font-weight:900}
 .txt{font-size:39px;line-height:1.25;letter-spacing:-.015em;color:var(--txt)}
 .txt.grande{font-size:43px}.txt.centro{text-align:center}
-.sob{display:flex;align-items:center;gap:12px;font:700 23px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tit)}
+.sob{display:flex;align-items:center;gap:12px;font:700 27px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tit)}
 .sob .ast{width:24px;height:24px;color:var(--el)}.f-rosa .sob .ast{color:var(--hl)}
 /* moldura de seleção */
 .sel{position:relative;align-self:flex-start;border:2.5px solid var(--sc,${COR.vinho});background:var(--sf,#fff);padding:20px 30px;color:${COR.tinta};max-width:100%}
@@ -346,4 +372,113 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .cta.com-f{right:520px}
 .cta-foto{position:absolute;right:64px;top:250px;width:400px;height:620px;z-index:2}.cta-foto .foto{width:100%;height:100%}
 .cta-foto .moldura{box-shadow:14px 14px 0 ${COR.rosa}}
+
+/* ===== v2: fiel às referências ===== */
+.sel.centro{align-self:center;text-align:center}
+.manchete{align-items:stretch;gap:38px}
+.manchete .itens{align-self:center}
+.deco.d-capa{width:150px;height:150px;left:465px;bottom:118px;transform:rotate(12deg)}
+.manchete.com-obj{justify-content:flex-start;padding-top:30px}
+.capa-cards{width:900px;align-self:center;margin-top:20px}.capa-cards .card{min-height:430px}
+/* pessoa recortada */
+.rc-pessoa{position:absolute;bottom:0;width:640px;height:800px;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end}
+.rc-pessoa.dir{right:10px}.rc-pessoa.esq{left:10px;justify-content:flex-start}
+.rc-pessoa img{max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(14px 0 0 rgba(43,13,26,.18))}
+.rc-estrela{position:absolute;bottom:140px;width:620px;height:620px;background:var(--el);clip-path:${ESTRELA};z-index:1;display:grid;place-items:start end}
+.rc-estrela.dir{right:-60px}.rc-estrela.esq{left:-60px}
+.f-rosa .rc-estrela{background:${COR.vinho}}.f-vinho .rc-estrela{background:${COR.rosa}}
+.rc-estrela span{display:none}
+.area.rc-tit{top:180px;bottom:auto;height:390px;justify-content:flex-start;gap:24px}
+.area.rc-txt{top:auto;bottom:150px;width:470px;height:420px;justify-content:flex-end;z-index:3}
+.area.rc-txt.dir{left:70px;right:auto}.area.rc-txt.esq{right:70px;left:auto}
+.rc-txt .sel{transform:rotate(-1.5deg)}.rc-txt .sel p{font-size:40px}
+.tem-r .rod span,.tem-r .rod em{background:var(--bg);padding:6px 10px;position:relative;z-index:4}
+.cta-e{right:-80px;bottom:120px;width:560px;height:560px}
+.cta-p{right:0;width:520px;height:760px}
+.cta.com-f{right:470px}
+/* janela de programa */
+.janela{position:absolute;left:70px;right:70px;top:160px;bottom:130px;border:4px solid ${COR.vinho};background:${COR.creme};box-shadow:16px 16px 0 var(--card);z-index:2;
+  background-image:linear-gradient(rgba(107,18,54,.08) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(107,18,54,.08) 1.5px,transparent 1.5px);background-size:40px 40px}
+.f-vinho .janela{box-shadow:16px 16px 0 ${COR.rosa}}
+.jt{height:64px;background:${COR.vinho};display:flex;align-items:center;gap:12px;padding:0 18px 0 26px;color:${COR.branco};font:700 26px 'Inter Tight';letter-spacing:-.01em}
+.jt span{flex:1}.jt i{width:34px;height:34px;border-radius:7px;background:${COR.rosa}}.jt i:last-child{background:${COR.rosa2}}
+.area.jn{left:40px;right:40px;top:90px;bottom:36px;gap:24px;justify-content:space-evenly;--tit:${COR.vinho};--hl:${COR.rosa2};--txt:${COR.tinta};color:${COR.tinta}}
+.jn .jf{position:relative;align-self:center;flex:0 1 auto;min-height:0;display:flex}
+.jn .jf .foto{width:760px;height:420px;transform:rotate(-1.5deg)}
+.jn .etq-filme{position:absolute;right:-10px;bottom:-26px;background:#fff;padding:4px 16px;border:2.5px solid ${COR.vinho};transform:rotate(3deg);font-size:40px;bottom:-22px;left:auto}
+.jn .est-foto{left:-40px;top:-40px}
+.micro.jm{right:-60px;top:900px;opacity:.15}
+.f-creme .jn,.f-blush .jn{}
+
+.t-item .area.item{align-items:center;text-align:center}
+.t-item .item-top{flex-direction:column;gap:14px}
+.t-item .tags{justify-content:center}
+.t-item .sel{max-width:860px}
+.txt{font-size:43px}
+.tags span{font-size:24px;padding:10px 20px}
+
+.jn .sel:not(.cheio){--sf:#fff;--sc:#6B1236;color:#2B0D1A}
+
+/* ===== v3: correções da revisão ===== */
+.area.rc-tit{height:540px}
+.rc-pessoa{width:700px;height:860px;bottom:-30px}
+.rc-pessoa img{filter:none}
+.rc-estrela{width:640px;height:640px;bottom:190px}
+.area.rc-txt{width:500px}
+.sel p{text-wrap:balance}
+.tem-r .rod span,.tem-r .rod em{background:transparent}
+.tem-r .rod span{display:none}
+.texto.centro{align-items:center;text-align:center}
+.lista.duas .itens{grid-template-columns:1fr 1fr;column-gap:40px}
+.lista .sel.k,.texto .sel.k{margin-bottom:4px}
+/* caso */
+.area.caso{justify-content:flex-start;padding-top:30px}
+.caso .est-num{width:190px;height:190px;font-size:80px}
+.caso .sob{font:800 104px 'Inter Tight';letter-spacing:-.045em;text-transform:none;color:var(--tit)}
+.caso .sob .ast{width:60px;height:60px}
+.folha .txt{text-align:left;hyphens:manual}
+.barra-perg b{font-size:46px}
+.slide:nth-child(even) .folha{transform:rotate(-1.2deg)}
+/* cards */
+.card p b{display:block;font-size:1.9em;letter-spacing:-.06em;line-height:.9;margin-bottom:8px}
+.card p{font-size:52px}
+.card{min-height:420px}
+/* trio com margem e moldura */
+.trio{left:84px;right:84px;gap:16px;border:0}
+.tr{border:6px solid #fff;box-shadow:10px 10px 0 var(--card)}
+.trio>i{display:none}
+.quadro-filme .foto{height:600px}
+/* pasta */
+.pasta-obj{position:absolute;left:70px;right:70px;top:230px;bottom:130px;background:${COR.vinho};border-radius:0 28px 28px 28px;z-index:1;box-shadow:16px 16px 0 var(--card)}
+.f-vinho .pasta-obj{background:${COR.rosa}}
+.pasta-obj .aba{position:absolute;left:0;top:-62px;width:360px;height:64px;background:inherit;border-radius:24px 24px 0 0}
+.pasta-obj .clipe{position:absolute;right:120px;top:-70px;width:46px;height:150px;border:8px solid #d9c9cf;border-radius:30px;border-bottom-color:transparent}
+.area.pasta{left:130px;right:130px;top:290px;bottom:190px;--tit:${COR.branco};--txt:${COR.branco};--hl:${COR.rosa};--el:${COR.rosa};color:${COR.branco}}
+.f-vinho .area.pasta{--tit:${COR.vinho};--txt:${COR.tinta};--hl:${COR.branco};--el:${COR.vinho};color:${COR.tinta}}
+.area.pasta .itens li>.ast{color:var(--el)}
+/* celular */
+.area.cel-tit{right:500px;justify-content:center}
+.celular{position:absolute;right:60px;top:250px;width:440px;height:880px;border-radius:64px;background:${COR.rosa};padding:22px;transform:rotate(6deg);z-index:2;box-shadow:16px 16px 0 var(--card)}
+.f-rosa .celular{background:${COR.vinho}}
+.cel-tela{position:relative;height:100%;border-radius:46px;background:${COR.creme};overflow:hidden;display:flex;flex-direction:column;padding:34px 30px}
+.cel-av{display:flex;gap:16px}.cel-av i{width:60px;height:60px;border-radius:50%;background:#e6cdd6}
+.area.cel-in{position:static;flex:1;inset:auto;padding:20px 0}
+.cel-frase{font:800 64px/1 'Inter Tight';letter-spacing:-.045em;color:${COR.vinho}}
+.cel-frase .hl{color:${COR.rosa2}}
+.cel-ic{display:flex;gap:16px;color:${COR.vinho}}.cel-ic .ico{width:36px;height:36px}.cel-ic span{flex:1}
+
+.area.rc-tit{height:420px;z-index:3}
+.rc-pessoa{height:740px;bottom:-30px}
+.rc-estrela{width:600px;height:600px;bottom:160px}
+.area.pasta .sel:not(.cheio){--sf:#fff;--sc:#6B1236;color:#2B0D1A}
+.area.cel-tit{right:480px}
+.tem-r .rod{z-index:4}
+
+.celular{width:400px;right:50px}
+.cel-frase{font-size:84px}
+.area.cel-tit{right:500px}
+
+.area.caso{justify-content:center;padding-top:0;gap:40px}
+.folha{padding:44px 46px}
+.barra-perg b{font-size:50px}
 `;
