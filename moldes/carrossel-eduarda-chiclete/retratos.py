@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 R = pathlib.Path(__file__).parent / 'fotos'
 # nome: (estúdio?, uso)  uso: 'aula' = posts de aula/OAB; 'vida' = bastidores e vida pessoal
-FOTOS = {'gesticulando': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
+FOTOS = {'gesticulando': (True, 'aula'), 'joinha': (True, 'aula'), 'duvida': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
          'casamento-amigos': (False, 'vida'), 'brinde': (False, 'vida'), 'noiva': (False, 'vida')}
 casc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 casc2 = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')
@@ -40,7 +40,7 @@ def duotom(im):
     return Image.fromarray(out.astype('uint8'))
 
 # rosto marcado à mão (centro x, centro y, altura do rosto; frações da foto) quando o detector erra ou não acha
-MANUAL = {'gesticulando': (.47, .44, .055), 'trevi': (.245, .45, .045), 'explicando': (.40, .41, .06), 'guarda-chuva': (.41, .40, .04), 'noiva': (.49, .27, .07)}
+MANUAL = {'joinha': (.45, .45, .06), 'duvida': (.45, .42, .06), 'gesticulando': (.47, .44, .055), 'trevi': (.245, .45, .045), 'explicando': (.40, .41, .06), 'guarda-chuva': (.41, .40, .04), 'noiva': (.49, .27, .07)}
 info = json.loads((R / 'retratos.json').read_text()) if (R / 'retratos.json').exists() and sys.argv[1:] else {}
 for nome in sys.argv[1:] or FOTOS:
     est, uso = FOTOS[nome]
@@ -51,7 +51,7 @@ for nome in sys.argv[1:] or FOTOS:
     if f is None: print('sem rosto:', nome); continue
     for tipo, alt in (('retrato', .13), ('cena', .08)):
         c = corta(im, f, alt); c.save(R / f'{tipo}-{nome}.jpg', quality=90)
-        if est: duotom(c).save(R / f'{tipo}-{nome}-duo.jpg', quality=90)
-    info[nome] = {'estudio': est, 'uso': uso}
+    W, H = im.size; x, y, w, h = f
+    info[nome] = {'estudio': est, 'uso': uso, 'rosto': [round((x + w / 2) / W, 3), round((y + h / 2) / H, 3), round(h / H, 3)], 'dim': [W, H]}
     print(nome, 'ok')
 (R / 'retratos.json').write_text(json.dumps(info, ensure_ascii=False, indent=1))

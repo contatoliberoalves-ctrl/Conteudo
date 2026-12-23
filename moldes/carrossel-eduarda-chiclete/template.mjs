@@ -58,6 +58,25 @@ const foto = (src, cls = '', s = {}) => src
 // entram na janela de programa (referência 16).
 function fotoLayout(s, f, imgs, ehCapa) {
   const lado = s.fotoLado === 'esq' ? 'esq' : 'dir', caixa = s.texto || s.kicker;
+  const est = s.estiloFoto, P = imgs['#p:' + s.foto], O = imgs['#o:' + s.foto], info = imgs['#info:' + s.foto];
+  // ela recortada ao lado do título, como em "Seja bem-vinda!" (referência 21)
+  if (est === 'pessoa' && P) return `<div class="ps-blocos"><i></i><i></i></div>${ast(COR.rosa, 'ps-ast')}
+    ${s.texto ? `<div class="tracejado ps-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p></div>` : ''}
+    <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}">
+    <div class="area ps-tit ${s.fotoLado === 'esq' ? 'esq' : ''}" data-area>${tit(s.titulo, s.ts || 136)}${par(s.sub, 'txt ps-sub')}</div>`;
+  // ela grande no centro, título branco em cima do corpo, nunca do rosto (referência 22, "Eu sou a Dani")
+  if (est === 'apresenta' && P) return `${ast(COR.rosa, 'ap-ast')}<div class="ap-cores"><i></i><i></i><i></i></div>${micro(s.titulo, 'ap-micro')}
+    <img class="ap-img" src="${P}">
+    <div class="area ap-tit" data-area>${tit(s.titulo, s.ts || 130)}${s.selo2 ? `<span class="ap-selo">${fmt(s.selo2)}</span>` : ''}</div>
+    ${s.texto ? `<div class="tracejado ap-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p>${svg('seta', 'ap-seta')}</div>` : ''}`;
+  // a foto inteira de fundo, sem filtro, com degradê vinho embaixo e o texto em cima do degradê
+  if (est === 'fundo' && O) {
+    let pos = '50% 30%';
+    if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.26) * 1350;
+      const top = Math.min(0, Math.max(1350 - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > 1350 ? (-top / (h - 1350) * 100).toFixed(0) : 50}%`; }
+    return `<div class="fd-foto"><img src="${O}" style="object-position:${s.fotoPos || pos}"></div><div class="fd-veu"></div>
+      <div class="area fd" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 130)}${par(s.texto, 'txt grande')}</div>`;
+  }
   if (imgs['#ed:' + s.foto]) return `<div class="area rt-tit" data-area>${s.texto && s.kicker ? sel(s.kicker, 'k') : ''}${tit(s.titulo, s.ts || (ehCapa ? 140 : 116))}</div>
     <div class="rt-foto ${lado}"><img src="${f}"><i></i><i></i><i></i><i></i></div>
     ${caixa ? `<div class="area rt-txt ${lado}" data-area>${sel(caixa, 'cheio')}</div>` : ''}`;
@@ -171,7 +190,7 @@ export function renderCarrossel(c) {
     if (!FUNDOS[fundo]) avisos.push(`slide ${n}: fundo "${fundo}" não existe (creme, blush, rosa, vinho)`);
     const f = FUNDOS[fundo] || FUNDOS.creme;
     const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
-    const temR = false;
+    const temR = ['pessoa', 'apresenta', 'fundo'].includes(s.estiloFoto) && s.foto && imgs['#p:' + s.foto] !== undefined;
     return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''}" style="left:${i * 1080}px;${estilo}">
       <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
       ${corpo(s, c, imgs, n, total, avisos)}
@@ -498,4 +517,55 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .rt-txt .sel{transform:none}.rt-txt .sel p{font-size:40px}
 .cta-rt{top:250px;right:84px;width:400px;height:500px}
 .cta.com-f{right:540px}
+
+/* ===== v5: Eduarda inteira na tela ===== */
+.tracejado{position:absolute;z-index:3;background:${COR.creme};border:3px dashed ${COR.vinho};padding:26px 32px;color:${COR.tinta}}
+.tracejado p{font-size:40px;line-height:1.18;letter-spacing:-.025em}.tracejado b{font-weight:800}
+.tracejado .tr-ast{position:absolute;left:-26px;top:-26px;width:52px;height:52px}
+/* pessoa */
+.ps-img{position:absolute;right:-40px;bottom:-50px;height:1000px;max-width:760px;object-fit:contain;object-position:bottom right;z-index:2}
+.ps-img.esq{right:auto;left:-40px;object-position:bottom left}
+.ps-blocos i{position:absolute;right:0;width:120px;background:${COR.rosa};z-index:1}
+.ps-blocos i:nth-child(1){top:230px;height:170px}.ps-blocos i:nth-child(2){top:400px;height:150px;background:${COR.blush}}
+.ps-ast{position:absolute;left:230px;bottom:-160px;width:460px;height:460px;z-index:1;transform:rotate(18deg)}
+.ps-box{left:84px;top:180px;width:600px}
+.area.ps-tit{top:520px;bottom:170px;right:420px;z-index:3;justify-content:center}
+.area.ps-tit.esq{left:420px;right:84px}
+.ps-tit .tit{letter-spacing:-.05em;line-height:.88}
+.ps-sub{font-size:38px}
+/* apresenta */
+.ap-img{position:absolute;left:50%;transform:translateX(-46%);bottom:-60px;height:1100px;max-width:1000px;object-fit:contain;object-position:bottom;z-index:2}
+.ap-ast{position:absolute;right:30px;top:270px;width:520px;height:520px;z-index:1;transform:rotate(12deg)}
+.ap-cores{position:absolute;left:84px;top:400px;display:flex;z-index:1}.ap-cores i{width:84px;height:84px;background:${COR.rosa}}.ap-cores i:nth-child(2){background:${COR.blush}}.ap-cores i:nth-child(3){background:${COR.branco}}
+.micro.ap-micro{left:84px;top:520px;width:200px;height:300px;opacity:.35}
+.area.ap-tit{top:auto;bottom:150px;height:520px;right:420px;justify-content:flex-end;z-index:3}
+.ap-tit .tit{color:#fff;text-transform:uppercase;font-weight:900;letter-spacing:-.04em;line-height:.86;text-shadow:0 6px 24px rgba(43,13,26,.35)}
+.ap-tit .tit .hl{color:${COR.rosa}}
+.ap-selo{align-self:flex-start;margin-top:-10px;background:${COR.rosa};color:${COR.vinho};font:900 44px 'Inter Tight';letter-spacing:-.03em;padding:4px 16px;border:3px solid ${COR.vinho};transform:rotate(-4deg)}
+.ap-box{right:60px;bottom:200px;width:430px}.ap-box p{font-size:36px}
+.ap-seta{position:absolute;right:-20px;bottom:-40px;width:60px;height:60px;color:${COR.vinho};transform:rotate(-35deg)}
+/* foto de fundo */
+.fd-foto{position:absolute;inset:0;z-index:0}.fd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.fd-veu{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(43,13,26,.95) 0,rgba(43,13,26,.82) 30%,rgba(43,13,26,.25) 58%,rgba(43,13,26,0) 70%),linear-gradient(to bottom,rgba(43,13,26,.55) 0,rgba(43,13,26,0) 14%)}
+.area.fd{top:auto;bottom:140px;height:520px;justify-content:flex-end;z-index:2;--tit:#fff;--txt:#fff;--hl:${COR.rosa}}
+.fd .sel:not(.cheio){--sf:${COR.rosa};--sc:${COR.rosa};color:${COR.tinta}}
+.slide.tem-r.t-fotoCheia .cab,.slide.tem-r .rod{z-index:5}
+
+.ps-img{height:auto;width:auto;max-height:960px;max-width:660px;right:-30px;bottom:-40px}
+.ps-img.esq{left:-30px}
+.area.ps-tit{right:600px;top:470px}
+.area.ps-tit.esq{left:600px;right:84px}
+.ps-ast{width:360px;height:360px;left:auto;right:430px;bottom:-140px}
+.ap-img{height:auto;width:auto;max-height:1100px;max-width:900px}
+
+.ps-img{width:700px;height:940px;max-width:none;max-height:none;object-fit:contain;object-position:bottom right}
+.ps-img.esq{object-position:bottom left}
+.ap-img{width:880px;height:1080px;max-width:none;max-height:none;object-fit:contain;object-position:bottom center}
+.area.ap-tit{height:400px}
+
+.area.ps-tit.esq{left:560px}
+.f-rosa .ap-tit .tit{color:#6B1236;text-shadow:none}.f-rosa .ap-tit .tit .hl{color:#fff}
+.f-rosa .ap-ast{opacity:1;filter:brightness(1.12)}
+
+.area.ap-tit{right:500px}
 `;

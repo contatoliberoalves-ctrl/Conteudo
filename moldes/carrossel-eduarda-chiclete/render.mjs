@@ -37,7 +37,10 @@ for (const c of dados) {
   // fotos dela: só as aprovadas em fotos/retratos.json (python3 retratos.py), no recorte de retrato (duotom nas de estúdio)
   for (const n of nomes) { const r = n.match(/^eduarda-(.+)\.\w+$/); if (!r) continue;
     const ap = APROVADAS[r[1]]; if (!ap) { delete imgs[n]; avisosFoto.push(`${c.id}: a foto ${n} não está aprovada (veja retratos.py)`); continue; }
-    const f = achar(`retrato-${r[1]}${ap.estudio ? '-duo' : ''}.jpg`); if (f) { imgs[n] = 'file://' + f; imgs['#ed:' + n] = 1; } }
+    const f = achar(`retrato-${r[1]}.jpg`); if (f) { imgs[n] = 'file://' + f; imgs['#ed:' + n] = 1; }
+    const p = achar(`pessoa-${r[1]}.png`); if (p) imgs['#p:' + n] = 'file://' + p;
+    const o = achar(n); if (o) imgs['#o:' + n] = 'file://' + o;
+    imgs['#info:' + n] = ap; }
   const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
