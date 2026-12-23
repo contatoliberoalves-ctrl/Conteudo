@@ -466,6 +466,43 @@ const CAPAS = {
       ${s.rodapeNota ? `<div style="position:absolute;right:70px;bottom:66px;${MAO};font-size:40px;color:${tinta};z-index:6">${esc(s.rodapeNota)}</div>` : ''}
       <div style="position:absolute;left:110px;bottom:72px;background:${COR.azul};color:#fff;font-size:30px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
   },
+  // Bingo: cartela 5×5 (B I N G O) com 24 situações e o centro livre. Variantes: "cartela" (azul, cartela
+  // branca e carimbos vermelhos), "lousa" (navy, traço de giz e X amarelo), "papel" (caderno, círculos de caneta)
+  // e "globo" (bolinhas sorteadas no alto). "marcados" = índices (0–24) já marcados como exemplo.
+  bingo(s, t) {
+    const v = s.variante || 'cartela', itens = lista(s.itens).slice(0, 24), cel = [...itens.slice(0, 12), null, ...itens.slice(12)];
+    const marc = new Set(lista(s.marcados)), MAO = "font-family:'Caveat',cursive;font-weight:700";
+    const escuro = v === 'lousa' || v === 'globo';
+    const W = 940, cw = (W - 4 * 8) / 5, top = s.cartelaY || 330;
+    const letras = ['B', 'I', 'N', 'G', 'O'], corL = [COR.azul, COR.vermelho, '#FFD23F', COR.navy, '#1FA463'];
+    const fundo = { cartela: `linear-gradient(170deg,${COR.azul},${COR.azulFundo})`, lousa: `radial-gradient(120% 90% at 50% 30%,#22324F,${COR.navyFundo} 70%)`, papel: COR.off, globo: `radial-gradient(110% 80% at 50% 0%,#1d3566,${COR.navyFundo} 65%)` }[v];
+    const grade = v === 'papel' ? `<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(11,79,216,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(11,79,216,.09) 2px,transparent 2px);background-size:54px 54px"></div>` : v === 'cartela' ? `<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px);background-size:40px 40px"></div>` : '';
+    const cab = letras.map((l, i) => v === 'papel' ? `<div style="width:${cw}px;text-align:center;${TITULO};font-size:84px;line-height:1;color:${corL[i] === '#FFD23F' ? '#E0A800' : corL[i]}">${l}</div>`
+      : `<div style="width:${cw}px;display:flex;justify-content:center"><span style="width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 22%,${corL[i]} 23%);box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;${TITULO};font-size:58px;color:${corL[i] === '#FFD23F' ? COR.navy : '#fff'};text-shadow:none"><span style="background:#fff;color:${COR.navy};width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center">${l}</span></span></div>`).join('');
+    const celula = (txt, i) => {
+      const livre = txt === null, m = marc.has(i);
+      const base = { cartela: `background:#fff;color:${COR.navy};border-radius:12px`, lousa: `background:rgba(255,255,255,.04);color:#F2F4F8;border:3px solid rgba(255,255,255,.55);border-radius:10px`, papel: `background:#fff;color:${COR.navy};border:3px solid ${COR.navy};border-radius:6px`, globo: `background:#fff;color:${COR.navy};border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.25)` }[v];
+      const marca = !m ? '' : v === 'lousa' ? `<svg viewBox="0 0 100 100" style="position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)"><path d="M12 14 L88 86 M88 14 L12 86" stroke="#FFD23F" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg>`
+        : v === 'papel' ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)"><ellipse cx="50" cy="50" rx="46" ry="42" fill="none" stroke="${COR.vermelho}" stroke-width="4" transform="rotate(-6 50 50)"/></svg>`
+        : `<span style="position:absolute;left:50%;top:50%;width:${cw * .82}px;height:${cw * .82}px;transform:translate(-50%,-50%) rotate(${(i * 37) % 30 - 15}deg);border-radius:50%;background:radial-gradient(circle,rgba(255,45,85,.55) 0 58%,rgba(255,45,85,.38) 60%,rgba(255,45,85,0) 72%)"></span>`;
+      const centro = v === 'papel' ? `<div style="${MAO};font-size:44px;line-height:.95;color:${COR.vermelho}">${esc(s.livre || 'LIVRE')}</div>` : `<div style="${TITULO};font-size:40px;line-height:1;color:${v === 'lousa' ? COR.navy : '#fff'}">${esc(s.livre || 'LIVRE')}</div>${s.livreSub ? `<div style="font-size:17px;font-weight:700;margin-top:4px;color:${v === 'lousa' ? COR.navy : '#fff'}">${esc(s.livreSub)}</div>` : ''}`;
+      const bgLivre = { cartela: COR.vermelho, lousa: '#FFD23F', papel: '#FFF3B0', globo: COR.vermelho }[v];
+      return `<div style="position:relative;width:${cw}px;height:${s.ch || 150}px;${base};${livre ? `background:${bgLivre};border-color:transparent;` : ''}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 10px;overflow:hidden">
+        ${livre ? centro : `<span style="position:relative;z-index:2;font-size:${s.tc || 20}px;font-weight:700;line-height:1.16">${esc(txt)}</span>`}${marca}</div>`; };
+    const cartelaBg = { cartela: `background:#F4F6FB;border-radius:26px;padding:22px 20px 20px;box-shadow:0 30px 60px rgba(8,16,40,.45)`, lousa: 'padding:0', papel: `background:#fff;padding:20px;transform:rotate(-1.2deg);box-shadow:0 22px 40px rgba(20,33,58,.18)`, globo: `background:${COR.azul};border-radius:28px;padding:22px 20px 20px;box-shadow:0 0 0 8px rgba(255,255,255,.1),0 30px 60px rgba(0,0,0,.5)` }[v];
+    const bolas = v === 'globo' ? `<div style="position:absolute;right:60px;top:${s.bolasY || 70}px;display:flex;gap:12px;z-index:4">${lista(s.sorteadas).map((b, i) => `<span style="width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,${corL[i % 5]} 19%);box-shadow:inset -8px -10px 0 rgba(0,0,0,.2),0 10px 18px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center"><span style="background:#fff;border-radius:50%;width:60px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;${TITULO};color:${COR.navy};font-size:24px;line-height:.9">${esc(b)}</span></span>`).join('')}</div>` : '';
+    const tinta = escuro || v === 'cartela' ? '#fff' : COR.navy;
+    const hl = l => esc(l).replace(/\[\[(.+?)\]\]/g, v === 'papel' ? `<span style="color:${COR.azul};background:linear-gradient(transparent 58%,#FFD23F 58%,#FFD23F 90%,transparent 90%)">$1</span>` : `<span style="background:${v === 'cartela' ? COR.vermelho : '#FFD23F'};color:${v === 'cartela' ? '#fff' : COR.navy};padding:0 12px">$1</span>`);
+    return `<div style="position:absolute;inset:0;background:${fundo}"></div>${grade}${bolas}
+      <div data-area style="position:absolute;left:70px;right:${v === 'globo' ? 380 : 70}px;top:${s.tituloY || 64}px;padding-bottom:10px;z-index:5">
+        ${s.pre ? (v === 'papel' ? `<div style="${MAO};font-size:46px;line-height:1;color:${COR.vermelho};transform:rotate(-2deg)">${esc(s.pre)}</div>` : `<span style="display:inline-block;background:${v === 'cartela' ? COR.navyFundo : COR.vermelho};color:#fff;font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:6px;margin-bottom:10px">${esc(s.pre)}</span>`) : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 120}px;line-height:1;color:${tinta}">${lista(s.titulo).map(hl).join('<br>')}</h1></div>
+      <div style="position:absolute;left:${(1080 - W) / 2 - (v === 'lousa' ? 0 : 20)}px;top:${top}px;z-index:4;${cartelaBg}">
+        <div style="display:flex;gap:8px;margin-bottom:10px">${cab}</div>
+        <div style="display:grid;grid-template-columns:repeat(5,${cw}px);gap:8px">${cel.map(celula).join('')}</div></div>
+      ${s.texto ? `<div style="position:absolute;left:70px;right:70px;bottom:${s.textoBase || 128}px;text-align:center;z-index:5;${v === 'papel' ? `${MAO};font-size:42px` : 'font-size:30px;font-weight:700'};color:${tinta}">${rico(s.texto, t)}</div>` : ''}
+      <div style="position:absolute;left:70px;bottom:56px;background:${v === 'cartela' ? COR.navyFundo : COR.azul};color:#fff;font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
