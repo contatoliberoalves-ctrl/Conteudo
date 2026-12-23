@@ -2,48 +2,29 @@
 // Uso: node modelos-advocacia/tools/proposta.mjs <pasta do cliente> [--sem-captura]
 // A pasta tem v1.html…vN.html, meta.json (variações) e resumo.json (briefing). Saída: <pasta>/<slug>-proposta.pdf
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
+const aqui = path.dirname(new URL(import.meta.url).pathname);
 const dir = path.resolve(process.argv[2]);
 const semCaptura = process.argv.includes('--sem-captura');
 const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
 const R = JSON.parse(fs.readFileSync(path.join(dir, 'resumo.json'), 'utf8'));
 const caps = path.join(dir, 'caps');
-fs.mkdirSync(caps, { recursive: true });
-const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-const b = await chromium.launch({ proxy: proxy ? { server: proxy } : undefined });
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// ---------- capturas ----------
-async function capturar(v, i) {
-  const arq = path.join(dir, v.arquivo), n = i + 1;
-  for (const [tag, w, h, dsf] of [['d', 1440, 900, 2], ['m', 390, 844, 2]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, ignoreHTTPSErrors: true });
-    const p = await ctx.newPage();
-    await p.goto('file://' + arq, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
-    await p.waitForTimeout(3200);
-    const jpg = (nome, q = 86) => p.screenshot({ path: path.join(caps, `v${n}-${nome}.jpg`), type: 'jpeg', quality: q });
-    await jpg(`${tag}0`, 90);
-    const H = await p.evaluate(() => document.documentElement.scrollHeight);
-    // dispara os reveals da página toda
-    await p.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 300) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 110)); } });
-    const qt = tag === 'd' ? 3 : 1;
-    // começos de seção, para as telas internas caírem no início de um bloco
-    const tops = await p.evaluate(h => { const H = document.documentElement.scrollHeight; const t = [...document.querySelectorAll('section, main > *, footer')].map(e => Math.round(e.getBoundingClientRect().top + scrollY)).filter(y => y > h * .7 && y < H - h * .6).sort((a, b) => a - b); return t.filter((y, i) => !i || y - t[i - 1] > h * .55); }, h);
-    const alvo = v.cortes?.[tag] ? v.cortes[tag].map(f => Math.round(f * H)) : tops.length >= qt ? Array.from({ length: qt }, (_, k) => tops[Math.floor((k + .35) * tops.length / qt)] - (tag === 'd' ? 24 : 12)) : Array.from({ length: qt }, (_, k) => Math.round((k + 1) * H / (qt + 1)));
-    for (let k = 0; k < alvo.length; k++) {
-      const y = Math.max(0, Math.min(H - h, alvo[k]));
-      await p.evaluate(async y => { scrollTo({ top: Math.max(0, y - 260), behavior: 'instant' }); await new Promise(r => setTimeout(r, 250)); scrollTo({ top: y, behavior: 'instant' }); }, y);
-      await p.waitForTimeout(1500);
-      await jpg(`${tag}${k + 1}`);
-    }
-    await ctx.close();
-  }
-  console.log('capturado', v.arquivo);
-}
-if (!semCaptura) for (let i = 0; i < meta.variacoes.length; i++) await capturar(meta.variacoes[i], i);
+// ---------- capturas (site inteiro, computador e celular) e fatias em colunas ----------
+if (!semCaptura) execFileSync('node', [path.join(aqui, 'capturar.mjs'), dir, ...meta.variacoes.map(v => v.arquivo)], { stdio: 'inherit' });
+const COL = { d: { larg: 126, alt: 156, porPag: 2, max: 10, base: 1440 }, m: { larg: 40, alt: 154, porPag: 6, max: 18, base: 390 } };
+const fatias = meta.variacoes.map(v => {
+  const nome = path.basename(v.arquivo, '.html'), o = {};
+  for (const t of ['d', 'm']) o[t] = JSON.parse(execFileSync('python3', [path.join(aqui, 'fatiar.py'), caps, nome, t, String(COL[t].alt / COL[t].larg * COL[t].base), String(COL[t].max), String(COL[t].porPag)]).toString());
+  return o;
+});
+const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+const b = await chromium.launch({ proxy: proxy ? { server: proxy } : undefined });
 
 // ---------- páginas ----------
 const img = nome => 'file://' + path.join(caps, nome);
@@ -53,7 +34,9 @@ const logo = (esc_ = false) => `<div class="logo${esc_ ? ' esc' : ''}"><span cla
 const janela = (src, cls = '') => `<div class="jan ${cls}"><div class="bar"><i></i><i></i><i></i><span>${esc(R.dominio || '')}</span></div><img src="${src}"></div>`;
 const fone = src => `<div class="fone"><img src="${src}"></div>`;
 const N = meta.variacoes.length;
-const total = 2 + N * 2 + 1;
+const grupos = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
+const porPagM = n => Math.ceil(n / Math.ceil(n / COL.m.porPag));   // celular: colunas repartidas por igual entre as páginas
+const total = 2 + fatias.reduce((t, f) => t + 1 + Math.ceil(f.d.fatias.length / COL.d.porPag) + Math.ceil(f.m.fatias.length / COL.m.porPag), 0) + 1;
 let pg = 1;
 const pe = () => `<footer><span>Proposta de site · ${esc(R.nomeSite)}</span><span>${String(++pg).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span></footer>`;
 
@@ -64,7 +47,7 @@ const capa = `<section class="pg capa">
     <h1>${N} direções<br>para <em>${esc(R.nomeSite)}</em></h1>
     <p>${esc(R.linha)}</p>
   </div>
-  <div class="tira">${meta.variacoes.map((v, i) => `<figure><img src="${img(`v${i + 1}-d0.jpg`)}"><figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(v.nome)}</figcaption></figure>`).join('')}</div>
+  <div class="minis">${meta.variacoes.map((v, i) => `<figure><img src="${img(`v${i + 1}-d0.jpg`)}"><figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(v.nome)}</figcaption></figure>`).join('')}</div>
 </section>`;
 
 const ouvimos = `<section class="pg ouv">
@@ -81,7 +64,9 @@ const ouvimos = `<section class="pg ouv">
 </section>`;
 
 const paginasV = meta.variacoes.map((v, i) => {
-  const n = String(i + 1).padStart(2, '0');
+  const n = String(i + 1).padStart(2, '0'), f = fatias[i];
+  const gd = grupos(f.d.fatias, COL.d.porPag), gm = grupos(f.m.fatias, porPagM(f.m.fatias.length));
+  const cab = (tit, k, q) => `<header><div><div class="rot">Direção ${n} · ${esc(v.nome)}</div><h2>${tit}${q > 1 ? ` <small>${k + 1} de ${q}</small>` : ''}</h2></div>${logo(true)}</header>`;
   return `<section class="pg dir">
   <div class="txt">
     <div class="num">Direção ${n}</div>
@@ -92,14 +77,15 @@ const paginasV = meta.variacoes.map((v, i) => {
     <div class="duo"><div><h4>Letras</h4><p>${esc(v.fontes)}</p></div><div><h4>Movimento</h4><p>${esc(v.movimento)}</p></div></div>
   </div>
   <div class="tela">${janela(img(`v${i + 1}-d0.jpg`))}<div class="leg">Primeira tela, no computador</div></div>${pe()}
-</section>
-<section class="pg dentro">
-  <header><div><div class="rot">Direção ${n} · ${esc(v.nome)}</div><h2>Por dentro do site</h2></div>${logo(true)}</header>
-  <div class="grade">
-    <div class="esq">${janela(img(`v${i + 1}-d1.jpg`), 'g')}<div class="par">${janela(img(`v${i + 1}-d2.jpg`))}${janela(img(`v${i + 1}-d3.jpg`))}</div></div>
-    <div class="dir2">${fone(img(`v${i + 1}-m0.jpg`))}${fone(img(`v${i + 1}-m1.jpg`))}<div class="leg">No celular</div></div>
-  </div>${pe()}
-</section>`;
+</section>` + gd.map((g, k) => `<section class="pg rolo">
+  ${cab('O site inteiro, no computador', k, gd.length)}
+  <div class="cols d">${g.map(x => `<div class="tira d"><img src="${img(x.arq)}"></div>`).join('')}</div>
+  <div class="dica">${k === 0 ? 'Leia de cima para baixo, uma coluna depois da outra, como quem rola a página.' : 'Continuação da página.'}${k === gd.length - 1 && f.d.fatias.at(-1).fim < f.d.total - 4 ? ' O site continua além deste trecho.' : ''}</div>${pe()}
+</section>`).join('') + gm.map((g, k) => `<section class="pg rolo">
+  ${cab('O site inteiro, no celular', k, gm.length)}
+  <div class="cols m">${g.map(x => `<div class="tira m"><img src="${img(x.arq)}"></div>`).join('')}</div>
+  <div class="dica">${k === 0 ? 'A mesma página na tela do celular, de cima para baixo, uma coluna depois da outra.' : 'Continuação da página no celular.'}${k === gm.length - 1 && f.m.fatias.at(-1).fim < f.m.total - 4 ? ' O site continua além deste trecho.' : ''}</div>${pe()}
+</section>`).join('');
 }).join('');
 
 const fim = `<section class="pg fim">
@@ -151,7 +137,7 @@ footer{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-co
 .capa h1{font-size:62pt;color:#fff;margin-top:2mm}
 .capa h1 em{font-style:normal;color:#E3D6B4}
 .capa .meio p{font:600 12pt Manrope;color:#bdb7a8;margin-top:6mm}
-.capa .tira{position:absolute;left:16mm;right:16mm;bottom:13mm;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.capa .minis{position:absolute;left:16mm;right:16mm;bottom:13mm;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
 .capa figure img{display:block;width:100%;border-radius:1.8mm;box-shadow:0 0 0 .25mm rgba(227,214,180,.28)}
 .capa figcaption{font:700 7pt Manrope;letter-spacing:.06em;color:#EDEAE3;margin-top:2.4mm;display:flex;gap:2mm}
 .capa figcaption b{color:#E3D6B4}
@@ -177,13 +163,14 @@ footer{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-co
 .dir .duo{display:grid;grid-template-columns:1fr 1.25fr;gap:5mm}.dir .duo p{font-size:8.2pt;line-height:1.4}
 .dir .tela .leg{text-align:right}
 
-.dentro .grade{display:grid;grid-template-columns:153mm 1fr;gap:9mm;align-items:start}
-.dentro .fone{width:46mm}
-.dentro .par{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
-.dentro .dir2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;justify-items:center}
-.dentro .dir2 .leg{grid-column:1/-1}
-.dentro header{margin-bottom:5mm}.dentro h2{font-size:24pt}
-
+.rolo header{margin-bottom:4.5mm}.rolo h2{font-size:22pt}.rolo h2 small{font:700 8pt Manrope;letter-spacing:.14em;color:#8c8778;margin-left:2mm;vertical-align:middle}
+.cols{display:flex;align-items:flex-start;justify-content:center}
+.cols.d{gap:9mm}.cols.m{gap:5.2mm}
+.tira{flex:none;overflow:hidden;background:#fff}
+.tira img{display:block;width:100%}
+.tira.d{width:126mm;border-radius:1.6mm;outline:.25mm solid rgba(18,18,18,.16)}
+.tira.m{width:40mm;border-radius:3.2mm;outline:.9mm solid #121212}
+.dica{position:absolute;left:15mm;bottom:10.5mm;font:600 6.6pt Manrope;color:#8c8778}
 .fim .corpo{display:grid;grid-template-columns:158mm 1fr;gap:10mm;align-items:start}
 .fim .quatro{display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm}
 .fim figcaption{display:flex;align-items:center;gap:2mm;margin-top:3mm;font:800 8pt Manrope}
@@ -196,16 +183,24 @@ footer{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-co
 `;
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>${capa}${ouvimos}${paginasV}${fim}</body></html>`;
 fs.writeFileSync(path.join(dir, 'proposta.html'), html);
-const ctx = await b.newContext({ ignoreHTTPSErrors: true });
+const ctx = await b.newContext({ viewport: { width: 1123, height: 794 }, deviceScaleFactor: 2.4, ignoreHTTPSErrors: true });
 const p = await ctx.newPage();
-await p.goto('file://' + path.join(dir, 'proposta.html'), { waitUntil: 'networkidle', timeout: 60000 });
+await p.goto('file://' + path.join(dir, 'proposta.html'), { waitUntil: 'networkidle', timeout: 90000 });
 await p.evaluate(() => document.fonts.ready);
-const saida = path.join(dir, `${R.slug}-proposta.pdf`);
-await p.pdf({ path: saida, preferCSSPageSize: true, printBackground: true });
-if (process.argv.includes('--prints')) {
-  await p.setViewportSize({ width: 1123, height: 794 });
-  await p.emulateMedia({ media: 'print' });
-  await p.screenshot({ path: path.join(dir, 'proposta-prints.png'), fullPage: true });
+// cada página vira uma imagem: o PDF abre igual em qualquer leitor (sem sombras ou transparências para o leitor interpretar)
+await p.addStyleTag({ content: 'body{margin:0}.pg{width:1123px!important;height:794px!important;display:none}.pg.vez{display:block}.pg.dir.vez{display:grid}' });
+const nPg = await p.locator('.pg').count();
+const pasta = path.join(dir, 'paginas'); fs.rmSync(pasta, { recursive: true, force: true }); fs.mkdirSync(pasta);
+const jpgs = [];
+for (let i = 0; i < nPg; i++) {
+  await p.evaluate(i => document.querySelectorAll('.pg').forEach((e, k) => e.classList.toggle('vez', k === i)), i);
+  await p.waitForTimeout(120);
+  const f = path.join(pasta, `p${String(i + 1).padStart(2, '0')}.jpg`);
+  await p.screenshot({ path: f, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1123, height: 794 } });
+  jpgs.push(f);
 }
 await b.close();
-console.log('PDF:', saida, (fs.statSync(saida).size / 1e6).toFixed(1) + ' MB');
+if (nPg !== total) console.log(`!! total de páginas previsto ${total}, gerado ${nPg}`);
+const saida = path.join(dir, `${R.slug}-proposta.pdf`);
+execFileSync('python3', ['-c', 'import img2pdf,sys; open(sys.argv[1],"wb").write(img2pdf.convert(sys.argv[2:], layout_fun=img2pdf.get_layout_fun((img2pdf.mm_to_pt(297), img2pdf.mm_to_pt(210)))))', saida, ...jpgs]);
+console.log('PDF:', saida, nPg + ' páginas', (fs.statSync(saida).size / 1e6).toFixed(1) + ' MB');
