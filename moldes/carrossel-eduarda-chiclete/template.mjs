@@ -71,6 +71,8 @@ function fotoLayout(s, f, imgs, ehCapa) {
     <div class="area ap-tit" data-area>${tit(s.titulo, s.ts || 130)}${s.selo2 ? `<span class="ap-selo">${fmt(s.selo2)}</span>` : ''}</div>
     ${s.texto ? `<div class="tracejado ap-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p>${svg('seta', 'ap-seta')}</div>` : ''}`;
   // a foto inteira de fundo, sem filtro, com degradê vinho embaixo e o texto em cima do degradê
+  if (est === 'fundo' && s.fotoCena && imgs['#c:' + s.foto]) return `<div class="fd-foto"><img src="${imgs['#c:' + s.foto]}" style="object-position:50% 50%"></div><div class="fd-veu"></div>
+      <div class="area fd" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 130)}${par(s.texto, 'txt grande')}</div>`;
   if (est === 'fundo' && O) {
     let pos = '50% 30%';
     if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.26) * 1350;

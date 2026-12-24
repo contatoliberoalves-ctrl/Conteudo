@@ -40,6 +40,7 @@ for (const c of dados) {
     const f = achar(`retrato-${r[1]}.jpg`); if (f) { imgs[n] = 'file://' + f; imgs['#ed:' + n] = 1; }
     const p = achar(`pessoa-${r[1]}.png`); if (p) imgs['#p:' + n] = 'file://' + p;
     const o = achar(n); if (o) imgs['#o:' + n] = 'file://' + o;
+    const cn = achar(`cena-${r[1]}.jpg`); if (cn) imgs['#c:' + n] = 'file://' + cn;
     imgs['#info:' + n] = ap; }
   const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
