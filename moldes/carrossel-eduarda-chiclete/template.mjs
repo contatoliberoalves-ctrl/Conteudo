@@ -38,8 +38,9 @@ const svg = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 const barraIG = () => `<div class="barra-ig">${['casa', 'lupa', 'mais', 'cor', 'user'].map(k => svg(k)).join('')}</div>`;
 
 // área com ajuste automático: título (data-titulo) e corpo (data-corpo)
+let TS_FIXO = false;
 const semEmoji = s => String(s ?? '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/ +\n/g, '\n').trim();
-const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
+const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo ${TS_FIXO ? 'data-fixo' : ''} style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
 const par = (t, cls = 'txt') => t ? `<p class="${cls}" data-corpo>${fmt(t)}</p>` : '';
 const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><i></i><p data-corpo>${fmt(t)}</p></div>` : '';
 const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
@@ -62,7 +63,7 @@ function fotoLayout(s, f, imgs, ehCapa) {
   // ela recortada ao lado do título, como em "Seja bem-vinda!" (referência 21)
   if (est === 'pessoa' && P) return `<div class="ps-blocos"><i></i><i></i></div>${ast(COR.rosa, 'ps-ast')}
     ${s.texto ? `<div class="tracejado ps-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p></div>` : ''}
-    <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}">
+    <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}" style="${s.alturaPessoa ? `height:${s.alturaPessoa}px;bottom:${s.baixoPessoa ?? -40}px` : ''}">
     <div class="area ps-tit ${s.fotoLado === 'esq' ? 'esq' : ''}" data-area>${tit(s.titulo, s.ts || 136)}${par(s.sub, 'txt ps-sub')}</div>`;
   // ela grande no centro, título branco em cima do corpo, nunca do rosto (referência 22, "Eu sou a Dani")
   if (est === 'apresenta' && P) return `${ast(COR.rosa, 'ap-ast')}<div class="ap-cores"><i></i><i></i><i></i></div>${micro(s.titulo, 'ap-micro')}
@@ -88,6 +89,7 @@ function fotoLayout(s, f, imgs, ehCapa) {
 }
 
 function corpo(s, c, imgs, n, total, avisos) {
+  TS_FIXO = !!s.ts;
   const t = s.tipo || 'texto';
   const F = k => s[k] ? (imgs[s[k]] || (avisos.push(`slide ${n}: falta a foto ${s[k]}`), '')) : null;
   switch (t) {
@@ -165,6 +167,15 @@ function corpo(s, c, imgs, n, total, avisos) {
       return `<div class="area cel-tit" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 140)}${par(s.texto)}</div>
         <div class="celular"><div class="cel-tela"><div class="cel-av">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div><div class="area cel-in" data-area><p class="cel-frase" data-corpo>${fmt(s.frase)}</p></div>
         <div class="cel-ic">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div></div>`;
+    case 'ficha': {
+      // crachá/ficha presa por clipe, com foto 3×4 e campos preenchidos (referência 12)
+      const f = F('foto');
+      return `<div class="area fi-tit" data-area>${tit(s.titulo, s.ts || 120, 'centro')}</div>
+        <div class="ficha"><span class="fi-clipe"></span><span class="fi-barra"></span>
+          <div class="fi-foto">${f ? `<img src="${f}">` : ''}</div>
+          <div class="fi-campos">${(s.campos || []).map(([k, v]) => `<p><small>${esc(k)}:</small> ${k.toLowerCase().startsWith('assin') ? `<em class="fi-ass">${esc(v)}</em>` : `<b>${fmt(v)}</b>`}</p>`).join('')}</div></div>
+        <div class="area fi-txt" data-area>${par(s.texto, 'txt grande centro')}</div>`;
+    }
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
         <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
@@ -194,7 +205,7 @@ export function renderCarrossel(c) {
     return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''}" style="left:${i * 1080}px;${estilo}">
       <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
       ${corpo(s, c, imgs, n, total, avisos)}
-      <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span><em>${String(n).padStart(2, '0')}/${String(total).padStart(2, '0')}</em></footer>
+      <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span></footer>
     </section>`;
   }).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>${CSS}</style></head>
@@ -568,4 +579,18 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .f-rosa .ap-ast{opacity:1;filter:brightness(1.12)}
 
 .area.ap-tit{right:500px}
+
+/* ficha (referência 12) */
+.area.fi-tit{top:165px;bottom:auto;height:330px;justify-content:center}
+.ficha{position:absolute;left:90px;right:90px;top:540px;height:520px;background:${COR.creme};border-radius:34px;box-shadow:18px 18px 0 ${COR.rosa};z-index:2;display:flex;gap:40px;padding:46px 46px 40px;transform:rotate(-1.5deg);color:${COR.tinta}}
+.fi-clipe{position:absolute;left:46px;top:-60px;width:56px;height:150px;border:9px solid ${COR.rosa};border-radius:30px;border-bottom-color:transparent;z-index:3}
+.fi-barra{position:absolute;right:46px;top:40px;width:230px;height:56px;background:repeating-linear-gradient(90deg,${COR.tinta} 0 3px,transparent 3px 6px,${COR.tinta} 6px 7px,transparent 7px 11px)}
+.fi-foto{flex:none;width:320px;height:420px;border-radius:22px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 0 0 2px rgba(107,18,54,.15)}
+.fi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.fi-campos{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-top:70px}
+.fi-campos p{border-bottom:2.5px solid rgba(107,18,54,.35);padding-bottom:8px;font-size:27px;line-height:1.15}
+.fi-campos small{font:700 20px 'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:${COR.vinho}}
+.fi-campos b{font-weight:700}
+.fi-ass{font:700 58px/0.8 Caveat,cursive;color:${COR.vinho}}
+.area.fi-txt{top:1100px;bottom:110px;justify-content:center}
 `;

@@ -7,10 +7,10 @@ pip install rembg onnxruntime"""
 import sys, pathlib
 from PIL import Image, ImageOps
 from rembg import remove, new_session
-PESSOAS = ['gesticulando', 'joinha', 'duvida', 'noiva', 'trevi', 'toscana', 'guarda-chuva']
+PESSOAS = ['blazer', 'rindo', 'gesticulando', 'joinha', 'duvida', 'noiva', 'trevi', 'toscana', 'guarda-chuva']
 R = pathlib.Path(__file__).parent / 'fotos'
 s = new_session('birefnet-portrait')
 for n in sys.argv[1:] or PESSOAS:
-    im = ImageOps.exif_transpose(Image.open(R / f'eduarda-{n}.jpg')).convert('RGB'); im.thumbnail((1500, 1500))
+    im = ImageOps.exif_transpose(Image.open(R / f'eduarda-{n}.jpg')).convert('RGB'); im.thumbnail((2000, 2000))
     out = remove(im, session=s); out = out.crop(out.getchannel('A').getbbox())
     out.save(R / f'pessoa-{n}.png'); print(n, out.size)

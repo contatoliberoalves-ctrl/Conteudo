@@ -74,7 +74,7 @@ for (const c of dados) {
       for (let k = 1; estoura(a) && base.some(b => b - k >= 24); k++) corpo.forEach((e, j) => (e.style.fontSize = Math.max(24, base[j] - k) + 'px'));
       if (estoura(a)) out.push(`slide ${n}: o texto não cabe (encurte ou divida o slide)`);
       // cresce o título quando sobra muito espaço (as referências usam o título enorme, ocupando o slide)
-      if (t && !estoura(a)) { const base = parseFloat(t.style.fontSize), alto = () => { const r = a.getBoundingClientRect(); let h = 0; [...a.children].forEach(c => { const q = c.getBoundingClientRect(); h += q.height; }); return h / r.height; };
+      if (t && !t.hasAttribute('data-fixo') && !estoura(a)) { const base = parseFloat(t.style.fontSize), alto = () => { const r = a.getBoundingClientRect(); let h = 0; [...a.children].forEach(c => { const q = c.getBoundingClientRect(); h += q.height; }); return h / r.height; };
         let px = base; while (px < base * 2.2 && alto() < 0.86) { px += 4; t.style.fontSize = px + 'px'; if (estoura(a)) { px -= 4; t.style.fontSize = px + 'px'; break; } } }
       });
     });
