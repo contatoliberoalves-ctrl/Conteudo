@@ -69,6 +69,9 @@ while True:   # o menor número de colunas em que tudo cabe sem estourar a altur
     n += 1
 fim = H if H - y <= maxpx else y + maxpx
 bordas = [0] + cortes + [fim]
+# um resto pequeno no fim (só o rodapé, por exemplo) volta para a coluna anterior quando cabe nela
+while len(bordas) > 2 and bordas[-1] - bordas[-2] < maxpx * .22 and bordas[-1] - bordas[-3] <= maxpx:
+    del bordas[-2]
 saida = []
 for k in range(len(bordas) - 1):
     t = full.crop((0, bordas[k], W, bordas[k + 1]))
