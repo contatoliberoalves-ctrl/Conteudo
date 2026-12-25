@@ -56,7 +56,15 @@ for (const c of dados) {
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
   const secoes = await page.$$('section.pagina');
   for (let i = 0; i < secoes.length; i++) await secoes[i].screenshot({ path: path.join(outDir, `${i + 1}.png`) });
+  // unidades de container (cqw/cqh) fazem o Chromium gerar PDF em branco: fixa em px antes de imprimir
+  await page.evaluate(() => {
+    const P = ['width', 'height', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
+    const lidos = [...document.querySelectorAll('[style*="cq"]')].map(e => [e, P.map(k => getComputedStyle(e)[k])]);
+    lidos.forEach(([e, v]) => P.forEach((k, i) => { e.style[k] = v[i]; }));
+    document.querySelectorAll('[style*="container-type"]').forEach(e => { e.style.containerType = 'normal'; });
+  });
   await page.pdf({ path: path.join(outDir, `${c.id}.pdf`), width: '210mm', height: '297mm', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  if (fs.statSync(path.join(outDir, `${c.id}.pdf`)).size < 3000 * secoes.length) avisos.push('PDF saiu vazio (confira o arquivo)');
   await page.close();
   if (colecao[c.id]) { const dest = path.join(root, 'saida', '_colecao', colecao[c.id][0]); fs.mkdirSync(dest, { recursive: true }); fs.copyFileSync(path.join(outDir, `${c.id}.pdf`), path.join(dest, colecao[c.id][1])); }
   const n = Math.min(3, secoes.length), w = Math.round(W * escala), h = Math.round(H * escala);
