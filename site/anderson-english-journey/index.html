@@ -1010,6 +1010,35 @@ canvas.confete { position: fixed; inset: 0; z-index: 300; pointer-events: none; 
 .idioma-op b { font-size: 16px }
 .idioma-op small { color: var(--muted); font-size: 12.5px }
 @media (prefers-reduced-motion: reduce) { .idioma-op { transition: none } }
+
+/* ---------- camada de movimento (v9): luzes ao fundo, cena viva, avião na rota, brilho, entrada em cascata ---------- */
+.luzes { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
+.luzes i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .17; animation: m-flutua 16s ease-in-out infinite alternate }
+.luzes i:nth-child(1) { background: var(--gold); top: -18vmax; left: -10vmax }
+.luzes i:nth-child(2) { background: var(--red); top: 30%; right: -22vmax; animation-delay: -5s; opacity: .11 }
+.luzes i:nth-child(3) { background: var(--navy-3); bottom: -22vmax; left: 12%; animation-delay: -10s; opacity: .15 }
+@keyframes m-flutua { to { transform: translate(5vmax, 6vmax) scale(1.22) } }
+.licao::before { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; right: -24vmax; top: -24vmax; border-radius: 50%; background: var(--gold); filter: blur(100px); opacity: .13; pointer-events: none; animation: m-flutua 14s ease-in-out infinite alternate }
+.bilhete-arte svg.paisagem, .cenario svg.paisagem { transform-origin: 60% 55%; animation: m-ken 22s ease-in-out infinite alternate }
+@keyframes m-ken { to { transform: scale(1.12) translate(-2%, 1.5%) } }
+.bil-rota .linha-voo { position: relative; height: 28px }
+.bil-rota .linha-voo::before { position: absolute; left: 0; right: 0; top: 13px; border: 0; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 14px); background-size: 14px 2px; animation: m-corre 1s linear infinite }
+.bil-rota .linha-voo::after { display: none }
+.bil-rota .linha-voo svg { position: absolute; top: 0; left: 0; animation: m-viaja 3.8s ease-in-out infinite }
+@keyframes m-corre { to { background-position: 14px 0 } }
+@keyframes m-viaja { 0% { left: 0; opacity: 0 } 12%, 88% { opacity: 1 } 100% { left: calc(100% - 28px); opacity: 0 } }
+.btn.prim:not(:disabled), .btn.ouro:not(:disabled) { background-image: linear-gradient(100deg, transparent 42%, #ffffff66 50%, transparent 58%); background-size: 260% 100%; background-repeat: no-repeat; animation: m-brilho 3.6s ease-in-out infinite }
+@keyframes m-brilho { from { background-position: 160% 0 } 55%, to { background-position: -60% 0 } }
+.anel-grande .frente { filter: drop-shadow(0 0 3px #D7263D66); animation: m-anel 1.3s var(--suave) .2s backwards }
+@keyframes m-anel { from { stroke-dashoffset: 289 } }
+.vista > * { animation: m-sobe .6s var(--suave) backwards }
+.vista > :nth-child(2) { animation-delay: .07s } .vista > :nth-child(3) { animation-delay: .14s } .vista > :nth-child(4) { animation-delay: .21s } .vista > :nth-child(5) { animation-delay: .28s } .vista > :nth-child(n+6) { animation-delay: .35s }
+@keyframes m-sobe { from { opacity: 0; transform: translateY(18px) } }
+@media (hover: hover) { .cartao { transition: transform .25s var(--suave), box-shadow .25s } .cartao:hover { transform: translateY(-2px); box-shadow: 4px 7px 0 var(--paper-3) } .opc:hover:not(:disabled) { transform: translateX(4px) } }
+.stat.sobe-n { animation: m-pulo .6s var(--mola) }
+@keyframes m-pulo { 40% { transform: scale(1.14) } }
+.m-fx { position: fixed; z-index: 300; pointer-events: none } .m-fx i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold-3); animation: m-voa .9s cubic-bezier(.1, .7, .3, 1) forwards } .m-fx i:nth-child(odd) { background: var(--ok) } .m-fx i:nth-child(3n) { background: var(--red) }
+@keyframes m-voa { to { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0 } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1726,6 +1755,7 @@ function avalia(ok, pulou) {
   const resp = ['escolha', 'lacuna', 'ouvirEscolha'].includes(p.t) ? p.ops[p.a] : p.t === 'montar' ? p.resp : p.t === 'ouvir' ? p.diga : p.t === 'erro' ? `${p.frase[p.a]} → ${p.certo}` : '';
   const elogios = ['Isso!', 'Mandou bem!', 'Perfeito!', 'Exato!', 'Boa!'];
   $('#l-baixo').className = 'licao-baixo ' + (ok ? 'certo' : 'errado');
+  if (ok) setTimeout(() => faiscasM($('#l-baixo-d .ic')), 60);
   $('#l-baixo-d').innerHTML = `<div class="retorno"><div class="ic">${ic(ok ? 'i-ok' : 'i-x')}</div><div><b>${ok ? elogios[Math.random() * 5 | 0] + (L.combo >= 3 ? ` Combo ${L.combo}x!` : '') : pulou ? 'Sem problema, a gente volta nisso.' : p.t === 'pares' ? 'Pares formados, com alguns tropeços.' : 'Quase lá.'}</b>${!ok && resp ? `<p>Resposta certa: <b style="display:inline;font-size:inherit">${esc(resp)}</b></p>` : ''}${p.porque ? `<div class="porque"><img src="${FOTO}" alt="">${esc(p.porque)}</div>` : ''}</div></div><button class="btn ${ok ? 'ok' : 'prim'}" type="button" id="l-acao">Continuar</button>`;
   $('#l-acao').onclick = () => proximo(); $('#l-acao').focus();
   if (ok && navigator.vibrate) try { navigator.vibrate(20); } catch {}
@@ -3813,6 +3843,21 @@ function abreIdioma() {
     const olho = E.modo === 'aluno' && E.vista === 'hoje' && document.querySelector('#main .cab .olho');
     if (olho) { olho.insertAdjacentHTML('beforeend', ` <button type="button" class="idioma-cab" id="idioma-cab" aria-label="Curso de ${LNG().nome}: trocar o idioma">Idioma · ${LNG().sigla}</button>`); document.getElementById('idioma-cab').onclick = abreIdioma; } }; }
 if (CONTAS.idioma === 'es') aplicaIdioma('es');
+
+/* camada de movimento (v9) */
+document.body.insertAdjacentHTML('afterbegin', '<div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>');
+function faiscasM(el) {
+  if (calmo || !el) return; const r = el.getBoundingClientRect(); const fx = document.createElement('div'); fx.className = 'm-fx'; fx.style.left = (r.left + r.width / 2) + 'px'; fx.style.top = (r.top + r.height / 2) + 'px';
+  fx.innerHTML = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * 6.283, d = 60 + Math.random() * 70; return `<i style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 30}px;animation-delay:${Math.random() * .1}s"></i>`; }).join('');
+  document.body.append(fx); setTimeout(() => fx.remove(), 1200);
+}
+{ let antes = null; const base = stats;
+  stats = function () {
+    base(); const el = document.querySelector('#stats .xp .num'); if (!el) { antes = null; return; }
+    const de = antes, ate = E.xp; antes = ate; if (calmo || de === null || ate <= de || ate - de > 400) return;
+    el.closest('.stat').classList.add('sobe-n'); const t0 = performance.now();
+    const f = t => { if (!el.isConnected) return; const p = Math.min(1, (t - t0) / 800); el.textContent = Math.round(de + (ate - de) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  }; }
 
 render();
 </script>
