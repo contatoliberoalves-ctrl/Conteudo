@@ -33,9 +33,10 @@ const prod = (i, f, pos, nome, peso, preco, pre, det) => ({ id: `car-${i}`, fn: 
       </div>
     </div>`) });
 const itens = [
-  { id: 'car-1', fn: (w, h, st) => pg(w, h, bg('ensaio/113.jpg', 'center 40%'), `
-    ${veu(.92, .1, .95)}${num(1)}
-    <div style="position:absolute;top:120px;left:0;right:0;text-align:center;color:${C.cr}">
+  { id: 'car-1', fn: (w, h, st) => pg(w, h, bg(FOTO.panetoneArvore, 'center 42%'), `
+    ${veu(.95, .1, .9)}${num(1)}
+    <div style="position:absolute;inset:0 0 auto 0;height:640px;background:linear-gradient(180deg,rgba(30,4,9,.85),rgba(30,4,9,.55) 70%,transparent)"></div>
+    <div style="position:absolute;top:120px;left:0;right:0;text-align:center;color:${C.cr};text-shadow:0 4px 18px rgba(0,0,0,.7)">
       ${marca(C.ou, 32)}
       <div class="tit" style="font-size:136px;margin-top:30px">Temos<br><i style="color:${C.ou}">disponível!</i></div>
       <div class="cav" style="font-size:52px;color:${C.ou};margin-top:14px">panetones e torta pra sua ceia 🎄</div>
