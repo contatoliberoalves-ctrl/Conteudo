@@ -18,7 +18,7 @@ const fita = (txt, cor = C.vm, fg = '#fff', rot = -4) => `<div class="caps" styl
 
 // Nova fornada: atenção, quantidade limitada.
 const itens = [
-  { id: 'nova-fornada', fn: (w, h, st) => pg(w, h, bg(FOTO.abertoChoc, st ? 'center 50%' : 'center 55%'), `
+  { id: 'nova-fornada', fn: (w, h, st) => pg(w, h, bg(FOTO.pistache, st ? 'center 55%' : 'center 60%'), `
     ${veu(.95, .2, .96)}
     <div style="position:absolute;top:${T(st)}px;left:0;right:0;text-align:center;color:${C.cr}">
       <div style="display:inline-flex;align-items:center;gap:16px;background:${C.vm};color:#fff;border-radius:99px;padding:${st ? '18px 40px' : '14px 34px'};box-shadow:0 14px 30px rgba(0,0,0,.4)"><span style="font-size:${st ? 44 : 38}px">⚠️</span><span class="ant" style="font-size:${st ? 62 : 54}px;letter-spacing:.04em">Atenção!</span></div>
