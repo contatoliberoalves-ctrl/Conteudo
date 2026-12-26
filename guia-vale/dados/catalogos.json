@@ -1,0 +1,134 @@
+{
+ "versao": 1,
+ "_leia": "Catálogo de produtos e preços por lugar. A chave de `catalogos` é o id do lugar em lugares.json. Só entra catálogo enviado pelo próprio negócio. `demo` é um lugar fictício, usado para mostrar como fica.",
+ "catalogos": {},
+ "demo": {
+  "lugar": {
+   "id": "exemplo",
+   "nome": "Cantina Beira-Rio (exemplo)",
+   "cat": "comer-beber",
+   "sub": "Exemplo de catálogo",
+   "cidade": "Petrolina",
+   "uf": "PE",
+   "bairro": "Orla",
+   "end": null,
+   "tel": null,
+   "zap": null,
+   "ig": null,
+   "site": null,
+   "hor": "Terça a domingo, 11h às 23h",
+   "preco": null,
+   "desc": "Lugar fictício, criado só para mostrar como fica o catálogo de um negócio no PetroJua. Os produtos e os preços abaixo são inventados.",
+   "tags": [],
+   "conf": 0,
+   "demo": true
+  },
+  "catalogo": {
+   "atualizado": "2026-12",
+   "pedido": true,
+   "secoes": [
+    {
+     "nome": "Para começar",
+     "itens": [
+      {
+       "id": "e1",
+       "nome": "Pastel de carne de sol",
+       "desc": "Seis unidades, com vinagrete da casa.",
+       "preco": 28,
+       "destaque": "Mais pedido"
+      },
+      {
+       "id": "e2",
+       "nome": "Macaxeira frita",
+       "desc": "Porção para dois, com manteiga de garrafa.",
+       "preco": 22
+      },
+      {
+       "id": "e3",
+       "nome": "Caldinho de feijão",
+       "desc": "Com torresmo e coentro.",
+       "preco": 12,
+       "unidade": "copo"
+      }
+     ]
+    },
+    {
+     "nome": "Pratos",
+     "itens": [
+      {
+       "id": "p1",
+       "nome": "Bode assado na brasa",
+       "desc": "Com baião de dois, macaxeira cozida e vinagrete. Serve duas pessoas.",
+       "preco": 98,
+       "destaque": "Da casa"
+      },
+      {
+       "id": "p2",
+       "nome": "Surubim grelhado",
+       "desc": "Filé com arroz de coco e legumes.",
+       "preco": 79,
+       "de": 89
+      },
+      {
+       "id": "p3",
+       "nome": "Carne de sol com queijo coalho",
+       "desc": "Com feijão verde e farofa.",
+       "preco": 68
+      },
+      {
+       "id": "p4",
+       "nome": "Moqueca de tilápia",
+       "desc": "Serve duas pessoas.",
+       "preco": 112,
+       "esgotado": true
+      }
+     ]
+    },
+    {
+     "nome": "Bebidas",
+     "itens": [
+      {
+       "id": "b1",
+       "nome": "Suco de manga da região",
+       "preco": 11,
+       "unidade": "copo"
+      },
+      {
+       "id": "b2",
+       "nome": "Suco de uva integral",
+       "preco": 13,
+       "unidade": "copo"
+      },
+      {
+       "id": "b3",
+       "nome": "Vinho do Vale",
+       "desc": "Tinto ou branco. Consulte os rótulos do dia.",
+       "preco": null
+      },
+      {
+       "id": "b4",
+       "nome": "Água de coco",
+       "preco": 8
+      }
+     ]
+    },
+    {
+     "nome": "Sobremesas",
+     "itens": [
+      {
+       "id": "s1",
+       "nome": "Cartola",
+       "desc": "Banana, queijo, açúcar e canela.",
+       "preco": 19
+      },
+      {
+       "id": "s2",
+       "nome": "Doce de umbu com queijo",
+       "preco": 16
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

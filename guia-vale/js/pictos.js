@@ -1,5 +1,4 @@
-// Pictogramas próprios do guia. Grade de 24, traço de 2, terminais retos, cantos vivos.
-// Lógica de placa de sinalização: figura simples, um peso só.
+// Pictogramas próprios do guia. Grade de 24, traço de 2, terminais redondos.
 const P = {
   // navegação e interface
   inicio: '<path d="M3 11 12 4l9 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/>',
@@ -16,6 +15,11 @@ const P = {
   copiar: '<path d="M8 8h12v13H8z"/><path d="M16 8V3H4v13h4"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7v1"/>',
   filtro: '<path d="M3 6h18"/><path d="M6 12h12"/><path d="M10 18h4"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  menos: '<path d="M5 12h14"/>',
+  catalogo: '<path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8.5 8.5h.01"/>',
+  'seta-esq': '<path d="M20 12H5"/><path d="m11 5-7 7 7 7"/>',
+  certo: '<path d="m5 12.500 4.500 4.500L19 7"/>',
   // contato
   whatsapp: '<path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.6-2-1.2-.9.9c-.9-.4-1.8-1.3-2.2-2.2l.9-.9-1.2-2z"/>',
   ligar: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
@@ -41,7 +45,7 @@ P['salvo-cheio'] = '<path d="M6 3h12v18l-6-5-6 5z" fill="currentColor"/>';
 
 export function picto(nome, tam = 24) {
   const d = P[nome] || P.info;
-  return `<svg class="picto" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">${d}</svg>`;
+  return `<svg class="picto" width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
 }
 
 export const temPicto = (nome) => nome in P && !CHEIOS.has(nome);

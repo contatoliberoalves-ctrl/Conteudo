@@ -1,5 +1,5 @@
 // Ajustes do guia. O que estiver null simplesmente não aparece na tela.
-export const NOME = 'Atravessa';
+export const NOME = 'PetroJua';
 
 // WhatsApp do próprio guia (só dígitos, com 55), usado em "Corrigir informação",
 // "Falta um lugar" e "Anuncie". Enquanto for null, esses botões ficam escondidos.
@@ -25,14 +25,14 @@ export const CATEGORIAS = [
 // ou descrição (sem acento); com `$` no fim, casa só a palavra inteira ("bar$" não pega
 // "barbearia"). `sem` exclui. `cats` limita às categorias.
 export const COLECOES = [
-  { id: 'beira-rio', titulo: 'Beira de rio no fim da tarde', texto: 'Mesa perto do Velho Chico, dos dois lados.', cats: ['comer-beber'], termos: ['orla', 'beira-rio', 'beira rio', 'beira do rio', 'ilha$', 'vista para o rio', 'margem do rio', 'rio sao francisco'] },
-  { id: 'bode-e-regional', titulo: 'Bode, peixe e comida da terra', texto: 'O que levar visita para provar.', cats: ['comer-beber'], termos: ['bode', 'regional', 'sertanej', 'nordestin', 'peixe', 'surubim', 'carne de sol', 'tilapia'] },
-  { id: 'rota-do-vinho', titulo: 'Rota do vinho', texto: 'Vinícolas e passeios do vinho feito no sertão.', cats: ['turismo-hospedagem', 'compras'], termos: ['vinicola', 'vinho', 'enoturismo', 'espumante'], sem: ['hotel', 'suite', 'pousada', 'chale'] },
-  { id: 'cheguei-a-trabalho', titulo: 'Cheguei a trabalho', texto: 'Onde dormir, alugar carro e resolver o básico.', cats: ['turismo-hospedagem', 'servicos'], termos: ['hotel', 'locadora', 'aluguel de carro', 'coworking', 'lavanderia', 'executivo'] },
+  { id: 'beira-rio', foto: 'orla-juazeiro', titulo: 'Beira de rio no fim da tarde', texto: 'Mesa perto do Velho Chico, dos dois lados.', cats: ['comer-beber'], termos: ['orla', 'beira-rio', 'beira rio', 'beira do rio', 'ilha$', 'vista para o rio', 'margem do rio', 'rio sao francisco'] },
+  { id: 'bode-e-regional', foto: 'por-do-sol', titulo: 'Bode, peixe e comida da terra', texto: 'O que levar visita para provar.', cats: ['comer-beber'], termos: ['bode', 'regional', 'sertanej', 'nordestin', 'peixe', 'surubim', 'carne de sol', 'tilapia'] },
+  { id: 'rota-do-vinho', foto: 'vale', titulo: 'Rota do vinho', texto: 'Vinícolas e passeios do vinho feito no sertão.', cats: ['turismo-hospedagem', 'compras'], termos: ['vinicola', 'vinho', 'enoturismo', 'espumante'], sem: ['hotel', 'suite', 'pousada', 'chale'] },
+  { id: 'cheguei-a-trabalho', foto: 'ponte-orla', titulo: 'Cheguei a trabalho', texto: 'Onde dormir, alugar carro e resolver o básico.', cats: ['turismo-hospedagem', 'servicos'], termos: ['hotel', 'locadora', 'aluguel de carro', 'coworking', 'lavanderia', 'executivo'] },
   { id: 'cafe-e-doce', titulo: 'Café, doce e conversa', texto: 'Para a tarde render sem pressa.', cats: ['comer-beber'], termos: ['cafe$', 'cafes$', 'cafeteria', 'doceria', 'doces$', 'confeitaria', 'sorvete', 'padaria', 'bolo', 'brunch'] },
   { id: 'casa-propria', titulo: 'Comprar, alugar ou construir', texto: 'Imobiliárias e construtoras que atuam na região.', cats: ['imoveis'], termos: ['imobiliaria', 'construtora', 'aluguel', 'lancamento', 'loteamento', 'incorporadora', 'corretor'] },
   { id: 'exame-e-consulta', titulo: 'Exame e consulta', texto: 'Hospitais, clínicas e laboratórios.', cats: ['saude'], termos: ['hospital', 'laboratorio', 'clinica', 'exame', 'diagnostico'], sem: ['veterin', 'pet$', 'estetica'] },
-  { id: 'noite', titulo: 'Para depois das dez', texto: 'Bar, petisco e música ao vivo.', cats: ['comer-beber'], termos: ['bar$', 'bares$', 'musica ao vivo', 'petisco', 'chopp', 'chope', 'boteco', 'pub$', 'cervejaria', 'drinks'] },
+  { id: 'noite', foto: 'ponte-noite', titulo: 'Para depois das dez', texto: 'Bar, petisco e música ao vivo.', cats: ['comer-beber'], termos: ['bar$', 'bares$', 'musica ao vivo', 'petisco', 'chopp', 'chope', 'boteco', 'pub$', 'cervejaria', 'drinks'] },
 ];
 
 // Jeitos diferentes de pedir a mesma coisa na busca (tudo sem acento).
@@ -53,3 +53,28 @@ export const SINONIMOS = {
   casa: ['imobiliaria', 'imove'], apartamento: ['imobiliaria', 'construtora'], aluguel: ['locacao', 'alug'], imobiliaria: ['imove', 'corretor'],
   contador: ['contabil'], fotografo: ['fotograf'], fotografa: ['fotograf'], arquiteto: ['arquitet'], arquiteta: ['arquitet'],
 };
+
+// Como a aba do catálogo se chama em cada categoria, e o que o botão do pedido diz.
+export const CATALOGO_ROTULOS = {
+  'comer-beber': { aba: 'Cardápio', enviar: 'Enviar pedido', oi: 'pedido' },
+  compras: { aba: 'Produtos', enviar: 'Enviar pedido', oi: 'pedido' },
+  imoveis: { aba: 'Imóveis', enviar: 'Pedir informações', oi: 'interesse' },
+  saude: { aba: 'Serviços e preços', enviar: 'Pedir agendamento', oi: 'interesse' },
+  'beleza-bem-estar': { aba: 'Serviços e preços', enviar: 'Pedir agendamento', oi: 'interesse' },
+  servicos: { aba: 'Serviços e preços', enviar: 'Pedir orçamento', oi: 'orçamento' },
+  profissionais: { aba: 'Serviços e preços', enviar: 'Pedir orçamento', oi: 'orçamento' },
+  educacao: { aba: 'Cursos e valores', enviar: 'Pedir informações', oi: 'interesse' },
+  'turismo-hospedagem': { aba: 'Diárias e passeios', enviar: 'Pedir reserva', oi: 'interesse' },
+};
+
+// Fotos da região (Wikimedia Commons). O crédito aparece em Sobre; a lista completa está em fotos/CREDITOS.md.
+export const FOTOS = [
+  { arq: 'ponte-dia', oque: 'Ponte Presidente Dutra', autor: 'Tiago Carvalho', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Ponte_Presidente_Dutra_Juzeiro-Petrolina.jpg' },
+  { arq: 'ponte-noite', oque: 'Ponte e barcos à noite, em Juazeiro', autor: 'Otávio Nogueira', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Juazeiro_da_Bahia.jpg' },
+  { arq: 'vapor', oque: 'Vapor no rio, em Juazeiro', autor: 'Otávio Nogueira', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Juazeiro_da_Bahia_(5837524128).jpg' },
+  { arq: 'petrolina', oque: 'Petrolina vista do rio', autor: 'A. Júnior', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Catedral_e_Torre_da_Embratel_-_Petrolina,_Pernambuco.jpg' },
+  { arq: 'ponte-orla', oque: 'Ponte e orla de Petrolina', autor: 'A. Júnior', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Ponte_Presidente_Dutra_e_Orla_I_-_Petrolina,_Pernambuco.jpg' },
+  { arq: 'orla-juazeiro', oque: 'Orla de Juazeiro', autor: 'Abdias Jr', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Orla_I_-_Juazeiro,_Bahia_(7805292580).jpg' },
+  { arq: 'por-do-sol', oque: 'Pôr do sol em Petrolina', autor: 'Glauco Umbelino', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Por_do_sol_em_Petrolina-PE_(1375922397).jpg' },
+  { arq: 'vale', oque: 'Vale irrigado depois de Sobradinho', autor: 'Glauco Umbelino', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Vale_do_rio_S%C3%A3o_Francisco_ap%C3%B3s_Sobradinho_(1375931325).jpg' },
+];

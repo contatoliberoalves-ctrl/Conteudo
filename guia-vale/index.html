@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atravessa · o guia das duas margens</title>
-<meta name="claude:search" content="Atravessa é um guia local de comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco. A pessoa busca por nome ou tipo, filtra por lado do rio e por categoria, abre a ficha de cada lugar com telefone, WhatsApp, Instagram e endereço, e salva favoritos. Interface limpa em branco com modo escuro, seletor em forma de ponte e listas por situação. Também chamado de guia da cidade, catálogo de empresas ou diretório local.">
-<meta name="description" content="Comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco, com contato direto.">
+<title>PetroJua · Petrolina, Juazeiro e o Vale num lugar só</title>
+<meta name="claude:search" content="PetroJua é um guia local de comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco. A pessoa busca por nome ou tipo, filtra por cidade e por categoria, abre a ficha de cada lugar com telefone, WhatsApp, Instagram, endereço e catálogo de produtos e preços, monta um pedido e manda pelo WhatsApp, e salva favoritos. Visual com fotos da ponte e do rio, cartões, carrosséis e modo escuro. Também chamado de guia da cidade, catálogo de empresas, diretório local ou Atravessa.">
+<meta name="description" content="Comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco, com contato direto e catálogo de produtos e preços.">
 <meta name="theme-color" content="#FFFFFF" id="meta-tema">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" href="marca/apple-touch-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Atravessa">
+<meta name="apple-mobile-web-app-title" content="PetroJua">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:title" content="Atravessa · o guia das duas margens">
+<meta property="og:title" content="PetroJua · Petrolina, Juazeiro e o Vale num lugar só">
 <meta property="og:description" content="Comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="marca/icone-512.png">
@@ -24,10 +24,10 @@
   // Tema antes da primeira pintura, para não piscar.
   (function () {
     try {
-      var t = localStorage.getItem('atv:tema');
+      var t = localStorage.getItem('pj:tema');
       if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
       document.documentElement.dataset.tema = t;
-      document.getElementById('meta-tema').content = t === 'escuro' ? '#0C1211' : '#FFFFFF';
+      document.getElementById('meta-tema').content = t === 'escuro' ? '#0A100F' : '#FFFFFF';
     } catch (e) { document.documentElement.dataset.tema = 'claro'; }
   })();
 </script>
@@ -36,40 +36,37 @@
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="app" id="app">
-  <header class="topo">
-    <a class="marca" href="#/" aria-label="Atravessa, início">
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="marca" href="#/" aria-label="PetroJua, início">
       <span class="marca-simbolo" id="marca-simbolo" aria-hidden="true"></span>
-      <span class="marca-nome">Atravessa</span>
+      <span class="marca-nome">Petro<b>Jua</b></span>
     </a>
-    <div class="topo-acoes">
+    <nav class="topo-nav" id="topo-nav" aria-label="Navegação"></nav>
+    <form class="busca" id="busca" role="search" autocomplete="off">
+      <label class="so-leitor" for="q">Buscar no PetroJua</label>
+      <span class="busca-icone" id="busca-icone" aria-hidden="true"></span>
+      <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Tá procurando o quê?" spellcheck="false">
+      <kbd class="busca-atalho" aria-hidden="true">/</kbd>
+    </form>
+    <div class="topo-acoes" id="topo-acoes">
       <button class="bt-icone" id="bt-instalar" type="button" hidden aria-label="Instalar o app"></button>
       <button class="bt-icone" id="bt-tema" type="button" aria-label="Trocar para o modo escuro"></button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <nav class="trilho" id="trilho" aria-label="Navegação"></nav>
+<main class="coluna" id="conteudo" tabindex="-1">
+  <div class="vista" id="vista"></div>
+</main>
 
-  <main class="coluna" id="conteudo" tabindex="-1">
-    <div class="busca-faixa">
-      <form class="busca" id="busca" role="search" autocomplete="off">
-        <label class="so-leitor" for="q">Buscar no guia</label>
-        <span class="busca-icone" id="busca-icone" aria-hidden="true"></span>
-        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Tá procurando o quê?" spellcheck="false">
-        <kbd class="busca-atalho" aria-hidden="true">/</kbd>
-      </form>
-      <div class="margens" id="margens" role="radiogroup" aria-label="Lado do rio"></div>
-    </div>
-    <div class="vista" id="vista"></div>
-  </main>
+<div class="veu" id="veu" data-fechar hidden></div>
+<aside class="painel" id="painel" aria-label="Ficha do lugar"></aside>
 
-  <aside class="painel" id="painel" aria-label="Ficha do lugar"></aside>
-
-  <nav class="barra" id="barra" aria-label="Navegação principal"></nav>
-</div>
+<nav class="barra" id="barra" aria-label="Navegação principal"></nav>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite" inert></div>
-<noscript><p style="padding:24px;font-family:sans-serif">O Atravessa precisa de JavaScript para funcionar.</p></noscript>
+<noscript><p style="padding:24px;font-family:sans-serif">O PetroJua precisa de JavaScript para funcionar.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

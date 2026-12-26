@@ -1,4 +1,4 @@
-# Identidade · guia do Vale (nome de trabalho: Atravessa)
+# Identidade · guia do Vale (nome: PetroJua)
 
 ## Conceito
 O sol no vão da ponte. As duas torres do vão móvel da Ponte Presidente Dutra são as duas cidades;
@@ -39,7 +39,8 @@ O símbolo usa 2 cores (Rio + Sol). O ícone do app usa 3 (fundo Rio, ponte bran
 - Carregar: `https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500&display=swap`
 
 ## Nome
-1. **Atravessa** (em uso no lockup): verbo, convite, e é o que todo mundo faz ali todo dia.
+0. **PetroJua**: nome escolhido pelo dono, em uso no app e no lockup ("Petro" na tinta, "Jua" no verde do rio).
+1. **Atravessa** (nome de trabalho anterior): verbo, convite, e é o que todo mundo faz ali todo dia.
 2. **Tem no Vale**: é a resposta da busca ("onde tem?" "tem no Vale").
 3. **Beira**: beira do rio, curto, bom de ícone.
 

@@ -1,9 +1,10 @@
-// Service worker do Atravessa. Troque VERSAO a cada publicação para renovar o cache.
-const VERSAO = 'atv-2';
+// Service worker do PetroJua. Troque VERSAO a cada publicação para renovar o cache.
+const VERSAO = 'pj-3';
 const CASCA = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'js/pictos.js',
-  'fontes/archivo.woff2', 'fontes/spline-mono.woff2', 'manifest.webmanifest',
-  'marca/favicon.svg', 'marca/icone-192.png', 'marca/icone-512.png', 'dados/lugares.json',
+  'fontes/archivo.woff2', 'manifest.webmanifest',
+  'marca/favicon.svg', 'marca/icone-192.png', 'marca/icone-512.png', 'dados/lugares.json', 'dados/catalogos.json',
+  'fotos/ponte-dia.webp', 'fotos/ponte-noite.webp', 'fotos/petrolina.webp', 'fotos/vapor.webp',
 ];
 
 self.addEventListener('install', (e) => {
