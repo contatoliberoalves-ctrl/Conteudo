@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ícone do aplicativo">
+  <!-- Fundo cheio (a máscara do sistema recorta). Símbolo a 66%: cabe no círculo seguro de 80%. -->
+  <rect width="512" height="512" fill="#0B6B58"/>
+  <g transform="translate(256 256) scale(.66) translate(-256 -256)">
+    <circle cx="256" cy="188" r="72" fill="#F5A800"/>
+    <g fill="#FFFFFF">
+    <path fill-rule="evenodd" d="M88 60h80v240H88zM116 96h24v204h-24zM344 60h80v240h-80zM372 96h24v204h-24z"/>
+    <path d="M24 300H488V332Q432 332 404 364V400H364V364Q256 300 148 364V400H108V364Q80 332 24 332Z"/>
+    <path d="M136 428h240a12 12 0 0 1 0 24H136a12 12 0 0 1 0-24z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atravessa · o guia das duas margens</title>
+<meta name="description" content="Comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco, com contato direto.">
+<meta name="theme-color" content="#FFFFFF" id="meta-tema">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atravessa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Atravessa · o guia das duas margens">
+<meta property="og:description" content="Comércio, serviços e profissionais de Petrolina, Juazeiro e do Vale do São Francisco.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="marca/icone-512.png">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Tema antes da primeira pintura, para não piscar.
+  (function () {
+    try {
+      var t = localStorage.getItem('atv:tema');
+      if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      document.documentElement.dataset.tema = t;
+      document.getElementById('meta-tema').content = t === 'escuro' ? '#0C1211' : '#FFFFFF';
+    } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  })();
+</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="app" id="app">
+  <header class="topo">
+    <a class="marca" href="#/" aria-label="Atravessa, início">
+      <span class="marca-simbolo" id="marca-simbolo" aria-hidden="true"></span>
+      <span class="marca-nome">Atravessa</span>
+    </a>
+    <div class="topo-acoes">
+      <button class="bt-icone" id="bt-instalar" type="button" hidden aria-label="Instalar o app"></button>
+      <button class="bt-icone" id="bt-tema" type="button" aria-label="Trocar para o modo escuro"></button>
+    </div>
+  </header>
+
+  <nav class="trilho" id="trilho" aria-label="Navegação"></nav>
+
+  <main class="coluna" id="conteudo" tabindex="-1">
+    <div class="busca-faixa">
+      <form class="busca" id="busca" role="search" autocomplete="off">
+        <label class="so-leitor" for="q">Buscar no guia</label>
+        <span class="busca-icone" id="busca-icone" aria-hidden="true"></span>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Tá procurando o quê?" spellcheck="false">
+        <kbd class="busca-atalho" aria-hidden="true">/</kbd>
+      </form>
+      <div class="margens" id="margens" role="radiogroup" aria-label="Lado do rio"></div>
+    </div>
+    <div class="vista" id="vista" aria-live="polite"></div>
+  </main>
+
+  <aside class="painel" id="painel" aria-label="Ficha do lugar"></aside>
+
+  <nav class="barra" id="barra" aria-label="Navegação principal"></nav>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">O Atravessa precisa de JavaScript para funcionar.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
