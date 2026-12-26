@@ -24,6 +24,7 @@ const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 const avisos = [];
 const vistos = new Map();
 const lugares = [];
+const completados = [];
 
 const correcoes = JSON.parse(readFileSync(join(pasta, 'correcoes.json'), 'utf8'));
 const usadas = new Set();
@@ -37,6 +38,21 @@ for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)
     if (!nome) { avisos.push(`${arq}: item sem nome`); continue; }
     if (!CATEGORIAS.includes(bruto.categoria)) { avisos.push(`${arq}: ${nome}: categoria "${bruto.categoria}"`); continue; }
     if (!Array.isArray(bruto.fontes) || bruto.fontes.length === 0) { avisos.push(`${arq}: ${nome}: sem fonte, fora`); continue; }
+
+    // Mesmo lugar numa pesquisa posterior (mesmo id): completa o que estava vazio, sem trocar o que já havia.
+    const ja = bruto.id && lugares.find((l) => l.id === slug(String(bruto.id)));
+    if (ja) {
+      const novo = { sub: bruto.subcategoria, bairro: bruto.bairro, end: bruto.endereco, tel: bruto.telefone, ig: bruto.instagram, site: bruto.site, hor: bruto.horario, preco: bruto.preco };
+      for (const [k, v] of Object.entries(novo)) if (!ja[k] && limpa(v)) ja[k] = limpa(v);
+      const z = limpa(bruto.whatsapp)?.replace(/\D/g, '');
+      if (!ja.zap && z && z.length >= 12 && z.length <= 13) ja.zap = z;
+      if (ja.ent == null && typeof bruto.entrega === 'boolean') ja.ent = bruto.entrega;
+      if (!ja.pag && Array.isArray(bruto.pagamentos) && bruto.pagamentos.length) ja.pag = bruto.pagamentos;
+      ja.tags = [...new Set([...ja.tags, ...(bruto.tags || []).map(limpa).filter(Boolean)])].slice(0, 8);
+      ja.conf = 1;   // apareceu em duas pesquisas independentes
+      completados.push(ja.nome);
+      continue;
+    }
 
     const cidade = limpa(bruto.cidade) || 'Petrolina';
     const chave = slug(nome) + '|' + slug(cidade);
@@ -73,6 +89,8 @@ for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)
       preco: limpa(bruto.preco),
       desc: limpa(bruto.descricao),
       tags: (bruto.tags || []).map(limpa).filter(Boolean).slice(0, 6),
+      ent: typeof bruto.entrega === 'boolean' ? bruto.entrega : null,
+      pag: Array.isArray(bruto.pagamentos) && bruto.pagamentos.length ? bruto.pagamentos : null,
       conf: bruto.confianca === 'alta' ? 1 : 0,
     });
   }
@@ -88,4 +106,5 @@ const conta = (f) => Object.entries(lugares.reduce((m, l) => ((m[f(l)] = (m[f(l)
 console.log(`${lugares.length} lugares → dados/lugares.json`);
 console.log('categorias:', conta((l) => l.cat));
 console.log('cidades:', conta((l) => l.cidade));
+if (completados.length) console.log('completados por pesquisa nova:', completados.join(', '));
 if (avisos.length) console.log('\navisos:\n- ' + avisos.join('\n- '));

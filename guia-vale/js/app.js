@@ -489,6 +489,8 @@ function infoHTML(l) {
     l.ig && `<div class="dado"><dt>Instagram</dt><dd>@${esc(l.ig)}</dd></div>`,
     l.hor && `<div class="dado"><dt>Horário</dt><dd>${esc(l.hor)}</dd></div>`,
     l.preco && `<div class="dado"><dt>Faixa de preço</dt><dd>${esc(l.preco)}</dd></div>`,
+    l.ent != null && `<div class="dado"><dt>Entrega</dt><dd>${l.ent ? 'Faz entrega' : 'Não faz entrega'}</dd></div>`,
+    l.pag?.length && `<div class="dado"><dt>Pagamento</dt><dd>${esc(l.pag.join(', '))}</dd></div>`,
   ].filter(Boolean).join('');
   const semHorario = l.hor ? '' : `<p class="nota">Horário não confirmado.${l.tel || l.zap ? ' Vale ligar antes.' : ''}</p>`;
   const origem = l.conf

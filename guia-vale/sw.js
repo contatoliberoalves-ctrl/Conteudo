@@ -1,5 +1,5 @@
 // Service worker do PetroJua. Troque VERSAO a cada publicação para renovar o cache.
-const VERSAO = 'pj-3';
+const VERSAO = 'pj-4';
 const CASCA = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'js/pictos.js',
   'fontes/archivo.woff2', 'manifest.webmanifest',
