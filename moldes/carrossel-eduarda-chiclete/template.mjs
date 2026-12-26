@@ -185,7 +185,7 @@ function corpo(s, c, imgs, n, total, avisos) {
       return `<div class="area destaque" data-area>${ast(FUNDOS[s.fundo || 'vinho'].el, 'ast-gde')}${tit(s.titulo, s.ts || 96)}${par(s.texto, 'txt grande')}</div>`;
     case 'cta': {
       const f = F('foto');
-      return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
+      return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
         <div class="acoes-ig">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div>
         ${f !== null ? `<div class="rt-foto cta-rt"><img src="${f}"><i></i><i></i><i></i><i></i></div>` : ''}`;
     }

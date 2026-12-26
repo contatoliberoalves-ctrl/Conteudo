@@ -1,7 +1,7 @@
 [
   {
     "id": "apresentacao-eduarda",
-    "titulo": "Apresentação da Eduarda (variações de capa com foto)",
+    "titulo": "Apresentação da Eduarda",
     "slides": [
       {
         "tipo": "fotoCheia",
@@ -49,11 +49,23 @@
         "texto": "Tem algumas coisas que você precisa **saber**!"
       },
       {
+        "tipo": "lista",
+        "fundo": "creme",
+        "kicker": "Aqui no perfil",
+        "titulo": "O que você\n{encontra aqui}",
+        "itens": [
+          "**Casos autorais** pra treinar a peça da 2ª fase",
+          "**Mito ou verdade** sobre Civil e ECA",
+          "**Prazos e artigos** que a banca cobra",
+          "**Bastidores** da preparação e da sala de aula"
+        ]
+      },
+      {
         "tipo": "fotoCheia",
         "foto": "eduarda-rindo.jpg",
         "estiloFoto": "fundo",
         "fundo": "vinho",
-        "kicker": "2ª fase da OAB",
+        "kicker": "Me segue",
         "titulo": "Vamos estudar\n{Civil} juntas?",
         "texto": "Peças, prazos e casos, do jeito que a banca cobra."
       }
@@ -171,7 +183,7 @@
         "numero": 6,
         "fala": "Ainda dá tempo de me preparar.",
         "titulo": "{Verdade}",
-        "texto": "A prova é em **28/02/2027**, das 13h às 18h. São **mais de 3 meses**: dá tempo, com plano."
+        "texto": "A prova é em **28/02/2027**, das 13h às 18h. Faltam **cerca de 2 meses**: dá tempo, com plano."
       },
       {
         "tipo": "cta",
