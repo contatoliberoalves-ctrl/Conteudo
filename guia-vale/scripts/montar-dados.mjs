@@ -25,9 +25,14 @@ const avisos = [];
 const vistos = new Map();
 const lugares = [];
 
+const correcoes = JSON.parse(readFileSync(join(pasta, 'correcoes.json'), 'utf8'));
+const usadas = new Set();
+
 for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)).sort()) {
   const lista = JSON.parse(readFileSync(join(pasta, arq), 'utf8'));
-  for (const bruto of lista) {
+  for (let bruto of lista) {
+    if (bruto.id in correcoes.remover) { usadas.add(bruto.id); continue; }
+    if (correcoes.ajustar[bruto.id]) { usadas.add(bruto.id); bruto = { ...bruto, ...correcoes.ajustar[bruto.id] }; }
     const nome = limpa(bruto.nome);
     if (!nome) { avisos.push(`${arq}: item sem nome`); continue; }
     if (!CATEGORIAS.includes(bruto.categoria)) { avisos.push(`${arq}: ${nome}: categoria "${bruto.categoria}"`); continue; }
@@ -72,6 +77,8 @@ for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)
     });
   }
 }
+
+for (const id of [...Object.keys(correcoes.remover), ...Object.keys(correcoes.ajustar)]) if (!usadas.has(id)) avisos.push(`correcoes.json: id "${id}" não existe na pesquisa`);
 
 lugares.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 writeFileSync(join(pasta, 'lugares.json'), JSON.stringify(lugares));

@@ -1,5 +1,5 @@
 // Service worker do Atravessa. Troque VERSAO a cada publicação para renovar o cache.
-const VERSAO = 'atv-1';
+const VERSAO = 'atv-2';
 const CASCA = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'js/pictos.js',
   'fontes/archivo.woff2', 'fontes/spline-mono.woff2', 'manifest.webmanifest',
@@ -25,11 +25,18 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.open(VERSAO).then(async (cache) => {
       const guardado = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
-      const rede = fetch(req).then((res) => {
-        if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+      const rede = fetch(req).then(async (res) => {
+        if (res && res.ok && res.type === 'basic') {
+          // Dados novos chegaram por trás de uma cópia guardada: avisa as abas abertas.
+          if (guardado && url.pathname.endsWith('dados/lugares.json')) {
+            const [antes, agora] = await Promise.all([guardado.clone().text(), res.clone().text()]);
+            if (antes !== agora) (await self.clients.matchAll()).forEach((c) => c.postMessage({ tipo: 'guia-novo' }));
+          }
+          await cache.put(req, res.clone());
+        }
         return res;
       }).catch(() => null);
-      if (guardado) { e.waitUntil(rede); return guardado; }
+      if (guardado) { e.waitUntil(rede); return guardado.clone(); }
       const res = await rede;
       if (res) return res;
       if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();

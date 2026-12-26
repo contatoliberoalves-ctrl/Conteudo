@@ -1,0 +1,23 @@
+{
+  "_": "Correções aplicadas por cima da pesquisa bruta em montar-dados.mjs. 'remover' tira a ficha; 'ajustar' troca campos (null apaga o campo).",
+  "remover": {
+    "dra-nara-valentim-odontologia": "pessoa física vinda só de diretório; entra quando ela mesma pedir",
+    "laise-novaes-cantarelli-psicologa": "pessoa física vinda só de diretório; entra quando ela mesma pedir",
+    "paula-taise-pires-psicologa": "pessoa física vinda só de diretório; entra quando ela mesma pedir",
+    "polliana-guerra-nutricionista": "pessoa física vinda só de diretório; entra quando ela mesma pedir",
+    "vinicius-aquino-nutricionista": "pessoa física vinda só de diretório; entra quando ele mesmo pedir"
+  },
+  "ajustar": {
+    "haus-petrolina": { "telefone": null, "instagram": null, "confianca": "media", "descricao": "Bar e cervejaria na Orla I, com chope, petiscos e pratos." },
+    "jua-garden-shopping": { "nome": "Juá Shopping", "telefone": null, "instagram": null, "site": "https://juashopping.com.br/", "descricao": "Shopping de Juazeiro (antigo Juá Garden), com lojas regionais e nacionais, praça de alimentação e cinema." },
+    "bode-do-angelo": { "descricao": "Casa do Bodódromo que serve bode e carneiro assados na brasa com acompanhamentos sertanejos." },
+    "restaurante-capivara": { "descricao": "Restaurante da orla de Petrolina, lembrado pela picanha e outras carnes na brasa." },
+    "alforria-pizzaria": { "descricao": "Pizzaria na região da Orla II, em Petrolina." },
+    "cravo-e-canela-juazeiro": { "descricao": "Restaurante de Juazeiro, no bairro Centenário, indicado por operadoras de turismo locais." },
+    "hotel-do-grande-rio": { "descricao": "Hotel em Petrolina com piscina, restaurante e centro de negócios." },
+    "grande-hotel-de-juazeiro": { "descricao": "Hotel na orla de Juazeiro, com bar, restaurante e estacionamento." },
+    "river-shopping": { "descricao": "Shopping de Petrolina com lojas de marcas nacionais, cinema, praça de alimentação e hipermercado." },
+    "mercado-do-produtor-de-juazeiro": { "descricao": "Entreposto de hortifrutigranjeiros administrado pela autarquia municipal de abastecimento, com boxes de atacado e varejo." },
+    "salao-mesaque": { "descricao": "Salão de beleza no bairro Dom Avelar, em Petrolina." }
+  }
+}
