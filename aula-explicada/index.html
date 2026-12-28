@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Aula Explicada</title>
+<meta name="claude:search" content="Plataforma de estudo que explica aulas slide a slide. A pessoa escolhe a aula, lê a explicação integral ou resumida ao lado da imagem do slide, vê esquema visual, ouve o texto, faz perguntas, treina a aula com a transcrição e envia slides novos em PDF ou PPTX. Visual roxo, lilás e amarelo. Também: explicador de slides, preparador de aula.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header id="topo">
+  <button id="marca" type="button">Aula Explicada</button>
+  <nav id="abas" hidden aria-label="Modos da aula">
+    <button data-aba="slide" type="button">Slide a slide</button>
+    <button data-aba="leitura" type="button">Leitura corrida</button>
+    <button data-aba="treino" type="button">Treinar aula</button>
+  </nav>
+</header>
+<main id="app"><p class="espera">Abrindo as aulas…</p></main>
+<div id="aviso" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body></html>
