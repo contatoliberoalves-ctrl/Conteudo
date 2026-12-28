@@ -1,0 +1,706 @@
+{
+  "id": "competencias-legislativas",
+  "nome": "Competências legislativas",
+  "arquivo": "Revisao-Gabaritada-Competencias-Legislativas",
+  "capa": {
+    "pre": "Direito Constitucional",
+    "titulo": [
+      "Competências",
+      "legislativas"
+    ],
+    "ts": 104,
+    "sub": "Quem pode fazer lei sobre o quê: arts. 22, 23, 24, 25, 30 e 32, as súmulas que caem e um roteiro para matar a questão. **O que mais cai na OAB**, com tabelas, dicas e questões comentadas.",
+    "chips": [
+      "5 capítulos",
+      "Art. 22 x art. 24",
+      "Súmulas",
+      "Questões comentadas"
+    ]
+  },
+  "aviso": "Os artigos citados são da Constituição Federal de 1988 (CF), salvo indicação. As questões são autorais, no estilo da FGV, e não foram tiradas de provas anteriores.",
+  "blocos": [
+    {
+      "tipo": "secao",
+      "n": 1,
+      "titulo": "O mapa da repartição",
+      "sub": "Quem pode fazer lei sobre o quê. A regra que organiza tudo é a **predominância do interesse**: o que é nacional fica com a União, o regional com os Estados e o local com os Municípios."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "As competências legislativas lado a lado",
+      "cab": [
+        "Competência",
+        "De quem",
+        "Onde está",
+        "Como funciona"
+      ],
+      "larguras": [
+        "1fr",
+        ".9fr",
+        ".8fr",
+        "2fr"
+      ],
+      "linhas": [
+        [
+          "**Privativa**",
+          "União",
+          "art. 22",
+          "Só a União legisla. Pode **delegar** questões específicas aos Estados por **lei complementar**."
+        ],
+        [
+          "**Concorrente**",
+          "União, Estados e DF",
+          "art. 24",
+          "União faz **normas gerais**; Estados e DF **suplementam**. Municípios **não** estão no art. 24."
+        ],
+        [
+          "**Remanescente**",
+          "Estados",
+          "art. 25, § 1º",
+          "O que não foi dado à União nem aos Municípios fica com os Estados."
+        ],
+        [
+          "**Interesse local**",
+          "Municípios",
+          "art. 30, I",
+          "Assuntos de interesse **predominantemente local**."
+        ],
+        [
+          "**Suplementar**",
+          "Municípios",
+          "art. 30, II",
+          "Suplementam a legislação federal e estadual **no que couber**."
+        ],
+        [
+          "**Cumulativa**",
+          "Distrito Federal",
+          "art. 32, § 1º",
+          "O DF acumula as competências legislativas dos **Estados e dos Municípios**."
+        ]
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Não confunda: legislar x executar",
+      "lados": [
+        {
+          "nome": "Concorrente",
+          "sub": "art. 24 · competência legislativa",
+          "itens": [
+            "Fazer **leis**",
+            "União, Estados e DF",
+            "União: normas gerais; Estados: suplementam",
+            "Ex.: direito tributário, urbanístico, meio ambiente"
+          ]
+        },
+        {
+          "nome": "Comum",
+          "sub": "art. 23 · competência administrativa",
+          "itens": [
+            "**Agir**, cuidar, proteger (não é fazer lei)",
+            "União, Estados, DF **e Municípios**",
+            "Cooperação fixada por lei complementar (art. 23, parágrafo único)",
+            "Ex.: cuidar da saúde, proteger o meio ambiente, combater a poluição"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "Se a alternativa disser que o **Município** tem competência **concorrente** do art. 24, está errada: o caput do art. 24 fala só em **União, Estados e Distrito Federal**. O Município entra pela competência **suplementar** (art. 30, II)."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo do capítulo",
+      "itens": [
+        "Art. 22: **privativa** da União, **delegável** por lei complementar.",
+        "Art. 23: **comum**, é administrativa, inclui Municípios.",
+        "Art. 24: **concorrente**, União + Estados + DF.",
+        "Art. 25, § 1º: **remanescente** dos Estados.",
+        "Art. 30, I e II: Municípios, **interesse local** e **suplementar**.",
+        "Art. 32, § 1º: DF **acumula** Estados e Municípios."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 2,
+      "titulo": "Privativa da União (art. 22)",
+      "sub": "É o capítulo que **mais cai**. A banca descreve uma lei estadual ou municipal sobre um tema do art. 22 e pergunta se ela é constitucional. Resposta: **não**, há vício formal de competência."
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 22, I",
+      "texto": "Compete privativamente à União legislar sobre: I - direito civil, comercial, penal, processual, eleitoral, agrário, marítimo, aeronáutico, espacial e do trabalho;",
+      "traducao": "os grandes ramos do Direito são da **União**. Estado não cria crime, não muda o Código Civil nem regras de processo."
+    },
+    {
+      "tipo": "mnemonico",
+      "titulo": "Art. 22, I: [[CAPACETE de PM]]",
+      "itens": [
+        [
+          "C",
+          "Civil",
+          ""
+        ],
+        [
+          "A",
+          "Agrário",
+          ""
+        ],
+        [
+          "P",
+          "Penal",
+          ""
+        ],
+        [
+          "A",
+          "Aeronáutico",
+          ""
+        ],
+        [
+          "C",
+          "Comercial",
+          ""
+        ],
+        [
+          "E",
+          "Eleitoral",
+          ""
+        ],
+        [
+          "T",
+          "Trabalho",
+          ""
+        ],
+        [
+          "E",
+          "Espacial",
+          ""
+        ],
+        [
+          "P",
+          "Processual",
+          ""
+        ],
+        [
+          "M",
+          "Marítimo",
+          ""
+        ]
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Outros incisos do art. 22 que a banca adora",
+      "cab": [
+        "Matéria",
+        "Inciso"
+      ],
+      "larguras": [
+        "3fr",
+        "1fr"
+      ],
+      "linhas": [
+        [
+          "Desapropriação",
+          "II"
+        ],
+        [
+          "Águas, energia, informática, telecomunicações e **radiodifusão**",
+          "IV"
+        ],
+        [
+          "Sistema monetário e de medidas",
+          "VI"
+        ],
+        [
+          "Comércio exterior e interestadual",
+          "VIII"
+        ],
+        [
+          "**Trânsito e transporte**",
+          "XI"
+        ],
+        [
+          "Nacionalidade, cidadania e naturalização",
+          "XIII"
+        ],
+        [
+          "Organização do sistema nacional de emprego e **condições para o exercício de profissões**",
+          "XVI"
+        ],
+        [
+          "**Sistemas de consórcios e sorteios**",
+          "XX"
+        ],
+        [
+          "**Diretrizes e bases da educação nacional**",
+          "XXIV"
+        ],
+        [
+          "**Normas gerais de licitação e contratação**",
+          "XXVII"
+        ],
+        [
+          "Defesa territorial, aeroespacial, marítima, **defesa civil** e mobilização nacional",
+          "XXVIII"
+        ],
+        [
+          "**Propaganda comercial**",
+          "XXIX"
+        ]
+      ]
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Súmula Vinculante 2",
+          "texto": "É inconstitucional lei **estadual ou distrital** sobre **consórcios e sorteios, inclusive bingos e loterias**.",
+          "ref": "STF"
+        },
+        {
+          "titulo": "Súmula Vinculante 46",
+          "texto": "Definir os **crimes de responsabilidade** e as normas de processo e julgamento é competência privativa da **União**.",
+          "ref": "STF"
+        },
+        {
+          "titulo": "Súmula Vinculante 39",
+          "texto": "Legislar sobre **vencimentos** das polícias civil e militar e do corpo de bombeiros **do DF** é competência privativa da **União**.",
+          "ref": "STF"
+        },
+        {
+          "titulo": "Delegação aos Estados",
+          "texto": "**Lei complementar** pode autorizar os Estados a legislar sobre **questões específicas** das matérias do art. 22.",
+          "ref": "art. 22, parágrafo único"
+        }
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Lei estadual que **cria crime**, muda **regras de processo** ou trata de **trânsito** tem vício formal: invade o art. 22.",
+        "A delegação do art. 22 exige **lei complementar** e só alcança **questões específicas**, nunca a matéria inteira.",
+        "**Normas gerais** de licitação são da União (art. 22, XXVII). Estados e Municípios podem fazer normas **específicas** para si."
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "rotulo": "Pegadinha clássica",
+      "texto": [
+        "**Direito processual** é privativo da União (art. 22, I), mas **procedimentos em matéria processual** são concorrentes (art. 24, XI). A banca troca uma palavra pela outra."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo do capítulo",
+      "itens": [
+        "CAPACETE de PM: os ramos do art. 22, I.",
+        "Radiodifusão, trânsito, consórcios e sorteios, diretrizes da educação: **União**.",
+        "Bingo e loteria estadual: **SV 2**. Crime de responsabilidade: **SV 46**.",
+        "Delegação: **lei complementar**, **questões específicas**."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 3,
+      "titulo": "Concorrente (art. 24)",
+      "sub": "União, Estados e DF legislam sobre o **mesmo tema**, cada um no seu nível. A prova cobra a **lista de matérias** e, principalmente, os **§§ 1º a 4º**."
+    },
+    {
+      "tipo": "linha",
+      "titulo": "Como funciona, passo a passo",
+      "fases": [
+        {
+          "nome": "§ 1º",
+          "passos": [
+            "A União limita-se a estabelecer **normas gerais**."
+          ]
+        },
+        {
+          "nome": "§ 2º",
+          "passos": [
+            "Os Estados têm competência **suplementar**: detalham as normas gerais."
+          ]
+        },
+        {
+          "nome": "§ 3º",
+          "passos": [
+            "Sem lei federal de normas gerais, os Estados exercem a competência legislativa **plena**, para atender a suas peculiaridades."
+          ]
+        },
+        {
+          "nome": "§ 4º",
+          "passos": [
+            "Lei federal **superveniente** sobre normas gerais **suspende a eficácia** da lei estadual, **no que lhe for contrário**."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 24, § 4º",
+      "texto": "A superveniência de lei federal sobre normas gerais suspende a eficácia da lei estadual, no que lhe for contrário.",
+      "traducao": "a lei estadual **não é revogada**: ela fica **suspensa** só na parte que conflita com a lei federal nova."
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "Lei federal nova **revoga** a lei estadual? **Não.** O termo da Constituição é **suspende a eficácia**, e só **no que for contrário**. Revogação só acontece entre leis do mesmo ente."
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Matérias do art. 24 mais cobradas",
+      "cab": [
+        "Matéria",
+        "Inciso"
+      ],
+      "larguras": [
+        "3fr",
+        "1fr"
+      ],
+      "linhas": [
+        [
+          "Direito **tributário, financeiro, penitenciário, econômico e urbanístico**",
+          "I"
+        ],
+        [
+          "Orçamento",
+          "II"
+        ],
+        [
+          "Juntas comerciais",
+          "III"
+        ],
+        [
+          "Custas dos serviços forenses",
+          "IV"
+        ],
+        [
+          "Produção e consumo",
+          "V"
+        ],
+        [
+          "Florestas, caça, pesca, fauna, conservação da natureza, **proteção do meio ambiente** e controle da poluição",
+          "VI"
+        ],
+        [
+          "Patrimônio histórico, cultural, artístico, turístico e paisagístico",
+          "VII"
+        ],
+        [
+          "Responsabilidade por dano ao meio ambiente e ao **consumidor**",
+          "VIII"
+        ],
+        [
+          "**Educação**, cultura, ensino, desporto, ciência, tecnologia, pesquisa, desenvolvimento e inovação",
+          "IX"
+        ],
+        [
+          "Criação, funcionamento e processo do **juizado de pequenas causas**",
+          "X"
+        ],
+        [
+          "**Procedimentos** em matéria processual",
+          "XI"
+        ],
+        [
+          "Previdência social, proteção e defesa da **saúde**",
+          "XII"
+        ],
+        [
+          "Assistência jurídica e Defensoria Pública",
+          "XIII"
+        ],
+        [
+          "Proteção e integração social das **pessoas com deficiência**",
+          "XIV"
+        ],
+        [
+          "Proteção à **infância e à juventude**",
+          "XV"
+        ]
+      ]
+    },
+    {
+      "tipo": "mnemonico",
+      "titulo": "Art. 24, I: [[PUFET]]",
+      "itens": [
+        [
+          "P",
+          "Penitenciário",
+          ""
+        ],
+        [
+          "U",
+          "Urbanístico",
+          ""
+        ],
+        [
+          "F",
+          "Financeiro",
+          ""
+        ],
+        [
+          "E",
+          "Econômico",
+          ""
+        ],
+        [
+          "T",
+          "Tributário",
+          ""
+        ]
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Trocas que a banca faz",
+      "lados": [
+        {
+          "nome": "Privativa (22)",
+          "sub": "União",
+          "itens": [
+            "Direito **processual**",
+            "Diretrizes e bases da **educação**",
+            "**Trânsito** e transporte",
+            "Direito **civil** e **comercial**"
+          ]
+        },
+        {
+          "nome": "Concorrente (24)",
+          "sub": "União + Estados + DF",
+          "itens": [
+            "**Procedimentos** em matéria processual",
+            "**Educação**, ensino, cultura e desporto",
+            "**Produção e consumo**, dano ao consumidor",
+            "Direito **econômico** e **financeiro**"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo do capítulo",
+      "itens": [
+        "União: **normas gerais**. Estados: **suplementam**.",
+        "Sem lei federal: Estado legisla de forma **plena**.",
+        "Lei federal nova: **suspende** a estadual no que for contrário (não revoga).",
+        "PUFET: penitenciário, urbanístico, financeiro, econômico, tributário."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 4,
+      "titulo": "Estados, Municípios e DF",
+      "sub": "Os Estados ficam com o **resto**; os Municípios, com o **interesse local**; e o DF **soma** os dois. Aqui moram as súmulas mais cobradas."
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Estados: competência remanescente",
+          "texto": "São reservadas aos Estados as competências que **não lhes sejam vedadas** pela Constituição.",
+          "ref": "art. 25, § 1º"
+        },
+        {
+          "titulo": "Regiões metropolitanas",
+          "texto": "Os Estados podem instituí-las, e também aglomerações urbanas e microrregiões, por **lei complementar estadual**.",
+          "ref": "art. 25, § 3º"
+        },
+        {
+          "titulo": "Municípios: interesse local",
+          "texto": "Compete aos Municípios legislar sobre assuntos de **interesse local**.",
+          "ref": "art. 30, I"
+        },
+        {
+          "titulo": "Municípios: suplementar",
+          "texto": "Suplementar a legislação federal e a estadual **no que couber**.",
+          "ref": "art. 30, II"
+        }
+      ]
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 2,
+      "itens": [
+        {
+          "titulo": "Súmula Vinculante 38",
+          "texto": "O **Município** é competente para fixar o **horário de funcionamento** de estabelecimento comercial.",
+          "ref": "STF"
+        },
+        {
+          "titulo": "Súmula Vinculante 49",
+          "texto": "Ofende a **livre concorrência** lei municipal que impede a instalação de estabelecimentos comerciais **do mesmo ramo** em determinada área.",
+          "ref": "STF"
+        },
+        {
+          "titulo": "Súmula 19 do STJ",
+          "texto": "A fixação do **horário bancário**, para atendimento ao público, é da competência da **União**.",
+          "ref": "STJ"
+        },
+        {
+          "titulo": "Distrito Federal",
+          "texto": "Acumula as competências legislativas de **Estados e Municípios**. Mas organizar e manter o Judiciário, o MP e as polícias do DF cabe à **União**.",
+          "ref": "art. 32, § 1º; art. 21, XIII e XIV"
+        }
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "rotulo": "Horário: comércio x banco",
+      "texto": [
+        "Horário de funcionamento do **comércio**: **Município** (SV 38). Horário de atendimento dos **bancos**: **União** (Súmula 19 do STJ). A banca costuma juntar os dois na mesma questão."
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Para decidir se é interesse local, pergunte: **o efeito fica dentro do Município?** Horário do comércio, sim. Trânsito e bancos, não.",
+        "Município **não** pode fechar a concorrência por distância mínima entre lojas do mesmo ramo (SV 49).",
+        "O DF **não pode ser dividido em Municípios** (art. 32, caput); por isso acumula as duas competências."
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo do capítulo",
+      "itens": [
+        "Estados: **remanescente** (art. 25, § 1º).",
+        "Municípios: **interesse local** e **suplementar** (art. 30).",
+        "Comércio: Município (SV 38). Banco: União (Súm. 19 STJ).",
+        "DF: Estados + Municípios, mas Judiciário, MP e polícias do DF são da União."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 5,
+      "titulo": "Como resolver a questão",
+      "sub": "Quase toda questão de competência segue o mesmo roteiro: uma lei de um ente sobre um tema. Três perguntas resolvem."
+    },
+    {
+      "tipo": "linha",
+      "titulo": "O roteiro em 3 perguntas",
+      "fases": [
+        {
+          "nome": "1. Qual o tema?",
+          "passos": [
+            "Traduza a lei para o ramo: crime = penal; trânsito; consumidor; meio ambiente; educação."
+          ]
+        },
+        {
+          "nome": "2. Em que artigo ele está?",
+          "passos": [
+            "Art. 22 (União sozinha), art. 24 (concorrente), art. 30 (local) ou art. 25, § 1º (resto)."
+          ]
+        },
+        {
+          "nome": "3. Quem fez a lei pode?",
+          "passos": [
+            "Se não pode: **inconstitucionalidade formal** por vício de competência."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "jacaiu",
+      "titulo": "Como a banca costuma cobrar",
+      "texto": [
+        "Uma **lei estadual** ou **municipal** sobre tema privativo da União (trânsito, radiodifusão, bingo, crime). A resposta certa aponta o **vício formal** e o **art. 22**.",
+        "Uma questão sobre o **§ 4º do art. 24**, trocando “suspende a eficácia” por “revoga”."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "O Estado Alfa editou lei que obriga as empresas de radiodifusão sediadas em seu território a reservar parte da programação para conteúdo regional. Sobre essa lei, assinale a afirmativa correta."
+      ],
+      "opcoes": [
+        "É constitucional, pois trata de cultura, matéria da competência concorrente.",
+        "É inconstitucional, pois legislar sobre radiodifusão é competência privativa da União.",
+        "É constitucional, pois os Estados têm competência remanescente.",
+        "É inconstitucional, pois o tema é de interesse local, reservado aos Municípios."
+      ],
+      "gabarito": "B",
+      "comentario": "Radiodifusão está no **art. 22, IV**: competência privativa da União. A lei estadual tem **vício formal** de competência."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "O Município Beta aprovou lei que fixa o horário de funcionamento das farmácias e do comércio em geral em seu território. A lei é"
+      ],
+      "opcoes": [
+        "inconstitucional, pois horário de funcionamento é matéria da União.",
+        "inconstitucional, pois a competência é dos Estados, de forma remanescente.",
+        "constitucional, pois o Município é competente para fixar o horário de funcionamento de estabelecimento comercial.",
+        "constitucional, apenas se houver delegação por lei complementar federal."
+      ],
+      "gabarito": "C",
+      "comentario": "É a **Súmula Vinculante 38**: assunto de **interesse local** (art. 30, I)."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Diante da ausência de lei federal de normas gerais sobre determinado tema da competência concorrente, o Estado Gama editou lei completa sobre o assunto. Anos depois, sobreveio lei federal de normas gerais em sentido contrário. Assinale a afirmativa correta."
+      ],
+      "opcoes": [
+        "A lei estadual foi revogada pela lei federal.",
+        "A lei estadual sempre foi nula, pois o Estado não podia legislar sem lei federal.",
+        "A eficácia da lei estadual fica suspensa no que for contrário à lei federal.",
+        "Prevalece a lei estadual, por ser anterior."
+      ],
+      "gabarito": "C",
+      "comentario": "Sem lei federal, o Estado exerce competência **plena** (art. 24, § 3º). A lei federal superveniente **suspende a eficácia** da estadual **no que lhe for contrário** (§ 4º)."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "A Assembleia Legislativa do Estado Delta aprovou lei que autoriza a exploração de bingos em seu território, como forma de arrecadar recursos para a saúde. Sobre essa lei, é correto afirmar que"
+      ],
+      "opcoes": [
+        "é constitucional, pois saúde é matéria da competência concorrente.",
+        "é inconstitucional, pois lei estadual não pode dispor sobre sistemas de consórcios e sorteios, inclusive bingos.",
+        "é constitucional, desde que a arrecadação seja aplicada em saúde.",
+        "é inconstitucional apenas se não houver lei federal sobre o tema."
+      ],
+      "gabarito": "B",
+      "comentario": "É a **Súmula Vinculante 2**, com base no **art. 22, XX**: consórcios e sorteios são da União."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Sobre a repartição constitucional de competências, assinale a afirmativa correta."
+      ],
+      "opcoes": [
+        "Os Municípios participam da competência legislativa concorrente do art. 24.",
+        "A competência comum do art. 23 é legislativa e exclui os Municípios.",
+        "Lei complementar pode autorizar os Estados a legislar sobre questões específicas das matérias de competência privativa da União.",
+        "O Distrito Federal tem apenas as competências legislativas reservadas aos Estados."
+      ],
+      "gabarito": "C",
+      "comentario": "É o **art. 22, parágrafo único**. A: Municípios não estão no art. 24. B: a comum é administrativa e inclui Municípios. D: o DF acumula Estados e Municípios."
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Revisão relâmpago",
+      "itens": [
+        "**Art. 22**: privativa da União. CAPACETE de PM, radiodifusão, trânsito, consórcios e sorteios.",
+        "**Art. 23**: comum e **administrativa**, com Municípios.",
+        "**Art. 24**: concorrente. União normas gerais; lei federal nova **suspende** a estadual.",
+        "**Art. 25, § 1º**: remanescente dos Estados.",
+        "**Art. 30**: Municípios, interesse local (horário do comércio, SV 38).",
+        "**Art. 32, § 1º**: DF soma Estados e Municípios.",
+        "**SV 2** (bingo), **SV 46** (crime de responsabilidade), **SV 38** e **49** (Municípios)."
+      ]
+    }
+  ]
+}
