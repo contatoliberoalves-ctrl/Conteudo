@@ -5,13 +5,14 @@ Bíblia de estudo no navegador: cinco versões em português, palavras ligadas a
 Site estático, sem compilação. Para abrir: `cd vereda && python3 -m http.server 8123`. Para hospedar, basta copiar a pasta (sem `scripts/` e `conteudo/`) para qualquer hospedagem com HTTPS; ali o `sw.js` guarda o que já foi aberto para ler sem internet.
 
 ## Pastas
-- `js/`: `app.js` (rotas, mapa, história, busca), `inicio.js` (início com a estante, página de cada livro e trilhas), `leitor.js` (índice do livro, texto, original, paralelo, com história), `palavra.js`, `estudos.js` (mesa de estudo: pastas, cores com sentido, editor de esboço ao lado do texto), `estado.js` (dados do usuário), `cena.js` (motor 3D), `obras.js` (tabernáculo, arca, templo) e `obra-kit.js` (texturas, gente, bichos, móveis), `morfo.js`.
-- `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `linha.json`, `destaques.json`, `trilhas.json`.
+- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (folha de abertura, sumário, página de cada livro, trilhas), `leitor.js`, `mapa.js` (jornadas, lugares, construções), `historia.js` (narrativa, quadro de reis e profetas, galeria), `palavra.js` + `vocab.js` (textos das coleções), `estudos.js` (cadernos, página anotada, editor, apresentação), `guia.js` (estudo guiado), `arte.js` (gravuras e letras capitulares), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js` (explicação de cada peça das construções), `estado.js` (dados do usuário).
+- `css/`: `app.css` (base, início, leitor) e `abas.css` (mapa, história, palavras, estudos).
+- `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `linha.json`, `destaques.json`, `trilhas.json`, `dossies.json` (60 lugares, conferidos pelo `scripts/9_dossies.py`).
 - `conteudo/`: títulos de cada assunto e partes de cada livro, escritos à mão. `scripts/8_estrutura.py` gera deles `titulos.json`, `esquema.json` e `paragrafos.json`.
 - `scripts/`: refaz os dados, em ordem: `baixar.sh`, `1_` a `7_` (com `VEREDA_FONTES=/pasta/das/fontes`). O `7_glosas.py` roda sempre depois do `2_lexico.py`.
 
 ## Identidade
-Fundo branco, menu azul, faixa açafrão na estante. Cada tipo de livro tem uma cor (`.c-g-*` no CSS, `corL()` no `base.js`) que o acompanha em todo o app. Letras: Piazzolla (títulos), Hanken Grotesk (interface), Literata (leitura), Noto Serif Hebrew.
+Bíblia impressa: papel branco, tinta preta, rubrica vermelha, um pouco de ouro. Letras capitulares ornamentadas (`capitular()`), filetes duplos e gravuras de Gustave Doré (1866, domínio público, Projeto Gutenberg 8710). Letras: EB Garamond (títulos e leitura), Alegreya Sans (interface), Noto Serif Hebrew. Movimento: ramo da capitular que se desenha, aproximação lenta nas gravuras, entrada ao rolar; tudo desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), e nunca pelo tema do sistema.
 
 ## Dados do usuário
 Ficam no `localStorage` do navegador. Quando publicado como artifact com `db` e `user`, sincronizam em `data/users/<id>`. Para ter contas em domínio próprio, troque só o `estado.js`.

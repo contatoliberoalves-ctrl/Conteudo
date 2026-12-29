@@ -1,5 +1,7 @@
 // Construções da Bíblia em 3D, a partir das medidas do texto. 1 unidade = 1 côvado (cerca de 45 cm); a arca usa meia escala.
 import { usa, semente, acaso as a, liso, OURO, OURO2, LAMINA, BRONZE, PRATA, madeira, pedra, tecido, bordado, reboco, uvMundo, oficina, gente, bicho, palmeiras, arvores, terreno, pedrinhas, fogueira, nuvens, brilho, candelabro, querubim, arcaDaAlianca } from './obra-kit.js';
+import { OBRAS2 } from './obras2.js';
+const ORD = ['arca', 'babel', 'tabernaculo', 'casa', 'templo', 'barco', 'sinagoga', 'herodes', 'sepulcro'];
 export const OBRAS = [
   { id: 'tabernaculo', n: 'O tabernáculo', d: 'A tenda do deserto, 100 por 50 côvados', ref: 'exo-26-1', capa: 'Êxodo 25 a 27', nota: 'Medidas de Êxodo 25 a 40. Formas dos querubins e detalhes de acabamento são uma interpretação.', planta: 122, foco: [-2, 0, 0], ceu: 'deserto',
     faz(T) {
@@ -120,5 +122,6 @@ export const OBRAS = [
       { t: 'Jaquim e Boaz', ref: '1ki-7-21', x: 'Duas colunas de bronze com nome próprio na entrada, cobertas de romãs. Ninguém sabe ao certo o que os nomes queriam dizer.', xyz: [29, 14, 0], r: 48, inc: 1.45, giro: 1.2 },
       { t: 'O mar de bronze', ref: '1ki-7-23', x: 'Um tanque de dez côvados de boca sobre doze bois, três para cada ponto cardeal.', xyz: [46, 4, -23], r: 27, inc: 1.24, giro: 1.2 },
       { t: 'O Lugar Santo', ref: '1ki-6-17', x: 'Paredes de cedro entalhadas, chão coberto de ouro e dez candelabros, cinco de cada lado.', xyz: [-5, 9, 0], r: 48, inc: 1.22, giro: .35, aberto: 1 },
-      { t: 'O Santo dos Santos', ref: '1ki-6-20', x: 'Um cubo de vinte côvados com dois querubins de oliveira cobertos de ouro. As asas iam de parede a parede, por cima da arca.', xyz: [-33.5, 9, 0], r: 37, inc: 1.2, giro: .42, aberto: 2 }] }
-];
+      { t: 'O Santo dos Santos', ref: '1ki-6-20', x: 'Um cubo de vinte côvados com dois querubins de oliveira cobertos de ouro. As asas iam de parede a parede, por cima da arca.', xyz: [-33.5, 9, 0], r: 37, inc: 1.2, giro: .42, aberto: 2 }] },
+  ...OBRAS2
+].sort((a, b) => ORD.indexOf(a.id) - ORD.indexOf(b.id));

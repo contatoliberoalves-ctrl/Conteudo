@@ -14,5 +14,7 @@ for l in open(FONTES / 'xref/cross_references.txt'):
 liv = collections.defaultdict(lambda: collections.defaultdict(dict))
 for k, L in R.items():
     L.sort(key=lambda x: -x[0]); liv[k // 1000000][k // 1000 % 1000][k % 1000] = [x[1] for x in L[:8]]
-for i, l in enumerate(IDS):
-    grava(f'referencias/{l}.json', [{'c': c, 'r': liv[i][c]} for c in sorted(liv[i])])
+INI = [0, 11, 19, 27, 43]  # um arquivo por bloco de livros (igual ao GRUPO_REF do leitor.js)
+for n, a in enumerate(INI):
+    b = (INI + [66])[n + 1]
+    grava(f'refs-{n}.json', {IDS[i]: [{'c': c, 'r': liv[i][c]} for c in sorted(liv[i])] for i in range(a, b)})

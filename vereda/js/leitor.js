@@ -1,14 +1,15 @@
 // Leitura: texto, interlinear, paralelo e modo histórico; grifos, notas e painel de estudo.
-import { $, $$, esc, json, LIVROS, IX, VERSOES, RE_PAL, NOTAS, DESTAQUES, ESQUEMA, TITULOS, PARAG, corL, titCap, parteDe, lugares, cod, deCod, nomeRef, siglaRef, hashRef, limpo, capitulo, textoRef, copiar, aviso, semAcento, foto, credito, ico, TRANS, reduz } from './base.js';
+import { $, $$, esc, json, LIVROS, IX, VERSOES, RE_PAL, NOTAS, DESTAQUES, ESQUEMA, TITULOS, PARAG, titCap, parteDe, lugares, cod, deCod, nomeRef, siglaRef, hashRef, limpo, capitulo, textoRef, copiar, aviso, semAcento, foto, credito, ico, TRANS, reduz } from './base.js';
 import { itens, prefs, salvaPrefs, lista, salva, apaga, restaura, lido, marcaLido, aoMudar } from './estado.js';
 import { fichaPalavra, semTraducao } from './palavra.js';
 import { morfo } from './morfo.js';
+import { gravuras, img, abreImagem } from './arte.js';
 
 const CORES = ['amarelo', 'verde', 'azul', 'rosa', 'laranja'];
 export const SENT = { amarelo: 'Promessa', verde: 'Prática', azul: 'Quem é Deus', rosa: 'Dúvida', laranja: 'Contexto' };
 export const sentidos = () => ({ ...SENT, ...(itens.cores?.nomes || {}) });
 const TIPO = { arqueologia: 'Arqueologia', cotidiano: 'Vida cotidiana', contexto: 'Contexto', geografia: 'Geografia' };
-let P, el, cap, orig, sel = null, aba = 'cap', geo = [], obs, ger = 0, palAt = null;
+let GV = [], P, el, cap, orig, sel = null, aba = 'cap', geo = [], obs, ger = 0, palAt = null;
 export const atual = () => P;
 
 export async function abreLeitor(raiz, pos) {
@@ -18,7 +19,7 @@ export async function abreLeitor(raiz, pos) {
   const ver2 = VERSOES[prefs.ver2].nt && !IX[P.l].nt ? 'nbv' : prefs.ver2, L = IX[P.l];
   if (!$('.leitor', el)) el.innerHTML = '<div class="leitor"><nav class="indice" aria-label="Capítulos do livro"></nav><div class="barra"></div><article class="folha"></article><aside class="painel" aria-label="Estudo"></aside><div class="acoes" role="toolbar" aria-label="Versículo escolhido"></div></div>';
   let a, b, o;
-  try { [a, o, b] = await Promise.all([capitulo(prefs.ver, P.l, P.c), json(`original/${P.l}.json`), prefs.modo === 'paralelo' ? capitulo(ver2, P.l, P.c) : null]); }
+  try { [a, o, b, GV] = await Promise.all([capitulo(prefs.ver, P.l, P.c), json(`original/${P.l}.json`), prefs.modo === 'paralelo' ? capitulo(ver2, P.l, P.c) : null, gravuras().catch(() => [])]); }
   catch { $('.folha', el).innerHTML = '<p class="vazio">Não consegui carregar este capítulo. Confira a conexão e tente de novo.</p>'; return; }
   if (g !== ger) return; cap = a; orig = o[P.c - 1] || []; if (prefs.modo === 'interlinear' && !GL) { GL = new Map((await json('lexico-indice.json').catch(() => [])).map(x => [x[0], x[3].split(',')[0]])); if (g !== ger) return; }
   indice(); barra(); pinta(b, ver2); painel(); acoes(); geo = [];
@@ -31,7 +32,7 @@ const verso = v => $(`.v[data-v="${v}"]`, el);
 
 // índice do livro ao lado do texto: partes e capítulos com o assunto
 function indice() {
-  const L = IX[P.l], n = $('.indice', el), ab = prefs.indice ?? innerWidth >= 1380; $('.leitor', el).classList.toggle('com-ind', ab); $('.leitor', el).className = $('.leitor', el).className.replace(/ ?c-g-\w+/g, '') + ' ' + corL(P.l);
+  const L = IX[P.l], n = $('.indice', el), ab = prefs.indice ?? innerWidth >= 1500; $('.leitor', el).classList.toggle('com-ind', ab);
   if (n.dataset.l !== P.l) { n.dataset.l = P.l; n.innerHTML = `<a class="ind-l" href="#livro-${P.l}"><b>${esc(L.n)}</b><span>Sobre o livro</span></a>${ESQUEMA[P.l].map(p => `<h3>${esc(p[2])}</h3><ol>${Array.from({ length: p[1] - p[0] + 1 }, (_, k) => p[0] + k).map(c => `<li><a href="${hashRef(P.l, c)}" data-c="${c}"><b>${c}</b><span>${esc(titCap(P.l, c)[0] || '')}</span></a></li>`).join('')}</ol>`).join('')}`; }
   $$('[data-c]', n).forEach(a => { const c = +a.dataset.c; a.classList.toggle('ok', lido(P.l, c)); if (c === P.c) { a.setAttribute('aria-current', 'page'); n.scrollTop = a.offsetTop - n.clientHeight / 2; } else a.removeAttribute('aria-current'); });
 }
@@ -58,13 +59,14 @@ function palavras(t, al, v) {
 }
 function pinta(b, ver2) {
   const L = IX[P.l], f = $('.folha', el), m = prefs.modo; f.className = `folha m-${m} f-${prefs.fonte}`; f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`;
-  const TT = TITULOS[P.l][P.c - 1] || [], pt = parteDe(P.l, P.c), min = Math.max(1, Math.round(cap.v.join(' ').split(' ').length / 190)), CH = chaves();
-  let h = `<header class="cab"><p class="cab-l"><a href="#livro-${P.l}">${esc(L.n)}</a><span>${esc(pt[2])}</span></p><h1><b>${P.c}</b><span>${esc(TT[0]?.[1] || L.n)}</span></h1><p class="cab-i">${cap.v.length} versículos, ${min} min de leitura</p>${TT.length > 1 ? `<nav class="cab-s" aria-label="Assuntos do capítulo">${TT.map(([v, t]) => `<button type="button" data-vai="${v}"><i>${v}</i>${esc(t)}</button>`).join('')}</nav>` : ''}${CH.length ? `<div class="cab-k"><p>Palavras que pesam aqui</p>${CH.map(k => `<button type="button" data-ch="${k.v}-${k.i}"><b ${k.k[0] === 'G' ? 'lang="grc"' : 'lang="hbo"'}>${esc(k.f)}</b>${esc(k.g)}</button>`).join('')}</div>` : ''}</header>`; if (cap.t) h += `<p class="titulo-sl">${esc(cap.t)}</p>`;
+  const TT = TITULOS[P.l][P.c - 1] || [], pt = parteDe(P.l, P.c), min = Math.max(1, Math.round(cap.v.join(' ').split(' ').length / 190));
+  const gv = (m === 'texto' || m === 'historica') && GV.find(g => g.l === P.l && g.c === P.c), corrido = m === 'texto' || m === 'historica';
+  let h = `<header class="cab"><p class="cab-l"><a href="#livro-${P.l}">${esc(L.n)}</a>, ${esc(pt[2][0].toLowerCase() + pt[2].slice(1))}</p><h1>${esc(TT[0]?.[1] || `${L.n} ${P.c}`)}</h1><p class="cab-i">Capítulo ${P.c}, ${min} min de leitura</p></header>${gv ? `<figure class="grav"><button type="button" aria-label="Ampliar a gravura">${img(gv)}</button><figcaption>${esc(gv.t)}. Gustave Doré, 1866.</figcaption></figure>` : ''}`; if (cap.t) h += `<p class="titulo-sl">${esc(cap.t)}</p>`;
   const temPar = cap.v.some(t => t.startsWith('¶')), PG = PARAG[P.l]?.[P.c - 1] || [];
   const notas = NOTAS.filter(n => n.l === P.l && n.c === P.c);
   if (m === 'paralelo') h += `<div class="par-cab"><span>${VERSOES[prefs.ver].n}</span><label class="sele"><span class="so-leitor">Segunda versão</span><select id="selVer2">${Object.entries(VERSOES).map(([k, x]) => `<option value="${k}" ${k === ver2 ? 'selected' : ''} ${x.nt && !L.nt ? 'disabled' : ''}>${x.n}</option>`).join('')}</select>${ico('baixo')}</label></div>`;
   if (m === 'historica') h += `<div class="ficha-livro"><dl><div><dt>Quando</dt><dd>${esc(L.data)}</dd></div><div><dt>Onde</dt><dd>${esc(L.onde)}</dd></div><div><dt>Autoria</dt><dd>${esc(L.autor)}</dd></div></dl></div>`;
-  const nv = Math.max(cap.v.length, m === 'interlinear' ? orig.length : 0); h += `<div class="corpo${prefs.linhas ? ' linhas' : ''}${prefs.titulos === false ? ' sem-t' : ''}${prefs.numeros === false ? ' sem-n' : ''}">`;
+  const nv = Math.max(cap.v.length, m === 'interlinear' ? orig.length : 0); h += `<div class="corpo${prefs.linhas ? ' linhas' : ''}${prefs.titulos === false ? ' sem-t' : ''}${prefs.numeros === false ? ' sem-n' : ''}">${corrido ? `<span class="cn" aria-hidden="true">${P.c}</span>` : ''}`;
   for (let v = 1; v <= nv; v++) {
     const t = cap.v[v - 1] || '', tt = TT.find(x => x[0] === v), par = v > 1 && !tt && (temPar ? t.startsWith('¶') : PG.includes(v)), num = `<button class="num" type="button" data-n="${v}" aria-label="Versículo ${v}">${v}</button>`;
     const corpo = `<span class="v" data-v="${v}">${num}${palavras(t.replace('¶', ''), cap.a[v - 1], v)}</span> `;
@@ -81,7 +83,7 @@ function pinta(b, ver2) {
   $('#selVer2', f)?.addEventListener('change', e => { salvaPrefs({ ver2: e.target.value }); reabre(); });
   $('.lido', f).onclick = e => { const s = !lido(P.l, P.c); marcaLido(P.l, P.c, s); e.currentTarget.setAttribute('aria-pressed', s); $('span', e.currentTarget).textContent = s ? 'Capítulo lido' : 'Marcar como lido'; indice(); };
   $('#resumo', f).oninput = e => { const n = resumoAtual(), tx = e.target.value; if (n && !tx.trim()) apaga(n.id); else if (tx.trim()) salva({ ...(n || { t: 'n', l: P.l, c: P.c, v: 0, v2: 0 }), tx }, true); };
-  $$('[data-vai]', f).forEach(b => b.onclick = () => ($('#sec-' + b.dataset.vai, f) || $('.corpo', f))?.scrollIntoView({ block: 'start', behavior: reduz.matches ? 'instant' : 'smooth' })); $$('[data-ch]', f).forEach(b => b.onclick = () => { const [v, i] = b.dataset.ch.split('-').map(Number); $('.leitor', el).classList.add('aberto'); palavra(v, i); });
+  $('.grav button', f)?.addEventListener('click', () => abreImagem(`fotos/${gv.k}.webp`, gv.t, 'Gustave Doré, 1866. Domínio público.'));
   pintaMarcas(); marcaLugares(); obs?.disconnect(); if (m === 'historica') segue();
 }
 const resumoAtual = () => lista('n').find(n => n.l === P.l && n.c === P.c && !n.v);
@@ -171,9 +173,13 @@ async function painel() {
   if (aba === 'pal') { if (palAt) return palavra(palAt.v, palAt.i); mini = null; p.innerHTML = '<div class="vazio"><h2>Toque numa palavra</h2><p>O texto está ligado ao hebraico, ao aramaico e ao grego. Toque em qualquer palavra para ver de onde ela vem, o que significa e onde mais aparece.</p></div>'; return cabPainel(); }
   if (aba === 'ver') { mini = null; return painelVerso(p); }
   const L = IX[P.l], N = NOTAS.filter(n => n.l === P.l && n.c === P.c);
-  p.innerHTML = `${geo.length ? `<div class="mini"><div class="mini-c"></div><a class="btn-c" href="#mapa" data-cap="${P.l}-${P.c}">Abrir mapa 3D</a></div><h2>Lugares deste capítulo</h2><ul class="lugs">${geo.map(g => `<li><button type="button" data-g="${g.x.id}">${ico('alfinete')}<b>${esc(g.x.n)}</b><span>${esc(g.x.tipo)}${g.x.cert < 2 ? ', lugar incerto' : ''}</span><i>v. ${g.vs.slice(0, 4).join(', ')}${g.vs.length > 4 ? '…' : ''}</i></button></li>`).join('')}</ul>` : ''}
-    ${prefs.modo !== 'historica' && N.length ? `<h2>Por trás do texto</h2>${N.map(n => cartao(n)).join('')}` : ''}
-    <h2>Sobre ${esc(L.n)}</h2><p class="tema">${esc(L.tema)}</p><dl class="dl"><div><dt>Quando</dt><dd>${esc(L.data)}</dd></div><div><dt>Onde</dt><dd>${esc(L.onde)}</dd></div><div><dt>Autoria</dt><dd>${esc(L.autor)}</dd></div></dl>`;
+  const TT = TITULOS[P.l][P.c - 1] || [], CH = chaves(), dob = (n, h, ab) => h ? `<details class="dob"${ab ? ' open' : ''}><summary>${n}</summary><div>${h}</div></details>` : '', hs = prefs.modo === 'historica';
+  const lug = geo.length ? `<div class="mini"><div class="mini-c"></div><a class="btn-c" href="#mapa" data-cap="${P.l}-${P.c}">Abrir mapa 3D</a></div><ul class="lugs">${geo.map(g => `<li><button type="button" data-g="${g.x.id}">${ico('alfinete')}<b>${esc(g.x.n)}</b><span>${esc(g.x.tipo)}${g.x.cert < 2 ? ', lugar incerto' : ''}</span><i>v. ${g.vs.slice(0, 4).join(', ')}${g.vs.length > 4 ? '…' : ''}</i></button></li>`).join('')}</ul>` : '';
+  p.innerHTML = (hs ? dob('Lugares', lug, 1) : '') + dob('Neste capítulo', TT.length > 1 ? `<div class="assu">${TT.map(([v, t]) => `<button type="button" data-vai="${v}"><i>${v}</i>${esc(t)}</button>`).join('')}</div>` : '', 1)
+    + dob('Palavras de peso', CH.length ? `<ul class="peso">${CH.map(k => `<li><button type="button" data-ch="${k.v}-${k.i}"><b ${k.k[0] === 'G' ? 'lang="grc"' : 'lang="hbo"'}>${esc(k.f)}</b><span>${esc(k.g)}</span></button></li>`).join('')}</ul>` : '', 1)
+    + (hs ? '' : dob('Lugares', lug, 1) + dob('Por trás do texto', N.map(n => cartao(n)).join('')))
+    + dob('Sobre ' + esc(L.n), `<p class="tema">${esc(L.tema)}</p><dl class="dl"><div><dt>Quando</dt><dd>${esc(L.data)}</dd></div><div><dt>Onde</dt><dd>${esc(L.onde)}</dd></div><div><dt>Autoria</dt><dd>${esc(L.autor)}</dd></div></dl>`);
+  $$('[data-vai]', p).forEach(b => b.onclick = () => { $('.leitor', el).classList.remove('aberto'); ($('#sec-' + b.dataset.vai, el) || verso(+b.dataset.vai) || $('.corpo', el))?.scrollIntoView({ block: 'start', behavior: reduz.matches ? 'instant' : 'smooth' }); }); $$('[data-ch]', p).forEach(b => b.onclick = () => { const [v, i] = b.dataset.ch.split('-').map(Number); verso(v)?.scrollIntoView({ block: 'center', behavior: reduz.matches ? 'instant' : 'smooth' }); palavra(v, i); });
   cabPainel(); mini = null; if (!geo.length) return;
   const mc = $('.mini-c', p); $$('[data-g]', p).forEach(b => b.onclick = () => mini?.vai(geo.find(g => g.x.id === b.dataset.g).x));
   if (!mc.offsetParent && innerWidth < 1000) return;    // no celular o painel começa fechado
@@ -183,13 +189,15 @@ async function painel() {
   const m = mini = { at: null, vai(x) { this.at = x.id; $$('[data-g]', p).forEach(b => b.classList.toggle('on', b.dataset.g === x.id)); const i = C.pinos.findIndex(q => q.id === x.id); C.ativaPino(i); if (i >= 0) C.voa({ p: x.p, r: reg === 'mundo' ? 34 : 30, inc: 1.02, ms: 1700 }); } };
   C.voa({ p: G[0].x.p, r: 95, inc: .8, giro: .25, ms: 900 }); setTimeout(() => { if (mini === m && !m.at) m.vai((geo.find(g => sel && g.vs.includes(sel.v)) || G[0]).x); }, 1100);
 }
+const GRUPO_REF = [0, 11, 19, 27, 43]; // cada arquivo guarda as referências de um bloco de livros
+export const refsDe = async l => (await json(`refs-${GRUPO_REF.filter(i => i <= IX[l].i).length - 1}.json`))[l];
 async function painelVerso(p) {
   if (!sel) { p.innerHTML = '<div class="vazio"><h2>Escolha um versículo</h2><p>Toque no número ou no texto. Aqui aparecem suas notas, as outras versões e as passagens ligadas a ele.</p></div>'; return cabPainel(); }
   const s = sel, g = ger, nt = daqui('n').filter(n => n.v >= s.v && n.v <= (s.v2 || s.v));
   p.innerHTML = `<h2>${nomeRef(P.l, P.c, s.v, s.v2)}</h2><section class="notas">${nt.map(cartaoNota).join('')}<button type="button" class="btn-c" id="maisNota">${ico('mais')}Escrever nota</button></section><section class="comp"><h3>Em outras versões</h3></section><section class="refs"><h3>Passagens ligadas</h3></section>`; cabPainel();
   $('#maisNota', p).onclick = novaNota; ligaNotas(p);
   const cs = $('.comp', p); for (const k of Object.keys(VERSOES)) if (k !== prefs.ver && (!VERSOES[k].nt || IX[P.l].nt)) { const t = await textoRef(k, P.l, P.c, s.v, s.v2 || s.v).catch(() => ''); if (g !== ger || sel !== s) return; if (t) cs.insertAdjacentHTML('beforeend', `<div class="cp"><b>${VERSOES[k].n}</b><p>${esc(t)}</p></div>`); }
-  const R = (await json(`referencias/${P.l}.json`)).find(x => x.c === P.c)?.r[s.v] || [], rs = $('.refs', p); if (!R.length) return rs.remove();
+  const R = (await refsDe(P.l)).find(x => x.c === P.c)?.r[s.v] || [], rs = $('.refs', p); if (!R.length) return rs.remove();
   const T = await Promise.all(R.map(async r => { const d = deCod(r[0]); return { d, v2: r[1], t: await textoRef(prefs.ver, d.l, d.c, d.v, r[1] || d.v) }; })); if (sel !== s) return;
   rs.insertAdjacentHTML('beforeend', T.map(x => `<a class="cp" href="${hashRef(x.d.l, x.d.c, x.d.v)}"><b>${nomeRef(x.d.l, x.d.c, x.d.v, x.v2)}</b><p>${esc(x.t.slice(0, 220))}${x.t.length > 220 ? '…' : ''}</p></a>`).join(''));
 }
@@ -214,8 +222,8 @@ function escolhePassagem() {
   const d = $('#janela'); d.className = 'jan-pass'; let L = IX[P.l], q = '';
   const pinta = () => {
     const F = LIVROS.filter(x => !q || semAcento(x.n).includes(q)), G = sepLiv === 'az' ? [['', [...F].sort((a, b) => a.n.localeCompare(b.n, 'pt'))]] : sepLiv === 'ordem' ? [['Antigo Testamento', F.filter(x => !x.nt)], ['Novo Testamento', F.filter(x => x.nt)]] : [...new Set(LIVROS.map(x => x.g))].map(g => [g, F.filter(x => x.g === g)]);
-    d.innerHTML = `<header><h2>Escolher passagem</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><div class="ps-g"><div class="ps-l"><label class="campo">${ico('busca')}<span class="so-leitor">Filtrar livros</span><input id="qLiv" type="search" autocomplete="off" placeholder="Filtrar livros" value="${esc(q)}"></label><div class="filtro">${[['tipo', 'Por tipo'], ['ordem', 'Na ordem'], ['az', 'A a Z']].map(([k, n]) => `<button type="button" data-sp="${k}" aria-pressed="${sepLiv === k}">${n}</button>`).join('')}</div><div class="livs">${G.filter(g => g[1].length).map(([g, X]) => `${g ? `<h3>${g}</h3>` : ''}<div>${X.map(x => `<button type="button" data-l="${x.id}" class="${corL(x.id)}${x === L ? ' at' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div></div>
-    <div class="ps-c ${corL(L.id)}"><h3>${L.n}<button type="button" class="troca">Trocar livro</button></h3><ol>${Array.from({ length: L.caps }, (_, i) => i + 1).map(c => `<li><a href="${hashRef(L.id, c)}" class="${lido(L.id, c) ? 'ok' : ''}${L.id === P.l && c === P.c ? ' at' : ''}"><b>${c}</b><span>${esc(titCap(L.id, c)[0] || '')}</span></a></li>`).join('')}</ol></div></div>`;
+    d.innerHTML = `<header><h2>Escolher passagem</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><div class="ps-g"><div class="ps-l"><label class="campo">${ico('busca')}<span class="so-leitor">Filtrar livros</span><input id="qLiv" type="search" autocomplete="off" placeholder="Filtrar livros" value="${esc(q)}"></label><div class="filtro">${[['tipo', 'Por tipo'], ['ordem', 'Na ordem'], ['az', 'A a Z']].map(([k, n]) => `<button type="button" data-sp="${k}" aria-pressed="${sepLiv === k}">${n}</button>`).join('')}</div><div class="livs">${G.filter(g => g[1].length).map(([g, X]) => `${g ? `<h3>${g}</h3>` : ''}<div>${X.map(x => `<button type="button" data-l="${x.id}" class="${x === L ? 'at' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div></div>
+    <div class="ps-c"><h3>${L.n}<button type="button" class="troca">Trocar livro</button></h3><ol>${Array.from({ length: L.caps }, (_, i) => i + 1).map(c => `<li><a href="${hashRef(L.id, c)}" class="${lido(L.id, c) ? 'ok' : ''}${L.id === P.l && c === P.c ? ' at' : ''}"><b>${c}</b><span>${esc(titCap(L.id, c)[0] || '')}</span></a></li>`).join('')}</ol></div></div>`;
     $('.fecha', d).onclick = () => d.close(); $('.troca', d).onclick = () => { $('.ps-g', d).scrollTop = 0; }; $$('[data-l]', d).forEach(b => b.onclick = () => { const y = $('.ps-l', d).scrollTop; L = IX[b.dataset.l]; pinta(); $('.ps-l', d).scrollTop = y; if (innerWidth < 760) $('.ps-c', d).scrollIntoView({ block: 'start' }); }); $$('[data-sp]', d).forEach(b => b.onclick = () => { sepLiv = b.dataset.sp; pinta(); });
     const i = $('#qLiv', d); i.oninput = () => { q = semAcento(i.value.trim()); pinta(); const k = $('#qLiv', d); k.focus(); k.setSelectionRange(k.value.length, k.value.length); };
   }; pinta(); d.showModal(); $('.ps-c .at', d)?.scrollIntoView({ block: 'center' });
