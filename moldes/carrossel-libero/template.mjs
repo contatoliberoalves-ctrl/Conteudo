@@ -503,6 +503,39 @@ const CAPAS = {
       ${s.texto ? `<div style="position:absolute;left:70px;right:70px;bottom:${s.textoBase || 128}px;text-align:center;z-index:5;${v === 'papel' ? `${MAO};font-size:42px` : 'font-size:30px;font-weight:700'};color:${tinta}">${rico(s.texto, t)}</div>` : ''}
       <div style="position:absolute;left:70px;bottom:56px;background:${v === 'cartela' ? COR.navyFundo : COR.azul};color:#fff;font-size:28px;font-weight:700;padding:8px 18px;z-index:6">${PERFIL}</div>`;
   },
+  // Estatuto: página impressa de uma lei (cabeçalho da norma, artigos) inclinada sobre o fundo azul, com
+  // trechos novos no marca-texto, trechos antigos riscados de vermelho, etiquetas "Incluído pela Lei…" e
+  // abas de post-it "NOVO" saindo da borda. Título embaixo. Para atualizações legislativas.
+  estatuto(s, t) {
+    const L = lista(s.linhas).slice(0, 6), top = s.folhaY || 70, MAO = "font-family:'Caveat',cursive;font-weight:700";
+    const abas = L.map((l, i) => l.marca === 'novo' ? i : -1).filter(i => i >= 0);
+    const linha = (l, i) => {
+      const txt = l.marca === 'novo' ? `<span style="background:linear-gradient(transparent 12%,#FFE45C 12%,#FFE45C 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 4px">${esc(l.texto)}</span>`
+        : l.marca === 'riscado' ? `<span style="text-decoration:line-through;text-decoration-color:${COR.vermelho};text-decoration-thickness:4px;color:#7A8296">${esc(l.texto)}</span>` : esc(l.texto);
+      return `<div data-l="${i}" style="font-family:Georgia,'Times New Roman',serif;font-size:${s.tl || 27}px;line-height:1.36;color:#1F2433;margin-top:${i ? 18 : 0}px">
+        ${l.art ? `<b style="color:${COR.navy}">${esc(l.art)}</b> ` : ''}${txt}
+        ${l.tag ? `<span style="display:inline-block;margin-left:6px;font-family:'Schibsted Grotesk',sans-serif;font-size:19px;font-weight:800;color:#fff;background:${l.marca === 'riscado' ? '#7A8296' : COR.vermelho};padding:3px 10px;border-radius:5px;vertical-align:2px;white-space:nowrap">${esc(l.tag)}</span>` : ''}</div>`; };
+    const posts = abas.slice(0, 3).map((i, k) => `<div style="position:absolute;right:-74px;top:${(s.abasY || [210, 420, 610])[k]}px;width:120px;height:62px;background:${['#FFD23F', '#FF8FA8', '#9FE3B4'][k]};transform:rotate(${[4, -3, 5][k]}deg);box-shadow:0 8px 14px rgba(8,16,40,.25);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;${MAO};font-size:34px;color:${COR.navy}">novo</div>`).join('');
+    return `<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px);background-size:40px 40px;z-index:1"></div>
+      <div style="position:absolute;left:96px;top:${top}px;width:830px;transform:rotate(${s.rot ?? -3}deg);z-index:3">
+        ${posts}
+        <div style="position:relative;background:#FBFAF6;padding:44px 50px 46px;box-shadow:0 30px 60px rgba(8,16,40,.45)">
+          <div style="text-align:center;font-family:Georgia,serif;color:${COR.navy}">
+            <div style="font-size:21px;letter-spacing:.2em;font-weight:700;color:#7A8296">${esc(s.orgao || 'PRESIDÊNCIA DA REPÚBLICA')}</div>
+            <div style="font-size:30px;font-weight:700;margin-top:10px;letter-spacing:.02em">${esc(s.norma || 'LEI Nº 8.906, DE 4 DE JULHO DE 1994')}</div>
+            <div style="font-size:21px;font-style:italic;color:#5A6275;margin-top:6px">${esc(s.ementa || 'Dispõe sobre o Estatuto da Advocacia e a Ordem dos Advogados do Brasil (OAB).')}</div>
+          </div>
+          <div style="height:2px;background:#D8DCE6;margin:24px 0 26px"></div>
+          ${L.map(linha).join('')}
+        </div>
+        ${s.nota ? `<div style="position:absolute;left:30px;bottom:-62px;${MAO};font-size:46px;color:#FFD23F;transform:rotate(2deg)">${esc(s.nota)}</div>` : ''}
+      </div>
+      <div data-area style="position:absolute;left:80px;right:80px;bottom:${s.tituloBaixo || 150}px;padding-bottom:10px;z-index:5">
+        ${s.pre ? `<span style="display:inline-block;background:${COR.vermelho};color:#fff;font-size:26px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;margin-bottom:14px">${esc(s.pre)}</span>` : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 112}px;line-height:1;color:#fff">${lista(s.titulo).map(l => rico(l, { ...t, caixa: COR.navyFundo })).join('<br>')}</h1>
+        ${s.texto ? `<div style="font-size:32px;font-weight:600;line-height:1.3;color:#fff;margin-top:16px">${rico(s.texto, t)}</div>` : ''}
+      </div>${pe(TEMAS.blue)}`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
