@@ -16,7 +16,6 @@
     "texto": "Ações, legitimados e efeitos."
    },
    {
-    "parte": "Controle concentrado",
     "titulo": "Difuso x concentrado",
     "blocos": [
      {
@@ -40,14 +39,14 @@
      },
      {
       "tipo": "caixa",
-      "forte": true,
       "rotulo": "Atenção",
-      "texto": "Nos tribunais, vale a **reserva de plenário** (art. 97 da CF)."
+      "texto": "Nos tribunais, vale a **reserva de plenário** (art. 97 da CF).",
+      "cor": "atencao"
      }
-    ]
+    ],
+    "parte": 1
    },
    {
-    "parte": "Controle concentrado",
     "titulo": "As ações",
     "blocos": [
      {
@@ -67,10 +66,10 @@
        ]
       ]
      }
-    ]
+    ],
+    "parte": 1
    },
    {
-    "parte": "Controle concentrado",
     "titulo": "Tipos de vício",
     "blocos": [
      {
@@ -101,10 +100,10 @@
        "Identifique primeiro **o objeto**."
       ]
      }
-    ]
+    ],
+    "parte": 1
    },
    {
-    "parte": "Controle concentrado",
     "titulo": "Como resolver",
     "blocos": [
      {
@@ -124,6 +123,35 @@
        }
       ]
      }
+    ],
+    "parte": 1
+   },
+   {
+    "parte": 2,
+    "icone": "question",
+    "titulo": "Certo ou errado?",
+    "blocos": [
+     {
+      "tipo": "quiz",
+      "enunciado": "Qualquer juiz pode declarar a inconstitucionalidade no caso concreto."
+     }
+    ]
+   },
+   {
+    "parte": 2,
+    "icone": "seal-check",
+    "titulo": "Gabarito",
+    "blocos": [
+     {
+      "tipo": "quiz",
+      "enunciado": "Qualquer juiz pode declarar a inconstitucionalidade no caso concreto.",
+      "gabarito": "certo"
+     },
+     {
+      "tipo": "caixa",
+      "rotulo": "Por quê?",
+      "texto": "É o controle **difuso**."
+     }
     ]
    },
    {
@@ -131,6 +159,10 @@
     "titulo": "Até a próxima aula",
     "texto": "Prof. Líbero Filho"
    }
+  ],
+  "partes": [
+   "Controle concentrado",
+   "Controle difuso"
   ]
  }
 ]
