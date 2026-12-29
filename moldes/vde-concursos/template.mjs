@@ -99,38 +99,26 @@ const comando = s => s.comando ? tag(s.comando) : '';
 
 function interno(s, i, n, aula) {
   const corpo = `<div data-fit="corpo" data-min="20" style="font-size:40px;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:30px">${(TIPOS[s.tipo] || TIPOS.topicos)(s)}</div>`;
+  // Sem número de página, trilha, barra lateral ou traços: só comando, título, conteúdo e "na prova".
+  // O cartão já traz o símbolo do VDE no canto superior direito, por isso a margem direita maior no topo.
   if (EST === 'edital') return `
-    <div style="position:absolute;left:0;top:0;bottom:0;width:150px;background:${DEG};display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:50px 0">
-      <div style="${F};font-weight:800;font-size:56px;color:#fff">${String(i).padStart(2, '0')}</div>
-      <div style="writing-mode:vertical-rl;transform:rotate(180deg);${F};font-weight:700;font-size:22px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)">${esc(s.secao || aula.disciplina || '')}</div>
-      <img src="${LOGO.branco}" style="width:110px;transform:rotate(-90deg)">
-    </div>
-    <div style="position:absolute;left:230px;right:110px;top:80px;bottom:70px;display:flex;flex-direction:column;gap:36px">
-      <div style="display:flex;flex-direction:column;gap:18px">${comando(s)}${titulo(s, 76)}<div style="width:120px;height:8px;background:${C.amarelo};border-radius:4px"></div></div>
+    <div style="position:absolute;left:110px;right:110px;top:80px;bottom:70px;display:flex;flex-direction:column;gap:36px">
+      <div style="display:flex;flex-direction:column;gap:18px;padding-right:90px">${comando(s)}${titulo(s, 76)}</div>
       ${corpo}${naProva(s)}
     </div>`;
   if (EST === 'painel') return `
-    <div style="position:absolute;left:0;right:0;top:0;height:96px;border-bottom:2px solid ${C.linha};display:flex;align-items:center;justify-content:space-between;padding:0 90px">
-      <div style="display:flex;align-items:center;gap:16px;${F};font-weight:600;font-size:24px;color:${C.cinza}">
-        <span style="color:${C.roxo};font-weight:800">${esc(aula.disciplina || '')}</span><span>›</span><span>${esc(aula.aula || '')}</span><span>›</span><span style="color:${C.tinta}">${esc(s.secao || '')}</span></div>
-      <span style="width:120px"></span>
-    </div>
-    <div style="position:absolute;left:90px;right:90px;top:150px;bottom:90px;display:flex;flex-direction:column;gap:34px">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">${titulo(s, 72)}<div style="flex:none">${comando(s)}</div></div>
+    <div style="position:absolute;left:90px;right:90px;top:80px;bottom:80px;display:flex;flex-direction:column;gap:34px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-right:110px">${titulo(s, 72)}<div style="flex:none">${comando(s)}</div></div>
       ${corpo}${naProva(s)}
-    </div>
-    <div style="position:absolute;left:0;right:0;bottom:0;height:12px;background:${C.lav2}"><div style="height:100%;width:${(i / n) * 100}%;background:${DEG}"></div></div>
-    <div style="position:absolute;right:90px;bottom:30px;${F};font-weight:700;font-size:22px;color:${C.cinza}">${i} / ${n}</div>`;
+    </div>`;
   return `
-    <div style="position:absolute;left:110px;top:70px;${F};font-weight:800;font-size:170px;line-height:.8;color:${C.lav2};letter-spacing:-.04em">${String(i).padStart(2, '0')}</div>
-    <div style="position:absolute;left:110px;right:110px;top:110px;bottom:120px;display:flex;flex-direction:column;gap:32px">
-      <div style="padding-left:230px;display:flex;flex-direction:column;gap:16px">
+    <div style="position:absolute;left:110px;right:110px;top:80px;bottom:120px;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:16px;padding-right:90px">
         <div style="display:flex;align-items:center;gap:20px">${comando(s)}<span style="${F};font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:${C.cinza}">${esc(s.secao || '')}</span></div>
         ${titulo(s, 72)}</div>
-      <div style="height:2px;background:${C.linha}"></div>
       ${corpo}${naProva(s)}
     </div>
-    <div style="position:absolute;left:110px;right:110px;bottom:44px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid ${C.linha};padding-top:20px">
+    <div style="position:absolute;left:110px;right:110px;bottom:44px;display:flex;align-items:center;justify-content:space-between">
       <span style="${F};font-weight:700;font-size:22px;color:${C.cinza}">${esc(aula.professor || '')} · ${esc(aula.disciplina || '')}</span><img src="${LOGO.roxo}" style="height:44px"></div>`;
 }
 
@@ -145,7 +133,7 @@ function capa(s, aula, fim = false) {
       ${tag(kick, C.amarelo, 24).replace('color:#fff', `color:${C.tinta}`)}
       <div data-fit="capa" data-min="60" style="${F};font-weight:800;font-size:${fim ? 120 : 140}px;line-height:1;letter-spacing:-.03em;margin-top:34px;max-height:440px;overflow:hidden">${tit}</div>
       ${s.texto ? `<div style="font-size:38px;margin-top:28px;opacity:.9;max-width:1200px">${rico(s.texto, true)}</div>` : ''}
-      <div style="display:flex;align-items:center;gap:22px;margin-top:44px;font-size:32px;${F};font-weight:700"><span style="width:60px;height:4px;background:${C.amarelo}"></span>${prof}${s.aulaNum ? `<span style="opacity:.6">·</span>${esc(s.aulaNum)}` : ''}</div>
+      <div style="display:flex;align-items:center;gap:22px;margin-top:44px;font-size:32px;${F};font-weight:700">${prof}${s.aulaNum ? `<span style="opacity:.6">·</span>${esc(s.aulaNum)}` : ''}</div>
     </div>`;
   if (EST === 'painel') return `<div style="position:absolute;inset:0;background:${DEG}"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:80px 80px"></div>
@@ -156,10 +144,9 @@ function capa(s, aula, fim = false) {
       <div data-fit="capa" data-min="60" style="${F};font-weight:800;font-size:${fim ? 116 : 132}px;line-height:1.02;letter-spacing:-.03em;margin-top:24px;max-height:420px;overflow:hidden">${tit}</div>
       ${s.texto ? `<div style="font-size:36px;margin-top:26px;opacity:.85;max-width:1100px">${rico(s.texto, true)}</div>` : ''}
     </div>
-    <div style="position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(255,255,255,.18);padding-top:30px;color:#fff;${F};font-weight:700;font-size:30px">
+    <div style="position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;align-items:center;color:#fff;${F};font-weight:700;font-size:30px">
       <span>${prof}</span><span style="opacity:.6;font-size:24px;letter-spacing:.18em">MÉTODO VDE · CONCURSOS</span></div>`;
   return `<div style="position:absolute;inset:0;background:${DEG}"></div>
-    <div style="position:absolute;right:90px;bottom:-60px;${F};font-weight:800;font-size:640px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.18);letter-spacing:-.05em">${esc(s.numero || '01')}</div>
     <div style="position:absolute;left:0;top:0;bottom:0;width:24px;background:${C.amarelo}"></div>
     <div style="position:absolute;left:150px;top:120px;right:150px;display:flex;justify-content:space-between;align-items:center;color:#fff;${F};font-weight:700;font-size:26px;letter-spacing:.2em;text-transform:uppercase">
       <span>${kick}</span><img src="${LOGO.branco}" style="height:80px"></div>
@@ -167,7 +154,7 @@ function capa(s, aula, fim = false) {
       <div data-fit="capa" data-min="60" style="${F};font-weight:800;font-size:${fim ? 112 : 128}px;line-height:1.02;letter-spacing:-.03em;max-height:420px;overflow:hidden">${tit}</div>
       ${s.texto ? `<div style="font-size:36px;margin-top:30px;opacity:.88">${rico(s.texto, true)}</div>` : ''}
     </div>
-    <div style="position:absolute;left:150px;bottom:120px;color:#fff;${F};font-weight:700;font-size:32px"><div style="width:80px;height:6px;background:${C.amarelo};margin-bottom:20px"></div>${prof}${s.aulaNum ? ` · <span style="opacity:.7">${esc(s.aulaNum)}</span>` : ''}</div>`;
+    <div style="position:absolute;left:150px;bottom:120px;color:#fff;${F};font-weight:700;font-size:32px">${prof}${s.aulaNum ? ` · <span style="opacity:.7">${esc(s.aulaNum)}</span>` : ''}</div>`;
 }
 
 export function renderCarrossel(aula, ctx) {

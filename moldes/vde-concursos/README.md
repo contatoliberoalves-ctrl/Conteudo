@@ -10,13 +10,13 @@ Gerar: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium R
 ## Estilos
 - `edital`: barra lateral em degradê roxo com o número do slide, a seção na vertical e o logo; título grande com traço amarelo. Capa em degradê com anéis.
 - `painel`: cabeçalho com a trilha disciplina › aula › seção e o logo; comando à direita do título; barra de progresso e "n / total" no rodapé. Capa escura com brilho roxo e grade.
-- `caderno`: número grande do tópico em lavanda, comando + seção, título roxo, linha fina; rodapé com professor e logo; caixas com filete no topo. Capa roxa com faixa amarela e número vazado (`numero`).
+- `caderno`: número grande do tópico em lavanda, comando + seção, título roxo, linha fina; rodapé com professor e logo; caixas com filete no topo. Capa roxa com faixa amarela.
 
 ## Campos comuns
 `secao`, `comando` (`MEMORIZE`, `NA PROVA`, `CUIDADO`, `ENTENDA`, `APLIQUE`, `COMPARE`), `titulo` (linhas), `naProva` (faixa no pé do slide). Texto: `**negrito**` (roxo) e `[[marca-texto]]` (amarelo).
 
 ## Tipos
-- `capa` / `fim`: `kicker`, `titulo`, `texto`, `aulaNum`, `numero` (caderno).
+- `capa` / `fim`: `kicker`, `titulo`, `texto`, `aulaNum`.
 - `topicos`: `itens` + `caixa` opcional `{rotulo, texto, tipo: conceito|atencao|exemplo}`.
 - `conceito`: `definicao` (frase grande), `itens`, `exemplo`.
 - `comparacao`: `colunas` [{titulo, itens}, {titulo, itens}], `sinal` (× ou ≠), `atencao`.
