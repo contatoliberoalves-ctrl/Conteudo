@@ -1,10 +1,12 @@
 // Leitura: texto, interlinear, paralelo e modo histórico; grifos, notas e painel de estudo.
-import { $, $$, esc, json, LIVROS, IX, VERSOES, RE_PAL, NOTAS, lugares, cod, deCod, nomeRef, siglaRef, hashRef, limpo, capitulo, textoRef, copiar, aviso, foto, credito, ico, TRANS, reduz } from './base.js';
+import { $, $$, esc, json, LIVROS, IX, VERSOES, RE_PAL, NOTAS, DESTAQUES, ESQUEMA, TITULOS, PARAG, corL, titCap, parteDe, lugares, cod, deCod, nomeRef, siglaRef, hashRef, limpo, capitulo, textoRef, copiar, aviso, semAcento, foto, credito, ico, TRANS, reduz } from './base.js';
 import { itens, prefs, salvaPrefs, lista, salva, apaga, restaura, lido, marcaLido, aoMudar } from './estado.js';
 import { fichaPalavra, semTraducao } from './palavra.js';
 import { morfo } from './morfo.js';
 
 const CORES = ['amarelo', 'verde', 'azul', 'rosa', 'laranja'];
+export const SENT = { amarelo: 'Promessa', verde: 'Prática', azul: 'Quem é Deus', rosa: 'Dúvida', laranja: 'Contexto' };
+export const sentidos = () => ({ ...SENT, ...(itens.cores?.nomes || {}) });
 const TIPO = { arqueologia: 'Arqueologia', cotidiano: 'Vida cotidiana', contexto: 'Contexto', geografia: 'Geografia' };
 let P, el, cap, orig, sel = null, aba = 'cap', geo = [], obs, ger = 0, palAt = null;
 export const atual = () => P;
@@ -14,12 +16,12 @@ export async function abreLeitor(raiz, pos) {
   if (VERSOES[prefs.ver].nt && !IX[P.l].nt) { prefs.ver = 'blj'; aviso('Essa versão só tem o Novo Testamento. Abri na Bíblia Livre.'); }
   salvaPrefs({ pos: { l: P.l, c: P.c }, rec: [[P.l, P.c], ...(prefs.rec || []).filter(r => r[0] !== P.l || r[1] !== P.c)].slice(0, 6) });
   const ver2 = VERSOES[prefs.ver2].nt && !IX[P.l].nt ? 'nbv' : prefs.ver2, L = IX[P.l];
-  if (!$('.leitor', el)) el.innerHTML = '<div class="leitor"><div class="barra"></div><article class="folha"></article><aside class="painel" aria-label="Estudo"></aside><div class="acoes" role="toolbar" aria-label="Versículo escolhido"></div></div>';
+  if (!$('.leitor', el)) el.innerHTML = '<div class="leitor"><nav class="indice" aria-label="Capítulos do livro"></nav><div class="barra"></div><article class="folha"></article><aside class="painel" aria-label="Estudo"></aside><div class="acoes" role="toolbar" aria-label="Versículo escolhido"></div></div>';
   let a, b, o;
   try { [a, o, b] = await Promise.all([capitulo(prefs.ver, P.l, P.c), json(`original/${P.l}.json`), prefs.modo === 'paralelo' ? capitulo(ver2, P.l, P.c) : null]); }
   catch { $('.folha', el).innerHTML = '<p class="vazio">Não consegui carregar este capítulo. Confira a conexão e tente de novo.</p>'; return; }
   if (g !== ger) return; cap = a; orig = o[P.c - 1] || []; if (prefs.modo === 'interlinear' && !GL) { GL = new Map((await json('lexico-indice.json').catch(() => [])).map(x => [x[0], x[3].split(',')[0]])); if (g !== ger) return; }
-  barra(); pinta(b, ver2); painel(); acoes(); geo = [];
+  indice(); barra(); pinta(b, ver2); painel(); acoes(); geo = [];
   lugares().then(X => { if (g !== ger) return; const k0 = L.i * 1e6 + P.c * 1e3; geo = X.map(x => ({ x, vs: x.vs.filter(v => v >= k0 && v < k0 + 1000).map(v => v % 1000) })).filter(x => x.vs.length).sort((p, q) => p.vs[0] - q.vs[0]); marcaLugares(); if (aba === 'cap' || prefs.modo === 'historica') painel(); });
   if (pos.v) { const e = verso(pos.v); if (e) { requestAnimationFrame(() => e.scrollIntoView({ block: 'center', behavior: 'instant' })); escolhe(pos.v, null, true); e.classList.add('chega'); } } else scrollTo({ top: 0, behavior: 'instant' });
   const px = viz(1); if (px) json(`biblia/${prefs.ver}/${px.l}.json`).catch(() => { });
@@ -27,13 +29,19 @@ export async function abreLeitor(raiz, pos) {
 const viz = d => { let { l, c } = P, i = IX[l].i; c += d; if (c < 1) { if (!i) return null; i--; c = LIVROS[i].caps; } else if (c > IX[l].caps) { if (i > 64) return null; i++; c = 1; } return { l: LIVROS[i].id, c }; };
 const verso = v => $(`.v[data-v="${v}"]`, el);
 
+// índice do livro ao lado do texto: partes e capítulos com o assunto
+function indice() {
+  const L = IX[P.l], n = $('.indice', el), ab = prefs.indice ?? innerWidth >= 1380; $('.leitor', el).classList.toggle('com-ind', ab); $('.leitor', el).className = $('.leitor', el).className.replace(/ ?c-g-\w+/g, '') + ' ' + corL(P.l);
+  if (n.dataset.l !== P.l) { n.dataset.l = P.l; n.innerHTML = `<a class="ind-l" href="#livro-${P.l}"><b>${esc(L.n)}</b><span>Sobre o livro</span></a>${ESQUEMA[P.l].map(p => `<h3>${esc(p[2])}</h3><ol>${Array.from({ length: p[1] - p[0] + 1 }, (_, k) => p[0] + k).map(c => `<li><a href="${hashRef(P.l, c)}" data-c="${c}"><b>${c}</b><span>${esc(titCap(P.l, c)[0] || '')}</span></a></li>`).join('')}</ol>`).join('')}`; }
+  $$('[data-c]', n).forEach(a => { const c = +a.dataset.c; a.classList.toggle('ok', lido(P.l, c)); if (c === P.c) { a.setAttribute('aria-current', 'page'); n.scrollTop = a.offsetTop - n.clientHeight / 2; } else a.removeAttribute('aria-current'); });
+}
 function barra() {
   const L = IX[P.l], vs = Object.entries(VERSOES).map(([k, x]) => `<option value="${k}" ${k === prefs.ver ? 'selected' : ''} ${x.nt && !L.nt ? 'disabled' : ''}>${x.n}</option>`).join('');
-  $('.barra', el).innerHTML = `<button class="passagem" type="button"><b>${L.n} ${P.c}</b>${ico('baixo')}</button>
+  $('.barra', el).innerHTML = `<button class="bi b-ind" type="button" aria-label="Mostrar ou esconder o índice do livro">${ico('indice')}</button><button class="passagem" type="button"><b>${L.n} ${P.c}</b>${ico('baixo')}</button>
     <label class="sele"><span class="so-leitor">Versão</span><select id="selVer">${vs}</select>${ico('baixo')}</label>
-    <div class="modos" role="group" aria-label="Modo de leitura">${[['texto', 'Texto'], ['interlinear', 'Original'], ['paralelo', 'Paralelo'], ['historica', 'Histórica']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${prefs.modo === k}">${n}</button>`).join('')}</div>
+    <div class="modos" role="group" aria-label="Modo de leitura">${[['texto', 'Texto'], ['interlinear', 'Original'], ['paralelo', 'Paralelo'], ['historica', 'Com história']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${prefs.modo === k}">${n}</button>`).join('')}</div>
     <button class="bi ouve" type="button" aria-label="Ouvir o capítulo">${ico('som')}</button><button class="bi ajuste" type="button" aria-label="Ajustar o texto">${ico('aA')}</button>`;
-  $('.passagem', el).onclick = escolhePassagem;
+  $('.passagem', el).onclick = escolhePassagem; $('.b-ind', el).onclick = () => { if (innerWidth < 1100) return escolhePassagem(); salvaPrefs({ indice: !$('.leitor', el).classList.contains('com-ind') }); indice(); };
   $('#selVer', el).onchange = e => { salvaPrefs({ ver: e.target.value }); reabre(); };
   $$('.modos button', el).forEach(b => b.onclick = () => { salvaPrefs({ modo: b.dataset.m }); reabre(); });
   $('.ajuste', el).onclick = ajustes;
@@ -50,26 +58,36 @@ function palavras(t, al, v) {
 }
 function pinta(b, ver2) {
   const L = IX[P.l], f = $('.folha', el), m = prefs.modo; f.className = `folha m-${m} f-${prefs.fonte}`; f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`;
-  let h = `<header class="cab"><p>${esc(L.n)}</p><h1>${P.c}</h1></header>`; if (cap.t) h += `<p class="titulo-sl">${esc(cap.t)}</p>`;
+  const TT = TITULOS[P.l][P.c - 1] || [], pt = parteDe(P.l, P.c), min = Math.max(1, Math.round(cap.v.join(' ').split(' ').length / 190)), CH = chaves();
+  let h = `<header class="cab"><p class="cab-l"><a href="#livro-${P.l}">${esc(L.n)}</a><span>${esc(pt[2])}</span></p><h1><b>${P.c}</b><span>${esc(TT[0]?.[1] || L.n)}</span></h1><p class="cab-i">${cap.v.length} versículos, ${min} min de leitura</p>${TT.length > 1 ? `<nav class="cab-s" aria-label="Assuntos do capítulo">${TT.map(([v, t]) => `<button type="button" data-vai="${v}"><i>${v}</i>${esc(t)}</button>`).join('')}</nav>` : ''}${CH.length ? `<div class="cab-k"><p>Palavras que pesam aqui</p>${CH.map(k => `<button type="button" data-ch="${k.v}-${k.i}"><b ${k.k[0] === 'G' ? 'lang="grc"' : 'lang="hbo"'}>${esc(k.f)}</b>${esc(k.g)}</button>`).join('')}</div>` : ''}</header>`; if (cap.t) h += `<p class="titulo-sl">${esc(cap.t)}</p>`;
+  const temPar = cap.v.some(t => t.startsWith('¶')), PG = PARAG[P.l]?.[P.c - 1] || [];
   const notas = NOTAS.filter(n => n.l === P.l && n.c === P.c);
   if (m === 'paralelo') h += `<div class="par-cab"><span>${VERSOES[prefs.ver].n}</span><label class="sele"><span class="so-leitor">Segunda versão</span><select id="selVer2">${Object.entries(VERSOES).map(([k, x]) => `<option value="${k}" ${k === ver2 ? 'selected' : ''} ${x.nt && !L.nt ? 'disabled' : ''}>${x.n}</option>`).join('')}</select>${ico('baixo')}</label></div>`;
   if (m === 'historica') h += `<div class="ficha-livro"><dl><div><dt>Quando</dt><dd>${esc(L.data)}</dd></div><div><dt>Onde</dt><dd>${esc(L.onde)}</dd></div><div><dt>Autoria</dt><dd>${esc(L.autor)}</dd></div></dl></div>`;
-  const nv = Math.max(cap.v.length, m === 'interlinear' ? orig.length : 0); h += '<div class="corpo">';
+  const nv = Math.max(cap.v.length, m === 'interlinear' ? orig.length : 0); h += `<div class="corpo${prefs.linhas ? ' linhas' : ''}${prefs.titulos === false ? ' sem-t' : ''}${prefs.numeros === false ? ' sem-n' : ''}">`;
   for (let v = 1; v <= nv; v++) {
-    const t = cap.v[v - 1] || '', par = t.startsWith('¶') && v > 1, num = `<button class="num" type="button" data-n="${v}" aria-label="Versículo ${v}">${v}</button>`;
+    const t = cap.v[v - 1] || '', tt = TT.find(x => x[0] === v), par = v > 1 && !tt && (temPar ? t.startsWith('¶') : PG.includes(v)), num = `<button class="num" type="button" data-n="${v}" aria-label="Versículo ${v}">${v}</button>`;
     const corpo = `<span class="v" data-v="${v}">${num}${palavras(t.replace('¶', ''), cap.a[v - 1], v)}</span> `;
+    if (tt && tt !== TT[0]) h += `<h2 class="sec" id="sec-${v}">${esc(tt[1])}</h2>`;
     if (m === 'interlinear') h += `<section class="inter">${corpo}<div class="orig" ${L.nt ? 'lang="grc"' : 'lang="hbo" dir="rtl"'}>${(orig[v - 1] || []).map((o, i) => `<button type="button" class="ow${o[5] ? ' var' : ''}" data-v="${v}" data-o="${i}"><b>${esc(o[0])}</b><i dir="ltr">${esc(TRANS(o[1]))}</i><span dir="ltr"${o[4] ? '' : ' class="sup"'}>${esc(o[4] || GL?.get(o[2]) || '·')}</span></button>`).join('')}</div></section>`;
     else if (m === 'paralelo') h += `<div class="par">${corpo}<p class="p2"><sup>${v}</sup>${esc(limpo(b?.v[v - 1] || '')) || '<em>Sem este versículo</em>'}</p></div>`;
     else h += (par ? '<span class="par-q"></span>' : '') + corpo;
     for (const n of notas) if (n.v === v || (v === nv && n.v > nv)) h += m === 'historica' ? cartao(n) : m === 'texto' ? `<button class="sinal" type="button" data-nota="${n.id}" aria-label="Nota histórica: ${esc(n.t)}">${ico('hist')}</button> ` : '';
   }
   const an = viz(-1), px = viz(1), ld = lido(P.l, P.c);
-  h += `</div><footer class="fim"><button class="lido" type="button" aria-pressed="${ld}">${ico('ok')}<span>${ld ? 'Capítulo lido' : 'Marcar como lido'}</span></button><div>${an ? `<a href="${hashRef(an.l, an.c)}">${ico('esq')}${IX[an.l].s} ${an.c}</a>` : '<span></span>'}${px ? `<a class="px" href="${hashRef(px.l, px.c)}">${IX[px.l].n} ${px.c}${ico('dir')}</a>` : ''}</div><p class="lic">${esc(VERSOES[prefs.ver].lic)}</p></footer>`;
+  h += `</div><footer class="fim"><button class="lido" type="button" aria-pressed="${ld}">${ico('ok')}<span>${ld ? 'Capítulo lido' : 'Marcar como lido'}</span></button><section class="resumo"><h2>O que fica deste capítulo?</h2><p>Escreva com as suas palavras. Fica guardado em Estudos.</p><label class="so-leitor" for="resumo">Seu resumo</label><textarea id="resumo" rows="3" placeholder="A ideia principal, uma pergunta, algo para praticar">${esc(resumoAtual()?.tx || '')}</textarea></section><div>${an ? `<a href="${hashRef(an.l, an.c)}">${ico('esq')}${IX[an.l].s} ${an.c}</a>` : '<span></span>'}${px ? `<a class="px" href="${hashRef(px.l, px.c)}">${IX[px.l].n} ${px.c}${ico('dir')}</a>` : ''}</div><p class="lic">${esc(VERSOES[prefs.ver].lic)}</p></footer>`;
   f.innerHTML = h; f.classList.remove('entra'); void f.offsetWidth; f.classList.add('entra');
   f.onclick = clicaTexto; f.onpointerup = () => setTimeout(selecaoLivre, 10);
   $('#selVer2', f)?.addEventListener('change', e => { salvaPrefs({ ver2: e.target.value }); reabre(); });
-  $('.lido', f).onclick = e => { const s = !lido(P.l, P.c); marcaLido(P.l, P.c, s); e.currentTarget.setAttribute('aria-pressed', s); $('span', e.currentTarget).textContent = s ? 'Capítulo lido' : 'Marcar como lido'; };
+  $('.lido', f).onclick = e => { const s = !lido(P.l, P.c); marcaLido(P.l, P.c, s); e.currentTarget.setAttribute('aria-pressed', s); $('span', e.currentTarget).textContent = s ? 'Capítulo lido' : 'Marcar como lido'; indice(); };
+  $('#resumo', f).oninput = e => { const n = resumoAtual(), tx = e.target.value; if (n && !tx.trim()) apaga(n.id); else if (tx.trim()) salva({ ...(n || { t: 'n', l: P.l, c: P.c, v: 0, v2: 0 }), tx }, true); };
+  $$('[data-vai]', f).forEach(b => b.onclick = () => ($('#sec-' + b.dataset.vai, f) || $('.corpo', f))?.scrollIntoView({ block: 'start', behavior: reduz.matches ? 'instant' : 'smooth' })); $$('[data-ch]', f).forEach(b => b.onclick = () => { const [v, i] = b.dataset.ch.split('-').map(Number); $('.leitor', el).classList.add('aberto'); palavra(v, i); });
   pintaMarcas(); marcaLugares(); obs?.disconnect(); if (m === 'historica') segue();
+}
+const resumoAtual = () => lista('n').find(n => n.l === P.l && n.c === P.c && !n.v);
+function chaves() { // palavras do original com peso no capítulo: as que têm ficha escrita e mais se repetem
+  const M = new Map(); orig.forEach((V, v) => V.forEach((o, i) => { const D = DESTAQUES[o[2]]; if (!D) return; const x = M.get(o[2]); if (x) x.n++; else M.set(o[2], { k: o[2], n: 1, v: v + 1, i, f: o[0].replace(/[^\p{L}\p{M}]/gu, ''), g: D[1].split(/[;:(]/)[0].split(',').slice(0, 2).join(',').trim() }); }));
+  return [...M.values()].sort((a, b) => b.n - a.n).slice(0, 5);
 }
 export function cartao(n, link) {
   return `<aside class="nota-h${n.foto && foto(n.foto) ? ' com-foto' : ''}" data-id="${n.id}">${n.foto && foto(n.foto) ? `<figure>${foto(n.foto, n.t)}${credito(n.foto)}</figure>` : ''}<div><p class="tp">${TIPO[n.tipo]}${n.q ? ` <span>${esc(n.q)}</span>` : ''}</p><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p><p class="ac">${link ? `<a href="${hashRef(n.l, n.c, n.v)}">Ler ${siglaRef(n.l, n.c, n.v)}</a>` : ''}${n.p ? `<a href="#mapa" data-voa="${n.p.join(',')}" data-nome="${esc(n.t)}">Ver no mapa</a>` : ''}</p></div></aside>`;
@@ -89,7 +107,7 @@ function pintaMarcas() {
   $$('w[class*="g-"],.v[class*="g-"]', el).forEach(w => w.className = w.className.replace(/\bg-\S+/g, '').trim() || (w.tagName === 'W' ? '' : 'v'));
   $$('.tem', el).forEach(e => e.classList.remove('tem', 'tem-n', 'tem-f'));
   for (const m of daqui('m')) { const e = verso(m.v); if (!e) continue; const k = [`g-${m.cor}`, `g-e-${m.est}`]; if (m.i == null) e.classList.add(...k); else if (m.ver === prefs.ver) $$('w', e).slice(m.i, m.f + 1).forEach(w => w.classList.add(...k)); }
-  for (const n of daqui('n')) $(`.num[data-n="${n.v}"]`, el)?.classList.add('tem', 'tem-n');
+  for (const n of daqui('n')) if (n.v) $(`.num[data-n="${n.v}"]`, el)?.classList.add('tem', 'tem-n');
   for (const n of daqui('f')) $(`.num[data-n="${n.v}"]`, el)?.classList.add('tem', 'tem-f');
 }
 function clicaTexto(e) {
@@ -120,7 +138,7 @@ function acoes() {
   const a = $('.acoes', el); if (!a) return; a.classList.toggle('on', !!sel); if (!sel) return;
   const fav = daqui('f').some(x => x.v === sel.v), tem = daqui('m').some(m => faixa().includes(m.v));
   a.innerHTML = `<div class="ac-l"><b>${sel.i != null ? 'Trecho de ' : ''}${siglaRef(P.l, P.c, sel.v, sel.v2)}</b>${palAt ? `<button type="button" class="ac-p"><span ${palAt.k[0] === 'H' ? 'lang="hbo"' : 'lang="grc"'}>${esc(palAt.o[0])}</span> ${esc(TRANS(palAt.o[1]))}</button>` : ''}<button class="bi" data-a="x" type="button" aria-label="Fechar">${ico('x')}</button></div>
-  <div class="ac-c">${CORES.map(c => `<button type="button" class="cor c-${c}" data-cor="${c}" aria-label="Grifar de ${c}"></button>`).join('')}<button type="button" class="est" data-a="est" aria-pressed="${est === 'linha'}" aria-label="Grifar sublinhando"><u>A</u></button>${tem ? `<button type="button" class="est" data-a="limpa" aria-label="Tirar grifo">${ico('lixo')}</button>` : ''}</div>
+  <div class="ac-c">${CORES.map(c => `<span class="cor-n"><button type="button" class="cor c-${c}" data-cor="${c}" aria-label="Grifar de ${c}: ${esc(sentidos()[c])}"></button><span>${esc(sentidos()[c])}</span></span>`).join('')}<button type="button" class="est" data-a="est" aria-pressed="${est === 'linha'}" aria-label="Grifar sublinhando"><u>A</u></button>${tem ? `<button type="button" class="est" data-a="limpa" aria-label="Tirar grifo">${ico('lixo')}</button>` : ''}</div>
   <div class="ac-b"><button type="button" data-a="nota">${ico('nota')}Anotar</button><button type="button" data-a="fav" aria-pressed="${fav}">${ico('fav')}${fav ? 'Salvo' : 'Salvar'}</button><button type="button" data-a="comp">${ico('compara')}Comparar</button><button type="button" data-a="esb">${ico('esb')}Pôr no esboço</button><button type="button" data-a="copia">${ico('copia')}Copiar</button></div>`;
   $('.ac-p', a)?.addEventListener('click', () => abrePainel('pal'));
   a.onclick = async e => {
@@ -191,13 +209,20 @@ async function palavra(v, i, w) {
 }
 
 // ---------- escolher passagem, ajustes, áudio
+let sepLiv = 'tipo';
 function escolhePassagem() {
-  const d = $('#janela'); d.className = 'jan-pass'; const grupos = [...new Set(LIVROS.map(x => x.g))]; let L = IX[P.l];
-  const pinta = () => { d.innerHTML = `<header><h2>${L.n}</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><div class="caps">${Array.from({ length: L.caps }, (_, i) => `<a href="${hashRef(L.id, i + 1)}" class="${lido(L.id, i + 1) ? 'ld' : ''} ${L.id === P.l && i + 1 === P.c ? 'at' : ''}">${i + 1}</a>`).join('')}</div><div class="livs">${grupos.map(g => `<h3>${g}</h3><div>${LIVROS.filter(x => x.g === g).map(x => `<button type="button" data-l="${x.id}" class="${x === L ? 'at' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div>`; $('.fecha', d).onclick = () => d.close(); $$('[data-l]', d).forEach(b => b.onclick = () => { L = IX[b.dataset.l]; pinta(); d.scrollTop = 0; }); $$('.caps a', d).forEach(a => a.addEventListener('click', () => d.close())); }; pinta(); d.showModal();
+  const d = $('#janela'); d.className = 'jan-pass'; let L = IX[P.l], q = '';
+  const pinta = () => {
+    const F = LIVROS.filter(x => !q || semAcento(x.n).includes(q)), G = sepLiv === 'az' ? [['', [...F].sort((a, b) => a.n.localeCompare(b.n, 'pt'))]] : sepLiv === 'ordem' ? [['Antigo Testamento', F.filter(x => !x.nt)], ['Novo Testamento', F.filter(x => x.nt)]] : [...new Set(LIVROS.map(x => x.g))].map(g => [g, F.filter(x => x.g === g)]);
+    d.innerHTML = `<header><h2>Escolher passagem</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><div class="ps-g"><div class="ps-l"><label class="campo">${ico('busca')}<span class="so-leitor">Filtrar livros</span><input id="qLiv" type="search" autocomplete="off" placeholder="Filtrar livros" value="${esc(q)}"></label><div class="filtro">${[['tipo', 'Por tipo'], ['ordem', 'Na ordem'], ['az', 'A a Z']].map(([k, n]) => `<button type="button" data-sp="${k}" aria-pressed="${sepLiv === k}">${n}</button>`).join('')}</div><div class="livs">${G.filter(g => g[1].length).map(([g, X]) => `${g ? `<h3>${g}</h3>` : ''}<div>${X.map(x => `<button type="button" data-l="${x.id}" class="${corL(x.id)}${x === L ? ' at' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div></div>
+    <div class="ps-c ${corL(L.id)}"><h3>${L.n}<button type="button" class="troca">Trocar livro</button></h3><ol>${Array.from({ length: L.caps }, (_, i) => i + 1).map(c => `<li><a href="${hashRef(L.id, c)}" class="${lido(L.id, c) ? 'ok' : ''}${L.id === P.l && c === P.c ? ' at' : ''}"><b>${c}</b><span>${esc(titCap(L.id, c)[0] || '')}</span></a></li>`).join('')}</ol></div></div>`;
+    $('.fecha', d).onclick = () => d.close(); $('.troca', d).onclick = () => { $('.ps-g', d).scrollTop = 0; }; $$('[data-l]', d).forEach(b => b.onclick = () => { const y = $('.ps-l', d).scrollTop; L = IX[b.dataset.l]; pinta(); $('.ps-l', d).scrollTop = y; if (innerWidth < 760) $('.ps-c', d).scrollIntoView({ block: 'start' }); }); $$('[data-sp]', d).forEach(b => b.onclick = () => { sepLiv = b.dataset.sp; pinta(); });
+    const i = $('#qLiv', d); i.oninput = () => { q = semAcento(i.value.trim()); pinta(); const k = $('#qLiv', d); k.focus(); k.setSelectionRange(k.value.length, k.value.length); };
+  }; pinta(); d.showModal(); $('.ps-c .at', d)?.scrollIntoView({ block: 'center' });
 }
 function ajustes() {
   const d = $('#janela'); d.className = 'jan-aj'; const linha = (n, k, op) => `<div class="aj"><span>${n}</span><div role="group">${op.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(prefs[k]) === String(v)}">${t}</button>`).join('')}</div></div>`;
-  const pin = () => { d.innerHTML = `<header><h2>Ajustar o texto</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header>${linha('Tamanho', 'tam', [[17, 'P'], [19, 'M'], [22, 'G'], [26, 'GG']])}${linha('Entrelinha', 'alt', [[1.55, 'Justa'], [1.75, 'Média'], [2.1, 'Aberta']])}${linha('Letra', 'fonte', [['serifa', 'Com serifa'], ['lisa', 'Sem serifa']])}${linha('Coluna', 'larg', [[32, 'Estreita'], [40, 'Média'], [54, 'Larga']])}`; $('.fecha', d).onclick = () => d.close(); $$('[data-k]', d).forEach(b => b.onclick = () => { const v = b.dataset.v; salvaPrefs({ [b.dataset.k]: isNaN(v) ? v : +v }); const f = $('.folha', el); f.className = f.className.replace(/f-\w+/, 'f-' + prefs.fonte); f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`; pin(); }); }; pin(); d.showModal();
+  const pin = () => { d.innerHTML = `<header><h2>Ajustar o texto</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header>${linha('Tamanho', 'tam', [[17, 'P'], [19, 'M'], [22, 'G'], [26, 'GG']])}${linha('Entrelinha', 'alt', [[1.55, 'Justa'], [1.75, 'Média'], [2.1, 'Aberta']])}${linha('Letra', 'fonte', [['serifa', 'Com serifa'], ['lisa', 'Sem serifa']])}${linha('Coluna', 'larg', [[32, 'Estreita'], [40, 'Média'], [54, 'Larga']])}${linha('Versículos', 'linhas', [[0, 'Texto corrido'], [1, 'Um por linha']])}${linha('Títulos de assunto', 'titulos', [[true, 'Mostrar'], [false, 'Esconder']])}${linha('Números', 'numeros', [[true, 'Mostrar'], [false, 'Esconder']])}`; $('.fecha', d).onclick = () => d.close(); $$('[data-k]', d).forEach(b => b.onclick = () => { const v = b.dataset.v; salvaPrefs({ [b.dataset.k]: v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v }); const cp = $('.corpo', el); cp?.classList.toggle('linhas', !!prefs.linhas); cp?.classList.toggle('sem-t', prefs.titulos === false); cp?.classList.toggle('sem-n', prefs.numeros === false); const f = $('.folha', el); f.className = f.className.replace(/f-\w+/, 'f-' + prefs.fonte); f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`; pin(); }); }; pin(); d.showModal();
 }
 let falando = false;
 export function calar() { if (falando) { falando = false; speechSynthesis.cancel(); $$('.lendo').forEach(e => e.classList.remove('lendo')); const b = $('.ouve'); if (b) b.innerHTML = ico('som'); } }

@@ -18,16 +18,22 @@ export function json(cam) {
   if (!cache.has(cam)) cache.set(cam, fetch('dados/' + cam).then(r => { if (!r.ok) throw Error(cam); return r.json(); }).catch(e => { cache.delete(cam); throw e; }));
   return cache.get(cam);
 }
-export let LIVROS = [], IX = {}, LUGARES = [], NOTAS = [], DESTAQUES = {}, CREDITOS = {};
+export let TITULOS = {}, ESQUEMA = {}, PARAG = {}, LIVROS = [], IX = {}, LUGARES = [], NOTAS = [], DESTAQUES = {}, CREDITOS = {};
 export const NCAP = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 export async function inicia() {
-  const [l, n, d, c] = await Promise.all(['livros', 'notas', 'destaques', 'creditos'].map(x => json(x + '.json')));
+  let l, n, d, c; [l, n, d, c, TITULOS, ESQUEMA, PARAG] = await Promise.all(['livros', 'notas', 'destaques', 'creditos', 'titulos', 'esquema', 'paragrafos'].map(x => json(x + '.json')));
   LIVROS = l.map((x, i) => ({ id: x[0], n: x[1], s: x[2], g: x[3], autor: x[4], data: x[5], onde: x[6], tema: x[7], i, caps: NCAP[i], nt: i > 38 }));
   LIVROS.forEach(x => IX[x.id] = x);
   NOTAS = n.map(x => ({ id: x[0], l: x[1], c: x[2], v: x[3], tipo: x[4], t: x[5], x: x[6], q: x[7], foto: x[8], p: x[9] }));
   d.forEach(x => DESTAQUES[x[0]] = x);
   c.forEach(x => CREDITOS[x[0]] = x);
 }
+// cada conjunto de livros tem uma cor, a mesma no app inteiro
+export const GRUPOS = { 'Lei': 'lei', 'Históricos': 'his', 'Poéticos': 'poe', 'Profetas': 'pro', 'Evangelhos': 'eva', 'História da igreja': 'ato', 'Cartas de Paulo': 'pau', 'Cartas gerais': 'car', 'Apocalipse': 'apo' };
+export const EPOCAS = [['Origens e patriarcas', 'gen job'], ['Egito e deserto', 'exo lev num deu'], ['Terra e juízes', 'jos jdg rut'], ['Reino unido', '1sa 2sa 1ch psa pro ecc sng 1ki'], ['Dois reinos', '2ki 2ch jon amo hos isa mic nam zep hab jer'], ['Exílio na Babilônia', 'lam ezk dan oba'], ['A volta', 'ezr neh est hag zec mal jol'], ['Vida de Jesus', 'mat mrk luk jhn'], ['Primeiras igrejas', 'act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev']].map(([n, l]) => [n, l.split(' ')]);
+export const corL = l => 'c-g-' + GRUPOS[IX[l].g];
+export const titCap = (l, c) => (TITULOS[l]?.[c - 1] || []).map(x => x[1]);
+export const parteDe = (l, c) => ESQUEMA[l].find(p => c >= p[0] && c <= p[1]);
 let pLug;
 export const lugares = () => pLug ??= json('lugares.json').then(L => LUGARES = L.map(x => ({ id: x[0], n: x[1], en: x[2], p: [x[3], x[4]], tipo: x[5], cert: x[6], vs: x[7] })));
 // código numérico de versículo: livro*1e6 + cap*1e3 + v
@@ -65,7 +71,7 @@ export async function copiar(t, ok = 'Copiado') {
 }
 export const foto = (k, alt = '', larg = '') => k && CREDITOS[k] ? `<img src="fotos/${k}.webp" alt="${esc(alt)}" loading="lazy" ${larg}>` : '';
 export const credito = k => { const c = CREDITOS[k]; return c ? `<a class="cred" href="${esc(c[3])}" target="_blank" rel="noopener">Foto: ${esc(c[1])}, ${esc(c[2])}</a>` : ''; };
-const I = {
+const I = { casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', indice: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11', pasta: 'M3 6h7l2 3h9v10H3z', sol: 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', planta: 'M4 4h16v16H4zM4 12h8M12 4v10M12 18v2M16 12h4', trilha: 'M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18h7a3.5 3.5 0 0 0 0-7H9a3 3 0 0 1 0-6h7', 
   livro: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3', mapa: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15', hist: 'M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 3-6.5M3 4v4h4', pal: 'M4 19L10 5h1l6 14M6.3 14h8.4M17 8h4M19 6v4', caderno: 'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4', busca: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l5 5', lua: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z', x: 'M6 6l12 12M18 6L6 18', esq: 'M15 5l-7 7 7 7', dir: 'M9 5l7 7-7 7', mais: 'M12 5v14M5 12h14', cima: 'M6 15l6-6 6 6', baixo: 'M6 9l6 6 6-6', lixo: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', copia: 'M8 8h12v12H8zM16 8V4H4v12h4', nota: 'M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6M9 13h3', fav: 'M7 4h10v16l-5-4-5 4z', compara: 'M4 5h7v14H4zM13 5h7v14h-7z', aA: 'M3 18L8 6l5 12M4.8 14h6.4M15 18l3-7 3 7M16 16h4', play: 'M8 5l11 7-11 7z', pausa: 'M8 5v14M16 5v14', som: 'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6', esb: 'M4 6h16M8 12h12M12 18h8', tela: 'M4 5h16v11H4zM9 20h6M12 16v4', baixa: 'M12 4v11M7 11l5 5 5-5M5 20h14', seta: 'M5 12h14M13 6l6 6-6 6', alfinete: 'M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21zM12 7.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z', ok: 'M5 12.5l4.5 4.5L19 7.5', recuo: 'M4 5h16M11 10h9M11 14h9M4 19h16M4 9.5l3.5 2.5L4 14.5'
 };
 export const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;

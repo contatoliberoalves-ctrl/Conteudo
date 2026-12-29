@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Vereda</title>
-<meta name="claude:search" content="Bíblia de estudo interativa em português. Permite ler cinco versões, tocar numa palavra para ver o hebraico ou grego, grifar, anotar, montar esboços e percorrer lugares e jornadas bíblicas num mapa 3D em relevo. Visual branco e limpo com detalhes vermelhos e modo escuro. Também: app da Bíblia, interlinear, atlas bíblico.">
+<meta name="claude:search" content="Bíblia de estudo interativa em português. Permite ler cinco versões, tocar numa palavra para ver o hebraico ou grego, grifar, anotar, montar esboços e percorrer lugares e jornadas bíblicas num mapa 3D em relevo. Fundo branco, menu azul, estante com os 66 livros em cores por tipo e modo escuro. Traz trilhas de leitura, assuntos por capítulo e construções em 3D como o tabernáculo e o templo. Também: app da Bíblia, interlinear, atlas bíblico.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="marca/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Serif+Hebrew:wght@400;600&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Serif+Hebrew:wght@400;600&family=Piazzolla:opsz,wght@8..30,500..900&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <script>try{const t=JSON.parse(localStorage.getItem('vereda:prefs')||'{}').tema;if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
@@ -17,9 +17,9 @@
 <header id="topo">
   <a class="marca" href="#inicio" aria-label="Vereda, início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6c6 0 9 2 11 6 2-4 5-6 11-6v18c-6 0-9 1-11 4-2-3-5-4-11-4z"/><path d="M16 26c-3-4 4-5 1-9-2-3 1-4 0-7"/></svg>Vereda</a>
   <nav id="nav" aria-label="Seções">
-    <a href="#ler" data-v="ler">Ler</a><a href="#mapa" data-v="mapa">Mapa 3D</a><a href="#historia" data-v="historia">História</a><a href="#palavras" data-v="palavras">Palavras</a><a href="#estudos" data-v="estudos">Estudos</a>
+    <a href="#inicio" data-v="inicio" data-i="casa">Início</a><a href="#ler" data-v="ler" data-i="livro">Ler</a><a href="#mapa" data-v="mapa" data-i="mapa">Mapa</a><a href="#historia" data-v="historia" data-i="hist">História</a><a href="#palavras" data-v="palavras" data-i="pal">Palavras</a><a href="#estudos" data-v="estudos" data-i="caderno">Estudos</a>
   </nav>
-  <button id="abreBusca" type="button"><span class="ib"></span><span class="tx">Buscar passagem, palavra ou lugar</span><kbd>/</kbd></button>
+  <button id="abreBusca" type="button"><span class="ib"></span><span class="tx">Buscar</span></button>
   <button id="tema" class="bi" type="button" aria-label="Trocar entre claro e escuro"></button>
 </header>
 <main id="tela" tabindex="-1"><p class="carrega">Abrindo a Vereda…</p></main>

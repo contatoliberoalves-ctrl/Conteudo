@@ -44,7 +44,7 @@ class Cena {
   desvio(x, y) { this.desv = [x, y]; if (x || y) this.cam.setViewOffset(this.w, this.h, x, y, this.w, this.h); else this.cam.clearViewOffset(); }
   // ---------- relevo
   async regiao(id) {
-    if (this.obra) { this.s.remove(this.obra.g); this.obra = null; this.s.environment = null; this.hemi.intensity = 1.05; this.sol.intensity = 2.5; this.sol.castShadow = false; }
+    this.saiObra();
     this.quer = id;
     const m = await (this.reg[id] ??= this.constroi(id).catch(e => { delete this.reg[id]; throw e; }));
     if (this.quer !== id) return m;
@@ -113,8 +113,8 @@ class Cena {
     for (let i = 0; i <= N; i++) { const q = cv.getPoint(i / N); q.y = M.y(q.x, q.z) + .4; if (i) { ac += q.distanceTo(S[i - 1]); if (i % 60 === 0) par.push(ac); } S.push(q); }
     for (let k = 0; k < 6; k++) for (let i = 1; i < N; i++) S[i].y = Math.max(S[i].y, (S[i - 1].y + S[i + 1].y) / 2);
     const seg = Math.min(1400, N * 3), tb = new T.TubeGeometry(new T.CatmullRomCurve3(S), seg, .15, 7), g = new T.Group();
-    const m = new T.Mesh(tb, new T.MeshBasicMaterial({ color: 0xd3202f })), f = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(S), seg, .07, 5), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75 }));
-    const cab = new T.Mesh(new T.SphereGeometry(.75, 20, 14), new T.MeshBasicMaterial({ color: 0xd3202f })), halo = new T.Mesh(new T.SphereGeometry(1.25, 20, 14), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45 }));
+    const m = new T.Mesh(tb, new T.MeshBasicMaterial({ color: 0xc23a18 })), f = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(S), seg, .07, 5), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75 }));
+    const cab = new T.Mesh(new T.SphereGeometry(.75, 20, 14), new T.MeshBasicMaterial({ color: 0xc23a18 })), halo = new T.Mesh(new T.SphereGeometry(1.25, 20, 14), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45 }));
     g.add(m, f, cab, halo); this.s.add(g); this.rota = { g, m, tb, cab, halo, S, ac, par, x: 0, alvo: 0, tot: tb.index.count, seg }; this.andaRota(0, true);
   }
   andaRota(i, ja) { const r = this.rota; if (!r) return; r.alvo = r.par[i] / r.ac; r.de = r.x; r.t0 = performance.now(); r.dur = ja || reduz.matches ? 1 : 1900; }
@@ -127,15 +127,30 @@ class Cena {
     this.voo = { a0: this.c.target.clone(), a, r0: e.radius, r, i0: e.phi, i: inc, g0: e.theta, g, t0: performance.now(), ms, arco: this.obra ? 0 : Math.min(40, this.c.target.distanceTo(a) * .55), orbita: orbita && !reduz.matches };
   }
   // ---------- construções
-  ambiente() { // céu claro simples, para o ouro e o bronze terem o que refletir
-    const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); [[0, '#6f97cc'], [.42, '#dfe9f5'], [.5, '#fff6e2'], [.56, '#c9ac7d'], [1, '#7d6646']].forEach(q => g.addColorStop(...q)); x.fillStyle = g; x.fillRect(0, 0, 64, 128);
+  ambiente(cores) { // o que o ouro e o bronze refletem
+    const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); cores.forEach((q, i) => g.addColorStop([0, .4, .5, .56, 1][i], q)); x.fillStyle = g; x.fillRect(0, 0, 64, 128);
     const s = new T.Scene(), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; s.add(new T.Mesh(new T.SphereGeometry(50, 32, 16), new T.MeshBasicMaterial({ map: t, side: T.BackSide }))); const P = new T.PMREMGenerator(this.r), e = P.fromScene(s, .02).texture; P.dispose(); return e;
   }
+  ceu() { // cúpula em degradê, com sol, lua e estrelas
+    if (this.cup) return this.cup; const m = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { alto: { value: new T.Color() }, baixo: { value: new T.Color() }, sol: { value: new T.Vector3() }, corSol: { value: new T.Color() }, noite: { value: 0 } },
+      vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec3 d;uniform vec3 alto,baixo,sol,corSol;uniform float noite;float h(vec3 p){return fract(sin(dot(p,vec3(12.98,78.23,37.7)))*43758.5);}void main(){vec3 n=normalize(d);float y=max(n.y,0.);vec3 c=mix(baixo,alto,pow(min(1.,y*1.5),.62));float s=max(dot(n,normalize(sol)),0.);c+=corSol*(pow(s,900.)*(noite>.5?1.2:3.)+pow(s,10.)*(noite>.5?.05:.22));if(noite>.5){vec3 g=floor(n*170.);float r=h(g);vec3 f=fract(n*170.)-.5;if(r>.988&&n.y>.02)c+=vec3(.95,.93,.85)*smoothstep(.42,.0,length(f))*(.4+.6*h(g+3.));}gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' });
+    return this.cup = new T.Mesh(new T.SphereGeometry(620, 48, 32), m);
+  }
+  corta(p) { const o = this.obra; if (!o) return; o.teto?.forEach(m => m.visible = !p?.aberto); o.veu?.forEach(m => m.visible = !(p?.aberto > 1)); }
+  hora(noite) {
+    const o = this.obra; if (!o) return; this.noite = noite; const H = { deserto: [0x3f82c4, 0xf3dfc0, [90, 78, 74], 3.6, 0xffe9cb], chuva: [0x5c7489, 0xd9dcd0, [-70, 82, 96], 2.7, 0xfff0d6], cidade: [0x4a8bcb, 0xf6e6cd, [96, 84, 62], 3.4, 0xffecd0] }[o.ceu];
+    const [alto, baixo, sol, f, cs] = noite ? [0x060a1c, 0x27304f, [-70, 84, 60], 1.05, 0x9fb4e6] : H, u = this.ceu().material.uniforms;
+    u.alto.value.set(alto); u.baixo.value.set(baixo); u.sol.value.set(...sol); u.corSol.value.set(noite ? 0xdfe6ff : 0xffe2b0); u.noite.value = noite ? 1 : 0; this.sol.position.set(...sol); this.sol.color.set(cs); this.sol.intensity = f; this.hemi.color.set(noite ? 0x6d83bf : 0xdbe8fb); this.hemi.groundColor.set(noite ? 0x2a2430 : 0xc9a877); this.hemi.intensity = noite ? .8 : .75;
+    this.s.fog = new T.Fog(baixo, o.ceu === 'chuva' ? 190 : 230, o.ceu === 'chuva' ? 540 : 640); this.amb ??= {}; const k = noite ? 'n' : 'd'; this.s.environment = this.amb[k] ??= this.ambiente(noite ? ['#0a1026', '#232c4d', '#8a6a45', '#3a2c22', '#1c1714'] : ['#5f92cf', '#dbe8f6', '#fff4dc', '#cba877', '#7a6040']);
+    o.g.traverse(m => { if (m.isMesh && m.material.isMeshStandardMaterial) m.material.envMapIntensity = m.material.metalness > .5 ? 1.15 : noite ? .12 : .3; }); this.r.toneMappingExposure = noite ? 1.15 : .92; o.noite?.(noite); 
+  }
+  saiObra() { if (!this.obra) return; this.s.remove(this.obra.g, this.ceu()); this.obra = null; this.s.environment = null; this.s.fog = null; this.r.toneMapping = T.NoToneMapping; this.hemi.color.set(0xffffff); this.hemi.groundColor.set(0xc4bdb2); this.hemi.intensity = 1.05; this.sol.color.set(0xfff4e6); this.sol.intensity = 2.5; this.sol.castShadow = false; this.c.minDistance = 3; this.c.maxPolarAngle = 1.5; }
   async mostraObra(id) {
     this.quer = null; if (this.at) { this.s.remove(this.at.g); this.at = null; } this.tiraRota(); if (this.obra) this.s.remove(this.obra.g);
-    const o = OBRAS.find(x => x.id === id); if (!o.g) { o.g = o.faz(T, this); o.g.traverse(m => { if (m.isMesh) { if (m.material.envMapIntensity) m.material.envMapIntensity = m.material.metalness > .5 ? 1.1 : .5; m.receiveShadow = true; m.castShadow = !m.material.emissiveIntensity || m.material.emissive.getHex() === 0; } }); }
-    this.amb ??= this.ambiente(); this.s.environment = this.amb; this.hemi.intensity = .12; this.sol.intensity = 2.3; Object.assign(this.sol, { castShadow: true }); Object.assign(this.sol.shadow.camera, { left: -95, right: 95, top: 95, bottom: -95, near: 1, far: 320 }); this.sol.shadow.camera.updateProjectionMatrix(); this.sol.shadow.mapSize.set(2048, 2048); Object.assign(this.sol.shadow, { bias: -.0006, normalBias: .06 });
-    this.obra = o; this.s.add(o.g); this.sol.position.set(75, 95, 60); this.c.maxDistance = 260; return o;
+    const o = OBRAS.find(x => x.id === id); if (!o.g) { o.g = o.faz(T); o.g.traverse(m => { if (m.isMesh) { m.receiveShadow = true; m.castShadow = !m.userData.chao && !m.material.transparent; } }); }
+    this.obra = o; this.s.add(o.g, this.ceu()); this.r.toneMapping = T.ACESFilmicToneMapping; const S = this.sol, k = S.shadow.camera; S.castShadow = true; Object.assign(k, { left: -100, right: 100, top: 100, bottom: -100, near: 1, far: 340 }); k.updateProjectionMatrix(); S.shadow.mapSize.set(innerWidth < 700 ? 2048 : 4096, innerWidth < 700 ? 2048 : 4096); Object.assign(S.shadow, { bias: -.0004, normalBias: .09 });
+    this.c.maxDistance = 215; this.c.maxPolarAngle = 1.53; this.hora(false); return o;
   }
   quadro(t) {
     requestAnimationFrame(this.quadro); if (!this.visivel || !this.w || document.hidden) return;

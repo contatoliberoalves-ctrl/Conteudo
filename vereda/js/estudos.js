@@ -1,7 +1,7 @@
-// Caderno: esboços, notas, grifos, salvos e progresso de leitura.
-import { $, $$, esc, LIVROS, IX, VERSOES, leRef, nomeRef, siglaRef, hashRef, textoRef, copiar, aviso, ico } from './base.js';
-import { itens, prefs, lista, salva, apaga, novoId, nuvem, aoMudar } from './estado.js';
-import { cartaoNota, ligaNotas, desfaz } from './leitor.js';
+// Mesa de estudo: pastas por tema, tudo o que a pessoa marcou e o editor de esboços ao lado do texto.
+import { $, $$, esc, LIVROS, IX, VERSOES, corL, semAcento, capitulo, limpo, leRef, nomeRef, siglaRef, hashRef, textoRef, copiar, aviso, ico } from './base.js';
+import { itens, prefs, salvaPrefs, lista, salva, apaga, novoId, nuvem, aoMudar } from './estado.js';
+import { cartaoNota, ligaNotas, desfaz, sentidos } from './leitor.js';
 const TP = { secao: ['Parte', 'Título da parte'], ponto: ['Ponto', 'Ideia principal deste ponto'], texto: ['Texto', 'Escreva aqui'], versiculo: ['Versículo', 'João 3.16'], ilustracao: ['Ilustração', 'Uma história, uma imagem, um exemplo'], aplicacao: ['Aplicação', 'O que muda na prática?'] };
 const b = (tp, tx = '') => ({ id: novoId(), tp, tx });
 const MODELOS = {
@@ -10,40 +10,71 @@ const MODELOS = {
   aula: ['Aula ou célula', 'Quebra-gelo, texto, perguntas', () => [b('secao', 'Para começar'), b('texto'), b('secao', 'Leitura'), b('versiculo'), b('secao', 'Perguntas para conversar'), b('ponto'), b('ponto'), b('ponto'), b('secao', 'Para a semana'), b('aplicacao')]],
   branco: ['Em branco', 'Você monta a estrutura', () => [b('texto')]]
 };
-let el, tab = 'esbocos', aberto = null;
+const CORES = ['amarelo', 'verde', 'azul', 'rosa', 'laranja'], PCOR = ['lei', 'poe', 'his', 'pau', 'pro', 'eva'];
+const TIPOS = { e: 'Esboços', n: 'Notas', m: 'Grifos', f: 'Salvos' };
+let el, aberto = null, pasta = '', tipo = '', sep = prefs.sepEst || 'livro', busca = '';
 const data = t => new Date(t).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+const pastas = () => lista('p').sort((a, z) => a.cri - z.cri);
+const refDe = x => x.t === 'e' ? leRef((x.pas || '').split(/[;-]/)[0]) : x;
+const todos = () => ['e', 'n', 'm', 'f'].flatMap(t => lista(t)).filter(x => x.t !== 'n' || x.tx?.trim());
+const naPasta = x => !pasta || (pasta === '-' ? !itens[x.pst] || itens[x.pst].del : x.pst === pasta);
 export function abreEstudos(raiz, id) {
-  el = raiz; if (id && itens[id] && !itens[id].del) return editor(id); aberto = null;
-  const N = { esbocos: lista('e').length, notas: lista('n').length, grifos: lista('m').length, salvos: lista('f').length };
-  el.innerHTML = `<div class="pag estd"><header class="est-c"><h1>Estudos</h1><p class="lead">${nuvem ? 'Guardado na sua conta. Só você vê.' : 'Guardado neste navegador.'}</p></header><div class="abas largo" role="tablist">${[['esbocos', 'Esboços'], ['notas', 'Notas'], ['grifos', 'Grifos'], ['salvos', 'Salvos'], ['leitura', 'Leitura']].map(([k, n]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${tab === k}">${n}${N[k] ? ` <i>${N[k]}</i>` : ''}</button>`).join('')}</div><div id="est"></div></div>`;
-  $$('[data-t]', el).forEach(x => x.onclick = () => { tab = x.dataset.t; abreEstudos(el); }); const c = $('#est', el);
-  ({ esbocos, notas, grifos, salvos, leitura })[tab](c);
+  el = raiz; if (id && itens[id] && !itens[id].del) return editor(id); aberto = null; if (pasta && pasta !== '-' && (!itens[pasta] || itens[pasta].del)) pasta = '';
+  const A = todos(), PS = pastas(), n = k => A.filter(x => k === '-' ? !itens[x.pst] || itens[x.pst].del : x.pst === k).length, S = sentidos();
+  el.innerHTML = `<div class="mesa"><aside class="ms-l"><button type="button" class="btn" id="novoEsb">${ico('mais')}Novo esboço</button>
+    <h2>Pastas</h2><ul class="ms-p"><li><button type="button" data-p="" aria-pressed="${pasta === ''}">${ico('caderno')}<span>Tudo</span><i>${A.length}</i></button></li>${PS.map(p => `<li><button type="button" data-p="${p.id}" class="c-g-${p.cor}" aria-pressed="${pasta === p.id}">${ico('pasta')}<span>${esc(p.n)}</span><i>${n(p.id)}</i></button></li>`).join('')}${PS.length ? `<li><button type="button" data-p="-" aria-pressed="${pasta === '-'}">${ico('pasta')}<span>Sem pasta</span><i>${n('-')}</i></button></li>` : ''}<li><button type="button" id="novaP">${ico('mais')}<span>Nova pasta</span></button></li></ul>
+    <h2>O que cada cor quer dizer</h2><ul class="ms-c">${CORES.map(c => `<li><i class="c-${c}"></i><label class="so-leitor" for="s-${c}">Sentido do ${c}</label><input id="s-${c}" data-s="${c}" maxlength="24" value="${esc(S[c])}"></li>`).join('')}</ul><p class="peq">Toque para trocar. O nome aparece na hora de grifar.</p>
+    <p class="peq">${nuvem ? 'Guardado na sua conta. Só você vê.' : 'Guardado neste navegador.'}</p></aside><section class="ms-m"></section></div>`;
+  $$('[data-p]', el).forEach(b => b.onclick = () => { pasta = b.dataset.p; abreEstudos(el); }); $('#novaP', el).onclick = () => pedePasta(p => { pasta = p.id; abreEstudos(el); }); $('#novoEsb', el).onclick = () => novoEsboco();
+  $$('[data-s]', el).forEach(i => i.onchange = () => { const nomes = { ...(itens.cores?.nomes || {}) }; if (i.value.trim()) nomes[i.dataset.s] = i.value.trim(); else delete nomes[i.dataset.s]; salva({ ...(itens.cores || {}), id: 'cores', t: 'x', nomes }); i.value = sentidos()[i.dataset.s]; aviso('Cor renomeada'); });
+  if (A.length) miolo(); else vazia();
 }
-const ordena = L => L.sort((a, z) => IX[a.l].i - IX[z.l].i || a.c - z.c || a.v - z.v);
-function esbocos(c) {
-  const L = lista('e').sort((a, z) => z.upd - a.upd);
-  c.innerHTML = `<h2>Começar um esboço</h2><div class="mods">${Object.entries(MODELOS).map(([k, m]) => `<button type="button" data-m="${k}"><svg viewBox="0 0 60 44" aria-hidden="true">${m[2]().slice(0, 9).map((x, i) => `<rect x="${x.tp === 'secao' ? 4 : x.tp === 'ponto' ? 9 : 14}" y="${3 + i * 4.6}" width="${x.tp === 'secao' ? 26 : x.tp === 'ponto' ? 34 : 40}" height="2.6" rx="1" class="${x.tp}"/>`).join('')}</svg><b>${m[0]}</b><span>${m[1]}</span></button>`).join('')}</div>${L.length ? `<h2>Seus esboços</h2><ul class="lst">${L.map(e => `<li><a href="#esboco-${e.id}"><b>${esc(e.ti || 'Sem título')}</b><span>${e.pas ? esc(e.pas) + ', ' : ''}${e.bl.length} blocos, ${data(e.upd)}</span></a></li>`).join('')}</ul>` : ''}`;
-  $$('[data-m]', c).forEach(x => x.onclick = () => { const e = salva({ t: 'e', ti: '', pas: '', bl: MODELOS[x.dataset.m][2]() }, true); location.hash = 'esboco-' + e.id; });
+function vazia() { // primeira visita: ensina o caminho com exemplos de verdade
+  $('.ms-m', el).innerHTML = `<div class="ms-v"><h1>Sua mesa de estudo</h1><p class="lead">Tudo o que você marcar na leitura chega aqui, separado por pasta, livro ou cor. E é aqui que vira esboço de aula, sermão ou célula.</p><ol><li><span class="ex"><mark>No princípio era a Palavra</mark></span><div><b>Grife com sentido</b><p>Cada cor tem um significado, e é você quem escolhe qual.</p></div><a href="#ler-jhn-1-1">Grifar João 1.1</a></li><li><span class="ex ex-n">Por que João começa como o Gênesis?</span><div><b>Anote no versículo</b><p>A nota fica presa ao texto e aparece quando você voltar.</p></div><a href="#ler-jhn-1-1">Escrever uma nota</a></li><li><span class="ex ex-e"><b>A Palavra fez casa aqui</b>Introdução<br>1. Quem é a Palavra<br>2. O que ela fez</span><div><b>Monte o esboço ao lado do texto</b><p>Escolha um modelo, ponha a passagem e puxe os versículos com um toque.</p></div><button type="button" id="vEsb">Montar um esboço</button></li></ol></div>`; $('#vEsb', el).onclick = () => novoEsboco();
 }
-function notas(c) {
-  const L = ordena(lista('n')); if (!L.length) return c.innerHTML = '<div class="vazio"><h2>Nenhuma nota ainda</h2><p>Na leitura, toque num versículo e escolha Anotar.</p></div>';
-  c.innerHTML = `<label class="campo">${ico('busca')}<span class="so-leitor">Filtrar notas</span><input id="fNota" type="search" placeholder="Filtrar suas notas"></label><div class="grade-n">${L.map(n => `<div class="gn"><a href="${hashRef(n.l, n.c, n.v)}">${nomeRef(n.l, n.c, n.v, n.v2)}</a>${cartaoNota(n)}</div>`).join('')}</div>`; ligaNotas(c, () => abreEstudos(el)); $('#fNota', c).oninput = e => { const q = e.target.value.toLowerCase(); $$('.gn', c).forEach(g => g.hidden = !(g.textContent + $('textarea', g).value).toLowerCase().includes(q)); };
+function miolo() {
+  const m = $('.ms-m', el), P = itens[pasta], A = todos().filter(naPasta), cont = t => A.filter(x => x.t === t).length;
+  m.innerHTML = `<header class="ms-h"><h1>${pasta === '-' ? 'Sem pasta' : P ? esc(P.n) : 'Tudo'}</h1>${P ? `<button type="button" class="bi" id="editaP" aria-label="Renomear pasta">${ico('nota')}</button><button type="button" class="bi" id="apagaP" aria-label="Apagar pasta">${ico('lixo')}</button>` : ''}</header>
+    <div class="ms-f"><div class="filtro" role="group" aria-label="Tipo"><button type="button" data-t="" aria-pressed="${!tipo}">Todos</button>${Object.entries(TIPOS).map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="${tipo === k}">${n} <i>${cont(k)}</i></button>`).join('')}</div><label class="sele">Separar por<select id="sepE">${[['livro', 'livro'], ['cor', 'cor do grifo'], ['data', 'data'], ['tipo', 'tipo']].map(([k, n]) => `<option value="${k}" ${sep === k ? 'selected' : ''}>${n}</option>`).join('')}</select>${ico('baixo')}</label><label class="campo">${ico('busca')}<span class="so-leitor">Procurar nas anotações</span><input id="qEst" type="search" placeholder="Procurar" value="${esc(busca)}"></label></div><div class="ms-g"></div>`;
+  $$('[data-t]', m).forEach(b => b.onclick = () => { tipo = b.dataset.t; miolo(); }); $('#sepE', m).onchange = e => { sep = e.target.value; salvaPrefs({ sepEst: sep }); lote(); }; $('#qEst', m).oninput = e => { busca = e.target.value; lote(); };
+  if (P) { $('#editaP', m).onclick = () => pedePasta(() => abreEstudos(el), P); $('#apagaP', m).onclick = () => { const v = apaga(P.id); pasta = ''; abreEstudos(el); desfaz('Pasta apagada. As anotações continuam em Tudo.', v, () => abreEstudos(el)); }; }
+  lote();
 }
-async function versos(c, L, vazio) {
-  if (!L.length) return c.innerHTML = vazio; c.innerHTML = '<div class="vers"></div>'; const d = $('.vers', c);
-  const T = await Promise.all(L.map(async m => m.tx || await textoRef(m.ver || prefs.ver, m.l, m.c, m.v, m.v2 || m.v).catch(() => '')));
-  d.innerHTML = L.map((m, i) => `<a class="cp" href="${hashRef(m.l, m.c, m.v)}"><b>${nomeRef(m.l, m.c, m.v, m.v2)}</b><p>${m.cor ? `<span class="g-${m.cor} g-e-${m.est}">${esc(T[i])}</span>` : esc(T[i])}</p></a>`).join('');
+let vez = 0;
+async function lote() {
+  const g = $('.ms-g', el), v = ++vez; let A = todos().filter(x => naPasta(x) && (!tipo || x.t === tipo));
+  const T = new Map(await Promise.all(A.filter(x => x.t === 'm' || x.t === 'f').map(async x => [x.id, x.tx || await textoRef(x.ver || prefs.ver, x.l, x.c, x.v, x.v2 || x.v).catch(() => '')]))); if (v !== vez || !g.isConnected) return;
+  const q = semAcento(busca.trim()); if (q) A = A.filter(x => { const r = refDe(x); return semAcento([x.tx, x.ti, x.pas, T.get(x.id), r?.l && IX[r.l].n, ...(x.bl || []).map(b => b.tx)].join(' ')).includes(q); });
+  A = juntaGrifos(A, T); const S = sentidos(), dia = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'Hoje' : d < 7 ? 'Últimos sete dias' : d < 31 ? 'Último mês' : 'Mais antigas'; };
+  const K = { livro: x => { const r = refDe(x); return r ? IX[r.l].i : 99; }, cor: x => x.t === 'm' ? CORES.indexOf(x.cor) : 9, data: x => ['Hoje', 'Últimos sete dias', 'Último mês', 'Mais antigas'].indexOf(dia(x.upd)), tipo: x => 'enmf'.indexOf(x.t) }[sep], N = { livro: k => k === 99 ? 'Sem passagem' : LIVROS[k].n, cor: k => k === 9 ? 'Sem grifo' : S[CORES[k]], data: k => ['Hoje', 'Últimos sete dias', 'Último mês', 'Mais antigas'][k], tipo: k => TIPOS['enmf'[k]] }[sep];
+  const G = new Map(); A.sort((a, z) => { const p = refDe(a), q = refDe(z); return sep === 'data' ? z.upd - a.upd : (p?.l ? IX[p.l].i : 99) - (q?.l ? IX[q.l].i : 99) || (p?.c || 0) - (q?.c || 0) || (p?.v || 0) - (q?.v || 0); }).forEach(x => { const k = K(x); G.has(k) ? G.get(k).push(x) : G.set(k, [x]); });
+  g.innerHTML = G.size ? [...G].sort((a, z) => a[0] - z[0]).map(([k, X]) => `<section class="gru ${sep === 'livro' && k < 99 ? corL(LIVROS[k].id) : ''}"><h2>${sep === 'cor' && k < 9 ? `<i class="c-${CORES[k]}"></i>` : ''}${esc(N(k))} <span>${X.length}</span></h2><div class="crt">${X.map(x => cartaoItem(x, T)).join('')}</div></section>`).join('') : `<div class="vazio"><h2>Nada por aqui</h2><p>${q ? 'Nenhuma anotação tem esse termo.' : pasta ? 'Use o botão de pasta em qualquer anotação para trazê-la para cá.' : 'Escolha outro tipo ou volte à leitura para marcar.'}</p></div>`;
+  ligaNotas(g, () => abreEstudos(el));
+  $$('[data-pst]', g).forEach(b => b.onclick = () => escolhePasta(b.dataset.pst.split(','))); $$('[data-tira]', g).forEach(b => b.onclick = () => { const V = b.dataset.tira.split(',').map(apaga); abreEstudos(el); aviso(V[0].t === 'm' ? 'Grifo retirado' : 'Tirado dos salvos'); });
 }
-let fc = '';
-function grifos(c) {
-  const L = ordena(lista('m')), cs = [...new Set(L.map(m => m.cor))]; const d = document.createElement('div');
-  c.innerHTML = L.length ? `<div class="filtro-c">${['', ...cs].map(k => `<button type="button" data-c="${k}" class="${k ? 'cor c-' + k : 'todas'}" aria-pressed="${fc === k}" aria-label="${k ? 'Só ' + k : 'Todas as cores'}">${k ? '' : 'Todos'}</button>`).join('')}</div>` : ''; c.append(d); $$('[data-c]', c).forEach(x => x.onclick = () => { fc = x.dataset.c; grifos(c); });
-  versos(d, L.filter(m => !fc || m.cor === fc).slice(0, 200), '<div class="vazio"><h2>Nenhum grifo ainda</h2><p>Toque num versículo e escolha uma cor. Para grifar só um trecho, arraste sobre as palavras.</p></div>');
+function juntaGrifos(A, T) { // versículos seguidos com a mesma cor viram um cartão só
+  const M = A.filter(x => x.t === 'm').sort((a, z) => IX[a.l].i - IX[z.l].i || a.c - z.c || a.v - z.v), R = []; for (const x of M) { const u = R.at(-1); if (u && x.i == null && u.i == null && u.l === x.l && u.c === x.c && u.cor === x.cor && x.v === (u.v2 || u.v) + 1 && u.pst === x.pst) { u.v2 = x.v; u.ids.push(x.id); T.set(u.id, T.get(u.id) + ' ' + T.get(x.id)); } else R.push({ ...x, ids: [x.id] }); } return [...A.filter(x => x.t !== 'm'), ...R];
 }
-const salvos = c => versos(c, ordena(lista('f')), '<div class="vazio"><h2>Nada salvo ainda</h2><p>Toque num versículo e escolha Salvar.</p></div>');
-function leitura(c) {
-  const f = l => itens['lido-' + l]?.caps?.length || 0, tot = LIVROS.reduce((s, l) => s + f(l.id), 0), gs = [...new Set(LIVROS.map(l => l.g))];
-  c.innerHTML = `<div class="prog"><p><b>${tot}</b> de 1.189 capítulos</p><i style="--p:${tot / 11.89}%"></i></div>${gs.map(g => `<h2>${g}</h2><div class="livros-p">${LIVROS.filter(l => l.g === g).map(l => `<a href="${hashRef(l.id, Math.min(l.caps, Array.from({ length: l.caps }, (_, i) => i + 1).find(i => !itens['lido-' + l.id]?.caps?.includes(i)) || 1))}"><i style="--p:${f(l.id) / l.caps * 100}%"></i><b>${l.n}</b><span>${f(l.id)}/${l.caps}</span></a>`).join('')}</div>`).join('')}`;
+function cartaoItem(x, T) {
+  const ps = itens[x.pst], ids = (x.ids || [x.id]).join(), pe = (extra = '') => `<footer><button type="button" class="b-pst${ps && !ps.del ? ' c-g-' + ps.cor : ''}" data-pst="${ids}">${ico('pasta')}${ps && !ps.del ? esc(ps.n) : 'Pôr numa pasta'}</button>${extra}</footer>`, tira = `<button type="button" class="bi" data-tira="${ids}" aria-label="Tirar">${ico('lixo')}</button>`;
+  if (x.t === 'e') return `<article class="ct ct-e"><a href="#esboco-${x.id}"><small>Esboço${x.pas ? ', ' + esc(x.pas) : ''}</small><b>${esc(x.ti || 'Sem título')}</b><ol>${x.bl.filter(b => ['secao', 'ponto'].includes(b.tp) && b.tx).slice(0, 5).map(b => `<li class="${b.tp}">${esc(b.tx)}</li>`).join('')}</ol></a>${pe(`<span>${data(x.upd)}</span>`)}</article>`;
+  if (x.t === 'n') return `<article class="ct ct-n"><a href="${hashRef(x.l, x.c, x.v)}"><small>${x.v ? 'Nota' : 'Resumo do capítulo'}</small><b>${nomeRef(x.l, x.c, x.v, x.v2)}</b></a>${cartaoNota(x)}${pe()}</article>`;
+  return `<article class="ct ct-${x.t}"><a href="${hashRef(x.l, x.c, x.v)}"><small>${x.t === 'm' ? esc(sentidos()[x.cor]) : 'Salvo'}</small><b>${nomeRef(x.l, x.c, x.v, x.v2)}</b><p>${x.cor ? `<span class="g-${x.cor} g-e-${x.est}">${esc(T.get(x.id))}</span>` : esc(T.get(x.id))}</p></a>${pe(tira)}</article>`;
+}
+function pedePasta(ok, p) {
+  const d = $('#janela'); d.className = 'jan-esb'; let cor = p?.cor || PCOR[pastas().length % PCOR.length];
+  d.innerHTML = `<header><h2>${p ? 'Mudar pasta' : 'Nova pasta'}</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><form class="frm"><label>Nome<input id="pNome" maxlength="40" required placeholder="Oração, aula de domingo, dúvidas" value="${esc(p?.n || '')}"></label><fieldset><legend>Cor</legend>${PCOR.map(c => `<button type="button" class="pc c-g-${c}" data-c="${c}" aria-pressed="${c === cor}" aria-label="Cor ${c}"></button>`).join('')}</fieldset><button class="btn" type="submit">${p ? 'Guardar' : 'Criar pasta'}</button></form>`;
+  $('.fecha', d).onclick = () => d.close(); $$('[data-c]', d).forEach(b => b.onclick = () => { cor = b.dataset.c; $$('[data-c]', d).forEach(x => x.setAttribute('aria-pressed', x === b)); }); $('form', d).onsubmit = e => { e.preventDefault(); const n = $('#pNome', d).value.trim(); if (!n) return; d.close(); ok(salva({ ...(p || {}), t: 'p', n, cor })); }; if (!d.open) d.showModal(); $('#pNome', d).focus();
+}
+function escolhePasta(ids) {
+  const d = $('#janela'), poe = k => { ids.forEach(i => itens[i] && salva({ ...itens[i], pst: k })); d.close(); abreEstudos(el); aviso(k ? 'Posto em ' + itens[k].n : 'Tirado da pasta'); }; d.className = 'jan-esb';
+  d.innerHTML = `<header><h2>Pôr numa pasta</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><ul class="ms-p">${pastas().map(p => `<li><button type="button" class="c-g-${p.cor}" data-k="${p.id}" aria-pressed="${itens[ids[0]]?.pst === p.id}">${ico('pasta')}<span>${esc(p.n)}</span></button></li>`).join('')}<li><button type="button" id="kNova">${ico('mais')}<span>Nova pasta</span></button></li>${itens[ids[0]]?.pst ? `<li><button type="button" data-k="">${ico('x')}<span>Tirar da pasta</span></button></li>` : ''}</ul>`;
+  $('.fecha', d).onclick = () => d.close(); $$('[data-k]', d).forEach(b => b.onclick = () => poe(b.dataset.k)); $('#kNova', d).onclick = () => pedePasta(p => poe(p.id)); d.showModal();
+}
+function novoEsboco() {
+  const d = $('#janela'); d.className = 'jan-nov'; let m = 'expositivo';
+  d.innerHTML = `<header><h2>Novo esboço</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><form class="frm"><label>Passagem<input id="nPas" autocomplete="off" placeholder="Lucas 15.11-32"></label><label>Título, se já tiver<input id="nTi" autocomplete="off" placeholder="O pai que corre"></label><fieldset><legend>Modelo</legend><div class="mods">${Object.entries(MODELOS).map(([k, x]) => `<button type="button" data-m="${k}" aria-pressed="${k === m}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div></fieldset><button class="btn" type="submit">Começar</button></form>`;
+  $('.fecha', d).onclick = () => d.close(); $$('[data-m]', d).forEach(b => b.onclick = () => { m = b.dataset.m; $$('[data-m]', d).forEach(x => x.setAttribute('aria-pressed', x === b)); }); $('form', d).onsubmit = x => { x.preventDefault(); const e = salva({ t: 'e', ti: $('#nTi', d).value.trim(), pas: $('#nPas', d).value.trim(), bl: MODELOS[m][2](), pst: pasta && pasta !== '-' ? pasta : undefined }, true); d.close(); location.hash = 'esboco-' + e.id; }; d.showModal(); $('#nPas', d).focus();
 }
 // ---------- editor
 export async function poeNoEsboco(r) {
@@ -52,20 +83,27 @@ export async function poeNoEsboco(r) {
   $('.fecha', d).onclick = () => d.close(); $$('[data-e]', d).forEach(x => x.onclick = () => { d.close(); const e = itens[x.dataset.e]; if (e) { salva({ ...e, bl: [...e.bl, bl] }); aviso('Posto em ' + (e.ti || 'Sem título')); } else { const n = salva({ t: 'e', ti: '', pas: bl.tx, bl: [bl, ...MODELOS.expositivo[2]()] }); location.hash = 'esboco-' + n.id; } }); d.showModal();
 }
 function editor(id) {
-  aberto = id; let e = structuredClone(itens[id]); const g = () => { itens[id] && salva(e, true); };
-  el.innerHTML = `<div class="pag ed"><nav class="ed-b"><a href="#estudos">${ico('esq')}Estudos</a><span></span><button type="button" data-x="apres">${ico('tela')}Apresentar</button><button type="button" data-x="copia">${ico('copia')}Copiar</button><button type="button" data-x="baixa">${ico('baixa')}Baixar</button><button type="button" data-x="apaga" aria-label="Apagar esboço">${ico('lixo')}</button></nav><input id="edTi" class="ed-ti" placeholder="Título do esboço" aria-label="Título" value="${esc(e.ti)}"><input id="edPas" class="ed-pas" placeholder="Passagem base, como Lucas 15.11-32" aria-label="Passagem base" value="${esc(e.pas)}"><div class="bls"></div><div class="addb">${Object.entries(TP).map(([k, t]) => `<button type="button" data-n="${k}">${ico('mais')}${t[0]}</button>`).join('')}</div></div>`;
-  $('#edTi', el).oninput = x => { e.ti = x.target.value; g(); }; $('#edPas', el).oninput = x => { e.pas = x.target.value; g(); }; const bs = $('.bls', el);
+  aberto = id; let e = structuredClone(itens[id]); const g = () => { itens[id] && salva(e, true); }; let tp;
+  // passagem ao lado: toque num versículo para levá-lo ao esboço
+  async function pinTexto() {
+    const a = $('.ed-tx', el), f = leRef(e.pas || ''); if (!a) return; if (!f) { a.innerHTML = '<div class="vazio"><h2>O texto aparece aqui</h2><p>Escreva a passagem base, como Lucas 15.11-32. Depois toque num versículo para levá-lo ao esboço.</p></div>'; return; }
+    const c = await capitulo(VERSOES[prefs.ver].nt && !IX[f.l].nt ? 'blj' : prefs.ver, f.l, f.c), v0 = f.v || 1, v1 = f.v2 || (f.v ? f.v : c.v.length); a.className = 'ed-tx ' + corL(f.l);
+    a.innerHTML = `<header><b>${nomeRef(f.l, f.c, f.v, f.v2)}</b><a href="${hashRef(f.l, f.c, f.v)}">Abrir na leitura</a></header><p class="peq">Toque num versículo para levá-lo ao esboço.</p>${c.v.slice(v0 - 1, v1).map((t, i) => `<button type="button" data-v="${v0 + i}"><i>${v0 + i}</i>${esc(limpo(t))}</button>`).join('')}`;
+    $$('[data-v]', a).forEach(k => k.onclick = () => { const v = +k.dataset.v, n = { ...b('versiculo', nomeRef(f.l, f.c, v)), cit: limpo(c.v[v - 1]), ver: prefs.ver }, at = foc ? e.bl.findIndex(y => y.id === foc) : -1; e.bl.splice(at < 0 ? e.bl.length : at + 1, 0, n); foc = n.id; g(); pin(); k.classList.add('posto'); aviso(`Versículo ${v} no esboço`); });
+  } let foc = null;
+  el.innerHTML = `<div class="edt"><div class="pag ed"><nav class="ed-b"><a href="#estudos">${ico('esq')}Estudos</a><span></span><button type="button" class="so-cel" data-x="ver">${ico('livro')}Ver texto</button><button type="button" data-x="apres">${ico('tela')}Apresentar</button><button type="button" data-x="copia">${ico('copia')}Copiar</button><button type="button" data-x="baixa">${ico('baixa')}Baixar</button><button type="button" data-x="apaga" aria-label="Apagar esboço">${ico('lixo')}</button></nav><input id="edTi" class="ed-ti" placeholder="Título do esboço" aria-label="Título" value="${esc(e.ti)}"><input id="edPas" class="ed-pas" placeholder="Passagem base, como Lucas 15.11-32" aria-label="Passagem base" value="${esc(e.pas)}"><div class="bls"></div><div class="addb">${Object.entries(TP).map(([k, t]) => `<button type="button" data-n="${k}">${ico('mais')}${t[0]}</button>`).join('')}</div></div><aside class="ed-tx" aria-label="Texto da passagem"></aside></div>`; pinTexto();
+  $('#edTi', el).oninput = x => { e.ti = x.target.value; g(); }; $('#edPas', el).oninput = x => { e.pas = x.target.value; g(); clearTimeout(tp); tp = setTimeout(pinTexto, 500); }; const bs = $('.bls', el);
   const alt = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
   const pin = foco => {
     let np = 0; bs.innerHTML = e.bl.map((x, i) => { if (x.tp === 'secao') np = 0; if (x.tp === 'ponto') np++; return `<div class="bl t-${x.tp}" data-i="${i}"><div class="bl-r">${x.tp === 'ponto' ? `<b class="np">${np}</b>` : ''}<span>${TP[x.tp][0]}</span></div><div class="bl-c"><textarea id="b-${x.id}" rows="1" aria-label="${TP[x.tp][0]}" placeholder="${TP[x.tp][1]}">${esc(x.tx)}</textarea>${x.cit ? `<blockquote>${esc(x.cit)}<cite>${VERSOES[x.ver]?.n || ''}</cite></blockquote>` : ''}</div><div class="bl-a"><button type="button" data-a="cima" aria-label="Subir" ${i ? '' : 'disabled'}>${ico('cima')}</button><button type="button" data-a="baixo" aria-label="Descer" ${i < e.bl.length - 1 ? '' : 'disabled'}>${ico('baixo')}</button><button type="button" data-a="fora" aria-label="Tirar bloco">${ico('x')}</button></div></div>`; }).join('');
-    $$('textarea', bs).forEach(t => { alt(t); const i = +t.closest('.bl').dataset.i; t.oninput = () => { e.bl[i].tx = t.value; alt(t); g(); if (e.bl[i].tp === 'versiculo') cita(i); };
+    $$('textarea', bs).forEach(t => { alt(t); t.onfocus = () => { foc = t.id.slice(2); }; const i = +t.closest('.bl').dataset.i; t.oninput = () => { e.bl[i].tx = t.value; alt(t); g(); if (e.bl[i].tp === 'versiculo') cita(i); };
       t.onkeydown = k => { if (k.key === 'Enter' && !k.shiftKey && ['secao', 'ponto', 'versiculo'].includes(e.bl[i].tp)) { k.preventDefault(); poe('texto', i + 1); } if (k.key === 'Backspace' && !t.value && e.bl.length > 1) { k.preventDefault(); e.bl.splice(i, 1); g(); pin(e.bl[Math.max(0, i - 1)].id); } }; });
     if (foco) { const t = $('#b-' + foco); t?.focus(); t?.scrollIntoView({ block: 'nearest' }); }
   };
   let tc; const cita = i => { clearTimeout(tc); tc = setTimeout(async () => { const x = e.bl[i], r = leRef(x.tx); if (!r || !r.v) return; const c = await textoRef(prefs.ver, r.l, r.c, r.v, r.v2 || r.v).catch(() => ''); if (c && c !== x.cit) { x.cit = c; x.ver = prefs.ver; g(); const f = document.activeElement?.id; pin(); const t = $('#' + CSS.escape(f || 'x')); if (t) { t.focus(); t.setSelectionRange?.(t.value.length, t.value.length); } } }, 600); };
   const poe = (tp, i = e.bl.length) => { const n = b(tp); e.bl.splice(i, 0, n); g(); pin(n.id); };
   bs.onclick = k => { const a = k.target.closest('[data-a]'); if (!a) return; const i = +a.closest('.bl').dataset.i; if (a.dataset.a === 'fora') { e.bl.splice(i, 1); } else { const j = i + (a.dataset.a === 'cima' ? -1 : 1);[e.bl[i], e.bl[j]] = [e.bl[j], e.bl[i]]; } g(); pin(); };
-  $$('[data-n]', el).forEach(x => x.onclick = () => poe(x.dataset.n)); $$('[data-x]', el).forEach(x => x.onclick = () => ({ apres: () => apresenta(e), copia: () => copiar(texto(e), 'Esboço copiado'), baixa: () => baixa(e), apaga: () => { const v = apaga(id); location.hash = 'estudos'; setTimeout(() => desfaz('Esboço apagado', v, () => location.hash = 'esboco-' + id), 80); } })[x.dataset.x]()); pin(); if (!e.ti) $('#edTi', el).focus({ preventScroll: true });
+  $$('[data-n]', el).forEach(x => x.onclick = () => poe(x.dataset.n)); $$('[data-x]', el).forEach(x => x.onclick = () => ({ ver: () => $('.edt', el).classList.toggle('com-tx'), apres: () => apresenta(e), copia: () => copiar(texto(e), 'Esboço copiado'), baixa: () => baixa(e), apaga: () => { const v = apaga(id); location.hash = 'estudos'; setTimeout(() => desfaz('Esboço apagado', v, () => location.hash = 'esboco-' + id), 80); } })[x.dataset.x]()); pin(); if (!e.ti) $('#edTi', el).focus({ preventScroll: true });
 }
 function texto(e) { let n = 0; return [e.ti || 'Sem título', e.pas, '', ...e.bl.filter(x => x.tx || x.cit).map(x => { if (x.tp === 'secao') { n = 0; return `\n${x.tx.toUpperCase()}`; } if (x.tp === 'ponto') return `\n${++n}. ${x.tx}`; if (x.tp === 'versiculo') return `${x.tx}${x.cit ? `\n"${x.cit}" (${VERSOES[x.ver]?.n || ''})` : ''}`; return x.tp === 'texto' ? x.tx : `${TP[x.tp][0]}: ${x.tx}`; })].join('\n').replace(/\n{3,}/g, '\n\n').trim(); }
 async function baixa(e) {
@@ -79,4 +117,4 @@ function apresenta(e) {
   const hora = () => { const s = Math.floor((Date.now() - t0) / 1000), h = $('time', d); if (h) h.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   d.onkeydown = k => { const q = ['ArrowRight', ' ', 'PageDown'].includes(k.key) ? 1 : ['ArrowLeft', 'PageUp'].includes(k.key) ? -1 : 0; if (q && T[i + q]) { k.preventDefault(); i += q; pin(); } }; d.onclose = () => { clearInterval(iv); d.remove(); }; iv = setInterval(hora, 1000); d.showModal(); pin();
 }
-aoMudar(x => { if (x === null && el?.isConnected && $('.est', el) && !el.contains(document.activeElement)) abreEstudos(el); });
+aoMudar(x => { if (x === null && el?.isConnected && $('.ms-m', el) && !el.contains(document.activeElement) && !$('#janela').open) abreEstudos(el); });

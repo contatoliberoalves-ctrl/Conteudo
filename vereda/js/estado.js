@@ -3,7 +3,7 @@
 const K = 'vereda:v1', KP = 'vereda:prefs';
 const le = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 export const itens = le(K, {});
-export const prefs = Object.assign({ ver: 'blj', ver2: 'nbv', modo: 'texto', tam: 19, alt: 1.75, fonte: 'serifa', larg: 40, tema: '', pos: null, rec: [] }, le(KP, {}));
+export const prefs = Object.assign({ ver: 'blj', ver2: 'nbv', modo: 'texto', tam: 19, alt: 1.75, fonte: 'serifa', larg: 40, linhas: 0, titulos: true, numeros: true, tema: '', pos: null, rec: [] }, le(KP, {}));
 const ouvintes = new Set();
 export const aoMudar = f => ouvintes.add(f);
 const avisa = o => ouvintes.forEach(f => f(o));
