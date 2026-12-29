@@ -2010,6 +2010,80 @@ p.demo.cm-rodape { display: grid; gap: 6px; justify-items: center; padding: 22px
   .rv-vazio{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){.rv-guia-f,.rv-g-op,.rv-rec-s{transition:none}}
+/* ---- v19: mascotes ---- */
+.masc { bottom: 6px; right: 20px; width: 124px; height: 124px; filter: drop-shadow(0 0 3px rgba(255,255,255,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.18)); border-radius: 50%; outline-offset: 4px }
+@media (max-width: 640px) { .masc { width: 86px; height: 86px; right: 8px; bottom: 4px } }
+.masc-fb svg { filter: drop-shadow(0 3px 6px rgba(0,0,0,.14)) }
+.v19-mf { padding: 22px } .v19-mf-t { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; margin-bottom: 16px } .v19-mf-t h2 { font-size: 26px; margin: 2px 0 6px } .v19-mf-t p { margin: 0; color: var(--ink-2, #4a556e); max-width: 52ch }
+.v19-mg { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px }
+.v19-mc { display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; background: #fff; border: 2px solid var(--line); border-radius: 20px; text-align: center; transition: transform .25s var(--mola), border-color .2s }
+.v19-mc:hover { transform: translateY(-3px); border-color: var(--navy-3, #1E4E8C) } .v19-mc.on { border-color: var(--gold); background: #FFF8E4; box-shadow: 0 0 0 3px #E3A92F33 }
+.v19-mi { width: 84px; height: 84px; display: block } .v19-mi svg { width: 100%; height: 100%; overflow: visible } .v19-mc b { font-family: var(--display); font-size: 15px; color: var(--navy) } .v19-mc small { font-size: 12px; color: var(--ink-3, #6b7488) }
+.v19-mc:hover .v19-mi { animation: m-salta .7s var(--mola) }
+
+/* ---- v19: roteiro de aulas do capítulo ---- */
+.v19-rota { position: relative; gap: 12px }
+.v19-rota::before { content: ''; position: absolute; left: 21px; top: 30px; bottom: 30px; border-left: 3px dotted #D8CDB4 }
+.aula-l.v19 { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 0; background: none !important; border: 0; box-shadow: none !important; border-radius: 0; align-items: center; position: relative }
+.aula-l.v19 .bola { width: 44px; height: 44px; background: var(--paper); border: 3px solid #D8CDB4; color: var(--ink-3, #6b7488); font-size: 16px; position: relative; z-index: 1; transition: transform .25s var(--mola) }
+.aula-l.v19.feita .bola { background: var(--ok); border-color: var(--ok); color: #fff }
+.aula-l.v19.v19-at .bola { background: var(--gold); border-color: var(--gold); color: var(--navy); box-shadow: 0 0 0 6px #E3A92F33 }
+.v19-card { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: 14px 18px 14px 14px; box-shadow: 0 3px 0 #EBE3D0; transition: transform .25s var(--mola), box-shadow .25s, border-color .2s; text-align: left; min-width: 0 }
+.aula-l.v19:hover .v19-card { transform: translateY(-2px); border-color: var(--tc); box-shadow: 0 6px 0 #EBE3D0, 0 14px 26px -14px var(--tc) } .aula-l.v19:hover .bola { transform: scale(1.08) }
+.aula-l.v19:focus-visible { outline: none } .aula-l.v19:focus-visible .v19-card { outline: 3px solid var(--gold); outline-offset: 2px }
+.v19-ti { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; flex: none; color: var(--tc); background: color-mix(in srgb, var(--tc) 13%, #fff) } .v19-ti svg { width: 26px; height: 26px }
+.aula-l.v19 .txt-a { display: grid; gap: 6px; min-width: 0 } .aula-l.v19 .txt-a b { font-family: var(--display); font-size: 18.5px; line-height: 1.2; color: var(--navy); font-weight: 700 }
+.v19-chips { display: flex; flex-wrap: wrap; gap: 6px } .v19-chips i { font-style: normal; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--paper-2, #F3ECDD); color: var(--ink-2, #4a556e); white-space: nowrap } .v19-chips i svg { width: 12px; height: 12px } .v19-chips i.tp { background: color-mix(in srgb, var(--tc) 14%, #fff); color: var(--tc) }
+.aula-l.v19 .obj-a, .aula-l.v19 .obj-a.hist { font-style: normal; font-size: 13.5px; line-height: 1.4; color: var(--ink-2, #4a556e); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.v19-ir { display: inline-flex; align-items: center; gap: 8px; height: 42px; min-width: 42px; justify-content: center; border-radius: 999px; background: var(--paper-2, #F3ECDD); color: var(--navy); font-weight: 700; font-size: 14px; padding: 0 4px; transition: background .2s, color .2s } .v19-ir em { font-style: normal; font-size: 18px; line-height: 1 } .v19-ir svg { width: 16px; height: 16px }
+.aula-l.v19:hover .v19-ir:not(.go):not(.ok) { background: var(--tc); color: #fff }
+.v19-ir.go { background: var(--gold); padding: 0 16px; box-shadow: 0 3px 0 var(--gold-2, #B8860B) } .v19-ir.ok { background: #E3F4EC; color: #0F6A47; padding: 0 14px }
+.aula-l.v19.v19-at .v19-card { border-color: var(--gold); box-shadow: 0 3px 0 #E7CF8E, 0 16px 30px -18px #B8860B }
+.aula-l.v19.ep .v19-card { background: linear-gradient(110deg, color-mix(in srgb, var(--tc) 92%, #000), var(--tc) 55%, color-mix(in srgb, var(--tc) 70%, #fff)); border-color: transparent; box-shadow: 0 3px 0 color-mix(in srgb, var(--tc) 60%, #000) }
+.aula-l.v19.ep .txt-a b, .aula-l.v19.ep .obj-a { color: #fff } .aula-l.v19.ep .obj-a { opacity: .9 } .aula-l.v19.ep .v19-ti { background: #ffffff26; color: #fff } .aula-l.v19.ep .v19-chips i { background: #ffffff24; color: #fff } .aula-l.v19.ep .v19-ir:not(.go):not(.ok) { background: #ffffff26; color: #fff }
+.aula-l.v19.boss .v19-card { background: linear-gradient(110deg, #0B2347, #17386B); border-color: transparent; box-shadow: 0 3px 0 #061630 } .aula-l.v19.boss .txt-a b, .aula-l.v19.boss .obj-a { color: #fff } .aula-l.v19.boss .v19-ti { background: #E3A92F; color: #0B2347 } .aula-l.v19.boss .v19-chips i { background: #ffffff1f; color: #fff } .aula-l.v19.boss .v19-chips i.tp { background: #E3A92F; color: #0B2347 } .aula-l.v19.boss .v19-ir:not(.go):not(.ok) { background: #ffffff26; color: #fff }
+.aula-l.v19.dd-rev .v19-card { border-style: dashed; box-shadow: none; background: #FFFDF8 }
+.aula-l.v19.feita .v19-card { background: #FBFAF6 } .aula-l.v19.feita.ep .v19-card, .aula-l.v19.feita.boss .v19-card { filter: saturate(.75) }
+@media (max-width: 640px) { .v19-rota::before { left: 15px } .aula-l.v19 { grid-template-columns: 32px minmax(0, 1fr); gap: 10px } .aula-l.v19 .bola { width: 32px; height: 32px; font-size: 13px; border-width: 2.5px } .v19-card { grid-template-columns: 42px minmax(0, 1fr) auto; gap: 11px; padding: 12px; border-radius: 18px } .v19-ti { width: 42px; height: 42px; border-radius: 13px } .v19-ti svg { width: 21px; height: 21px } .aula-l.v19 .txt-a b { font-size: 16px } .v19-ir b { display: none } .v19-ir.go, .v19-ir.ok { padding: 0 } .v19-ir { height: 36px; min-width: 36px } }
+@media (prefers-reduced-motion: reduce) { .v19-card, .aula-l.v19 .bola { transition: none } }
+
+/* ---- v19: página da aula ---- */
+.folha.v19-pag { display: block; place-items: unset; overflow-y: auto; background: var(--paper); animation: v19-entra .35s ease-out; padding: 0; overscroll-behavior: contain }
+@keyframes v19-entra { from { opacity: 0; transform: translateX(18px) } }
+.folha.v19-pag > .folha-c { width: 100%; max-width: none; max-height: none; min-height: 100%; overflow: visible; border: 0; border-radius: 0; background: transparent; animation: none; padding: 0 clamp(14px, 3vw, 34px) 60px; display: grid; gap: 18px; align-content: start }
+.v19-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 0 0; max-width: 1160px; width: 100%; margin: 0 auto }
+.v19-mig { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-3, #6b7488) } .v19-mig > * + *::before { content: '›'; margin-right: 8px; color: #B9AE95 } .v19-mig button { background: none; border: 0; padding: 0; font: inherit; color: var(--navy-3, #1E4E8C); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer } .v19-mig b { color: var(--navy) }
+.folha.v19-pag .folha-capa.v19-capa { max-width: 1160px; width: 100%; margin: 0 auto; border-radius: 30px; padding: clamp(24px, 4vw, 44px); min-height: 230px; align-content: end; gap: 12px; background: var(--c); box-shadow: 0 18px 40px -24px var(--c) }
+.v19-capa > .capa-arte { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5 } .v19-capa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 88%, #000) 0%, color-mix(in srgb, var(--c) 70%, transparent) 55%, transparent 100%), linear-gradient(0deg, #0006, transparent 60%) }
+.v19-capa > *:not(.capa-arte) { position: relative; z-index: 1 } .v19-capa > .fundo-ic { display: none } .v19-capa .mini { display: none }
+.v19-capa h2 { font-size: clamp(30px, 5vw, 52px); line-height: 1.04; max-width: 20ch; margin: 0; color: #fff } .v19-capa > p { font-size: clamp(15px, 1.6vw, 18px); max-width: 58ch; margin: 0; color: #ffffffe6; line-height: 1.45 }
+.v19-capa-i { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px } .v19-capa-i span { display: inline-flex; align-items: center; gap: 6px; background: #ffffff26; backdrop-filter: blur(6px); color: #fff; font-weight: 600; font-size: 13.5px; padding: 6px 12px; border-radius: 999px } .v19-capa-i svg { width: 15px; height: 15px } .v19-capa-i .ok { background: #16845B }
+.v19-pts { display: flex; align-items: center; gap: 6px; margin-top: 2px } .v19-pts i { width: 26px; height: 6px; border-radius: 4px; background: #ffffff40 } .v19-pts i.ok { background: #fff } .v19-pts i.v19-aq { background: var(--gold); box-shadow: 0 0 0 3px #E3A92F55 } .v19-pts small { margin-left: 8px; color: #ffffffd9; font-size: 13px }
+.folha.v19-pag .aula.v19-grade { max-width: 1160px; width: 100%; margin: 0 auto; padding: 0; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start }
+@media (min-width: 940px) { .folha.v19-pag .aula.v19-grade { grid-template-columns: minmax(0, 1fr) 340px } .v19-lado { position: sticky; top: 16px } }
+.v19-main, .v19-lado { display: grid; gap: 16px; min-width: 0 }
+.v19-cx { background: #fff; border: 1.5px solid var(--line); border-radius: 24px; padding: clamp(16px, 2.4vw, 24px); display: grid; gap: 14px; min-width: 0 }
+.v19-cx > .olho, .v19-cx .mini > .olho { font-size: 12.5px } .v19-cx h3 { font-family: var(--display); font-size: 22px; margin: -8px 0 0; color: var(--navy) }
+.v19-main .exemplos.dupla { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) }
+.v19-main .ex-l { border-radius: 16px; transition: transform .2s var(--mola), border-color .2s } .v19-main .ex-l:hover { transform: translateY(-2px); border-color: var(--tc) }
+.folha.v19-pag .na-hist.v19-hist { margin: 0; padding: 20px 22px; border-radius: 24px; background: linear-gradient(120deg, #FFF3D0, #FFF9EA); border: 1.5px solid #F0DCA0; font-size: 16.5px; line-height: 1.5; gap: 14px; position: relative; font-family: Georgia, 'Times New Roman', serif; color: #3A2F12 } .v19-hist svg { width: 26px; height: 26px } .v19-hist b { font-family: var(--corpo, inherit); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: #9A6B00; display: block; margin-bottom: 4px }
+.v19-passos .etapas { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: none }
+.v19-passos .etapas li { display: grid; gap: 2px; padding: 4px 0 16px 40px; position: relative; border: 0; background: none; border-radius: 0; box-shadow: none; min-height: 0 }
+.v19-passos .etapas li::before { content: ''; position: absolute; left: 4px; top: 2px; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid #D8CDB4; background: #fff; box-sizing: border-box } .v19-passos .etapas li::after { content: ''; position: absolute; left: 14px; top: 26px; bottom: 0; border-left: 2.5px dotted #D8CDB4 } .v19-passos .etapas li:last-child { padding-bottom: 4px } .v19-passos .etapas li:last-child::after { display: none }
+.v19-passos .etapas li.ok::before { background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.500L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat; border-color: var(--ok) }
+.v19-passos .etapas li b { font-size: 15.5px; color: var(--navy) } .v19-passos .etapas li small { font-size: 13px; color: var(--ink-3, #6b7488); line-height: 1.35 }
+.v19-passos #aula-praticar { width: 100%; justify-content: center; font-size: 16px; padding-block: 15px } .v19-nota { margin: 0; font-size: 13px; color: var(--ink-3, #6b7488); line-height: 1.4 }
+.v19-acoes { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1.5px dashed var(--line) } .v19-acoes .btn { flex: 1 1 auto; justify-content: center }
+.v19-prox { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 10px 12px 10px 10px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--paper); transition: transform .25s var(--mola), border-color .2s } .v19-prox:hover { transform: translateX(3px); border-color: var(--navy) } .v19-prox .v19-ti { width: 46px; height: 46px; border-radius: 14px } .v19-prox b { display: block; font-family: var(--display); font-size: 15.5px; color: var(--navy); line-height: 1.2 } .v19-prox small { font-size: 12.5px; color: var(--ink-3, #6b7488) } .v19-prox em { font-style: normal; font-size: 18px; color: var(--navy) }
+.v19-ant { background: none; border: 0; padding: 2px 0; text-align: left; font: inherit; font-size: 13.5px; color: var(--navy-3, #1E4E8C); text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.folha.v19-pag .extras.v19-cx { margin: 0 } .folha.v19-pag .dd-pre { margin: 0; border-radius: 20px }
+.v19-barra { display: none }
+@media (max-width: 939px) { .v19-barra { display: flex; position: sticky; bottom: 0; z-index: 3; align-items: center; gap: 12px; justify-content: space-between; margin: 0 calc(-1 * clamp(14px, 3vw, 34px)) -60px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fffffff2; backdrop-filter: blur(10px); border-top: 1.5px solid var(--line); box-shadow: 0 -10px 24px -18px #0B2347 } .v19-barra span { display: grid; min-width: 0 } .v19-barra b { font-family: var(--display); font-size: 14.5px; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .v19-barra small { font-size: 12px; color: var(--ink-3, #6b7488) } .v19-barra .btn { flex: none }
+  .folha.v19-pag .folha-capa.v19-capa { border-radius: 24px; min-height: 190px } .folha.v19-pag > .folha-c { padding-bottom: 60px } }
+body.v19-pagina { overflow: hidden }
+@media (prefers-reduced-motion: reduce) { .folha.v19-pag { animation: none } }
+@media (max-width: 640px) { .v19-chips i:nth-child(n+3) { display: none } .aula-l.v19 .txt-a { gap: 5px } }
+.masc { filter: drop-shadow(0 0 2px rgba(255,255,255,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.2)) }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -10752,6 +10826,117 @@ function rvAcessoFicha() {
   };
   /* a folha "Validade e código" fechou: atualiza o cartão da ficha */
   new MutationObserver(() => { const f = document.getElementById('folha'); if (f && !f.innerHTML && E.modo !== 'aluno' && E.vista === 'p-alunos' && document.getElementById('rv-acesso')) rvAcessoFicha(); }).observe(document.getElementById('folha'), { childList: true }); }
+
+/* ================== v19: mascotes por destino (bichinhos autorais) ================== */
+const V19_ESC = '#16213A';
+function v19Rosto(m, y, o = {}) {
+  const dx = o.dx || 11, cx = 50, r = o.r || 5.2, ty = m === 'triste' ? y + 1.5 : y;
+  const olho = x => m === 'uau'
+    ? `<circle cx="${x}" cy="${ty}" r="${r + 1}" fill="${V19_ESC}"/><circle cx="${x - 2}" cy="${ty - 2.2}" r="2.3" fill="#fff"/><circle cx="${x + 2.2}" cy="${ty + 2}" r="1.1" fill="#fff"/>`
+    : `<circle cx="${x}" cy="${ty}" r="${r}" fill="${V19_ESC}"/><circle cx="${x - 1.7}" cy="${ty - 1.9}" r="1.8" fill="#fff"/>`;
+  const sob = m === 'triste' ? `<path d="M${cx - dx - 5} ${y - 8}l9-3M${cx + dx + 5} ${y - 8}l-9-3" stroke="${V19_ESC}" stroke-width="2.4" stroke-linecap="round"/><path d="M${cx + dx + 5} ${y + 5}q3 5 0 7q-3-2 0-7z" fill="#7CC4F0"/>` : '';
+  const by = y + (o.by ?? 9), bx = o.bx ?? dx + 7;
+  const blush = o.semBlush ? '' : `<ellipse cx="${cx - bx}" cy="${by}" rx="4.6" ry="3" fill="${o.blush || '#FF8FA3'}" opacity=".6"/><ellipse cx="${cx + bx}" cy="${by}" rx="4.6" ry="3" fill="${o.blush || '#FF8FA3'}" opacity=".6"/>`;
+  const my = y + (o.my ?? 11);
+  const boca = o.semBoca ? '' : m === 'uau' ? `<path d="M${cx - 5} ${my}q5 9 10 0z" fill="#B3202F" stroke="${V19_ESC}" stroke-width="1.8" stroke-linejoin="round"/>` : m === 'triste' ? `<path d="M${cx - 4} ${my + 3}q4-4 8 0" fill="none" stroke="${V19_ESC}" stroke-width="2.2" stroke-linecap="round"/>` : `<path d="M${cx - 5} ${my}q5 5 10 0" fill="none" stroke="${V19_ESC}" stroke-width="2.2" stroke-linecap="round"/>`;
+  return `${sob}${blush}<g class="m-olho">${olho(cx - dx)}${olho(cx + dx)}</g>${boca}`;
+}
+const v19Bico = (m, y, c, c2) => m === 'uau' ? `<path d="M43 ${y}q7-5 14 0l-7 5z" fill="${c}"/><path d="M44 ${y + 4}h12l-6 7z" fill="${c2}"/>` : `<path d="M43 ${y}q7-5 14 0l-7 ${m === 'triste' ? 6 : 8}z" fill="${c}" stroke="${c2}" stroke-width="1" stroke-linejoin="round"/>`;
+const V19_MASC = {
+  tucano: { nome: 'Tucano', de: 'Brasil', f: m => `<path class="m-asa" d="M20 66q-12 4-12 16q10 0 16-8z" fill="#1B2433"/><path class="m-asa" d="M80 66q12 4 12 16q-10 0-16-8z" fill="#1B2433"/><circle cx="50" cy="56" r="31" fill="#1B2433" stroke="#3C4D70" stroke-width="1.5"/><path d="M26 64q24-14 48 0q-2 22-24 23q-22-1-24-23z" fill="#fff"/><path d="M27 62q23-12 46 0" fill="none" stroke="#F6C445" stroke-width="3"/>
+    <path d="M36 54q14-9 28 0q0 ${m === 'uau' ? 26 : 22}-14 ${m === 'uau' ? 28 : 24}q-14-2-14-${m === 'uau' ? 28 : 24}z" fill="#FF9A1F"/><path d="M38 66q12 5 24 0q-2 10-12 12q-10-2-12-12z" fill="#E8452C"/><path d="M40 59q10-5 20 0" fill="none" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round"/>${m === 'uau' ? '<path d="M41 68q9 5 18 0" fill="none" stroke="#16213A" stroke-width="1.8" stroke-linecap="round"/>' : ''}
+    <path d="M30 34q20-14 40 0l-3 4q-17-9-34 0z" fill="#16845B"/><circle cx="50" cy="27" r="4" fill="#F6C445"/><circle cx="36" cy="46" r="9" fill="#58C4F0"/><circle cx="64" cy="46" r="9" fill="#58C4F0"/>${v19Rosto(m, 46, { dx: 14, semBoca: 1, semBlush: 1 })}` },
+  urso: { nome: 'Urso da guarda', de: 'Inglaterra', f: m => `<circle cx="27" cy="50" r="7" fill="#A8672F"/><circle cx="73" cy="50" r="7" fill="#A8672F"/><circle cx="50" cy="62" r="27" fill="#C98643"/><path d="M27 52q-3-46 23-46q26 0 23 46q-23-10-46 0z" fill="#1B1B22"/><path d="M34 18q4-7 12-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".25"/><path d="M27 52q23-10 46 0" fill="none" stroke="#E3A92F" stroke-width="3"/>
+    <ellipse cx="50" cy="71" rx="11" ry="8.5" fill="#F4DDB8"/><ellipse cx="50" cy="66.5" rx="4" ry="3" fill="#16213A"/><path d="M28 84q22 12 44 0l2 10h-48z" fill="#C8102E"/><circle cx="50" cy="91" r="2" fill="#E3A92F"/>${v19Rosto(m, 61, { dx: 12, my: 10, by: 8, bx: 19 })}` },
+  aguia: { nome: 'Águia da Liberdade', de: 'Estados Unidos', f: m => `<path d="M22 74q28 24 56 0l4 20h-64z" fill="#6B4A2B"/><path class="m-asa" d="M22 76q-12 2-14 12q10 2 16-4z" fill="#5A3D22"/><path class="m-asa" d="M78 76q12 2 14 12q-10 2-16-4z" fill="#5A3D22"/><circle cx="50" cy="56" r="28" fill="#fff" stroke="#E4E9F2" stroke-width="1.5"/>
+    <path d="M26 42l3-17 8 11 4-19 9 15 9-15 4 19 8-11 3 17q-24-9-48 0z" fill="#58BFAE"/><path d="M26 42q24-9 48 0l-1 6q-23-8-46 0z" fill="#3E9C8D"/>${v19Bico(m, 63, '#F6B21E', '#D98A0C')}${v19Rosto(m, 54, { dx: 12, semBoca: 1, by: 9, bx: 20 })}` },
+  castor: { nome: 'Castor', de: 'Canadá', f: m => `<circle cx="27" cy="38" r="7" fill="#7A4B26"/><circle cx="73" cy="38" r="7" fill="#7A4B26"/><circle cx="50" cy="60" r="29" fill="#9A6234"/><path d="M24 46q26-40 52 0q-26-10-52 0z" fill="#D7263D"/><path d="M23 46q27-11 54 0l1 7q-28-10-56 0z" fill="#fff"/><circle cx="50" cy="15" r="6" fill="#fff"/><path d="M50 26l2.2 3.6 3.6-1.2-1 3.8 3.4 1.6-3.4 1.6.6 3-4-1.2-1.4 3.6-1.4-3.6-4 1.2.6-3-3.4-1.6 3.4-1.6-1-3.8 3.6 1.2z" fill="#fff"/>
+    <ellipse cx="50" cy="72" rx="13" ry="9.5" fill="#E9CDA4"/><ellipse cx="50" cy="67" rx="4.4" ry="3.2" fill="#16213A"/><path d="M46.4 74h3.2v${m === 'triste' ? 4 : 6}h-3.2zM50.4 74h3.2v${m === 'triste' ? 4 : 6}h-3.2z" fill="#fff" stroke="#16213A" stroke-width=".9"/>${v19Rosto(m, 61, { dx: 13, semBoca: 1, by: 8, bx: 21 })}` },
+  coala: { nome: 'Coala', de: 'Austrália', f: m => `<circle cx="21" cy="44" r="15" fill="#8E98A6"/><circle cx="79" cy="44" r="15" fill="#8E98A6"/><circle cx="21" cy="45" r="8.5" fill="#F6C9D2"/><circle cx="79" cy="45" r="8.5" fill="#F6C9D2"/><circle cx="50" cy="58" r="29" fill="#A4AEBB"/><ellipse cx="50" cy="64" rx="7.5" ry="9.5" fill="#2A3140"/><ellipse cx="48" cy="60" rx="2" ry="2.6" fill="#fff" opacity=".35"/>
+    <path d="M70 24q10-10 20-4q-6 10-18 9z" fill="#3FA66B"/><path d="M71 28q9-5 17-7" fill="none" stroke="#2A7F4F" stroke-width="1.4"/><path d="M30 84q20 10 40 0l1 9h-42z" fill="#0F7C8C"/>${v19Rosto(m, 56, { dx: 15, my: 20, by: 9, bx: 22 })}` },
+  ovelha: { nome: 'Ovelhinha', de: 'Irlanda', f: m => `<g fill="#fff" stroke="#E6E9F0" stroke-width="1.2"><circle cx="26" cy="50" r="12"/><circle cx="74" cy="50" r="12"/><circle cx="24" cy="68" r="11"/><circle cx="76" cy="68" r="11"/><circle cx="36" cy="38" r="12"/><circle cx="64" cy="38" r="12"/><circle cx="50" cy="34" r="12"/><circle cx="36" cy="82" r="11"/><circle cx="64" cy="82" r="11"/><circle cx="50" cy="86" r="11"/></g><ellipse cx="18" cy="58" rx="7" ry="4.5" fill="#F0D2B4" transform="rotate(-25 18 58)"/><ellipse cx="82" cy="58" rx="7" ry="4.5" fill="#F0D2B4" transform="rotate(25 82 58)"/><ellipse cx="50" cy="62" rx="22" ry="23" fill="#FBE5CC"/>
+    <path d="M36 30h28l-2-20h-24z" fill="#16845B"/><path d="M30 30h40v4h-40z" fill="#0F6A47"/><path d="M37 22h26v5h-26z" fill="#16213A"/><path d="M46 20h8v9h-8z" fill="#E3A92F"/><ellipse cx="50" cy="66" rx="3" ry="2.2" fill="#D98C8C"/>${v19Rosto(m, 58, { dx: 11, my: 12, by: 8, bx: 17 })}` },
+  gato: { nome: 'Gatinho de boina', de: 'França', f: m => `<path d="M24 46l-2-24 20 12zM76 46l2-24-20 12z" fill="#F3C892"/><path d="M27 40l-1-11 10 6zM73 40l1-11-10 6z" fill="#F7A8B8"/><circle cx="50" cy="60" r="29" fill="#F8D7A6"/><path d="M38 34q4 6 4 12M50 32v12M62 34q-4 6-4 12" fill="none" stroke="#E3B271" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M22 34q10-20 34-18q22 2 24 14q-30-8-58 4z" fill="#1E3A6E"/><path d="M52 16l3-8" stroke="#1E3A6E" stroke-width="3" stroke-linecap="round"/><path d="M29 86q21 10 42 0l1 8h-44z" fill="#fff"/><path d="M29 88q21 9 42 0M28.5 92q21.5 7 43 0" fill="none" stroke="#1E3A6E" stroke-width="2"/>
+    <path d="M47.5 66h5l-2.5 3z" fill="#E86A7A"/><path d="M22 64l10 2M22 71l10-1M78 64l-10 2M78 71l-10-1" stroke="#C99A62" stroke-width="1.4" stroke-linecap="round"/>${v19Rosto(m, 58, { dx: 12, my: 13, by: 9, bx: 19 })}` },
+  touro: { nome: 'Tourinho', de: 'Espanha', f: m => `<path d="M24 44q-16-4-14-22q8 10 20 12zM76 44q16-4 14-22q-8 10-20 12z" fill="#F4E6C8" stroke="#D9C49A" stroke-width="1.2"/><ellipse cx="20" cy="52" rx="9" ry="5.5" fill="#5A3423" transform="rotate(-20 20 52)"/><ellipse cx="80" cy="52" rx="9" ry="5.5" fill="#5A3423" transform="rotate(20 80 52)"/><circle cx="50" cy="58" r="29" fill="#7A4A32"/><path d="M40 30q10 8 20 0q-2 12-10 14q-8-2-10-14z" fill="#5A3423"/>
+    <ellipse cx="50" cy="73" rx="16" ry="11" fill="#F2CDB4"/><ellipse cx="44" cy="71" rx="2.2" ry="3" fill="#7A4A32"/><ellipse cx="56" cy="71" rx="2.2" ry="3" fill="#7A4A32"/><g transform="translate(76 40)"><circle r="7" fill="#D7263D"/><circle r="3.5" fill="#F25C6E"/><circle cx="-5" cy="-3" r="3.5" fill="#E8344B"/><circle cx="5" cy="-3" r="3.5" fill="#E8344B"/><circle cy="5" r="3.5" fill="#E8344B"/><path d="M5 6q6 2 8 8q-7 0-10-5z" fill="#2E9E5B"/></g>${v19Rosto(m, 56, { dx: 13, my: 21, by: 5, bx: 22 })}` },
+  capivara: { nome: 'Capivara', de: 'Argentina', f: m => `<ellipse cx="30" cy="30" rx="7" ry="8" fill="#8E5C2E"/><ellipse cx="70" cy="30" rx="7" ry="8" fill="#8E5C2E"/><ellipse cx="30" cy="31" rx="3.5" ry="4.5" fill="#5E3A1B"/><ellipse cx="70" cy="31" rx="3.5" ry="4.5" fill="#5E3A1B"/><rect x="22" y="28" width="56" height="60" rx="26" fill="#B98048"/><rect x="33" y="58" width="34" height="24" rx="12" fill="#A06B38"/><ellipse cx="45" cy="64" rx="2.4" ry="2" fill="#4A2D14"/><ellipse cx="55" cy="64" rx="2.4" ry="2" fill="#4A2D14"/>
+    <path d="M22 80q28 12 56 0v14h-56z" fill="#74ACDF"/><path d="M22 85q28 10 56 0v4q-28 9-56 0z" fill="#fff"/><circle cx="50" cy="90" r="3" fill="#F6B40E"/>${v19Rosto(m, 48, { dx: 15, my: 22, by: 8, bx: 21 })}` },
+  axolote: { nome: 'Axolote', de: 'México', f: m => `<g fill="#F06FA0"><path class="m-asa" d="M22 50q-16-10-18-2q8 2 14 8zM20 60q-18-2-18 6q9-2 16 2zM22 70q-15 4-13 12q7-6 15-6z"/><path class="m-asa" d="M78 50q16-10 18-2q-8 2-14 8zM80 60q18-2 18 6q-9-2-16 2zM78 70q15 4 13 12q-7-6-15-6z"/></g><ellipse cx="50" cy="62" rx="31" ry="26" fill="#F9B4CE"/><ellipse cx="50" cy="68" rx="20" ry="13" fill="#FCD0E0"/>
+    <ellipse cx="50" cy="36" rx="30" ry="7" fill="#F2D27A"/><path d="M36 35q2-22 14-22q12 0 14 22z" fill="#F7DE94"/><path d="M36.5 31q13.5 5 27 0v4q-13.5 5-27 0z" fill="#D7263D"/><path d="M40 31.800q10 3.4 20 0" fill="none" stroke="#16845B" stroke-width="1.6"/>${v19Rosto(m, 58, { dx: 16, r: 4.4, my: 9, by: 7, bx: 23, blush: '#F06FA0' })}` },
+  pinguim: { nome: 'Pinguim', de: 'Chile', f: m => `<path class="m-asa" d="M22 70q-12 4-12 16q9-2 15-8z" fill="#22304A"/><path class="m-asa" d="M78 70q12 4 12 16q-9-2-15-8z" fill="#22304A"/><circle cx="50" cy="60" r="29" fill="#22304A"/><path d="M50 44q-10-10-19 0q-6 12 2 26q8 14 17 14q9 0 17-14q8-14 2-26q-9-10-19 0z" fill="#fff"/>
+    <path d="M24 46q26-38 52 0q-26-10-52 0z" fill="#D7263D"/><path d="M27 41q23-9 46 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.5"/><path d="M33 33q17-7 34 0" fill="none" stroke="#2A56A8" stroke-width="2.4"/><circle cx="50" cy="15" r="5" fill="#fff"/><path d="M24 46q-4 12 0 22M76 46q4 12 0 22" fill="none" stroke="#D7263D" stroke-width="4" stroke-linecap="round"/>${v19Bico(m, 66, '#FF9A1F', '#D97A0C')}${v19Rosto(m, 58, { dx: 11, semBoca: 1, by: 9, bx: 17 })}` },
+  lhama: { nome: 'Lhama', de: 'Andes', f: m => `<path d="M32 38q-8-22 0-30q8 10 8 26zM68 38q8-22 0-30q-8 10-8 26z" fill="#F3E2BF" stroke="#E2CC9E" stroke-width="1.2"/><path d="M33 32q-3-12 0-17q4 6 4 15zM67 32q3-12 0-17q-4 6-4 15z" fill="#F7B6C2"/><ellipse cx="50" cy="60" rx="25" ry="29" fill="#FBF0D9"/><g fill="#fff"><circle cx="42" cy="33" r="7"/><circle cx="50" cy="30" r="8"/><circle cx="58" cy="33" r="7"/></g>
+    <ellipse cx="50" cy="72" rx="12" ry="9" fill="#F0DDB8"/><path d="M47 68.500h6l-3 3.500z" fill="#8A6A4A"/><circle cx="26" cy="38" r="3.5" fill="#D7263D"/><circle cx="74" cy="38" r="3.5" fill="#19A79A"/><path d="M26 41v7M74 41v7" stroke="#E3A92F" stroke-width="2" stroke-linecap="round"/>
+    <path d="M28 84q22 12 44 0l1 10h-46z" fill="#D7263D"/><path d="M28 87q22 11 44 0" fill="none" stroke="#F6C445" stroke-width="2.4"/><path d="M27.5 91q22.5 9 45 0" fill="none" stroke="#19A79A" stroke-width="2.4"/>${v19Rosto(m, 56, { dx: 11, my: 19, by: 8, bx: 17 })}` },
+};
+const V19_DEST_M = { londres: 'urso', 'nova-york': 'aguia', toronto: 'castor', sydney: 'coala', dublin: 'ovelha', paris: 'gato', madri: 'touro', 'buenos-aires': 'capivara', 'cidade-do-mexico': 'axolote', santiago: 'pinguim' };
+function v19MascId() { if (E.v19Masc && V19_MASC[E.v19Masc]) return E.v19Masc; let d = null; try { d = destinoAtual(); } catch {} return (d && V19_DEST_M[d.id]) || (IDIOMA === 'es' ? 'lhama' : 'tucano'); }
+function v19MascSvg(id, h) { return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95.5" rx="22" ry="3" fill="#0B2347" opacity=".14"/>${V19_MASC[id].f(h || 'feliz')}</svg>`; }
+function mascote(h) { return v19MascSvg(v19MascId(), h); }
+function v19AbreMasc() {
+  const at = E.v19Masc || '', auto = (() => { const g = E.v19Masc; E.v19Masc = ''; const r = v19MascId(); E.v19Masc = g; return r; })();
+  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c larga v19-mf" role="dialog" aria-modal="true" aria-label="Escolher companheiro de viagem"><div class="v19-mf-t"><div><span class="olho">Companheiro de viagem</span><h2>Quem estuda com você?</h2><p>Cada destino tem o seu bichinho. Deixe no automático para ele mudar com o destino, ou escolha o seu preferido.</p></div><button class="fechar" type="button" id="folha-x" aria-label="Fechar">${ic('i-x')}</button></div>
+    <div class="v19-mg"><button type="button" class="v19-mc ${!at ? 'on' : ''}" data-v19-m=""><span class="v19-mi">${v19MascSvg(auto, 'uau')}</span><b>Automático</b><small>segue o destino</small></button>${Object.entries(V19_MASC).map(([k, m]) => `<button type="button" class="v19-mc ${at === k ? 'on' : ''}" data-v19-m="${k}"><span class="v19-mi">${v19MascSvg(k, 'feliz')}</span><b>${m.nome}</b><small>${m.de}</small></button>`).join('')}</div></div></div>`;
+  $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha-x').focus({ preventScroll: true });
+  $$('#folha [data-v19-m]').forEach(b => b.onclick = () => { E.v19Masc = b.dataset.v19M; salva(); fechaFolha(); render(); toast(E.v19Masc ? `${V19_MASC[E.v19Masc].nome} agora estuda com você.` : 'O companheiro volta a seguir o seu destino.'); });
+}
+{ const base = render; render = function () { base(); const s = document.querySelector('#main .cab > .masc'); if (s) { s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-label', 'Trocar o companheiro de viagem'); s.title = 'Trocar o companheiro de viagem'; s.onclick = v19AbreMasc; s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v19AbreMasc(); } }; } }; }
+/* ================== v19: roteiro de aulas do curso e página da aula ================== */
+const V19_TIPO = [[/hist/i, 'i-estrela', '#7B4FD6'], [/vocab|cart/i, 'i-cartas', '#1E4E8C'], [/leitura|texto/i, 'i-livro', '#0F7C8C'], [/escuta|ditado|ouv/i, 'i-fone', '#D9730D'], [/di[aá]logo|convers/i, 'i-fala', '#C2255C'], [/gram/i, 'i-lapis', '#16845B'], [/escrit|produ/i, 'i-lapis', '#8A5A00'], [/revis/i, 'i-volta', '#5C6781'], [/desafio|miss|prova/i, 'i-bandeira', '#B8860B']];
+const v19Tipo = t => V19_TIPO.find(x => x[0].test(t || '')) || [0, 'i-estrela', '#1E4E8C'];
+function v19Roteiro() {
+  $$('#main .aulas-l').forEach(l => l.classList.add('v19-rota'));
+  $$('#main .aula-l[data-aula]').forEach(b => { if (b.classList.contains('v19')) return; const Lc = LICOES[b.dataset.aula]; if (!Lc) return; const [, icone, cor] = v19Tipo(Lc.tipo);
+    const txt = b.querySelector('.txt-a'), etq = b.querySelector(':scope > .etq'); if (!txt) return; const f = E.feito[b.dataset.aula] || 0, atual = b.classList.contains('atual') || b.classList.contains('dd-prox');
+    b.classList.add('v19'); if (atual) b.classList.add('v19-at'); b.style.setProperty('--tc', cor);
+    const sm = txt.querySelector('small'); if (sm) { const extra = (sm.textContent.split(' · ').slice(3).join(' · ')); sm.outerHTML = `<span class="v19-chips"><i class="tp">${esc(Lc.tipo)}</i><i>${ic('i-relogio')}${Lc.min} min</i><i>${ic('i-raio')}+${Lc.xp} XP</i>${Lc.nivel ? `<i>${esc(Lc.nivel)}</i>` : ''}${extra ? `<i>${esc(extra)}</i>` : ''}</span>`; }
+    const card = document.createElement('span'); card.className = 'v19-card'; card.innerHTML = `<span class="v19-ti">${ic(icone)}</span>`; card.append(txt);
+    const ir = document.createElement('span'); ir.className = 'v19-ir ' + (f ? 'ok' : atual ? 'go' : ''); ir.innerHTML = f ? `${ic('i-ok')}<b>Feita${f > 1 ? ` ${f}x` : ''}</b>` : atual ? '<b>Começar</b><em aria-hidden="true">→</em>' : '<em aria-hidden="true">→</em>'; card.append(ir);
+    if (etq) etq.remove(); b.append(card); });
+}
+{ const c0 = POS.cursos; POS.cursos = () => { c0(); v19Roteiro(); }; }
+
+function v19CursoDe(lid) { return CURSOS.find(c => licoesDoCurso(c).includes(lid)); }
+{ const f0 = fechaFolha; fechaFolha = function () { UI.v19Aula = null; document.body.classList.remove('v19-pagina'); return f0(); }; }
+{ const a0 = abreAula; abreAula = function (lid) {
+    a0(lid); const fundo = $('#folha-fundo'), al = $('#folha .aula'), fc = $('#folha .folha-c'), capa = $('#folha .folha-capa'); const Lc = LICOES[lid];
+    if (!fundo || !al || !fc || !capa || !Lc) { document.body.classList.remove('v19-pagina'); return; }
+    const C = v19CursoDe(lid); const mods = C ? (C.modulos || []) : []; const k = mods.findIndex(m => m.licoes.includes(lid)); const M = k >= 0 ? mods[k] : null; const i = M ? M.licoes.indexOf(lid) : -1;
+    const todas = C ? licoesDoCurso(C) : []; const g = todas.indexOf(lid); const ant = g > 0 ? todas[g - 1] : null, seg = g >= 0 && g < todas.length - 1 ? todas[g + 1] : null; const f = E.feito[lid] || 0; const [, icone, cor] = v19Tipo(Lc.tipo);
+    UI.v19Aula = lid; document.body.classList.add('v19-pagina'); fundo.classList.add('v19-pag'); fundo.style.setProperty('--tc', cor); const lado = document.querySelector('.lado'); fundo.style.left = lado && getComputedStyle(lado).display !== 'none' ? lado.getBoundingClientRect().width + 'px' : '0';
+    /* topo */
+    const topo = document.createElement('div'); topo.className = 'v19-topo';
+    topo.innerHTML = `<button type="button" class="btn linha peq" id="v19-voltar">← Voltar</button><nav class="v19-mig" aria-label="Onde você está">${C ? `<button type="button" id="v19-curso">${esc(C.nome)}</button>` : '<span>Aula</span>'}${M ? `<span>Capítulo ${k + 1}</span><b>Aula ${i + 1} de ${M.licoes.length}</b>` : ''}</nav>`;
+    fc.prepend(topo);
+    /* capa */
+    capa.classList.add('v19-capa'); try { if (C) capa.insertAdjacentHTML('afterbegin', capaSvg(C)); } catch {}
+    capa.insertAdjacentHTML('beforeend', `<div class="v19-capa-i"><span>${ic(icone)}${esc(Lc.tipo)}</span>${Lc.nivel ? `<span>Nível ${esc(Lc.nivel)}</span>` : ''}<span>${ic('i-relogio')}${Lc.min} min</span><span>${ic('i-raio')}+${Lc.xp} XP</span>${f ? `<span class="ok">${ic('i-ok')}Feita ${f}x</span>` : ''}</div>${M ? `<div class="v19-pts" aria-hidden="true">${M.licoes.map((x, n) => `<i class="${E.feito[x] ? 'ok' : ''} ${n === i ? 'v19-aq' : ''}"></i>`).join('')}<small>${esc(M.nome.replace(/^Cap[ií]tulo \d+:?\s*/i, ''))}</small></div>` : ''}`);
+    /* corpo em duas colunas */
+    const hist = al.querySelector('.na-hist'), pre = al.querySelector('.dd-pre'), etapas = al.querySelector('.etapas'), prat = al.querySelector('#aula-praticar'), extras = al.querySelector('.extras'), acoes = extras && extras.querySelector('.acoes-x');
+    const principal = document.createElement('div'); principal.className = 'v19-main'; const aside = document.createElement('aside'); aside.className = 'v19-lado';
+    const passos = document.createElement('section'); passos.className = 'v19-cx v19-passos'; passos.innerHTML = `<span class="olho">Como é esta aula</span><h3>${f ? 'Você já fez esta aula' : 'Três passos, no seu ritmo'}</h3>`;
+    if (etapas) passos.append(etapas); if (prat) { passos.append(prat); passos.insertAdjacentHTML('beforeend', `<p class="v19-nota">${Lc.passos.length ? `${Lc.passos.length} exercícios · cerca de ${Lc.min} min. O que você errar volta depois, para treinar.` : 'Os exercícios desta aula ainda estão sendo preparados.'}</p>`); }
+    if (acoes) { acoes.classList.add('v19-acoes'); passos.append(acoes); }
+    aside.append(passos);
+    if (seg || ant) { const nav = document.createElement('section'); nav.className = 'v19-cx v19-seg';
+      nav.innerHTML = `${seg ? `<span class="olho">A seguir</span><button type="button" class="v19-prox" data-v19-ir="${seg}"><span class="v19-ti" style="--tc:${v19Tipo(LICOES[seg].tipo)[2]}">${ic(v19Tipo(LICOES[seg].tipo)[1])}</span><span><b>${esc(LICOES[seg].titulo)}</b><small>${esc(LICOES[seg].tipo)} · ${LICOES[seg].min} min</small></span><em aria-hidden="true">→</em></button>` : '<span class="olho">Fim do curso</span><p class="v19-nota">Esta é a última aula. Depois dela, o curso está completo.</p>'}${ant ? `<button type="button" class="v19-ant" data-v19-ir="${ant}">← Aula anterior: ${esc(LICOES[ant].titulo)}</button>` : ''}`;
+      aside.append(nav); }
+    if (hist) { hist.classList.add('v19-hist'); principal.append(hist); } if (pre) principal.append(pre);
+    [...al.children].forEach(el => { if (el !== extras) { if (el.tagName === 'SECTION') el.classList.add('v19-cx'); principal.append(el); } });
+    if (extras) { extras.classList.add('v19-cx'); principal.append(extras); }
+    al.classList.add('v19-grade'); al.append(principal, aside);
+    /* barra fixa no celular */
+    if (prat && !prat.disabled) { const barra = document.createElement('div'); barra.className = 'v19-barra'; barra.innerHTML = `<span><b>${esc(Lc.titulo)}</b><small>${Lc.passos.length} exercícios · +${f ? Math.round(Lc.xp / 2) : Lc.xp} XP</small></span><button type="button" class="btn ouro">${f ? 'Praticar de novo' : 'Praticar'} →</button>`; barra.querySelector('button').onclick = () => prat.click(); fc.append(barra); }
+    if (prat) prat.addEventListener('click', () => { v19Volta = lid; }, true);
+    $('#v19-voltar').onclick = fechaFolha; const bc = $('#v19-curso'); if (bc) bc.onclick = () => { fechaFolha(); E.cursoAberto = C.id; navega('cursos'); };
+    $$('#folha [data-v19-ir]').forEach(b => b.onclick = () => { abreAula(b.dataset.v19Ir); const n = $('#folha-fundo'); if (n) n.scrollTop = 0; });
+    fundo.scrollTop = 0; $('#v19-voltar').focus({ preventScroll: true });
+  }; }
+/* ao terminar a prática, a página da aula mostra o estado novo */
+let v19Volta = null;
+{ const fl0 = fechaLicao; fechaLicao = function () { const r = fl0.apply(this, arguments); const lid = v19Volta; v19Volta = null; if (lid && LICOES[lid] && !$('#folha').innerHTML && !L) { try { abreAula(lid); } catch {} } return r; }; }
 
 render();
 </script>
