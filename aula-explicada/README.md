@@ -13,3 +13,6 @@ Resumo e integral só desenvolvem o que o slide afirma. Todo acréscimo vai em `
 
 ## Incluir uma aula pronta pelo repositório
 Baixe o PPTX, extraia o texto por slide, converta em PDF (LibreOffice) e gere os `.webp` de 1280 px. Leia da página publicada o `aulas/indice.json` atual, acrescente a aula e publique só os arquivos novos, em modo patch, no mesmo artifact.
+
+## Narração
+`narrar.py` grava a explicação integral no ElevenLabs (`audio/<id>/<n>.mp3`, fora do git) com a voz do narrador escolhido. Pula o que já existe, não lê títulos e usa o modelo mais barato, porque o dono quer gastar o mínimo de créditos: pergunte antes de gravar aula nova. Depois converta para 40 kbps mono, publique e ponha `"audio": true` na aula em `aulas/indice.json`. Resumida e aulas sem áudio usam a voz do Claude ou do aparelho.
