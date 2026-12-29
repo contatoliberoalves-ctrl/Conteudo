@@ -86,20 +86,20 @@ const TIPOS = {
     const [cab, ...rows] = s.linhas;
     const r = EST === 'painel' ? 20 : EST === 'caderno' ? 0 : 10;
     return `<div style="border-radius:${r}px;overflow:hidden;border:2px solid ${C.linha}">
-      <table style="width:100%;border-collapse:collapse;font-size:${em(EST === 'caderno' ? 34 : 38)};line-height:1.25;color:${C.tinta}">
+      <table style="width:100%;border-collapse:collapse;font-size:${em(38)};line-height:1.25;color:${C.tinta}">
         <tr>${cab.map(c => `<th style="background:${C.roxo};color:#fff;${F};font-weight:800;text-align:left;padding:26px 34px;font-size:${em(32)};letter-spacing:.04em">${esc(c)}</th>`).join('')}</tr>
-        ${rows.map((l, i) => `<tr style="background:${i % 2 ? C.lav : '#fff'}">${l.map((c, j) => `<td style="padding:${EST === 'caderno' ? 15 : 24}px 30px;border-top:1px solid ${C.linha};${j === 0 ? `${F};font-weight:800;color:${C.roxo};width:24%` : ''}">${rico(c)}</td>`).join('')}</tr>`).join('')}
+        ${rows.map((l, i) => `<tr style="background:${i % 2 ? C.lav : '#fff'}">${l.map((c, j) => `<td style="padding:24px 30px;border-top:1px solid ${C.linha};${j === 0 ? `${F};font-weight:800;color:${C.roxo};width:24%` : ''}">${rico(c)}</td>`).join('')}</tr>`).join('')}
       </table></div>${s.atencao ? `<div style="margin-top:30px">${caixa('Atenção', s.atencao, 'atencao', 38)}</div>` : ''}`;
   },
 };
 
 // ---------- Moldura de cada estilo ----------
 const titulo = (s, size) => `<div data-fit="titulo" data-min="44" style="${F};font-weight:800;font-size:${size}px;line-height:1.04;letter-spacing:-.025em;color:${EST === 'caderno' ? C.roxo : C.tinta};max-height:${size * 2.2}px;overflow:hidden">${linhas(s.titulo)}</div>`;
-const comando = s => s.comando ? tag(s.comando) : '';
+const comando = () => ''; // etiquetas de comando (MEMORIZE, CUIDADO…) retiradas a pedido da coordenação
 
 function interno(s, i, n, aula) {
   const corpo = `<div data-fit="corpo" data-min="20" style="font-size:40px;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:30px">${(TIPOS[s.tipo] || TIPOS.topicos)(s)}</div>`;
-  // Sem número de página, trilha, barra lateral ou traços: só comando, título, conteúdo e "na prova".
+  // Sem número de página, trilha, barra lateral ou traços: só título, conteúdo e "na prova".
   // O cartão já traz o símbolo do VDE no canto superior direito, por isso a margem direita maior no topo.
   if (EST === 'edital') return `
     <div style="position:absolute;left:110px;right:110px;top:80px;bottom:70px;display:flex;flex-direction:column;gap:36px">
@@ -112,14 +112,12 @@ function interno(s, i, n, aula) {
       ${corpo}${naProva(s)}
     </div>`;
   return `
-    <div style="position:absolute;left:110px;right:110px;top:80px;bottom:120px;display:flex;flex-direction:column;gap:32px">
+    <div style="position:absolute;left:110px;right:110px;top:80px;bottom:80px;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;flex-direction:column;gap:16px;padding-right:90px">
         <div style="display:flex;align-items:center;gap:20px">${comando(s)}<span style="${F};font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:${C.cinza}">${esc(s.secao || '')}</span></div>
         ${titulo(s, 72)}</div>
       ${corpo}${naProva(s)}
-    </div>
-    <div style="position:absolute;left:110px;right:110px;bottom:44px;display:flex;align-items:center;justify-content:space-between">
-      <span style="${F};font-weight:700;font-size:22px;color:${C.cinza}">${esc(aula.professor || '')} · ${esc(aula.disciplina || '')}</span><img src="${LOGO.roxo}" style="height:44px"></div>`;
+    </div>`;
 }
 
 function capa(s, aula, fim = false) {

@@ -1,6 +1,6 @@
 # VDE Concursos · slides de aula 1920×1080
 
-Aulas do Método VDE · Concursos (Prof. Líbero Filho). Páginas internas **brancas**, dentro da moldura de sempre do VDE Concursos (`assets/moldura.png`: borda em degradê roxo, cartão branco arredondado e símbolo no canto); só `capa` e `fim` em cor. Tom diretivo: cada slide pode ter um `comando` e uma frase `naProva`.
+Aulas do Método VDE · Concursos (Prof. Líbero Filho). Páginas internas **brancas**, dentro da moldura de sempre do VDE Concursos (`assets/moldura.png`: borda em degradê roxo, cartão branco arredondado e símbolo no canto); só `capa` e `fim` em cor. Tom diretivo: cada slide pode ter uma frase `naProva`. Por pedido da coordenação, as páginas internas não têm etiqueta de comando, número de página, trilha, barra lateral, traços nem nome do professor (ele aparece só nas capas).
 
 Gerar: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`). Usa `../libero-comum/render-base.mjs` (o corpo encolhe até caber; o render avisa se não couber). Precisa do `playwright` (`npm install`).
 
@@ -8,12 +8,12 @@ Gerar: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium R
 `id`, `titulo`, `estilo` (`edital`, `painel` ou `caderno`), `disciplina`, `aula` (aparece na trilha do painel), `professor`, `slides`.
 
 ## Estilos
-- `edital`: barra lateral em degradê roxo com o número do slide, a seção na vertical e o logo; título grande com traço amarelo. Capa em degradê com anéis.
-- `painel`: cabeçalho com a trilha disciplina › aula › seção e o logo; comando à direita do título; barra de progresso e "n / total" no rodapé. Capa escura com brilho roxo e grade.
-- `caderno`: número grande do tópico em lavanda, comando + seção, título roxo, linha fina; rodapé com professor e logo; caixas com filete no topo. Capa roxa com faixa amarela.
+- `edital`: título grande, setas nos itens, faixa "Na prova" escura. Capa em degradê com anéis.
+- `painel`: título, bolinhas nos itens, cartões lavanda. Capa em degradê com grade.
+- `caderno`: seção pequena acima do título roxo, itens numerados 01/02, caixas com filete no topo, "Na prova" amarela clara. Capa em degradê com faixa amarela.
 
 ## Campos comuns
-`secao`, `comando` (`MEMORIZE`, `NA PROVA`, `CUIDADO`, `ENTENDA`, `APLIQUE`, `COMPARE`), `titulo` (linhas), `naProva` (faixa no pé do slide). Texto: `**negrito**` (roxo) e `[[marca-texto]]` (amarelo).
+`secao` (aparece só no caderno), `comando` (não aparece mais; pode ficar no JSON), `titulo` (linhas), `naProva` (faixa no pé do slide). Texto: `**negrito**` (roxo) e `[[marca-texto]]` (amarelo).
 
 ## Tipos
 - `capa` / `fim`: `kicker`, `titulo`, `texto`, `aulaNum`.
