@@ -1,8 +1,8 @@
 /* Serviço do aplicativo (gerado por montar.py; edite src/sw.js): guarda o portal para abrir rápido e sem internet.
    A versão muda a cada montagem, e o navegador troca a cópia guardada quando o usuário aceita atualizar. */
-const VERSAO = '9490931c08';
+const VERSAO = '3c1a1369b8';
 const CACHE = 'arpen-pe-' + VERSAO, FONTES = 'arpen-pe-fontes';
-const BASE = ["./", "index.html", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-32.png", "icones/icone-512.png", "icones/icone-apple-180.png", "icones/icone-mascara-512.png", "img/casamento.webp", "img/certidao.webp", "img/generica.svg", "img/nascimento.webp", "img/recife.webp", "img/varanda.webp"];
+const BASE = ["./", "index.html", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-32.png", "icones/icone-512.png", "icones/icone-apple-180.png", "icones/icone-mascara-512.png", "img/casamento.webp", "img/certidao.webp", "img/generica.svg", "img/nascimento.webp", "img/recife-900.webp", "img/recife.webp", "img/varanda-900.webp", "img/varanda.webp"];
 
 self.addEventListener('install', ev => ev.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE))));
 self.addEventListener('activate', ev => ev.waitUntil((async () => {

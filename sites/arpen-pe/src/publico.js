@@ -1,16 +1,19 @@
 /* Páginas públicas: capa, espaço do cidadão, notícias, orientações, materiais e entrada da área do aluno. */
 const img = nome => `img/${nome}.webp`;
+/* Imagem com largura e altura declaradas (a página não pula ao carregar) e, nas duas ilustrações grandes, uma versão menor para telas pequenas. */
+const DIM = { recife: [1774, 887], varanda: [1774, 887], certidao: [1000, 667], nascimento: [1000, 662], casamento: [1000, 667], generica: [1280, 720] };
+const foto = (nome, alt = '', attrs = '', sizes = '100vw') => `<img src="${nome === 'generica' ? 'img/generica.svg' : img(nome)}" ${['recife', 'varanda'].includes(nome) ? `srcset="img/${nome}-900.webp 900w, ${img(nome)} 1774w" sizes="${sizes}"` : ''} width="${DIM[nome][0]}" height="${DIM[nome][1]}" alt="${alt}" decoding="async" ${attrs}>`;
 const palavras = (txt, de = 0) => txt.split(' ').map((p, i) => `<span class="pal"><span style="--i:${de + i}">${p}</span></span>`).join(' ');
 const ARCOS = `<svg class="arcos" viewBox="0 0 220 120" fill="none" stroke-width="12" aria-hidden="true"><path d="M10 120a100 100 0 0 1 200 0" stroke="#D2553F"/><path d="M28 120a82 82 0 0 1 164 0" stroke="#F6C544"/><path d="M46 120a64 64 0 0 1 128 0" stroke="#DDEDAA"/></svg>`;
 const CAPA_FRASE = ['Cidadania.', 'Gente pela gente.', 'Diálogo que constrói.'];
 
 function cabeca(titulo, desc, olho = 'ARPEN Pernambuco', figura = 'recife', extra = '') {
-  return `<header class="cabeca"><img src="${img(figura)}" alt=""><div class="migalha"><a href="#inicio">Início</a> / ${esc(titulo.replace(/<[^>]+>/g, ''))}</div><span class="olho">${olho}</span>${extra ? `<div class="cid-topo"><div style="display:grid;gap:14px"><h1>${titulo}</h1><p>${desc}</p></div>${extra}</div>` : `<h1>${titulo}</h1><p>${desc}</p>`}</header>`;
+  return `<header class="cabeca">${foto(figura)}<div class="migalha"><a href="#inicio">Início</a> / ${esc(titulo.replace(/<[^>]+>/g, ''))}</div><span class="olho">${olho}</span>${extra ? `<div class="cid-topo"><div style="display:grid;gap:14px"><h1>${titulo}</h1><p>${desc}</p></div>${extra}</div>` : `<h1>${titulo}</h1><p>${desc}</p>`}</header>`;
 }
 function cartaoNoticia(n, i, forma = '') {
   return `<article class="nt ${forma} rv" style="--d:${i}">
-    <div class="nt-capa c${i % 3}">${i === 0 && forma === 'nt-grande' ? `<img src="${img('recife')}" alt="Ilustração de Pernambuco" loading="lazy"><small>Ilustração editorial</small>` : `${ARCOS}<small>Pernambuco</small><b>${CAPA_FRASE[i % 3]}</b>`}</div>
-    <div class="nt-corpo"><div class="nt-meta"><span class="tag">${esc(n.tipo)}</span><span>${dataBR(n.data)}</span></div><h3><a class="cobre" href="#noticia-${n.id}">${esc(n.titulo)}</a></h3><p>${esc(n.resumo)}</p></div>
+    <div class="nt-capa c${i % 3}">${i === 0 && forma === 'nt-grande' ? `${foto('recife', 'Ilustração de Pernambuco', 'loading="lazy"', '(max-width: 900px) 100vw, 700px')}<small>Ilustração editorial</small>` : `${ARCOS}<small>Pernambuco</small><b>${CAPA_FRASE[i % 3]}</b>`}</div>
+    <div class="nt-corpo"><div class="nt-meta"><span class="tag">${esc(n.tipo)}</span><span>${dataBR(n.data)}</span></div><h3><a class="cobre" href="#noticia-${esc(n.id)}">${esc(n.titulo)}</a></h3><p>${esc(n.resumo)}</p></div>
   </article>`;
 }
 
@@ -19,7 +22,7 @@ function paginaInicio() {
   const fita = ['Do litoral ao sertão', 'Registro civil', 'Cidadania', 'Pernambuco', 'Informação que aproxima', 'Nossa terra, nossa gente'];
   const cores = ['var(--verde)', 'var(--azul)', 'var(--amarelo)', 'var(--vermelho)'];
   return `<section class="heroi"><div class="larg"><div class="heroi-painel" id="heroi">
-      <img class="heroi-img" src="${img('recife')}" alt="Ilustração inspirada nas pontes, no casario e na paisagem de Pernambuco" fetchpriority="high">
+      ${foto('recife', 'Ilustração inspirada nas pontes, no casario e na paisagem de Pernambuco', 'class="heroi-img" fetchpriority="high"')}
       <div class="heroi-texto">
         <span class="olho entra-1">Registro civil · Cidadania · Pernambuco</span>
         <h1>${palavras('Pernambuco,')}<br>${palavras('feito de', 1)}<br><em>${palavras('histórias.', 3)}</em></h1>
@@ -61,43 +64,45 @@ function paginaInicio() {
 
   <section class="sec"><div class="larg"><div class="reg">
     <div class="rv"><span class="olho">Para quem faz acontecer</span><h2>Da informação à prática. <em>Com clareza.</em></h2><p>Um espaço para transformar atualizações, decisões e instruções em apoio ao trabalho de quem faz o registro civil.</p><a class="link-seta" href="#orientacoes">Entre no espaço do registrador ${ico('seta')}</a></div>
-    <div>${orient.map((o, i) => `<div class="linha-reg rv" style="--d:${i}"><span class="ord">0${i + 1}</span><div><span class="tag">${esc(o.tipo)}</span><h3><a href="#orientacao-${o.id}">${esc(o.titulo)}</a></h3></div>${ico('seta')}</div>`).join('')}
+    <div>${orient.map((o, i) => `<div class="linha-reg rv" style="--d:${i}"><span class="ord">0${i + 1}</span><div><span class="tag">${esc(o.tipo)}</span><h3><a href="#orientacao-${esc(o.id)}">${esc(o.titulo)}</a></h3></div>${ico('seta')}</div>`).join('')}
       <div class="linha-reg rv" style="--d:3"><span class="ord">${ico('baixar')}</span><div><span class="tag cinza">Materiais de apoio</span><h3><a href="#materiais">Recursos para usar na sua serventia.</a></h3></div>${ico('seta')}</div></div>
   </div></div></section>
 
   <section><div class="larg"><div class="capacita rv">
     <div class="capacita-texto"><span class="olho">ARPEN Capacita · Área do aluno</span><h2>Seu próximo capítulo é de <em>aprendizado.</em></h2><p>Conhecimento para acompanhar as mudanças. Aulas com índice clicável, materiais e encontros em um só lugar.</p><a class="bt bt-lima" href="#entrar"><span>Acessar a área de capacitação</span>${ico('seta')}</a></div>
-    <div class="capacita-arte" aria-hidden="true"><img src="${img('varanda')}" alt="" loading="lazy"><div class="mini-player"><div class="mini-tela"><img src="${img('varanda')}" alt="" loading="lazy"><i>${ico('play')}</i></div><div class="mini-barra"><div class="mini-linha"></div><div class="mini-cap"><span>00:00 Abertura</span><span>04:10 Na prática</span><span>12:30 Dúvidas</span></div></div></div></div>
+    <div class="capacita-arte" aria-hidden="true">${foto('varanda', '', 'loading="lazy"', '(max-width: 900px) 100vw, 610px')}<div class="mini-player"><div class="mini-tela">${foto('varanda', '', 'loading="lazy"', '380px')}<i>${ico('play')}</i></div><div class="mini-barra"><div class="mini-linha"></div><div class="mini-cap"><span>00:00 Abertura</span><span>04:10 Na prática</span><span>12:30 Dúvidas</span></div></div></div></div>
   </div></div></section>`;
 }
 
 /* ---------- Notícias e orientações ---------- */
-const Lista = { filtro: 'Todos', busca: '' };
+const Lista = { tipo: null, filtro: 'Todos', busca: '' }; // o filtro vale para uma página; ao trocar de Notícias para Orientações ele recomeça
 function paginaColecao(tipo) {
   const noticia = tipo === 'noticias';
   const itens = publicados(Banco.dados[tipo]);
   const cats = ['Todos', ...new Set(itens.map(x => x.tipo))];
+  if (Lista.tipo !== tipo) Object.assign(Lista, { tipo, filtro: 'Todos', busca: '' });
+  if (!cats.includes(Lista.filtro)) Lista.filtro = 'Todos';
   return `<div class="larg">${cabeca(noticia ? 'Notícias' : 'Informativos e <em>orientações</em>', noticia ? 'Acompanhe as publicações e o arquivo de notícias do registro civil.' : 'Conteúdo organizado para entender a atualização e seus efeitos na prática.')}
-    <div class="pagina"><div class="filtros">${cats.map(c => `<button class="chip ${Lista.filtro === c ? 'on' : ''}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
+    <div class="pagina"><div class="filtros" role="group" aria-label="Categorias">${cats.map(c => `<button class="chip ${Lista.filtro === c ? 'on' : ''}" aria-pressed="${Lista.filtro === c}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
       <label class="campo-busca">${ico('busca')}<input id="busca-colecao" type="search" placeholder="Buscar por assunto" aria-label="Buscar publicações" value="${esc(Lista.busca)}"></label></div>
-      <div id="resultado-colecao" class="${noticia ? 'noticias-grade igual' : 'cartoes'}"></div></div></div>`;
+      <div id="resultado-colecao" aria-live="polite" class="${noticia ? 'noticias-grade igual' : 'cartoes'}"></div></div></div>`;
 }
 function listarColecao(tipo) {
   const noticia = tipo === 'noticias';
   const itens = publicados(Banco.dados[tipo]).filter(n => (Lista.filtro === 'Todos' || n.tipo === Lista.filtro) && contem(n.titulo + ' ' + n.resumo, Lista.busca));
   $('#resultado-colecao').innerHTML = itens.length
-    ? itens.map((n, i) => noticia ? cartaoNoticia(n, i) : `<article class="cartao rv" style="--d:${i}"><span class="tag" style="width:fit-content">${esc(n.tipo)}</span><h3><a class="cobre" href="#orientacao-${n.id}">${esc(n.titulo)}</a></h3><p>${esc(n.resumo)}</p><span class="link-seta">Ler conteúdo ${ico('seta')}</span></article>`).join('')
+    ? itens.map((n, i) => noticia ? cartaoNoticia(n, i) : `<article class="cartao rv" style="--d:${i}"><span class="tag" style="width:fit-content">${esc(n.tipo)}</span><h3><a class="cobre" href="#orientacao-${esc(n.id)}">${esc(n.titulo)}</a></h3><p>${esc(n.resumo)}</p><span class="link-seta">Ler conteúdo ${ico('seta')}</span></article>`).join('')
     : `<div class="vazio" style="grid-column:1/-1">${ico('busca')}<b>Nada encontrado.</b>Tente outro termo ou outra categoria.</div>`;
   revelar();
 }
 function paginaLeitura(tipo, id) {
   const n = publicados(Banco.dados[tipo]).find(x => x.id === id), volta = tipo === 'noticias' ? 'noticias' : 'orientacoes';
-  if (!n) return `<div class="larg"><div class="leitura"><div class="vazio">${ico('jornal')}<b>Publicação não encontrada.</b><a class="link-seta" href="#${volta}">Voltar</a></div></div></div>`;
+  if (!n) return pagina404('Publicação não encontrada', 'Ela pode ter saído do ar ou o endereço está incompleto.', volta, tipo === 'noticias' ? 'Todas as notícias' : 'Todas as orientações');
   return `<div class="larg"><article class="leitura">
     <a class="link-seta" href="#${volta}" style="width:fit-content">${ico('voltar')} ${tipo === 'noticias' ? 'Todas as notícias' : 'Todas as orientações'}</a>
     <div class="nt-meta"><span class="tag">${esc(n.tipo)}</span>${n.data ? `<span>${dataBR(n.data)}${tipo === 'noticias' ? ' · Arquivo de notícias' : ''}</span>` : ''}</div>
     <h1>${esc(n.titulo)}</h1><p class="resumo">${esc(n.resumo)}</p>
-    ${tipo === 'noticias' ? `<div class="capa-leitura"><img src="${img('recife')}" alt="Ilustração editorial de Pernambuco, não é foto do evento"></div>` : ''}
+    ${tipo === 'noticias' ? `<div class="capa-leitura">${foto('recife', 'Ilustração editorial de Pernambuco, não é foto do evento', '', '(max-width: 800px) 100vw, 760px')}</div>` : ''}
     <div class="texto">${paragrafos(n.corpo)}</div>
     ${linkSeguro(n.link) ? `<div class="acoes"><a class="bt bt-linha" target="_blank" rel="noopener noreferrer" href="${esc(linkSeguro(n.link))}"><span>Consultar fonte original</span>${ico('fora')}</a></div>` : ''}
   </article></div>`;
@@ -137,7 +142,7 @@ function paginaCidadao(sub) {
     <div class="pagina">
       <nav class="abas" aria-label="Espaço do cidadão">${[['guias', 'Encontre seu caminho', 'cidadao'], ['faq', 'Tire suas dúvidas', 'cidadao-faq'], ['quiz', 'Teste o que sabe', 'cidadao-quiz'], ['conquistas', 'Suas descobertas', 'cidadao-conquistas']].map(([k, t, h]) => `<a class="${aba === k ? 'on' : ''}" href="#${h}">${t}</a>`).join('')}</nav>
       <div id="cid-conteudo">${sub === 'faq' ? telaDuvidas() : sub === 'quiz' ? telaQuiz() : sub === 'conquistas' ? telaConquistas() : servico ? telaGuia(servico) : telaJornadas()}</div>
-      <p class="miudo">Guia educativo com referências oficiais, consultadas em 09/10/2026. Não envia pedidos ao cartório. Confirme os requisitos do seu caso com a serventia. O progresso fica apenas neste navegador; pontos e conquistas são educativos, sem prioridade ou benefício no atendimento.</p>
+      <p class="miudo">Guia educativo com referências oficiais. Não envia pedidos ao cartório. Confirme os requisitos do seu caso com a serventia. O progresso fica apenas neste navegador; pontos e conquistas são educativos, sem prioridade ou benefício no atendimento.</p>
     </div></div>`;
 }
 function telaJornadas() {
@@ -145,7 +150,7 @@ function telaJornadas() {
   const alt = { nascimento: 'Mão de bebê segurada por um adulto', casamento: 'Mãos de um casal com alianças', certidao: 'Caderno e caneta sobre uma mesa' };
   return `<div style="display:grid;gap:26px"><div class="sec-topo" style="margin:0"><div><h2 style="font-size:clamp(30px,4vw,46px)">Em que momento você está?</h2><p class="mudo">Escolha sua situação. Vamos encontrar o primeiro passo.</p></div></div>
     <div class="jornadas">${cartoes.map((s, i) => `<article class="jornada rv" style="--d:${i % 3}">
-      <div class="jornada-capa ${s.foto ? '' : 'sem-foto t-' + s.id}">${s.foto ? `<img src="${img(s.foto)}" alt="${alt[s.id]}" loading="lazy">` : ico(s.faq ? 'busca' : s.id)}<strong>${s.capa[0]}<br><em>${s.capa[1]}</em></strong></div>
+      <div class="jornada-capa ${s.foto ? '' : 'sem-foto t-' + s.id}">${s.foto ? foto(s.foto, alt[s.id], 'loading="lazy"') : ico(s.faq ? 'busca' : s.id)}<strong>${s.capa[0]}<br><em>${s.capa[1]}</em></strong></div>
       <div class="jornada-corpo"><h3><a href="#cidadao-${s.faq ? 'faq' : s.id}">${s.titulo}</a></h3><p>${s.desc}</p><div class="jornada-pe"><span>${s.faq ? 'Tire suas dúvidas' : s.id === 'obito' ? 'Orientação com cuidado' : Eu.d.guias.includes(s.id) ? '✓ Guia explorado' : 'Guia em 3 passos'}</span>${ico('seta')}</div></div>
     </article>`).join('')}</div>
     <div class="convite rv"><div><span class="olho">Desafio cidadão · 5 perguntas</span><h3>Conhecer seus direitos faz diferença.</h3><p>Teste o que sabe e descubra algo novo. Sem pressa, sem competição.</p></div><a class="bt bt-lima" href="#cidadao-quiz"><span>Começar o desafio</span>${ico('seta')}</a></div>
@@ -188,7 +193,7 @@ function telaGuia(s) {
       <div class="opcoes">${r.lista.map((c, i) => `<div class="checa" style="cursor:default">${ico(Guia.feitos.includes(i) ? 'ok' : 'relogio')}<span>${c}</span></div>`).join('')}</div>
       <div class="acoes">${r.portal ? `<a class="bt bt-verde" target="_blank" rel="noopener noreferrer" href="${PORTAL_RC}"><span>Ir ao portal oficial</span>${ico('fora')}</a>` : ''}
         <button class="bt ${r.portal ? 'bt-linha' : 'bt-verde'}" data-acao="concluir-guia"><span>${s.id === 'obito' ? 'Concluir orientação' : Eu.d.guias.includes(s.id) ? '✓ Guia já explorado' : 'Concluir guia · +20 pontos'}</span></button>
-        ${PREVIA ? '' : `<button class="bt bt-linha" onclick="window.print()"><span>Imprimir orientação</span></button>`}<button class="link-seta" data-passo="1">${ico('voltar')} Voltar</button></div><div id="guia-fim" role="status"></div>`;
+        ${PREVIA ? '' : `<button class="bt bt-linha" data-acao="imprimir-pagina">${ico('imprimir')}<span>Imprimir orientação</span></button>`}<button class="link-seta" data-passo="1">${ico('voltar')} Voltar</button></div><p class="so-impressao miudo">Orientação educativa consultada em ${dataBR(hojeLocal())} no portal da ARPEN Pernambuco. Confirme os requisitos do seu caso com o cartório.</p><div id="guia-fim" role="status"></div>`;
   }
   return `<div class="guia"><aside class="guia-mapa"><a class="link-seta" href="#cidadao" style="width:fit-content">${ico('voltar')} Todos os serviços</a><h3>${ico(s.id)} ${s.titulo}</h3>
     <div class="passos">${['Sua situação', 'Prepare-se', 'Próximo passo'].map((t, i) => `<div class="passo ${p === i ? 'atual' : p > i ? 'feito' : ''}"><b>${p > i ? '✓' : i + 1}</b><span>${t}</span></div>`).join('')}</div></aside>
@@ -203,7 +208,7 @@ function telaDuvidas() {
     <label class="campo-busca" style="margin:0">${ico('busca')}<input id="busca-duvida" type="search" placeholder="Ex.: segunda via, casamento, nome" aria-label="Buscar dúvidas" value="${esc(buscaDuvida)}"></label></div><div class="perguntas" id="lista-duvidas">${listaDuvidas()}</div></div>`;
 }
 function telaQuiz() {
-  if (!Quiz.comecou) return `<div class="guia-painel desafio centro"><span class="olho">Desafio cidadão · 5 perguntas</span><h2>Um pouco de curiosidade.<br><em>Um monte de descobertas.</em></h2><p class="mudo" style="max-width:52ch">Teste o que sabe sobre certidões e serviços. Cada resposta vem com uma explicação. Não tem cronômetro nem penalidade por errar.</p><span class="tag">10 pontos por acerto · +10 por concluir · vale a melhor tentativa</span><button class="bt bt-verde" data-acao="quiz-comecar"><span>Começar desafio</span>${ico('seta')}</button></div>`;
+  if (!Quiz.comecou) return `<div class="guia-painel desafio centro"><span class="olho">Desafio cidadão · 5 perguntas</span><h2>Um pouco de curiosidade.<br><em>Um monte de descobertas.</em></h2><p class="mudo" style="max-width:52ch">Teste o que sabe sobre certidões e serviços. Cada resposta vem com uma explicação. Não tem cronômetro nem penalidade por errar.</p><span class="tag quebra">10 pontos por acerto · +10 por concluir · vale a melhor tentativa</span><button class="bt bt-verde" data-acao="quiz-comecar"><span>Começar desafio</span>${ico('seta')}</button></div>`;
   if (Quiz.i >= DESAFIO.length) {
     const n = Quiz.respostas.filter((a, i) => a === DESAFIO[i].certa).length;
     return `<div class="guia-painel desafio centro"><span class="olho">Desafio concluído</span><div class="placar" style="--v:${n * 20}">${n}/5</div><h2>Informação é um bom começo.</h2><p class="mudo">${n === 5 ? 'Todas as respostas corretas. Continue descobrindo!' : 'Reveja as explicações e tente novamente quando quiser.'}</p>
@@ -223,18 +228,37 @@ function telaConquistas() {
     <div class="convite" style="background:var(--branco);color:var(--tinta)"><div><h3>${Eu.d.guias.length} de 5 guias explorados</h3><p style="color:var(--mudo)">${Eu.d.desafioFeito ? 'Melhor resultado no desafio: ' + Eu.d.desafio + '/5' : 'O desafio cidadão está esperando por você.'}</p></div><a class="link-seta" href="#cidadao">Explorar outro caminho ${ico('seta')}</a></div>
     <p class="miudo">Não é um certificado nem um registro de atendimento.</p></div>`;
 }
-const redesenharCidadao = () => { const sub = Rota.atual.slice(8); $('#cid-conteudo').innerHTML = sub === 'faq' ? telaDuvidas() : sub === 'quiz' ? telaQuiz() : sub === 'conquistas' ? telaConquistas() : telaGuia(SERVICOS.find(s => s.id === sub)); revelar(); };
+const redesenharCidadao = () => { const sub = Rota.atual.slice(8); if (!$('#cid-conteudo')) return; $('#cid-conteudo').innerHTML = sub === 'faq' ? telaDuvidas() : sub === 'quiz' ? telaQuiz() : sub === 'conquistas' ? telaConquistas() : telaGuia(SERVICOS.find(s => s.id === sub)); revelar(); };
 
 /* ---------- Entrada da área do aluno ---------- */
 function paginaEntrar() {
   return `<div class="larg"><div class="entrar">
-    <div class="entrar-arte"><img src="${img('varanda')}" alt="Ilustração de uma varanda com livros e a paisagem de Pernambuco"><span class="olho">ARPEN Capacita</span><h1>Seu próximo passo <em>começa aqui.</em></h1><p style="color:rgba(255,255,255,.82);max-width:42ch">Aulas, materiais e encontros em um ambiente simples de acompanhar.</p></div>
+    <div class="entrar-arte">${foto('varanda', 'Ilustração de uma varanda com livros e a paisagem de Pernambuco', '', '(max-width: 900px) 100vw, 610px')}<span class="olho">ARPEN Capacita</span><h1>Seu próximo passo <em>começa aqui.</em></h1><p style="color:rgba(255,255,255,.82);max-width:42ch">Aulas, materiais e encontros em um ambiente simples de acompanhar.</p></div>
     <div class="entrar-form"><h2>Como você quer entrar?</h2>
-      <div class="nota">Demonstração navegável: nenhuma senha é pedida e os dados ficam só neste navegador. O acesso individual é ativado quando o site for hospedado com o cadastro dos participantes.</div>
-      <label class="campo"><span>Seu nome (opcional)</span><input id="entrar-nome" autocomplete="name" placeholder="Como quer ser chamado" value="${esc(Eu.d.nome)}"></label>
+      <div class="nota">Acesso de demonstração: nenhuma senha é pedida e o progresso fica só neste navegador. O acesso individual é ativado quando o site for hospedado com o cadastro dos participantes.</div>
+      <label class="campo"><span>Seu nome (opcional)</span><input id="entrar-nome" autocomplete="name" maxlength="80" placeholder="Como quer ser chamado" value="${esc(Eu.d.nome)}"></label>
       <div class="perfis">
         <button class="perfil" data-entrar="aluno">${ico('livro')}<span><strong>Sou participante</strong><small>Assistir às aulas e acompanhar meu progresso</small></span>${ico('seta')}</button>
         <button class="perfil" data-entrar="equipe">${ico('lapis')}<span><strong>Sou da equipe ARPEN</strong><small>Cadastrar aulas, avisos, encontros e notícias</small></span>${ico('seta')}</button>
       </div>
     </div></div></div>`;
+}
+
+/* Quem entrou como participante e abriu um endereço do painel: explica em vez de voltar para a tela de entrada. */
+function paginaSoEquipe() {
+  return `<div class="larg"><div class="leitura"><div class="vazio">${ico('lapis')}<h1>Esta área é da equipe</h1><p>Você entrou como participante. O painel é usado pela equipe da ARPEN para publicar aulas, avisos e notícias.</p>
+    <div class="acoes" style="justify-content:center;margin-top:16px"><a class="bt bt-verde" href="#aluno"><span>Ir para a área do aluno</span>${ico('seta')}</a><button class="bt bt-linha" data-entrar="equipe"><span>Entrar como equipe</span></button></div></div></div></div>`;
+}
+
+/* ---------- Página não encontrada ---------- */
+function pagina404(titulo = 'Não encontramos esta página', texto = 'O endereço pode estar incompleto ou a página mudou de lugar.', link = '', rotulo = '') {
+  const atalhos = [['inicio', 'Início', 'casa'], ['cidadao', 'Espaço do cidadão', 'bussola'], ['noticias', 'Notícias', 'jornal'], ['orientacoes', 'Para o registrador', 'certidao'], ['materiais', 'Materiais', 'pasta'], ['entrar', 'Área do aluno', 'play']];
+  return `<div class="larg"><div class="leitura"><div class="vazio nao-achou">${ico('busca')}<h1>${titulo}</h1><p>${texto}</p>
+    ${link ? `<div class="acoes" style="justify-content:center;margin-top:16px"><a class="bt bt-verde" href="#${link}">${ico('voltar')}<span>${rotulo}</span></a></div>` : ''}
+    <nav class="atalhos-404" aria-label="Páginas do portal">${atalhos.map(a => `<a class="tarefa tudo-certo" href="#${a[0]}">${ico(a[2])}<span>${a[1]}</span>${ico('seta')}</a>`).join('')}</nav></div></div></div>`;
+}
+/* Quando uma tela falha ao abrir: em vez de página em branco, dois caminhos de saída. */
+function telaErro() {
+  return `<div class="larg"><div class="leitura"><div class="vazio" role="alert">${ico('relogio')}<h1>Algo deu errado ao abrir esta página</h1><p>Recarregue a página. Se continuar, o conteúdo salvo neste navegador pode estar com problema: restaure o conteúdo inicial.</p>
+    <div class="acoes" style="justify-content:center;margin-top:16px"><button class="bt bt-verde" data-acao="recarregar"><span>Recarregar</span></button><button class="bt bt-linha" data-acao="erro-restaurar"><span>Restaurar conteúdo inicial</span></button><a class="bt bt-linha" href="#inicio"><span>Ir para o início</span></a></div></div></div></div>`;
 }

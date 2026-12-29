@@ -13,11 +13,12 @@
       <a href="#noticias" data-rota="noticias">Notícias</a>
       <a href="#orientacoes" data-rota="orientacoes">Para o registrador</a>
       <a href="#materiais" data-rota="materiais">Materiais</a>
-      <a href="#entrar" class="bt bt-verde bt-p" data-rota="entrar"><span>Área do aluno</span></a>
+      <a href="#entrar" class="bt bt-verde bt-p" data-rota="entrar" id="menu-entrar"><span>Área do aluno</span></a>
     </nav>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
+<noscript><div class="sem-js"><h1>ARPEN Pernambuco</h1><p>Informação, cidadania e formação para o registro civil de Pernambuco.</p><p>Este portal precisa do JavaScript ligado para mostrar as notícias, os guias do cidadão e a área do aluno. Ative o JavaScript no seu navegador e recarregue a página.</p><p>Para segunda via de certidões, use o portal oficial do Registro Civil: <a href="https://www.registrocivil.org.br/">registrocivil.org.br</a>.</p></div></noscript>
 <footer class="rodape" id="rodape">
   <div class="larg">
     <div class="rodape-frase" aria-hidden="true">Nossa terra. <em>Nossa gente.</em></div>
@@ -27,10 +28,10 @@
         <p>Informação, apoio e formação para quem faz o registro civil em Pernambuco.</p>
       </div>
       <nav aria-label="Explore"><b>Explore</b><a href="#cidadao">Espaço do cidadão</a><a href="#noticias">Notícias</a><a href="#orientacoes">Informativos e orientações</a><a href="#materiais">Materiais de apoio</a></nav>
-      <nav aria-label="Capacitação"><b>Capacitação</b><a href="#entrar">Área do aluno</a><a href="#entrar">Encontros ao vivo</a><a href="#entrar">Painel da equipe</a></nav>
+      <nav aria-label="Capacitação"><b>Capacitação</b><a href="#entrar">Área do aluno</a><a href="#aluno-cursos">Cursos e aulas</a><a href="#aluno-encontros">Encontros ao vivo</a></nav>
     </div>
     <div class="rodape-fim"><span>ARPEN Pernambuco · Portal de informação e capacitação</span><span>Do litoral ao sertão, conectando o registro civil.</span></div>
   </div>
 </footer>
-<dialog id="janela"><button class="janela-fechar" aria-label="Fechar" onclick="fecharJanela()"></button><div id="janela-corpo"></div></dialog>
-<div id="aviso" class="aviso" role="status" hidden></div>
+<dialog id="janela"><button class="janela-fechar" aria-label="Fechar" data-acao="fechar-janela"></button><div id="janela-corpo"></div></dialog>
+<div id="aviso" class="aviso" hidden><span id="aviso-texto" role="status"></span></div>
