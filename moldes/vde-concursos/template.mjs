@@ -4,6 +4,7 @@
 //   painel  · cabeçalho fino com a trilha (disciplina › aula › tópico), cartões lavanda, etiquetas de comando.
 //   caderno · número grande do tópico, título em roxo, linhas finas e marca-texto amarelo, rodapé com o logo.
 // Tom diretivo: cada slide pode ter "comando" (MEMORIZE, NA PROVA, CUIDADO…) e "naProva" (a frase que a banca cobra).
+// Páginas internas dentro da moldura de sempre do VDE Concursos (assets/moldura.png: borda em degradê roxo, cartão branco e símbolo no canto).
 // Gerado por ../libero-comum/render-base.mjs (data-fit encolhe o texto até caber e avisa se não couber).
 
 const W = 1920, H = 1080;
@@ -85,9 +86,9 @@ const TIPOS = {
     const [cab, ...rows] = s.linhas;
     const r = EST === 'painel' ? 20 : EST === 'caderno' ? 0 : 10;
     return `<div style="border-radius:${r}px;overflow:hidden;border:2px solid ${C.linha}">
-      <table style="width:100%;border-collapse:collapse;font-size:${em(40)};line-height:1.3;color:${C.tinta}">
+      <table style="width:100%;border-collapse:collapse;font-size:${em(EST === 'caderno' ? 34 : 38)};line-height:1.25;color:${C.tinta}">
         <tr>${cab.map(c => `<th style="background:${C.roxo};color:#fff;${F};font-weight:800;text-align:left;padding:26px 34px;font-size:${em(32)};letter-spacing:.04em">${esc(c)}</th>`).join('')}</tr>
-        ${rows.map((l, i) => `<tr style="background:${i % 2 ? C.lav : '#fff'}">${l.map((c, j) => `<td style="padding:22px 34px;border-top:1px solid ${C.linha};${j === 0 ? `${F};font-weight:800;color:${C.roxo};width:24%` : ''}">${rico(c)}</td>`).join('')}</tr>`).join('')}
+        ${rows.map((l, i) => `<tr style="background:${i % 2 ? C.lav : '#fff'}">${l.map((c, j) => `<td style="padding:${EST === 'caderno' ? 15 : 24}px 30px;border-top:1px solid ${C.linha};${j === 0 ? `${F};font-weight:800;color:${C.roxo};width:24%` : ''}">${rico(c)}</td>`).join('')}</tr>`).join('')}
       </table></div>${s.atencao ? `<div style="margin-top:30px">${caixa('Atenção', s.atencao, 'atencao', 38)}</div>` : ''}`;
   },
 };
@@ -112,7 +113,7 @@ function interno(s, i, n, aula) {
     <div style="position:absolute;left:0;right:0;top:0;height:96px;border-bottom:2px solid ${C.linha};display:flex;align-items:center;justify-content:space-between;padding:0 90px">
       <div style="display:flex;align-items:center;gap:16px;${F};font-weight:600;font-size:24px;color:${C.cinza}">
         <span style="color:${C.roxo};font-weight:800">${esc(aula.disciplina || '')}</span><span>›</span><span>${esc(aula.aula || '')}</span><span>›</span><span style="color:${C.tinta}">${esc(s.secao || '')}</span></div>
-      <img src="${LOGO.roxo}" style="height:52px">
+      <span style="width:120px"></span>
     </div>
     <div style="position:absolute;left:90px;right:90px;top:150px;bottom:90px;display:flex;flex-direction:column;gap:34px">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px">${titulo(s, 72)}<div style="flex:none">${comando(s)}</div></div>
@@ -172,7 +173,7 @@ function capa(s, aula, fim = false) {
 export function renderCarrossel(aula, ctx) {
   EST = ['edital', 'painel', 'caderno'].includes(aula.estilo) ? aula.estilo : 'edital';
   const base = new URL('./assets/', import.meta.url).href;
-  LOGO = { branco: base + 'logo-branco.png', roxo: base + 'logo-roxo.png' };
+  LOGO = { branco: base + 'logo-branco.png', roxo: base + 'logo-roxo.png', moldura: base + 'moldura.png' };
   const slides = lista(aula.slides), avisos = [];
   if (!['edital', 'painel', 'caderno'].includes(aula.estilo)) avisos.push(`estilo "${aula.estilo}" não existe (edital, painel, caderno)`);
   slides.forEach((s, i) => { if (!['capa', 'fim'].includes(s.tipo) && !TIPOS[s.tipo]) avisos.push(`slide ${i + 1}: tipo "${s.tipo}" não existe (capa, fim, ${Object.keys(TIPOS).join(', ')})`); });
@@ -181,7 +182,7 @@ export function renderCarrossel(aula, ctx) {
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;${F};-webkit-font-smoothing:antialiased;color:${C.tinta}}section{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#fff}</style></head><body>
-${slides.map((s, i) => `<section id="slide-${i + 1}">${s.tipo === 'capa' || s.tipo === 'fim' ? capa(s, aula, s.tipo === 'fim') : interno(s, ++k, internos, aula)}</section>`).join('\n')}
+${slides.map((s, i) => `<section id="slide-${i + 1}">${s.tipo === 'capa' || s.tipo === 'fim' ? capa(s, aula, s.tipo === 'fim') : `<div style="position:absolute;inset:0;background:url(${LOGO.moldura}) center/cover"></div><div style="position:absolute;left:27px;top:33px;width:1866px;height:1014px;border-radius:60px;overflow:hidden">${interno(s, ++k, internos, aula)}</div>`}</section>`).join('\n')}
 </body></html>`;
   return { html, total: slides.length, avisos, largura: W, altura: H };
 }

@@ -1,6 +1,6 @@
 # VDE Concursos · slides de aula 1920×1080
 
-Aulas do Método VDE · Concursos (Prof. Líbero Filho). Páginas internas **brancas**; só `capa` e `fim` em cor. Tom diretivo: cada slide pode ter um `comando` e uma frase `naProva`.
+Aulas do Método VDE · Concursos (Prof. Líbero Filho). Páginas internas **brancas**, dentro da moldura de sempre do VDE Concursos (`assets/moldura.png`: borda em degradê roxo, cartão branco arredondado e símbolo no canto); só `capa` e `fim` em cor. Tom diretivo: cada slide pode ter um `comando` e uma frase `naProva`.
 
 Gerar: `node render.mjs [id]` (nuvem: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`). Usa `../libero-comum/render-base.mjs` (o corpo encolhe até caber; o render avisa se não couber). Precisa do `playwright` (`npm install`).
 
