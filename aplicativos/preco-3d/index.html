@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Preço da peça 3D</title>
+<meta name="claude:search" content="Calculadora do preço de venda de peças impressas em 3D. Parte do peso e do tempo de impressão, lidos do link do modelo, de um arquivo fatiado ou digitados, e soma filamento, energia, desgaste da impressora, trabalho, perdas, extras, lucro e taxa do canal de venda. Guarda as peças já calculadas e os custos do dono da impressora.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#ffffff, #1c1a18);
+  --painel: light-dark(#f5f4f2, #282522);
+  --tinta: light-dark(#1d1814, #f5f1ec);
+  --tinta2: light-dark(#5f564e, #bdb3a9);
+  --linha: light-dark(#e3ded8, #3b3631);
+  --borda: light-dark(#8f867c, #857b70);
+  --faixa: light-dark(#ff6a13, #e8620f);
+  --sobre: #1d1814;
+  --acento: light-dark(#ad3d00, #ff9d61);
+  --ruim: light-dark(#b3261e, #ff8f85);
+  --c-material: light-dark(#f47230, #e76624);
+  --c-impressora: light-dark(#257de0, #338ced);
+  --c-trabalho: light-dark(#00b894, #00a888);
+  --c-extras: light-dark(#f2a600, #d28e05);
+  --c-taxa: light-dark(#ec4647, #eb6263);
+  --c-lucro: light-dark(#008a17, #0aac23);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow-x: clip; background: var(--fundo); color: var(--tinta); font: 400 16px/1.5 Rubik, system-ui, sans-serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--acento); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+.miolo { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* faixa do topo */
+.faixa { background: var(--faixa); color: var(--sobre); }
+.faixa .miolo { padding-top: 6px; padding-bottom: 22px; }
+.faixa :focus-visible { outline-color: var(--sobre); }
+nav { display: flex; gap: 22px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sobre); text-decoration: none; font-weight: 500; }
+nav a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--sobre); }
+h1 { font-size: clamp(32px, 5.4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; margin: 14px 0 4px; }
+.entrada { display: grid; gap: 8px; margin-top: 14px; max-width: 760px; }
+.entrada label { font-weight: 500; }
+.linha-link { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.linha-link input { height: 52px; border: 0; border-radius: 12px; padding: 0 14px; background: #fff; color: #1d1814; }
+.linha-link input::placeholder { color: #6b625a; opacity: 1; }
+.linha-link button { height: 52px; border: 0; border-radius: 12px; padding: 0 20px; background: var(--sobre); color: #fff; font-weight: 600; }
+.arquivo { display: inline-flex; align-items: center; min-height: 44px; }
+.arquivo span { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.arquivo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.arquivo:focus-within { outline: 3px solid var(--sobre); outline-offset: 2px; border-radius: 6px; }
+
+/* recados */
+.recado { background: var(--painel); border-radius: 12px; padding: 14px 16px; margin-top: 20px; display: grid; gap: 8px; }
+.recado .botoes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.leve { border: 0; background: none; padding: 0; min-height: 44px; color: var(--acento); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+
+/* calcular */
+#calcular { padding-top: 4px; padding-bottom: 96px; }
+.resultado { padding-top: 22px; }
+.resultado h2 { font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--tinta2); overflow-wrap: anywhere; }
+.preco { font-size: clamp(56px, 17vw, 76px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; white-space: nowrap; }
+.sub { color: var(--tinta2); }
+.vaso { display: block; width: 100%; max-width: 420px; margin: 10px auto 0; overflow: visible; touch-action: pan-y; }
+.vaso text { font: 400 14.5px Rubik, system-ui, sans-serif; fill: var(--tinta2); }
+.vaso .valor { font-weight: 600; fill: var(--tinta); text-anchor: end; }
+.vaso .guia { fill: none; stroke: var(--borda); stroke-width: 1; }
+.vaso g.parte { transition: opacity .15s; cursor: default; }
+.vaso.foco g.parte:not(.sim), .vaso.foco rect.camada:not(.sim) { opacity: .28; }
+.vaso .bico { fill: var(--borda); }
+.vaso .mesa { fill: var(--linha); }
+rect.camada { transition: fill .25s, opacity .15s; }
+@media (prefers-reduced-motion: no-preference) {
+  .vaso.nasce rect.camada { animation: camada .22s calc(var(--i) * 13ms) both; }
+  .vaso.nasce .bico { animation: bico .68s linear both; }
+  @keyframes camada { from { opacity: 0; } }
+  @keyframes bico { from { translate: 0 250px; } }
+}
+.legenda { min-height: 3em; color: var(--tinta2); font-size: 15px; text-align: center; max-width: 420px; margin: 4px auto 0; text-wrap: balance; }
+.fatos { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 16px; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); padding: 12px 0; margin-top: 10px; }
+.fatos dt { font-size: 14px; color: var(--tinta2); line-height: 1.3; }
+.fatos dd { font-size: 20px; font-weight: 600; white-space: nowrap; }
+.medias { margin-top: 12px; font-size: 15px; color: var(--tinta2); }
+.medias a { display: inline-block; padding: 4px 0; }
+.sevender { display: grid; grid-template-columns: auto 128px; align-items: center; gap: 6px 12px; margin-top: 14px; }
+.sevender label { font-weight: 500; }
+.sevender output { grid-column: 1 / -1; color: var(--tinta2); min-height: 1.5em; }
+.ruim { color: var(--ruim) !important; font-weight: 500; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.acoes > :first-child { grid-column: 1 / -1; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; border: 1.5px solid var(--borda); background: none; color: var(--tinta); font-weight: 600; padding: 0 16px; text-decoration: none; text-align: center; line-height: 1.2; }
+.botao.cheio { background: var(--faixa); border-color: var(--faixa); color: var(--sobre); }
+details.conta { margin-top: 14px; border-top: 1px solid var(--linha); }
+summary { min-height: 48px; display: flex; align-items: center; gap: 10px; font-weight: 500; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 9px; height: 9px; border-right: 2px solid; border-bottom: 2px solid; rotate: -45deg; transition: rotate .15s; flex: none; margin-left: 2px; }
+details[open] > summary::before { rotate: 45deg; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+td { padding: 9px 0; border-top: 1px solid var(--linha); vertical-align: top; }
+td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+td small { display: block; font-size: 14px; color: var(--tinta2); }
+tr.total td { font-weight: 600; }
+
+/* formulários */
+.dados { padding-top: 28px; display: grid; gap: 30px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; }
+legend { padding: 0; font-size: 21px; font-weight: 600; line-height: 1.25; margin-bottom: 12px; }
+.rotulo { display: block; font-weight: 500; margin-bottom: 6px; }
+.dica { color: var(--tinta2); font-size: 14.5px; line-height: 1.45; }
+.rotulo + .dica { margin: -4px 0 8px; }
+.caixa { display: flex; align-items: center; height: 48px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--fundo); padding: 0 12px; gap: 8px; }
+.caixa:focus-within { outline: 3px solid var(--acento); outline-offset: 1px; }
+.caixa input { flex: 1; width: 100%; height: 100%; border: 0; background: none; outline: 0; padding: 0; }
+.caixa i { font-style: normal; color: var(--tinta2); white-space: nowrap; }
+select { width: 100%; height: 48px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--fundo); padding: 0 10px; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; align-items: end; }
+.item { display: grid; grid-template-columns: 1fr 118px 40px; gap: 8px; align-items: center; }
+.itens { display: grid; gap: 8px; }
+.tira { width: 40px; height: 48px; border: 0; background: none; border-radius: 10px; color: var(--tinta2); display: grid; place-items: center; }
+.tira::before { content: ""; width: 14px; height: 2px; background: currentColor; border-radius: 1px; }
+.pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilulas label { position: relative; }
+.pilulas input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pilulas span { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid var(--borda); border-radius: 22px; }
+.pilulas input:checked + span { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); font-weight: 500; }
+.pilulas input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+.margem { display: flex; flex-wrap: wrap; gap: 8px; }
+.margem .caixa { width: 104px; }
+
+/* barra de preço no celular */
+.barra { position: fixed; inset: auto 0 0; background: var(--fundo); border-top: 1px solid var(--linha); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 5; }
+.barra b { font-size: 24px; letter-spacing: -.02em; line-height: 1.15; display: block; }
+.barra small { font-size: 14px; color: var(--tinta2); }
+
+/* peças */
+.tela { padding-top: 22px; padding-bottom: 96px; }
+.busca { max-width: 460px; }
+.lista { margin-top: 14px; }
+.lista li { border-top: 1px solid var(--linha); padding: 14px 0 6px; display: grid; grid-template-columns: 1fr auto; gap: 0 14px; }
+.lista .nome { border: 0; background: none; padding: 0; text-align: left; font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; min-height: 32px; }
+.lista .nome:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lista .quanto { font-size: 22px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.lista p { grid-column: 1 / -1; color: var(--tinta2); font-size: 15px; }
+.lista .botoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.lista .botoes a { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.vazio { padding: 28px 0; max-width: 46ch; color: var(--tinta2); }
+
+/* custos */
+#custos form { display: grid; gap: 38px; margin-top: 28px; }
+.canal { border-top: 1px solid var(--linha); }
+.canal summary span { color: var(--tinta2); font-weight: 400; }
+.canal .corpo { display: grid; gap: 14px; padding: 4px 0 18px; }
+.faixa-taxa { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr 40px; gap: 8px; align-items: end; }
+.faixa-taxa .rotulo { font-size: 14px; font-weight: 400; color: var(--tinta2); margin-bottom: 4px; }
+.faixa-taxa .caixa, .item .caixa { padding: 0 10px; }
+
+.aviso { position: fixed; left: 50%; bottom: 84px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); background: var(--tinta); color: var(--fundo); border-radius: 12px; padding: 4px 16px; min-height: 48px; display: flex; align-items: center; gap: 14px; z-index: 9; }
+.aviso button { border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.solta .faixa { outline: 4px dashed var(--sobre); outline-offset: -10px; }
+
+@media (min-width: 640px) {
+  .miolo { padding: 0 28px; }
+  .resultado { max-width: 560px; margin: 0 auto; }
+  .dados { max-width: 560px; margin: 0 auto; }
+}
+@media (min-width: 960px) {
+  .grade { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 72px; align-items: start; }
+  .resultado { position: sticky; top: 0; margin: 0; padding-bottom: 24px; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; }
+  .dados { margin: 0; max-width: none; }
+  .barra { display: none; }
+  .aviso { bottom: 24px; }
+  #calcular { padding-bottom: 48px; }
+  #custos form { grid-template-columns: 1fr 1fr; gap: 44px 72px; align-items: start; }
+  #custos .larga { grid-column: 1 / -1; }
+  #custos .larga .duas { grid-template-columns: repeat(4, 1fr); }
+  #custos .larga .curto { max-width: 420px; }
+  .faixa .miolo { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); column-gap: 72px; padding-bottom: 14px; }
+  .faixa nav { grid-column: 1 / -1; }
+  .faixa h1 { margin-top: 22px; }
+  .entrada { max-width: none; }
+}
+</style>
+</head>
+<body>
+<header class="faixa">
+  <div class="miolo">
+    <nav aria-label="Telas">
+      <a href="#calcular">Calcular</a>
+      <a href="#pecas" id="ir-pecas">Peças</a>
+      <a href="#custos">Meus custos</a>
+    </nav>
+    <h1 id="titulo">Quanto cobrar por esta peça?</h1>
+    <form class="entrada" id="form-link">
+      <label for="link">Link do modelo</label>
+      <div class="linha-link">
+        <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui">
+        <button>Usar link</button>
+      </div>
+      <label class="arquivo"><input type="file" id="arquivo" accept=".3mf,.gcode,.gco,.stl,model/3mf,model/stl"><span>Ou abra o arquivo .3mf, .gcode ou .stl</span></label>
+    </form>
+  </div>
+</header>
+
+<main class="miolo">
+  <div class="recado" id="recado" hidden></div>
+
+  <section id="calcular">
+    <div class="grade">
+      <div class="resultado" id="resultado">
+        <h2 id="r-nome"></h2>
+        <p class="preco" id="r-preco"></p>
+        <p class="sub" id="r-sub"></p>
+        <svg class="vaso" id="vaso" viewBox="0 0 340 312" role="img"></svg>
+        <p class="legenda" id="legenda"></p>
+        <dl class="fatos">
+          <div><dt>Custo</dt><dd id="r-custo"></dd></div>
+          <div><dt>Lucro</dt><dd id="r-lucro"></dd></div>
+          <div><dt>Lucro por hora</dt><dd id="r-hora"></dd></div>
+        </dl>
+        <p class="medias" id="medias"></p>
+        <div class="sevender">
+          <label for="se">E se eu vender por</label>
+          <span class="caixa"><i>R$</i><input id="se" inputmode="decimal" autocomplete="off"></span>
+          <output id="se-r" for="se"></output>
+        </div>
+        <div class="acoes">
+          <button type="button" class="botao cheio" id="salvar">Salvar peça</button>
+          <button type="button" class="botao" id="copiar">Copiar orçamento</button>
+          <a class="botao" id="zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+        </div>
+        <details class="conta" id="conta"><summary>Ver a conta</summary><table><tbody id="tabela"></tbody></table></details>
+      </div>
+
+      <form class="dados" id="dados" autocomplete="off">
+        <fieldset>
+          <legend>A peça</legend>
+          <div>
+            <label class="rotulo" for="nome">Nome</label>
+            <span class="caixa"><input id="nome" maxlength="90"></span>
+            <p class="dica" id="origem" hidden style="margin-top:8px"></p>
+          </div>
+          <div>
+            <span class="rotulo" id="l-fil">Filamento</span>
+            <p class="dica">Peso total da impressão, com suporte e troca de cor.</p>
+            <div class="itens" id="filamentos" role="group" aria-labelledby="l-fil"></div>
+            <button type="button" class="leve" id="mais-cor">Adicionar outro filamento</button>
+          </div>
+          <div>
+            <span class="rotulo">Tempo de impressão</span>
+            <div class="duas">
+              <label class="caixa"><input id="horas" inputmode="numeric" aria-label="Horas"><i>h</i></label>
+              <label class="caixa"><input id="minutos" inputmode="numeric" aria-label="Minutos"><i>min</i></label>
+            </div>
+          </div>
+          <div class="duas">
+            <div><label class="rotulo" for="porImpressao">Peças por impressão</label><span class="caixa"><input id="porImpressao" inputmode="numeric"></span></div>
+            <div><label class="rotulo" for="trabalho">Seu trabalho</label><span class="caixa"><input id="trabalho" inputmode="numeric"><i>min</i></span></div>
+          </div>
+          <p class="dica">Trabalho é o tempo de preparar, tirar da mesa, limpar, montar e embalar uma impressão.</p>
+          <div>
+            <span class="rotulo" id="l-ext">Extras por peça</span>
+            <div class="itens" id="extras" role="group" aria-labelledby="l-ext"></div>
+            <button type="button" class="leve" id="mais-extra">Adicionar embalagem, argola, ímã…</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>O preço</legend>
+          <div>
+            <label class="rotulo" for="lucro">Lucro sobre o custo</label>
+            <div class="margem"><span class="caixa"><input id="lucro" inputmode="decimal"><i>%</i></span><div class="pilulas" id="lucros"></div></div>
+          </div>
+          <div>
+            <span class="rotulo" id="l-canal">Onde vai vender</span>
+            <div class="pilulas" id="canais" role="radiogroup" aria-labelledby="l-canal"></div>
+            <p class="dica" id="canal-dica" style="margin-top:8px"></p>
+          </div>
+          <div><label class="rotulo" for="arredondar">Arredondar para cima</label><select id="arredondar"></select></div>
+        </fieldset>
+        <div><button type="button" class="leve" id="nova">Começar outra peça do zero</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="pecas" class="tela" hidden>
+    <div class="busca"><label class="rotulo" for="busca">Procurar</label><span class="caixa"><input id="busca" type="search" autocomplete="off"></span></div>
+    <p class="vazio" id="vazio" hidden></p>
+    <ul class="lista" id="lista"></ul>
+  </section>
+
+  <section id="custos" class="tela" hidden>
+    <div class="recado" id="custos-recado"><p>Os valores marcados como média vêm de anúncios e tarifas de dezembro de 2026. Troque pelos seus, porque o preço de toda peça sai daqui.</p><div class="botoes"><button type="button" class="leve" id="confirmar">Está tudo certo com os meus valores</button></div></div>
+    <form autocomplete="off" id="form-custos">
+      <fieldset>
+        <legend>Filamentos</legend>
+        <div class="itens" id="c-filamentos"></div>
+        <div><button type="button" class="leve" id="mais-filamento">Adicionar filamento</button></div>
+        <div><label class="rotulo" for="c-filamento">O que eu mais uso</label><select id="c-filamento"></select><p class="dica" style="margin-top:6px">As peças que chegam por link são calculadas com ele.</p></div>
+        <div><label class="rotulo" for="c-petgTempo">Tempo a mais em PETG</label><p class="dica">Os sites quase sempre mostram o tempo em PLA. Compare com uma impressão sua e ajuste.</p><span class="caixa"><input id="c-petgTempo" data-cfg="petgTempo" inputmode="decimal"><i>%</i></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Impressora e energia</legend>
+        <div><label class="rotulo" for="c-nome">Impressora</label><span class="caixa"><input id="c-nome" data-cfg="impressora.nome" data-texto></span></div>
+        <div class="duas">
+          <div><label class="rotulo" for="c-preco">Quanto custou</label><span class="caixa"><i>R$</i><input id="c-preco" data-cfg="impressora.preco" data-reais inputmode="decimal"></span></div>
+          <div><label class="rotulo" for="c-vida">Horas de vida útil</label><span class="caixa"><input id="c-vida" data-cfg="impressora.vida" inputmode="numeric"><i>h</i></span></div>
+          <div><label class="rotulo" for="c-manutencao">Manutenção por hora</label><span class="caixa"><i>R$</i><input id="c-manutencao" data-cfg="impressora.manutencao" data-reais inputmode="decimal"></span></div>
+          <div><label class="rotulo" for="c-watts">Consumo</label><span class="caixa"><input id="c-watts" data-cfg="impressora.watts" inputmode="numeric"><i>W</i></span></div>
+        </div>
+        <div><label class="rotulo" for="c-energia">Energia, com impostos</label><p class="dica">Na conta de luz, divida o total pelos kWh do mês.</p><span class="caixa"><i>R$</i><input id="c-energia" data-cfg="energia" data-reais inputmode="decimal"><i>por kWh</i></span></div>
+      </fieldset>
+      <fieldset class="larga">
+        <legend>Trabalho, perdas e lucro</legend>
+        <div class="duas">
+          <div><label class="rotulo" for="c-maoDeObra">Sua hora de trabalho</label><span class="caixa"><i>R$</i><input id="c-maoDeObra" data-cfg="maoDeObra" data-reais inputmode="decimal"></span></div>
+          <div><label class="rotulo" for="c-trabalho">Trabalho por impressão</label><span class="caixa"><input id="c-trabalho" data-cfg="trabalho" inputmode="numeric"><i>min</i></span></div>
+          <div><label class="rotulo" for="c-perdas">Impressões perdidas</label><span class="caixa"><input id="c-perdas" data-cfg="perdas" inputmode="decimal"><i>%</i></span></div>
+          <div><label class="rotulo" for="c-lucro">Lucro sobre o custo</label><span class="caixa"><input id="c-lucro" data-cfg="lucro" inputmode="decimal"><i>%</i></span></div>
+        </div>
+        <div class="curto"><label class="rotulo" for="c-canal">Onde eu mais vendo</label><select id="c-canal"></select></div>
+      </fieldset>
+      <fieldset class="larga">
+        <legend>Taxas de cada canal de venda</legend>
+        <p class="dica">Tabela da Shopee de outubro de 2026. No Mercado Livre, o custo fixo e o frete mudam com o peso e o preço: confira na calculadora deles antes de anunciar.</p>
+        <div id="c-canais"></div>
+        <div><button type="button" class="leve" id="mais-canal">Adicionar canal</button></div>
+      </fieldset>
+    </form>
+  </section>
+</main>
+
+<div class="barra" id="barra" hidden><span><b id="b-preco"></b><small id="b-lucro"></small></span><button type="button" class="botao cheio" id="b-salvar">Salvar peça</button></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script src="calculo.js"></script>
+<script src="leitor.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>
