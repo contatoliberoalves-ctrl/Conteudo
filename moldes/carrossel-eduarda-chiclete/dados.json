@@ -73,7 +73,7 @@
   },
   {
     "id": "artigo-mestrado-v1",
-    "titulo": "Artigo do mestrado publicado · v1 (pessoa)",
+    "titulo": "Artigo do mestrado publicado · v1 (pessoa + título)",
     "slides": [
       {
         "tipo": "fotoCheia",
@@ -84,84 +84,39 @@
         "baixoPessoa": -230,
         "kicker": "Para fechar o ano",
         "titulo": "Artigo\n{publicado}!",
-        "texto": "Escrito durante o mestrado. Obrigada, Prof. Alexandre Saldanha!"
+        "texto": "**“Responsabilidade civil pela não realização de espetáculos”**\nArtefactum · v. 25, n. 17 (2026)"
       }
     ]
   },
   {
     "id": "artigo-mestrado-v2",
-    "titulo": "Artigo do mestrado publicado · v2 (foto de fundo)",
+    "titulo": "Artigo do mestrado publicado · v2 (foto de fundo + título)",
     "slides": [
       {
         "tipo": "fotoCheia",
         "foto": "eduarda-rindo.jpg",
         "estiloFoto": "fundo",
         "fundo": "vinho",
-        "kicker": "Para fechar o ano",
-        "titulo": "Mais um passo\n{no mestrado}",
-        "texto": "Artigo publicado! Obrigada pela orientação, Prof. Alexandre Saldanha."
+        "kicker": "Artigo publicado",
+        "titulo": "Responsabilidade civil pela não realização de {espetáculos}",
+        "ts": 96,
+        "texto": "Escrito no mestrado, com o meu orientador, Prof. Alexandre Saldanha. Artefactum · v. 25, n. 17 (2026)."
       }
     ]
   },
   {
     "id": "artigo-mestrado-v3",
-    "titulo": "Artigo do mestrado publicado · v3 (ficha)",
+    "titulo": "Artigo do mestrado publicado · v3 (print do artigo)",
     "slides": [
       {
-        "tipo": "ficha",
-        "foto": "eduarda-blazer.jpg",
-        "fundo": "rosa",
-        "titulo": "{Publicado}!",
-        "campos": [
-          [
-            "Publicação",
-            "Artigo científico"
-          ],
-          [
-            "Origem",
-            "Mestrado"
-          ],
-          [
-            "Orientação",
-            "Prof. Alexandre Saldanha"
-          ],
-          [
-            "Assinatura",
-            "Duda"
-          ]
-        ],
-        "texto": "Muito feliz por mais esse passo."
-      }
-    ]
-  },
-  {
-    "id": "artigo-mestrado-v4",
-    "titulo": "Artigo do mestrado publicado · v4 (tipográfico)",
-    "slides": [
-      {
-        "tipo": "capa",
+        "tipo": "filme",
         "fundo": "rosa",
         "kicker": "Para fechar o ano",
-        "titulo": "Artigo do\nmestrado\n{publicado}",
-        "texto": "Obrigada ao meu orientador, **Prof. Alexandre Saldanha**.",
-        "botao": "Mais um passo na trajetória acadêmica (*)"
-      }
-    ]
-  },
-  {
-    "id": "artigo-mestrado-v5",
-    "titulo": "Artigo do mestrado publicado · v5 (pasta)",
-    "slides": [
-      {
-        "tipo": "pasta",
-        "fundo": "creme",
-        "kicker": "Publicação",
-        "titulo": "Fechando\no ano com\n{artigo publicado}",
-        "itens": [
-          "Escrito durante o **mestrado**",
-          "Orientação do **Prof. Alexandre Saldanha**",
-          "Mais um passo na **trajetória acadêmica**"
-        ]
+        "titulo": "Artigo\n{publicado}!",
+        "foto": "print-artigo-artefactum.png",
+        "contain": true,
+        "legendaFoto": "Artefactum, 2026",
+        "texto": "Escrito durante o mestrado. Obrigada, **Prof. Alexandre Saldanha**!"
       }
     ]
   },
