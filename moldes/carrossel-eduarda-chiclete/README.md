@@ -46,4 +46,5 @@ Marcação: `**negrito**`, `{destaque}` (na cor de destaque do fundo: rosa no cr
 | `filme` | cena de filme (ou foto) num quadro branco inclinado com fita: `kicker`, `titulo`, `foto`, `fotoPos`, `legendaFoto` (nome do filme, em cursiva), `texto`, `nota` (moldura vinho embaixo) |
 | `tira` | tira de cabine de fotos à direita, 2 ou 3 fotos: `fotos` = `[{foto, rotulo, fotoPos}]`; à esquerda `kicker`, `titulo`, `texto` numa nuvem (`nuvem: false` tira). Viagens, pessoas, bastidores |
 | `trio` | três fotos lado a lado com alças de seleção: `fotos` = `[{foto, rotulo, fotoPos}]`, `duotom`; `kicker` e `titulo` em cima, `texto` embaixo |
+| `mapa` | mapa mental: `kicker`, `titulo`, `centro` (texto no asterisco central), `ramos` (4 a 6 `{titulo, itens}`, 1 a 3 linhas curtas cada), `alturaMapa` (padrão 800) |
 | `cta` | `kicker`, `titulo`, `texto`, `botao`, `foto` (quadro à direita) |

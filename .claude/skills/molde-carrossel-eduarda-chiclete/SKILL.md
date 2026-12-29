@@ -10,7 +10,7 @@ Pasta: `moldes/carrossel-eduarda-chiclete/`. O visual está em `template.mjs`; p
 ## Regras da marca
 - **Siga as referências.** Antes de criar ou mudar um post, leia `moldes/carrossel-eduarda-chiclete/REFERENCIAS.md` (regras e as 20 telas; as imagens ficam em `referencias/`, fora do git). Mudar só se for para melhor. Depois de gerar, rode a revisão (agente `revisor-eduarda`, em `.claude/agents/`) e aplique o que ele apontar antes de mostrar.
 - **Fotos dela (prioridade).** Sempre na cor natural, sem filtro. Em `fotoCheia` (ou `capa`) com `foto: "eduarda-<nome>.jpg"`, escolha `estiloFoto`:
-  - `pessoa`: ela recortada à direita (ou `fotoLado: "esq"`), título enorme do outro lado, caixa tracejada com o `texto` em cima, blocos rosa na borda e flor rosa no pé (ref. "Seja bem-vinda").
+  - `pessoa`: ela recortada à direita (ou `fotoLado: "esq"`); do outro lado, num bloco só, o `kicker`, o título enorme e a caixa tracejada com o `texto` logo abaixo (nunca texto solto no topo com o título longe); blocos rosa na borda e flor rosa no pé (ref. "Seja bem-vinda"). Com `eduarda-blazer.jpg`, use `alturaPessoa: 1180, baixoPessoa: -230`.
   - `apresenta`: ela grande no centro, título branco em caixa alta sobre o corpo (nunca o rosto), caixa tracejada com o `texto` ao lado, flor rosa atrás, amostras de cor e microtexto (ref. "Eu sou a Dani"). Use em fundo `creme`.
   - `fundo`: a foto inteira ocupando a tela, degradê vinho embaixo e o texto em cima do degradê; o rosto fica no terço de cima (enquadramento automático pelo rosto). Use `fundo: "vinho"`.
   - sem `estiloFoto`: retrato 4:5 em moldura branca com alças.
@@ -23,6 +23,9 @@ Pasta: `moldes/carrossel-eduarda-chiclete/`. O visual está em `template.mjs`; p
 - **Use as fotos.** O feed dela vive de imagem: capas com foto dela, de filme ou de viagem em `fotoCheia`; cenas de filme em `filme`; viagens e pessoas em `tira` e `trio`. Lista das fotos em `fotos/LEIA.md`.
 - **Nada de texto em cima do rosto.** Foto dela vai sempre num quadro próprio (`fotoCheia`, `filme`, `tira`, `trio`, `foto`, `cta` com `foto`); o texto fica no painel ao lado ou embaixo. Nas capas, só fotos em que ela aparece sozinha.
 - **Textos jurídicos**: artigos, prazos, valores e gabaritos exatamente como no material de origem. Não invente datas, preços nem números. Se o assunto depende de prazo do Exame (inscrição, repescagem), confira se a data já passou e avise o usuário.
+
+## Mapa mental
+Tipo `mapa`: asterisco central com o tema e 4 a 6 cards ligados por linhas. Até 3 linhas curtas por card (negrito no prazo ou artigo). Bom para revisão de 1ª fase (prazos, quem responde, requisitos).
 
 ## Limites que cabem
 - Capa sem foto: até ~6 linhas de título no tamanho padrão (132). Com foto: título de até ~4 linhas curtas.

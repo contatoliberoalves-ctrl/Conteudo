@@ -29,7 +29,7 @@ const browser = await chromium.launch(launch);
 
 let problemas = 0;
 for (const c of dados) {
-  if (filtro && c.id !== filtro) continue;
+  if (filtro && !filtro.split(',').some(f => f.endsWith('*') ? c.id.startsWith(f.slice(0, -1)) : c.id === f)) continue;
   const nomes = new Set();
   for (const s of c.slides) { for (const k of ['foto', 'foto2']) if (s[k]) nomes.add(s[k]); for (const x of s.fotos || []) if (x.foto) nomes.add(x.foto); }
   const imgs = {};

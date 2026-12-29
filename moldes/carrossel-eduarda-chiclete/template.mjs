@@ -61,10 +61,12 @@ function fotoLayout(s, f, imgs, ehCapa) {
   const lado = s.fotoLado === 'esq' ? 'esq' : 'dir', caixa = s.texto || s.kicker;
   const est = s.estiloFoto, P = imgs['#p:' + s.foto], O = imgs['#o:' + s.foto], info = imgs['#info:' + s.foto];
   // ela recortada ao lado do título, como em "Seja bem-vinda!" (referência 21)
+  // ela recortada ao lado do título, como em "Seja bem-vinda!" (referência 21). Kicker, título e caixa tracejada
+  // ficam juntos, num bloco só, do lado oposto ao dela (nada de texto solto no topo e título lá embaixo).
   if (est === 'pessoa' && P) return `<div class="ps-blocos"><i></i><i></i></div>${ast(COR.rosa, 'ps-ast')}
-    ${s.texto ? `<div class="tracejado ps-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p></div>` : ''}
     <img class="ps-img ${s.fotoLado === 'esq' ? 'esq' : ''}" src="${P}" style="${s.alturaPessoa ? `height:${s.alturaPessoa}px;bottom:${s.baixoPessoa ?? -40}px` : ''}">
-    <div class="area ps-tit ${s.fotoLado === 'esq' ? 'esq' : ''}" data-area>${tit(s.titulo, s.ts || 136)}${par(s.sub, 'txt ps-sub')}</div>`;
+    <div class="area ps-tit ${s.fotoLado === 'esq' ? 'esq' : ''}" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 136)}${par(s.sub, 'txt ps-sub')}
+      ${s.texto ? `<div class="tracejado ps-box">${ast(COR.vinho, 'tr-ast')}<p data-corpo>${fmt(s.texto)}</p></div>` : ''}</div>`;
   // ela grande no centro, título branco em cima do corpo, nunca do rosto (referência 22, "Eu sou a Dani")
   if (est === 'apresenta' && P) return `${ast(COR.rosa, 'ap-ast')}<div class="ap-cores"><i></i><i></i><i></i></div>${micro(s.titulo, 'ap-micro')}
     <img class="ap-img" src="${P}">
@@ -200,6 +202,19 @@ function corpo(s, c, imgs, n, total, avisos) {
         ${s.itens ? `<div class="st-itens">${s.itens.map(i => `<p data-corpo>${fmt(i)}</p>`).join('')}</div>` : ''}${s.espaco ? `<div class="st-vao" style="height:${s.espaco}px"></div>` : ''}${s.nota ? sel(s.nota, 'cheio centro') : ''}</div>
         <p class="st-arroba">@eduardacaraciolo</p>`;
     }
+    case 'mapa': {
+      // mapa mental: nó central (asterisco) e 4 a 6 ramos ligados por linhas; cada ramo é um card com título e 1 a 3 linhas
+      const R = (s.ramos || []).slice(0, 6), W = 912, H = s.alturaMapa || 800, seis = R.length > 4;
+      const cw = seis ? 330 : 360, fr = seis ? [0.13, 0.5, 0.87] : [0.2, 0.8];
+      const pos = R.map((_, k) => ({ x: k % 2 ? W - cw : 0, y: H * fr[Math.floor(k / 2)] }));
+      if (R.length === 5) pos[4] = { x: (W - cw) / 2, y: H * 0.87 };
+      const cx = W / 2, cy = R.length === 5 ? H * 0.4 : H / 2;
+      const linhas = pos.map(p => `<path d="M${cx} ${cy} C ${cx} ${p.y}, ${cx} ${p.y}, ${p.x < cx ? p.x + cw - 10 : p.x + 10} ${p.y}"/>`).join('');
+      return `<div class="area mapa-cima" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 96)}</div>
+        <div class="mapa" style="height:${H}px"><svg class="mp-lin" viewBox="0 0 ${W} ${H}">${linhas}</svg>
+          ${R.map((r, k) => `<div class="mp-card c${k % 3} ${k % 2 ? 'dir' : 'esq'}" style="left:${pos[k].x}px;top:${pos[k].y}px;width:${cw}px"><h4>${fmt(r.titulo)}</h4>${(r.itens || []).map(i => `<p>${fmt(i)}</p>`).join('')}</div>`).join('')}
+          <div class="mp-centro" style="left:${cx}px;top:${cy}px">${ast(COR.rosa, 'mp-ast')}<span>${fmt(s.centro)}</span></div></div>`;
+    }
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
         <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
@@ -227,7 +242,7 @@ export function renderCarrossel(c) {
     const f = FUNDOS[fundo] || FUNDOS.creme;
     const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
     const temR = ['pessoa', 'apresenta', 'fundo'].includes(s.estiloFoto) && s.foto && imgs['#p:' + s.foto] !== undefined;
-    return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''}" style="left:${i * 1080}px;${estilo}">
+    return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''} ${s.estiloFoto ? 'ef-' + s.estiloFoto : ''}" style="left:${i * 1080}px;${estilo}">
       <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
       ${corpo(s, c, imgs, n, total, avisos)}
       <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span></footer>
@@ -485,7 +500,7 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .area.rc-txt{width:500px}
 .sel p{text-wrap:balance}
 .tem-r .rod span,.tem-r .rod em{background:transparent}
-.tem-r .rod span{display:none}
+.tem-r.ef-pessoa .rod span,.tem-r.ef-apresenta .rod span{display:none}
 .texto.centro{align-items:center;text-align:center}
 .lista.duas .itens{grid-template-columns:1fr 1fr;column-gap:40px}
 .lista .sel.k,.texto .sel.k{margin-bottom:4px}
@@ -651,4 +666,27 @@ body.story,.story .slide{height:1920px}
 .story .t-story .st-arroba{color:var(--tit)}
 
 .area.st.com-foto{top:900px}
+
+/* pessoa: bloco único (kicker, título e caixa juntos) */
+.area.ps-tit{top:190px;bottom:150px;justify-content:center;gap:26px}
+.ps-tit .tracejado{position:relative;left:auto;top:auto;width:auto;align-self:flex-start;margin-top:8px;max-width:100%}
+.ps-tit .tracejado p{font-size:36px}
+.ps-tit .sel.k{margin-bottom:-4px}
+/* mapa mental */
+.area.mapa-cima{top:165px;bottom:auto;height:250px;justify-content:center;gap:18px}
+.mapa{position:absolute;left:84px;right:84px;top:440px;z-index:2}
+.mp-lin{position:absolute;inset:0;width:100%;height:100%}
+.mp-lin path{fill:none;stroke:var(--tit);stroke-width:5;stroke-linecap:round}
+.mp-card{position:absolute;transform:translateY(-50%) rotate(var(--r,0deg));background:#fff;border:3px solid ${COR.vinho};border-radius:22px;box-shadow:10px 10px 0 var(--card);padding:22px 24px;display:flex;flex-direction:column;gap:8px;color:${COR.tinta}}
+.mp-card h4{align-self:flex-start;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;background:${COR.rosa};color:${COR.vinho};padding:7px 14px;border-radius:12px;margin-bottom:4px}
+.mp-card.c1 h4{background:${COR.vinho};color:#fff}.mp-card.c2 h4{background:${COR.blush};color:${COR.vinho}}
+.mp-card p{font-size:26px;line-height:1.18;letter-spacing:-.015em}.mp-card p b{font-weight:800;color:${COR.vinho}}
+.f-vinho .mp-card{box-shadow:10px 10px 0 ${COR.rosa}}
+.mp-card.c1{--r:1.2deg}.mp-card.c2{--r:-1deg}.mp-card.c0{--r:-.6deg}
+.mp-centro{position:absolute;transform:translate(-50%,-50%);width:270px;height:270px;display:grid;place-items:center;z-index:3}
+.mp-centro .mp-ast{position:absolute;inset:0;width:100%;height:100%}
+.mp-centro span{position:relative;font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:.95;color:${COR.vinho};text-align:center;max-width:170px}
+.f-rosa .mp-centro .mp-ast rect{fill:${COR.vinho}}.f-rosa .mp-centro span{color:#fff}
+
+.t-item .area.item>.tit{margin-bottom:22px}
 `;
