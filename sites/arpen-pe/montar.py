@@ -1,6 +1,8 @@
 # Monta o site da ARPEN-PE a partir de src/: gera index.html (site completo, pronto para hospedar junto
 # com a pasta img/) e previa.html (prévia no claude.ai, sem doctype/html/head/body; fica fora do git).
+# Gera também sw.js (serviço do aplicativo, a partir de src/sw.js) com a lista de arquivos a guardar e a versão da montagem.
 # Uso: python3 sites/arpen-pe/montar.py
+import hashlib, json
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -9,7 +11,7 @@ TITULO = 'ARPEN Pernambuco'
 FONTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600'
           '&family=Instrument+Sans:wght@400..700&display=swap">')
-ORDEM = ['base.js', 'dados.js', 'publico.js', 'membros.js', 'painel.js', 'rota.js']
+ORDEM = ['base.js', 'dados.js', 'publico.js', 'membros.js', 'painel.js', 'rota.js', 'app.js']
 
 css = (SRC / 'site.css').read_text()
 corpo = (SRC / 'corpo.html').read_text()
@@ -23,9 +25,23 @@ miolo = f'{FONTES}\n<style>\n{css}</style>\n{corpo}'
     f'<title>{TITULO}</title>\n'
     '<meta name="description" content="Informação, cidadania e formação para o registro civil de Pernambuco.">\n'
     '<meta name="theme-color" content="#006B4F">\n'
-    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'%3E%3Ccircle cx=\'20\' cy=\'20\' r=\'20\' fill=\'%23006B4F\'/%3E%3Cpath d=\'M11 26c0-6 4-11 9-11s9 5 9 11\' fill=\'none\' stroke=\'%23fff\' stroke-width=\'3\' stroke-linecap=\'round\'/%3E%3Ccircle cx=\'28\' cy=\'11\' r=\'3\' fill=\'%23F6C544\'/%3E%3C/svg%3E">\n'
+    '<link rel="manifest" href="manifest.webmanifest">\n'
+    '<link rel="icon" type="image/png" sizes="32x32" href="icones/icone-32.png">\n'
+    '<link rel="apple-touch-icon" href="icones/icone-apple-180.png">\n'
+    '<meta name="mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-title" content="ARPEN PE">\n'
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     f'</head>\n<body>\n{miolo}<script>\n{js}</script>\n</body>\n</html>\n')
 (AQUI / 'previa.html').write_text(
     f'<title>{TITULO}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{miolo}'
     f'<script>window.ARPEN_PREVIA = true;</script>\n<script>\n{js}</script>\n')
+# Serviço do aplicativo: guarda a página, o manifesto, os ícones e as imagens (vídeos ficam de fora).
+guardar = ['./', 'index.html', 'manifest.webmanifest'] + sorted(
+    f'{pasta}/{a.name}' for pasta in ('icones', 'img') for a in (AQUI / pasta).iterdir()
+    if a.suffix.lower() in ('.png', '.webp', '.svg', '.jpg', '.jpeg'))
+marca = hashlib.sha1()
+for nome in guardar[1:]:
+    marca.update((AQUI / nome).read_bytes())
+(AQUI / 'sw.js').write_text((SRC / 'sw.js').read_text().replace('__VERSAO__', marca.hexdigest()[:10]).replace('__ARQUIVOS__', json.dumps(guardar)))
 print('index.html e previa.html gerados:', round((AQUI / 'index.html').stat().st_size / 1024), 'KB')

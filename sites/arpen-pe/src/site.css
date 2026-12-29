@@ -425,3 +425,14 @@ dialog#janela { border: 0; padding: 0; border-radius: 26px; width: min(600px, ca
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* ---------- Versão aplicativo: convite de instalação, sem internet e tela cheia no celular ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+.instalar { position: fixed; z-index: 60; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100% - 28px)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 14px 12px 14px 14px; background: var(--branco); border: 1px solid var(--linha); border-radius: 20px; box-shadow: 0 24px 50px -18px rgba(4, 38, 29, .45); animation: sobe-instalar .55s var(--mola) both; }
+.instalar img { border-radius: 12px; display: block; } .instalar strong { display: block; font-size: 15px; line-height: 1.25; } .instalar small { display: block; color: var(--mudo); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.instalar-x { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--mudo); } .instalar-x:hover { background: var(--papel); color: var(--tinta); } .instalar-x .ico { width: 18px; height: 18px; }
+@keyframes sobe-instalar { from { opacity: 0; transform: translateY(18px); } }
+.sem-rede body::before { content: 'Sem internet'; position: fixed; z-index: 95; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% 0; background: var(--tinta); color: #fff; font: 600 12.5px var(--texto); padding: 6px 14px; border-radius: 999px; pointer-events: none; }
+.instalado body { overscroll-behavior-y: none; } .instalado .topo, .instalado .app-topo { padding-top: env(safe-area-inset-top, 0px); }
+.instalado, .instalado body { background: var(--noite); } .instalado #app { background: var(--papel); }
+@media (max-width: 1080px) { .instalar { right: 14px; left: 14px; width: auto; } .app-modo .instalar { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } }

@@ -6,7 +6,13 @@
 <title>ARPEN Pernambuco</title>
 <meta name="description" content="Informação, cidadania e formação para o registro civil de Pernambuco.">
 <meta name="theme-color" content="#006B4F">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23006B4F'/%3E%3Cpath d='M11 26c0-6 4-11 9-11s9 5 9 11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='11' r='3' fill='%23F6C544'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/icone-32.png">
+<link rel="apple-touch-icon" href="icones/icone-apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARPEN PE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap">
@@ -438,6 +444,17 @@ dialog#janela { border: 0; padding: 0; border-radius: 26px; width: min(600px, ca
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* ---------- Versão aplicativo: convite de instalação, sem internet e tela cheia no celular ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+.instalar { position: fixed; z-index: 60; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100% - 28px)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 14px 12px 14px 14px; background: var(--branco); border: 1px solid var(--linha); border-radius: 20px; box-shadow: 0 24px 50px -18px rgba(4, 38, 29, .45); animation: sobe-instalar .55s var(--mola) both; }
+.instalar img { border-radius: 12px; display: block; } .instalar strong { display: block; font-size: 15px; line-height: 1.25; } .instalar small { display: block; color: var(--mudo); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.instalar-x { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--mudo); } .instalar-x:hover { background: var(--papel); color: var(--tinta); } .instalar-x .ico { width: 18px; height: 18px; }
+@keyframes sobe-instalar { from { opacity: 0; transform: translateY(18px); } }
+.sem-rede body::before { content: 'Sem internet'; position: fixed; z-index: 95; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50% 0; background: var(--tinta); color: #fff; font: 600 12.5px var(--texto); padding: 6px 14px; border-radius: 999px; pointer-events: none; }
+.instalado body { overscroll-behavior-y: none; } .instalado .topo, .instalado .app-topo { padding-top: env(safe-area-inset-top, 0px); }
+.instalado, .instalado body { background: var(--noite); } .instalado #app { background: var(--papel); }
+@media (max-width: 1080px) { .instalar { right: 14px; left: 14px; width: auto; } .app-modo .instalar { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } }
 </style>
 <a class="pular" href="#app">Pular para o conteúdo</a>
 <header class="topo" id="topo">
@@ -1736,6 +1753,78 @@ window.addEventListener('pagehide', () => Eu.gravar());
 document.documentElement.classList.add('js');
 Banco.ler(); Eu.ler();
 Rota.pintar();
+
+/* Versão aplicativo: instalar na tela inicial, funcionar sem internet e avisar quando há versão nova.
+   Só vale no site hospedado (https ou localhost); na prévia e em file:// nada disto é ligado. */
+const App = {
+  chave: 'arpen-pe-app-v1',
+  convite: null, // evento do navegador que abre a instalação (Chrome, Edge, Android)
+  instalado: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+  ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+  guardado() { try { return JSON.parse(localStorage.getItem(this.chave)) || {}; } catch { return {}; } },
+  guardar(d) { try { localStorage.setItem(this.chave, JSON.stringify(Object.assign(this.guardado(), d))); } catch { /* segue */ } },
+  podeInstalar() { return !this.instalado && !PREVIA && (!!this.convite || this.ios); },
+  /* O convite aparece só na área do aluno, no painel e na tela de entrar, e some por 30 dias se for dispensado. */
+  pintar() {
+    const onde = document.body.classList.contains('app-modo') || !!$('#app .entrar');
+    const dispensado = Date.now() - (this.guardado().dispensou || 0) < 30 * 864e5;
+    let el = $('#instalar');
+    if (!this.podeInstalar() || !onde || dispensado) return el?.remove();
+    if (el) return;
+    el = document.createElement('aside');
+    el.id = 'instalar'; el.className = 'instalar'; el.setAttribute('aria-label', 'Instalar o aplicativo');
+    el.innerHTML = `<img src="icones/icone-192.png" alt="" width="44" height="44">
+      <div><strong>ARPEN Capacita no seu celular</strong><small>${this.convite ? 'Abra as aulas direto da tela inicial, como um aplicativo.' : 'Toque em Compartilhar e depois em “Adicionar à Tela de Início”.'}</small></div>
+      ${this.convite ? '<button type="button" class="bt bt-verde bt-p" data-app="instalar"><span>Instalar</span></button>' : ''}
+      <button type="button" class="instalar-x" data-app="dispensar" aria-label="Agora não">${ico('x')}</button>`;
+    document.body.append(el);
+  },
+  async instalar() {
+    if (!this.convite) return;
+    this.convite.prompt();
+    const { outcome } = await this.convite.userChoice;
+    this.convite = null;
+    if (outcome !== 'accepted') this.guardar({ dispensou: Date.now() });
+    this.pintar();
+  },
+  rede() {
+    const fora = !navigator.onLine;
+    if (fora !== document.documentElement.classList.contains('sem-rede')) {
+      document.documentElement.classList.toggle('sem-rede', fora);
+      if (this.jaViuRede) aviso(fora ? 'Sem internet. O que já foi aberto continua disponível.' : 'Conexão de volta.');
+    }
+    this.jaViuRede = true;
+  },
+  async ligar() {
+    document.documentElement.classList.toggle('instalado', this.instalado);
+    this.rede();
+    addEventListener('online', () => this.rede()); addEventListener('offline', () => this.rede());
+    addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); this.convite = ev; this.pintar(); });
+    addEventListener('appinstalled', () => { this.instalado = true; this.convite = null; this.pintar(); aviso('Aplicativo instalado.'); });
+    new MutationObserver(() => this.pintar()).observe($('#app'), { childList: true }); // cada troca de tela
+    document.addEventListener('click', ev => {
+      const el = ev.target.closest('[data-app]'); if (!el) return;
+      if (el.dataset.app === 'instalar') this.instalar();
+      if (el.dataset.app === 'dispensar') { this.guardar({ dispensou: Date.now() }); this.pintar(); }
+    });
+    this.pintar();
+    if (PREVIA || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js');
+      const oferecer = sw => aviso('Há uma versão nova do portal.', { rotulo: 'Atualizar', fazer: () => sw.postMessage('atualizar') });
+      if (reg.waiting && navigator.serviceWorker.controller) oferecer(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const novo = reg.installing;
+        novo?.addEventListener('statechange', () => { if (novo.state === 'installed' && navigator.serviceWorker.controller) oferecer(novo); });
+      });
+      let recarregou = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recarregou && this.pediuTroca) { recarregou = true; location.reload(); } });
+      navigator.serviceWorker.addEventListener('message', ev => { if (ev.data === 'trocando') this.pediuTroca = true; });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    } catch { /* sem aplicativo instalado o site funciona igual */ }
+  },
+};
+App.ligar();
 </script>
 </body>
 </html>
