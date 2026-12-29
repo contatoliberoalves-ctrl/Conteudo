@@ -139,7 +139,7 @@ function corpo(s, c, imgs, n, total, avisos) {
       return `<div class="area dado" data-area>${sob(s.kicker)}<div class="numero" data-titulo style="font-size:${s.tn || 250}px">${fmt(s.numero)}</div>${tit(s.titulo, s.ts || 64)}${par(s.texto)}${s.fonte ? `<p class="fonte">${fmt(s.fonte)}</p>` : ''}</div>`;
     case 'foto': {
       const f = F('foto');
-      return `<div class="area foto-s" data-area>${tit(s.titulo, s.ts || 72)}<div class="foto-g">${foto(f, 'moldura grande', s)}</div>${sel(s.legenda, 'cheio leg')}</div>`;
+      return `<div class="area foto-s" data-area>${tit(s.titulo, s.ts || 72)}<div class="foto-g">${foto(f, 'moldura grande' + (s.fotoLargo ? ' largo' : ''), s)}</div>${sel(s.legenda, 'cheio leg')}</div>`;
     }
     case 'fotoCheia':
       return fotoLayout(s, F('foto'), imgs, false);
@@ -243,7 +243,7 @@ export function renderCarrossel(c) {
     const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
     const temR = ['pessoa', 'apresenta', 'fundo'].includes(s.estiloFoto) && s.foto && imgs['#p:' + s.foto] !== undefined;
     return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''} ${s.estiloFoto ? 'ef-' + s.estiloFoto : ''}" style="left:${i * 1080}px;${estilo}">
-      <header class="cab"><p>Eduarda Caraciolo${c.semCargo ? '' : '<b>Advogada · Civil e ECA</b>'}</p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
+      <header class="cab"><p>Eduarda Caraciolo${c.semCargo ? '' : '<b>Advogada · Civil e ECA</b>'}</p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span>${c.semArea ? '<p class="dir"></p>' : '<p class="dir">Direito Civil<b>para a OAB</b></p>'}</header>
       ${corpo(s, c, imgs, n, total, avisos)}
       <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : (c.semSalva ? '' : 'salva este post')}</span></footer>
     </section>`;
@@ -689,4 +689,7 @@ body.story,.story .slide{height:1920px}
 .f-rosa .mp-centro .mp-ast rect{fill:${COR.vinho}}.f-rosa .mp-centro span{color:#fff}
 
 .t-item .area.item>.tit{margin-bottom:22px}
+
+.foto-s .foto-g:has(.largo){flex:none;align-items:center}.foto-s .foto-g .moldura.largo{width:100%;height:auto;aspect-ratio:900/670}.foto-s .foto-g .largo img{padding:14px}
+.foto-s:has(.largo){justify-content:center}
 `;

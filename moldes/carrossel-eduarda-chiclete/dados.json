@@ -108,6 +108,7 @@
     "id": "artigo-mestrado-v3",
     "titulo": "Artigo do mestrado publicado · v3 (print do artigo)",
     "semCargo": true,
+    "semArea": true,
     "semSalva": true,
     "slides": [
       {
@@ -118,6 +119,43 @@
         "foto": "print-artigo-artefactum.png",
         "contain": true,
         "legendaFoto": "Artefactum, 2026"
+      }
+    ]
+  },
+  {
+    "id": "artigo-mestrado-v4",
+    "titulo": "Artigo do mestrado publicado · v4 (janela, vinho)",
+    "semCargo": true,
+    "semArea": true,
+    "semSalva": true,
+    "slides": [
+      {
+        "tipo": "fotoCheia",
+        "fundo": "vinho",
+        "foto": "print-artigo-artefactum.png",
+        "contain": true,
+        "janela": "artefactum-2026",
+        "kicker": "Para fechar o ano",
+        "titulo": "Artigo {publicado}!"
+      }
+    ]
+  },
+  {
+    "id": "artigo-mestrado-v5",
+    "titulo": "Artigo do mestrado publicado · v5 (print + título)",
+    "semCargo": true,
+    "semArea": true,
+    "semSalva": true,
+    "slides": [
+      {
+        "tipo": "foto",
+        "fundo": "creme",
+        "foto": "print-artigo-artefactum.png",
+        "contain": true,
+        "fotoLargo": true,
+        "titulo": "Artigo {publicado}!",
+        "ts": 110,
+        "legenda": "**“Responsabilidade civil pela não realização de espetáculos”**\nArtefactum, 2026"
       }
     ]
   },

@@ -21,7 +21,7 @@ Nomes das fotos baixadas do Drive e de onde vêm: `fotos/LEIA.md`.
 Fotos da Eduarda ficam fora do git (repositório público). O render procura em `fotos/` e `imagens/` deste molde e dos outros moldes dela. Nomes e originais no Drive: `../carrossel-eduarda-pop/fotos/LEIA.md`. Nada de texto em cima do rosto: a foto fica sempre num quadro próprio, com o texto ao lado ou embaixo.
 
 ## dados.json
-Lista de posts: `id`, `titulo` (nome na galeria), `selo` (opcional, texto da estrela do cabeçalho), `semCargo` (tira "Advogada · Civil e ECA" do cabeçalho), `semSalva` (tira o "salva este post" do último slide), `origem` (post antigo de onde veio) e `slides`.
+Lista de posts: `id`, `titulo` (nome na galeria), `selo` (opcional, texto da estrela do cabeçalho), `semCargo` (tira "Advogada · Civil e ECA" do cabeçalho), `semArea` (tira "Direito Civil para a OAB"), `semSalva` (tira o "salva este post" do último slide), `origem` (post antigo de onde veio) e `slides`.
 
 Todo slide aceita `fundo`: `creme`, `blush`, `rosa` ou `vinho` (padrão: capa rosa, CTA vinho, o resto creme) e `ts` (tamanho do título).
 
@@ -39,7 +39,7 @@ Marcação: `**negrito**`, `{destaque}` (na cor de destaque do fundo: rosa no cr
 | `gabarito` | `kicker`, `titulo`, `itens` (numerados a partir de `inicio` + 1), `texto` |
 | `pergunta` | `kicker`, `titulo`, `quem`, `fala` (mensagem branca), `resposta` (mensagem da Eduarda), `nota` (`["5,40", "7,00"]`), `texto` |
 | `dado` | `kicker`, `numero` (gigante; `tn` = tamanho), `titulo`, `texto`, `fonte` |
-| `foto` | `titulo`, `foto`, `fotoPos`, `duotom`, `legenda` (moldura vinho embaixo da foto) |
+| `foto` | `titulo`, `foto`, `fotoPos`, `duotom`, `contain`, `fotoLargo` (quadro paisagem, para print de página), `legenda` (moldura vinho embaixo da foto) |
 | `compara` | `kicker`, `titulo`, `a` e `b` (`{titulo, itens}`), `texto` |
 | `destaque` | `titulo`, `texto` (asterisco grande em cima; bom para frase solta e pergunta final) |
 | `fotoCheia` | foto de ponta a ponta abaixo do cabeçalho (`foto`, `fotoPos`, `duotom`, `fotoAltura`, padrão 700; `fotoEmbaixo: true` inverte), `legendaFoto` (etiqueta no canto da foto), `selo2`; texto num painel liso: `kicker`, `titulo`, `texto`. Capa com foto dela, de filme ou de viagem |
