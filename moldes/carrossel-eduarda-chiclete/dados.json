@@ -848,6 +848,166 @@
     ]
   },
   {
+    "id": "story-quiz-civil",
+    "formato": "story",
+    "titulo": "Stories · quiz de Civil (Revisão Nocaute)",
+    "slides": [
+      {
+        "tipo": "story",
+        "fundo": "creme",
+        "kicker": "Quiz de Civil · Prescrição",
+        "titulo": "Qual o {prazo}?",
+        "texto": "Em janeiro de 2026, o carro de Helena foi atingido por um veículo conduzido por Fábio, que avançou o sinal vermelho. Helena teve um prejuízo de **R$ 15.000,00** com o conserto e pretende ser indenizada.",
+        "itens": [
+          "**A)** O prazo prescricional é de três anos.",
+          "**B)** O prazo prescricional é de cinco anos.",
+          "**C)** O prazo prescricional é de dez anos, por ser o prazo geral do Código Civil.",
+          "**D)** O prazo é decadencial, de um ano, contado da data do acidente."
+        ],
+        "espaco": 200
+      },
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Questão 04 · gabarito",
+        "titulo": "Letra {A}",
+        "texto": "A pretensão de reparação civil prescreve em **3 anos** (art. 206, § 3º, V, CC). O prazo de 10 anos (art. 205) é o geral e só vale quando a lei não prevê prazo menor. O de 5 anos lembra o art. 27 do CDC, mas aqui não há relação de consumo.",
+        "nota": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**."
+      },
+      {
+        "tipo": "story",
+        "fundo": "rosa",
+        "kicker": "Quiz de Civil · Responsabilidade Civil",
+        "titulo": "Quem {responde}?",
+        "texto": "Um vaso de planta caiu da varanda do apartamento 802 e atingiu o carro de Leandro, estacionado na rua. O apartamento é alugado e ocupado por **Simone**. O proprietário é **Jair**.",
+        "itens": [
+          "**A)** Responde o proprietário, Jair, pois o imóvel é dele.",
+          "**B)** Responde Simone, que habita o apartamento, pelo dano proveniente da coisa que dele caiu.",
+          "**C)** Leandro não tem direito à indenização, pois estacionou em via pública.",
+          "**D)** Responde a construtora do edifício."
+        ],
+        "espaco": 200
+      },
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Questão 17 · gabarito",
+        "titulo": "Letra {B}",
+        "texto": "Aquele que **habitar** prédio, ou parte dele, responde pelo dano das coisas que dele caírem ou forem lançadas em lugar indevido (art. 938, CC). O critério é quem habita, e não quem é dono. A responsabilidade é **objetiva**.",
+        "nota": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**."
+      },
+      {
+        "tipo": "story",
+        "fundo": "creme",
+        "kicker": "Quiz de Civil · Família",
+        "titulo": "Há {união estável}?",
+        "texto": "Tiago e Renata convivem há três anos de forma pública, contínua e duradoura, com o objetivo de constituir família. Por razões de trabalho, cada um mora em sua própria casa, em cidades diferentes.",
+        "itens": [
+          "**A)** Não há união estável, pois a coabitação é requisito indispensável.",
+          "**B)** Pode haver união estável, pois a lei exige convivência pública, contínua e duradoura com o objetivo de constituir família, não sendo a coabitação requisito indispensável.",
+          "**C)** Só haverá união estável após cinco anos de convivência.",
+          "**D)** A união estável só existe se for formalizada por escritura pública."
+        ],
+        "espaco": 200
+      },
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Questão 27 · gabarito",
+        "titulo": "Letra {B}",
+        "texto": "A união estável se configura pela convivência **pública, contínua e duradoura**, com o objetivo de constituir família (art. 1.723, CC). A lei não exige prazo mínimo nem coabitação (Súmula 382 do STF). A escritura é útil como prova, mas não é requisito.",
+        "nota": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**."
+      }
+    ]
+  },
+  {
+    "id": "story-caixinha-vespera",
+    "formato": "story",
+    "titulo": "Stories · caixinha de dúvidas da véspera",
+    "slides": [
+      {
+        "tipo": "story",
+        "foto": "eduarda-microfone.jpg",
+        "fundo": "vinho",
+        "kicker": "Véspera da prova",
+        "titulo": "Caixinha de\n{dúvidas}",
+        "texto": "Manda a sua dúvida de **Civil** que eu respondo hoje.",
+        "espaco": 240,
+        "rostoAlto": 0.2,
+        "ts": 150
+      },
+      {
+        "tipo": "story",
+        "fundo": "creme",
+        "kicker": "Pergunta da caixinha",
+        "titulo": "Sua {pergunta}\naqui",
+        "espaco": 420,
+        "nota": "Resposta da Eduarda aqui."
+      }
+    ]
+  },
+  {
+    "id": "story-faq-repescagem",
+    "formato": "story",
+    "titulo": "Stories · perguntas frequentes da repescagem",
+    "slides": [
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Repescagem OAB 48",
+        "titulo": "Perguntas\nfrequentes da\n{repescagem}",
+        "texto": "Respondidas da caixinha."
+      },
+      {
+        "tipo": "story",
+        "fundo": "creme",
+        "kicker": "Pergunta da caixinha",
+        "titulo": "Faço a prova\n{toda de novo}?",
+        "nota": "Não. Quem passou na 1ª fase do 47º **reaproveita** essa aprovação e faz só a prova prático-profissional do 48º.",
+        "ts": 150
+      },
+      {
+        "tipo": "story",
+        "fundo": "rosa",
+        "kicker": "Pergunta da caixinha",
+        "titulo": "Posso trocar\nde {matéria}?",
+        "nota": "A área é escolhida **na inscrição**. Depois de enviar o requerimento, ela **não muda mais**.",
+        "ts": 150
+      },
+      {
+        "tipo": "story",
+        "fundo": "creme",
+        "kicker": "Pergunta da caixinha",
+        "titulo": "Quando é\na {prova}?",
+        "nota": "**28/02/2027**, das **13h às 18h**.",
+        "ts": 150
+      },
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Pergunta da caixinha",
+        "titulo": "Ainda dá\n{tempo}?",
+        "nota": "Dá: são cerca de **2 meses** até a prova. Com cronograma e treino de peça.",
+        "ts": 150
+      }
+    ]
+  },
+  {
+    "id": "story-contagem-2802",
+    "formato": "story",
+    "titulo": "Stories · contagem regressiva até 28/02",
+    "slides": [
+      {
+        "tipo": "story",
+        "fundo": "vinho",
+        "kicker": "Repescagem OAB 48",
+        "titulo": "Contagem\nregressiva\npra {28/02}",
+        "texto": "2ª fase, das **13h às 18h**.",
+        "espaco": 380
+      }
+    ]
+  },
+  {
     "id": "alimentos-gravidicos",
     "titulo": "Alimentos gravídicos: pensão antes do bebê nascer",
     "origem": "carrossel-eduarda-pop/alimentos-gravidicos-blocos",
