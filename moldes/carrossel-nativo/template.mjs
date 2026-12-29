@@ -17,26 +17,38 @@ const CORES = {
 const POS = { topo: 170, meio: 620, base: 1080 };
 const H = 1440;
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const FONTE = "'Figtree','Noto Color Emoji',sans-serif";
+const FONTES = {
+  nativo: ["'Figtree','Noto Color Emoji',sans-serif", 800, 'family=Figtree:wght@800'],
+  tiktok: ["'TikTok Sans','Noto Color Emoji',sans-serif", 700, 'family=TikTok+Sans:opsz,wght@12..36,700'], // estilo do texto do TikTok
+};
+let FONTE = FONTES.nativo[0], PESO = 800;
 
 function bloco(b) {
   const [bg, fg] = CORES[b.cor] || CORES.preto;
   const tam = b.tam || 80, y = typeof b.y === 'number' ? b.y : POS[b.y] ?? POS.meio;
+  const al = b.alinhar === 'esquerda' ? 'left' : 'center', jc = b.alinhar === 'esquerda' ? 'flex-start;padding-left:70px' : 'center';
+  // contorno: letra branca com contorno preto, sem caixa (o "texto com borda" do TikTok)
+  const contorno = b.cor === 'contorno';
   const linhas = esc(b.texto).replace(/\*\*(.+?)\*\*/g, '$1').split('\n');
   // caixa: texto longo (ex.: um prompt inteiro) numa caixa única arredondada, centralizado.
   if (b.caixa) return `<div data-bloco style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;z-index:3">
-    <div style="width:${b.largura || 960}px;background:${bg};color:${fg};border-radius:34px;padding:34px 40px;text-align:center;font-family:${FONTE};font-weight:800;font-size:${tam}px;line-height:1.38;text-wrap:pretty">${linhas.join('<br>')}</div></div>`;
-  return `<div data-bloco style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;z-index:3">
-    <div style="max-width:${b.largura || 1000}px;text-align:center;font-family:${FONTE};font-weight:800;font-size:${tam}px;line-height:1.32;letter-spacing:-.005em">
-      ${linhas.map(l => `<span style="background:${bg};color:${fg};padding:.16em .48em .2em;border-radius:.34em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${l}</span>`).join('<br>')}
+    <div style="width:${b.largura || 960}px;background:${bg};color:${fg};border-radius:34px;padding:34px 40px;text-align:center;font-family:${FONTE};font-weight:${PESO};font-size:${tam}px;line-height:1.38;text-wrap:pretty">${linhas.join('<br>')}</div></div>`;
+  const estilo = contorno
+    ? `color:#fff;-webkit-text-stroke:.2em #000;paint-order:stroke fill;padding:0 .1em`
+    : `background:${bg};color:${fg};padding:.16em .48em .2em;border-radius:.34em;box-decoration-break:clone;-webkit-box-decoration-break:clone`;
+  return `<div data-bloco style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:${jc};z-index:3">
+    <div style="max-width:${b.largura || 1000}px;text-align:${al};font-family:${FONTE};font-weight:${PESO};font-size:${tam}px;line-height:${contorno ? 1.18 : 1.32};letter-spacing:-.005em">
+      ${linhas.map(l => `<span style="${estilo}">${l}</span>`).join('<br>')}
     </div></div>`;
 }
 
 export function renderCarrossel(c) {
   const slides = c.slides || [];
   const avisos = [];
+  const fonte = FONTES[c.fonte] || FONTES.nativo;
+  [FONTE, PESO] = fonte;
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?${fonte[2]}&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}</style></head><body>
 <div id="painel" style="position:relative;width:${slides.length * 1080}px;height:${H}px">
 ${slides.map((s, i) => {
@@ -44,7 +56,7 @@ ${slides.map((s, i) => {
     if (s.foto && !foto) avisos.push(`slide ${i + 1}: foto não encontrada: ${s.foto} (coloque em fotos/)`);
     const pr = s.print, prSrc = pr && (c._fotos || {})[pr.img];
     if (pr && !prSrc) avisos.push(`slide ${i + 1}: print não encontrado: ${pr.img} (coloque em prints/)`);
-    lista(s.blocos).forEach(b => { if (b.cor && !CORES[b.cor]) avisos.push(`slide ${i + 1}: cor "${b.cor}" não existe (${Object.keys(CORES).join(', ')})`); });
+    lista(s.blocos).forEach(b => { if (b.cor && !CORES[b.cor] && b.cor !== 'contorno') avisos.push(`slide ${i + 1}: cor "${b.cor}" não existe (${Object.keys(CORES).join(', ')})`); });
     return `<div id="slide-${i + 1}" style="position:absolute;left:${i * 1080}px;top:0;width:1080px;height:${H}px;overflow:hidden;background:#222">
   ${foto ? `<img data-foto src="${foto}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${esc(s.fotoPos || 'center')}">` : ''}
   ${s.escurecer ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,${s.escurecer})"></div>` : ''}

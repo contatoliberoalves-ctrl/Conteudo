@@ -12,6 +12,9 @@ Saída: `saida/<id>/1.png … N.png` e `painel.png`.
 - `prints/`: prints de materiais, plataforma etc. (campo `print`), também fora do git.
 - A foto é cortada em 3:4 pelo centro; use `fotoPos` (CSS `object-position`, ex.: `"center 30%"`) para escolher o enquadramento.
 
+## Estilo TikTok
+Com `"fonte": "tiktok"` no carrossel, o texto sai em **TikTok Sans 700** (a fonte do texto do TikTok). Junto vêm a cor `contorno` (letra branca com contorno preto, sem caixa) e o campo `alinhar: "esquerda"` no bloco. Os posts `tt-NNN` são as ideias de foto e carrossel do PDF "100 ideias de posts para o seu TikTok" (campo `ideia` = número da ideia, `legenda` = legenda pronta).
+
 ## dados.json
 Lista de carrosséis: `id`, `titulo` (nome na galeria) e `slides`. Cada slide:
 
