@@ -107,6 +107,8 @@
   {
     "id": "artigo-mestrado-v3",
     "titulo": "Artigo do mestrado publicado · v3 (print do artigo)",
+    "semCargo": true,
+    "semSalva": true,
     "slides": [
       {
         "tipo": "filme",
@@ -115,8 +117,7 @@
         "titulo": "Artigo\n{publicado}!",
         "foto": "print-artigo-artefactum.png",
         "contain": true,
-        "legendaFoto": "Artefactum, 2026",
-        "texto": "Escrito durante o mestrado. Obrigada, **Prof. Alexandre Saldanha**!"
+        "legendaFoto": "Artefactum, 2026"
       }
     ]
   },

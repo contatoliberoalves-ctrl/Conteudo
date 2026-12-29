@@ -243,9 +243,9 @@ export function renderCarrossel(c) {
     const estilo = `--bg:${f.bg};--tit:${f.tit};--txt:${f.txt};--hl:${f.hl};--el:${f.el};--card:${f.card};--grade:${f.grade};--cab:${f.cab}`;
     const temR = ['pessoa', 'apresenta', 'fundo'].includes(s.estiloFoto) && s.foto && imgs['#p:' + s.foto] !== undefined;
     return `<section id="slide-${n}" class="slide f-${fundo} t-${s.tipo || 'texto'} ${temR ? 'tem-r' : ''} ${s.estiloFoto ? 'ef-' + s.estiloFoto : ''}" style="left:${i * 1080}px;${estilo}">
-      <header class="cab"><p>Eduarda Caraciolo<b>Advogada · Civil e ECA</b></p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
+      <header class="cab"><p>Eduarda Caraciolo${c.semCargo ? '' : '<b>Advogada · Civil e ECA</b>'}</p><span class="est est-cab"><span>${esc(s.selo || c.selo || 'OAB')}</span></span><p class="dir">Direito Civil<b>para a OAB</b></p></header>
       ${corpo(s, c, imgs, n, total, avisos)}
-      <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : 'salva este post'}</span></footer>
+      <footer class="rod"><b>${ARROBA}</b><span>${n < total ? `arrasta ${svg('seta', 'ico-s')}` : (c.semSalva ? '' : 'salva este post')}</span></footer>
     </section>`;
   }).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>${CSS}</style></head>

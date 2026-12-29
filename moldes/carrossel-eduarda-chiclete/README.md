@@ -21,7 +21,7 @@ Nomes das fotos baixadas do Drive e de onde vêm: `fotos/LEIA.md`.
 Fotos da Eduarda ficam fora do git (repositório público). O render procura em `fotos/` e `imagens/` deste molde e dos outros moldes dela. Nomes e originais no Drive: `../carrossel-eduarda-pop/fotos/LEIA.md`. Nada de texto em cima do rosto: a foto fica sempre num quadro próprio, com o texto ao lado ou embaixo.
 
 ## dados.json
-Lista de posts: `id`, `titulo` (nome na galeria), `selo` (opcional, texto da estrela do cabeçalho), `origem` (post antigo de onde veio) e `slides`.
+Lista de posts: `id`, `titulo` (nome na galeria), `selo` (opcional, texto da estrela do cabeçalho), `semCargo` (tira "Advogada · Civil e ECA" do cabeçalho), `semSalva` (tira o "salva este post" do último slide), `origem` (post antigo de onde veio) e `slides`.
 
 Todo slide aceita `fundo`: `creme`, `blush`, `rosa` ou `vinho` (padrão: capa rosa, CTA vinho, o resto creme) e `ts` (tamanho do título).
 
