@@ -10,6 +10,7 @@ Todos os moldes do perfil usam uma identidade só, em `moldes/cg-comum/identidad
 - `.claude/skills/molde-<id>/`: como gerar posts em cada molde. `.claude/skills/novo-molde/`: como cadastrar um molde novo.
 - `galeria/`: página que mostra todos os moldes e posts.
 - `aulas-ao-vivo/`: Arena ao vivo do Método VDE (aula interativa com tela de transmissão, alunos respondendo pelo celular e painel do professor). Site estático + Supabase (tabelas `aovivo_*`); detalhes no `aulas-ao-vivo/README.md`.
+- `vereda/`: app de estudo da Bíblia (nome provisório): versões em português, original, notas, grifos, esboços e mapa 3D. Site estático; detalhes no `vereda/README.md`.
 
 ## Fotos
 O repositório é **público**. Fotos pessoais do dono nunca vão para o git: os originais ficam no Google Drive dele e cada molde tem um script que recria os recortes (ex.: `moldes/estrutura-de-pecas/recortar_fotos.py`). Numa sessão nova sem as fotos, peça o link da pasta do Drive.
