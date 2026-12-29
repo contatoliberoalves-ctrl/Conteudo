@@ -175,7 +175,7 @@ function telaSlide() {
   const nota = S.notas[a.id]?.[s.n] || '', r = S.resp[a.id + s.n], v = S.prog[a.id]?.[s.n];
   $('.exp').innerHTML = `${blocoGerar()}
     ${s.n === 1 && conf ? `<div class="conf" style="margin-top:0"><h2>${conf} ${conf === 1 ? 'slide' : 'slides'} para conferir antes de gravar</h2><ul>${a.slides.filter(x => lista(x.conferir).length).map(x => `<li><a href="#${esc(a.id)}-${x.n}" style="color:inherit">Slide ${x.n}: ${esc(tituloDe(x))}</a></li>`).join('')}</ul></div><p></p>` : ''}
-    <div class="linha">${segModo()}${menuOpc()}<button type="button" id="ouvir" ${tts && pronto(s) ? '' : 'hidden'}>${falando ? 'Parar' : 'Ouvir'}</button></div>
+    <div class="linha">${segModo()}${menuOpc()}<button type="button" id="ouvir" class="p" ${pronto(s) ? '' : 'hidden'}>${falando ? 'Parar' : 'Ouvir'}</button></div>
     <h1>${esc(tituloDe(s))}</h1>
     ${pronto(s) ? `<div class="texto">${corpo(s)}</div>${extras(s)}` : '<p class="nota">Este slide ainda não tem explicação.</p>'}
     <p style="margin-top:28px"><button type="button" id="visto" class="${v ? 'on' : 'p'}">${v ? 'Estudado' : 'Marcar como estudado'}</button></p>
@@ -219,14 +219,27 @@ async function gera() {
     diz(ctl.signal.aborted ? 'Parado. Continue quando quiser.' : '');
   } catch (e) { diz(erroIA(e)) } finally { S.gerando = null; pinta(); if (S.gerTxt) diz(S.gerTxt) }
 }
-function cala() { if (falando) { falando = false; try { tts?.stop() } catch {} } }
+function cala() { if (falando) { falando = false; try { tts?.stop() } catch {} try { speechSynthesis.cancel() } catch {} } }
+let leitura = 0;
+// Reserva quando a voz do Claude não existe na visualização: voz do próprio aparelho, frase a frase (o Chrome corta falas longas).
+async function vozAparelho(ps, vale) {
+  const sy = window.speechSynthesis; if (!sy) throw Error('sem voz');
+  sy.cancel(); const v = sy.getVoices().find(v => /^pt[-_]BR/i.test(v.lang));
+  for (const f of ps.join(' \n').match(/[^.!?;\n]+[.!?;]*/g) || []) {
+    if (!vale()) return; if (!f.trim()) continue;
+    await new Promise((ok, no) => { const u = vozAparelho.u = new SpeechSynthesisUtterance(f.trim()); u.lang = 'pt-BR'; if (v) u.voice = v; let foi = false; u.onstart = () => foi = true; u.onend = ok; u.onerror = e => vale() ? no(e) : ok(); setTimeout(() => foi || no(Error('mudo')), 5000); sy.speak(u) });
+  }
+}
 async function ouve() {
   if (falando) { cala(); $('#ouvir').textContent = 'Ouvir'; return }
   const s = slide(), ps = [tituloDe(s), ...(S.modo === 'resumo' ? [s.resumo] : s.integral)];
   if (S.opc.exemplo && s.exemplo) ps.push('Exemplo. ' + s.exemplo);
   if (S.opc.citado) for (const c of lista(s.citado)) ps.push(c.t + '. ' + c.x);
   falando = true; $('#ouvir').textContent = 'Parar';
-  try { await tts.speak(ps.map(t => ({ text: limpo(t).slice(0, 1900) })), { language: 'pt-BR' }) } catch (e) { if (falando) avisa(e?.code === 'rate_limited' ? 'Espere um pouco para ouvir de novo.' : 'A leitura em voz alta parou.') }
+  const vez = ++leitura, vale = () => falando && vez === leitura;
+  try { if (!tts) throw 0; await tts.speak(ps.map(t => ({ text: limpo(t).slice(0, 1900) })), { language: 'pt-BR' }) }
+  catch (e) { if (vale()) try { await vozAparelho(ps.map(limpo), vale) } catch { if (vale()) avisa('Este aparelho não liberou a voz para a página. Tente abrir no navegador Chrome.') } }
+  if (vez !== leitura) return;
   falando = false; if ($('#ouvir')) $('#ouvir').textContent = 'Ouvir';
 }
 
@@ -341,7 +354,7 @@ addEventListener('hashchange', rota);
   rota();
   const refaz = () => { const f = document.activeElement?.id; if (f === 'nota' || f === 'perg' || f === 'trans' || f === 'linkDrive' || importando) return; if (!S.aula || S.aba === 'slide') rota(); else if ($('#baixar')) $('#baixar').hidden = !salvar; if ($('#ditar')) $('#ditar').hidden = !dic };
   cap('sample').then(v => sample = v); cap('assets').then(v => assets = v); cap('mcp').then(v => mcp = v);
-  cap('downloads').then(v => { salvar = v; refaz() }); cap('tts').then(v => { tts = v; if ($('#ouvir') && v && pronto(slide())) $('#ouvir').hidden = false });
+  cap('downloads').then(v => { salvar = v; refaz() }); cap('tts').then(v => tts = v);
   cap('dictation').then(v => { dic = v; if (!v) return; if ($('#ditar')) $('#ditar').hidden = false;
     v.onPartial(({ text }) => { if ($('#parcial')) $('#parcial').textContent = text });
     v.onFinal(({ text }) => { if (!S.aula || !$('#trans')) return; const t = S.treino[S.aula.id]; t.txt = (t.txt ? t.txt + ' ' : '') + text; $('#trans').value = t.txt; $('#parcial').textContent = ''; guardaT() });
