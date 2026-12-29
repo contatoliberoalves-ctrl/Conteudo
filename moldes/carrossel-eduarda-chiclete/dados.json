@@ -72,6 +72,782 @@
     ]
   },
   {
+    "id": "nocaute-aula-civil",
+    "titulo": "Revisão Nocaute · aula de Civil (tela única)",
+    "slides": [
+      {
+        "tipo": "fotoCheia",
+        "foto": "eduarda-palestra.jpg",
+        "fundo": "creme",
+        "kicker": "Revisão Nocaute",
+        "titulo": "Minhas {apostas}\npra prova de Civil",
+        "texto": "Aula de Direito Civil: **05/01, às 9h**. Te espero lá!"
+      }
+    ]
+  },
+  {
+    "id": "nocaute-questao-lesao",
+    "titulo": "Revisão Nocaute · questão autoral (lesão)",
+    "slides": [
+      {
+        "tipo": "pasta",
+        "fundo": "vinho",
+        "kicker": "Questão autoral · 1ª fase",
+        "titulo": "Seu Joaquim fez\num {mau negócio}?",
+        "texto": "Defeitos do negócio jurídico. Resolve antes de arrastar."
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Questão 03 · Defeitos do negócio jurídico",
+        "titulo": "O {caso}",
+        "texto": "Seu Joaquim, agricultor sem nenhuma experiência em negócios imobiliários, vendeu a Rodrigo, corretor de imóveis, um terreno urbano que havia herdado, pelo valor de **R$ 60.000,00**. Pouco tempo depois, descobriu que o terreno valia, à época da venda, cerca de **R$ 200.000,00**.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "Assinale a afirmativa correta",
+        "titulo": "As {alternativas}",
+        "itens": [
+          "**A)** O negócio é nulo, em razão do vício de estado de perigo.",
+          "**B)** O negócio é válido, pois Seu Joaquim, sendo maior e capaz, assumiu o risco do negócio.",
+          "**C)** O negócio é anulável por dolo, sendo vedado a Rodrigo evitar a anulação mediante complementação do preço.",
+          "**D)** O negócio é anulável por lesão, mas não será decretada a anulação se Rodrigo oferecer suplemento suficiente ou concordar com a redução do proveito."
+        ],
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Gabarito",
+        "titulo": "Letra {D}",
+        "texto": "Há lesão quando uma pessoa, por premente necessidade ou inexperiência, assume prestação manifestamente desproporcional (**art. 157, CC**).",
+        "nota": "O negócio é **anulável**, mas a anulação não será decretada se a parte favorecida oferecer **suplemento suficiente** ou concordar com a **redução do proveito** (art. 157, § 2º).",
+        "notaCheia": true,
+        "fundo": "creme"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Por que as outras erram",
+        "titulo": "As {pegadinhas}",
+        "texto": "O **estado de perigo** (art. 156) exige a necessidade de salvar a si ou a alguém da família de grave dano, e também gera **anulabilidade**, não nulidade.\nNão há **dolo**, porque o enunciado não narra nenhum artifício para enganar Seu Joaquim.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Acertou?",
+        "titulo": "Comenta a\n{sua resposta}",
+        "texto": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**.",
+        "botao": "Salva pra revisar",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "nocaute-pegadinhas-fgv",
+    "titulo": "Revisão Nocaute · pegadinhas da FGV em Civil",
+    "slides": [
+      {
+        "tipo": "celular",
+        "fundo": "vinho",
+        "kicker": "1ª fase · Direito Civil",
+        "titulo": "Pegadinhas\nda FGV em\n{Civil}",
+        "frase": "A banca troca **um detalhe** e muda a {resposta}.",
+        "ts": 120
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "16 a 18 anos",
+        "texto": "É **relativamente incapaz** (art. 4º, I). Sem assistência, o ato é **anulável**, e o prazo é de **4 anos** do dia em que cessar a incapacidade (art. 178, III), e não os 2 anos do art. 179.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "Emancipação",
+        "texto": "A voluntária é feita pelos pais por **instrumento público**, **sem homologação judicial**, com **16 anos** completos (art. 5º, parágrafo único, I).",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 3,
+        "titulo": "Lesão",
+        "texto": "É **anulável**, não nula. E a anulação não será decretada se a parte favorecida oferecer **suplemento suficiente** (art. 157, § 2º).",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 4,
+        "titulo": "Reparação civil",
+        "texto": "Prescreve em **3 anos** (art. 206, § 3º, V). Os 10 anos do art. 205 são o prazo geral; os 5 anos lembram o CDC, que não vale entre particulares.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "item",
+        "numero": 5,
+        "titulo": "Evicção",
+        "texto": "Nos contratos onerosos, o alienante responde pela evicção **mesmo sem cláusula** sobre ela (art. 447).",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 6,
+        "titulo": "Doação universal",
+        "texto": "É **nula** a doação de todos os bens sem reserva para a subsistência do doador (art. 548). Não confunda com a **inoficiosa** (art. 549), que protege os herdeiros necessários.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 7,
+        "titulo": "Usucapião",
+        "texto": "A extraordinária cai de 15 para **10 anos** com moradia habitual ou obras produtivas (art. 1.238, parágrafo único). O limite de **250 m²** é da especial urbana.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 8,
+        "titulo": "Hipoteca",
+        "texto": "É **nula** a cláusula que proíbe vender o imóvel hipotecado. Mas pode-se combinar o **vencimento antecipado** do crédito se ele for vendido (art. 1.475).",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Salva esse",
+        "titulo": "Qual delas\n{já te pegou}?",
+        "texto": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**.",
+        "botao": "Salvar e mandar pra amiga",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "nocaute-artigo-157",
+    "titulo": "Revisão Nocaute · artigo do dia (art. 157)",
+    "slides": [
+      {
+        "tipo": "pasta",
+        "fundo": "creme",
+        "kicker": "Artigo do dia",
+        "titulo": "Art. 157:\na {lesão}",
+        "texto": "“Ocorre a lesão quando uma pessoa, sob premente necessidade, ou por inexperiência, se obriga a prestação manifestamente desproporcional ao valor da prestação oposta.”",
+        "itens": [
+          "Negócio **anulável**, não nulo",
+          "Salva o negócio: **suplemento suficiente** ou **redução do proveito** (§ 2º)",
+          "Não confunda com o **estado de perigo** (art. 156)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nocaute-dicas-revisao",
+    "titulo": "Revisão Nocaute · dicas de revisão + material gratuito",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "creme",
+        "kicker": "OAB 1ª fase",
+        "titulo": "Como revisar\n{Civil} na reta final"
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "Resolva antes de conferir",
+        "texto": "Faça todas as questões primeiro, marcando a sua resposta, e só depois confira o gabarito.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "Leia os comentários",
+        "texto": "Mesmo das questões que você acertou: é neles que estão os **artigos de lei** e as **pegadinhas** que a banca mais gosta de cobrar.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "3 · Revise por tema",
+        "titulo": "Os 7 {temas}",
+        "itens": [
+          "Parte Geral",
+          "Obrigações",
+          "Contratos",
+          "Responsabilidade Civil",
+          "Direitos Reais",
+          "Família",
+          "Sucessões"
+        ],
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "4 · Decore os prazos que mais caem",
+        "titulo": "Prazos {que caem}",
+        "itens": [
+          "**4 anos:** anular ato do relativamente incapaz, do fim da incapacidade (art. 178, III)",
+          "**2 anos:** prazo geral para anular, quando a lei não fixa outro (art. 179)",
+          "**3 anos:** reparação civil (art. 206, § 3º, V)",
+          "**10 anos:** prazo geral de prescrição (art. 205)"
+        ],
+        "fundo": "creme"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Material gratuito",
+        "titulo": "30 questões\nde {Civil}",
+        "texto": "No estilo FGV, com **gabarito comentado** e os 7 temas do Código. Me chama no direct que eu te mando.",
+        "botao": "Quero o material",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
+    "id": "nocaute-emancipacao",
+    "titulo": "Revisão Nocaute · assunto explicado (emancipação)",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "vinho",
+        "kicker": "Parte Geral",
+        "titulo": "Emancipação:\n{quem pode e como}"
+      },
+      {
+        "tipo": "cards",
+        "titulo": "Dois {caminhos}",
+        "a": "**Voluntária**\npelos pais",
+        "b": "**Judicial**\npor sentença",
+        "texto": "A judicial é para o menor que está **sob tutela**, ouvido o tutor.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Art. 5º, parágrafo único, I",
+        "titulo": "A {voluntária}",
+        "texto": "Concedida pelos pais, ou por um deles na falta do outro, por **instrumento público**, independentemente de **homologação judicial**, se o menor tiver **16 anos completos**.",
+        "nota": "Depois, o ato é registrado no **Registro Civil** (art. 9º, II).",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "Art. 5º, parágrafo único, II a V",
+        "titulo": "Também {emancipa}",
+        "itens": [
+          "O **casamento**",
+          "O exercício de **emprego público efetivo**",
+          "A **colação de grau** em curso de ensino superior",
+          "**Estabelecimento** civil ou comercial, ou **relação de emprego**, se o menor com 16 anos tiver economia própria"
+        ],
+        "fundo": "creme"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Na prova",
+        "titulo": "As {pegadinhas}",
+        "texto": "A idade mínima da voluntária é **16 anos**, e não 17.\n**Não precisa** de homologação do juiz.\n**Sentença** só quando o menor está sob tutela.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Revisão Nocaute",
+        "titulo": "Salva pra\n{revisar}",
+        "texto": "Aula de Civil na **Revisão Nocaute**: **05/01, às 9h**.",
+        "botao": "Salvar",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "repescagem-como-nao-reprovar",
+    "titulo": "Repescagem · como não reprovar (nativo)",
+    "slides": [
+      {
+        "tipo": "nativo",
+        "foto": "eduarda-microfone.jpg",
+        "fundo": "vinho",
+        "titulo": "Como não reprovar na repescagem",
+        "linhas": [
+          "As 4 coisas que eu mais repito",
+          "pra quem vai refazer a 2ª fase."
+        ]
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "Comece pela sua prova",
+        "texto": "O espelho de correção mostra **onde você perdeu ponto**. É dali que sai o seu plano.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "Escreva a peça",
+        "texto": "Ler peça pronta não treina. **Escreva** e corrija com o gabarito.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 3,
+        "titulo": "Treine o tempo",
+        "texto": "A prova tem **5 horas**: das 13h às 18h. Faça pelo menos um simulado inteiro no relógio.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 4,
+        "titulo": "Marque o seu Vade",
+        "texto": "Artigo que você não acha em segundos vira **tempo perdido** no dia.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Prova em 28/02",
+        "titulo": "Qual delas\n{falta pra você}?",
+        "texto": "Me conta aqui.",
+        "botao": "Salva pra não esquecer",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "2fase-dificuldades",
+    "titulo": "2ª fase · dificuldades que a gente tem (nativo)",
+    "slides": [
+      {
+        "tipo": "nativo",
+        "foto": "eduarda-espelho-blazer.jpg",
+        "fundo": "vinho",
+        "titulo": "Dificuldades que a gente tem na 2ª fase",
+        "linhas": [
+          "(e que todo mundo sente)"
+        ]
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "Escolher a peça",
+        "texto": "O enunciado dá **pistas**: o pedido do cliente e o momento do processo.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "Achar o artigo",
+        "texto": "Sem o Vade marcado, cada busca leva minutos que fazem falta no fim.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 3,
+        "titulo": "Dar conta das 5 horas",
+        "texto": "Peça e **4 questões** no mesmo tempo. Quem não treina o relógio deixa questão em branco.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 4,
+        "titulo": "Escrever com clareza",
+        "texto": "Com nervoso, a resposta sai longa e confusa. Frase curta e o **artigo aplicado ao caso**.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "destaque",
+        "fundo": "rosa",
+        "titulo": "Tudo isso\n{se treina}.",
+        "texto": "Qual é a sua maior dificuldade? Me conta aqui."
+      }
+    ]
+  },
+  {
+    "id": "2fase-simulado-mito",
+    "titulo": "2ª fase · quem não faz simulado reprova? (nativo)",
+    "slides": [
+      {
+        "tipo": "nativo",
+        "foto": "eduarda-vestido-rosa.jpg",
+        "fundo": "vinho",
+        "titulo": "Quem não faz simulado reprova?",
+        "linhas": [
+          "Mito ou verdade? Arrasta."
+        ]
+      },
+      {
+        "tipo": "texto",
+        "kicker": "A resposta",
+        "titulo": "{Mito}. Mas…",
+        "texto": "Simulado não é obrigatório pra passar. Só que é o único treino que reproduz a prova inteira: **peça + 4 questões**, em **5 horas**.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "O que o simulado te mostra",
+        "titulo": "Antes {do dia}",
+        "itens": [
+          "Se você termina **no tempo**",
+          "Se você **acha a peça** sem travar",
+          "Quanto tempo vai em cada **questão**",
+          "Onde a sua **organização** falha"
+        ],
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "E você?",
+        "titulo": "Já fez um\n{simulado inteiro}?",
+        "texto": "Me conta aqui.",
+        "botao": "Salva esse",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
+    "id": "2fase-materiais",
+    "titulo": "2ª fase · materiais que eu compraria",
+    "slides": [
+      {
+        "tipo": "fotoCheia",
+        "foto": "eduarda-blazer.jpg",
+        "estiloFoto": "pessoa",
+        "fundo": "creme",
+        "alturaPessoa": 1180,
+        "baixoPessoa": -230,
+        "titulo": "O que eu\n{compraria}",
+        "texto": "Pra **2ª fase de Civil**: o que eu uso, escrevi ou organizei.",
+        "ts": 130
+      },
+      {
+        "tipo": "foto",
+        "foto": "pratica.webp",
+        "contain": true,
+        "fundo": "rosa",
+        "titulo": "Civil · {Prática e Treino}",
+        "legenda": "Peças e questões pra treinar a prova prática. **Escrevi com Giulia Christensen** (JusPodivm)."
+      },
+      {
+        "tipo": "foto",
+        "foto": "vadao.webp",
+        "contain": true,
+        "fundo": "creme",
+        "titulo": "{Vadão} Civil",
+        "legenda": "A legislação de Civil pra consultar na prova. **Organizei com Giulia Christensen** (JusPodivm)."
+      },
+      {
+        "tipo": "foto",
+        "foto": "etiquetas.webp",
+        "contain": true,
+        "fundo": "vinho",
+        "titulo": "Etiquetas {Vadão Civil}",
+        "legenda": "**60 etiquetas** pra marcar o Vadão e achar o artigo em segundos. Uso permitido no Exame."
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Links na bio",
+        "titulo": "Qual deles\n{falta na sua mesa}?",
+        "texto": "Me conta aqui.",
+        "botao": "Salva pra comprar depois",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "2fase-peticao-inicial",
+    "titulo": "2ª fase · estrutura da petição inicial",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "rosa",
+        "kicker": "2ª fase de Civil",
+        "titulo": "Você sabe a\nestrutura da\n{petição inicial}?",
+        "ts": 150
+      },
+      {
+        "tipo": "lista",
+        "kicker": "Art. 319 do CPC",
+        "titulo": "O que ela {indica}",
+        "itens": [
+          "**I)** o juízo a que é dirigida",
+          "**II)** a qualificação das partes",
+          "**III)** o fato e os fundamentos jurídicos do pedido",
+          "**IV)** o pedido com as suas especificações"
+        ],
+        "fundo": "creme"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "Art. 319 do CPC",
+        "titulo": "E {também}",
+        "itens": [
+          "**V)** o valor da causa",
+          "**VI)** as provas com que o autor pretende demonstrar a verdade dos fatos",
+          "**VII)** a opção pela realização ou não de audiência de conciliação ou de mediação"
+        ],
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Art. 320 do CPC",
+        "titulo": "Os {documentos}",
+        "texto": "A petição inicial será instruída com os documentos **indispensáveis** à propositura da ação.",
+        "nota": "Na prova, **não invente dados**: use só o que o enunciado traz e deixe o resto com reticências.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "foto",
+        "foto": "pratica.webp",
+        "contain": true,
+        "fundo": "rosa",
+        "titulo": "Pra {treinar}",
+        "legenda": "No **Civil · Prática e Treino** tem peças e questões pra praticar a estrutura."
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Salva esse",
+        "titulo": "Treina a\n{estrutura} hoje",
+        "texto": "E me conta qual peça você quer ver aqui.",
+        "botao": "Salvar",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
+    "id": "2fase-erros-iniciante",
+    "titulo": "2ª fase · erros de todo iniciante",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "vinho",
+        "kicker": "2ª fase de Civil",
+        "titulo": "Erros de todo\n{iniciante}"
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "Errar o endereçamento",
+        "texto": "A peça começa por ele e o erro aparece logo na 1ª linha.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "Copiar o artigo inteiro",
+        "texto": "Cite e explique como ele se aplica ao caso.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 3,
+        "titulo": "Inventar dados",
+        "texto": "Use só o que o enunciado dá e deixe o resto com reticências.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 4,
+        "titulo": "Pedidos genéricos",
+        "texto": "Faça um por um, como no seu checklist.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "item",
+        "numero": 5,
+        "titulo": "Ainda não ter entrado no VDE",
+        "texto": "Na mentoria de Civil 2ª fase são **10 simulados inéditos**, **5 com correção individual**.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "VDE Civil",
+        "titulo": "Bora treinar\n{comigo}?",
+        "texto": "O link da turma está na bio.",
+        "botao": "Link na bio",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
+    "id": "2fase-qual-peca-cabe",
+    "titulo": "2ª fase · qual peça cabe? (caso em três linhas)",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "rosa",
+        "kicker": "Desafio de 2ª fase",
+        "titulo": "Qual {peça}\ncabe?"
+      },
+      {
+        "tipo": "caso",
+        "numero": 10,
+        "area": "Processo Civil",
+        "texto": "Em ação de indenização, Leandro pediu danos materiais e danos morais. A sentença, publicada há dois dias, condenou o réu aos danos materiais, mas **não disse uma palavra** sobre o pedido de danos morais. Leandro quer que o próprio juiz se manifeste sobre o pedido.",
+        "pergunta": "Qual a medida judicial cabível?",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Sua vez",
+        "titulo": "Comenta a\n{peça} e o artigo",
+        "texto": "Respondo nos comentários.",
+        "botao": "Comentar",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
+    "id": "2fase-enderecamento",
+    "titulo": "2ª fase · endereçamento e competência",
+    "slides": [
+      {
+        "tipo": "capa",
+        "fundo": "creme",
+        "kicker": "2ª fase de Civil",
+        "titulo": "Endereçamento\n{sem erro}"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "O modelo",
+        "titulo": "Ao {Juízo}",
+        "texto": "AO JUÍZO DA ___ VARA CÍVEL DA COMARCA DE ___\n\nPra preencher, você precisa saber **qual o foro competente**.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "lista",
+        "kicker": "CPC",
+        "titulo": "Onde {ajuizar}",
+        "itens": [
+          "**Regra geral:** domicílio do réu (art. 46)",
+          "**Direito real sobre imóvel:** foro de situação da coisa (art. 47)",
+          "**Alimentos:** domicílio ou residência do alimentando (art. 53, II)",
+          "**Reparação de dano:** lugar do ato ou fato (art. 53, IV, a)",
+          "**Acidente de veículo:** domicílio do autor ou local do fato (art. 53, V)"
+        ],
+        "fundo": "creme"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Art. 53, I, do CPC",
+        "titulo": "Divórcio e {união estável}",
+        "texto": "Domicílio do **guardião de filho incapaz**. Sem filho incapaz, o **último domicílio do casal**. Se nenhuma das partes mora no antigo domicílio, o **domicílio do réu**.",
+        "nota": "Ações de família vão para a **Vara de Família**.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Salva esse",
+        "titulo": "Endereçou\n{certo}?",
+        "texto": "Salva pra conferir no próximo simulado.",
+        "botao": "Salvar",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "2fase-rotina-pecas",
+    "titulo": "2ª fase · rotina de treino de peças até 28/02",
+    "slides": [
+      {
+        "tipo": "pasta",
+        "fundo": "rosa",
+        "kicker": "2ª fase de Civil",
+        "titulo": "Rotina de treino\naté {28/02}",
+        "texto": "Uma sugestão de semana a semana. Adapte ao seu tempo."
+      },
+      {
+        "tipo": "gabarito",
+        "kicker": "Semana a semana",
+        "titulo": "Janeiro",
+        "itens": [
+          "**29/12 a 04/01:** estrutura das peças e diagnóstico",
+          "**05 a 11/01:** petição inicial e procedimento comum",
+          "**12 a 18/01:** contestação e reconvenção",
+          "**19 a 25/01:** apelação e agravo de instrumento",
+          "**26/01 a 01/02:** embargos de declaração e recurso especial"
+        ],
+        "fundo": "creme"
+      },
+      {
+        "tipo": "gabarito",
+        "kicker": "Semana a semana",
+        "titulo": "Fevereiro",
+        "inicio": 5,
+        "itens": [
+          "**02 a 08/02:** cumprimento de sentença e embargos",
+          "**09 a 15/02:** família e alimentos",
+          "**16 a 22/02:** simulados completos, no relógio",
+          "**23 a 27/02:** revisão leve e Vade marcado"
+        ],
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "texto",
+        "kicker": "Todo dia",
+        "titulo": "A {regra}",
+        "texto": "Uma peça por semana **escrita à mão** e corrigida com o gabarito. Nos outros dias, questões discursivas e revisão dos artigos.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Salva essa",
+        "titulo": "Começa\n{nesta semana}?",
+        "texto": "Me conta aqui em qual semana você está.",
+        "botao": "Salvar a rotina",
+        "fundo": "rosa"
+      }
+    ]
+  },
+  {
+    "id": "meme-tipos-de-aluna",
+    "titulo": "Memes · tipos de aluna na véspera da prova",
+    "slides": [
+      {
+        "tipo": "fotoCheia",
+        "foto": "eduarda-rindo.jpg",
+        "estiloFoto": "fundo",
+        "fundo": "vinho",
+        "kicker": "Véspera da prova",
+        "titulo": "Tipos de aluna\n{na véspera}"
+      },
+      {
+        "tipo": "item",
+        "numero": 1,
+        "titulo": "A que revisa o Vade inteiro",
+        "texto": "Às 2h da manhã, artigo por artigo.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 2,
+        "titulo": "A que confere a bolsa três vezes",
+        "texto": "Documento, caneta preta, água. Documento de novo.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "item",
+        "numero": 3,
+        "titulo": "A que jura que vai dormir cedo",
+        "texto": "E está no grupo da turma à meia-noite.",
+        "fundo": "creme"
+      },
+      {
+        "tipo": "item",
+        "numero": 4,
+        "titulo": "A que pergunta se pode levar marca-texto",
+        "texto": "Pela quinta vez. No grupo. Às 23h.",
+        "fundo": "vinho"
+      },
+      {
+        "tipo": "item",
+        "numero": 5,
+        "titulo": "A tranquila",
+        "texto": "Ninguém sabe como. Ninguém pergunta.",
+        "fundo": "rosa"
+      },
+      {
+        "tipo": "cta",
+        "kicker": "Confessa",
+        "titulo": "Qual delas\n{é você}?",
+        "texto": "Marca a sua amiga que é a número 2.",
+        "botao": "Marcar a amiga",
+        "fundo": "vinho"
+      }
+    ]
+  },
+  {
     "id": "alimentos-gravidicos",
     "titulo": "Alimentos gravídicos: pensão antes do bebê nascer",
     "origem": "carrossel-eduarda-pop/alimentos-gravidicos-blocos",

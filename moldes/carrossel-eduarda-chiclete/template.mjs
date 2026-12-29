@@ -46,7 +46,7 @@ const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><
 const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
 const micro = (t, cls) => { const s = plano(t); return s ? `<div class="micro ${cls}" data-livre aria-hidden="true">${Array(14).fill(esc(s)).join(' ')}</div>` : ''; };
 const foto = (src, cls = '', s = {}) => src
-  ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
+  ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''} ${s.contain ? 'contem' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
   : `<div class="foto ${cls} vazia"><span>foto</span></div>`;
 
 // Foto da Eduarda com recorte (fotos/recorte-*.png): ela recortada no canto, sobre um selo-estrela, com o título
@@ -127,7 +127,7 @@ function corpo(s, c, imgs, n, total, avisos) {
         <div class="folha"><p class="txt" data-corpo style="font-size:${s.tc || 52}px">${fmt(s.texto)}</p></div>
         <div class="barra-perg">${ast()}<b data-corpo>${fmt(s.pergunta || 'Qual a medida judicial cabível?')}</b></div></div>`;
     case 'gabarito':
-      return `<div class="area gabarito" data-area>${sob(s.kicker || 'gabarito')}${tit(s.titulo, s.ts || 104)}
+      return `<div class="area gabarito" data-area>${sel(s.kicker || 'Gabarito', 'k')}${tit(s.titulo, s.ts || 104)}
         <ol class="gab">${(s.itens || []).map((x, k) => `<li><span class="n">${String(k + 1 + (s.inicio || 0)).padStart(2, '0')}</span><p data-corpo>${fmt(x)}</p></li>`).join('')}</ol>${par(s.texto)}</div>`;
     case 'pergunta':
       return `<div class="area pergunta" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 96)}
@@ -177,6 +177,17 @@ function corpo(s, c, imgs, n, total, avisos) {
           <div class="fi-foto">${f ? `<img src="${f}">` : ''}</div>
           <div class="fi-campos">${(s.campos || []).map(([k, v]) => `<p><small>${esc(k)}:</small> ${k.toLowerCase().startsWith('assin') ? `<em class="fi-ass">${esc(v)}</em>` : `<b>${fmt(v)}</b>`}</p>`).join('')}</div></div>
         <div class="area fi-txt" data-area>${par(s.texto, 'txt grande centro')}</div>`;
+    }
+    case 'nativo': {
+      // foto dela ocupando a tela, sem filtro, com texto no estilo nativo do Instagram (faixas brancas arredondadas)
+      const O = imgs['#o:' + s.foto], info = imgs['#info:' + s.foto];
+      if (!O) { avisos.push(`slide ${n}: foto não aprovada ou ausente (${s.foto})`); return ''; }
+      let pos = '50% 30%';
+      if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.24) * 1350;
+        const top = Math.min(0, Math.max(1350 - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > 1350 ? (-top / (h - 1350) * 100).toFixed(0) : 50}%`; }
+      const lado = s.alinhar || 'centro';
+      return `<div class="fd-foto"><img src="${O}" style="object-position:${s.fotoPos || pos}"></div><div class="nt-veu"></div>
+        <div class="area nt ${lado}" data-area>${s.titulo ? `<p class="nt-t" data-corpo><span>${fmt(semEmoji(s.titulo))}</span></p>` : ''}${(s.linhas || []).map(l => `<p class="nt-l" data-corpo><span>${fmt(l)}</span></p>`).join('')}</div>`;
     }
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
@@ -595,4 +606,19 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .fi-campos b{font-weight:700}
 .fi-ass{font:700 58px/0.8 Caveat,cursive;color:${COR.vinho}}
 .area.fi-txt{top:1100px;bottom:110px;justify-content:center}
+
+/* nativo */
+.nt-veu{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(43,13,26,.55) 0,rgba(43,13,26,0) 45%),linear-gradient(to bottom,rgba(43,13,26,.45) 0,rgba(43,13,26,0) 15%)}
+.slide.t-nativo .cab,.slide.t-nativo .rod{color:#fff}
+.area.nt{top:auto;bottom:140px;height:560px;justify-content:flex-end;gap:14px;z-index:2}
+.area.nt.centro{align-items:center;text-align:center}.area.nt.esq{align-items:flex-start}
+.nt p span{background:#fff;color:${COR.tinta};padding:6px 20px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.55}
+.nt-t{font-size:62px;font-weight:800;letter-spacing:-.03em;max-width:900px}
+.nt-t span{background:${COR.rosa}!important;color:${COR.vinho}!important}
+.nt-l{font-size:40px;font-weight:600;letter-spacing:-.015em;max-width:900px}
+.nt-l b{font-weight:800;color:${COR.vinho}}
+.foto.contem{background:#fff}.foto.contem img{object-fit:contain;padding:30px}
+
+.cel-frase{font-size:62px;line-height:1.02}
+.area.ps-tit{right:520px}
 `;

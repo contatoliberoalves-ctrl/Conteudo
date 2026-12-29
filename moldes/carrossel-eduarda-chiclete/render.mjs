@@ -16,7 +16,7 @@ const buildDir = path.join(root, 'build');
 fs.mkdirSync(buildDir, { recursive: true });
 
 // Fotos da Eduarda (fora do git) em fotos/ (deste molde ou dos outros da Eduarda); imagens/ tem as fotos CC0 de exemplo.
-const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat(['carrossel-eduarda-pop', 'carrossel-eduarda', 'carrossel-eduarda-diva', 'post-eduarda', 'carrossel-eduarda-moderno'].flatMap(m => ['fotos', 'imagens'].map(p => path.join(root, '..', m, p))));
+const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat([path.join(root, '..', '..', 'plataformas', 'eduarda', 'dist', 'img', 'prod')]).concat(['carrossel-eduarda-pop', 'carrossel-eduarda', 'carrossel-eduarda-diva', 'post-eduarda', 'carrossel-eduarda-moderno'].flatMap(m => ['fotos', 'imagens'].map(p => path.join(root, '..', m, p))));
 const achar = nome => pastas.map(p => path.join(p, nome)).find(f => fs.existsSync(f));
 
 // recortes que saem com sobra de mesa ou sem fundo de verdade (selfie, silhueta): ficam como foto inteira
