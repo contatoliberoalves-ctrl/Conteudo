@@ -1,7 +1,312 @@
 {
  "versao": 1,
  "_leia": "Catálogo de produtos e preços por lugar. A chave de `catalogos` é o id do lugar em lugares.json. Só entra catálogo enviado pelo próprio negócio. `demo` é um lugar fictício, usado para mostrar como fica.",
- "catalogos": {},
+ "catalogos": {
+  "jr-telecom-vila-azul": {
+   "pesquisa": true,
+   "pedido": false,
+   "fonte": "https://www.jrtelecom.com.br/",
+   "atualizado": "2026-12-28",
+   "secoes": [
+    {
+     "nome": "Planos de internet",
+     "itens": [
+      {
+       "id": "i1",
+       "nome": "500 Mbps",
+       "desc": "Preço promocional nos três primeiros meses.",
+       "preco": 39.95,
+       "de": 79.9,
+       "unidade": "mês"
+      },
+      {
+       "id": "i2",
+       "nome": "600 Mbps",
+       "desc": "Preço promocional nos três primeiros meses.",
+       "preco": 44.95,
+       "de": 89.9,
+       "unidade": "mês"
+      },
+      {
+       "id": "i3",
+       "nome": "800 Mbps",
+       "desc": "Preço promocional nos três primeiros meses.",
+       "preco": 49.95,
+       "de": 99.9,
+       "unidade": "mês"
+      },
+      {
+       "id": "i4",
+       "nome": "1 Gbps",
+       "desc": null,
+       "preco": 159.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    },
+    {
+     "nome": "Serviços adicionais",
+     "itens": [
+      {
+       "id": "i5",
+       "nome": "Telefone fixo",
+       "desc": null,
+       "preco": 9.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i6",
+       "nome": "Wi-Fi Plus",
+       "desc": null,
+       "preco": 21.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    }
+   ]
+  },
+  "jr-telecom-santana-do-sobrado": {
+   "pesquisa": true,
+   "pedido": false,
+   "fonte": "https://www.jrtelecom.com.br/",
+   "atualizado": "2026-12-28",
+   "secoes": [
+    {
+     "nome": "Planos de internet",
+     "itens": [
+      {
+       "id": "i1",
+       "nome": "500 Mbps",
+       "desc": null,
+       "preco": 79.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i2",
+       "nome": "600 Mbps",
+       "desc": null,
+       "preco": 89.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i3",
+       "nome": "800 Mbps",
+       "desc": null,
+       "preco": 99.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i4",
+       "nome": "1 Gbps",
+       "desc": null,
+       "preco": 159.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    },
+    {
+     "nome": "Serviços adicionais",
+     "itens": [
+      {
+       "id": "i5",
+       "nome": "Telefone fixo",
+       "desc": null,
+       "preco": 9.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i6",
+       "nome": "Wi-Fi Plus",
+       "desc": null,
+       "preco": 21.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    }
+   ]
+  },
+  "br-net-provedor-de-internet": {
+   "pesquisa": true,
+   "pedido": false,
+   "fonte": "https://brnettelecomcn.com.br/",
+   "atualizado": "2026-12-28",
+   "secoes": [
+    {
+     "nome": "Planos de internet",
+     "itens": [
+      {
+       "id": "i1",
+       "nome": "100 Mega",
+       "desc": null,
+       "preco": 49.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i2",
+       "nome": "150 Mega",
+       "desc": null,
+       "preco": 59.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i3",
+       "nome": "600 Mega",
+       "desc": null,
+       "preco": 79.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i4",
+       "nome": "700 Mega",
+       "desc": null,
+       "preco": 89.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i5",
+       "nome": "1 Giga",
+       "desc": null,
+       "preco": 129.99,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    },
+    {
+     "nome": "Combos",
+     "itens": [
+      {
+       "id": "i6",
+       "nome": "Combo Full - 1000 Mega",
+       "desc": "Oferta anunciada com instalação gratuita e Wi-Fi 6.",
+       "preco": 129.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i7",
+       "nome": "Combo Family - 700 Mega",
+       "desc": "Oferta anuncia velocidade de 1 Giga nos três primeiros meses.",
+       "preco": 89.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i8",
+       "nome": "Combo Family - 600 Mega",
+       "desc": "Oferta anuncia velocidade de 1 Giga nos três primeiros meses.",
+       "preco": 89.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i9",
+       "nome": "Combo Fidelidade - 200 Mega",
+       "desc": "Oferta condicionada à fidelidade de 12 meses.",
+       "preco": 59.99,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i10",
+       "nome": "Combo Fidelidade - 600 Mega",
+       "desc": "Oferta condicionada à fidelidade de 12 meses.",
+       "preco": 59.99,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    }
+   ]
+  },
+  "kasatech-casa-nova": {
+   "pesquisa": true,
+   "pedido": false,
+   "fonte": "https://kasatech.net/",
+   "atualizado": "2026-12-28",
+   "secoes": [
+    {
+     "nome": "Planos de fibra óptica",
+     "itens": [
+      {
+       "id": "i1",
+       "nome": "Infinity Fibra - 500 Mega",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 79.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i2",
+       "nome": "Hyper Fibra - 800 Mega",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 99.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i3",
+       "nome": "Elite Fibra - 1 Giga",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 149.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    }
+   ]
+  },
+  "kasatech-bem-bom": {
+   "pesquisa": true,
+   "pedido": false,
+   "fonte": "https://kasatech.net/",
+   "atualizado": "2026-12-28",
+   "secoes": [
+    {
+     "nome": "Planos de fibra óptica",
+     "itens": [
+      {
+       "id": "i1",
+       "nome": "Infinity Fibra - 500 Mega",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 79.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i2",
+       "nome": "Hyper Fibra - 800 Mega",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 99.9,
+       "de": null,
+       "unidade": "mês"
+      },
+      {
+       "id": "i3",
+       "nome": "Elite Fibra - 1 Giga",
+       "desc": "Sujeito à disponibilidade técnica no endereço.",
+       "preco": 149.9,
+       "de": null,
+       "unidade": "mês"
+      }
+     ]
+    }
+   ]
+  }
+ },
  "demo": {
   "lugar": {
    "id": "exemplo",

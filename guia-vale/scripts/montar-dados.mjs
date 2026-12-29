@@ -32,6 +32,10 @@ const usadas = new Set();
 for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)).sort()) {
   const lista = JSON.parse(readFileSync(join(pasta, arq), 'utf8'));
   for (let bruto of lista) {
+    // Aceita também o formato curto dos lotes do Drive (cat, sub, end, tel, zap, ig, hor, desc), sem id.
+    const semId = !bruto.id;
+    bruto = { categoria: bruto.cat, subcategoria: bruto.sub, endereco: bruto.end, telefone: bruto.tel, whatsapp: bruto.zap, instagram: bruto.ig, horario: bruto.hor, descricao: bruto.desc,
+      confianca: (bruto.fontes || []).length > 1 ? 'alta' : 'media', ...bruto, id: bruto.id || slug(String(bruto.nome || '')) };
     if (bruto.id in correcoes.remover) { usadas.add(bruto.id); continue; }
     if (correcoes.ajustar[bruto.id]) { usadas.add(bruto.id); bruto = { ...bruto, ...correcoes.ajustar[bruto.id] }; }
     const nome = limpa(bruto.nome);
@@ -40,7 +44,7 @@ for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)
     if (!Array.isArray(bruto.fontes) || bruto.fontes.length === 0) { avisos.push(`${arq}: ${nome}: sem fonte, fora`); continue; }
 
     // Mesmo lugar numa pesquisa posterior (mesmo id): completa o que estava vazio, sem trocar o que já havia.
-    const ja = bruto.id && lugares.find((l) => l.id === slug(String(bruto.id)));
+    const ja = bruto.id && lugares.find((l) => l.id === slug(String(bruto.id)) && (!semId || l.cidade === (limpa(bruto.cidade) || 'Petrolina')));
     if (ja) {
       const novo = { sub: bruto.subcategoria, bairro: bruto.bairro, end: bruto.endereco, tel: bruto.telefone, ig: bruto.instagram, site: bruto.site, hor: bruto.horario, preco: bruto.preco };
       for (const [k, v] of Object.entries(novo)) if (!ja[k] && limpa(v)) ja[k] = limpa(v);
@@ -97,6 +101,24 @@ for (const arq of readdirSync(pasta).filter((f) => /^pesquisa-.*\.json$/.test(f)
 }
 
 for (const id of [...Object.keys(correcoes.remover), ...Object.keys(correcoes.ajustar)]) if (!usadas.has(id)) avisos.push(`correcoes.json: id "${id}" não existe na pesquisa`);
+
+// Catálogos vindos da pesquisa (dados/catalogo-*.json, chave = nome do lugar): preço publicado pelo próprio negócio, com fonte e data.
+const arqCat = join(pasta, 'catalogos.json');
+const cats = JSON.parse(readFileSync(arqCat, 'utf8'));
+for (const [id, c] of Object.entries(cats.catalogos)) if (c.pesquisa) delete cats.catalogos[id];
+for (const arq of readdirSync(pasta).filter((f) => /^catalogo-.*\.json$/.test(f)).sort()) {
+  for (const [nome, c] of Object.entries(JSON.parse(readFileSync(join(pasta, arq), 'utf8')))) {
+    const l = lugares.find((x) => x.nome === nome);
+    if (!l) { avisos.push(`${arq}: catálogo de "${nome}" sem lugar correspondente`); continue; }
+    if (cats.catalogos[l.id]) continue;   // catálogo enviado pelo próprio negócio vale mais
+    if (!/^https?:\/\//.test(c.fonte || '')) { avisos.push(`${arq}: catálogo de "${nome}" sem fonte, fora`); continue; }
+    let n = 0;
+    cats.catalogos[l.id] = { pesquisa: true, pedido: false, fonte: c.fonte, atualizado: c.visto_em || null,
+      secoes: (c.secoes || []).map((s) => ({ nome: s.nome, itens: (s.itens || []).map((i) => ({ id: 'i' + (++n), nome: i.nome, desc: i.desc || null, preco: typeof i.preco === 'number' ? i.preco : null, de: typeof i.de === 'number' ? i.de : null, unidade: i.unidade || null })) })) };
+  }
+}
+writeFileSync(arqCat, JSON.stringify(cats, null, 1));
+console.log('catálogos:', Object.keys(cats.catalogos).length);
 
 lugares.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 writeFileSync(join(pasta, 'lugares.json'), JSON.stringify(lugares));

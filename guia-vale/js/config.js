@@ -78,3 +78,22 @@ export const FOTOS = [
   { arq: 'por-do-sol', oque: 'Pôr do sol em Petrolina', autor: 'Glauco Umbelino', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Por_do_sol_em_Petrolina-PE_(1375922397).jpg' },
   { arq: 'vale', oque: 'Vale irrigado depois de Sobradinho', autor: 'Glauco Umbelino', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Vale_do_rio_S%C3%A3o_Francisco_ap%C3%B3s_Sobradinho_(1375931325).jpg' },
 ];
+
+// Contas (usuário e comerciante). A chave é a pública do Supabase: quem protege os dados são as regras do banco (RLS).
+// As tabelas do PetroJua são as `petrojua_*`. Para trocar de projeto, mude só estas duas linhas.
+export const SUPABASE_URL = 'https://loqepvclohxogkvvnggs.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_3sOdvpo5HsZzQWEj92fPtQ_jSvjZatz';
+
+// Quem desenvolve a plataforma (aparece no rodapé e na página para negócios).
+export const AGENCIA = 'Agência Indubio Pro Marketing';
+
+// Serviços para o comerciante. O primeiro é o que todo negócio ganha sem pagar; os outros são opcionais
+// e não têm preço na tela: a pessoa pede e a agência responde com a proposta.
+export const SERVICOS = [
+  { id: 'gratis', picto: 'certo', titulo: 'Cadastro e divulgação', preco: 'Grátis', texto: 'Sua ficha com contato, horário, endereço e catálogo. Aparece na busca, nas categorias e nas listas, e você atualiza quando quiser.' },
+  { id: 'destaque', picto: 'sol', titulo: 'Aparecer mais', texto: 'Seu negócio entre os primeiros da categoria e em destaque na página inicial.' },
+  { id: 'anuncio', picto: 'compartilhar', titulo: 'Anúncio no PetroJua', texto: 'Espaço de anúncio dentro da plataforma, para promoção, inauguração ou data especial.' },
+  { id: 'landing', picto: 'site', titulo: 'Landing page moderna', texto: 'Uma página própria do seu negócio, rápida e bonita no celular, pronta para receber clientes de anúncio e do Instagram.' },
+  { id: 'cardapio', picto: 'catalogo', titulo: 'Cardápio digital', texto: 'Cardápio ou catálogo com fotos e preços, QR code para a mesa ou o balcão e pedido que chega no seu WhatsApp.' },
+  { id: 'marketing', picto: 'instagram', titulo: 'Marketing e conteúdo', texto: 'Gravação, edição de vídeo, posts e cuidado com as redes sociais do seu negócio.' },
+];

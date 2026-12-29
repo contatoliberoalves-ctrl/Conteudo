@@ -1,4 +1,6 @@
-import { NOME, CONTATO_ZAP, LEVANTAMENTO, CATEGORIAS, COLECOES, SINONIMOS, CATALOGO_ROTULOS, FOTOS } from './config.js';
+import { NOME, CONTATO_ZAP, LEVANTAMENTO, CATEGORIAS, COLECOES, SINONIMOS, CATALOGO_ROTULOS, FOTOS, AGENCIA, SERVICOS } from './config.js';
+import * as Conta from './conta.js';
+const C = Conta.C;
 import { picto } from './pictos.js';
 
 /* ───────── utilidades ───────── */
@@ -154,6 +156,7 @@ function hashDe(r) {
   if (!r || r.nome === 'inicio') return '#/';
   if (r.nome === 'buscar') return hashBusca(r.p);
   if (r.nome === 'colecao') return '#/colecao/' + r.arg;
+  if (['conta', 'negocio'].includes(r.nome)) { const s = new URLSearchParams(r.p).toString(); return '#/' + r.nome + (s ? '?' + s : ''); }
   return '#/' + r.nome;
 }
 
@@ -281,7 +284,7 @@ function vistaInicio() {
             <p>Cada lugar do ${NOME} pode mostrar produtos, serviços e valores. O cliente escolhe, e o pedido chega montado no WhatsApp do negócio.</p>
             <div class="vitrine-acoes">
               ${demo ? `<a class="bt bt-claro" href="#/l/${DEMO}">${picto('catalogo', 18)} Ver um catálogo de exemplo</a>` : ''}
-              ${CONTATO_ZAP ? `<a class="bt bt-vidro" target="_blank" rel="noopener" href="${zapGuia(`Oi! Tenho um negócio e quero colocar meu catálogo no ${NOME}.`)}">${picto('whatsapp', 18)} Quero o meu</a>` : ''}
+              <a class="bt bt-vidro" href="#/para-negocios">${picto('loja', 18)} Tenho um negócio</a>
             </div>
           </div>
           ${amostra.length ? `<div class="amostra" aria-hidden="true"><div class="amostra-topo">Cardápio <span>exemplo</span></div>${amostra.map((i) => `<div class="amostra-item"><div><b>${esc(i.nome)}</b><span>${reais.format(i.preco)}</span></div><i>${picto('mais', 16)}</i></div>`).join('')}<div class="amostra-total">${picto('whatsapp', 18)} Enviar pedido</div></div>` : ''}
@@ -289,8 +292,9 @@ function vistaInicio() {
       </section>
       <footer class="rodape">
         <div class="rodape-marca">${marca()}</div>
-        <nav aria-label="Rodapé"><a href="#/buscar">Explorar</a><a href="#/colecoes">Listas</a><a href="#/sobre">Sobre e instalar</a></nav>
+        <nav aria-label="Rodapé"><a href="#/buscar">Explorar</a><a href="#/colecoes">Listas</a><a href="#/para-negocios">Para negócios</a><a href="#/conta">Sua conta</a><a href="#/sobre">Sobre e instalar</a></nav>
         <p>Dados levantados em ${LEVANTAMENTO} em fontes públicas. Confirme com o lugar antes de ir. Fotos da região: ${[...new Set(FOTOS.map((f) => f.autor))].join(', ')}, via Wikimedia Commons (CC BY 2.0). <a class="link" href="#/sobre">Créditos</a></p>
+        <p class="rodape-dev">Desenvolvimento: <b>${AGENCIA}</b></p>
       </footer>
     </div>`;
 }
@@ -337,7 +341,7 @@ function vistaSalvos() {
   const itens = E.lugares.filter((l) => E.salvos.has(l.id));
   const vazio = `<div class="vazio">${picto('salvo', 30)}<p>Nada salvo ainda. Toque no marcador de qualquer lugar e ele fica guardado aqui, neste aparelho.</p><a class="bt bt-rio bt-p" href="#/buscar">Explorar os lugares</a></div>`;
   return `<div class="miolo"><div class="cabeca"><h1 class="titulo">Salvos</h1>
-    ${itens.length ? `<p class="sub">Guardados neste aparelho, sem cadastro.</p><div class="acoes-linha"><button class="bt bt-linha bt-p" type="button" id="bt-mandar-salvos">${picto('compartilhar', 16)} Mandar a lista</button></div>` : ''}</div>
+    ${itens.length ? `<p class="sub">${C.user ? 'Guardados na sua conta: aparecem em qualquer aparelho em que você entrar.' : 'Guardados neste aparelho. <a class="link" href="#/conta">Entre na sua conta</a> para levar a lista para outros aparelhos.'}</p><div class="acoes-linha"><button class="bt bt-linha bt-p" type="button" id="bt-mandar-salvos">${picto('compartilhar', 16)} Mandar a lista</button></div>` : ''}</div>
     <div style="height:10px"></div>
     ${lista(itens, vazio)}</div>`;
 }
@@ -351,7 +355,7 @@ function vistaSobre() {
     <h2>Catálogo de produtos e preços</h2>
     <p>Cada ficha tem uma aba de catálogo. Ela só é preenchida com o que o próprio negócio envia: o ${NOME} não inventa produto nem preço. Enquanto o lugar não manda o dele, a aba oferece pedir o catálogo direto pelo WhatsApp do negócio. <a class="link" href="#/l/${DEMO}">Veja um exemplo de catálogo</a>.</p>
     <h2>Privacidade</h2>
-    <p>O guia lista negócios e escritórios com o contato profissional que eles mesmos divulgam. Profissional autônomo só entra a pedido dele. Não há cadastro: os lugares salvos e a sua cidade preferida ficam só neste aparelho. ${CONTATO_ZAP ? `Quer tirar ou corrigir uma ficha? <a class="link" target="_blank" rel="noopener" href="${zapGuia(`Oi! Quero tirar ou corrigir uma ficha do ${NOME}.`)}">Fale com a gente</a> e ela sai do ar.` : 'O canal para pedir correção ou retirada de uma ficha abre junto com o lançamento.'}</p>
+    <p>O guia lista negócios e escritórios com o contato profissional que eles mesmos divulgam. Profissional autônomo só entra a pedido dele. Dá para usar sem cadastro: os lugares salvos e a sua cidade preferida ficam neste aparelho. Quem cria conta informa nome e e-mail, usados só para entrar e guardar os salvos; quem cadastra um negócio informa também os dados do negócio, que só vão ao ar depois de conferidos. ${CONTATO_ZAP ? `Quer tirar ou corrigir uma ficha? <a class="link" target="_blank" rel="noopener" href="${zapGuia(`Oi! Quero tirar ou corrigir uma ficha do ${NOME}.`)}">Fale com a gente</a> e ela sai do ar.` : 'O canal para pedir correção ou retirada de uma ficha abre junto com o lançamento.'}</p>
     <h2>Instalar como aplicativo</h2>
     <dl class="passos">
       <div><dt>Android</dt><dd>No Chrome, toque nos três pontos e em “Instalar app” ou “Adicionar à tela inicial”.</dd></div>
@@ -361,13 +365,178 @@ function vistaSobre() {
     </dl>
     <p>Depois de aberto uma vez com internet, o guia fica guardado e abre mesmo sem sinal.</p>
     <h2>Tem um negócio no Vale?</h2>
-    <p>A ficha básica é gratuita. ${CONTATO_ZAP ? 'Fale com a gente para incluir, completar, publicar o catálogo ou destacar a sua.' : 'O canal para incluir negócios e publicar catálogos abre junto com o lançamento.'}</p>
+    <p>O cadastro e a divulgação são gratuitos. Crie uma conta de comerciante para incluir ou atualizar o seu negócio e conhecer os serviços opcionais.</p>
+    <p><a class="bt bt-rio" href="#/para-negocios">${picto('loja', 18)} Ver como funciona</a></p>
     ${CONTATO_ZAP ? `<p><a class="bt bt-linha" target="_blank" rel="noopener" href="${zapGuia(`Oi! Tenho um negócio e quero aparecer no ${NOME}.`)}">${picto('whatsapp', 18)} Falar com o ${NOME}</a></p>` : ''}
     <h2>Fotos da região</h2>
     <p>As fotos da ponte, do rio e das cidades são do Wikimedia Commons, usadas sob a licença <a class="link" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/2.0/deed.pt-br">CC BY 2.0</a>, reduzidas e recortadas.</p>
     <ul class="creditos">${FOTOS.map((f) => `<li><a class="link" target="_blank" rel="noopener" href="${esc(f.url)}">${esc(f.oque)}</a>, de ${esc(f.autor)}</li>`).join('')}</ul>
+    <h2>Quem faz</h2>
+    <p>A plataforma é desenvolvida pela <b>${AGENCIA}</b>.</p>
   </section></div>`;
 }
+
+/* ───────── conta, comerciante e serviços ───────── */
+const campo = (nome, rotulo, o = {}) => `<label class="campo${o.largo ? ' largo' : ''}"><span>${rotulo}${o.req ? '' : o.semOpc ? '' : ' <small>opcional</small>'}</span>${
+  o.tipo === 'area' ? `<textarea name="${nome}" rows="3" maxlength="${o.max || 400}"${o.req ? ' required' : ''} placeholder="${esc(o.dica || '')}">${esc(o.valor || '')}</textarea>`
+  : o.tipo === 'lista' ? `<select name="${nome}"${o.req ? ' required' : ''}>${o.opcoes.map(([v, t]) => `<option value="${esc(v)}"${v === (o.valor || '') ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`
+  : `<input name="${nome}" type="${o.tipo || 'text'}" value="${esc(o.valor || '')}" maxlength="${o.max || 120}"${o.req ? ' required' : ''}${o.min ? ` minlength="${o.min}"` : ''} placeholder="${esc(o.dica || '')}" autocomplete="${o.auto || 'off'}"${o.modo ? ` inputmode="${o.modo}"` : ''}>`}</label>`;
+const STATUS = { pendente: ['Em conferência', 'A equipe confere e publica.'], aprovado: ['Publicado', 'Está no ar.'], recusado: ['Precisa de ajuste', 'Edite e envie de novo.'] };
+const esperaConta = () => `<div class="miolo"><div class="cabeca"><h1 class="titulo">Sua conta</h1></div><div class="vazio"><p>${C.falhou ? 'Não deu para conectar com o servidor de contas agora.' : 'Carregando sua conta…'}</p>${C.falhou ? '<button class="bt bt-linha bt-p" type="button" data-conta-tentar>Tentar de novo</button>' : ''}</div></div>`;
+
+function vistaConta(p) {
+  if (C.carregando || (C.falhou && !C.user)) return esperaConta();
+  if (!C.user) {
+    const criar = p.modo === 'criar';
+    const tipo = p.tipo === 'comerciante' ? 'comerciante' : 'usuario';
+    const qs = (m, t) => '#/conta' + (m || t ? '?' + new URLSearchParams({ ...(m && { modo: m }), ...(t && { tipo: t }) }) : '');
+    return `<div class="miolo"><div class="conta-grade">
+      <div class="conta-lado" data-revela>
+        <span class="sec-olho">${tipo === 'comerciante' ? 'Para o seu negócio' : 'Sua conta'}</span>
+        <h1 class="titulo">${criar ? (tipo === 'comerciante' ? 'Coloque seu negócio no PetroJua' : 'Crie sua conta no PetroJua') : 'Entre na sua conta'}</h1>
+        <ul class="vantagens">${(tipo === 'comerciante'
+          ? ['Cadastro e divulgação grátis', 'Atualize contato, horário e endereço', 'Publique cardápio ou catálogo com preços', 'Peça serviços extras só se quiser']
+          : ['Seus lugares salvos em qualquer aparelho', 'Grátis, só nome e e-mail', 'Tem um negócio? A mesma conta serve']).map((t) => `<li>${picto('certo', 18)} ${t}</li>`).join('')}</ul>
+      </div>
+      <form class="form cartao-form" data-form="${criar ? 'criar' : 'entrar'}" novalidate>
+        <div class="seg" role="tablist" aria-label="Entrar ou criar conta"><a role="tab" aria-selected="${!criar}" class="${criar ? '' : 'on'}" href="${qs('', p.tipo)}">Entrar</a><a role="tab" aria-selected="${criar}" class="${criar ? 'on' : ''}" href="${qs('criar', p.tipo)}">Criar conta</a></div>
+        ${criar ? `<fieldset class="tipos"><legend>Que conta você quer?</legend>
+          <label class="tipo"><input type="radio" name="tipo" value="usuario"${tipo === 'usuario' ? ' checked' : ''}><span>${picto('conta', 22)}<b>Sou cliente</b><small>Quero guardar lugares</small></span></label>
+          <label class="tipo"><input type="radio" name="tipo" value="comerciante"${tipo === 'comerciante' ? ' checked' : ''}><span>${picto('loja', 22)}<b>Tenho um negócio</b><small>Quero cadastrar ou atualizar</small></span></label>
+        </fieldset>${campo('nome', 'Seu nome', { req: true, min: 2, max: 80, auto: 'name' })}` : ''}
+        ${campo('email', 'E-mail', { req: true, tipo: 'email', auto: 'email', modo: 'email' })}
+        ${campo('senha', 'Senha', { req: true, tipo: 'password', min: 6, max: 72, auto: criar ? 'new-password' : 'current-password', dica: criar ? 'Pelo menos 6 caracteres' : '' })}
+        <p class="form-erro" role="alert" hidden></p>
+        <button class="bt bt-rio" type="submit">${criar ? 'Criar conta grátis' : 'Entrar'}</button>
+        <p class="form-nota">${criar ? 'Ao criar a conta você concorda em receber o e-mail de confirmação. Seus dados não são vendidos nem repassados.' : `Ainda não tem conta? <a class="link" href="${qs('criar', p.tipo)}">Crie agora</a>, é grátis.`}</p>
+      </form>
+    </div></div>`;
+  }
+  const com = C.perfil?.tipo === 'comerciante';
+  const salvos = [...E.salvos].filter((id) => E.porId.has(id)).length;
+  const negocios = C.negocios.map((n) => {
+    const [rot, expl] = STATUS[n.status] || STATUS.pendente;
+    return `<li class="neg"><div><b>${esc(n.dados?.nome || 'Negócio sem nome')}</b><span>${esc([CAT[n.dados?.cat]?.nome, n.dados?.cidade].filter(Boolean).join(' · '))}</span><span class="status s-${esc(n.status)}">${rot}</span> <small>${expl}</small></div><a class="bt bt-linha bt-p" href="#/negocio?id=${esc(n.id)}">Editar</a></li>`;
+  }).join('');
+  return `<div class="miolo"><div class="cabeca"><span class="sec-olho">${com ? 'Conta de comerciante' : 'Sua conta'}</span><h1 class="titulo">Olá, ${esc((C.perfil?.nome || '').trim().split(' ')[0] || 'bem-vindo')}</h1><p class="sub">${esc(C.user.email)}</p></div>
+    <div class="conta-blocos">
+      <a class="bloco" href="#/salvos">${picto('salvo', 24)}<b>${plural(salvos, 'lugar salvo', 'lugares salvos')}</b><span>Guardados na sua conta, em qualquer aparelho.</span></a>
+      ${com ? `<a class="bloco bloco-rio" href="#/negocio">${picto('loja', 24)}<b>Cadastrar um negócio</b><span>Grátis. Novo no PetroJua ou atualização de uma ficha que já existe.</span></a>
+      <a class="bloco" href="#/para-negocios">${picto('sol', 24)}<b>Serviços para crescer</b><span>Destaque, anúncio, landing page, cardápio digital e marketing.</span></a>`
+      : `<button class="bloco bloco-rio" type="button" data-virar-comerciante>${picto('loja', 24)}<b>Tenho um negócio</b><span>Transforme esta conta em conta de comerciante para cadastrar ou atualizar seu negócio. É grátis.</span></button>`}
+    </div>
+    ${com ? `<section class="conta-sec"><h2>Meus negócios</h2>${negocios ? `<ul class="negs">${negocios}</ul>` : '<p class="sub">Você ainda não enviou nenhum negócio.</p>'}</section>` : ''}
+    <div class="acoes-linha" style="margin-top:28px"><button class="bt bt-linha bt-p" type="button" data-sair>Sair da conta</button></div>
+  </div>`;
+}
+
+function vistaNegocio(p) {
+  if (C.carregando || (C.falhou && !C.user)) return esperaConta();
+  const lugar = p.lugar && !E.porId.get(p.lugar)?.demo ? E.porId.get(p.lugar) : null;
+  if (!C.user) {
+    return `<div class="miolo"><div class="cabeca"><span class="sec-olho">Para o seu negócio</span><h1 class="titulo">${lugar ? `Você é de ${esc(lugar.nome)}?` : 'Cadastre seu negócio'}</h1>
+      <p class="sub">Para ${lugar ? 'atualizar as informações desta ficha' : 'cadastrar um negócio'} é preciso uma conta de comerciante. É grátis e leva um minuto.</p></div>
+      <div class="acoes-linha" style="margin-top:20px"><a class="bt bt-rio" href="#/conta?modo=criar&tipo=comerciante">Criar conta de comerciante</a><a class="bt bt-linha" href="#/conta?tipo=comerciante">Já tenho conta</a></div></div>`;
+  }
+  const meu = p.id ? C.negocios.find((n) => n.id === p.id) : lugar ? C.negocios.find((n) => n.lugar_id === lugar.id) : null;
+  const d = meu?.dados || (lugar ? { nome: lugar.nome, cat: lugar.cat, sub: lugar.sub, cidade: lugar.cidade, bairro: lugar.bairro, end: lugar.end, tel: lugar.tel, zap: lugar.zap, ig: lugar.ig, site: lugar.site, hor: lugar.hor, desc: lugar.desc } : {});
+  const ficha = meu?.lugar_id || lugar?.id || '';
+  return `<div class="miolo"><div class="cabeca"><a class="volta" href="#/conta">${picto('seta-esq', 18)} Sua conta</a>
+    <h1 class="titulo">${meu ? 'Editar negócio' : lugar ? 'Atualizar as informações' : 'Cadastrar um negócio'}</h1>
+    <p class="sub">${ficha ? 'Corrija o que estiver errado e complete o que falta. ' : 'Seu negócio já aparece no PetroJua? Abra a ficha dele e toque em “É o seu negócio?”. '}O envio é grátis e a equipe confere antes de publicar.</p></div>
+    <form class="form form-negocio" data-form="negocio" novalidate>
+      <input type="hidden" name="_id" value="${esc(meu?.id || '')}"><input type="hidden" name="_lugar" value="${esc(ficha)}">
+      <div class="campos">
+        ${campo('nome', 'Nome do negócio', { req: true, min: 2, valor: d.nome, largo: true })}
+        ${campo('cat', 'Categoria', { req: true, tipo: 'lista', valor: d.cat, opcoes: [['', 'Escolha…'], ...CATEGORIAS.map((c) => [c.id, c.nome])] })}
+        ${campo('sub', 'O que é', { valor: d.sub, dica: 'Ex.: Pizzaria, Barbearia, Advocacia' })}
+        ${campo('cidade', 'Cidade', { req: true, valor: d.cidade, dica: 'Petrolina, Juazeiro…', max: 60 })}
+        ${campo('bairro', 'Bairro', { valor: d.bairro, max: 60 })}
+        ${campo('end', 'Endereço', { valor: d.end, largo: true, dica: 'Rua, número' })}
+        ${campo('tel', 'Telefone', { valor: d.tel, tipo: 'tel', modo: 'tel', max: 30 })}
+        ${campo('zap', 'WhatsApp', { valor: d.zap, tipo: 'tel', modo: 'tel', max: 30, dica: 'Com DDD' })}
+        ${campo('ig', 'Instagram', { valor: d.ig, dica: '@seunegocio', max: 60 })}
+        ${campo('site', 'Site', { valor: d.site, tipo: 'url', modo: 'url', max: 200 })}
+        ${campo('hor', 'Horário', { valor: d.hor, largo: true, dica: 'Ex.: Seg a sex 8h-18h; sáb 8h-12h', max: 200 })}
+        ${campo('desc', 'Descrição', { valor: d.desc, tipo: 'area', largo: true, dica: 'O que você vende ou faz, em uma ou duas frases.' })}
+        ${campo('catalogo', 'Cardápio ou catálogo', { valor: d.catalogo, tipo: 'area', largo: true, max: 3000, dica: 'Cole aqui seus produtos ou serviços com os preços, um por linha. Ou o link do seu cardápio.' })}
+        ${campo('papel', 'Sua ligação com o negócio', { req: true, valor: d.papel, largo: true, dica: 'Ex.: dono, sócia, gerente', max: 60 })}
+      </div>
+      <p class="form-erro" role="alert" hidden></p>
+      <div class="acoes-linha"><button class="bt bt-rio" type="submit">${meu ? 'Enviar atualização' : 'Enviar para conferência'}</button><a class="bt bt-linha" href="#/conta">Cancelar</a></div>
+    </form></div>`;
+}
+
+function vistaParaNegocios() {
+  const pedidos = new Set(C.interesses.map((i) => i.servico));
+  const cartoes = SERVICOS.map((s, i) => `<li class="serv${s.id === 'gratis' ? ' serv-gratis' : ''}" data-revela style="--i:${i}">
+      <i>${picto(s.picto, 24)}</i><span class="serv-preco">${s.preco || 'Opcional · sob consulta'}</span>
+      <h3>${s.titulo}</h3><p>${s.texto}</p>
+      ${s.id === 'gratis' ? `<a class="bt bt-rio bt-p" href="${C.user ? '#/negocio' : '#/conta?modo=criar&tipo=comerciante'}">Cadastrar meu negócio</a>`
+      : pedidos.has(s.id) ? `<span class="serv-ok">${picto('certo', 18)} Pedido recebido</span>`
+      : `<button class="bt bt-linha bt-p" type="button" data-servico="${s.id}">Tenho interesse</button>`}
+    </li>`).join('');
+  return `<div class="miolo">
+    <section class="negocios-topo" data-revela>
+      <span class="sec-olho">Para comerciantes e profissionais</span>
+      <h1 class="titulo">Seu negócio no PetroJua.<br>Cadastro e divulgação grátis.</h1>
+      <p class="sub">Quem procura em Petrolina, Juazeiro e no Vale encontra você com contato, horário e catálogo. Você cuida das suas informações com uma conta de comerciante e só contrata serviços extras se quiser.</p>
+      <div class="acoes-linha"><a class="bt bt-rio" href="${C.user ? '#/negocio' : '#/conta?modo=criar&tipo=comerciante'}">${picto('loja', 18)} ${C.user ? 'Cadastrar meu negócio' : 'Criar conta de comerciante'}</a>${C.user ? '' : '<a class="bt bt-linha" href="#/conta?tipo=comerciante">Já tenho conta</a>'}</div>
+    </section>
+    <ol class="passos-neg" data-revela><li><b>1</b><span>Crie a conta de comerciante</span></li><li><b>2</b><span>Envie ou corrija os dados do negócio</span></li><li><b>3</b><span>A equipe confere e publica</span></li></ol>
+    <section class="sec">${secTopo('Serviços', 'Do básico grátis ao que faz crescer')}<ul class="servs">${cartoes}</ul>
+      <p class="form-nota" style="margin-top:16px">Os serviços opcionais são prestados pela <b>${AGENCIA}</b>, que desenvolve o ${NOME}. Ao pedir, você recebe a proposta pelo contato da sua conta, sem compromisso.</p></section>
+  </div>`;
+}
+
+const ehConta = (r) => ['conta', 'negocio', 'para-negocios', 'salvos'].includes(r?.nome);
+function contaMudou(ev) {
+  $('#bt-conta')?.classList.toggle('logado', !!C.user);
+  if (ev === 'entrou' || ev === 'pronto' || ev === 'SIGNED_IN') {
+    Conta.juntaSalvos([...E.salvos]).then((todos) => {
+      if (todos.length === E.salvos.size) return;
+      E.salvos = new Set(todos); guarda.por('salvos', todos); contaSalvos();
+      if (E.rota?.nome === 'salvos' || E.rota?.nome === 'conta') pintaVista(E.rota);
+    });
+  }
+  // Não redesenha a tela enquanto a pessoa preenche um formulário.
+  if (E.pronto && ehConta(E.rota) && !$('#vista form:focus-within')) pintaVista(E.rota);
+}
+async function enviaForm(f) {
+  const d = Object.fromEntries(new FormData(f));
+  const erro = $('.form-erro', f), bt = $('[type=submit]', f);
+  const falha = (t) => { erro.textContent = t; erro.hidden = false; };
+  erro.hidden = true;
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  const antes = bt.textContent; bt.disabled = true; bt.textContent = 'Enviando…';
+  try {
+    if (f.dataset.form === 'entrar') {
+      await Conta.entrar(d.email.trim(), d.senha);
+      aviso('Você entrou.'); pintaVista(E.rota); return;
+    }
+    if (f.dataset.form === 'criar') {
+      const direto = await Conta.criar({ nome: d.nome.trim(), email: d.email.trim(), senha: d.senha, tipo: d.tipo === 'comerciante' ? 'comerciante' : 'usuario' });
+      if (direto) { aviso('Conta criada.'); pintaVista(E.rota); return; }
+      f.outerHTML = `<div class="cartao-form form-ok" role="status">${picto('certo', 30)}<h2>Falta só confirmar o e-mail</h2><p>Enviamos uma mensagem para <b>${esc(d.email.trim())}</b>. Toque no link dela e depois volte aqui para entrar.</p><a class="bt bt-rio" href="#/conta${d.tipo === 'comerciante' ? '?tipo=comerciante' : ''}">Já confirmei, entrar</a></div>`;
+      return;
+    }
+    if (f.dataset.form === 'negocio') {
+      const { _id, _lugar, ...dados } = d;
+      for (const k of Object.keys(dados)) { dados[k] = dados[k].trim(); if (!dados[k]) delete dados[k]; }
+      await Conta.salvaNegocio({ id: _id || null, lugar_id: _lugar || null, dados });
+      aviso('Recebemos. A equipe confere e publica.');
+      location.hash = '#/conta'; return;
+    }
+  } catch (e) { falha(Conta.traduz(e)); }
+  bt.disabled = false; bt.textContent = antes;
+}
+async function pedeServico(id, bt) {
+  if (!C.user) { aviso('Crie sua conta de comerciante para pedir. É grátis.'); location.hash = '#/conta?modo=criar&tipo=comerciante'; return; }
+  bt.disabled = true;
+  try { await Conta.pedeServico(id); aviso('Pedido recebido. A agência responde pelo contato da sua conta.'); pintaVista(E.rota); }
+  catch (e) { bt.disabled = false; aviso(Conta.traduz(e)); }
+}
+
 function esqueleto() {
   return `<div class="miolo esqueleto" aria-hidden="true"><div class="esq alto"></div>${'<div class="esq"></div>'.repeat(3)}</div><p class="so-leitor" role="status">Carregando o guia.</p>`;
 }
@@ -397,7 +566,7 @@ function catalogoHTML(l) {
       <div class="vazio-acoes">
         ${l.zap ? `<a class="bt bt-zap bt-p" target="_blank" rel="noopener" href="https://wa.me/${l.zap}?text=${encodeURIComponent(pede)}">${picto('whatsapp', 18)} Pedir pelo WhatsApp</a>` : ''}
         <a class="bt bt-linha bt-p" href="#/l/${DEMO}">Ver um exemplo</a>
-        ${CONTATO_ZAP ? `<a class="bt bt-linha bt-p" target="_blank" rel="noopener" href="${zapGuia(`Oi! Sou de "${l.nome}" e quero publicar meu catálogo no ${NOME}.`)}">É o seu negócio?</a>` : ''}
+        <a class="bt bt-linha bt-p" href="#/negocio?lugar=${encodeURIComponent(l.id)}">É o seu negócio?</a>
       </div></div>`;
   }
   const nav = c.secoes.length > 1 ? `<div class="cat-nav" role="group" aria-label="Seções">${c.secoes.map((s, i) => `<button type="button" data-ir-sec="${i}">${esc(s.nome)}</button>`).join('')}</div>` : '';
@@ -406,7 +575,7 @@ function catalogoHTML(l) {
       ${it.foto ? `<img class="item-foto" src="${esc(it.foto)}" alt="" loading="lazy">` : ''}
       ${c.pedido === false ? '' : `<div class="item-qtd">${qtdHTML(it)}</div>`}
     </li>`).join('')}</ul></section>`).join('');
-  const nota = l.demo ? 'Exemplo fictício: itens e preços inventados para mostrar o formato.' : `Itens e preços informados pelo próprio negócio${c.atualizado ? ` em ${esc(c.atualizado)}` : ''}. Confirme na hora do pedido.`;
+  const nota = l.demo ? 'Exemplo fictício: itens e preços inventados para mostrar o formato.' : c.pesquisa ? `Preços divulgados pelo próprio negócio em <a class="link" target="_blank" rel="noopener" href="${esc(c.fonte)}">${esc(c.fonte.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>${c.atualizado ? `, vistos em ${esc(c.atualizado.split('-').reverse().join('/'))}` : ''}. Podem ter mudado: confirme com o negócio.` : `Itens e preços informados pelo próprio negócio${c.atualizado ? ` em ${esc(c.atualizado)}` : ''}. Confirme na hora do pedido.`;
   return `${nav}${secoes}<p class="cat-nota">${nota}</p>`;
 }
 function resumoPedido() {
@@ -504,7 +673,7 @@ function infoHTML(l) {
       ${l.end ? `<button class="bt bt-linha bt-p" type="button" data-copiar="${esc(onde.join(', '))}">${picto('copiar', 16)} Copiar endereço</button>` : ''}
       ${croqui(l)}
     </section>
-    <p class="ficha-rodape">${origem} Confirme com o lugar antes de ir.${CONTATO_ZAP ? ` <a class="link" target="_blank" rel="noopener" href="${zapGuia(`Oi! Correção na ficha "${l.nome}" do ${NOME}: `)}">Corrigir esta ficha</a>` : ''}</p>`;
+    <p class="ficha-rodape">${origem} Confirme com o lugar antes de ir.${l.demo ? '' : ` <a class="link" href="#/negocio?lugar=${encodeURIComponent(l.id)}">É o seu negócio? Atualize as informações</a>`}${CONTATO_ZAP ? ` <a class="link" target="_blank" rel="noopener" href="${zapGuia(`Oi! Correção na ficha "${l.nome}" do ${NOME}: `)}">Corrigir esta ficha</a>` : ''}</p>`;
 }
 function fichaHTML(l) {
   const c = CAT[l.cat];
@@ -564,8 +733,11 @@ const VISTAS = {
   colecao: (r) => vistaColecao(r.arg),
   salvos: () => vistaSalvos(),
   sobre: () => vistaSobre(),
+  conta: (r) => vistaConta(r.p),
+  negocio: (r) => vistaNegocio(r.p),
+  'para-negocios': () => vistaParaNegocios(),
 };
-const TITULOS = { inicio: '', buscar: 'Explorar', colecoes: 'Listas', colecao: 'Listas', salvos: 'Salvos', sobre: 'Sobre' };
+const TITULOS = { inicio: '', buscar: 'Explorar', colecoes: 'Listas', colecao: 'Listas', salvos: 'Salvos', sobre: 'Sobre', conta: 'Sua conta', negocio: 'Meu negócio', 'para-negocios': 'Para negócios' };
 
 let revelador = null;
 function vivifica(raiz) {
@@ -668,6 +840,7 @@ function rotear() {
   }
 
   if (!VISTAS[r.nome]) { location.replace('#/'); return; }
+  if (r.nome === 'conta' || r.nome === 'negocio') Conta.inicia();
   const fechando = E.ficha;
   const mesma = E.rota && E.rota.nome === r.nome && E.rota.arg === r.arg && JSON.stringify(E.rota.p) === JSON.stringify(r.p);
   const soFiltro = E.rota && E.rota.nome === 'buscar' && r.nome === 'buscar';
@@ -725,6 +898,7 @@ function alternaSalvo(id, quieto) {
   const vai = !E.salvos.has(id);
   vai ? E.salvos.add(id) : E.salvos.delete(id);
   const guardou = guarda.por('salvos', [...E.salvos]);
+  Conta.poeSalvo(id, vai);
   if (E.rota?.nome === 'salvos') pintaVista(E.rota);
   for (const b of $$(`[data-salvar="${CSS.escape(id)}"]`)) {
     b.setAttribute('aria-pressed', vai);
@@ -735,7 +909,7 @@ function alternaSalvo(id, quieto) {
   contaSalvos();
   if (vai) navigator.vibrate?.(10);
   if (quieto) return;
-  if (vai) aviso(guardou ? 'Salvo neste aparelho.' : 'Salvo só até fechar: este navegador não deixa guardar.');
+  if (vai) aviso(C.user ? 'Salvo na sua conta.' : guardou ? 'Salvo neste aparelho.' : 'Salvo só até fechar: este navegador não deixa guardar.');
   else aviso('Tirado dos salvos.', { rotulo: 'Desfazer', faz: () => alternaSalvo(id, true) });
 }
 function contaSalvos() {
@@ -773,25 +947,30 @@ function pintaNav() {
   const itens = [['inicio', '#/', 'Início', 'inicio'], ['buscar', '#/buscar', 'Explorar', 'buscar'], ['colecoes', '#/colecoes', 'Listas', 'colecoes'], ['salvos', '#/salvos', 'Salvos', 'salvo']];
   const pingo = (id) => (id === 'salvos' ? '<i class="pingo" data-conta-salvos hidden></i>' : '');
   $('#barra').innerHTML = itens.map(([id, h, n, p]) => `<a class="barra-item" data-nav="${id}" href="${h}">${picto(p, 22)}<span>${n}</span>${pingo(id)}</a>`).join('');
-  $('#topo-nav').innerHTML = itens.map(([id, h, n]) => `<a data-nav="${id}" href="${h}">${n}${pingo(id)}</a>`).join('') + '<a data-nav="sobre" href="#/sobre">Sobre</a>';
+  $('#topo-nav').innerHTML = itens.map(([id, h, n]) => `<a data-nav="${id}" href="${h}">${n}${pingo(id)}</a>`).join('') + '<a data-nav="para-negocios" href="#/para-negocios">Para negócios</a>';
   $('#marca-simbolo').innerHTML = SIMBOLO;
   $('#busca-icone').innerHTML = picto('buscar', 20);
   $('#bt-instalar').innerHTML = picto('instalar', 22);
-  $('#topo-acoes').insertAdjacentHTML('afterbegin', `<a class="bt-icone so-estreito" href="#/sobre" aria-label="Sobre o ${NOME} e como instalar">${picto('info', 22)}</a>`);
+  $('#topo-acoes').insertAdjacentHTML('afterbegin', `<a class="bt-icone bt-conta" id="bt-conta" data-nav="conta" href="#/conta" aria-label="Sua conta">${picto('conta', 22)}</a>`);
   contaSalvos();
 }
 
 /* ───────── eventos ───────── */
 function liga() {
   addEventListener('hashchange', rotear);
+  document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); enviaForm(f); } });
   addEventListener('scroll', rolou, { passive: true });
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-salvar],[data-margem],[data-ir-margem],[data-fechar],[data-copiar],[data-compartilhar],[data-aba],[data-qtd],[data-ir-sec],[data-enviar-pedido],[data-rola],#bt-tema,#bt-instalar,#bt-mandar-salvos,a.cartao-link,a.ficha-f');
+    const t = e.target.closest('[data-sair],[data-virar-comerciante],[data-servico],[data-conta-tentar],[data-salvar],[data-margem],[data-ir-margem],[data-fechar],[data-copiar],[data-compartilhar],[data-aba],[data-qtd],[data-ir-sec],[data-enviar-pedido],[data-rola],#bt-tema,#bt-instalar,#bt-mandar-salvos,a.cartao-link,a.ficha-f');
     if (!t) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     if (t.matches('a.cartao-link')) { E.empilhou = true; return; }
     if (t.matches('a.ficha-f')) { e.preventDefault(); location.replace(t.hash); return; }   // filtro não empilha histórico
+    if ('sair' in t.dataset) return Conta.sair().then(() => { aviso('Você saiu da conta.'); pintaVista(E.rota); });
+    if ('virarComerciante' in t.dataset) return Conta.viraComerciante().then(() => { aviso('Pronto: sua conta agora é de comerciante.'); pintaVista(E.rota); }, (er) => aviso(Conta.traduz(er)));
+    if (t.dataset.servico) return pedeServico(t.dataset.servico, t);
+    if ('contaTentar' in t.dataset) return Conta.inicia();
     if (t.dataset.salvar) return alternaSalvo(t.dataset.salvar);
     if (t.dataset.margem) return trocaMargem(t.dataset.margem, true);
     if (t.dataset.irMargem) { E.margem = t.dataset.irMargem; guarda.por('margem', E.margem); location.hash = '#/buscar'; return; }
@@ -896,6 +1075,10 @@ async function partida() {
   }
   clearTimeout(espera);
   contaSalvos();
+  Conta.aoMudar(contaMudou);
+  // Volta do link de confirmação do e-mail: a sessão vem no endereço; a conta lê e a pessoa cai na tela dela.
+  if (/^#(access_token|error|error_code)=/.test(location.hash)) { await Conta.inicia(); history.replaceState(null, '', '#/conta'); }
+  else if (Conta.temSessaoGuardada()) Conta.inicia();
   ultimoHash = null;
   rotear();
   const seguro = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';

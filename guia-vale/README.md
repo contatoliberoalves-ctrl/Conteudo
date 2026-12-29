@@ -45,3 +45,15 @@ Foto do próprio negócio: campo `foto` no lugar (em `lugares.json`) troca a art
 ## Fotos da região
 
 `fotos/*.webp` vêm do Wikimedia Commons (CC BY 2.0); autores e origem em `fotos/CREDITOS.md` e na tela Sobre (lista `FOTOS` do `js/config.js`).
+
+## Contas (usuário e comerciante)
+
+- `js/conta.js` fala com o Supabase (projeto e chave pública em `js/config.js`); a biblioteca (`vendor/supabase.js`) só é baixada quando alguém abre a conta ou já tem sessão.
+- Tabelas, todas com RLS (cada pessoa só vê o que é dela): `petrojua_perfis` (nome, tipo `usuario` ou `comerciante`), `petrojua_salvos`, `petrojua_negocios` (cadastro ou atualização enviada pelo comerciante, em `dados`; `status` `pendente` → `aprovado`/`recusado`) e `petrojua_interesses` (serviço pedido).
+- O que o comerciante envia **não vai ao ar sozinho**: a equipe lê `petrojua_negocios` no painel do Supabase, confere, passa para `dados/` e muda o `status`.
+- Telas: `#/conta`, `#/negocio` (`?lugar=<id>` para atualizar uma ficha existente), `#/para-negocios` (serviços; a lista fica em `SERVICOS`, no `config.js`).
+- O cadastro pede confirmação por e-mail. Para o link voltar ao PetroJua, o endereço do site precisa estar em Authentication → URL Configuration → Redirect URLs do projeto.
+
+## Pesquisa vinda do Drive
+
+Os lotes da pasta do Drive entram como `dados/pesquisa-*.json` (lugares, aceita o formato curto `cat/sub/end/tel/zap/ig/hor/desc`) e `dados/catalogo-*.json` (preços publicados pelo próprio negócio, com `fonte` e `visto_em`, chave = nome do lugar). Depois: `node scripts/montar-dados.mjs`.
