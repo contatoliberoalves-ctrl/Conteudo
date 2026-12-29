@@ -76,12 +76,15 @@
     "titulo": "Reta final 1ª fase · mapa mental dos prazos",
     "slides": [
       {
-        "tipo": "capa",
-        "fundo": "creme",
+        "tipo": "pasta",
+        "fundo": "rosa",
         "kicker": "Mapa mental · Civil · 1ª fase",
         "titulo": "Os {prazos}\nque mais caem",
-        "a": "Prescrição",
-        "b": "Decadência"
+        "itens": [
+          "**3 anos:** reparação civil",
+          "**4 anos:** anular ato do relativamente incapaz",
+          "**10 anos:** prazo geral de prescrição"
+        ]
       },
       {
         "tipo": "mapa",
@@ -300,8 +303,7 @@
         "estiloFoto": "fundo",
         "fundo": "vinho",
         "kicker": "Questão autoral · 1ª fase",
-        "titulo": "O fiador\npaga {primeiro}?",
-        "texto": "Resolve antes de arrastar."
+        "titulo": "O fiador\npaga {primeiro}?"
       },
       {
         "tipo": "texto",
@@ -357,24 +359,25 @@
     "titulo": "Reta final 1ª fase · questão autoral (sucessões)",
     "slides": [
       {
-        "tipo": "fotoCheia",
+        "tipo": "nativo",
         "foto": "eduarda-gesticulando.jpg",
-        "estiloFoto": "fundo",
         "fundo": "vinho",
-        "kicker": "Questão autoral · Sucessões",
-        "titulo": "A viúva\n{herda}?",
-        "texto": "Resolve antes de arrastar."
+        "titulo": "A viúva herda com os filhos?",
+        "linhas": [
+          "Questão de Sucessões pra você treinar."
+        ]
       },
       {
-        "tipo": "texto",
+        "tipo": "caso",
         "fundo": "creme",
-        "kicker": "Questão 29 · Concorrência do cônjuge",
-        "titulo": "O {caso}",
-        "texto": "Jorge faleceu sem deixar testamento. Era casado com Cecília pelo regime da **comunhão universal de bens** e deixou dois filhos, Hugo e Laura."
+        "numero": 29,
+        "texto": "Jorge faleceu sem deixar testamento. Era casado com Cecília pelo regime da **comunhão universal de bens** e deixou dois filhos, Hugo e Laura.",
+        "tc": 58,
+        "pergunta": "Cecília herda junto com os filhos?"
       },
       {
         "tipo": "lista",
-        "fundo": "rosa",
+        "fundo": "vinho",
         "kicker": "Assinale a afirmativa correta",
         "titulo": "As {alternativas}",
         "itens": [
@@ -395,14 +398,14 @@
       },
       {
         "tipo": "texto",
-        "fundo": "vinho",
+        "fundo": "rosa",
         "kicker": "Art. 1.831",
         "titulo": "E a casa\n{da família}?",
         "texto": "Cecília ainda tem **direito real de habitação** sobre o imóvel residencial da família."
       },
       {
         "tipo": "texto",
-        "fundo": "rosa",
+        "fundo": "vinho",
         "kicker": "Bônus · Questão 30",
         "titulo": "E a {legítima}?",
         "texto": "Havendo herdeiros necessários, o testador só pode dispor da **metade** da herança (art. 1.789). São herdeiros necessários os **descendentes**, os **ascendentes** e o **cônjuge** (art. 1.845).",
@@ -411,9 +414,9 @@
       },
       {
         "tipo": "cta",
-        "fundo": "vinho",
-        "kicker": "Acertou?",
-        "titulo": "Comenta a\n{sua resposta}",
+        "fundo": "rosa",
+        "kicker": "E aí?",
+        "titulo": "Ela herda\n{ou não}?",
         "texto": "Minhas apostas na **Revisão Nocaute**: aula de Civil em **05/01, às 9h**.",
         "botao": "Salva pra revisar"
       }
@@ -424,12 +427,12 @@
     "titulo": "Reta final 1ª fase · usucapião explicada",
     "slides": [
       {
-        "tipo": "capa",
-        "fundo": "rosa",
+        "tipo": "celular",
+        "fundo": "vinho",
         "kicker": "Tema explicado · Direitos Reais",
-        "titulo": "Usucapião:\n{as duas que caem}",
-        "a": "Especial urbana",
-        "b": "Extraordinária"
+        "titulo": "Usucapião:\nas duas\n{que caem}",
+        "frase": "**5**\nou\n**15**\nanos?",
+        "tf": 120
       },
       {
         "tipo": "compara",
@@ -593,7 +596,7 @@
   },
   {
     "id": "reta-dicas",
-    "titulo": "Reta final 1ª fase · dicas pras últimas semanas (nativo)",
+    "titulo": "Reta final 1ª fase · dicas pra última semana (nativo)",
     "slides": [
       {
         "tipo": "nativo",
@@ -601,7 +604,7 @@
         "fundo": "vinho",
         "titulo": "Dicas pra reta final da 1ª fase",
         "linhas": [
-          "O que eu faria nas últimas semanas."
+          "O que eu faria nessa última semana."
         ]
       },
       {

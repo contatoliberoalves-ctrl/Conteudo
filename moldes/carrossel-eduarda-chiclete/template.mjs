@@ -169,7 +169,7 @@ function corpo(s, c, imgs, n, total, avisos) {
     case 'celular':
       // título enorme à esquerda e celular rosa inclinado com a frase dentro (referência 7)
       return `<div class="area cel-tit" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 140)}${par(s.texto)}</div>
-        <div class="celular"><div class="cel-tela"><div class="cel-av">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div><div class="area cel-in" data-area><p class="cel-frase" data-corpo>${fmt(s.frase)}</p></div>
+        <div class="celular"><div class="cel-tela"><div class="cel-av">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div><div class="area cel-in" data-area><p class="cel-frase" data-corpo${s.tf ? ` style="font-size:${s.tf}px"` : ''}>${fmt(s.frase)}</p></div>
         <div class="cel-ic">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div></div>`;
     case 'ficha': {
       // crachá/ficha presa por clipe, com foto 3×4 e campos preenchidos (referência 12)
