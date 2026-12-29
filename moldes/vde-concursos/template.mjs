@@ -9,8 +9,9 @@
 const W = 1920, H = 1080;
 const C = { roxo: '#4A1094', roxo2: '#6A1FC2', lilas: '#8B55D6', lav: '#F3EEFC', lav2: '#E6DCF8', amarelo: '#FFC93C', amarelo2: '#FFF3CC',
   tinta: '#17102B', cinza: '#5E5873', linha: '#E4E0EC', vermelho: '#D9304F' };
-const DEG = `linear-gradient(135deg,#3A0A7E 0%,${C.roxo2} 55%,${C.lilas} 100%)`;
-const F = "font-family:'Plus Jakarta Sans','Noto Color Emoji',sans-serif";
+// Mesmo degradê do fundo da apresentação original do VDE Concursos (#5A009F → #936CDA).
+const DEG = `linear-gradient(115deg,#5A009F 0%,#5A009F 34%,#6A1BB0 56%,#8149C7 80%,#936CDA 100%)`;
+const F = "font-family:'Poppins','Noto Color Emoji',sans-serif";
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lista = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
 // **negrito** (roxo) e [[marca-texto]] (fundo amarelo).
@@ -145,8 +146,7 @@ function capa(s, aula, fim = false) {
       ${s.texto ? `<div style="font-size:38px;margin-top:28px;opacity:.9;max-width:1200px">${rico(s.texto, true)}</div>` : ''}
       <div style="display:flex;align-items:center;gap:22px;margin-top:44px;font-size:32px;${F};font-weight:700"><span style="width:60px;height:4px;background:${C.amarelo}"></span>${prof}${s.aulaNum ? `<span style="opacity:.6">·</span>${esc(s.aulaNum)}` : ''}</div>
     </div>`;
-  if (EST === 'painel') return `<div style="position:absolute;inset:0;background:#160A33"></div>
-    <div style="position:absolute;right:-300px;top:-200px;width:1300px;height:1300px;border-radius:50%;background:radial-gradient(circle,${C.roxo2} 0%,rgba(106,31,194,.35) 40%,transparent 70%)"></div>
+  if (EST === 'painel') return `<div style="position:absolute;inset:0;background:${DEG}"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:80px 80px"></div>
     <div style="position:absolute;left:110px;right:110px;top:90px;display:flex;justify-content:space-between;align-items:center"><img src="${LOGO.branco}" style="height:84px">
       ${s.aulaNum ? `<span style="border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:12px 28px;${F};font-weight:700;font-size:26px">${esc(s.aulaNum)}</span>` : ''}</div>
@@ -157,7 +157,7 @@ function capa(s, aula, fim = false) {
     </div>
     <div style="position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(255,255,255,.18);padding-top:30px;color:#fff;${F};font-weight:700;font-size:30px">
       <span>${prof}</span><span style="opacity:.6;font-size:24px;letter-spacing:.18em">MÉTODO VDE · CONCURSOS</span></div>`;
-  return `<div style="position:absolute;inset:0;background:${C.roxo}"></div>
+  return `<div style="position:absolute;inset:0;background:${DEG}"></div>
     <div style="position:absolute;right:90px;bottom:-60px;${F};font-weight:800;font-size:640px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.18);letter-spacing:-.05em">${esc(s.numero || '01')}</div>
     <div style="position:absolute;left:0;top:0;bottom:0;width:24px;background:${C.amarelo}"></div>
     <div style="position:absolute;left:150px;top:120px;right:150px;display:flex;justify-content:space-between;align-items:center;color:#fff;${F};font-weight:700;font-size:26px;letter-spacing:.2em;text-transform:uppercase">
@@ -179,7 +179,7 @@ export function renderCarrossel(aula, ctx) {
   const internos = slides.filter(s => !['capa', 'fim'].includes(s.tipo)).length;
   let k = 0;
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;${F};-webkit-font-smoothing:antialiased;color:${C.tinta}}section{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#fff}</style></head><body>
 ${slides.map((s, i) => `<section id="slide-${i + 1}">${s.tipo === 'capa' || s.tipo === 'fim' ? capa(s, aula, s.tipo === 'fim') : interno(s, ++k, internos, aula)}</section>`).join('\n')}
 </body></html>`;
