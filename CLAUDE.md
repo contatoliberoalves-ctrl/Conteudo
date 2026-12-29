@@ -41,6 +41,12 @@ Legenda: todo post novo leva o campo `"legenda"` no `dados.json` (texto pronto p
 
 Pedidos de alteração: no visor, o usuário clica num ponto de um slide, ou usa o botão "✎ Pedir correção" (post inteiro ou um slide escolhido, sem ponto), e escreve o que está errado, o que não gostou ou o que alterar, remover ou adicionar. Cada pedido é um doc na coleção `pedidos` do banco da página (`molde, post, titulo, slide` (1 = capa; 0 = post inteiro), `x, y` (0–1, posição do clique no slide; `null` quando veio do botão), `tipo` (errado/nao gostei/alterar/remover/adicionar), `texto`, `criado`). "Não gostei" sem detalhe: proponha uma alternativa e mostre antes de trocar. Quando o usuário pedir para **aplicar os pedidos da galeria**: leia a coleção com `ArtifactData` (list `pedidos`), abra o PNG do slide em `moldes/<molde>/saida/<post>/<slide>.png` e veja o que está no ponto (x·1080, y·1350), faça a mudança no `dados.json` (ou no template, se for do visual do molde), gere de novo, confira, atualize a galeria e apague os docs aplicados. Pedido ambíguo: pergunte antes e deixe o doc.
 
+## Caixa do Claude (troca com o Claude no Chrome)
+A Central dos Perfis (https://claude.ai/artifact/DWDeXxPy2z3vNCFcw7oX9h) e as duas galerias têm o botão "Caixa do Claude" no canto inferior esquerdo. Ali o usuário, ou a extensão Claude no Chrome agindo por ele, manda recados e arquivos (até 20 MB cada), e baixa o que o Claude Code deixou. Cada item é um documento na coleção `caixa` do banco da página: `{de: "pagina"|"claude-code", origem, para, texto, arquivos: [{id, url, nome, tipo, mb}], status: "novo"|"feito"|"baixado", criado}`.
+- Quando o usuário pedir para **ler a Caixa do Claude**: rode `db_list` (coleção `caixa`) nas três páginas, baixe os arquivos com `read_asset` (pelo `id`), faça o pedido e marque `status: "feito"` (ou apague o documento).
+- Para **deixar um arquivo para o usuário baixar**: `upload_asset` na página, depois `db_write` de um documento com `de: "claude-code"`, o texto e `arquivos: [{id, url: "/_blob/<id>", nome}]`. O botão da caixa mostra o número de itens novos.
+- Arquivos maiores que 20 MB vão pelo Drive (pasta `Posts Claude`), com o link no recado.
+
 ## Ambiente em nuvem do Claude Code
 O Playwright do `package.json` pede um Chromium que não vem instalado aqui e o navegador não usa o proxy sozinho. Gere assim:
 `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs`
