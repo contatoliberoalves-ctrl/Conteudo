@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 R = pathlib.Path(__file__).parent / 'fotos'
 # nome: (estúdio?, uso)  uso: 'aula' = posts de aula/OAB; 'vida' = bastidores e vida pessoal
-FOTOS = {'blazer': (False, 'aula'), 'rindo': (True, 'aula'), 'gesticulando': (True, 'aula'), 'joinha': (True, 'aula'), 'duvida': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
+FOTOS = {'microfone': (False, 'aula'), 'espelho-blazer': (False, 'vida'), 'elevador': (False, 'vida'), 'vestido-rosa': (False, 'vida'), 'palestra': (False, 'aula'), 'blazer': (False, 'aula'), 'rindo': (True, 'aula'), 'gesticulando': (True, 'aula'), 'joinha': (True, 'aula'), 'duvida': (True, 'aula'), 'explicando': (True, 'aula'), 'trevi': (False, 'vida'), 'coliseu': (False, 'vida'), 'toscana': (False, 'vida'), 'guarda-chuva': (False, 'vida'),
          'casamento-amigos': (False, 'vida'), 'brinde': (False, 'vida'), 'noiva': (False, 'vida')}
 casc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 casc2 = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_profileface.xml')
@@ -40,7 +40,7 @@ def duotom(im):
     return Image.fromarray(out.astype('uint8'))
 
 # rosto marcado à mão (centro x, centro y, altura do rosto; frações da foto) quando o detector erra ou não acha
-MANUAL = {'joinha': (.45, .45, .06), 'duvida': (.45, .42, .06), 'gesticulando': (.47, .44, .055), 'trevi': (.245, .45, .045), 'explicando': (.40, .41, .06), 'guarda-chuva': (.41, .40, .04), 'noiva': (.49, .27, .07)}
+MANUAL = {'microfone': (.30, .36, .14), 'vestido-rosa': (.34, .39, .08), 'joinha': (.45, .45, .06), 'duvida': (.45, .42, .06), 'gesticulando': (.47, .44, .055), 'trevi': (.245, .45, .045), 'explicando': (.40, .41, .06), 'guarda-chuva': (.41, .40, .04), 'noiva': (.49, .27, .07)}
 info = json.loads((R / 'retratos.json').read_text()) if (R / 'retratos.json').exists() and sys.argv[1:] else {}
 for nome in sys.argv[1:] or FOTOS:
     est, uso = FOTOS[nome]

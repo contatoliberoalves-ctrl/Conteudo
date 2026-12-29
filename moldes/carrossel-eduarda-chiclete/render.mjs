@@ -16,7 +16,7 @@ const buildDir = path.join(root, 'build');
 fs.mkdirSync(buildDir, { recursive: true });
 
 // Fotos da Eduarda (fora do git) em fotos/ (deste molde ou dos outros da Eduarda); imagens/ tem as fotos CC0 de exemplo.
-const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat(['carrossel-eduarda-pop', 'carrossel-eduarda', 'carrossel-eduarda-diva', 'post-eduarda', 'carrossel-eduarda-moderno'].flatMap(m => ['fotos', 'imagens'].map(p => path.join(root, '..', m, p))));
+const pastas = ['fotos', 'imagens'].map(p => path.join(root, p)).concat([path.join(root, '..', '..', 'plataformas', 'eduarda', 'dist', 'img', 'prod')]).concat(['carrossel-eduarda-pop', 'carrossel-eduarda', 'carrossel-eduarda-diva', 'post-eduarda', 'carrossel-eduarda-moderno'].flatMap(m => ['fotos', 'imagens'].map(p => path.join(root, '..', m, p))));
 const achar = nome => pastas.map(p => path.join(p, nome)).find(f => fs.existsSync(f));
 
 // recortes que saem com sobra de mesa ou sem fundo de verdade (selfie, silhueta): ficam como foto inteira
@@ -42,10 +42,10 @@ for (const c of dados) {
     const o = achar(n); if (o) imgs['#o:' + n] = 'file://' + o;
     const cn = achar(`cena-${r[1]}.jpg`); if (cn) imgs['#c:' + n] = 'file://' + cn;
     imgs['#info:' + n] = ap; }
-  const { html, total, avisos } = renderCarrossel({ ...c, _imgs: imgs });
+  const { html, total, avisos, altura } = renderCarrossel({ ...c, _imgs: imgs });
   const htmlPath = path.join(buildDir, `${c.id}.html`);
   fs.writeFileSync(htmlPath, html);
-  const page = await browser.newPage({ viewport: { width: total * 1080, height: 1350 } });
+  const page = await browser.newPage({ viewport: { width: total * 1080, height: altura } });
   await page.goto('file://' + htmlPath);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
@@ -87,9 +87,9 @@ for (const c of dados) {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   for (let i = 0; i < total; i++) {
-    await page.screenshot({ path: path.join(outDir, `${i + 1}.png`), clip: { x: i * 1080, y: 0, width: 1080, height: 1350 } });
+    await page.screenshot({ path: path.join(outDir, `${i + 1}.png`), clip: { x: i * 1080, y: 0, width: 1080, height: altura } });
   }
-  await page.screenshot({ path: path.join(outDir, 'painel.png'), clip: { x: 0, y: 0, width: Math.min(total, 3) * 1080, height: 1350 } });
+  await page.screenshot({ path: path.join(outDir, 'painel.png'), clip: { x: 0, y: 0, width: Math.min(total, 3) * 1080, height: altura } });
   await page.close();
   console.log(todos.length ? '!' : '✓', c.id, `(${total} slides)`);
   todos.forEach(a => console.log('   ', a));

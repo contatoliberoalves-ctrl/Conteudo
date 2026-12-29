@@ -38,7 +38,7 @@ const svg = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 const barraIG = () => `<div class="barra-ig">${['casa', 'lupa', 'mais', 'cor', 'user'].map(k => svg(k)).join('')}</div>`;
 
 // área com ajuste automático: título (data-titulo) e corpo (data-corpo)
-let TS_FIXO = false;
+let TS_FIXO = false, ALT = 1350;
 const semEmoji = s => String(s ?? '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/ +\n/g, '\n').trim();
 const tit = (t, px, cls = '') => t ? `<h1 class="tit ${cls}" data-titulo ${TS_FIXO ? 'data-fixo' : ''} style="font-size:${px}px">${fmt(semEmoji(t))}</h1>` : '';
 const par = (t, cls = 'txt') => t ? `<p class="${cls}" data-corpo>${fmt(t)}</p>` : '';
@@ -46,7 +46,7 @@ const sel = (t, cls = '') => t ? `<div class="sel ${cls}"><i></i><i></i><i></i><
 const sob = t => t ? `<p class="sob">${ast()}${esc(t)}</p>` : '';
 const micro = (t, cls) => { const s = plano(t); return s ? `<div class="micro ${cls}" data-livre aria-hidden="true">${Array(14).fill(esc(s)).join(' ')}</div>` : ''; };
 const foto = (src, cls = '', s = {}) => src
-  ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
+  ? `<div class="foto ${cls} ${s.duotom ? 'duo' : ''} ${s.contain ? 'contem' : ''}"><img src="${src}" style="object-position:${s.fotoPos || '50% 25%'}"></div>`
   : `<div class="foto ${cls} vazia"><span>foto</span></div>`;
 
 // Foto da Eduarda com recorte (fotos/recorte-*.png): ela recortada no canto, sobre um selo-estrela, com o título
@@ -75,8 +75,8 @@ function fotoLayout(s, f, imgs, ehCapa) {
       <div class="area fd" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 130)}${par(s.texto, 'txt grande')}</div>`;
   if (est === 'fundo' && O) {
     let pos = '50% 30%';
-    if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.26) * 1350;
-      const top = Math.min(0, Math.max(1350 - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > 1350 ? (-top / (h - 1350) * 100).toFixed(0) : 50}%`; }
+    if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.26) * ALT;
+      const top = Math.min(0, Math.max(ALT - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > ALT ? (-top / (h - ALT) * 100).toFixed(0) : 50}%`; }
     return `<div class="fd-foto"><img src="${O}" style="object-position:${s.fotoPos || pos}"></div><div class="fd-veu"></div>
       <div class="area fd" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 130)}${par(s.texto, 'txt grande')}</div>`;
   }
@@ -127,7 +127,7 @@ function corpo(s, c, imgs, n, total, avisos) {
         <div class="folha"><p class="txt" data-corpo style="font-size:${s.tc || 52}px">${fmt(s.texto)}</p></div>
         <div class="barra-perg">${ast()}<b data-corpo>${fmt(s.pergunta || 'Qual a medida judicial cabível?')}</b></div></div>`;
     case 'gabarito':
-      return `<div class="area gabarito" data-area>${sob(s.kicker || 'gabarito')}${tit(s.titulo, s.ts || 104)}
+      return `<div class="area gabarito" data-area>${sel(s.kicker || 'Gabarito', 'k')}${tit(s.titulo, s.ts || 104)}
         <ol class="gab">${(s.itens || []).map((x, k) => `<li><span class="n">${String(k + 1 + (s.inicio || 0)).padStart(2, '0')}</span><p data-corpo>${fmt(x)}</p></li>`).join('')}</ol>${par(s.texto)}</div>`;
     case 'pergunta':
       return `<div class="area pergunta" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 96)}
@@ -178,6 +178,28 @@ function corpo(s, c, imgs, n, total, avisos) {
           <div class="fi-campos">${(s.campos || []).map(([k, v]) => `<p><small>${esc(k)}:</small> ${k.toLowerCase().startsWith('assin') ? `<em class="fi-ass">${esc(v)}</em>` : `<b>${fmt(v)}</b>`}</p>`).join('')}</div></div>
         <div class="area fi-txt" data-area>${par(s.texto, 'txt grande centro')}</div>`;
     }
+    case 'nativo': {
+      // foto dela ocupando a tela, sem filtro, com texto no estilo nativo do Instagram (faixas brancas arredondadas)
+      const O = imgs['#o:' + s.foto], info = imgs['#info:' + s.foto];
+      if (!O) { avisos.push(`slide ${n}: foto não aprovada ou ausente (${s.foto})`); return ''; }
+      let pos = '50% 30%';
+      if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.24) * ALT;
+        const top = Math.min(0, Math.max(ALT - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > ALT ? (-top / (h - ALT) * 100).toFixed(0) : 50}%`; }
+      const lado = s.alinhar || 'centro';
+      return `<div class="fd-foto"><img src="${O}" style="object-position:${s.fotoPos || pos}"></div><div class="nt-veu"></div>
+        <div class="area nt ${lado}" data-area>${s.titulo ? `<p class="nt-t" data-corpo><span>${fmt(semEmoji(s.titulo))}</span></p>` : ''}${(s.linhas || []).map(l => `<p class="nt-l" data-corpo><span>${fmt(l)}</span></p>`).join('')}</div>`;
+    }
+    case 'story': {
+      // story 1080×1920: área segura entre 300 e 1560 px; "espaco" deixa um vão livre para a figurinha do Instagram
+      const O = s.foto ? imgs['#o:' + s.foto] : null, info = s.foto ? imgs['#info:' + s.foto] : null;
+      let fundo = '';
+      if (O) { let pos = '50% 30%'; if (info?.rosto && info?.dim) { const [W, H] = info.dim, h = 1080 * H / W, alvo = (s.rostoAlto ?? 0.25) * ALT;
+        const top = Math.min(0, Math.max(ALT - h, alvo - info.rosto[1] * h)); pos = `${(info.rosto[0] * 100).toFixed(0)}% ${h > ALT ? (-top / (h - ALT) * 100).toFixed(0) : 50}%`; }
+        fundo = `<div class="fd-foto"><img src="${O}" style="object-position:${pos}"></div><div class="st-veu"></div>`; }
+      return `${fundo}<div class="area st ${O ? 'com-foto' : ''} ${s.alto ? 'alto' : ''}" data-area>${sel(s.kicker, 'k centro')}${tit(s.titulo, s.ts || 130, 'centro')}${par(s.texto, 'txt grande centro')}
+        ${s.itens ? `<div class="st-itens">${s.itens.map(i => `<p data-corpo>${fmt(i)}</p>`).join('')}</div>` : ''}${s.espaco ? `<div class="st-vao" style="height:${s.espaco}px"></div>` : ''}${s.nota ? sel(s.nota, 'cheio centro') : ''}</div>
+        <p class="st-arroba">@eduardacaraciolo</p>`;
+    }
     case 'compara':
       return `<div class="area compara" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 100)}
         <div class="cols">${[s.a, s.b].map((x, k) => `<div class="col c${k}"><h3>${fmt(x?.titulo)}</h3><ul>${(x?.itens || []).map(i => `<li data-corpo>${fmt(i)}</li>`).join('')}</ul></div>`).join('<span class="est est-vs"><span>vs</span></span>')}</div>${par(s.texto)}</div>`;
@@ -185,7 +207,7 @@ function corpo(s, c, imgs, n, total, avisos) {
       return `<div class="area destaque" data-area>${ast(FUNDOS[s.fundo || 'vinho'].el, 'ast-gde')}${tit(s.titulo, s.ts || 96)}${par(s.texto, 'txt grande')}</div>`;
     case 'cta': {
       const f = F('foto');
-      return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sob(s.kicker)}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
+      return `<div class="area cta ${f !== null ? 'com-f' : ''}" data-area>${sel(s.kicker, 'k')}${tit(s.titulo, s.ts || 124)}${par(s.texto, 'txt grande')}${sel(s.botao || 'Salva e manda pra amiga que vai fazer a OAB!', 'cheio botao')}
         <div class="acoes-ig">${['cor', 'com', 'env'].map(k => svg(k)).join('')}<span></span>${svg('salvar')}</div></div>
         ${f !== null ? `<div class="rt-foto cta-rt"><img src="${f}"><i></i><i></i><i></i><i></i></div>` : ''}`;
     }
@@ -196,6 +218,7 @@ function corpo(s, c, imgs, n, total, avisos) {
 }
 
 export function renderCarrossel(c) {
+  ALT = c.formato === 'story' ? 1920 : 1350;
   const imgs = c._imgs || {}, avisos = [];
   const total = c.slides.length;
   const slides = c.slides.map((s, i) => {
@@ -211,8 +234,8 @@ export function renderCarrossel(c) {
     </section>`;
   }).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet"><style>${CSS}</style></head>
-<body style="width:${total * 1080}px">${slides}</body></html>`;
-  return { html, total, avisos };
+<body class="${c.formato === 'story' ? 'story' : ''}" style="width:${total * 1080}px">${slides}</body></html>`;
+  return { html, total, avisos, altura: ALT };
 }
 
 const CSS = `
@@ -595,4 +618,37 @@ ${[2, 3, 4, 5].map(k => Array.from({ length: k }, (_, j) => `.zig.n${k} .pz:nth-
 .fi-campos b{font-weight:700}
 .fi-ass{font:700 58px/0.8 Caveat,cursive;color:${COR.vinho}}
 .area.fi-txt{top:1100px;bottom:110px;justify-content:center}
+
+/* nativo */
+.nt-veu{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(43,13,26,.55) 0,rgba(43,13,26,0) 45%),linear-gradient(to bottom,rgba(43,13,26,.45) 0,rgba(43,13,26,0) 15%)}
+.slide.t-nativo .cab,.slide.t-nativo .rod{color:#fff}
+.area.nt{top:auto;bottom:140px;height:560px;justify-content:flex-end;gap:14px;z-index:2}
+.area.nt.centro{align-items:center;text-align:center}.area.nt.esq{align-items:flex-start}
+.nt p span{background:#fff;color:${COR.tinta};padding:6px 20px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.55}
+.nt-t{font-size:62px;font-weight:800;letter-spacing:-.03em;max-width:900px}
+.nt-t span{background:${COR.rosa}!important;color:${COR.vinho}!important}
+.nt-l{font-size:40px;font-weight:600;letter-spacing:-.015em;max-width:900px}
+.nt-l b{font-weight:800;color:${COR.vinho}}
+.foto.contem{background:#fff}.foto.contem img{object-fit:contain;padding:30px}
+
+.cel-frase{font-size:62px;line-height:1.02}
+.area.ps-tit{right:520px}
+
+/* stories 1080×1920 */
+body.story,.story .slide{height:1920px}
+.story .cab,.story .rod{display:none}
+.area.st{top:300px;bottom:360px;left:90px;right:90px;align-items:center;justify-content:center;gap:34px}
+.area.st.alto{justify-content:flex-start}
+.st .tit{text-align:center}
+.st-itens{width:100%;display:grid;gap:18px}
+.st-itens p{background:#fff;color:${COR.tinta};border:3px solid ${COR.vinho};border-radius:22px;padding:22px 28px;font-size:36px;line-height:1.22;box-shadow:8px 8px 0 var(--card)}
+.f-vinho .st-itens p{border-color:${COR.rosa};box-shadow:8px 8px 0 ${COR.rosa}}
+.st-vao{width:100%}
+.st-arroba{position:absolute;left:0;right:0;bottom:250px;text-align:center;font:700 26px 'Space Mono',monospace;letter-spacing:.06em;color:var(--tit);opacity:.8;z-index:3}
+.st-veu{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(43,13,26,.92) 0,rgba(43,13,26,.6) 40%,rgba(43,13,26,0) 62%)}
+.area.st.com-foto{justify-content:flex-end;--tit:#fff;--txt:#fff;--hl:${COR.rosa}}
+.st.com-foto .sel:not(.cheio){--sf:${COR.rosa};--sc:${COR.rosa};color:${COR.tinta}}
+.story .t-story .st-arroba{color:var(--tit)}
+
+.area.st.com-foto{top:900px}
 `;
