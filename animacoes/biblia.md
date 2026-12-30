@@ -1,0 +1,41 @@
+# Bíblia da série
+
+## Elenco fixo
+Um estilo só: **boneco 3D de resina** (cabeça grande, corpo de três cabeças de altura, acabamento de estúdio). Realista e anime ficam fora da série: trocar de estilo a cada vídeo impede o público de reconhecer o personagem. Referência de Líbero e Beto: `Trio_3D.png` (pasta do Drive do dono).
+
+| Personagem | Visual (sempre igual, palavra por palavra nos prompts) | Quem é |
+|---|---|---|
+| **Líbero** | blazer cinza, camiseta preta, calça escura, tênis branco | o professor. Paciente, irônico, responde com pergunta. Nunca faz sermão |
+| **Beto** (o aluno) | camisa branca de manga dobrada, calça azul-marinho, sapato preto | o mesmo rosto do Líbero. Confiante e errado, com uma lógica própria que quase convence |
+| **O Doutor** (a autoridade) | terno azul-marinho e gravata bordô; **rosto próprio**: homem de uns 60 anos, bigode grisalho, cabelo grisalho penteado para trás, sem óculos | prefeito, presidente, delegado, vereador: o poder que quer pular a regra. Nunca tem o rosto do Líbero |
+
+Líbero e Beto têm o mesmo rosto: homem adulto brasileiro, pele morena média, cabelo raspado bem curto e escuro, rosto oval, sobrancelhas marcadas, **óculos redondos pretos** (nunca transparentes nem tartaruga). Os dois não contracenam no mesmo quadro: um fala, corta, o outro responde.
+O Doutor é inventado e não pode lembrar político real. É ele quem erra e abusa, por isso nunca usa o rosto do Líbero.
+Os 40 bonecos antigos variam nos óculos e sorriem em todas as poses, até na de cansado. Servem de figurinha, não de referência de rosto em cena.
+
+Coadjuvante só quando a cena exige, no máximo um por episódio, com rosto que não lembre pessoa real. Pessoa conhecida (sócia, aluno, amigo) só vira boneco com autorização por escrito.
+
+## Voz
+- Português do Brasil falado, com jeito do Vale do São Francisco sem caricatura: "Pera aí", "Como é, amigo?!" (no máximo uma vez por episódio, e nem em todos).
+- Líbero puxa a resposta: "O que João quer?", "Quem autorizou?". Frase curta. Nada de "é importante destacar", "vamos entender", "você sabia que".
+- Quem ensina é o conflito. Se der para tirar a explicação e a cena continuar ensinando, tire.
+
+## Formato
+- 9:16, de 25 a 40 s, uma regra só por episódio.
+- A história começa no meio da briga, com fala em até meio segundo. Sem vinheta e sem "oi, gente".
+- Pausa de um segundo antes da resposta, para o público responder.
+- O último segundo é piada ou volta ao começo, nunca "siga para mais".
+- **Um falante por clipe**, o outro fora de quadro. Objeto pequeno não troca de mão em vídeo: a ação acontece no corte.
+- Se está escrito na tela, a fala reage; não lê a cartela.
+- Texto legal só como cartela feita por código, com o artigo. Nunca texto gerado dentro da imagem.
+- Legenda em tudo: muita gente assiste sem som.
+
+## Cenas de filme
+Pega-se a **situação** que todo mundo reconhece (enquadramento, clima, relação de poder) e refaz-se do zero com os bonecos, cenário próprio e fala nossa. Não se usa trecho do filme, trilha original, nome ou logotipo, nem se troca o rosto do ator.
+Por quê: o trecho original costuma ser barrado ou silenciado pelas plataformas; o rosto do ator tem direito de imagem; e a paródia que a Lei 9.610/1998 (art. 47) libera não pode ser verdadeira reprodução da obra nem trazer descrédito a ela. Além disso, o boneco na cena famosa é a graça.
+
+## Limites
+- Nada de político, partido, processo ou caso real identificável. Autoridade é sempre fictícia.
+- O cartório do Líbero não aparece nem é citado.
+- Polícia, crime e religião: humor na situação, nunca em cima de vítima ou de fé.
+- Toda regra jurídica conferida na fonte oficial no dia em que o roteiro é aprovado.
