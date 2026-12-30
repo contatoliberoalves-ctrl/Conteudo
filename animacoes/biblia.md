@@ -1,7 +1,7 @@
 # Bíblia da série
 
 ## Elenco fixo
-Um estilo só: **boneco 3D de resina** (cabeça grande, corpo de três cabeças de altura, acabamento de estúdio). Realista e anime ficam fora da série: trocar de estilo a cada vídeo impede o público de reconhecer o personagem. Referência do Líbero: o primeiro boneco do `Trio_3D.png` (pasta do Drive do dono).
+Um estilo só: **desenho animado 2D com cara de filme de anime pintado à mão** (pedido do Líbero em 30/12/2026: "animação, novela, desenho, anime, Ghibli"). Fundo em aquarela e guache, luz quente, traço fino, rosto simples e expressivo, proporção humana, detalhes do Brasil no cenário. Nada de boneco 3D, resina ou foto realista. No prompt, descreva o traço; não cite nome de estúdio, filme ou diretor. Referência do rosto do Líbero em desenho: `Professor_anime.png` (só o rosto; a roupa é a da tabela).
 
 | Personagem | Visual (sempre igual, palavra por palavra nos prompts) | Quem é |
 |---|---|---|
@@ -16,9 +16,10 @@ Os 40 bonecos antigos variam nos óculos e sorriem em todas as poses, até na de
 Coadjuvante só quando a cena exige, no máximo um por episódio, com rosto que não lembre pessoa real. Pessoa conhecida (sócia, aluno, amigo) só vira boneco com autorização por escrito.
 
 ## Voz
-- Português do Brasil falado, com jeito do Vale do São Francisco sem caricatura: "Pera aí", "Como é, amigo?!" (no máximo uma vez por episódio, e nem em todos).
-- Líbero puxa a resposta: "O que João quer?", "Quem autorizou?". Frase curta. Nada de "é importante destacar", "vamos entender", "você sabia que".
-- Quem ensina é o conflito. Se der para tirar a explicação e a cena continuar ensinando, tire.
+- **Nunca a voz do Líbero**, nem clonada: ele ouviu e não gostou. As vozes "Líbero Filho" do ElevenLabs estão proibidas.
+- A cena é gerada **inteira, num pedido só**, com os dois personagens (`text-to-dialogue`, modelo v3): um reage ao outro. Fala gerada solta e colada depois soou robótica.
+- Fala de gente: "Tá.", "Ué...", riso curto, hesitação. Cada personagem mantém a mesma voz em todos os episódios.
+- Quem aprova a voz é o Líbero, de ouvido.
 
 ## Formato
 - 9:16, de 25 a 40 s, uma regra só por episódio.

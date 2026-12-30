@@ -8,8 +8,9 @@ Situação em 30/12/2026: vozes de teste e cartela prontas; imagens e vídeo esp
 - Ensaio barato: rascunho 480p do Seedance 2.5, se a cotação compensar.
 
 ## Descrições fixas (copiar palavra por palavra)
-- **LIBERO:** premium 3D painted-resin figurine style, large head, body three heads tall; adult Brazilian man, medium brown skin, very short dark buzz cut, oval face, pronounced eyebrows, round black glasses; charcoal grey blazer, black crew-neck t-shirt, dark trousers, white sneakers
-- **DOUTOR:** same premium 3D painted-resin figurine style, large head, body three heads tall; fictional man about 60, light olive skin, slicked-back grey hair, thick grey moustache, no glasses, heavy eyelids; navy suit, white shirt, burgundy tie
+- **STYLE:** 2D hand-painted anime film still, watercolor and gouache background, thin clean ink lines, soft cel shading, warm natural light, simple expressive faces, natural human proportions
+- **LIBERO:** STYLE; adult Brazilian man, medium brown skin, very short dark buzz cut, oval face, pronounced eyebrows, round black glasses; charcoal grey blazer, black crew-neck t-shirt, dark trousers, white sneakers
+- **DOUTOR:** STYLE; fictional man about 60, light olive skin, slicked-back grey hair, thick grey moustache, no glasses, heavy eyelids; navy suit, white shirt, burgundy tie
 - **CENÁRIO:** small Brazilian police station front desk, worn pale-green wall, wooden counter, one closed grey metal door behind, warm afternoon light from a window on the left, no signs
 
 Final de todo prompt de imagem: `vertical 9:16, no text, no letters, no logos, no badges`.
@@ -23,4 +24,6 @@ Final de todo prompt de imagem: `vertical 9:16, no text, no letters, no logos, n
 6. DOUTOR sozinho, de costas para o balcão, diante da porta fechada, dedo erguido, folha na outra mão.
 
 ## Vozes
-ElevenLabs v3. Líbero: três opções em teste. Doutor: "Dantas". Falas de 1 a 4 s cada; diálogo corrido de 18 a 20 s. A transcrição automática bateu com o roteiro.
+Cena inteira em `text-to-dialogue` (v3). Três duplas da biblioteca do ElevenLabs em teste (Líbero / Doutor): 1 Guilherme / Nassif; 2 Gabriel Casual / Dr. Horwards; 3 Zel / Antonio de Jesus. Duração de 21 a 28 s, sem a pausa da cartela. Texto usado:
+
+Doutor: Sem a assinatura do preso, o senhor não entra. / Líbero: Tá. E ele assina onde? / Doutor: Ué... lá dentro. / Líbero: E eu entro como? / Doutor: Com a procura... é. / Líbero: Pra falar com ele, doutor, nem precisa disso. / Doutor: Tá bom. Mas eu fico junto. / Líbero: Não fica, não. A conversa é reservada. / Doutor: Ei! Essa sala é minha! / Líbero: Nem com procuração, doutor.
