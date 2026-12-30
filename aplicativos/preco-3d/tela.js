@@ -1,4 +1,4 @@
-/* As três telas do aplicativo: calcular, peças e custos.
+/* As telas do aplicativo: início, calcular, peças e custos. As do dinheiro (financeiro, cobrar e a imagem do orçamento) estão em tela-dinheiro.js.
    A conta está em calculo.js; links e arquivos, em links.js e leitor.js; a leitura do site do modelo, em funcao.ts (conector "Leitor 3d").
    A busca de peças parecidas à venda é feita pelo Claude de quem usa a página (`sample` com pesquisa na web).
    Banco da página: `config/geral` (os custos do dono) e `pecas/<id>` (uma peça por documento). As fotos ficam nos arquivos da página (`assets`). */
@@ -30,11 +30,12 @@
   const novoId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const junta = l => (l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0] || "");
   const foco = id => { const e = $(id); return e && document.activeElement === e; };
+  const trilha = t => semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   /* ---------- estado ---------- */
   const EXEMPLO = { nome: "Vaso de mesa", filamentos: [{ id: "petg", tipo: "PETG", gramas: 130 }], horas: 6, minutos: 20, porImpressao: 1, trabalho: 10, extras: [{ nome: "Caixa e etiqueta", valor: 3.5 }], exemplo: true };
   let S = { peca: limpo(EXEMPLO), id: null, se: "", sujo: false }; // a peça aberta
-  let salvo = {}, pecas = [], R = null, tela = "calcular";
+  let salvo = {}, pecas = [], R = null, tela = "";
   const cfg = () => P.completar(salvo);
   const nova = () => { const c = cfg(), f = P.acharFilamento(c); return { nome: "", filamentos: [{ id: f.id, tipo: f.tipo, gramas: 0 }], horas: 0, minutos: 0, porImpressao: 1, trabalho: c.trabalho, extras: [] }; };
 
@@ -170,7 +171,6 @@
     const falta = [...new Set(R.linhas.filter(l => !c.conferidos["fil:" + l.filamento.id]).map(l => l.filamento.nome))].map(x => "o " + x);
     for (const [k, t] of [["impressora.preco", "a impressora"], ["energia", "a energia"], ["maoDeObra", "a sua hora de trabalho"]]) if (!c.conferidos[k]) falta.push(t);
     $("medias").replaceChildren(...(falta.length ? [`Usei valores médios para ${junta(falta)}. `, el("a", { href: "#custos" }, "Colocar os meus valores")] : []));
-    $("zap").href = "https://wa.me/?text=" + encodeURIComponent(orcamento());
     $("salvar").textContent = S.id ? "Salvar alterações" : "Salvar peça";
     mostrarSe(); mostrarParecidos(); mostrarAcerto();
   }
@@ -189,10 +189,19 @@
     avisar(R.preco === v ? `Preço mudado para ${P.moeda(v)}.` : `Em ${R.canal.nome}, ${P.moeda(R.preco)} deixa o mesmo lucro, por causa das taxas.`, "Desfazer", () => { if (S.peca !== p) return; Object.assign(p, antes); preencher(); rascunho(); });
   }
 
-  const orcamento = () => {
-    const mat = junta([...new Set(R.linhas.filter(l => l.gramas > 0).map(l => l.filamento.tipo))]);
-    return `${S.peca.nome || "Peça"}\nImpressão 3D${mat ? " em " + mat : ""}\n${P.moeda(R.preco)} cada`;
-  };
+  // o orçamento é uma imagem com a foto da peça, mais o texto para o WhatsApp
+  function orcar(p, r, preco, volta) {
+    const mat = junta([...new Set(r.linhas.filter(l => l.gramas > 0).map(l => l.filamento.tipo))]), nome = p.nome || "Peça", det = "Impressão 3D" + (mat ? " em " + mat : ""), valor = P.moeda(preco);
+    dinheiro.imagem({ titulo: "Orçamento", volta, arquivo: "orcamento", nome, det, preco: valor, cada: true, foto: urlFoto(p), rodape: `Orçamento de ${new Date().toLocaleDateString("pt-BR")}`, texto: `${nome}\n${det}\n${valor} cada` });
+  }
+  const semNumeros = () => { if (R.gramas > 0 && R.horas > 0) return false; avisar("Informe o peso e o tempo para ter o preço."); $(R.gramas > 0 ? "horas" : "gramas").focus(); return true; };
+  $("orcar").addEventListener("click", () => semNumeros() || orcar(S.peca, R, R.preco, "calcular"));
+  $("cobrar-peca").addEventListener("click", () => {
+    if (semNumeros()) return;
+    const x = pecas.find(k => k.id === S.id), igual = x && !S.sujo && (!x.p.resultado || x.p.resultado.preco === R.preco); // cobra sempre o preço que está na tela
+    if (igual) dinheiro.cobrarPeca(S.id); else dinheiro.cobrarPeca(S.id, S.peca, R);
+  });
+  async function copiar(t, ok) { try { await navigator.clipboard.writeText(t); avisar(ok); } catch { avisar("Não consegui copiar. Segure o dedo no texto e copie."); } }
 
   /* ---------- formulário ---------- */
   const pilula = (grupo, valor, texto, marcada, aoMarcar) => el("label", {}, el("input", { type: "radio", name: grupo, value: valor, checked: marcada, onchange: aoMarcar }), el("span", {}, texto));
@@ -294,14 +303,9 @@
     scrollTo({ top: 0 }); $("link").focus({ preventScroll: true });
   });
   $("dados").addEventListener("submit", e => e.preventDefault());
-  $("copiar").addEventListener("click", async () => {
-    const t = orcamento();
-    try { await navigator.clipboard.writeText(t); avisar("Orçamento copiado."); } catch { recado(t); avisar("Não consegui copiar. O texto está no topo da página."); }
-  });
 
   /* ---------- peças parecidas à venda ---------- */
   // Só entra na lista o anúncio com preço e com endereço de um site que a pesquisa achou: preço tirado da memória fica de fora.
-  const trilha = t => semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const LOJAS = [
     ["Shopee", t => "https://shopee.com.br/search?keyword=" + encodeURIComponent(t)],
     ["Mercado Livre", t => "https://lista.mercadolivre.com.br/" + trilha(t)],
@@ -435,7 +439,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     const ja = pecas.find(x => { const k = x.p.link && L.reconhecer(x.p.link); return k && k.site === l.site && (l.id ? k.id === l.id && (!l.perfil || !k.perfil || k.perfil === l.perfil) : k.url === l.url); });
     if (ja && !outra) { abrir(ja.id); return recado("Esse link já estava calculado. Abri a peça.", [["Fazer outra peça com ele", () => usarLink(texto, true)]]); }
     const digitar = () => { usar({ ...nova(), link: l.url, site: l.nome }); recado(""); $("gramas").focus(); };
-    const copiar = async () => { try { await navigator.clipboard.writeText(l.url); avisar("Link copiado. Agora é só colar na conversa com o Claude."); } catch { avisar("Não consegui copiar. Copie direto do campo."); } };
+    const levar = () => copiar(l.url, "Link copiado. Agora é só colar na conversa com o Claude.");
     let r = {};
     if (l.le) {
       recado(`Lendo o modelo no ${l.nome}…`); $("form-link").classList.add("lendo");
@@ -453,15 +457,15 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
       if (antes.sujo) avisar("A peça que estava aberta saiu da tela.", "Desfazer", () => { S = antes; preencher(); rascunho(); recado(""); });
       return;
     }
-    if (r.falta === "tentar") return recado(`${r.texto} Tente de novo ou mande o link na conversa com o Claude.`, [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", copiar], ["Digitar peso e tempo", digitar]]);
+    if (r.falta === "tentar") return recado(`${r.texto} Tente de novo ou mande o link na conversa com o Claude.`, [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", levar], ["Digitar peso e tempo", digitar]]);
     if (r.falta === "dados") return recado(`${r.texto} Se já tem o arquivo fatiado, abra aqui.`, [["Digitar peso e tempo", digitar]]);
-    if (r.falta === "conector") return recado([`Falta ligar o conector ${CONECTOR}, que lê o link para esta página. `, el("a", { href: "https://claude.ai/customize/connectors", target: "_blank", rel: "noopener" }, "Abrir os conectores"), ". Enquanto isso, mande o link na conversa com o Claude e a peça aparece aqui já com o preço."], [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", copiar], ["Digitar peso e tempo", digitar]]);
+    if (r.falta === "conector") return recado([`Falta ligar o conector ${CONECTOR}, que lê o link para esta página. `, el("a", { href: "https://claude.ai/customize/connectors", target: "_blank", rel: "noopener" }, "Abrir os conectores"), ". Enquanto isso, mande o link na conversa com o Claude e a peça aparece aqui já com o preço."], [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", levar], ["Digitar peso e tempo", digitar]]);
     const porque = l.le
       ? `É um modelo do ${l.nome}. Aqui a página não consegue abrir outros sites, mas o Claude consegue: mande o link na conversa e a peça aparece aqui já com o preço.`
       : l.loja
         ? `Anúncio de loja não mostra peso nem tempo de impressão. Mande o link na conversa com o Claude, que ele procura o modelo e estima, ou digite os números.`
         : `O site ${l.nome} não mostra peso e tempo de impressão. Baixe o modelo, fatie e abra o arquivo aqui, ou digite os números.`;
-    recado(porque, [["Copiar o link", copiar], ["Digitar peso e tempo", digitar]]);
+    recado(porque, [["Copiar o link", levar], ["Digitar peso e tempo", digitar]]);
   }
 
   async function abrirArquivo(arq) {
@@ -499,6 +503,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     if (x.p.novo) { S.peca.novo = false; mudarPeca(id, { novo: false }); }
   }
   function listar() {
+    dinheiro.mudou();
     const q = semAcento($("busca").value.trim()), c = cfg(), l = pecas.filter(x => !q || semAcento(`${x.p.nome} ${x.p.site || ""}`).includes(q));
     $("ir-pecas").textContent = pecas.length ? `Peças (${pecas.length})` : "Peças";
     $("vazio").hidden = !!l.length;
@@ -510,6 +515,8 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
         el("button", { type: "button", class: "abre", onclick: () => abrir(id) }, mini, el("span", { class: "nome" }, p.nome || "Peça sem nome"), el("span", { class: "quanto" }, P.moeda(r.preco)), el("small", {}, `Lucro de ${P.moeda(r.lucro)}`)),
         mudou ? el("div", { class: "hoje" }, `Com os custos de hoje, sairia por ${P.moeda(hoje.preco)}.`, el("button", { type: "button", class: "leve", onclick: () => mudarPeca(id, { resultado: resumo(hoje), atualizado: new Date().toISOString() }) }, "Atualizar")) : null,
         el("details", { class: "menu" }, el("summary", { "aria-label": `Mais opções de ${p.nome || "peça sem nome"}` }, svg("svg", { class: "ico" }, svg("use", { href: "#i-pontos" }))), el("div", {},
+          el("button", { type: "button", onclick: () => orcar(p, hoje, r.preco, "pecas") }, "Orçamento com foto"),
+          el("button", { type: "button", onclick: () => dinheiro.cobrarPeca(id) }, "Cobrar cliente"),
           el("button", { type: "button", onclick: () => { const d = limpo(p); delete d.criado; delete d.novo; d.nome = `${d.nome || "Peça"} (cópia)`; usar(d); recado(""); ir("calcular"); scrollTo({ top: 0 }); } }, "Duplicar"),
           k && /^https?:/.test(k.url) ? el("a", { href: k.url, target: "_blank", rel: "noopener" }, `Ver no ${k.nome}`) : null,
           el("button", { type: "button", onclick: () => apagar(id) }, "Excluir"))));
@@ -560,7 +567,8 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     if (!l.length) return;
     l.forEach(x => vistas.add(x.id));
     const x = l[0], outras = l.length > 1 ? ` Chegaram mais ${l.length - 1}, veja em Peças.` : "";
-    if (!S.sujo && tela === "calcular") { abrir(x.id); recado(`Chegou pela conversa: ${x.p.nome}.${outras}`); }
+    if (!S.sujo && ["calcular", "inicio"].includes(tela)) { abrir(x.id); recado(`Chegou pela conversa: ${x.p.nome}.${outras}`); }
+    else if (tela !== "calcular") avisar(`Chegou pela conversa: ${x.p.nome}.`, "Abrir", () => abrir(x.id));
     else recado(`Chegou pela conversa: ${x.p.nome}, ${P.moeda((x.p.resultado || P.calcular(x.p, cfg())).preco)}.${outras}`, [["Abrir", () => abrir(x.id)]]);
   }
 
@@ -648,17 +656,18 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
   });
 
   /* ---------- telas ---------- */
-  const TELAS = ["calcular", "pecas", "custos"];
+  const TELAS = ["inicio", "calcular", "pecas", "financeiro", "cobrar", "imagem", "custos"];
   function ir(t) { if (location.hash !== "#" + t) location.hash = t; else trocar(); }
   function trocar() {
     const t = location.hash.slice(1), antes = tela;
-    tela = TELAS.includes(t) ? t : "calcular";
+    tela = TELAS.includes(t) ? t : "inicio";
     for (const k of TELAS) $(k).hidden = k !== tela;
-    for (const a of document.querySelectorAll("nav a")) if (a.hash === "#" + tela) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    const dona = tela === "cobrar" ? "financeiro" : tela === "imagem" ? dinheiro.volta() : tela;
+    for (const a of document.querySelectorAll("nav a")) if (a.hash === "#" + dona) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     if (tela === "custos") preencherCustos();
     if (tela === "pecas") { listar(); if (/Ver peças$/.test($("aviso").textContent)) $("aviso").hidden = true; }
     if (tela === "calcular" && antes !== tela) preencher();
-    if (antes !== tela) scrollTo({ top: 0 });
+    if (antes !== tela) { scrollTo({ top: 0 }); dinheiro.entrou(tela); }
     barra();
   }
   addEventListener("hashchange", trocar);
@@ -670,16 +679,20 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
   let db = null, modo = "abrindo", cfgLida = false, pendente = null, gravando = false, tCfg, tDemora, abriu;
   const pronto = new Promise(r => (abriu = r));
   const local = () => guarda("preco3d", { config: salvo, pecas });
-  async function gravarPeca(id, p) {
+  // grava um documento do banco (com null, apaga); devolve null quando a página está sem banco e quem chamou guarda no aparelho
+  async function noBanco(caminho, x) {
     if (modo === "abrindo") { avisar("Salvando…"); await pronto; }
-    if (modo === "local") {
-      pecas = pecas.filter(x => x.id !== id);
-      if (p) pecas.unshift({ id, p });
-      local(); listar();
-      return true;
-    }
-    try { const d = db.doc("pecas/" + id); await (p ? d.set(limpo(p)) : d.delete()); return true; }
+    if (modo === "local") return null;
+    try { const d = db.doc(caminho); await (x ? d.set(limpo(x)) : d.delete()); return true; }
     catch (e) { avisar(e?.code === "quota_exceeded" ? "O espaço do aplicativo acabou. Exclua peças antigas." : "Não consegui salvar. Confira a internet e tente de novo."); return false; }
+  }
+  async function gravarPeca(id, p) {
+    const r = await noBanco("pecas/" + id, p);
+    if (r !== null) return r;
+    pecas = pecas.filter(x => x.id !== id);
+    if (p) pecas.unshift({ id, p });
+    local(); listar();
+    return true;
   }
   async function gravarCfg() {
     if (!pendente || gravando) return;
@@ -699,7 +712,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     try { d = (await window.claude?.use?.("db")) || null; } catch { d = null; }
     if (!d) {
       const g = guarda("preco3d") || {};
-      salvo = { ...(g.config || {}), ...(pendente || {}) }; pecas = g.pecas || []; modo = "local"; abriu(); gravarCfg(); refazer();
+      salvo = { ...(g.config || {}), ...(pendente || {}) }; pecas = g.pecas || []; modo = "local"; abriu(); gravarCfg(); refazer(); dinheiro.ligar(null);
       return;
     }
     db = d; modo = "nuvem"; abriu();
@@ -714,7 +727,10 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
       pecas = s.docs.map(x => ({ id: x.id, p: x.data() })); listar();
       if (!s.metadata.fromCache) chegou();
     }, falhou);
+    dinheiro.ligar(db, falhou);
   }
+
+  const dinheiro = window.telaDinheiro({ $, el, svg, pilula, avisar, copiar, desenho, ir, cfg, pecas: () => pecas, urlFoto, lido, reais, novoId, guarda, pedir, junta, foco, trilha, noBanco });
 
   /* ---------- começo ---------- */
   function comecar(quente) {

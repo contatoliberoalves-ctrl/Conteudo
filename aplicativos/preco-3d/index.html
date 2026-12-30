@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>3d Gran</title>
-<meta name="claude:search" content="Calculadora de preço da 3d Gran para peças impressas em 3D. A pessoa cola o link do modelo, abre o arquivo fatiado ou digita peso e tempo, e vê a foto, o nome e o preço de venda, com custo, lucro e taxa do canal. Projeto com várias mesas: ela escolhe quais entram. Procura na internet peças parecidas à venda e sugere um preço redondo. Guarda as peças em cartões com foto, como um catálogo, e os custos da impressora. Visual branco, grafite e laranja.">
+<meta name="claude:search" content="Aplicativo da 3d Gran para vender peças impressas em 3D. Calcula o preço pelo link do modelo, pelo arquivo fatiado ou por peso e tempo, com custo, lucro e taxa do canal, e compara com peças parecidas à venda. Gera o orçamento em imagem com a foto da peça. Cobra por Pix, com QR Code e copia e cola, ou por link de cartão. O financeiro mostra por mês quanto entrou, quanto foi gasto em filamento, energia e taxas, e o que falta receber. Guarda as peças como um catálogo. Visual branco, grafite e laranja.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
   --c-trabalho: light-dark(#73736e, #8f8f89);
   --c-extras: light-dark(#949490, #686863);
   --c-taxa: light-dark(#9c4100, #a4551a);
+  --c-frete: light-dark(#c78d62, #7d5a3f);
   --c-lucro: var(--laranja);
   --titulo: Montserrat, Inter, system-ui, sans-serif;
   --base: env(safe-area-inset-bottom, 0px);
@@ -54,10 +55,10 @@ a { color: var(--acento); text-underline-offset: 3px; }
 .logo { position: relative; display: block; flex: none; width: 150px; height: 40px; }
 .logo::before, .logo::after { content: ""; position: absolute; inset: 0; background: var(--tinta); -webkit-mask: url(logo-grafite.svg) 0 / contain no-repeat; mask: url(logo-grafite.svg) 0 / contain no-repeat; }
 .logo::after { background: var(--laranja); -webkit-mask-image: url(logo-laranja.svg); mask-image: url(logo-laranja.svg); }
-nav { position: fixed; z-index: 6; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--fundo); border-top: 1px solid var(--linha); padding: 7px 8px calc(6px + var(--base)); }
+nav { position: fixed; z-index: 6; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(56px, auto); justify-content: space-between; background: var(--fundo); border-top: 1px solid var(--linha); padding: 7px 8px calc(6px + var(--base)); }
 nav a { display: grid; justify-items: center; gap: 2px; color: var(--tinta2); text-decoration: none; font-size: 13px; line-height: 1.35; }
 nav b { font-weight: 600; }
-nav span { display: grid; place-items: center; width: 60px; height: 30px; border-radius: 15px; }
+nav span { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; }
 nav a[aria-current] { color: var(--tinta); }
 nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 
@@ -135,7 +136,7 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .sugestao .botao { margin-top: 10px; }
 .estado { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .estado button { flex: none; }
-.estado:empty, .parecidos p:empty { display: none; }
+.estado:empty, .parecidos p:empty, .dados p:empty, .depois p:empty { display: none; }
 .vendas li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; min-height: 62px; border-top: 1px solid var(--linha); }
 .vendas li:first-child, .vendas .sua, .vendas .sua + li { border-color: transparent; }
 .vendas a { padding: 9px 0; color: inherit; text-decoration: none; }
@@ -159,6 +160,7 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .partes small { display: block; font-size: 14px; line-height: 1.4; color: var(--tinta2); }
 .partes strong, .vendas strong { font: 700 17px/1.45 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
 .p-material { --c: var(--c-material); } .p-impressora { --c: var(--c-impressora); } .p-trabalho { --c: var(--c-trabalho); }
+.p-energia { --c: var(--c-trabalho); } .p-frete { --c: var(--c-frete); } .p-outros { --c: var(--linha); }
 .p-extras { --c: var(--c-extras); } .p-taxa { --c: var(--c-taxa); } .p-lucro { --c: var(--c-lucro); }
 .medias { font-size: 15px; color: var(--tinta2); margin-top: 14px; }
 .medias a { display: inline-block; padding: 3px 0; font-weight: 600; }
@@ -239,6 +241,59 @@ select { width: 100%; padding: 0 10px; }
 .vazio { display: grid; justify-items: center; gap: 16px; max-width: 420px; margin: 40px auto; text-align: center; color: var(--tinta2); }
 .vazio svg { width: 190px; height: 180px; }
 
+/* início: uma porta para cada função */
+.funcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.funcoes li:first-child { grid-column: 1 / -1; }
+.funcoes a { display: flex; flex-direction: column; height: 100%; min-height: 150px; padding: 15px 14px; border-radius: 24px; background: var(--painel); color: var(--tinta); text-decoration: none; }
+.funcoes .ico { width: 34px; height: 34px; margin-bottom: auto; stroke-width: 1.5; }
+.funcoes b { margin-top: 18px; font: 700 18px/1.2 var(--titulo); letter-spacing: -.02em; }
+.funcoes small { margin-top: 3px; font-size: 14.5px; line-height: 1.35; color: var(--tinta2); }
+.funcoes li:first-child a { min-height: 180px; padding: 20px; background: var(--laranja); color: var(--grafite); }
+.funcoes li:first-child b { font-size: 29px; }
+.funcoes li:first-child small { max-width: 30em; font-size: 16px; color: inherit; }
+.funcoes li:first-child .ico { width: 44px; height: 44px; }
+
+/* dinheiro: o mês, a cobrança e a imagem para o cliente */
+.volta { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: -8px; color: inherit; font-weight: 600; text-decoration: none; }
+.volta::before, .meses button::before { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 0 2px 2px; rotate: 45deg; }
+.meses { display: flex; align-items: center; gap: 6px; }
+.meses span { display: inline-block; min-width: 9.5em; text-align: center; font-weight: 600; }
+.meses span::first-letter { text-transform: uppercase; }
+.meses button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--borda); border-radius: 22px; background: none; }
+.meses button:last-child::before { rotate: 225deg; }
+.meses button:disabled { opacity: .35; cursor: default; }
+.mes { margin-top: 14px; border-radius: 26px; }
+.mes > div { display: grid; }
+.mes > div > :first-child { container-type: inline-size; }
+.fatos[hidden] + .acoes { margin-top: 18px; }
+.acoes.par > :first-child { grid-column: auto; }
+.acoes > .inteiro { grid-column: 1 / -1; }
+#form-gasto, #form-cobrar { margin-top: 14px; }
+.listas { display: grid; gap: 34px; align-content: start; }
+.movimentos { margin-top: 10px; }
+.movimentos li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linha); }
+.movimentos li > button { display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 12px; padding: 0; border: 0; background: none; text-align: left; }
+.movimentos li > :last-child { display: grid; justify-items: end; gap: 4px; }
+.movimentos li > .linha { display: flex; align-items: center; }
+.movimentos .mini { border-radius: 14px; }
+.movimentos b { display: block; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.movimentos small { display: block; font-size: 14px; line-height: 1.4; color: var(--tinta2); }
+.movimentos strong { font: 700 17px/1.45 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
+.taxa { display: grid; gap: 8px; justify-items: start; margin-top: -8px; }
+.taxa .leve { padding-block: 8px; text-align: left; }
+#cobranca { border: 1.5px solid var(--linha); }
+.etiqueta h2 { font-size: 22px; overflow-wrap: anywhere; text-wrap: balance; }
+.foto.qr { aspect-ratio: 1; background: #fff; }
+.foto.qr::before { content: none; }
+.foto.qr > svg { position: static; width: min(100%, 400px); height: auto; }
+.depois { display: grid; gap: 14px; margin-top: 18px; }
+.depois code { max-height: 6.4em; overflow: auto; padding: 12px 14px; border-radius: 14px; background: var(--painel); font: 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.envio { display: grid; gap: 16px; margin-top: 12px; }
+.envio img { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: min(54vh, 640px); min-height: 240px; aspect-ratio: 4 / 5; border: 1px solid var(--linha); border-radius: 18px; background: var(--vitrine); }
+.envio img[src] { aspect-ratio: auto; min-height: 0; }
+.envio .dica { margin: 12px 0; }
+.botao:disabled { opacity: .5; cursor: default; }
+
 /* custos */
 #form-custos { display: grid; gap: 16px; margin-top: 16px; }
 .canal { border-top: 1px solid var(--linha); }
@@ -250,30 +305,47 @@ select { width: 100%; padding: 0 10px; }
 .faixa-taxa .rotulo { font-size: 14px; font-weight: 400; color: var(--tinta2); margin-bottom: 4px; }
 .faixa-taxa .caixa, .item .caixa { padding: 0 10px; }
 
-.aviso { position: fixed; z-index: 9; left: 50%; bottom: calc(142px + var(--base)); translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); min-height: 50px; padding: 4px 18px; display: flex; align-items: center; gap: 14px; border-radius: 16px; background: var(--tinta); color: var(--fundo); }
+.aviso { position: fixed; z-index: 9; left: 50%; bottom: calc(80px + var(--base)); translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); min-height: 50px; padding: 4px 18px; display: flex; align-items: center; gap: 14px; border-radius: 16px; background: var(--tinta); color: var(--fundo); }
+.barra:not([hidden]) + .aviso { bottom: calc(142px + var(--base)); }
 .aviso button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 640px) {
-  body { padding-bottom: 110px; }
   .miolo { padding: 0 28px; }
+  nav { justify-content: center; gap: 28px; }
   .topo .miolo { min-height: 84px; }
-  nav { position: static; display: flex; gap: 2px; margin-left: auto; padding: 0; border: 0; background: none; }
-  nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border-radius: 22px; font-size: 15px; }
-  nav a[aria-current] { background: var(--laranja); color: var(--grafite); }
-  nav span { display: none; }
   .cartao { grid-template-columns: 1fr 1fr; margin-top: 16px; }
   .foto { aspect-ratio: auto; min-height: 380px; }
   .etiqueta { padding: 30px 28px; align-content: center; display: grid; }
-  .barra { bottom: 0; padding-inline: max(28px, calc(50vw - 552px)); padding-bottom: calc(8px + var(--base)); }
-  .aviso { bottom: calc(84px + var(--base)); }
   .dados, #form-custos fieldset { padding: 28px; }
   .lista { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 20px; }
+}
+@media (min-width: 760px) {
+  .funcoes { grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .funcoes li:first-child { grid-area: span 2; }
+  .funcoes a { min-height: 214px; padding: 22px; }
+  .funcoes li:first-child a { padding: 28px; }
+  .funcoes li:first-child b { font-size: 38px; }
+  .mes > div { grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: center; }
+  .envio { grid-template-columns: auto minmax(0, 420px); gap: 36px; justify-content: start; }
+  #form-cobrar, #form-gasto { max-width: 640px; }
+}
+@media (min-width: 860px) {
+  body { padding-bottom: 110px; }
+  nav { position: static; display: flex; gap: 2px; margin-left: auto; padding: 0; border: 0; background: none; }
+  nav a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px; border-radius: 22px; font-size: 15px; }
+  nav a[aria-current] { background: var(--laranja); color: var(--grafite); }
+  nav span { display: none; }
+  .barra { bottom: 0; padding-inline: max(28px, calc(50vw - 552px)); padding-bottom: calc(8px + var(--base)); }
+  .aviso { bottom: calc(28px + var(--base)); }
+  .barra:not([hidden]) + .aviso { bottom: calc(84px + var(--base)); }
+}
+@media (min-width: 1100px) {
+  nav span { display: grid; width: auto; height: auto; }
+  nav a[aria-current] span { background: none; }
 }
 @media (min-width: 960px) {
   h1 { font-size: 38px; }
   .logo { width: 180px; height: 48px; }
-  nav span { display: grid; width: auto; height: auto; }
-  nav a[aria-current] span { background: none; }
   .entrada { grid-template-columns: 1fr auto; column-gap: 24px; }
   .entrada > label:first-child { grid-column: 1 / -1; }
   .arquivo { align-self: center; }
@@ -294,6 +366,9 @@ select { width: 100%; padding: 0 10px; }
 </head>
 <body>
 <svg hidden>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="m3.5 11.5 8.5-7.7 8.5 7.7M6 9.6V20h12V9.6M10 20v-5.6h4V20"/></symbol>
+  <symbol id="i-dinheiro" viewBox="0 0 24 24"><path d="M4 7.2V18a2 2 0 0 0 2 2h12.5a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H5.6A1.6 1.6 0 0 1 4 7.2 2.2 2.2 0 0 1 6.2 5H17v4"/><circle cx="16" cy="14.5" r="1.2"/></symbol>
+  <symbol id="i-cobrar" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.8v2.8M20 14v3M14 20v-.5M17.5 20H20"/></symbol>
   <symbol id="i-preco" viewBox="0 0 24 24"><path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7 7a2 2 0 0 1-2.8 0L3.6 13.4A2 2 0 0 1 3 12z"/><circle cx="8" cy="8" r="1.3"/></symbol>
   <symbol id="i-pecas" viewBox="0 0 24 24"><path d="M12 2.8 4 7.2v9.6l8 4.4 8-4.4V7.2zM4 7.2l8 4.4 8-4.4M12 11.6v9.6"/></symbol>
   <symbol id="i-custos" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
@@ -307,18 +382,31 @@ select { width: 100%; padding: 0 10px; }
 
 <header class="topo">
   <div class="miolo">
-    <a class="logo" href="#calcular" aria-label="3d Gran"></a>
+    <a class="logo" href="#inicio" aria-label="3d Gran, início"></a>
     <nav aria-label="Telas">
+      <a href="#inicio"><span><svg class="ico"><use href="#i-inicio"/></svg></span><b>Início</b></a>
       <a href="#calcular"><span><svg class="ico"><use href="#i-preco"/></svg></span><b>Calcular</b></a>
       <a href="#pecas"><span><svg class="ico"><use href="#i-pecas"/></svg></span><b id="ir-pecas">Peças</b></a>
-      <a href="#custos"><span><svg class="ico"><use href="#i-custos"/></svg></span><b>Meus custos</b></a>
+      <a href="#financeiro"><span><svg class="ico"><use href="#i-dinheiro"/></svg></span><b>Financeiro</b></a>
+      <a href="#custos"><span><svg class="ico"><use href="#i-custos"/></svg></span><b>Custos</b></a>
     </nav>
     <button type="button" class="botao menor" id="nova"><svg class="ico"><use href="#i-nova"/></svg>Nova peça</button>
   </div>
 </header>
 
 <main class="miolo">
-  <section id="calcular">
+  <section id="inicio" class="tela" hidden>
+    <h1>O que você quer fazer?</h1>
+    <ul class="funcoes">
+      <li><a href="#calcular"><svg class="ico"><use href="#i-preco"/></svg><b>Calcular preço</b><small>Cole o link do modelo, abra o arquivo fatiado ou digite peso e tempo.</small></a></li>
+      <li><a href="#pecas"><svg class="ico"><use href="#i-pecas"/></svg><b>Peças</b><small id="in-pecas"></small></a></li>
+      <li><a href="#financeiro"><svg class="ico"><use href="#i-dinheiro"/></svg><b>Financeiro</b><small id="in-mes"></small></a></li>
+      <li><a href="#cobrar"><svg class="ico"><use href="#i-cobrar"/></svg><b>Cobrar cliente</b><small id="in-receber"></small></a></li>
+      <li><a href="#custos"><svg class="ico"><use href="#i-custos"/></svg><b>Meus custos</b><small>Filamento, energia, impressora</small></a></li>
+    </ul>
+  </section>
+
+  <section id="calcular" hidden>
     <form class="entrada" id="form-link">
       <label for="link">Link do modelo</label>
       <div class="campo-link">
@@ -347,8 +435,8 @@ select { width: 100%; padding: 0 10px; }
         </dl>
         <div class="acoes">
           <button type="button" class="botao cheio" id="salvar">Salvar peça</button>
-          <button type="button" class="botao" id="copiar">Copiar orçamento</button>
-          <a class="botao" id="zap" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="botao" id="orcar">Orçamento</button>
+          <button type="button" class="botao" id="cobrar-peca">Cobrar</button>
         </div>
       </div></div>
     </article>
@@ -449,6 +537,114 @@ select { width: 100%; padding: 0 10px; }
     <ul class="lista" id="lista"></ul>
   </section>
 
+  <section id="financeiro" class="tela" hidden>
+    <div class="cabeca"><h1>Financeiro</h1><div class="meses"><button type="button" id="mes-antes" aria-label="Mês anterior"></button><span id="f-mes" aria-live="polite"></span><button type="button" id="mes-depois" aria-label="Próximo mês"></button></div></div>
+    <article class="etiqueta mes"><div>
+      <div><h2 id="f-titulo"></h2><p class="preco" id="f-sobrou"></p></div>
+      <div>
+        <dl class="fatos">
+          <div><dt>Entrou</dt><dd id="f-entrou"></dd></div>
+          <div><dt>Gastou</dt><dd id="f-gastou"></dd></div>
+          <div><dt>A receber</dt><dd id="f-receber"></dd></div>
+        </dl>
+        <div class="acoes par"><a class="botao cheio" href="#cobrar">Cobrar cliente</a><button type="button" class="botao" id="gasto-novo" aria-expanded="false" aria-controls="form-gasto">Anotar gasto</button></div>
+      </div>
+    </div></article>
+    <form class="dados" id="form-gasto" autocomplete="off" hidden>
+      <fieldset>
+        <legend>Anotar gasto</legend>
+        <div><span class="rotulo" id="l-tipo">Com o quê</span><div class="pilulas" id="g-tipos" role="radiogroup" aria-labelledby="l-tipo"></div><p class="dica" id="g-dica" style="margin-top:8px"></p></div>
+        <div class="duas">
+          <div><label class="rotulo" for="g-valor">Valor</label><span class="caixa"><i>R$</i><input id="g-valor" inputmode="decimal"></span></div>
+          <div><label class="rotulo" for="g-dia">Dia</label><span class="caixa"><input id="g-dia" type="date"></span></div>
+        </div>
+        <div><label class="rotulo" for="g-nome">O que foi (opcional)</label><span class="caixa"><input id="g-nome" maxlength="60"></span></div>
+        <div class="acoes par"><button class="botao cheio">Salvar gasto</button><button type="button" class="botao" id="g-cancelar">Cancelar</button></div>
+      </fieldset>
+    </form>
+    <div class="grade">
+      <div>
+        <h2>Para onde foi o dinheiro</h2>
+        <div class="faixa" id="f-faixa" aria-hidden="true"></div>
+        <ul class="partes" id="f-partes"></ul>
+        <p id="f-nada" style="margin-top:10px"></p>
+        <p class="dica" id="f-como" style="margin:12px 0 10px"></p>
+        <button type="button" class="leve" id="f-contar"></button>
+      </div>
+      <div class="listas">
+        <div><h2>Falta receber</h2><ul class="movimentos" id="f-abertas"></ul></div>
+        <div><h2>Vendas recebidas</h2><ul class="movimentos" id="f-vendas"></ul></div>
+        <div><h2>Gastos anotados</h2><ul class="movimentos" id="f-gastos"></ul></div>
+        <form class="dados" id="form-receber" autocomplete="off">
+          <fieldset>
+            <legend>Meus dados para receber</legend>
+            <div><label class="rotulo" for="d-chave">Chave Pix</label><span class="caixa"><input id="d-chave" autocapitalize="off" spellcheck="false"></span></div>
+            <div><label class="rotulo" for="d-link">Link de pagamento com cartão</label><p class="dica">Do Mercado Pago, da InfinitePay ou de outro. Na InfinitePay (pay.infinitepay.io/seunome), o link já sai com o valor da venda.</p><span class="caixa"><input id="d-link" inputmode="url" autocapitalize="off" spellcheck="false"></span></div>
+            <div class="duas">
+              <div><label class="rotulo" for="d-nome">Nome no Pix</label><span class="caixa"><input id="d-nome" maxlength="25"></span></div>
+              <div><label class="rotulo" for="d-cidade">Cidade</label><span class="caixa"><input id="d-cidade" maxlength="15"></span></div>
+            </div>
+            <p class="ruim" id="d-erro" role="alert"></p>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="cobrar" class="tela" hidden>
+    <a class="volta" href="#financeiro">Financeiro</a>
+    <h1 id="v-titulo"></h1>
+    <form class="dados" id="form-cobrar" autocomplete="off">
+      <fieldset>
+        <div><span class="rotulo" id="l-itens">O que foi vendido</span><div class="itens" id="v-itens" role="group" aria-labelledby="l-itens"></div><button type="button" class="mais" id="v-mais">Outra peça na mesma venda</button></div>
+        <div><span class="rotulo" id="l-pagar">Como vai pagar</span><div class="pilulas" id="v-canais" role="radiogroup" aria-labelledby="l-pagar"></div></div>
+        <div class="duas">
+          <div><label class="rotulo" for="v-valor">Valor total</label><span class="caixa"><i>R$</i><input id="v-valor" inputmode="decimal"></span></div>
+          <div><label class="rotulo" for="v-dia">Dia</label><span class="caixa"><input id="v-dia" type="date"></span></div>
+        </div>
+        <div class="taxa"><p class="dica" id="v-taxa"></p><button type="button" class="leve" id="v-somar" hidden></button></div>
+        <div><label class="rotulo" for="v-cliente">Nome do cliente (opcional)</label><span class="caixa"><input id="v-cliente" maxlength="40"></span></div>
+        <div class="acoes par"><button class="botao cheio" id="v-gerar"></button><button type="button" class="botao" id="v-pago">Já recebi</button></div>
+      </fieldset>
+    </form>
+    <article class="cartao" id="cobranca" hidden>
+      <figure class="foto" id="v-figura"></figure>
+      <div class="etiqueta"><div>
+        <h2 id="v-nome"></h2>
+        <p class="preco" id="v-preco"></p>
+        <p id="v-sub"></p>
+        <dl class="fatos" id="v-fatos">
+          <div><dt>Taxa</dt><dd id="v-f-taxa"></dd></div>
+          <div><dt>Gasto na peça</dt><dd id="v-f-custo"></dd></div>
+          <div><dt>Sobra</dt><dd id="v-f-sobra"></dd></div>
+        </dl>
+        <div class="acoes" id="v-acoes"></div>
+      </div></div>
+    </article>
+    <div class="depois" id="v-depois" hidden>
+      <p id="v-nota"></p>
+      <code id="v-codigo" tabindex="0"></code>
+      <div class="botoes"><button type="button" class="leve" id="v-nova">Nova cobrança</button><button type="button" class="leve" id="v-excluir">Excluir venda</button></div>
+    </div>
+  </section>
+
+  <section id="imagem" class="tela" hidden>
+    <a class="volta" id="im-volta" href="#calcular">Voltar</a>
+    <h1 id="im-titulo"></h1>
+    <div class="envio">
+      <img id="im-foto" alt="">
+      <div>
+        <div class="acoes">
+          <button type="button" class="botao cheio" id="im-baixar">Baixar imagem</button>
+          <button type="button" class="botao" id="im-copiar">Copiar imagem</button>
+          <a class="botao" id="zap" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="dica" id="im-dica"></p>
+        <button type="button" class="leve" id="copiar">Copiar só o texto</button>
+      </div>
+    </div>
+  </section>
+
   <section id="custos" class="tela" hidden>
     <h1>Meus custos</h1>
     <div class="recado" id="custos-recado"><p>Os valores marcados como média vêm de anúncios e tarifas de dezembro de 2026. Troque pelos seus, porque o preço de toda peça sai daqui.</p><div class="botoes"><button type="button" class="leve" id="confirmar">Está tudo certo com os meus valores</button></div></div>
@@ -497,6 +693,8 @@ select { width: 100%; padding: 0 10px; }
 <script src="calculo.js"></script>
 <script src="links.js"></script>
 <script src="leitor.js"></script>
+<script src="financeiro.js"></script>
+<script src="tela-dinheiro.js"></script>
 <script src="tela.js"></script>
 </body>
 </html>

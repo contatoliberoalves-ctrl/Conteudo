@@ -1,6 +1,6 @@
 ---
 name: preco-3d
-description: Calcula o preço de venda de uma peça impressa em 3D a partir do link do modelo (MakerWorld, Printables, MakerOnline), de um anúncio de loja, de um arquivo fatiado ou do peso e do tempo, e guarda a peça no aplicativo "3d Gran" do usuário. Use quando o usuário mandar o link de um modelo ou produto 3D, pedir "quanto cobrar", "calcula o preço dessa peça" ou quiser mudar o aplicativo.
+description: Calcula o preço de venda de uma peça impressa em 3D a partir do link do modelo (MakerWorld, Printables, MakerOnline), de um anúncio de loja, de um arquivo fatiado ou do peso e do tempo, e guarda a peça no aplicativo "3d Gran" do usuário, que também faz orçamento com foto, cobrança por Pix ou cartão e o financeiro do mês. Use quando o usuário mandar o link de um modelo ou produto 3D, pedir "quanto cobrar", "calcula o preço dessa peça", perguntar das vendas e gastos da impressão 3D ou quiser mudar o aplicativo.
 ---
 
 # 3d Gran: o preço da peça impressa em 3D
@@ -14,7 +14,7 @@ Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9b
    ```bash
    node aplicativos/preco-3d/link.mjs "LINK" --nome "Nome em português" --config config.json --doc peca.json --foto capa.webp --perfis
    ```
-   Sem `config/geral`, tire o `--config`. O nome vem do site em inglês ou chinês: passe um nome curto em português.
+   Sem `config/geral`, tire o `--config`. Projeto com várias mesas soma todas: se elas forem peças diferentes, use `--mesas 1` (ou `1,3`) e diga quais entraram; na página, o dono troca tocando nas mesas. O nome vem do site em inglês ou chinês: passe um nome curto em português.
 3. Confira o perfil escolhido. A ordem é: o perfil do próprio link, um feito para a impressora do dono, o padrão do autor ou o mais usado. Se o modelo tiver tamanhos ou versões muito diferentes (veja o `--perfis`), diga qual foi usado e o preço das outras.
 4. Veja o preço das parecidas: com o WebSearch, ache até 8 peças parecidas à venda no Brasil (mesma função e mesmo tema, de preferência impressas em 3D; "elo7" na busca ajuda) e ponha em `peca.json`: `"parecidos": {"termo": "vaso decorativo", "quando": "<data ISO>", "itens": [{"nome", "preco", "loja", "detalhe", "impressa", "url"}]}`. Só entra preço visto no resultado da busca, com o endereço da página dele.
 5. Grave no aplicativo: suba a `capa.webp` com `upload_asset` e ponha o `opaque_id` dela no campo `foto` do `peca.json`; depois `db_write`, `op: set`, `path: pecas/<id>` (id novo, só letras, números e hífen), `data` = conteúdo de `peca.json`. O documento já vem com `novo: true`, que faz a página abrir a peça sozinha ou avisar que ela chegou.
@@ -29,9 +29,9 @@ Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9b
 
 ## A conta
 
-Por impressão: filamento (g × R$/kg) + energia (h × W × tarifa) + desgaste (h × (preço da impressora ÷ vida útil + manutenção)) + perdas (% sobre os três) + trabalho (min × R$/h), dividido pelas peças da impressão, mais os extras de cada peça. Sobre o custo entra o lucro; o preço final é o menor que deixa esse valor depois da taxa do canal (com as faixas da Shopee e do Mercado Livre), arredondado para cima. Tudo em `calculo.js`, que a página e o `link.mjs` usam igual.
+Por impressão: filamento (g × R$/kg) + energia (h × W × tarifa) + desgaste (h × (preço da impressora ÷ vida útil + manutenção)) + perdas (% sobre os três) + trabalho (min × R$/h), dividido pelas peças da impressão, mais os extras de cada peça. Sobre o custo entra o lucro; o preço final é o menor que deixa esse valor depois da taxa do canal (com as faixas da Shopee e do Mercado Livre), arredondado para cima, sempre em reais inteiros (o dono não quer preço quebrado): de 1 em 1 até R$ 20, de 5 em 5 até R$ 200 e de 10 em 10 daí em diante, ou real a real (`MODOS`). Tudo em `calculo.js`, que a página e o `link.mjs` usam igual.
 
-O site costuma mostrar PLA em impressora Bambu. A conversão para PETG soma 2% no peso (densidade) e `petgTempo` no tempo (20% de partida, o dono ajusta em "Meus custos").
+O site costuma mostrar PLA em impressora Bambu. A conversão para PETG soma 2% no peso (densidade) e `petgTempo` no tempo: 3%, medido na Kobra X do dono (36 min no fatiador para 35 no site). Quando ele corrige o tempo de uma peça, a página oferece usar a diferença nos próximos links.
 
 ## O conector
 
@@ -47,10 +47,24 @@ O site costuma mostrar PLA em impressora Bambu. A conversão para PETG soma 2% n
 
 A página pergunta ao Claude de quem está usando (`sample` com `webSearch`), só quando a pessoa toca em "Ver preços", e isso gasta o limite do plano dela. A pergunta está em `pergunta`, no `tela.js`; `entender` descarta o anúncio sem preço ou de um site que não está nas fontes da pesquisa. Onde a pesquisa não existe, o botão some e ficam os atalhos das lojas. Mudou a pergunta? Teste antes com uma peça de verdade: a primeira versão trazia luminária qualquer no lugar de água-viva.
 
+Depois de ler um link, a busca começa sozinha. `Preco3D.sugerir` tira o preço do meio das parecidas (só das impressas em 3D, quando há três ou mais), arredonda e nunca passa para baixo do custo; "Usar este preço" acerta a margem para dar nele.
+
+## Orçamento, cobrança e financeiro
+
+A conta está em `financeiro.js` (Pix, QR Code, link do cartão e o resumo do mês, sem tela, roda no Node) e as telas em `tela-dinheiro.js`.
+
+- **Orçamento e cobrança em imagem** (`pintar`): foto, nome, preço e logo em 1080 px de largura; na cobrança, também o QR Code. O link do WhatsApp só leva texto; por isso a página copia a imagem ao abrir o WhatsApp, e há os botões de baixar (`downloads`) e copiar.
+- **Pix**: `Financeiro3D.pix` monta o "copia e cola" (BR Code estático, com o valor). O banco não avisa a página: o dono toca em "Já recebi".
+- **Cartão**: usa o link do dono. Só o da InfinitePay (`pay.infinitepay.io/<nome>`) leva o valor no endereço; nos outros, o cliente digita. A taxa é a do canal "Cartão", em "Meus custos".
+- **O mês** (`resumir`): vale o dia em que a venda foi paga. Por padrão, filamento, energia, impressora e embalagem saem do cálculo de cada peça vendida, e a compra anotada desses tipos não soma de novo; o dono pode trocar para contar só o que anota. O trabalho dele não é gasto.
+- Com o QR Code na tela, custo e lucro ficam escondidos: o cliente pode estar olhando.
+- **Banco**: `config/pagamento` (`chave`, `nome`, `cidade`, `link`, `contar`), `vendas/<id>` (`dia`, `cliente`, `itens`, `valor`, `canal`, `taxa`, `custos`, `pago`: dia ou `null`) e `gastos/<id>` (`dia`, `tipo`, `nome`, `valor`). A chave Pix e o link do cartão ficam só ali: nunca no código, no repositório, em commit ou em busca.
+- Mudou o QR Code ou o Pix? Confira com um leitor de fora (`jsqr`) e com o exemplo do manual do Banco Central.
+
 ## Mudar o aplicativo
 
-- A declaração do artefato (`declare_capabilities`) vai sempre inteira: `{"db": {}, "assets": {}, "sample": {"webSearch": true}, "mcp": {"servers": [{"server": "Leitor 3d", "tools": ["ler_modelo_3d"]}]}}`.
+- A declaração do artefato (`declare_capabilities`) vai sempre inteira: `{"db": {}, "assets": {}, "downloads": true, "sample": {"webSearch": true}, "mcp": {"servers": [{"server": "Leitor 3d", "tools": ["ler_modelo_3d"]}]}}`.
 - A foto da peça fica nos arquivos da página (`assets`) e o campo `foto` guarda só o id. A logo do dono (`logo-grafite.svg` e `logo-laranja.svg`, uma cor em cada, usadas como máscara) não vai para o git: a cópia está no artefato e continua lá quando a publicação não cita os dois arquivos. As cores do aplicativo saem dela.
-- `index.html` (página e estilo), `tela.js` (telas e banco), `calculo.js` (a conta, a escolha do perfil e os valores de partida, em `PADRAO`), `links.js` (reconhece o link) e `leitor.js` (arquivos) vão para o artefato; `sites.mjs` lê os sites e serve ao conector e ao `link.mjs`, que roda aqui.
-- Publique sempre no mesmo artefato: `list_files` e depois `publish_files` com o `slug` e a `base_version`, mandando só os arquivos que mudaram. O banco (`config/geral` e `pecas/<id>`) não se perde. Nunca apague nem sobrescreva `config/geral`: são os números do dono.
-- Preços de peças, nomes de clientes e custos do dono ficam no banco da página, nunca no repositório, que é público.
+- `index.html` (página e estilo), `tela.js` (início, calcular, peças, custos e banco), `tela-dinheiro.js` e `financeiro.js` (acima), `calculo.js` (a conta, a escolha do perfil e os valores de partida, em `PADRAO`), `links.js` (reconhece o link) e `leitor.js` (arquivos) vão para o artefato; `sites.mjs` lê os sites e serve ao conector e ao `link.mjs`, que roda aqui.
+- Publique sempre no mesmo artefato: `list_files` e depois `publish_files` com o `slug` e a `base_version`, mandando só os arquivos que mudaram. O banco não se perde. Nunca apague nem sobrescreva `config/geral` e `config/pagamento`: são os números e os dados do dono.
+- Preços de peças, vendas, nomes de clientes e custos do dono ficam no banco da página, nunca no repositório, que é público.
