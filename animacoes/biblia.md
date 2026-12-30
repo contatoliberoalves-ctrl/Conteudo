@@ -21,6 +21,11 @@ Coadjuvante só quando a cena exige, no máximo um por episódio, com rosto que 
 - Fala de gente: "Tá.", "Ué...", riso curto, hesitação. Cada personagem mantém a mesma voz em todos os episódios.
 - Quem aprova a voz é o Líbero, de ouvido.
 
+## Jeito de falar
+- Português do Brasil falado, com jeito do Vale do São Francisco sem caricatura: "Pera aí", "Como é, amigo?!" (no máximo uma vez por episódio, e nem em todos).
+- Líbero puxa a resposta: "O que João quer?", "Quem autorizou?". Frase curta. Nada de "é importante destacar", "vamos entender", "você sabia que".
+- Quem ensina é o conflito. Se der para tirar a explicação e a cena continuar ensinando, tire.
+
 ## Formato
 - 9:16, de 25 a 40 s, uma regra só por episódio.
 - A história começa no meio da briga, com fala em até meio segundo. Sem vinheta e sem "oi, gente".
