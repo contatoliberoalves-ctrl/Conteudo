@@ -33,3 +33,11 @@ Primeira metade da cena, 15 s, 768×1344, feita no Canva (`create-video`, guia `
 - Referência do Líbero: `Professor_anime.png` enviado ao Canva, papel `presenter`. O delegado só pode ir descrito em palavras (repetir a descrição em todo plano); uma imagem do cenário é permitida.
 - Conferido: rosto e roupa iguais nos cinco planos, transcrição igual ao roteiro, uma voz por personagem. O blazer ficou azul-marinho, como no desenho.
 - Limite do motor: 15 s, cinco planos, última fala 3 s antes do fim. A segunda metade é outro pedido; o delegado e a sala precisam bater com este.
+
+## Episódio completo, versão 1 (30/12/2026)
+`saida/episodio-01.mp4`, 44,6 s, 1080×1920. Quatro pedidos no Canva (h3max, estilo anime): teste-1, teste-2, teste-3 e teste-3b (dois planos da porta refeitos). O Líbero aprovou o design; a história e as vozes esperam a opinião dele.
+- O delegado foi mantido enviando um quadro do teste-1 como referência (`presenter_2`).
+- Atrás da porta o gerador pôs céu aberto duas vezes; no último plano o fundo foi trocado por código (`scripts/trocar_fundo_porta.py`). Num plano fechado de porta, descrever também o fundo não bastou.
+- Legendas e folha da regra em `scripts/legendas_e_folha.js`; montagem em `scripts/montar.py` (roda dentro de `saida/`, com a pasta das imagens e a pasta do `espia.mkv` como argumentos). Trilha instrumental gerada no ElevenLabs; vozes, no Canva.
+- Falas finais: "Pra falar com o meu cliente, eu nem preciso de procuração." / "E ela serve pra quê, então?" / "Pra ver investigação em sigilo. Aí precisa." / folha da regra / "Tá. Mas eu fico junto." / "Fica não, doutor. A conversa é reservada." / "Ei! Essa sala é minha!" / "Nem com procuração, doutor."
+- Passou do limite de 40 s da bíblia em 4,6 s. Primeiro lugar para cortar: a folha (3,6 s) e o silêncio final.
