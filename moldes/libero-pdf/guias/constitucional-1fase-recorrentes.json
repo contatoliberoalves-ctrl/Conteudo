@@ -1,0 +1,1001 @@
+{
+ "titulo": "Questões que sempre aparecem em Constitucional na 1ª fase",
+ "paginas": [
+  {
+   "tipo": "capa",
+   "rotulo": "Relatório grátis · 1ª fase OAB",
+   "pre": "Questões que sempre aparecem em",
+   "titulo": [
+    "[[Constitucional]]",
+    "na 1ª fase"
+   ],
+   "ts": 96,
+   "sub": "Abri as 60 questões de Constitucional dos exames 38º ao 47º, uma por uma, e contei os temas. Aqui está o que mais se repete, como a FGV cobra e a pegadinha de cada tema.",
+   "numeros": [
+    {
+     "numero": "10",
+     "texto": "provas, do 38º ao 47º"
+    },
+    {
+     "numero": "60",
+     "texto": "questões conferidas"
+    },
+    {
+     "numero": "10/10",
+     "texto": "provas com Controle ou STF"
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 1",
+   "titulo": "Como fiz a conta",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 22,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "Constitucional tem **6 questões por prova** na 1ª fase (as questões **11 a 16** do caderno, logo depois de Ética e Filosofia). Juntei as provas dos **exames 38º ao 47º**, de julho de 2023 a setembro de 2026: **60 questões**.",
+      "Cada questão entrou num tema só, o principal. A conta abaixo diz **em quantas das 10 provas** o tema caiu pelo menos uma vez. Nenhuma questão de Constitucional foi anulada nesse período."
+     ]
+    },
+    {
+     "tipo": "barras",
+     "titulo": "Em quantas das 10 provas cada tema caiu",
+     "sufixo": "/10",
+     "max": 10,
+     "lr": 190,
+     "itens": [
+      {
+       "rotulo": "Controle de constitucionalidade",
+       "valor": 8,
+       "destaque": true
+      },
+      {
+       "rotulo": "Judiciário, STF e súmula vinculante",
+       "valor": 8,
+       "destaque": true
+      },
+      {
+       "rotulo": "Direitos do art. 5º",
+       "valor": 6
+      },
+      {
+       "rotulo": "Intervenção e estado de defesa",
+       "valor": 5
+      },
+      {
+       "rotulo": "Processo legislativo, PEC e MP",
+       "valor": 5
+      },
+      {
+       "rotulo": "Ordem social e econômica",
+       "valor": 5
+      },
+      {
+       "rotulo": "Organização do Estado",
+       "valor": 4
+      },
+      {
+       "rotulo": "Poder Legislativo",
+       "valor": 4
+      },
+      {
+       "rotulo": "Remédios constitucionais",
+       "valor": 3
+      },
+      {
+       "rotulo": "Teoria da Constituição",
+       "valor": 3
+      },
+      {
+       "rotulo": "Nacionalidade",
+       "valor": 2
+      },
+      {
+       "rotulo": "Poder Executivo",
+       "valor": 1
+      }
+     ],
+     "fonte": "Fonte: provas comentadas do Estratégia OAB (exames 38 a 47), cadernos tipo 1 e gabaritos da FGV. Numeração das questões pelo caderno tipo 1 (branco)."
+    },
+    {
+     "tipo": "destaque",
+     "cor": "vermelho",
+     "rotulo": "O dado que mais importa",
+     "titulo": "Controle ou STF caiu nas 10 provas",
+     "texto": [
+      "Quando a prova não trouxe controle de constitucionalidade (42º e 47º), trouxe Poder Judiciário: CNJ no 42º, criação de varas pelo TJ no 47º. Se você só tiver tempo para um bloco, é esse."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 2",
+   "titulo": "Controle de constitucionalidade",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 20,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "**10 questões em 8 provas.** A FGV quase não pede teoria: pede **qual ação cabe contra qual ato**, e quem fica vinculado pela decisão."
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "titulo": "Qual ação cabe (o que já caiu)",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "ADI",
+       "texto": "Lei ou ato normativo **federal ou estadual, posterior a 1988**. Cabe contra **decreto autônomo** (43º) e contra lei estadual que contraria o **ADCT**, que tem status constitucional (44º).",
+       "ref": "Art. 102, I, a"
+      },
+      {
+       "titulo": "ADC",
+       "texto": "**Só lei federal.** Lei municipal não pode ser objeto de ADC (39º). Juiz que descumpre a decisão da ADC: **reclamação** ao STF (38º).",
+       "ref": "Art. 102, I, a · art. 102, I, l"
+      },
+      {
+       "titulo": "ADPF",
+       "texto": "O caminho para **lei anterior a 1988** e para lei municipal no STF. ADI contra lei de 1950 é **erro grosseiro**, e a FGV não aceitou converter em ADPF (45º).",
+       "ref": "Lei 9.882/99, art. 1º",
+       "cor": "vermelho"
+      },
+      {
+       "titulo": "MS do parlamentar",
+       "texto": "PEC que tende a abolir **cláusula pétrea**: só o **parlamentar** impetra MS no STF, antes da votação. Não cabe ADI contra PEC (40º e 41º).",
+       "ref": "Art. 60, § 4º",
+       "cor": "navy"
+      }
+     ]
+    },
+    {
+     "tipo": "lista",
+     "titulo": "Efeito vinculante: não pega o Legislativo",
+     "itens": [
+      "O Presidente pode editar **MP** com o conteúdo de lei declarada inconstitucional (39º).",
+      "**Súmula vinculante** não vincula o próprio STF nem o Legislativo (39º e 40º).",
+      "Lei nova igual à que caiu: cabe **nova ADI**, não reclamação (46º).",
+      "No controle estadual, não cabe RE se a norma não é de **reprodução obrigatória** (41º)."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Pegadinha",
+     "titulo": "Trocar o objeto da ação",
+     "texto": [
+      "\"Cabe ADC contra lei municipal\", \"cabe ADI contra lei de 1950\", \"cabe reclamação contra a lei nova\". Decore: **ADI** = federal ou estadual pós-88; **ADC** = só federal; **ADPF** = municipal e pré-88."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 3",
+   "titulo": "Poder Judiciário, STF e precatórios",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 20,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "**9 questões em 8 provas.** O tema mais variado da lista: súmula vinculante, CNJ, precatórios, competência e iniciativa do Tribunal de Justiça."
+     ]
+    },
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "itens": [
+      {
+       "titulo": "Súmula vinculante",
+       "texto": "Caiu em **3 provas seguidas**. Não vincula o STF nem o Legislativo (39º e 40º). Para **cancelar**, decisão de **2/3** dos ministros (41º).",
+       "ref": "Art. 103-A · Lei 11.417/06"
+      },
+      {
+       "titulo": "CNJ",
+       "texto": "Integra o Poder Judiciário, mas **não revê nem desconstitui decisão judicial** (42º).",
+       "ref": "Art. 92, I-A · art. 103-B, § 4º"
+      },
+      {
+       "titulo": "Precatórios",
+       "texto": "A superpreferência exige crédito **alimentar** e titular com 60 anos, doença grave ou deficiência, nos limites da lei (43º). Sem isso, vale a **ordem cronológica** (45º).",
+       "ref": "Art. 100, caput e § 2º",
+       "cor": "vermelho"
+      },
+      {
+       "titulo": "Iniciativa do TJ",
+       "texto": "Criar varas é proposta **privativa do Tribunal de Justiça**. Lei por iniciativa do Governador tem vício de iniciativa (47º).",
+       "ref": "Art. 96, I, d"
+      },
+      {
+       "titulo": "Competência",
+       "texto": "Ação contra **sociedade de economia mista federal** corre na **Justiça Estadual**, mesmo com a União sócia (44º).",
+       "ref": "Art. 109, I · Súmula 556 do STF"
+      },
+      {
+       "titulo": "Emolumentos",
+       "texto": "Custas e emolumentos só podem custear os **serviços da Justiça**. Destinar a outra finalidade é inconstitucional (40º).",
+       "ref": "Art. 98, § 2º",
+       "cor": "navy"
+      }
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Pegadinha",
+     "titulo": "Prioridade por idade sem crédito alimentar",
+     "texto": [
+      "A FGV coloca um credor de **58 anos** ou um crédito **comum** para ver se você aplica a superpreferência. Não aplica: são dois requisitos juntos, idade (ou doença, ou deficiência) **e** natureza alimentar."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 4",
+   "titulo": "Direitos do art. 5º",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 30,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "**7 questões em 6 provas.** A FGV cobra a **exceção escrita no próprio inciso**. A alternativa errada troca essa exceção por um requisito que a Constituição não pede."
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Inciso",
+      "O que caiu",
+      "Exame"
+     ],
+     "larguras": [
+      "16%",
+      "68%",
+      "16%"
+     ],
+     "px": 14.5,
+     "linhas": [
+      [
+       "XXXVI",
+       "Lei retroativa não atinge **direito adquirido** nem ato jurídico perfeito",
+       "38º"
+      ],
+      [
+       "LXII",
+       "Prisão comunicada **imediatamente** ao juiz e à família ou pessoa indicada",
+       "41º"
+      ],
+      [
+       "XXXIV, a",
+       "Direito de petição **independe de taxa**",
+       "41º"
+      ],
+      [
+       "IX",
+       "Expressão artística **sem licença**: não pode exigir inscrição em ordem de músicos",
+       "42º"
+      ],
+      [
+       "XI",
+       "Entrar na casa em **desastre ou para prestar socorro** dispensa consentimento",
+       "43º"
+      ],
+      [
+       "XXV",
+       "Requisição: indenização ulterior **só se houver dano**",
+       "44º"
+      ],
+      [
+       "caput",
+       "**Cotas** temporárias concretizam a igualdade material",
+       "45º"
+      ],
+      [
+       "XXIV",
+       "Desapropriação com indenização **prévia** (não depois do trânsito em julgado)",
+       "47º"
+      ],
+      [
+       "LI",
+       "Naturalizado pode ser extraditado por **crime comum antes da naturalização**",
+       "47º"
+      ]
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Como estudar",
+     "titulo": "Leia o inciso até a vírgula final",
+     "texto": [
+      "Faça uma lista só com as **exceções** do art. 5º: \"salvo\", \"se houver dano\", \"independentemente\", \"antes da naturalização\". É ali que mora a alternativa certa."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 5",
+   "titulo": "Intervenção e estado de defesa",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 30,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "**6 questões em 5 provas**, três delas nas últimas quatro provas (42º, 46º e 47º). A pergunta é quase sempre a mesma: **precisa de autorização antes?**"
+     ]
+    },
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Situação",
+      "O que a FGV cobrou",
+      "Exame"
+     ],
+     "larguras": [
+      "28%",
+      "56%",
+      "16%"
+     ],
+     "px": 14.5,
+     "linhas": [
+      [
+       "Intervenção federal por dívida fundada",
+       "O **Presidente decreta**; o Congresso aprecia **depois**",
+       "42º"
+      ],
+      [
+       "Intervenção estadual (contas)",
+       "O **Governador decreta** sozinho, sem autorização da Assembleia nem do TJ",
+       "46º"
+      ],
+      [
+       "Intervenção estadual (mínimo em ensino)",
+       "Também **espontânea**, sem ação judicial prévia",
+       "47º"
+      ],
+      [
+       "Município de Estado",
+       "A **União não intervém**: quem intervém é o Estado",
+       "38º"
+      ],
+      [
+       "Estado de defesa: controle",
+       "**Não** exige aprovação prévia do Congresso (o sítio exige)",
+       "38º"
+      ],
+      [
+       "Estado de defesa: prazo",
+       "Até **30 dias**, prorrogável **uma vez** por igual período",
+       "40º"
+      ]
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "cor": "vermelho",
+     "rotulo": "Pegadinha",
+     "titulo": "\"Depende de autorização prévia\"",
+     "texto": [
+      "Nas hipóteses espontâneas (art. 34, I a V, e art. 35, I a III) o decreto sai direto e o controle político vem depois, em 24 horas. Autorização prévia é coisa do **estado de sítio**. Provimento do TJ só no art. 35, IV."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 6",
+   "titulo": "Processo legislativo, PEC e MP",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 32,
+   "blocos": [
+    {
+     "tipo": "texto",
+     "texto": [
+      "**6 questões em 5 provas**, mais as 2 de PEC contra cláusula pétrea que entraram em controle. O núcleo é **quem tem a iniciativa** e **o que a MP não pode tratar**."
+     ]
+    },
+    {
+     "tipo": "lista",
+     "marcador": "num",
+     "gap": 18,
+     "px": 16,
+     "itens": [
+      "**Emenda parlamentar não aumenta despesa** em projeto de iniciativa privativa do Presidente (44º · art. 63, I).",
+      "**Subsídio do Prefeito**: lei de iniciativa da **Câmara Municipal**, não do Prefeito (46º · art. 29, V).",
+      "**MP não cria inelegibilidade**: direito eleitoral é matéria vedada, mesmo com relevância e urgência (47º · art. 62, § 1º, I, a).",
+      "**Urgência constitucional**: 45 dias em cada Casa, sob pena de trancar a pauta. Era o caminho, e não a MP (40º · art. 64).",
+      "**Não há veto em PEC**: aprovada, vai direto para a promulgação (42º · art. 60, § 3º).",
+      "**EC contra a forma federativa** é inconstitucional, como a que deixaria o Congresso anular leis estaduais (42º · art. 60, § 4º, I)."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Pegadinha",
+     "titulo": "Justificar pela necessidade prática",
+     "texto": [
+      "\"O aumento da demanda justifica\", \"estão presentes relevância e urgência\", \"o Tribunal concordou\". Nada disso supre vício de iniciativa ou matéria vedada. A FGV cobra a **literalidade**."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Parte 7",
+   "titulo": "Os outros temas (e o que não caiu)",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 18,
+   "blocos": [
+    {
+     "tipo": "cartoes",
+     "colunas": 2,
+     "tc": 19,
+     "px": 13.6,
+     "itens": [
+      {
+       "titulo": "Ordem social e econômica · 5 provas",
+       "texto": "SUS universal (40º); verba pública não vai para hospital privado com fins lucrativos (44º); ensino básico público sem taxa (38º); terras indígenas inalienáveis (41º); livre concorrência e SV 49 (45º).",
+       "ref": "Arts. 170, 196, 199, 206, 231"
+      },
+      {
+       "titulo": "Organização do Estado · 4 provas",
+       "texto": "Competência concorrente sobre pessoa com deficiência (39º); residual dos Estados (45º); participação no petróleo (46º); desapropriação é privativa da União (47º).",
+       "ref": "Arts. 20, 22, 24, 25"
+      },
+      {
+       "titulo": "Poder Legislativo · 4 provas",
+       "texto": "Imunidade formal de deputado estadual (38º); teto do subsídio estadual em 75% (42º); comissão permanente convoca Ministro (43º); decisão do Tribunal de Contas é título executivo (46º).",
+       "ref": "Arts. 27, 50, 53, 71"
+      },
+      {
+       "titulo": "Remédios · 3 provas",
+       "texto": "MI no STF fixa as condições enquanto falta a norma (39º); naturalizado propõe ação popular (43º); habeas data exige advogado (46º).",
+       "ref": "Art. 5º, LXXI, LXXII, LXXIII"
+      },
+      {
+       "titulo": "Teoria · 3 provas",
+       "texto": "Objetivos fundamentais (43º); não há hierarquia entre normas originárias (44º); recepção depende só da compatibilidade material (47º).",
+       "ref": "Art. 3º"
+      },
+      {
+       "titulo": "Nacionalidade · 2 provas",
+       "texto": "Adquirir outra nacionalidade não faz mais perder a brasileira (45º, EC 131/2023); extradição de naturalizado (47º).",
+       "ref": "Art. 12, § 4º · art. 5º, LI",
+       "cor": "navy"
+      }
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "Nenhuma vez em 10 provas",
+     "titulo": "Administração Pública (art. 37), funções essenciais e direitos sociais (arts. 6º a 11)",
+     "ts": 21,
+     "texto": [
+      "Não quer dizer que não caem: quer dizer que **não são prioridade** na reta final. Deixe para depois dos blocos das partes 2 a 6."
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Anexo",
+   "titulo": "Questão a questão: 38º e 39º",
+   "rodape": "Constitucional · 1ª fase",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Exame",
+      "Tema",
+      "O que a FGV cobrou",
+      "Base"
+     ],
+     "larguras": [
+      "13%",
+      "17%",
+      "50%",
+      "20%"
+     ],
+     "px": 12.4,
+     "linhas": [
+      [
+       "38º · Q11",
+       "Intervenção / defesa",
+       "O estado de defesa não exige aprovação prévia do Congresso: o decreto é submetido depois (diferente do estado de sítio, que exige autorização prévia).",
+       "CF art. 136, §§ 4º e 6º; art. 49, IV; art. 137"
+      ],
+      [
+       "38º · Q12",
+       "Intervenção / defesa",
+       "A União não pode intervir em Município situado em Estado-membro (só nos de Território Federal), mesmo com a \"secessão\" do Município.",
+       "CF arts. 1º, 35 e 36"
+      ],
+      [
+       "38º · Q13",
+       "Ordem social",
+       "Cobrar taxa no ensino básico público viola a Constituição: o acesso gratuito é direito público subjetivo.",
+       "CF art. 206, IV; art. 208, II e § 1º"
+      ],
+      [
+       "38º · Q14",
+       "Art. 5º",
+       "Lei municipal que extingue benefício com retroatividade absoluta (exigindo devolução) viola o direito adquirido e o ato jurídico perfeito.",
+       "CF art. 5º, XXXVI"
+      ],
+      [
+       "38º · Q15",
+       "Controle",
+       "Contra a decisão do TRF que aplicou a lei de modo contrário ao decidido em ADC, cabe reclamação ao STF.",
+       "CF art. 102, I, \"l\"; CPC art. 988"
+      ],
+      [
+       "38º · Q16",
+       "Legislativo",
+       "Por crime após a diplomação, recebida a denúncia, a Assembleia pode sustar o andamento da ação.",
+       "CF art. 53, § 3º, c/c art. 27, § 1º"
+      ],
+      [
+       "39º · Q11",
+       "Remédios",
+       "No MI no STF, o Tribunal pode estabelecer as condições para o exercício do direito enquanto falta a norma regulamentadora.",
+       "CF art. 5º, LXXI; art. 102, I, \"q\"; Lei 13.300/2016, art. 8º"
+      ],
+      [
+       "39º · Q12",
+       "Controle",
+       "O Presidente pode editar MP sobre a matéria julgada em ADI: o efeito vinculante não alcança a função legislativa.",
+       "Lei 9.868/99, art. 28, p.ú."
+      ],
+      [
+       "39º · Q13",
+       "Judiciário",
+       "A súmula vinculante não vincula o próprio STF (que a edita e revê) nem o Legislativo.",
+       "CF art. 103-A; Lei 11.417/06, art. 2º"
+      ],
+      [
+       "39º · Q14",
+       "Controle",
+       "A decisão em ADC tem efeito erga omnes, mas lei municipal não pode ser objeto de ADC (só lei federal).",
+       "CF art. 102, I, \"a\"; Lei 9.868/99, art. 13"
+      ],
+      [
+       "39º · Q15",
+       "Executivo",
+       "O governador que assumir a presidência da Petrobras perde o mandato.",
+       "CF art. 28, § 1º"
+      ],
+      [
+       "39º · Q16",
+       "Organização do Estado",
+       "Os Estados podem legislar, de forma concorrente com a União, sobre proteção e integração das pessoas com deficiência.",
+       "CF art. 24, XIV"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Anexo",
+   "titulo": "Questão a questão: 40º e 41º",
+   "rodape": "Constitucional · 1ª fase",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Exame",
+      "Tema",
+      "O que a FGV cobrou",
+      "Base"
+     ],
+     "larguras": [
+      "13%",
+      "17%",
+      "50%",
+      "20%"
+     ],
+     "px": 12.4,
+     "linhas": [
+      [
+       "40º · Q11",
+       "Judiciário",
+       "A súmula vinculante não alcança a função legislativa do Congresso Nacional.",
+       ""
+      ],
+      [
+       "40º · Q12",
+       "Ordem social",
+       "O atendimento pelo SUS independe de nacionalidade, de vínculo de trabalho ou de contribuição previdenciária.",
+       "CF art. 196"
+      ],
+      [
+       "40º · Q13",
+       "Intervenção / defesa",
+       "O estado de defesa dura no máximo 30 dias, prorrogável uma vez por igual período.",
+       "CF art. 136"
+      ],
+      [
+       "40º · Q14",
+       "Processo legislativo",
+       "O caminho era o projeto de lei com pedido de urgência: 45 dias em cada Casa, sob pena de sobrestamento da pauta (e não MP).",
+       "CF art. 64, §§ 1º e 2º"
+      ],
+      [
+       "40º · Q15",
+       "Judiciário",
+       "É inconstitucional a lei que destina os emolumentos a finalidade diversa do custeio das atividades da Justiça.",
+       "CF art. 98, § 2º"
+      ],
+      [
+       "40º · Q16",
+       "Controle",
+       "Só o parlamentar tem legitimidade para impetrar MS no STF contra PEC tendente a abolir cláusula pétrea (no caso, o voto secreto); não cabe ADI contra PEC.",
+       "CF art. 60, § 4º, II; art. 5º, LXIX"
+      ],
+      [
+       "41º · Q11",
+       "Judiciário",
+       "Cancelar a súmula vinculante exige decisão de 2/3 dos membros do STF.",
+       "CF art. 103-A; Lei 11.417/06, art. 3º"
+      ],
+      [
+       "41º · Q12",
+       "Ordem social",
+       "O indígena não pode vender a terra: terras indígenas são inalienáveis e indisponíveis.",
+       "CF art. 231, §§ 1º a 4º"
+      ],
+      [
+       "41º · Q13",
+       "Art. 5º",
+       "A prisão e o local onde o preso se encontra devem ser comunicados imediatamente ao juiz e à família ou pessoa indicada.",
+       "CF art. 5º, LXII"
+      ],
+      [
+       "41º · Q14",
+       "Art. 5º",
+       "É inconstitucional a lei que cobra taxa para analisar petição contra ilegalidade: o direito de petição independe de taxas.",
+       "CF art. 5º, XXXIV, \"a\""
+      ],
+      [
+       "41º · Q15",
+       "Controle",
+       "O deputado pode impetrar MS no STF para impedir a votação de PEC tendente a abolir a forma federativa.",
+       "CF art. 60, § 4º, I"
+      ],
+      [
+       "41º · Q16",
+       "Controle",
+       "Não cabe RE contra a decisão do TJ (guardião da Constituição Estadual) quando a norma não é de reprodução obrigatória.",
+       "CF art. 125, § 2º; art. 103, III"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Anexo",
+   "titulo": "Questão a questão: 42º e 43º",
+   "rodape": "Constitucional · 1ª fase",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Exame",
+      "Tema",
+      "O que a FGV cobrou",
+      "Base"
+     ],
+     "larguras": [
+      "13%",
+      "17%",
+      "50%",
+      "20%"
+     ],
+     "px": 12.4,
+     "linhas": [
+      [
+       "42º · Q11",
+       "Processo legislativo",
+       "O Presidente pode vetar parte de projeto de lei complementar, mas não há veto em PEC: a emenda vai para promulgação.",
+       "CF art. 66, § 1º; art. 60, § 3º"
+      ],
+      [
+       "42º · Q12",
+       "Judiciário",
+       "O CNJ integra o Judiciário, mas não pode rever nem desconstituir decisão judicial.",
+       "CF art. 92, I-A; art. 103-B, § 4º"
+      ],
+      [
+       "42º · Q13",
+       "Processo legislativo",
+       "EC que permitisse ao Congresso anular leis estaduais e ao Presidente rever atos de governadores ataca a forma federativa e é inconstitucional.",
+       "CF art. 60, § 4º, I"
+      ],
+      [
+       "42º · Q14",
+       "Intervenção / defesa",
+       "O Presidente pode decretar a intervenção no Estado que suspende o pagamento da dívida fundada, com apreciação posterior do Congresso.",
+       "CF art. 34, V, \"a\"; art. 36, § 1º"
+      ],
+      [
+       "42º · Q15",
+       "Legislativo",
+       "O projeto é inconstitucional: o subsídio do deputado estadual tem teto de 75% do subsídio do deputado federal.",
+       "CF art. 27, § 2º"
+      ],
+      [
+       "42º · Q16",
+       "Art. 5º",
+       "Exigir inscrição em ordem de músicos para tocar em público viola a liberdade artística, que independe de censura ou licença.",
+       "CF art. 5º, IX"
+      ],
+      [
+       "43º · Q11",
+       "Remédios",
+       "O brasileiro naturalizado, como cidadão, pode propor ação popular no juízo de 1º grau competente.",
+       "CF art. 5º, LXXIII; art. 12, II"
+      ],
+      [
+       "43º · Q12",
+       "Judiciário",
+       "A pessoa com deficiência tem preferência nos precatórios alimentares, mas nos limites e critérios fixados na Constituição e na lei.",
+       "CF art. 100, § 2º"
+      ],
+      [
+       "43º · Q13",
+       "Teoria",
+       "Financiamento com juros favorecidos por bancos estatais para reduzir desigualdades regionais tem amparo constitucional.",
+       "CF art. 3º, III"
+      ],
+      [
+       "43º · Q14",
+       "Legislativo",
+       "Ministro pode ser convocado também por comissão permanente, não só por CPI.",
+       "CF art. 50; art. 58"
+      ],
+      [
+       "43º · Q15",
+       "Art. 5º",
+       "Entrar na casa para prestar socorro ou em caso de desastre dispensa o consentimento do morador (pedido de indenização improcedente).",
+       "CF art. 5º, XI"
+      ],
+      [
+       "43º · Q16",
+       "Controle",
+       "O decreto autônomo é ato normativo primário e pode ser impugnado por ADI no STF (não por ação popular nem ADPF).",
+       "CF art. 84, VI; art. 102, I, \"a\"; Lei 9.882/99"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Anexo",
+   "titulo": "Questão a questão: 44º e 45º",
+   "rodape": "Constitucional · 1ª fase",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Exame",
+      "Tema",
+      "O que a FGV cobrou",
+      "Base"
+     ],
+     "larguras": [
+      "13%",
+      "17%",
+      "50%",
+      "20%"
+     ],
+     "px": 12.4,
+     "linhas": [
+      [
+       "44º · Q11",
+       "Ordem social",
+       "O governador não pode destinar recursos públicos para auxiliar hospitais privados com fins lucrativos.",
+       "CF art. 199, §§ 1º e 2º"
+      ],
+      [
+       "44º · Q12",
+       "Judiciário",
+       "A ação contra sociedade de economia mista federal corre na Justiça Estadual, mesmo com a União como sócia majoritária.",
+       "CF art. 109, I; Súmula 556 do STF"
+      ],
+      [
+       "44º · Q13",
+       "Controle",
+       "As normas do ADCT têm hierarquia constitucional: cabe ADI contra lei estadual que as contraria.",
+       "CF art. 102, I, \"a\""
+      ],
+      [
+       "44º · Q14",
+       "Processo legislativo",
+       "É inconstitucional a emenda parlamentar que aumenta despesa em projeto de iniciativa privativa do Presidente.",
+       "CF art. 61, § 1º, II, \"a\"; art. 63, I"
+      ],
+      [
+       "44º · Q15",
+       "Teoria",
+       "Não há hierarquia entre normas constitucionais originárias, sejam materiais ou formais.",
+       "Princípio da unidade da Constituição"
+      ],
+      [
+       "44º · Q16",
+       "Art. 5º",
+       "Sem dano ao bem requisitado, não há indenização (\"indenização ulterior, se houver dano\").",
+       "CF art. 5º, XXV"
+      ],
+      [
+       "45º · Q11",
+       "Art. 5º",
+       "Ações afirmativas temporárias para grupos determinados concretizam a igualdade material e são válidas.",
+       "CF art. 5º, caput; art. 3º, III; STF, ADPF 186"
+      ],
+      [
+       "45º · Q12",
+       "Ordem social",
+       "Lei municipal que impõe distância mínima entre estabelecimentos do mesmo ramo viola a livre concorrência.",
+       "CF art. 170, IV; Súmula Vinculante 49"
+      ],
+      [
+       "45º · Q13",
+       "Judiciário",
+       "Sem crédito alimentar e com menos de 60 anos, não há superpreferência: vale a ordem cronológica de apresentação.",
+       "CF art. 100, caput e § 2º"
+      ],
+      [
+       "45º · Q14",
+       "Organização do Estado",
+       "Matéria não atribuída a nenhum ente é da competência remanescente dos Estados: a Assembleia pode legislar.",
+       "CF art. 25, § 1º"
+      ],
+      [
+       "45º · Q15",
+       "Controle",
+       "Não cabe ADI contra a Lei 1.079/1950 (anterior a 1988), e o erro grosseiro impede a fungibilidade com a ADPF.",
+       "CF art. 102, I, \"a\", e § 1º; Lei 9.882/99, art. 1º, p.ú., I"
+      ],
+      [
+       "45º · Q16",
+       "Nacionalidade",
+       "Adquirir outra nacionalidade não faz mais perder a brasileira: a perda depende de pedido expresso.",
+       "CF art. 12, § 4º"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Anexo",
+   "titulo": "Questão a questão: 46º e 47º",
+   "rodape": "Constitucional · 1ª fase",
+   "blocos": [
+    {
+     "tipo": "tabela",
+     "cab": [
+      "Exame",
+      "Tema",
+      "O que a FGV cobrou",
+      "Base"
+     ],
+     "larguras": [
+      "13%",
+      "17%",
+      "50%",
+      "20%"
+     ],
+     "px": 12.4,
+     "linhas": [
+      [
+       "46º · Q11",
+       "Remédios",
+       "O habeas data serve para retificar dados, mas exige advogado (capacidade postulatória).",
+       "CF art. 5º, LXXII, \"b\""
+      ],
+      [
+       "46º · Q12",
+       "Organização do Estado",
+       "União, Estado e Município participam do resultado da exploração de petróleo, nos termos da lei.",
+       "CF art. 20, § 1º"
+      ],
+      [
+       "46º · Q13",
+       "Controle",
+       "O efeito vinculante não alcança a atividade legislativa típica: a nova lei de mesmo conteúdo pode ser objeto de nova ADI (não de reclamação).",
+       "CF art. 102, § 2º, e I, \"a\""
+      ],
+      [
+       "46º · Q14",
+       "Intervenção / defesa",
+       "O Governador decreta a intervenção de forma espontânea, sem autorização prévia do Legislativo nem do Judiciário.",
+       "CF art. 35, II; art. 36, § 1º"
+      ],
+      [
+       "46º · Q15",
+       "Legislativo",
+       "Decisão do Tribunal de Contas que imputa débito tem eficácia de título executivo, cobrável sem homologação judicial.",
+       "CF art. 71, § 3º"
+      ],
+      [
+       "46º · Q16",
+       "Processo legislativo",
+       "É inconstitucional a lei de subsídio do Prefeito proposta pelo Prefeito: a iniciativa é da Câmara Municipal.",
+       "CF art. 29, V"
+      ],
+      [
+       "47º · Q11",
+       "Judiciário",
+       "A lei estadual que cria varas por iniciativa do Governador tem vício de iniciativa: a proposta é privativa do TJ.",
+       "CF art. 96, I, \"d\""
+      ],
+      [
+       "47º · Q12",
+       "Intervenção / defesa",
+       "A intervenção é válida: o Governador a decreta espontaneamente, sem ação ou autorização judicial prévia.",
+       "CF art. 35, III; art. 36, § 1º"
+      ],
+      [
+       "47º · Q13",
+       "Teoria",
+       "A recepção depende só da compatibilidade material com a CF/88, não da formal.",
+       "Teoria"
+      ],
+      [
+       "47º · Q14",
+       "Processo legislativo",
+       "MP não pode criar hipóteses de inelegibilidade (direito eleitoral é matéria vedada), mesmo com relevância e urgência.",
+       "CF art. 62, § 1º, I, \"a\"; art. 14, § 9º"
+      ],
+      [
+       "47º · Q15",
+       "Organização do Estado",
+       "Lei municipal sobre desapropriação invade competência privativa da União, e indenização só após o trânsito em julgado viola a exigência de indenização prévia.",
+       "CF art. 22, II; art. 5º, XXIV"
+      ],
+      [
+       "47º · Q16",
+       "Nacionalidade",
+       "O naturalizado pode ser extraditado por crime comum praticado antes da naturalização.",
+       "CF art. 5º, LI"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "rotulo": "Para fechar",
+   "titulo": "Seu plano de revisão",
+   "rodape": "Constitucional · 1ª fase",
+   "gap": 34,
+   "blocos": [
+    {
+     "tipo": "lista",
+     "marcador": "check",
+     "gap": 18,
+     "px": 16,
+     "itens": [
+      "**Controle**: monte a tabela ADI × ADC × ADPF (objeto, legitimados, efeitos) e leia o art. 102, § 2º.",
+      "**Judiciário**: art. 103-A (súmula vinculante), art. 103-B (CNJ), art. 100 (precatórios) e art. 96.",
+      "**Art. 5º**: grife as exceções dos incisos IX, XI, XXIV, XXV, XXXIV, XXXVI, LI e LXII.",
+      "**Intervenção**: arts. 34 a 36, separando o que é espontâneo do que depende de requisição ou provimento; art. 136 (estado de defesa).",
+      "**Processo legislativo**: arts. 60 a 64 (iniciativa, MP vedada, veto, urgência) e art. 29, V.",
+      "**Questões**: refaça as 60 questões do anexo. Errou? Volte ao artigo da coluna \"Base\"."
+     ]
+    },
+    {
+     "tipo": "destaque",
+     "rotulo": "@liberofilho",
+     "titulo": "Quer mais material assim?",
+     "texto": [
+      "Me segue no **@liberofilho**: toda semana tem Constitucional explicado sem enrolação, para a 1ª e a 2ª fase."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "px": 10.5,
+     "texto": [
+      "**Fontes**: provas comentadas de Direito Constitucional do Estratégia OAB (exames 38º a 47º); cadernos tipo 1 e gabaritos definitivos reproduzidos no Sijur; cadernos e gabaritos da FGV (oab.fgv.br). Levantamento feito em dezembro de 2026. A numeração das questões é a do caderno tipo 1."
+     ]
+    }
+   ]
+  }
+ ]
+}

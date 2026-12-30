@@ -536,6 +536,45 @@ const CAPAS = {
         ${s.texto ? `<div style="font-size:32px;font-weight:600;line-height:1.3;color:#fff;margin-top:16px">${rico(s.texto, t)}</div>` : ''}
       </div>${pe(TEMAS.blue)}`;
   },
+  // Contagem: folha de apuração presa com fita sobre o azul, uma linha por tema com risquinhos de contagem
+  // à mão (grupos de 5) e a nota "n/total" circulada. Título embaixo. Para "o que mais cai", recorrência.
+  contagem(s, t) {
+    const L = lista(s.linhas).slice(0, 6), top = s.folhaY || 86, MAO = "font-family:'Caveat',cursive;font-weight:700";
+    const tot = s.total || 10, R = COR.vermelho;
+    const rnd = k => (Math.sin(k * 12.9898) * 43758.5453) % 1;
+    const risco = (n, k0) => {
+      const g = [];
+      for (let i = 0; i < n; i += 5) {
+        const m = Math.min(5, n - i), w = 76, h = 64; let p = '';
+        for (let j = 0; j < Math.min(m, 4); j++) { const x = 8 + j * 17, d = rnd(k0 + i + j) * 4; p += `<path d="M${x + d} ${6 + d} L${x - d + 2} ${h - 4}"/>`; }
+        if (m === 5) p += `<path d="M0 ${h - 14} L${w - 2} 10"/>`;
+        g.push(`<svg width="${w}" height="${h}" viewBox="-2 0 ${w + 2} ${h}" style="overflow:visible"><g fill="none" stroke="${R}" stroke-width="6.5" stroke-linecap="round">${p}</g></svg>`);
+      }
+      return g.join('');
+    };
+    const linha = (l, i) => `<div style="display:flex;align-items:center;gap:18px;padding:${s.lp || 15}px 0;border-bottom:2px dashed #D2D7E2">
+        <div style="flex:0 0 ${s.colTema || 330}px;font-size:${s.tl || 29}px;font-weight:800;line-height:1.08;color:${COR.navy}">${s.oculto ? `<span style="display:inline-block;width:${[290, 230, 270, 200, 250, 220][i]}px;height:34px;background:#16181D;transform:rotate(${[-1, 1, -.5, .8, -1.2, .6][i]}deg)"></span>` : esc(l.tema)}</div>
+        <div style="flex:1;display:flex;gap:10px;align-items:center">${risco(l.n, i * 7)}</div>
+        <div style="flex:0 0 auto;${MAO};font-size:44px;color:${l.n >= tot || (s.oculto && !i) ? R : COR.navy};border:4px solid ${l.n >= tot || (s.oculto && !i) ? R : COR.navy};border-radius:50%;padding:0 14px;line-height:1.15;transform:rotate(${[-4, 3, -2, 5, -3, 2][i]}deg)">${s.oculto ? '?' : l.n}/${tot}</div></div>`;
+    return `<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px);background-size:40px 40px;z-index:1"></div>
+      <div style="position:absolute;left:70px;top:${top}px;width:940px;transform:rotate(${s.rot ?? -2}deg);z-index:3">
+        <div style="position:absolute;left:50%;top:-26px;width:220px;height:52px;margin-left:-110px;background:rgba(255,228,92,.85);transform:rotate(-3deg);z-index:2"></div>
+        <div style="position:relative;background:#FBFAF6;padding:40px 44px 34px;box-shadow:0 30px 60px rgba(8,16,40,.45);background-image:linear-gradient(#FBFAF6 0 0)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid ${COR.navy};padding-bottom:12px">
+            <div><div style="font-size:19px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#7A8296">${esc(s.rotulo || 'Folha de apuração')}</div>
+            <div style="${TITULO};font-size:46px;line-height:1;color:${COR.navy};margin-top:6px">${esc(s.cabecalho || 'Constitucional · 1ª fase')}</div></div>
+            <div style="${MAO};font-size:36px;color:${COR.azul}">${esc(s.periodo || '')}</div>
+          </div>
+          ${L.map(linha).join('')}
+        </div>
+        ${s.nota ? `<div style="position:absolute;right:20px;bottom:-62px;${MAO};font-size:46px;color:#FFD23F;transform:rotate(-2deg)">${esc(s.nota)}</div>` : ''}
+      </div>
+      <div data-area style="position:absolute;left:80px;right:80px;bottom:${s.tituloBaixo || 150}px;padding-bottom:10px;z-index:5">
+        ${s.pre ? `<span style="display:inline-block;background:${R};color:#fff;font-size:26px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 18px;margin-bottom:14px">${esc(s.pre)}</span>` : ''}
+        <h1 data-titulo style="${TITULO};margin:0;font-size:${s.ts || 112}px;line-height:1;color:#fff">${lista(s.titulo).map(l => rico(l, { ...t, caixa: COR.navyFundo })).join('<br>')}</h1>
+        ${s.texto ? `<div style="font-size:32px;font-weight:600;line-height:1.3;color:#fff;margin-top:16px">${rico(s.texto, t)}</div>` : ''}
+      </div>${pe(TEMAS.blue)}`;
+  },
   // Número gigante vazado (listas: "5 erros…", "3 dicas…").
   numero(s, t) {
     return `<div style="position:absolute;left:70px;top:40px;${TITULO};font-size:${s.tn || 760}px;line-height:.8;color:transparent;-webkit-text-stroke:8px ${t.escuro ? 'rgba(255,255,255,.55)' : COR.azul};z-index:2">${esc(s.numero)}</div>
