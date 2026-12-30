@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>3d Gran</title>
-<meta name="claude:search" content="Aplicativo da 3d Gran para vender peças impressas em 3D. Calcula o preço pelo link do modelo, pelo arquivo fatiado ou por peso e tempo, com custo, lucro e taxa do canal, e compara com peças parecidas à venda. Gera o orçamento em imagem com a foto da peça. Cobra por Pix, com QR Code e copia e cola, ou por link de cartão. O financeiro mostra por mês quanto entrou, quanto foi gasto em filamento, energia e taxas, e o que falta receber. Guarda as peças como um catálogo. Visual branco, grafite e laranja.">
+<meta name="claude:search" content="Aplicativo da 3d Gran para vender peças impressas em 3D. Calcula o preço pelo link do modelo, pelo print do fatiador, por um arquivo 3D ou por peso e tempo, com custo, lucro e taxa do canal. Sugere a média entre essa conta e as peças parecidas à venda. Gera o orçamento em imagem, com foto e quantidade. Cobra por Pix, com QR Code e copia e cola, ou por link de cartão. O financeiro mostra por mês quanto entrou, quanto foi gasto em filamento, energia e taxas, e o que falta receber. Guarda as peças como um catálogo. Visual branco, grafite e laranja.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,9 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .lendo .campo-link button { color: transparent; }
 .lendo .campo-link button::after { content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px; border: 3px solid var(--fundo); border-right-color: transparent; border-radius: 50%; }
 @media (prefers-reduced-motion: no-preference) { .lendo .campo-link button::after { animation: gira .8s linear infinite; } @keyframes gira { to { rotate: 1turn; } } }
-.arquivo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; justify-self: start; font-weight: 500; font-size: 15px; color: var(--tinta2); cursor: pointer; }
+.fontes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.arquivo { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 4px 10px; border: 1.5px solid var(--borda); border-radius: 14px; font-weight: 600; font-size: 15px; line-height: 1.2; cursor: pointer; }
+.duas + .arquivo { margin-top: 8px; background: var(--fundo); }
 .arquivo input, .trocar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .arquivo:focus-within, .trocar:focus-within { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 8px; }
 .solta .entrada .campo-link { outline: 4px dashed var(--laranja); outline-offset: 4px; }
@@ -168,7 +170,6 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .sevender label { font-weight: 600; }
 .sevender output { grid-column: 1 / -1; color: var(--tinta2); min-height: 1.5em; }
 .sevender button { justify-self: start; }
-.acerto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; font-size: 15px; }
 .ruim { color: var(--ruim) !important; font-weight: 600; }
 details.conta { border-top: 1px solid var(--linha); }
 summary { min-height: 50px; display: flex; align-items: center; gap: 10px; font-weight: 600; list-style: none; }
@@ -292,6 +293,14 @@ select { width: 100%; padding: 0 10px; }
 .envio img { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: min(54vh, 640px); min-height: 240px; aspect-ratio: 4 / 5; border: 1px solid var(--linha); border-radius: 18px; background: var(--vitrine); }
 .envio img[src] { aspect-ratio: auto; min-height: 0; }
 .envio .dica { margin: 12px 0; }
+.qtd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.qtd .rotulo { margin: 0; font-size: 16px; }
+.qtd div { display: flex; border: 1.5px solid var(--borda); border-radius: 14px; }
+.qtd input { width: 64px; height: 50px; border: 0; padding: 0; background: none; text-align: center; font: 700 20px var(--titulo); }
+.qtd button { position: relative; width: 52px; border: 0; background: none; }
+.qtd button::before, #im-mais::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 2.4px; border-radius: 1px; background: currentColor; }
+#im-mais::after { rotate: 90deg; }
+.qtd button:disabled { opacity: .35; cursor: default; }
 .botao:disabled { opacity: .5; cursor: default; }
 
 /* custos */
@@ -348,7 +357,8 @@ select { width: 100%; padding: 0 10px; }
   .logo { width: 180px; height: 48px; }
   .entrada { grid-template-columns: 1fr auto; column-gap: 24px; }
   .entrada > label:first-child { grid-column: 1 / -1; }
-  .arquivo { align-self: center; }
+  .fontes { align-self: center; }
+  .fontes .arquivo { min-height: 60px; padding: 0 20px; border-radius: 18px; }
   .cartao { grid-template-columns: 3fr 2fr; }
   .foto { min-height: 0; }
   .foto::before { content: ""; width: 100%; aspect-ratio: 4 / 3; }
@@ -374,6 +384,7 @@ select { width: 100%; padding: 0 10px; }
   <symbol id="i-custos" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
   <symbol id="i-foto" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path d="M9 20.5h6M12 17v3.5M7.5 13.2l3-3.2 2.3 2.2 1.6-1.6 2.1 2.6"/></symbol>
   <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5"/></symbol>
   <symbol id="i-nova" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-pontos" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></symbol>
@@ -398,7 +409,7 @@ select { width: 100%; padding: 0 10px; }
   <section id="inicio" class="tela" hidden>
     <h1>O que você quer fazer?</h1>
     <ul class="funcoes">
-      <li><a href="#calcular"><svg class="ico"><use href="#i-preco"/></svg><b>Calcular preço</b><small>Cole o link do modelo, abra o arquivo fatiado ou digite peso e tempo.</small></a></li>
+      <li><a href="#calcular"><svg class="ico"><use href="#i-preco"/></svg><b>Calcular preço</b><small>Pelo link do modelo, pelo print do fatiador ou digitando peso e tempo.</small></a></li>
       <li><a href="#pecas"><svg class="ico"><use href="#i-pecas"/></svg><b>Peças</b><small id="in-pecas"></small></a></li>
       <li><a href="#financeiro"><svg class="ico"><use href="#i-dinheiro"/></svg><b>Financeiro</b><small id="in-mes"></small></a></li>
       <li><a href="#cobrar"><svg class="ico"><use href="#i-cobrar"/></svg><b>Cobrar cliente</b><small id="in-receber"></small></a></li>
@@ -413,7 +424,10 @@ select { width: 100%; padding: 0 10px; }
         <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui">
         <button>Calcular</button>
       </div>
-      <label class="arquivo"><input type="file" id="arquivo" accept=".3mf,.gcode,.gco,.stl,model/3mf,model/stl"><svg class="ico"><use href="#i-arquivo"/></svg><span>Abrir arquivo .3mf, .gcode ou .stl</span></label>
+      <div class="fontes">
+        <label class="arquivo" id="l-print" hidden><input type="file" id="print" accept="image/*"><svg class="ico"><use href="#i-print"/></svg><span>Print do fatiador</span></label>
+        <label class="arquivo"><input type="file" id="arquivo" aria-label="Arquivo 3D: 3MF, STL ou G-code" accept=".3mf,.gcode,.gco,.stl,model/3mf,model/stl"><svg class="ico"><use href="#i-arquivo"/></svg><span>Arquivo 3D</span></label>
+      </div>
     </form>
     <div class="recado" id="recado" hidden></div>
     <div class="mesas" id="mesas" role="group" aria-labelledby="mesas-titulo" hidden><p id="mesas-titulo"></p><div id="mesas-lista"></div></div>
@@ -501,7 +515,7 @@ select { width: 100%; padding: 0 10px; }
               <label class="caixa"><input id="horas" inputmode="numeric" aria-label="Horas"><i>h</i></label>
               <label class="caixa"><input id="minutos" inputmode="numeric" aria-label="Minutos"><i>min</i></label>
             </div>
-            <div class="acerto" id="acerto" hidden><span id="acerto-texto"></span><button type="button" class="leve" id="acertar">Usar nos próximos links</button></div>
+            <label class="arquivo" id="l-corrigir" hidden><input type="file" id="corrigir" accept="image/*"><svg class="ico"><use href="#i-print"/></svg><span>Pegar do print do fatiador</span></label>
           </div>
           <div class="duas">
             <div><label class="rotulo" for="porImpressao">Peças por impressão</label><span class="caixa"><input id="porImpressao" inputmode="numeric"></span></div>
@@ -634,6 +648,10 @@ select { width: 100%; padding: 0 10px; }
     <div class="envio">
       <img id="im-foto" alt="">
       <div>
+        <div class="qtd" id="im-qtd" hidden>
+          <label class="rotulo" for="im-n">Quantidade</label>
+          <div><button type="button" id="im-menos" aria-label="Uma a menos"></button><input id="im-n" inputmode="numeric" autocomplete="off"><button type="button" id="im-mais" aria-label="Uma a mais"></button></div>
+        </div>
         <div class="acoes">
           <button type="button" class="botao cheio" id="im-baixar">Baixar imagem</button>
           <button type="button" class="botao" id="im-copiar">Copiar imagem</button>
@@ -654,7 +672,6 @@ select { width: 100%; padding: 0 10px; }
         <div class="itens" id="c-filamentos"></div>
         <div><button type="button" class="mais" id="mais-filamento">Outro filamento</button></div>
         <div><label class="rotulo" for="c-filamento">O que eu mais uso</label><select id="c-filamento"></select><p class="dica" style="margin-top:6px">As peças que chegam por link são calculadas com ele.</p></div>
-        <div><label class="rotulo" for="c-petgTempo">Tempo a mais que o do site</label><p class="dica">Os sites quase sempre mostram o tempo em PLA. Em PETG na Kobra X, uma peça de 35 min levou 36: 3% a mais. Se o seu fatiador der outro tempo, corrija na peça e toque em “Usar nos próximos links”.</p><span class="caixa"><input id="c-petgTempo" data-cfg="petgTempo" inputmode="decimal"><i>%</i></span></div>
       </fieldset>
       <fieldset>
         <legend>Impressora e energia</legend>
@@ -693,6 +710,7 @@ select { width: 100%; padding: 0 10px; }
 <script src="calculo.js"></script>
 <script src="links.js"></script>
 <script src="leitor.js"></script>
+<script src="fatia.js"></script>
 <script src="financeiro.js"></script>
 <script src="tela-dinheiro.js"></script>
 <script src="tela.js"></script>

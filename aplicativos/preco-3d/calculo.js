@@ -19,7 +19,6 @@
     lucro: 100, // % sobre o custo
     canal: "direto",
     arredondar: "redondo",
-    petgTempo: 3, // % a mais de tempo (ou a menos, se negativo) quando o site mostra o perfil em PLA: medido na Kobra X, 36 min em PETG para 35 min no site
     // `ate`: preço máximo da faixa (null = sem limite); `taxa` em %; `fixo` em R$ por venda
     canais: [
       { id: "direto", nome: "Pix", faixas: [{ ate: null, taxa: 0, fixo: 0 }] },
@@ -39,8 +38,8 @@
     conferidos: {},
   };
 
-  // g/cm³
-  const DENSIDADE = { PLA: 1.24, PETG: 1.27, PCTG: 1.23, ABS: 1.04, ASA: 1.07, TPU: 1.21, PC: 1.2, PA: 1.14 };
+  // g/cm³; o do PETG é o dos perfis da Anycubic
+  const DENSIDADE = { PLA: 1.24, PETG: 1.23, PCTG: 1.23, ABS: 1.04, ASA: 1.07, TPU: 1.21, PC: 1.2, PA: 1.14 };
   // "PETG HF", "Voolt PETG preto" → PETG; nome sem material conhecido → PLA
   const TIPOS = Object.keys(DENSIDADE).sort((a, b) => b.length - a.length);
   const familia = t => { const s = String(t || "").toUpperCase(); return TIPOS.find(k => new RegExp("(^|[^A-Z])" + k + "(?![A-Z])").test(s)) || TIPOS.find(k => s.startsWith(k)) || "PLA"; };
@@ -139,34 +138,46 @@
     return { lucro: Math.max(0, Math.floor((seVender(p, r) / r.custo) * 1e4) / 100), arredondar: modo };
   }
 
-  // Preço sugerido pelas peças parecidas à venda: o do meio entre as impressas em 3D (entre todas, se forem menos de três), sem prejuízo.
-  function sugerir(itens, r) {
-    const l = (itens || []).filter(x => x.preco > 0), im = l.filter(x => x.impressa), so3d = im.length > 2, v = (so3d ? im : l).map(x => x.preco).sort((a, b) => a - b), n = v.length;
-    if (!n || !(r.custo > 0)) return null;
-    const meio = (v[(n - 1) >> 1] + v[n >> 1]) / 2, k = passo(meio, r.modo), perto = Math.max(1, Math.round(meio / k)) * k, piso = arredondar(r.minimo, r.modo);
-    return { preco: Math.max(perto, piso), de: v[0], ate: v[n - 1], n, so3d, abaixo: perto < piso };
+  // Preço sugerido: a média entre o que as peças parecidas custam e a conta do dono (gastos mais lucro), em preço redondo e nunca abaixo do custo.
+  // Das parecidas, vale a média das impressas em 3D (de todas, se forem menos de três), sem as que custam muito mais ou muito menos que a do meio.
+  function sugerir(itens, r, conta) {
+    const l = (itens || []).filter(x => x.preco > 0), im = l.filter(x => x.impressa), so3d = im.length > 2, v = (so3d ? im : l).map(x => x.preco).sort((a, b) => a - b);
+    if (!v.length || !(r.custo > 0) || !(conta > 0)) return null;
+    const meio = (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2, perto = v.length > 2 ? v.filter(x => x <= meio * 2.5 && x >= meio / 2.5) : v, mercado = soma(perto) / perto.length;
+    const media = (mercado + conta) / 2, k = passo(media, r.modo), redondo = Math.max(1, Math.round(media / k)) * k, piso = arredondar(r.minimo, r.modo);
+    return { preco: Math.max(redondo, piso), mercado, conta, n: perto.length, fora: v.length - perto.length, so3d, abaixo: redondo < piso };
   }
 
-  // Leva o peso e o tempo de um perfil para o filamento do dono.
-  // Peso: pela densidade. Tempo: a diferença entre o site, que quase sempre mostra PLA, e a impressora do dono em PETG (`petgTempo`, em %).
-  const aMais = c => Math.min(300, Math.max(-60, N(c.petgTempo, PADRAO.petgTempo)));
-  function converter(perfil, tipo, cfg) {
-    const c = completar(cfg), para = familia(tipo);
-    const lista = perfil.filamentos && perfil.filamentos.length ? perfil.filamentos : [{ tipo: "PLA", gramas: perfil.gramas }];
-    const total = soma(lista, f => pos(f.gramas)) || 1, k = pos(perfil.gramas) ? perfil.gramas / total : 1;
-    const filamentos = lista.map(f => ({ tipo: para, gramas: Math.round(pos(f.gramas) * k * (DENSIDADE[para] / densidade(f.tipo)) * 10) / 10 }));
-    const emPla = soma(lista, f => (familia(f.tipo) === "PLA" ? pos(f.gramas) : 0)) / total;
-    const fator = para === "PETG" ? 1 + (emPla * aMais(c)) / 100 : 1;
-    return { filamentos, gramas: soma(filamentos, f => f.gramas), segundos: Math.round(perfil.segundos * fator), ajustado: lista.some(f => familia(f.tipo) !== para) };
+  // O que o Claude leu no print do fatiador vira peso e tempo da peça. Os metros de fio conferem as gramas: um metro de fio de 1,75 mm tem 2,405 cm³.
+  const FIO = 2.405;
+  function doPrint(d, cfg) {
+    const c = completar(cfg), num = v => { const n = typeof v === "number" ? v : lerNumero(v); return n > 0 && n < 1e5 ? n : 0; }, dig = v => Math.round(v * 10) / 10;
+    let l = [].concat(d?.filamentos || []).slice(0, 16).map(f => ({ fil: acharFilamento(c, { tipo: String(f?.tipo || "").slice(0, 30) }), g: num(f?.gramas), m: num(f?.metros) }));
+    const torto = l.some(f => f.g && f.m && (f.g / (f.m * FIO) < 0.6 || f.g / (f.m * FIO) > 3));
+    l = l.map(f => ({ id: f.fil.id, tipo: f.fil.tipo, gramas: f.g || f.m * FIO * densidade(f.fil.tipo) })).filter(f => f.gramas > 0);
+    const total = num(d?.total), s = soma(l, f => f.gramas), k = total && s ? total / s : 1;
+    if (total && !s) { const f = acharFilamento(c); l = [{ id: f.id, tipo: f.tipo, gramas: total }]; }
+    else if (Math.abs(k - 1) > 0.02 && k > 0.3 && k < 3) l = l.map(f => ({ ...f, gramas: f.gramas * k })); // a tabela separa modelo, suporte e purga: vale o total
+    const min = Math.round(num(d?.horas) * 60 + num(d?.minutos)), q = [].concat(d?.caixa || []).map(Number), nome = String(d?.nome || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    const [a, b, x, y] = q, certa = q.length === 4 && q.every(v => v >= 0 && v <= 1) && x - a > 0.04 && y - b > 0.04 && (x - a) * (y - b) < 0.9, folga = 0.06;
+    return {
+      filamentos: l.map(f => ({ ...f, gramas: dig(f.gramas) })), horas: Math.floor(min / 60), minutos: min % 60, torto,
+      nome: /^(sem t[ií]tulo|untitled|plate|placa|mesa)\b/i.test(nome) ? "" : nome,
+      caixa: certa ? [Math.max(0, a - folga * (x - a)), Math.max(0, b - folga * (y - b)), Math.min(1, x + folga * (x - a)), Math.min(1, y + folga * (y - b))] : null,
+    };
   }
 
-  // Peso e tempo a partir da malha (2 paredes, 15% de preenchimento). O tempo vem de 134 perfis reais de
-  // uma cor, bico 0,4 mm: horas = 0,107 × gramas^0,78; o erro típico é de uma vez e meia para mais ou para menos.
-  function estimar(malhas, tipo, cfg) {
-    const c = completar(cfg), cm3 = soma(malhas, m => { const casca = Math.min(m.volume, m.area * 0.9); return casca + (m.volume - casca) * 0.15; }) / 1000;
-    const horas = 0.107 * Math.pow(Math.max(0.1, cm3 * DENSIDADE.PLA), 0.78) * (familia(tipo) === "PETG" ? 1 + aMais(c) / 100 : 1);
-    const gramas = Math.round(cm3 * densidade(tipo) * 10) / 10;
-    return { gramas, segundos: Math.round(horas * 3600), filamentos: [{ tipo: familia(tipo), gramas }] };
+  // Leva o peso e o tempo de um perfil do site para a impressora do dono, com o perfil oficial da Kobra X (0,2 mm, 2 paredes, 15%) e o filamento dele.
+  // O site mostra outra impressora e outros ajustes: `aj` traz as paredes, o preenchimento (%) e a camada (mm) de lá, quando ele informa; `minha`: já é a impressora do dono.
+  // As contas saem de 30 formas fatiadas nos dois jeitos e de 3 peças que o dono fatiou: o peso costuma errar uns 5% e o tempo, uns 20%.
+  function converter(perfil, tipo, aj) {
+    const a = aj || {}, para = familia(tipo), lista = perfil.filamentos && perfil.filamentos.length ? perfil.filamentos : [{ tipo: "PLA", gramas: perfil.gramas }];
+    const total = soma(lista, f => pos(f.gramas)) || 1, k = pos(perfil.gramas) ? perfil.gramas / total : 1, h = (a.camada || 0.2) / 0.2, tem = (paredes, cheio) => paredes * 0.235 + (cheio / 100) * 3.434 + 1;
+    const r = a.minha ? 1 : 0.955 * (tem(2, 15) / tem(a.paredes || 2, a.preenchimento || 15)) * h ** 0.154;
+    const filamentos = lista.map(f => ({ tipo: para, gramas: Math.round(pos(f.gramas) * k * r * (DENSIDADE[para] / densidade(f.tipo)) * 10) / 10 })), gramas = soma(filamentos, f => f.gramas);
+    // o PETG sai mais devagar que o PLA: na impressora do dono, perto de 20% a mais
+    const segundos = a.minha ? pos(perfil.segundos) * (para === "PETG" && familia(lista[0].tipo) === "PLA" ? 1.2 : 1) : Math.exp(3.025) * (gramas / DENSIDADE[para]) ** 0.27 * pos(perfil.segundos) ** 0.557 * h ** 0.266 * r ** 0.377;
+    return { filamentos, gramas, segundos: Math.round(segundos) };
   }
 
   /* ---------- do site para a peça ---------- */
@@ -178,7 +189,7 @@
     const minha = x => x.impressoras.some(i => limpo(i).length > 1 && dono.endsWith(limpo(i)));
     const do04 = lido.perfis.filter(x => x.bico === 0.4), lista = do04.length ? do04 : lido.perfis;
     const meus = lista.filter(minha).sort((a, b) => (familia(b.filamentos[0]?.tipo) === tipo) - (familia(a.filamentos[0]?.tipo) === tipo) || b.usos - a.usos);
-    if (meus.length) return { ...meus[0], impressoras: [c.impressora.nome], motivo: "feito para a sua impressora" };
+    if (meus.length) return { ...meus[0], impressoras: [c.impressora.nome], minha: true, motivo: "feito para a sua impressora" };
     if (lido.site === "Printables") {
       const c02 = lista.filter(x => x.camada === 0.2), q = [...(c02.length ? c02 : lista)].sort((a, b) => a.segundos - b.segundos);
       return { ...q[Math.floor((q.length - 1) / 2)], motivo: `o do meio entre ${q.length} arquivos` };
@@ -188,33 +199,25 @@
   }
 
   // Um projeto pode ter várias mesas: as partes de uma peça ou peças diferentes. As marcadas (`usar`) dão o peso e o tempo da peça.
-  // O que veio de um site é convertido para o filamento do dono; o arquivo que ele mesmo fatiou vale como está.
-  function medir(mesas, doSite, cfg) {
-    const c = completar(cfg), meu = acharFilamento(c), uso = mesas.filter(m => m.usar !== false), junto = new Map();
-    for (const f of uso.flatMap(m => m.filamentos)) { const k = familia(f.tipo) + "/" + (f.cor || ""), a = junto.get(k) || { tipo: f.tipo, gramas: 0 }; a.gramas += pos(f.gramas); junto.set(k, a); }
-    const x = { filamentos: [...junto.values()], segundos: soma(uso, m => pos(m.segundos)) };
-    x.gramas = soma(x.filamentos, f => f.gramas);
-    const k = doSite ? converter(x, meu.tipo, c) : x, min = Math.max(1, Math.round(k.segundos / 60));
+  // Com `ajustes` (o que veio de um site ou de um arquivo fatiado para outra impressora), cada mesa é convertida para a impressora e o filamento do dono; sem eles, os números valem como estão.
+  function medir(mesas, ajustes, cfg) {
+    const c = completar(cfg), meu = acharFilamento(c), uso = mesas.filter(m => m.usar !== false), junto = new Map(), feitas = ajustes ? uso.map(m => converter({ gramas: 0, ...m }, meu.tipo, ajustes)) : uso;
+    for (const f of feitas.flatMap(m => m.filamentos)) { const k = familia(f.tipo) + "/" + (f.cor || ""), a = junto.get(k) || { tipo: f.tipo, gramas: 0 }; a.gramas += pos(f.gramas); junto.set(k, a); }
+    const min = Math.max(1, Math.round(soma(feitas, m => pos(m.segundos)) / 60)), la = uso.flatMap(m => m.filamentos);
     return {
-      filamentos: k.filamentos.map(f => { const t = doSite ? meu : acharFilamento(c, f); return { id: t.id, tipo: t.tipo, gramas: Math.round(f.gramas * 10) / 10 }; }), horas: Math.floor(min / 60), minutos: min % 60,
-      ...(doSite ? { original: { tipo: x.filamentos[0]?.tipo || "PLA", gramas: Math.round(x.gramas * 10) / 10, segundos: x.segundos }, ajustado: k.ajustado } : {}),
+      filamentos: [...junto.values()].map(f => { const t = ajustes ? meu : acharFilamento(c, f); return { id: t.id, tipo: t.tipo, gramas: Math.round(f.gramas * 10) / 10 }; }), horas: Math.floor(min / 60), minutos: min % 60,
+      ...(ajustes ? { original: { tipo: la[0]?.tipo || "PLA", gramas: Math.round(soma(la, f => pos(f.gramas)) * 10) / 10, segundos: soma(uso, m => pos(m.segundos)) } } : {}),
     };
-  }
-
-  // Quanto a impressora do dono leva a mais (ou a menos) que o site, em %, pelo tempo que ele digitou; null quando não dá para comparar
-  function diferenca(peca, cfg) {
-    const o = peca.original, h = horasDe(peca), c = completar(cfg);
-    if (!o || !(o.segundos > 0) || !(h > 0) || familia(o.tipo) !== "PLA" || familia(acharFilamento(c, (peca.filamentos || [])[0]).tipo) !== "PETG") return null;
-    return Math.round(((h * 3600) / o.segundos - 1) * 100);
   }
 
   // O que `lerSite` (sites.mjs) devolve vira { peca, perfil, resultado }, já no filamento e com os custos do dono.
   function montar(lido, cfg, nome, id) {
     const c = completar(cfg), perfil = escolher(lido, c, id), mesas = (perfil.partes || []).length > 1 ? perfil.partes.map(m => ({ nome: m.nome || "", segundos: m.segundos, filamentos: m.filamentos, usar: true })) : null;
+    const ajustes = { paredes: perfil.paredes || 0, preenchimento: perfil.preenchimento || 0, camada: perfil.camada || 0, minha: !!perfil.minha }, igual = ajustes.minha && perfil.filamentos.every(f => familia(f.tipo) === familia(acharFilamento(c).tipo));
     const peca = {
       nome: String(nome || lido.titulo || "Peça sem nome").trim().slice(0, 90), link: lido.link, site: lido.site,
       perfil: [perfil.nome, perfil.impressoras.find(Boolean), `bico ${String(perfil.bico).replace(".", ",")}`].filter(Boolean).join(" · ").slice(0, 160),
-      ...medir([perfil], true, c), ...(mesas ? { mesas } : {}), porImpressao: 1, trabalho: c.trabalho, extras: [], estimado: !!perfil.incompleto,
+      ...medir(mesas || [perfil], ajustes, c), ...(mesas ? { mesas } : {}), ajustes, porImpressao: 1, trabalho: c.trabalho, extras: [], estimado: !igual || !!perfil.incompleto,
     };
     return { peca, perfil, resultado: calcular(peca, c) };
   }
@@ -235,5 +238,5 @@
     return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? parseFloat(s) : NaN;
   }
 
-  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, paraPreco, sugerir, arredondar, converter, estimar, medir, diferenca, montar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
+  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, paraPreco, sugerir, doPrint, arredondar, densidade, converter, medir, montar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
 })(globalThis);

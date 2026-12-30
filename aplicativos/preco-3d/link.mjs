@@ -30,15 +30,16 @@ try {
   if (usar && p.mesas) {
     const quais = usar.split(",").map(Number);
     if (!quais.every(n => p.mesas[n - 1])) throw new Error(`Esse perfil tem ${p.mesas.length} mesas; escolha entre 1 e ${p.mesas.length}.`);
-    p.mesas.forEach((m, i) => (m.usar = quais.includes(i + 1))); Object.assign(p, medir(p.mesas, true, cfg));
+    p.mesas.forEach((m, i) => (m.usar = quais.includes(i + 1))); Object.assign(p, medir(p.mesas, p.ajustes, cfg));
   }
   const q = calcular(p, cfg);
   console.log(`${p.nome} (${r.site})`);
   console.log(`Perfil: ${p.perfil} — ${f.motivo}; ${f.mesas} mesa(s), ${f.filamentos.length} cor(es)`);
   if (p.mesas) console.log(`Mesas ${usar ? "usadas: " + usar : "(todas entram; para escolher, --mesas 1 ou --mesas 1,3)"}\n` + p.mesas.map((m, i) => `  ${m.usar ? "x" : " "} ${i + 1} ${m.nome || ""} ${numero(g(m.filamentos), 1)} g, ${tempo(m.segundos / 3600)}`).join("\n"));
   console.log(`No site: ${numero(p.original.gramas, 1)} g de ${p.original.tipo}, ${tempo(p.original.segundos / 3600)}`);
-  if (p.ajustado) console.log(`Ajustado para ${p.filamentos[0].tipo}: ${numero(g(p.filamentos), 1)} g, ${tempo(q.horas)}`);
-  if (p.estimado) console.log("Atenção: o site não deu o peso de todas as mesas; a parte que falta foi estimada pelo tempo.");
+  if (p.ajustes.paredes) console.log(`  com ${p.ajustes.paredes} paredes, ${p.ajustes.preenchimento}% de preenchimento e camada de ${numero(p.ajustes.camada)} mm`);
+  console.log(`Para a impressora do dono em ${p.filamentos[0].tipo}, com 2 paredes e 15%: ${numero(g(p.filamentos), 1)} g, ${tempo(q.horas)}`);
+  if (p.estimado) console.log(`Atenção: é uma estimativa (o peso costuma errar uns 5% e o tempo, uns 20%)${f.incompleto ? "; além disso, o site não deu o peso de todas as mesas" : ""}. O número certo sai do fatiador.`);
   console.log(`PREÇO ${moeda(q.preco)} (${q.canal.nome}) — custo ${moeda(q.custo)}, lucro ${moeda(q.lucro)}, mínimo ${moeda(q.minimo)}`);
   const n = { material: "filamento", impressora: "energia e desgaste", trabalho: "trabalho", perdas: "perdas", extras: "extras", taxa: "taxa" };
   console.log("  " + Object.entries(n).filter(([k]) => q.partes[k] > 0.004).map(([k, t]) => `${t} ${moeda(q.partes[k])}`).join(" · "));

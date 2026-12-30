@@ -16,7 +16,7 @@ window.telaDinheiro = kit => {
   /* ---------- a imagem para mandar ao cliente ---------- */
   const carregar = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   // Foto em cima, etiqueta laranja com nome e preço, e a logo. Com `qr`, também o QR Code e como pagar.
-  async function pintar({ foto, nome, det, preco, cada, qr, chamada, passos, rodape }) {
+  async function pintar({ foto, nome, det, preco, lado, qr, chamada, passos, rodape }) {
     const G = "#222220", L = "#fc6d01", M = "Montserrat, sans-serif", I = "Inter, sans-serif", W = 1080, B = 64;
     await Promise.all([`700 52px ${M}`, `800 140px ${M}`, `500 34px ${I}`].map(f => document.fonts.load(f, nome + " R$ 0").catch(() => 0)));
     const [im, l1, l2] = await Promise.all([foto ? carregar(foto) : null, carregar("logo-grafite.svg"), carregar("logo-laranja.svg")]);
@@ -44,8 +44,9 @@ window.telaDinheiro = kit => {
     let y = hf + 88;
     letra(`700 52px ${M}`, G, -1); for (const l of linhas) { x.fillText(l, B, y, W - 2 * B); y += 62; }
     letra(`500 34px ${I}`); x.fillText(det, B, y - 6, W - 2 * B);
-    letra(`800 132px ${M}`, G, -6); x.fillText(preco, B, y + 138, W - 2 * B - (cada ? 120 : 0));
-    if (cada) { const w = Math.min(x.measureText(preco).width, W - 2 * B - 120); letra(`500 40px ${I}`); x.fillText("cada", B + w + 18, y + 138); }
+    letra(`500 40px ${I}`); const wl = lado ? x.measureText(lado).width + 18 : 0; // "cada" ou "no total", ao lado do preço
+    letra(`800 132px ${M}`, G, -6); x.fillText(preco, B, y + 138, W - 2 * B - wl);
+    if (lado) { const w = Math.min(x.measureText(preco).width, W - 2 * B - wl); letra(`500 40px ${I}`); x.fillText(lado, B + w + 18, y + 138); }
     y = hf + he;
     if (qr) {
       const n = qr.length, k = Math.floor(424 / n), t = n * k, ty = y + 48;
@@ -64,10 +65,12 @@ window.telaDinheiro = kit => {
   const podeCopiar = !!(window.ClipboardItem && navigator.clipboard?.write);
   let atual = null, baixar = null; // a imagem na tela; a permissão de salvar arquivos
   async function imagem(o) {
-    const esta = (atual = { ...o, arquivo: `${o.arquivo}-${trilha(o.nome).slice(0, 50) || "peca"}.jpg` }), f = $("im-foto");
+    const mesma = !!o.cada && atual?.de === o.de, esta = (atual = { ...o, arquivo: `${o.arquivo}-${trilha(o.nome).slice(0, 50) || "peca"}.jpg` }), f = $("im-foto");
     $("im-titulo").textContent = o.titulo; $("im-volta").href = "#" + o.volta;
     $("zap").href = zap(o.texto);
-    f.removeAttribute("src"); f.alt = "";
+    $("im-qtd").hidden = !o.cada; $("im-menos").disabled = !(o.qtd > 1);
+    if (!foco("im-n")) $("im-n").value = String(o.qtd || 1);
+    if (!mesma) { f.removeAttribute("src"); f.alt = ""; } // só mudou a quantidade: a imagem de antes fica até a nova ficar pronta
     for (const id of ["im-baixar", "im-copiar"]) $(id).disabled = true;
     ir("imagem");
     const c = await pintar(o);
@@ -76,6 +79,17 @@ window.telaDinheiro = kit => {
     [esta.jpg, esta.png] = await Promise.all(["image/jpeg", "image/png"].map(t => new Promise(r => c.toBlob(r, t, 0.92))));
     if (atual === esta) for (const id of ["im-baixar", "im-copiar"]) $(id).disabled = false;
   }
+  // Orçamento de uma peça ou de várias iguais: a imagem e o texto mostram a quantidade, o preço de cada uma e o total.
+  function orcamento(o, qtd = 1) {
+    const n = Math.min(9999, Math.max(1, Math.round(qtd) || 1)), nome = (n > 1 ? `${n} × ` : "") + o.peca, cada = `${q(o.cada)} cada`, total = q(o.cada * n);
+    return imagem({ de: o, qtd: n, cada: o.cada, titulo: "Orçamento", volta: o.volta, arquivo: "orcamento", foto: o.foto, nome, det: n > 1 ? `${o.det} · ${cada}` : o.det, preco: total, lado: n > 1 ? "no total" : "cada",
+      rodape: `Orçamento de ${new Date().toLocaleDateString("pt-BR")}`, texto: `${nome}\n${o.det}\n${cada}${n > 1 ? `\nTotal: ${total}` : ""}` });
+  }
+  const mudarQtd = n => atual?.cada && orcamento(atual.de, n);
+  $("im-menos").addEventListener("click", () => mudarQtd(atual.qtd - 1));
+  $("im-mais").addEventListener("click", () => mudarQtd(atual.qtd + 1));
+  $("im-n").addEventListener("input", e => { if (lido(e.target.value) >= 1) mudarQtd(lido(e.target.value)); });
+  $("im-n").addEventListener("change", e => { e.target.value = String(atual?.qtd || 1); });
   const copiarImagem = () => navigator.clipboard.write([new ClipboardItem({ "image/png": atual.png })]);
   if (/iPhone|iPad/.test(navigator.userAgent) || navigator.canShare?.({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] })) $("im-baixar").textContent = "Enviar imagem";
   $("im-copiar").hidden = !podeCopiar;
@@ -311,5 +325,5 @@ window.telaDinheiro = kit => {
     if (t === "financeiro") { mes = mesAtual(); abrirGasto(false); }
     C ||= vazia(); mudou();
   }
-  return { imagem, cobrarPeca, ligar, mudou, entrou, volta: () => (atual?.volta === "cobrar" ? "financeiro" : atual?.volta) };
+  return { orcamento, cobrarPeca, ligar, mudou, entrou, volta: () => (atual?.volta === "cobrar" ? "financeiro" : atual?.volta) };
 };

@@ -105,18 +105,7 @@
   }
 
   /* ---------- só a malha ---------- */
-  function medir(pontos, faces) {
-    let v = 0, a = 0;
-    for (let i = 0; i < faces.length; i += 3) {
-      const p = faces[i] * 3, q = faces[i + 1] * 3, r = faces[i + 2] * 3;
-      const ax = pontos[p], ay = pontos[p + 1], az = pontos[p + 2];
-      const ux = pontos[q] - ax, uy = pontos[q + 1] - ay, uz = pontos[q + 2] - az, wx = pontos[r] - ax, wy = pontos[r + 1] - ay, wz = pontos[r + 2] - az;
-      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
-      v += ax * nx + ay * ny + az * nz; a += Math.sqrt(nx * nx + ny * ny + nz * nz);
-    }
-    return { volume: Math.abs(v) / 6, area: a / 2 };
-  }
-
+  // STL → 9 números por triângulo
   function lerStl(buf) {
     const d = new DataView(buf), n = buf.byteLength >= 84 ? d.getUint32(80, true) : 0;
     let p, k = 0;
@@ -126,80 +115,110 @@
     } else {
       const l = [], re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g, t = texto(buf);
       for (let m; (m = re.exec(t)); ) l.push(+m[1], +m[2], +m[3]);
-      p = Float32Array.from(l);
+      p = Float32Array.from(l.slice(0, l.length - (l.length % 9)));
     }
     if (p.length < 36 || p.some(x => !Number.isFinite(x))) throw erro("formato", "Não consegui ler esse STL.");
-    const faces = new Uint32Array(p.length / 3).map((_, i) => i);
-    return [medir(p, faces)];
+    return p;
   }
 
+  // As matrizes do 3MF: [x y z 1] × m, com 4 linhas de 3 números. `vezes(a, b)`: primeiro a, depois b.
+  const RETA = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
+  const matriz = (t, un) => { const m = (t || "").trim().split(/\s+/).map(Number); return m.length < 12 || m.some(x => !Number.isFinite(x)) ? RETA : m.map((x, i) => (i > 8 ? x * un : x)); };
+  const vezes = (a, b) => a.map((_, i) => { const l = i - (i % 3), c = i % 3; return a[l] * b[c] + a[l + 1] * b[3 + c] + a[l + 2] * b[6 + c] + (l === 9 ? b[9 + c] : 0); });
+
+  // → as mesas do projeto, cada uma com os triângulos dos objetos dela na posição de impressão
   async function lerMalha3mf(zip) {
     const modelos = zip.nomes.filter(n => /\.model$/i.test(n));
     if (soma(modelos, zip.tamanho) > LIMITE) throw erro("grande", "O 3MF é grande demais para medir aqui.");
-    // partes que não gastam filamento (modificador, negativo, bloqueador de suporte)
-    const fora = new Set(), aj = (await zip.ler("Metadata/model_settings.config")) || "";
+    // partes que não gastam filamento (modificador, negativo, bloqueador de suporte) e a mesa de cada objeto
+    const fora = new Set(), mesaDe = new Map(), aj = (await zip.ler("Metadata/model_settings.config")) || "", dado = (s, k) => (s.match(new RegExp('key="' + k + '"\\s+value="([^"]*)"')) || [])[1];
     for (const [, o, corpo] of aj.matchAll(/<object id="(\d+)">([\s\S]*?)<\/object>/g))
       for (const [, a] of corpo.matchAll(/<part\b([^>]*)>/g)) if ((attr(a, "subtype") || "normal_part") !== "normal_part") fora.add(o + "/" + attr(a, "id"));
+    for (const [, p] of aj.matchAll(/<plate>([\s\S]*?)<\/plate>/g))
+      for (const [, q] of p.matchAll(/<model_instance>([\s\S]*?)<\/model_instance>/g)) mesaDe.set(dado(q, "object_id") + "/" + (dado(q, "instance_id") || 0), +dado(p, "plater_id") || 1);
     const objetos = new Map(), itens = [];
-    const escala = t => { const m = (t || "").trim().split(/\s+/).map(Number); return m.length < 9 || m.some(x => !Number.isFinite(x)) ? 1 : Math.abs(m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6])); };
     for (const nome of modelos) {
       const xml = await zip.ler(nome), un = { micron: 1e-3, centimeter: 10, meter: 1000, inch: 25.4, foot: 304.8 }[attr((xml.match(/<model\b([^>]*)>/) || [])[1] || "", "unit")] || 1;
       const chave = (id, arq) => (arq ? arq.replace(/^\//, "") : nome) + "#" + id;
       for (const [, a, corpo] of xml.matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/g)) {
         const id = attr(a, "id");
         if (corpo.includes("<components")) {
-          objetos.set(chave(id), { id, partes: [...corpo.matchAll(/<component\b([^>]*)>/g)].map(([, c]) => ({ alvo: chave(attr(c, "objectid"), attr(c, "p:path")), id: attr(c, "objectid"), det: escala(attr(c, "transform")) })) });
+          objetos.set(chave(id), { id, partes: [...corpo.matchAll(/<component\b([^>]*)>/g)].map(([, c]) => ({ alvo: chave(attr(c, "objectid"), attr(c, "p:path")), id: attr(c, "objectid"), m: matriz(attr(c, "transform"), un) })) });
           continue;
         }
         const p = [], f = [], rv = /<vertex\s+x="([^"]+)"\s+y="([^"]+)"\s+z="([^"]+)"/g, rt = /<triangle\s+v1="(\d+)"\s+v2="(\d+)"\s+v3="(\d+)"/g;
         for (let m; (m = rv.exec(corpo)); ) p.push(m[1] * un, m[2] * un, m[3] * un);
         for (let m; (m = rt.exec(corpo)); ) f.push(+m[1], +m[2], +m[3]);
-        if (f.length) objetos.set(chave(id), { id, ...medir(p, f) });
+        if (f.length) objetos.set(chave(id), { id, p, f });
       }
-      const build = (xml.match(/<build\b[\s\S]*?<\/build>/) || [""])[0];
-      for (const [, a] of build.matchAll(/<item\b([^>]*)>/g)) if (attr(a, "printable") !== "0") itens.push({ alvo: chave(attr(a, "objectid"), attr(a, "p:path")), det: escala(attr(a, "transform")) });
+      const build = (xml.match(/<build\b[\s\S]*?<\/build>/) || [""])[0], vistos = new Map();
+      for (const [, a] of build.matchAll(/<item\b([^>]*)>/g)) {
+        const o = attr(a, "objectid"), n = vistos.get(o) || 0; vistos.set(o, n + 1);
+        if (attr(a, "printable") !== "0") itens.push({ alvo: chave(o, attr(a, "p:path")), m: matriz(attr(a, "transform"), un), mesa: mesaDe.get(o + "/" + n) ?? (mesaDe.size ? 0 : 1) }); // fora de todas as mesas: não é impresso
+      }
     }
-    const malhas = [];
-    const desce = (alvo, det, nivel) => {
-      const o = objetos.get(alvo);
-      if (!o || nivel > 8) return;
-      if (o.partes) for (const p of o.partes) { if (!fora.has(o.id + "/" + p.id)) desce(p.alvo, det * p.det, nivel + 1); }
-      else malhas.push({ volume: o.volume * det, area: o.area * Math.pow(det, 2 / 3) });
-    };
-    for (const i of itens) desce(i.alvo, i.det, 0);
-    return malhas;
+    const mesas = new Map();
+    for (const i of itens) {
+      const malhas = [];
+      const desce = (alvo, m, nivel) => {
+        const o = objetos.get(alvo);
+        if (!o || nivel > 8) return;
+        if (o.partes) for (const p of o.partes) { if (!fora.has(o.id + "/" + p.id)) desce(p.alvo, vezes(p.m, m), nivel + 1); }
+        else malhas.push([o, m]);
+      };
+      if (i.mesa) desce(i.alvo, i.m, 0);
+      const t = new Float32Array(3 * soma(malhas, ([o]) => o.f.length));
+      let k = 0;
+      for (const [{ p, f }, m] of malhas) for (const v of f) { const x = p[v * 3], y = p[v * 3 + 1], z = p[v * 3 + 2]; for (let c = 0; c < 3; c++) t[k++] = x * m[c] + y * m[3 + c] + z * m[6 + c] + m[9 + c]; }
+      if (t.length >= 36 && !t.some(x => !Number.isFinite(x))) mesas.set(i.mesa, [...(mesas.get(i.mesa) || []), t]);
+    }
+    return [...mesas].sort((a, b) => a[0] - b[0]).map(([indice, itens]) => ({ indice, itens }));
   }
 
-  // File/Blob → { nome, fonte: "fatiado" | "malha", … }: "fatiado" traz segundos, gramas e filamentos; "malha", só as medidas
-  async function lerArquivo(arq, nomeArq) {
+  /* ---------- de qual impressora ---------- */
+  // O arquivo baixado de um site vem fatiado para a impressora de quem publicou. Sem o nome dela, o arquivo vale como do dono.
+  const limpo = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const deOutra = (modelo, dono) => { const m = limpo(modelo), d = limpo(dono); return !!m && !!d && !m.includes(d) && !d.includes(m); };
+  // ajustes do projeto (Bambu, Orca e Anycubic guardam em JSON)
+  async function lerProjeto(zip) {
+    let j = {}; try { j = JSON.parse((await zip.ler("Metadata/project_settings.config")) || "{}"); } catch { /* sem os ajustes */ }
+    const n = k => parseFloat([].concat(j[k] ?? "")[0]) || 0;
+    return { impressora: String([].concat(j.printer_model || "")[0]).slice(0, 60), paredes: n("wall_loops"), preenchimento: n("sparse_infill_density"), camada: n("layer_height"), suporte: n("enable_support") > 0 };
+  }
+
+  // File/Blob → { nome, fonte, foto, … }. `dono`: o nome da impressora de quem usa.
+  // "fatiado" traz segundos, gramas, filamentos e mesas (e `outra`, os ajustes de lá, se foi fatiado para outra impressora);
+  // "malha" traz as mesas com os triângulos, para estimar camada por camada (e `fatiado`, o que o arquivo dizia para a outra impressora).
+  async function lerArquivo(arq, nomeArq, dono) {
     const nome = nomeArq || arq.name || "", base = nome.replace(/(\.gcode)?\.(3mf|gcode|gco|g|stl)$/i, "").replace(/[_+]+/g, " ").trim();
     if (/\.(gcode|gco|g)$/i.test(nome)) {
       const t = arq.size > 3e6 ? texto(await arq.slice(0, 1e6).arrayBuffer()) + "\n" + texto(await arq.slice(arq.size - 2e6).arrayBuffer()) : texto(await arq.arrayBuffer());
-      const r = lerGcode(t);
+      const r = lerGcode(t), pega = k => (t.match(new RegExp("^; *" + k + " *= *(.+)$", "m")) || [])[1] || "";
       if (!r) throw erro("sem-dados", "Esse G-code não traz o peso e o tempo nos comentários.");
-      return { nome: base, fonte: "fatiado", foto: fotoGcode(t.replaceAll("\r", "")), ...r };
+      const impressora = pega("printer_model").trim().slice(0, 60), outra = deOutra(impressora, dono) ? { impressora, paredes: parseFloat(pega("wall_loops") || pega("perimeters")) || 0, preenchimento: parseFloat(pega("sparse_infill_density") || pega("fill_density")) || 0, camada: parseFloat(pega("layer_height")) || 0 } : null;
+      return { nome: base, fonte: "fatiado", foto: fotoGcode(t.replaceAll("\r", "")), ...r, ...(outra ? { outra } : {}) };
     }
-    let malhas, foto = null;
-    if (/\.3mf$/i.test(nome)) {
-      const zip = await abrirZip(arq);
-      foto = await foto3mf(zip).catch(() => null);
-      let r = lerFatia(await zip.ler("Metadata/slice_info.config"));
-      if (!r) {
-        const mesas = [];
-        for (const n of zip.nomes.filter(x => /\.gcode$/i.test(x) && zip.tamanho(x) < LIMITE)) { const q = lerGcode(await zip.ler(n)); if (q) mesas.push({ ...q, indice: +(n.match(/(\d+)\.gcode$/i) || [])[1] || 0 }); }
-        if (mesas.length) r = juntar(mesas);
-      }
-      // com mais de uma mesa, a imagem de cada uma ajuda a escolher as que entram na peça
-      if (r && r.mesas.length > 1) for (const m of r.mesas) { const b = m.indice && (await zip.bytes(`Metadata/plate_${m.indice}_small.png`) || await zip.bytes(`Metadata/plate_${m.indice}.png`)); if (b && b.byteLength < 2e6) m.foto = new Blob([b]); }
-      if (r) return { nome: base, fonte: "fatiado", foto, ...r };
-      malhas = await lerMalha3mf(zip);
-    } else if (/\.stl$/i.test(nome)) {
+    if (/\.stl$/i.test(nome)) {
       if (arq.size > LIMITE) throw erro("grande", "O STL é grande demais para medir aqui.");
-      malhas = lerStl(await arq.arrayBuffer());
-    } else throw erro("tipo", "Abra um arquivo .3mf, .gcode ou .stl.");
-    malhas = malhas.filter(m => m.volume > 1);
-    if (!malhas.length) throw erro("formato", "Não achei nenhuma peça nesse arquivo.");
-    return { nome: base, fonte: "malha", foto, malhas };
+      return { nome: base, fonte: "malha", foto: null, mesas: [{ indice: 1, itens: [lerStl(await arq.arrayBuffer())] }] };
+    }
+    if (!/\.3mf$/i.test(nome)) throw erro("tipo", "Abra um arquivo .3mf, .gcode ou .stl.");
+    const zip = await abrirZip(arq), foto = await foto3mf(zip).catch(() => null), { suporte, ...projeto } = await lerProjeto(zip);
+    // com mais de uma mesa, a imagem de cada uma ajuda a escolher as que entram na peça
+    const comFotos = async mesas => { if (mesas.length > 1) for (const m of mesas) { const b = m.indice && (await zip.bytes(`Metadata/plate_${m.indice}_small.png`) || await zip.bytes(`Metadata/plate_${m.indice}.png`)); if (b && b.byteLength < 2e6) m.foto = new Blob([b]); } return mesas; };
+    let r = lerFatia(await zip.ler("Metadata/slice_info.config"));
+    if (!r) {
+      const mesas = [];
+      for (const n of zip.nomes.filter(x => /\.gcode$/i.test(x) && zip.tamanho(x) < LIMITE)) { const q = lerGcode(await zip.ler(n)); if (q) mesas.push({ ...q, indice: +(n.match(/(\d+)\.gcode$/i) || [])[1] || 0 }); }
+      if (mesas.length) r = juntar(mesas);
+    }
+    const outra = r && deOutra(projeto.impressora, dono) ? projeto : null;
+    if (r && !outra) { await comFotos(r.mesas); return { nome: base, fonte: "fatiado", foto, ...r }; }
+    const mesas = await lerMalha3mf(zip);
+    if (mesas.length) { await comFotos(mesas); return { nome: base, fonte: "malha", foto, mesas, suporte, ...(r ? { fatiado: r, outra } : {}) }; }
+    if (!r) throw erro("formato", "Não achei nenhuma peça nesse arquivo.");
+    await comFotos(r.mesas);
+    return { nome: base, fonte: "fatiado", foto, ...r, outra };
   }
 
   Object.assign(g.Leitor3D, { lerArquivo, lerGcode, lerFatia });

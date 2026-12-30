@@ -24,6 +24,11 @@ const pesa = q => soma(q.filamentos, f => f.gramas);
 /* ---------- MakerWorld ---------- */
 // O site arredonda as gramas para cima. Os metros de fio (perto de 3 g cada) devolvem a casa decimal, que faz falta em peça pequena.
 const gramasMw = f => { const g = +f.usedG || 0, m = +f.usedM || 0; return m > 0 ? Math.min(g, Math.max(g - 1, m * 3)) : g; };
+// Paredes, preenchimento (%) e camada (mm) do perfil: vêm nos ajustes do projeto ou, se faltarem, no nome padrão ("0.2mm layer, 2 walls, 15% infill").
+function ajustesMw(p, nome) {
+  const n = v => parseFloat(v) || 0, [, h, w, i] = /([\d.]+)\s*mm layer(?:, (\d+) walls?)?(?:, (\d+)% infill)?/i.exec(nome) || [];
+  return { camada: n(p?.layerHeight) || n(h), paredes: n(p?.wallLoops) || n(w), preenchimento: n(p?.sparseInfillDensity) || n(i) };
+}
 const filMw = l => (l || []).map(f => ({ tipo: f.type || "", cor: f.color || "", gramas: gramasMw(f) }));
 
 async function makerworld(l, buscar) {
@@ -35,7 +40,7 @@ async function makerworld(l, buscar) {
     return {
       ids: [String(x.id), String(x.profileId)], nome: x.title || "", impressoras: [c.devProductName || ""], bico: +c.nozzleDiameter || 0.4,
       gramas: pesa({ filamentos }) || +x.weight || 0, segundos: +x.prediction || 0, mesas: partes.length || 1, partes: certas ? partes : [], usos: +x.printCount || 0,
-      padrao: x.id === d.defaultInstanceId || !!x.isDefault, filamentos,
+      padrao: x.id === d.defaultInstanceId || !!x.isDefault, filamentos, ...ajustesMw(mi.projectSettings, x.title || ""),
     };
   });
   return { titulo: d.title, foto: menor(d.coverUrl), perfis };
