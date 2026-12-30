@@ -5,6 +5,7 @@ import { fichaPalavra, semTraducao } from './palavra.js';
 import { morfo } from './morfo.js';
 import { memoriza, naMemoria } from './memoria.js';
 import { gravuras, img, abreImagem } from './arte.js';
+import { toca, calar, tocando, retoma, temVoz } from './voz.js';
 
 const CORES = ['amarelo', 'verde', 'azul', 'rosa', 'laranja'];
 export const SENT = { amarelo: 'Promessa', verde: 'Prática', azul: 'Quem é Deus', rosa: 'Dúvida', laranja: 'Contexto' };
@@ -26,6 +27,7 @@ export async function abreLeitor(raiz, pos) {
   indice(); barra(); pinta(b, ver2); painel(); acoes(); geo = [];
   lugares().then(X => { if (g !== ger) return; const k0 = L.i * 1e6 + P.c * 1e3; geo = X.map(x => ({ x, vs: x.vs.filter(v => v >= k0 && v < k0 + 1000).map(v => v % 1000) })).filter(x => x.vs.length).sort((p, q) => p.vs[0] - q.vs[0]); marcaLugares(); if (aba === 'cap' || prefs.modo === 'historica') painel(); });
   if (pos.v) { const e = verso(pos.v); if (e) { requestAnimationFrame(() => e.scrollIntoView({ block: 'center', behavior: 'instant' })); escolhe(pos.v, null, true); e.classList.add('chega'); } } else scrollTo({ top: 0, behavior: 'instant' });
+  retoma(faixaVoz());
   const px = viz(1); if (px) json(`biblia/${prefs.ver}/${px.l}.json`).catch(() => { });
 }
 const viz = d => { let { l, c } = P, i = IX[l].i; c += d; if (c < 1) { if (!i) return null; i--; c = LIVROS[i].caps; } else if (c > IX[l].caps) { if (i > 64) return null; i++; c = 1; } return { l: LIVROS[i].id, c }; };
@@ -42,12 +44,12 @@ function barra() {
   $('.barra', el).innerHTML = `<button class="bi b-ind" type="button" aria-label="Mostrar ou esconder o índice do livro">${ico('indice')}</button><div class="pas-g">${viz(-1) ? `<a class="bi" href="${hashRef(viz(-1).l, viz(-1).c)}" aria-label="Capítulo anterior">${ico('esq')}</a>` : ''}<button class="passagem" type="button"><b>${L.n} ${P.c}</b>${ico('baixo')}</button>${viz(1) ? `<a class="bi" href="${hashRef(viz(1).l, viz(1).c)}" aria-label="Próximo capítulo">${ico('dir')}</a>` : ''}</div>
     <label class="sele"><span class="so-leitor">Versão</span><select id="selVer">${vs}</select>${ico('baixo')}</label>
     <div class="modos" role="group" aria-label="Modo de leitura">${[['texto', 'Texto'], ['interlinear', 'Original'], ['paralelo', 'Paralelo'], ['historica', 'Com história']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${prefs.modo === k}">${n}</button>`).join('')}</div>
-    <button class="bi ouve" type="button" aria-label="Ouvir o capítulo">${ico('som')}</button><button class="bi ajuste" type="button" aria-label="Ajustar o texto">${ico('aA')}</button>`;
+    <button class="bi ouve" type="button" aria-label="Ouvir o capítulo">${ico('som')}<span>Ouvir</span></button><button class="bi ajuste" type="button" aria-label="Ajustar o texto">${ico('aA')}</button>`;
   $('.passagem', el).onclick = escolhePassagem; $('.b-ind', el).onclick = () => { if (innerWidth < 1100) return escolhePassagem(); salvaPrefs({ indice: !$('.leitor', el).classList.contains('com-ind') }); indice(); };
   $('#selVer', el).onchange = e => { salvaPrefs({ ver: e.target.value }); reabre(); };
   $$('.modos button', el).forEach(b => b.onclick = () => { salvaPrefs({ modo: b.dataset.m }); reabre(); });
   $('.ajuste', el).onclick = ajustes;
-  const ov = $('.ouve', el); if (!('speechSynthesis' in window)) ov.remove(); else ov.onclick = () => ouvir(ov);
+  const ov = $('.ouve', el); if (!temVoz()) ov.remove(); else ov.onclick = ouvir;
 }
 const reabre = () => { const v = sel?.v; calar(); abreLeitor(el, { ...P, v }); };
 
@@ -233,11 +235,7 @@ function ajustes() {
   const d = $('#janela'); d.className = 'jan-aj'; const linha = (n, k, op) => `<div class="aj"><span>${n}</span><div role="group">${op.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(prefs[k]) === String(v)}">${t}</button>`).join('')}</div></div>`;
   const pin = () => { d.innerHTML = `<header><h2>Ajustar o texto</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header>${linha('Tamanho', 'tam', [[17, 'P'], [19, 'M'], [22, 'G'], [26, 'GG']])}${linha('Entrelinha', 'alt', [[1.55, 'Justa'], [1.75, 'Média'], [2.1, 'Aberta']])}${linha('Letra', 'fonte', [['serifa', 'Com serifa'], ['lisa', 'Sem serifa']])}${linha('Coluna', 'larg', [[32, 'Estreita'], [40, 'Média'], [54, 'Larga']])}${linha('Versículos', 'linhas', [[0, 'Texto corrido'], [1, 'Um por linha']])}${linha('Títulos de assunto', 'titulos', [[true, 'Mostrar'], [false, 'Esconder']])}${linha('Números', 'numeros', [[true, 'Mostrar'], [false, 'Esconder']])}`; $('.fecha', d).onclick = () => d.close(); $$('[data-k]', d).forEach(b => b.onclick = () => { const v = b.dataset.v; salvaPrefs({ [b.dataset.k]: v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v }); const cp = $('.corpo', el); cp?.classList.toggle('linhas', !!prefs.linhas); cp?.classList.toggle('sem-t', prefs.titulos === false); cp?.classList.toggle('sem-n', prefs.numeros === false); const f = $('.folha', el); f.className = f.className.replace(/f-\w+/, 'f-' + prefs.fonte); f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`; pin(); }); }; pin(); d.showModal();
 }
-let falando = false;
-export function calar() { if (falando) { falando = false; speechSynthesis.cancel(); $$('.lendo').forEach(e => e.classList.remove('lendo')); const b = $('.ouve'); if (b) b.innerHTML = ico('som'); } }
-function ouvir(b) {
-  if (falando) return calar(); const voz = speechSynthesis.getVoices().find(v => /^pt[-_]BR/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^pt/i.test(v.lang)); falando = true; b.innerHTML = ico('pausa'); let v = sel?.v || 1;
-  const prox = () => { if (!falando || v > cap.v.length) return calar(); const u = new SpeechSynthesisUtterance(limpo(cap.v[v - 1])); u.lang = 'pt-BR'; if (voz) u.voice = voz; const e = verso(v); u.onstart = () => { $$('.lendo').forEach(x => x.classList.remove('lendo')); e?.classList.add('lendo'); e?.scrollIntoView({ block: 'center', behavior: reduz.matches ? 'instant' : 'smooth' }); }; u.onend = () => { v++; prox(); }; u.onerror = () => { if (falando) aviso('A leitura em voz alta não funciona neste aparelho'); calar(); }; speechSynthesis.speak(u); }; prox();
-}
+const faixaVoz = () => { const x = viz(1), n = IX[P.l].n; return { chave: `${P.l}-${P.c}`, nome: `${n} ${P.c}`, L: [`${n.replace(/^1 /, 'Primeiro ').replace(/^2 /, 'Segundo ').replace(/^3 /, 'Terceiro ')}, ${P.l === 'psa' ? 'salmo' : 'capítulo'} ${P.c}.`.replace('Salmos, salmo', 'Salmo'), ...cap.v.map(t => limpo(t).replace(/^\([^)]{1,12}\):\s*/, ''))], alvo: verso, prox: x && { chave: `${x.l}-${x.c}`, hash: hashRef(x.l, x.c) } }; };
+function ouvir() { if (tocando()) return calar(); const v = sel?.v || 1; solta(); toca(faixaVoz(), v); }
 export function teclas(e) { if (!$('.leitor') || e.target.closest('input,textarea,select,dialog,.cena') || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') solta(); const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && !sel) { const x = viz(d); if (x) location.hash = hashRef(x.l, x.c); } }
 aoMudar(() => { if (el?.isConnected && $('.folha .v', el)) pintaMarcas(); });

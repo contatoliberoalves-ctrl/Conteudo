@@ -5,7 +5,7 @@ Bíblia de estudo no navegador: cinco versões em português, palavras ligadas a
 Site estático, sem compilação. Para abrir: `cd vereda && python3 -m http.server 8123`. Para hospedar, basta copiar a pasta (sem `scripts/` e `conteudo/`) para qualquer hospedagem com HTTPS; ali o `sw.js` guarda o que já foi aberto para ler sem internet.
 
 ## Pastas
-- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (início, página de cada livro, trilhas), `epocas.js` (as nove épocas, fotos de lugar e o painel de fotos), `ir.js` ("Ir para"), `leitor.js`, `mapa.js`, `historia.js`, `palavra.js` + `vocab.js` (dicionário e coleções), `estudos.js` (visão geral, esboços em lista e quadro, anotações, editor), `guia.js` (estudo guiado), `planos.js` (planos de leitura), `memoria.js` (memorização com revisão espaçada), `conta.js` (cadastro, login, perfil, avisos), `admin.js` (administração), `arte.js` (gravuras), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js`, `estado.js` (dados do usuário). `caminho.js` (panorama ilustrado da versão anterior) não é mais usado.
+- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (início, página de cada livro, trilhas), `epocas.js` (as nove épocas, fotos de lugar e o painel de fotos), `ir.js` ("Ir para"), `leitor.js`, `mapa.js`, `historia.js`, `palavra.js` + `vocab.js` (dicionário e coleções), `estudos.js` (visão geral, esboços em lista e quadro, anotações, editor), `voz.js` (leitura em voz alta), `guia.js` (estudo guiado), `planos.js` (planos de leitura), `memoria.js` (memorização com revisão espaçada), `conta.js` (cadastro, login, perfil, avisos), `admin.js` (administração), `arte.js` (gravuras), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js`, `estado.js` (dados do usuário). `caminho.js` (panorama ilustrado da versão anterior) não é mais usado.
 - `supabase/001_contas.sql`: tabelas, regras de acesso e funções das contas.
 - `css/app.css`: tudo num arquivo só (base e leitor; mapa, história, palavras e estudos; o aplicativo no fim, que manda no visual).
 - `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `linha.json`, `destaques.json`, `trilhas.json`, `dossies.json` (60 lugares, conferidos pelo `scripts/9_dossies.py`).
@@ -20,6 +20,9 @@ Três situações, a mesma interface (`estado.js`):
 - **Hospedagem própria, sem conta:** ficam no `localStorage` do navegador.
 - **Hospedagem própria, com conta:** vão para o Supabase (`vereda_itens`), com fila para quando faltar internet.
 - **Página do Claude (artifact):** sincronizam em `data/users/<id>`. Ali o navegador bloqueia o Supabase, então login e administração aparecem como prévia, com pessoas inventadas.
+
+## Leitura em voz alta
+Na página do Claude usa a capacidade `tts` (quatro vozes naturais). Fora dela só há as vozes do aparelho, ordenadas da melhor para a pior; a qualidade depende do navegador. Para ter voz natural na hospedagem própria é preciso gerar os áudios antes ou contratar um serviço de voz.
 
 ## Contas e administração
 Projeto Supabase compartilhado com outras plataformas do dono; tudo daqui começa com `vereda_`. A chave em `conta.js` é a pública. Quem administra está em `vereda_admins` (por e-mail; não gravar e-mail no repositório). O login é a base comum do projeto: um gatilho antigo também lista cada cadastro novo como aluno em outra plataforma.

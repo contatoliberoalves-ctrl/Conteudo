@@ -1,7 +1,8 @@
 import { $, $$, esc, json, inicia, LIVROS, IX, NOTAS, VERSOES, CREDITOS, RE_PAL, lugares, leRef, deHash, deCod, hashRef, nomeRef, siglaRef, textoRef, capitulo, limpo, semAcento, foto, credito, ico, TRANS, reduz, aviso } from './base.js';
 import { prefs, salvaPrefs } from './estado.js';
 import { ligaConta, chegada, telaConta, privacidade, previa } from './conta.js';
-import { abreLeitor, teclas, calar, cartao } from './leitor.js';
+import { abreLeitor, teclas, cartao } from './leitor.js';
+import { calar } from './voz.js';
 import { abreEstudos } from './estudos.js';
 import { abreGuia } from './guia.js';
 import { inicio, livro, trilha, rodape } from './inicio.js';
