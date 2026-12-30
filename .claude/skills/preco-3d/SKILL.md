@@ -25,7 +25,7 @@ Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9b
 - **Thingiverse, Cults3D, Creality Cloud e outros**: não informam. Procure o mesmo modelo no MakerWorld, no Printables ou no MakerOnline (WebSearch com o nome) e use o link de lá, dizendo que fez isso. Se não achar, peça o arquivo ou o peso e o tempo do fatiador.
 - **Anúncio de loja (Shopee, Mercado Livre, Elo7…)**: procure o modelo original pelo nome ou pela foto. Sem ele, dê uma faixa pelo tamanho do anúncio, dizendo que é estimativa, e não grave como se fosse medido (`estimado: true` na peça).
 - Página que responde 403 ou pede login: não contorne o bloqueio.
-- **Print do fatiador mandado na conversa**: leia você mesmo o peso (g), os metros e o tempo total. É o número certo, sem conversão nenhuma: vale mais que o link e que o arquivo. Na página, o botão "Print do fatiador" faz o mesmo.
+- **Print do fatiador mandado na conversa**: leia você mesmo o peso (g), os metros e o tempo total. É o número certo, sem conversão nenhuma: vale mais que o link e que o arquivo. Na página, o botão "Print do fatiador" faz o mesmo e, no 3d Gran instalado no computador, "Puxar do fatiador" nem precisa de print.
 - **Arquivo `.3mf`, `.gcode` ou `.stl` mandado na conversa**: a leitura está em `leitor.js` (`Leitor3D.lerArquivo(blob, nome, impressora)`, funciona no Node com `openAsBlob`). Fatiado para a impressora do dono, vem `fonte: "fatiado"`, com peso e tempo prontos. Sem fatiar, ou fatiado para outra, vem `fonte: "malha"`: `Fatia3D.estimar(mesa.itens)`, em `fatia.js`, corta o modelo em camadas e dá o volume de plástico e o tempo.
 
 ## A conta
@@ -36,7 +36,7 @@ O peso e o tempo do site são do autor: outra impressora, outro material e, muit
 
 | De onde vem | Como | Erro medido |
 |---|---|---|
-| Print do fatiador | lido como está | nenhum |
+| Print do fatiador ou "Puxar do fatiador" | lido como está | nenhum |
 | Arquivo com o modelo | `Fatia3D.estimar`, camada por camada | peso 1 a 4%, tempo perto de 15% |
 | Link | `converter`, em `calculo.js`, com as paredes, o preenchimento e a camada do perfil | peso 2 a 10% (em miniatura de 4 g, quase 1 g), tempo perto de 20% |
 
@@ -62,6 +62,15 @@ Depois de ler um link, a busca começa sozinha. O preço sugerido (`Preco3D.suge
 
 `lerPrint`, em `tela.js`, manda a imagem ao Claude de quem está usando (`sample` com `images`), que devolve peso, metros, tempo e o recorte da peça; `Preco3D.doPrint` confere (gramas contra metros) e monta os números. Entra pelo botão, colando (Ctrl+V) ou soltando a imagem, com link ou sem. Se a peça aberta tem número estimado, o print corrige essa peça; se não, começa outra. O recorte vira a foto quando a peça não tem uma. O botão ao lado do tempo sempre corrige a peça aberta. Só roda no toque da pessoa e gasta o limite do plano dela.
 
+## Puxar do fatiador
+
+O dono usa o Anycubic Slicer Next no Windows, e daqui não dá para chegar no computador dele. Quem lê o fatiador é a própria página, instalada como programa pelo aplicativo do Claude para computador ("Instalar" na página, ou "Install as app" no menu do artefato): só ali `claude.use("desktop")` traz `fs`. No navegador e no celular o botão não aparece.
+
+- Ao fatiar, o Anycubic grava cada mesa em `<temporários>/anycubicslicer_model/<mês_dia_semana>/<hora#processo#id>/Metadata/.<processo>.<n>.gcode` e, ao lado, um `.gcode.metadata` de uns 40 KB com peso, tempo, nome do projeto, nomes das peças e foto. O OrcaSlicer e o Bambu Studio usam a mesma árvore (`orcaslicer_model`, `bamboo_model`), só com o `.gcode`. A pasta some quando o programa fecha, e pode sobrar se ele travar.
+- `Fatiador3D.ultimo`, em `fatiador.js`, pega o projeto do `.gcode` mais novo, com todas as mesas. Só lista e lê; nunca grava nem roda programa. `puxar`, em `tela.js`, põe na peça aberta se ela tem estimativa ou é o mesmo projeto; senão, começa outra (`entregar`, o mesmo caminho do print).
+- A página pede `full-access` na etiqueta `claude-artifacts-manifest` do `index.html`. O aviso do Claude é amplo (fala em rodar programas e mudar arquivos) e volta a cada versão publicada: não publique à toa. Com esse acesso, nada que venha de fora pode virar HTML na página (sem `innerHTML`).
+- Conferido com o Anycubic Slicer Next 2.0.0.7 oficial para Linux, com uma e com várias mesas. No Windows ainda não foi testado. Se o dono disser que não achou nada, pergunte a versão do fatiador e se a peça estava fatiada com o programa aberto.
+
 ## Orçamento, cobrança e financeiro
 
 A conta está em `financeiro.js` (Pix, QR Code, link do cartão e o resumo do mês, sem tela, roda no Node) e as telas em `tela-dinheiro.js`.
@@ -76,8 +85,8 @@ A conta está em `financeiro.js` (Pix, QR Code, link do cartão e o resumo do m�
 
 ## Mudar o aplicativo
 
-- A declaração do artefato (`declare_capabilities`) vai sempre inteira: `{"db": {}, "assets": {}, "downloads": true, "sample": {"webSearch": true, "images": true}, "mcp": {"servers": [{"server": "Leitor 3d", "tools": ["ler_modelo_3d"]}]}}`.
+- A declaração do artefato (`declare_capabilities`) vai sempre inteira: `{"db": {}, "assets": {}, "downloads": true, "sample": {"webSearch": true, "images": true}, "mcp": {"servers": [{"server": "Leitor 3d", "tools": ["ler_modelo_3d"]}]}, "desktop": {}}`.
 - A foto da peça fica nos arquivos da página (`assets`) e o campo `foto` guarda só o id. A logo do dono (`logo-grafite.svg` e `logo-laranja.svg`, uma cor em cada, usadas como máscara) não vai para o git: a cópia está no artefato e continua lá quando a publicação não cita os dois arquivos. As cores do aplicativo saem dela.
-- `index.html` (página e estilo), `tela.js` (início, calcular, peças, custos e banco), `tela-dinheiro.js` e `financeiro.js` (acima), `calculo.js` (a conta, a escolha do perfil e os valores de partida, em `PADRAO`), `links.js` (reconhece o link), `leitor.js` (arquivos) e `fatia.js` (o modelo em camadas) vão para o artefato; `sites.mjs` lê os sites e serve ao conector e ao `link.mjs`, que roda aqui.
+- `index.html` (página e estilo), `tela.js` (início, calcular, peças, custos e banco), `tela-dinheiro.js` e `financeiro.js` (acima), `calculo.js` (a conta, a escolha do perfil e os valores de partida, em `PADRAO`), `links.js` (reconhece o link), `leitor.js` (arquivos), `fatia.js` (o modelo em camadas) e `fatiador.js` (o último fatiamento, no app instalado) vão para o artefato; `sites.mjs` lê os sites e serve ao conector e ao `link.mjs`, que roda aqui.
 - Publique sempre no mesmo artefato: `list_files` e depois `publish_files` com o `slug` e a `base_version`, mandando só os arquivos que mudaram. O banco não se perde. Nunca apague nem sobrescreva `config/geral` e `config/pagamento`: são os números e os dados do dono.
 - Preços de peças, vendas, nomes de clientes e custos do dono ficam no banco da página, nunca no repositório, que é público.

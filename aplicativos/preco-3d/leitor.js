@@ -57,8 +57,9 @@
     return n ? new Blob([await zip.bytes(n)]) : null;
   }
   function fotoGcode(t) {
-    const l = [...t.matchAll(/^; thumbnail(?:_JPG)? begin .*\n((?:;.*\n)+?); thumbnail(?:_JPG)? end/gm)].map(m => m[1].replace(/[;\s]/g, "")).filter(b => /^(iVBOR|\/9j\/)[\w+/]+=*$/.test(b)).sort((a, b) => b.length - a.length);
-    return l.length ? new Blob([Uint8Array.from(atob(l[0]), x => x.charCodeAt(0))]) : null;
+    // a maior; a vista de cima do Anycubic ("512x512 4652 top") é só a silhueta e fica por último
+    const l = [...t.matchAll(/^; thumbnail(?:_JPG)? begin (.*)\n((?:;.*\n)+?); thumbnail(?:_JPG)? end/gm)].map(m => ({ cima: /\btop\b/i.test(m[1]), b: m[2].replace(/[;\s]/g, "") })).filter(x => /^(iVBOR|\/9j\/)[\w+/]+=*$/.test(x.b)).sort((x, y) => x.cima - y.cima || y.b.length - x.b.length);
+    return l.length ? new Blob([Uint8Array.from(atob(l[0].b), x => x.charCodeAt(0))]) : null;
   }
 
   /* ---------- fatiado ---------- */
@@ -85,6 +86,8 @@
     return mesas.length ? juntar(mesas) : null;
   }
 
+  // só as pontas do G-code, onde ficam os comentários com o resumo e as fotos
+  const textoGcode = async arq => (arq.size > 3e6 ? texto(await arq.slice(0, 1e6).arrayBuffer()) + "\n" + texto(await arq.slice(arq.size - 2e6).arrayBuffer()) : texto(await arq.arrayBuffer())).replaceAll("\r", "");
   // comentários do começo e do fim do G-code (Bambu, Orca, Anycubic, Prusa e Cura)
   function lerGcode(t) {
     const pega = re => (t.match(re) || [])[1];
@@ -192,11 +195,10 @@
   async function lerArquivo(arq, nomeArq, dono) {
     const nome = nomeArq || arq.name || "", base = nome.replace(/(\.gcode)?\.(3mf|gcode|gco|g|stl)$/i, "").replace(/[_+]+/g, " ").trim();
     if (/\.(gcode|gco|g)$/i.test(nome)) {
-      const t = arq.size > 3e6 ? texto(await arq.slice(0, 1e6).arrayBuffer()) + "\n" + texto(await arq.slice(arq.size - 2e6).arrayBuffer()) : texto(await arq.arrayBuffer());
-      const r = lerGcode(t), pega = k => (t.match(new RegExp("^; *" + k + " *= *(.+)$", "m")) || [])[1] || "";
+      const t = await textoGcode(arq), r = lerGcode(t), pega = k => (t.match(new RegExp("^; *" + k + " *= *(.+)$", "m")) || [])[1] || "";
       if (!r) throw erro("sem-dados", "Esse G-code não traz o peso e o tempo nos comentários.");
       const impressora = pega("printer_model").trim().slice(0, 60), outra = deOutra(impressora, dono) ? { impressora, paredes: parseFloat(pega("wall_loops") || pega("perimeters")) || 0, preenchimento: parseFloat(pega("sparse_infill_density") || pega("fill_density")) || 0, camada: parseFloat(pega("layer_height")) || 0 } : null;
-      return { nome: base, fonte: "fatiado", foto: fotoGcode(t.replaceAll("\r", "")), ...r, ...(outra ? { outra } : {}) };
+      return { nome: base, fonte: "fatiado", foto: fotoGcode(t), ...r, ...(outra ? { outra } : {}) };
     }
     if (/\.stl$/i.test(nome)) {
       if (arq.size > LIMITE) throw erro("grande", "O STL é grande demais para medir aqui.");
@@ -221,5 +223,5 @@
     return { nome: base, fonte: "fatiado", foto, ...r, outra };
   }
 
-  Object.assign(g.Leitor3D, { lerArquivo, lerGcode, lerFatia });
+  Object.assign(g.Leitor3D, { lerArquivo, lerGcode, lerFatia, fotoGcode, textoGcode });
 })(globalThis);

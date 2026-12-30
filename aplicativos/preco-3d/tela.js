@@ -238,7 +238,7 @@
     if (p.perfil) itens.push(`Perfil: ${p.perfil}. `);
     if (p.original) { const a = p.ajustes || {}; itens.push(`No ${l ? "site" : "arquivo"}: ${P.numero(p.original.gramas, 1)} g de ${p.original.tipo} e ${P.tempo(p.original.segundos / 3600)}${a.paredes ? `, com ${a.paredes} paredes e ${P.numero(a.preenchimento || 0)}% de preenchimento` : ""}. `); }
     if (p.estimado) itens.push(`Abaixo, a estimativa para a sua ${cfg().impressora.nome} em ${P.acharFilamento(cfg(), p.filamentos[0]).tipo}, com 2 paredes e 15%.`);
-    if (p.print) itens.push("Peso e tempo tirados do print do fatiador.");
+    if (p.print) itens.push(p.print === "fatiador" ? "Peso e tempo puxados do fatiador." : "Peso e tempo tirados do print do fatiador.");
     o.replaceChildren(...itens); o.hidden = !itens.length;
     // o site oferece mais de um perfil: deixa trocar
     const v = doSite && doSite.link === p.link && doSite.perfis.length > 1 ? doSite : null;
@@ -362,7 +362,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     const c = pedir("sample").then(async s => { const l = s && (await s.limits().catch(() => null)); return { busca: l?.webSearch ? s : null, imagem: l?.images ? { s, max: l.images.maxCount || 1 } : null }; });
     perguntar = c.then(x => x.busca); olhar = c.then(x => x.imagem);
     perguntar.then(s => ($("par-buscar").hidden = !s));
-    olhar.then(s => ($("l-print").hidden = $("l-corrigir").hidden = !s));
+    olhar.then(s => { $("l-print").hidden = !s; $("l-corrigir").hidden = !s || !!desktop; });
   }
   const estadoBusca = (texto, botao, acao) => $("par-estado").replaceChildren(...(texto ? [el("span", {}, texto), ...(botao ? [el("button", { type: "button", class: "leve", onclick: acao }, botao)] : [])] : []));
   const fimBusca = (texto = "") => { busca = null; $("form-parecidos").classList.remove("lendo"); estadoBusca(texto); };
@@ -455,8 +455,8 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
       doSite = { ...r.lido, usado: r.modelo.perfil.ids[0] };
       ir("calcular"); usar(r.modelo.peca);
       scrollTo({ top: 0 });
-      const doLink = sim => recado(`Li o modelo no ${l.nome}. ${S.peca.mesas ? "Escolha a mesa que você vai vender. " : ""}${S.peca.estimado ? `O peso e o tempo são estimados${sim ? ". Para o número certo, fatie a peça e use o print do fatiador" : ": confira no fatiador"}.` : "Confira o nome, o peso e o tempo e salve a peça."}`, sim && S.peca.estimado ? [["Usar o print", () => $("print").click()]] : []);
-      doLink(false); olhar.then(s => s && S.peca === r.modelo.peca && S.peca.estimado && doLink(true));
+      const doLink = c => recado(`Li o modelo no ${l.nome}. ${S.peca.mesas ? "Escolha a mesa que você vai vender. " : ""}${S.peca.estimado ? `O peso e o tempo são estimados${c ? `. Para o número certo, fatie a peça e ${c.jeito}` : ": confira no fatiador"}.` : "Confira o nome, o peso e o tempo e salve a peça."}`, c && S.peca.estimado ? [c.botao] : []);
+      doLink(null); certo().then(c => c && S.peca === r.modelo.peca && S.peca.estimado && doLink(c));
       perguntar.then(s => s && S.peca === r.modelo.peca && procurar());
       if (antes.sujo) avisar("A peça que estava aberta saiu da tela.", "Desfazer", () => { S = antes; preencher(); rascunho(); recado(""); });
       return;
@@ -478,11 +478,11 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     $("form-link").classList.remove("lendo"); ir("calcular"); scrollTo({ top: 0 });
     recado(`Lendo ${arq.name}…`);
     try {
-      const r = await L.lerArquivo(arq, "", c.impressora.nome), malha = r.fonte === "malha", print = await Promise.race([olhar, null]);
+      const r = await L.lerArquivo(arq, "", c.impressora.nome), malha = r.fonte === "malha", exato = await Promise.race([certo(), new Promise(ok => setTimeout(ok, 300, null))]);
       if (malha) for (const m of r.mesas) {
         const e = n === vez && (await Fatia3D.estimar(m.itens));
         if (n !== vez) return;
-        if (!e) throw { codigo: "grande", message: "Esse modelo é grande demais para calcular aqui. Confira se ele está em milímetros ou mande o print do fatiador." };
+        if (!e) throw { codigo: "grande", message: `Esse modelo é grande demais para calcular aqui. Confira se ele está em milímetros ou ${exato ? `fatie e ${exato.jeito}` : "digite os números do fatiador"}.` };
         Object.assign(m, { segundos: e.segundos, filamentos: [{ tipo: meu, gramas: (e.mm3 / 1000) * P.densidade(meu) }] });
       }
       if (n !== vez) return; // já pediram outra coisa
@@ -495,9 +495,9 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
         return `${P.numero(S.peca.filamentos.reduce((s, f) => s + f.gramas, 0), 1)} g e ${P.tempo(P.horasDe(S.peca))}${varias ? `, somando ${l.length} mesas. Escolha abaixo a que você vai vender` : ""}.`;
       };
       const dele = () => recado(`Usei os números que estavam no arquivo: ${poe(r.fatiado, null, false)}`), de = r.outra && `O arquivo veio fatiado para ${r.outra.impressora}`;
-      const certo = print ? "para o número certo, use o print do fatiador" : "confira no fatiador", botoes = [print && ["Usar o print", () => $("print").click()], r.fatiado && ["Usar os números do arquivo", dele]].filter(Boolean);
-      if (malha) recado(`Calculei pelo modelo para a sua impressora, com 2 paredes e 15% de preenchimento${r.suporte ? ", sem contar o suporte" : ""}: ${poe(r, null, true)} O tempo pode variar uns 15%: ${certo}.${r.fatiado ? ` ${de}, com ${P.numero(r.fatiado.gramas, 1)} g e ${P.tempo(r.fatiado.segundos / 3600)}.` : ""}`, botoes);
-      else if (r.outra) recado(`${de}. Converti para a sua impressora: ${poe(r, r.outra, true)} É uma estimativa: ${certo}.`, botoes);
+      const depois = exato ? `para o número certo, ${exato.jeito}` : "confira no fatiador", botoes = [exato?.botao, r.fatiado && ["Usar os números do arquivo", dele]].filter(Boolean);
+      if (malha) recado(`Calculei pelo modelo para a sua impressora, com 2 paredes e 15% de preenchimento${r.suporte ? ", sem contar o suporte" : ""}: ${poe(r, null, true)} O tempo pode variar uns 15%: ${depois}.${r.fatiado ? ` ${de}, com ${P.numero(r.fatiado.gramas, 1)} g e ${P.tempo(r.fatiado.segundos / 3600)}.` : ""}`, botoes);
+      else if (r.outra) recado(`${de}. Converti para a sua impressora: ${poe(r, r.outra, true)} É uma estimativa: ${depois}.`, botoes);
       else recado(`Li do arquivo fatiado: ${poe(r, null, false)}`);
     } catch (e) { if (n === vez) recado(e && e.codigo ? e.message : "Não consegui ler esse arquivo. Tente o .gcode ou o .3mf fatiado."); }
   }
@@ -561,21 +561,23 @@ Responda só com um JSON neste formato, sem nada antes nem depois:
     if (falha) return recado(falha, [["Tentar de novo", () => lerPrint(arq, nesta)], digitar]);
     const x = d && d.fatiador !== false ? P.doPrint(d, cfg()) : null, g = x ? x.filamentos.reduce((s, f) => s + f.gramas, 0) : 0, t = x ? x.horas * 60 + x.minutos : 0;
     if (!g && !t) return recado("Não achei o peso e o tempo nessa imagem. Mande o print da tela do fatiador depois de fatiar, com o resumo de filamento e de tempo à vista.", [["Usar como foto da peça", () => { const p = S.peca; recado(""); porFoto(p, arq).then(() => S.peca === p && mexeu(), () => {}); }], digitar]);
-    const antes = { ...S, peca: limpo(S.peca) }, dados = { ...(g ? { filamentos: x.filamentos } : {}), ...(t ? { horas: x.horas, minutos: x.minutos } : {}), print: true };
+    const dados = { ...(g ? { filamentos: x.filamentos } : {}), ...(t ? { horas: x.horas, minutos: x.minutos } : {}), print: true };
     const li = `Li no print: ${[g && `${P.numero(g, 1)} g`, t && P.tempo(t / 60)].filter(Boolean).join(" e ")}.`, falta = !g ? " O peso não aparece: digite ao lado do filamento." : !t ? " O tempo não aparece: digite abaixo do peso." : x.torto ? " Confira o peso, porque ele não bate com os metros de fio." : "";
-    const comFoto = () => { if (x.caixa && !S.peca.foto) porFoto(S.peca, arq, x.caixa).catch(() => {}); };
+    entregar({ nome: x.nome, dados, li, falta, nesta, foto: x.caixa && [arq, x.caixa] });
+    if (falta && !x.torto) $(g ? "horas" : "gramas").focus();
+  }
+  // Os números do fatiador vão para a peça aberta se `nesta` ou se o que ela tem é estimativa; senão, começam outra peça.
+  function entregar({ nome, dados, li, falta = "", nesta, foto }) {
+    const antes = { ...S, peca: limpo(S.peca) }, comFoto = () => { if (foto && !S.peca.foto) porFoto(S.peca, ...foto).catch(() => {}); };
     const outra = () => {
-      usar({ ...nova(), nome: x.nome, ...dados }); comFoto();
-      recado(`${li}${falta}${x.nome ? " Confira o nome e salve a peça." : " Agora dê um nome à peça e salve."}`, falta ? [] : [[x.nome ? "Mudar o nome" : "Dar um nome", () => { $("nome").focus(); $("nome").select(); }]]);
+      usar({ ...nova(), nome, ...dados }); comFoto();
+      recado(`${li}${falta}${nome ? " Confira o nome e salve a peça." : " Agora dê um nome à peça e salve."}`, falta ? [] : [[nome ? "Mudar o nome" : "Dar um nome", () => { $("nome").focus(); $("nome").select(); }]]);
       if (antes.sujo && !antes.peca.exemplo) avisar("A peça que estava aberta saiu da tela.", "Desfazer", () => { S = antes; preencher(); rascunho(); recado(""); });
     };
-    if (!nesta && !S.peca.estimado) outra();
-    else {
-      for (const k of ["original", "ajustes", "estimado", "mesas", "mesasId"]) delete S.peca[k];
-      Object.assign(S.peca, dados); delete S.peca.exemplo; S.sujo = true; preencher(); rascunho(); comFoto();
-      recado(`${li}${falta} Já ${g && t ? "troquei o peso e o tempo" : "coloquei"} em ${S.peca.nome || "peça sem nome"}.`, nesta ? [] : [["É outra peça", () => { S = { ...antes, sujo: false }; outra(); }]]);
-    }
-    if (falta && !x.torto) $(g ? "horas" : "gramas").focus();
+    if (!nesta && !S.peca.estimado) return outra();
+    for (const k of ["original", "ajustes", "estimado", "mesas", "mesasId"]) delete S.peca[k];
+    Object.assign(S.peca, dados); delete S.peca.exemplo; S.sujo = true; preencher(); rascunho(); comFoto();
+    recado(`${li}${falta} Já ${dados.filamentos && "horas" in dados ? "troquei o peso e o tempo" : "coloquei"} em ${S.peca.nome || "peça sem nome"}.`, nesta ? [] : [["É outra peça", () => { S = { ...antes, sujo: false }; outra(); }]]);
   }
   for (const [id, nesta] of [["print", false], ["corrigir", true]]) $(id).addEventListener("change", e => { lerPrint(e.target.files[0], nesta); e.target.value = ""; });
   addEventListener("paste", e => {
@@ -583,6 +585,55 @@ Responda só com um JSON neste formato, sem nada antes nem depois:
     if (!f || !["inicio", "calcular"].includes(tela) || e.clipboardData.getData("text/plain")) return;
     e.preventDefault(); lerPrint(f);
   });
+
+  /* ---------- direto do fatiador ---------- */
+  // Só no 3d Gran instalado no computador: `desktop` lê a pasta em que o fatiador guarda o que acabou de fatiar.
+  let desktop = null;
+  // o jeito de ter o número exato onde a página está aberta, para oferecer junto de uma estimativa
+  const certo = async () => (desktop ? { jeito: "puxe do fatiador", botao: ["Puxar do fatiador", () => puxar()] } : (await olhar) ? { jeito: "use o print do fatiador", botao: ["Usar o print", () => $("print").click()] } : null);
+  async function ligarComputador() {
+    const d = await pedir("desktop"), faz = (id, sim) => ($(id).hidden = !sim);
+    if (d?.fs) {
+      desktop = d; faz("puxar", true); faz("puxar-aqui", true); faz("l-corrigir", false);
+      return icone().then(png => d.app.dock.setIcon(png)).catch(() => {});
+    }
+    const ver = async () => { const e = await d?.install?.state().catch(() => ""); faz("instalar", e === "available" || (e === "installed" && d.install.open)); $("instalar-ja").textContent = e === "installed" ? "Abrir o instalado" : "Instalar"; return e; };
+    let estado = await ver();
+    $("instalar-ja").onclick = async () => {
+      const r = await (estado === "installed" ? d.install.open() : d.install.request()).catch(() => "failed"); // tem de ser direto do toque
+      if (r === "installed") recado("Pronto. Abra o 3d Gran pelo atalho da área de trabalho: lá aparece o botão Puxar do fatiador.");
+      else if (r === "failed" || r === "unavailable") recado("Não deu certo agora. Tente de novo daqui a pouco.");
+      estado = await ver();
+    };
+  }
+  // o ícone do app instalado: o símbolo da logo, que são os primeiros 102 dos 374,8 de largura
+  async function icone() {
+    const c = el("canvas", { width: 256, height: 256 }), x = c.getContext("2d"), h = 160, l = h * 1.02, a = (256 - l) / 2, b = (256 - h) / 2;
+    x.fillStyle = "#fff"; x.beginPath(); x.roundRect(8, 8, 240, 240, 52); x.fill();
+    x.beginPath(); x.rect(a, b, l + 2, h); x.clip();
+    for (const src of ["logo-grafite.svg", "logo-laranja.svg"]) { const i = new Image(); i.src = src; await i.decode(); x.drawImage(i, a, b, h * 3.748, h); }
+    return c.toDataURL("image/png");
+  }
+  const quando = d => { const h = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? `às ${h}` : `em ${d.toLocaleDateString("pt-BR")} às ${h}`; };
+  async function puxar(nesta = false) {
+    ir("calcular"); scrollTo({ top: 0 });
+    const n = ++vez, outroJeito = (await Promise.race([olhar, null])) ? "mande o print" : "digite os números", deNovo = ["Tentar de novo", () => puxar(nesta)];
+    const acesso = () => desktop.permissions.state("full-access").catch(() => "");
+    $("form-link").classList.remove("lendo"); recado("Procurando o último fatiamento…");
+    if ((await acesso()) === "prompt") recado("O Claude vai pedir permissão para o 3d Gran mexer em arquivos do computador. Escolha permitir: ele só lê a pasta do fatiador e não muda nada.");
+    let r = null, falha = "";
+    try { r = await Fatiador3D.ultimo(desktop); } catch (e) { falha = (/^[A-Z]+/.exec(e?.message) || ["?"])[0]; }
+    if (n !== vez) return; // já pediram outra coisa
+    if (falha === "EPERM" && (await acesso()) === "denied") return recado(`Sem a sua permissão, eu não consigo ler a pasta do fatiador. Libere o acesso ou ${outroJeito}.`, [["Liberar o acesso", () => desktop.permissions.manage().then(() => puxar(nesta), () => {})]]);
+    if (falha) return recado(falha === "EPERM" || falha === "ENOSYS" ? `O acesso aos arquivos do computador está desligado aqui. Enquanto isso, ${outroJeito}.` : falha === "EFBIG" ? `Esse fatiamento é grande demais para ler daqui. Dessa vez, ${outroJeito}.` : `Não consegui ler a pasta do fatiador agora. Tente de novo ou ${outroJeito}.`, falha === "EFBIG" ? [] : [deNovo]);
+    if (!r) return recado("Não achei nada fatiado. No Anycubic Slicer Next, clique em Fatiar, deixe o programa aberto e tente de novo.", [deNovo]);
+    const l = r.mesas.map(m => ({ nome: "", segundos: m.segundos, filamentos: m.filamentos, usar: true })), dados = { ...P.medir(l, null, cfg()), print: "fatiador" }, varias = l.length > 1;
+    if (varias) { dados.mesas = l; dados.mesasId = novoId(); miniaturas.set(dados.mesasId, r.mesas.map(m => (m.foto ? URL.createObjectURL(m.foto) : ""))); }
+    // fatiou de novo o mesmo projeto: é a mesma peça
+    entregar({ nome: r.nome, dados, nesta: nesta || (S.peca.print === "fatiador" && S.peca.nome === r.nome), foto: r.foto && [r.foto], li: `Puxei do ${r.programa}, fatiado ${quando(r.quando)}: ${P.numero(dados.filamentos.reduce((s, f) => s + f.gramas, 0), 1)} g e ${P.tempo(P.horasDe(dados))}${varias ? `, somando ${l.length} mesas. Escolha abaixo a que você vai vender` : ""}.` });
+  }
+  $("puxar").addEventListener("click", () => puxar());
+  $("puxar-aqui").addEventListener("click", () => puxar(true));
 
   /* ---------- peças salvas ---------- */
   function abrir(id) {
@@ -827,7 +878,7 @@ Responda só com um JSON neste formato, sem nada antes nem depois:
     if (r?.peca?.filamentos?.length) S = { se: "", id: null, sujo: false, ...r };
     preencher(); trocar(); listar();
     if (S.peca.exemplo) recado("Este vaso é um exemplo. Mude os números ou cole o link do seu modelo.");
-    ligar(); ponte = pedir("mcp"); ligarClaude();
+    ligar(); ponte = pedir("mcp"); ligarClaude(); ligarComputador();
   }
   window.claude?.hot?.snapshot?.(() => S);
   if (window.claude?.hot?.ready) window.claude.hot.ready(comecar); else comecar(window.claude?.hot?.data ?? {});
