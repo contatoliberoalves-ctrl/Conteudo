@@ -1,15 +1,15 @@
 # Bíblia da série
 
 ## Elenco fixo
-Um estilo só: **boneco 3D de resina** (cabeça grande, corpo de três cabeças de altura, acabamento de estúdio). Realista e anime ficam fora da série: trocar de estilo a cada vídeo impede o público de reconhecer o personagem. Referência de Líbero e Beto: `Trio_3D.png` (pasta do Drive do dono).
+Um estilo só: **boneco 3D de resina** (cabeça grande, corpo de três cabeças de altura, acabamento de estúdio). Realista e anime ficam fora da série: trocar de estilo a cada vídeo impede o público de reconhecer o personagem. Referência do Líbero: o primeiro boneco do `Trio_3D.png` (pasta do Drive do dono).
 
 | Personagem | Visual (sempre igual, palavra por palavra nos prompts) | Quem é |
 |---|---|---|
 | **Líbero** | blazer cinza, camiseta preta, calça escura, tênis branco | o professor. Paciente, irônico, responde com pergunta. Nunca faz sermão |
-| **Beto** (o aluno) | camisa branca de manga dobrada, calça azul-marinho, sapato preto | o mesmo rosto do Líbero. Confiante e errado, com uma lógica própria que quase convence |
+| **Beto** (o aluno) | camisa branca de manga dobrada, calça azul-marinho, sapato preto; **rosto próprio**: uns 25 anos, pele morena clara, cabelo cacheado volumoso, sem óculos | confiante e errado, com uma lógica própria que quase convence |
 | **O Doutor** (a autoridade) | terno azul-marinho e gravata bordô; **rosto próprio**: homem de uns 60 anos, bigode grisalho, cabelo grisalho penteado para trás, sem óculos | prefeito, presidente, delegado, vereador: o poder que quer pular a regra. Nunca tem o rosto do Líbero |
 
-Líbero e Beto têm o mesmo rosto: homem adulto brasileiro, pele morena média, cabelo raspado bem curto e escuro, rosto oval, sobrancelhas marcadas, **óculos redondos pretos** (nunca transparentes nem tartaruga). Os dois não contracenam no mesmo quadro: um fala, corta, o outro responde.
+**Só o Líbero tem o rosto do Líbero**, e ele é sempre quem sabe, resolve ou dá o troco: nunca o enganado, o ridículo, o infrator ou o ofendido. Rosto fixo: homem adulto brasileiro, pele morena média, cabelo raspado bem curto e escuro, rosto oval, sobrancelhas marcadas, **óculos redondos pretos** (nunca transparentes nem tartaruga).
 O Doutor é inventado e não pode lembrar político real. É ele quem erra e abusa, por isso nunca usa o rosto do Líbero.
 Os 40 bonecos antigos variam nos óculos e sorriem em todas as poses, até na de cansado. Servem de figurinha, não de referência de rosto em cena.
 
@@ -36,6 +36,6 @@ Por quê: o trecho original costuma ser barrado ou silenciado pelas plataformas;
 
 ## Limites
 - Nada de político, partido, processo ou caso real identificável. Autoridade é sempre fictícia.
-- O cartório do Líbero não aparece nem é citado.
+- Cartório não é tema da série: nem o do Líbero, nem assunto de registro ou tabelionato.
 - Polícia, crime e religião: humor na situação, nunca em cima de vítima ou de fé.
 - Toda regra jurídica conferida na fonte oficial no dia em que o roteiro é aprovado.

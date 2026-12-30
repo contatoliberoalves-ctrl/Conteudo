@@ -1,4 +1,4 @@
-# 05 · Repete aqui
+# 04 · Repete aqui
 
 **Situação:** roteiro final, à espera do ok do Líbero. **Capa:** Repete aqui, vereador
 **Elenco:** o Doutor (vereador) e Beto (fiscal da obra). **Cenário:** estrada em obras, uma linha amarela no chão, sol forte.

@@ -1,4 +1,4 @@
-# 04 · Metade da propina
+# 03 · Metade da propina
 
 **Situação:** roteiro final, à espera do ok do Líbero. Não estrear a série com este. **Capa:** Apaga essa gravação!
 **Elenco:** o Doutor (rosto próprio) e Beto. **Cenário:** sala escura, uma mesa, persiana.

@@ -8,6 +8,8 @@ Procure:
 - **Cara de IA:** fala que nenhum brasileiro diria; personagens que se explicam; frase de efeito no lugar de piada; trio de exemplos por reflexo; moral no fim; "como assim?" usado como escada; cena que serviria para qualquer professor.
 - **Sem noção:** piada em cima de vítima, pobreza, fé ou sotaque; situação que constrange a imagem profissional do Líbero; pessoa ou caso real reconhecível.
 - **O dedo sai da tela:** marque o segundo exato em que você pularia, e por quê.
+- **Utilidade:** o que a pessoa sabe fazer depois do vídeo que não sabia antes? Se a resposta for vaga, reprova. Vale a pena salvar?
+- **O Líbero em cena:** qualquer fala, gesto ou print que o diminua ou ridicularize **mata**.
 - **A piada:** diga em uma linha onde está a graça. Não conseguiu dizer, não tem graça.
 - **O gerador vai errar:** mão manipulando objeto pequeno, texto na imagem, três ou mais pessoas, troca de objeto entre mãos, multidão, ação dupla no mesmo plano, dois bonecos de mesmo rosto falando juntos no quadro. Proponha o plano simples que conta a mesma coisa.
 - **Desperdício:** plano com boneco que funcionaria como inserto ou cartela de custo zero.

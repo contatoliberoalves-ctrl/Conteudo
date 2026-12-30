@@ -1,4 +1,4 @@
-# 03 · O veto de três letras
+# 02 · O veto de três letras
 
 **Situação:** roteiro final, à espera do ok do Líbero. **Capa:** Vetei só o "não"
 **Elenco:** o Doutor (presidente fictício) e Líbero (assessor jurídico). **Cenário:** mesa de reunião.

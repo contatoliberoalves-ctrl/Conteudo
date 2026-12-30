@@ -16,6 +16,6 @@ Leia `animacoes/README.md` (portões e orçamento) e `animacoes/biblia.md` (elen
 
 Economia do lado do Claude: agente só para o que precisa de olhar separado, lote em vez de um por um, e nada de reler o que já está no episódio.
 
-Bonecos: pasta `animacoes/midia/` (fora do git). Numa sessão nova, baixe do Drive do dono `Bonecos_Libero.zip` (traz o `Trio_3D.png`: a referência de Líbero e Beto; o Doutor tem rosto próprio, ver a bíblia).
+Bonecos: pasta `animacoes/midia/` (fora do git). Numa sessão nova, baixe do Drive do dono `Bonecos_Libero.zip` (traz o `Trio_3D.png`: a referência do Líbero; Beto e o Doutor têm rosto próprio, ver a bíblia).
 
 Higgsfield: conector "Higgsfield AI" em claude.ai. Sem ele conectado, faça tudo até o passo 4. Consulte saldo, modelos e custo pela ferramenta.
