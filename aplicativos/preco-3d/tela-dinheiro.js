@@ -65,31 +65,51 @@ window.telaDinheiro = kit => {
   const podeCopiar = !!(window.ClipboardItem && navigator.clipboard?.write);
   let atual = null, baixar = null; // a imagem na tela; a permissão de salvar arquivos
   async function imagem(o) {
-    const mesma = !!o.cada && atual?.de === o.de, esta = (atual = { ...o, arquivo: `${o.arquivo}-${trilha(o.nome).slice(0, 50) || "peca"}.jpg` }), f = $("im-foto");
+    const mesma = !!o.de && atual?.de === o.de, esta = (atual = { ...o, arquivo: `${o.arquivo}-${trilha(o.nome).slice(0, 50) || "peca"}.jpg` }), f = $("im-foto");
     $("im-titulo").textContent = o.titulo; $("im-volta").href = "#" + o.volta;
     $("zap").href = zap(o.texto);
-    $("im-qtd").hidden = !o.cada; $("im-menos").disabled = !(o.qtd > 1);
-    if (!foco("im-n")) $("im-n").value = String(o.qtd || 1);
-    if (!mesma) { f.removeAttribute("src"); f.alt = ""; } // só mudou a quantidade: a imagem de antes fica até a nova ficar pronta
-    for (const id of ["im-baixar", "im-copiar"]) $(id).disabled = true;
+    $("im-ajuste").hidden = !o.de;
+    if (o.de) ajustes(o);
+    if (!mesma) { f.removeAttribute("src"); f.alt = ""; } // só mudou a quantidade ou o valor: a imagem de antes fica até a nova ficar pronta
+    const libera = sim => { $("im-baixar").disabled = $("im-copiar").disabled = $("zap").inert = !sim; }; // o WhatsApp também espera: ele leva a imagem copiada
+    libera(false);
     ir("imagem");
+    if (mesma) await new Promise(r => setTimeout(r, 150)); // digitando: desenha só o último valor
+    if (atual !== esta) return;
     const c = await pintar(o);
     if (atual !== esta) return;
     f.src = c.toDataURL("image/jpeg", 0.92); f.alt = `${o.titulo}: ${o.nome}, ${o.preco}`;
     [esta.jpg, esta.png] = await Promise.all(["image/jpeg", "image/png"].map(t => new Promise(r => c.toBlob(r, t, 0.92))));
-    if (atual === esta) for (const id of ["im-baixar", "im-copiar"]) $(id).disabled = false;
+    if (atual === esta) libera(true);
   }
   // Orçamento de uma peça ou de várias iguais: a imagem e o texto mostram a quantidade, o preço de cada uma e o total.
-  function orcamento(o, qtd = 1) {
-    const n = Math.min(9999, Math.max(1, Math.round(qtd) || 1)), nome = (n > 1 ? `${n} × ` : "") + o.peca, cada = `${q(o.cada)} cada`, total = q(o.cada * n);
-    return imagem({ de: o, qtd: n, cada: o.cada, titulo: "Orçamento", volta: o.volta, arquivo: "orcamento", foto: o.foto, nome, det: n > 1 ? `${o.det} · ${cada}` : o.det, preco: total, lado: n > 1 ? "no total" : "cada",
-      rodape: `Orçamento de ${new Date().toLocaleDateString("pt-BR")}`, texto: `${nome}\n${o.det}\n${cada}${n > 1 ? `\nTotal: ${total}` : ""}` });
+  // `o.cada` é o preço da peça. O dono pode mudar o valor de cada uma (`cada`) ou fechar o total (`fechado`), só neste orçamento.
+  function orcamento(o, { qtd = 1, cada = o.cada, fechado = 0 } = {}) {
+    const n = Math.min(9999, Math.max(1, Math.round(qtd) || 1)), total = cent((n > 1 && fechado) || cada * n), um = total / n;
+    const nome = (n > 1 ? `${n} × ` : "") + o.peca, porUma = Math.abs(cent(um) * n - total) < 0.005 ? `${q(um)} cada` : ""; // 3 por R$ 100 não dá um valor certo para cada
+    return imagem({ de: o, qtd: n, cada, fechado: n > 1 ? fechado : 0, um, total, titulo: "Orçamento", volta: o.volta, arquivo: "orcamento", foto: o.foto, nome, det: n > 1 && porUma ? `${o.det} · ${porUma}` : o.det, preco: q(total), lado: n > 1 ? "no total" : "cada",
+      rodape: `Orçamento de ${new Date().toLocaleDateString("pt-BR")}`, texto: [nome, o.det, porUma, n > 1 && `Total: ${q(total)}`].filter(Boolean).join("\n") });
   }
-  const mudarQtd = n => atual?.cada && orcamento(atual.de, n);
-  $("im-menos").addEventListener("click", () => mudarQtd(atual.qtd - 1));
-  $("im-mais").addEventListener("click", () => mudarQtd(atual.qtd + 1));
-  $("im-n").addEventListener("input", e => { if (lido(e.target.value) >= 1) mudarQtd(lido(e.target.value)); });
-  $("im-n").addEventListener("change", e => { e.target.value = String(atual?.qtd || 1); });
+  // os campos do orçamento: quantidade, valor de cada uma e, com mais de uma, o total
+  const CAMPOS = { "im-n": a => String(a.qtd), "im-cada": a => reais(cent(a.um)), "im-total": a => reais(a.total) };
+  function ajustes(a) {
+    const perde = -a.de.lucro(a.um), mudado = Math.abs(a.total - cent(a.de.cada * a.qtd)) > 0.004;
+    for (const id in CAMPOS) if (!foco(id)) $(id).value = CAMPOS[id](a);
+    $("im-menos").disabled = a.qtd < 2; $("im-tudo").hidden = a.qtd < 2; $("im-mudou").hidden = !mudado;
+    $("im-nota").textContent = `${perde > 0.004 ? `Nesse valor você perde ${q(perde)} em cada peça. ` : ""}O valor muda só neste orçamento.`;
+    $("im-desfaz").textContent = `Voltar para ${q(a.de.cada)}${a.qtd > 1 ? " cada" : ""}`;
+  }
+  const mudar = m => atual?.de && orcamento(atual.de, { qtd: atual.qtd, cada: atual.cada, fechado: 0, ...m });
+  const digitou = (id, f) => {
+    $(id).addEventListener("input", e => { const v = Math.min(lido(e.target.value), 999999); if (v > 0) f(v); });
+    $(id).addEventListener("change", e => { if (atual?.de) e.target.value = CAMPOS[id](atual); });
+  };
+  digitou("im-n", v => v >= 1 && mudar({ qtd: v }));
+  digitou("im-cada", v => mudar({ cada: cent(v) }));
+  digitou("im-total", v => mudar({ fechado: cent(v) }));
+  $("im-menos").addEventListener("click", () => mudar({ qtd: atual.qtd - 1 }));
+  $("im-mais").addEventListener("click", () => mudar({ qtd: atual.qtd + 1 }));
+  $("im-desfaz").addEventListener("click", () => { mudar({ cada: atual.de.cada }); $("im-mais").focus(); });
   const copiarImagem = () => navigator.clipboard.write([new ClipboardItem({ "image/png": atual.png })]);
   if (/iPhone|iPad/.test(navigator.userAgent) || navigator.canShare?.({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] })) $("im-baixar").textContent = "Enviar imagem";
   $("im-copiar").hidden = !podeCopiar;

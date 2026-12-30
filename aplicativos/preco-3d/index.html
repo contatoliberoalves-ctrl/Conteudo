@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>3d Gran</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
-<meta name="claude:search" content="Aplicativo da 3d Gran para vender peças impressas em 3D. Calcula o preço pelo link do modelo, pelo fatiador (print ou, instalado no computador, direto), por um arquivo 3D ou por peso e tempo, com custo, lucro e taxa do canal. Sugere a média entre essa conta e as peças parecidas à venda. Gera o orçamento em imagem, com foto e quantidade. Cobra por Pix, com QR Code e copia e cola, ou por link de cartão. O financeiro mostra por mês quanto entrou, quanto foi gasto em filamento, energia e taxas, e o que falta receber. Guarda as peças como um catálogo. Visual branco, grafite e laranja.">
+<meta name="claude:search" content="Aplicativo da 3d Gran para vender peças impressas em 3D. Calcula o preço pelo link do modelo, pelo fatiador (print ou, instalado no computador, direto), por um arquivo 3D ou por peso e tempo, com custo, lucro e taxa do canal. Sugere a média entre essa conta e as peças parecidas à venda. Gera orçamento em imagem, com foto, quantidade e valor. Cobra por Pix, com QR Code e copia e cola, ou por link de cartão. O financeiro mostra por mês quanto entrou, quanto foi gasto em filamento, energia e taxas, e o que falta receber. Guarda as peças como um catálogo. Visual branco, grafite e laranja.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,15 +300,19 @@ select { width: 100%; padding: 0 10px; }
 .envio img { justify-self: center; width: auto; max-width: 100%; height: auto; max-height: min(54vh, 640px); min-height: 240px; aspect-ratio: 4 / 5; border: 1px solid var(--linha); border-radius: 18px; background: var(--vitrine); }
 .envio img[src] { aspect-ratio: auto; min-height: 0; }
 .envio .dica { margin: 12px 0; }
-.qtd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ajuste { display: grid; gap: 10px; margin-bottom: 16px; }
+.qtd { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .qtd .rotulo { margin: 0; font-size: 16px; }
 .qtd div { display: flex; border: 1.5px solid var(--borda); border-radius: 14px; }
 .qtd input { width: 64px; height: 50px; border: 0; padding: 0; background: none; text-align: center; font: 700 20px var(--titulo); }
 .qtd button { position: relative; width: 52px; border: 0; background: none; }
+.qtd .caixa { width: 171px; height: 53px; border-radius: 14px; }
+.qtd .caixa input { width: 100%; height: 100%; text-align: left; }
+#im-mudou .dica { margin: 2px 0 8px; }
 .qtd button::before, #im-mais::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 2.4px; border-radius: 1px; background: currentColor; }
 #im-mais::after { rotate: 90deg; }
 .qtd button:disabled { opacity: .35; cursor: default; }
-.botao:disabled { opacity: .5; cursor: default; }
+.botao:disabled, #zap[inert] { opacity: .5; cursor: default; }
 
 /* custos */
 #form-custos { display: grid; gap: 16px; margin-top: 16px; }
@@ -659,9 +663,14 @@ select { width: 100%; padding: 0 10px; }
     <div class="envio">
       <img id="im-foto" alt="">
       <div>
-        <div class="qtd" id="im-qtd" hidden>
-          <label class="rotulo" for="im-n">Quantidade</label>
-          <div><button type="button" id="im-menos" aria-label="Uma a menos"></button><input id="im-n" inputmode="numeric" autocomplete="off"><button type="button" id="im-mais" aria-label="Uma a mais"></button></div>
+        <div class="ajuste" id="im-ajuste" hidden>
+          <div class="qtd">
+            <label class="rotulo" for="im-n">Quantidade</label>
+            <div><button type="button" id="im-menos" aria-label="Uma a menos"></button><input id="im-n" inputmode="numeric" autocomplete="off"><button type="button" id="im-mais" aria-label="Uma a mais"></button></div>
+          </div>
+          <div class="qtd"><label class="rotulo" for="im-cada">Valor da peça</label><span class="caixa"><i>R$</i><input id="im-cada" inputmode="decimal" autocomplete="off"></span></div>
+          <div class="qtd" id="im-tudo"><label class="rotulo" for="im-total">Total</label><span class="caixa"><i>R$</i><input id="im-total" inputmode="decimal" autocomplete="off"></span></div>
+          <div id="im-mudou" hidden><p class="dica" id="im-nota" aria-live="polite"></p><button type="button" class="leve" id="im-desfaz"></button></div>
         </div>
         <div class="acoes">
           <button type="button" class="botao cheio" id="im-baixar">Baixar imagem</button>

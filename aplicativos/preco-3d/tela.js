@@ -192,7 +192,7 @@
   // o orçamento é uma imagem com a foto da peça, mais o texto para o WhatsApp
   function orcar(p, r, preco, volta) {
     const mat = junta([...new Set(r.linhas.filter(l => l.gramas > 0).map(l => l.filamento.tipo))]);
-    dinheiro.orcamento({ volta, peca: p.nome || "Peça", det: "Impressão 3D" + (mat ? " em " + mat : ""), cada: preco, foto: urlFoto(p) });
+    dinheiro.orcamento({ volta, peca: p.nome || "Peça", det: "Impressão 3D" + (mat ? " em " + mat : ""), cada: preco, lucro: v => P.seVender(v, r), foto: urlFoto(p) });
   }
   const semNumeros = () => { if (R.gramas > 0 && R.horas > 0) return false; avisar("Informe o peso e o tempo para ter o preço."); $(R.gramas > 0 ? "horas" : "gramas").focus(); return true; };
   $("orcar").addEventListener("click", () => semNumeros() || orcar(S.peca, R, R.preco, "calcular"));

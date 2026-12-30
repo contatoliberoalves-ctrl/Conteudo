@@ -75,7 +75,7 @@ O dono usa o Anycubic Slicer Next no Windows, e daqui não dá para chegar no co
 
 A conta está em `financeiro.js` (Pix, QR Code, link do cartão e o resumo do mês, sem tela, roda no Node) e as telas em `tela-dinheiro.js`.
 
-- **Orçamento e cobrança em imagem** (`pintar`): foto, nome, preço e logo em 1080 px de largura; na cobrança, também o QR Code. O orçamento tem quantidade: com 2 ou mais, mostra "3 × Nome", o preço de cada uma e o total. O link do WhatsApp só leva texto; por isso a página copia a imagem ao abrir o WhatsApp, e há os botões de baixar (`downloads`) e copiar.
+- **Orçamento e cobrança em imagem** (`pintar`): foto, nome, preço e logo em 1080 px de largura; na cobrança, também o QR Code. O orçamento tem quantidade: com 2 ou mais, mostra "3 × Nome", o preço de cada uma e o total. O dono pode mudar ali o valor da peça (`cada`) ou fechar o total (`fechado`), só naquele orçamento; a peça salva não muda, e total que não divide certo sai sem o valor de cada uma. O link do WhatsApp só leva texto; por isso a página copia a imagem ao abrir o WhatsApp, e há os botões de baixar (`downloads`) e copiar.
 - **Pix**: `Financeiro3D.pix` monta o "copia e cola" (BR Code estático, com o valor). O banco não avisa a página: o dono toca em "Já recebi".
 - **Cartão**: usa o link do dono. Só o da InfinitePay (`pay.infinitepay.io/<nome>`) leva o valor no endereço; nos outros, o cliente digita. A taxa é a do canal "Cartão", em "Meus custos".
 - **O mês** (`resumir`): vale o dia em que a venda foi paga. Por padrão, filamento, energia, impressora e embalagem saem do cálculo de cada peça vendida, e a compra anotada desses tipos não soma de novo; o dono pode trocar para contar só o que anota. O trabalho dele não é gasto.
