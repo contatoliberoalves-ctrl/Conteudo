@@ -41,3 +41,10 @@ Primeira metade da cena, 15 s, 768×1344, feita no Canva (`create-video`, guia `
 - Legendas e folha da regra em `scripts/legendas_e_folha.js`; montagem em `scripts/montar.py` (roda dentro de `saida/`, com a pasta das imagens e a pasta do `espia.mkv` como argumentos). Trilha instrumental gerada no ElevenLabs; vozes, no Canva.
 - Falas finais: "Pra falar com o meu cliente, eu nem preciso de procuração." / "E ela serve pra quê, então?" / "Pra ver investigação em sigilo. Aí precisa." / folha da regra / "Tá. Mas eu fico junto." / "Fica não, doutor. A conversa é reservada." / "Ei! Essa sala é minha!" / "Nem com procuração, doutor."
 - Passou do limite de 40 s da bíblia em 4,6 s. Primeiro lugar para cortar: a folha (3,6 s) e o silêncio final.
+
+## Versão 2, com mais ação (30/12/2026)
+`saida/episodio-01-v2.mp4`, 38,5 s. O Líbero pediu mais ação e um vídeo mais atrativo.
+- Abertura nova no Canva (`acao-1`): ele entra correndo com papéis voando, o delegado bate a folha no balcão, aponta a porta. Pose grande, câmera em movimento e um gesto por plano funcionaram de primeira.
+- O resto da versão 1 foi remontado em `scripts/montar_v2.py`: cortes curtos, zoom, tremor nas batidas, efeitos de som, trilha de perseguição que para no "Com a procura..." e folha da regra em dois tempos. Gancho escrito no começo.
+- O Canva pausou o uso de IA antes das outras duas cenas. Faltam: (2) ele pega a folha no ar, bate no balcão e mostra a pasta amarrada; (3) os dois correm até a porta, ele entra e fecha, o delegado freia na porta.
+- No ElevenLabs, o separador de voz exige pelo menos 4,6 s de áudio.
