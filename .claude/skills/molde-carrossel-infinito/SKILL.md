@@ -7,6 +7,14 @@ description: Gera carrosséis de Instagram no molde "Carrossel Infinito" do @con
 
 Pasta: `moldes/carrossel-infinito/`. O visual está em `template.mjs` e **não deve ser alterado** para gerar posts; só se edita `dados.json`.
 
+## Visual v2 (padrão atual)
+
+Todo carrossel novo leva `"versao": 2` (sem `versao`, usa o visual antigo de `template-v1.mjs`, só para o `mapas-mentais-venda`).
+- Fundos `bg`: `papel`, `mata`, `limao`; nunca dois iguais seguidos. Fita ondulada contínua liga os slides.
+- Tipos: `capa` (`gancho`, `numero` opcional gigante, `title` com `==realce==`, `sub`), `texto` (`rotulo`, `title`, `frase`, `body`), `lista` (`items[{n?,t}]`), `versus` (`a`/`b` com `t` e `items`; `neutro: true` tira ✕/✓ quando não é certo x errado), `ficha` (`ref`, `rows[{k,v}]`, `alerta`), `macete` (`word`, `rows[{l,t}]`, `cols`), `prova` (`frase` na folha, `notas`), `fim` (`resumo[{k,v}]`, `title`, `body`).
+- Marcação: `**negrito**`, `==destaque==`, `\n`.
+- Capa: gancho concreto (número, provocação ou pergunta), nunca só o nome do tema.
+
 ## Passo a passo
 
 1. Leia `moldes/carrossel-infinito/README.md` (campos) e um carrossel de `dados.json` como exemplo.

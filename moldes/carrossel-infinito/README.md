@@ -1,4 +1,7 @@
-# Molde: Carrossel Infinito
+# Carrossel Infinito
+
+**Visual v2** (`"versao": 2`): campos na skill `.claude/skills/molde-carrossel-infinito/SKILL.md`. O visual antigo continua em `template-v1.mjs` para posts sem `versao`.
+
 
 Slides 1080×1350 desenhados numa faixa contínua (n × 1080 px) e recortados de 1080 em 1080, para que o trilho e as figuras atravessem a divisão entre slides.
 

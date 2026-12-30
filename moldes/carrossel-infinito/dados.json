@@ -1,2806 +1,2435 @@
 [
-  {
-    "id": "pecas-que-cairam",
-    "name": "Peças que caíram",
-    "tema": "Peças cobradas do 32º ao 46º Exame (Direito Constitucional)",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "O que caiu na peça",
-        "sub": "Do 32º ao 46º Exame: as peças que a FGV mais cobra."
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Ranking",
-        "title": "As que mais caem",
-        "items": [
-          {
-            "n": "4X",
-            "t": "**Mandado de segurança** (34º, 43º, 45º e o coletivo no 39º)"
-          },
-          {
-            "n": "3X",
-            "t": "**ADI** (35º, 36º e 40º)"
-          },
-          {
-            "n": "2X",
-            "t": "**ADC** (33º e 41º)"
-          },
-          {
-            "n": "2X",
-            "t": "**Reclamação constitucional** (32º e 42º)"
-          },
-          {
-            "n": "2X",
-            "t": "**Ação popular** (37º e 44º)"
-          },
-          {
-            "n": "1X",
-            "t": "**MI coletivo** (38º) e **ADPF** (46º)"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "01",
-        "ref": "Art. 5º, LXIX",
-        "title": "Mandado de segurança",
-        "rows": [
-          {
-            "k": "Exames",
-            "v": "34º, 39º (coletivo), 43º e 45º"
-          },
-          {
-            "k": "Pista",
-            "v": "“procedimento mais célere”, sem instrução probatória e sem honorários"
-          },
-          {
-            "k": "Endereço",
-            "v": "Juízo Cível ou de Fazenda Pública da Comarca X"
-          }
-        ],
-        "tip": "no 39º a impetrante era uma associação: MS coletivo (art. 5º, LXX, “b”)."
-      },
-      {
-        "type": "compare",
-        "bg": "dark",
-        "kicker": "Controle concentrado",
-        "title": "ADI, ADC ou ADPF?",
-        "cols": [
-          {
-            "title": "ADI · 35º, 36º e 40º",
-            "items": [
-              "Lei estadual (35º e 36º) ou federal (40º)",
-              "Pedido: declarar a inconstitucionalidade",
-              "Art. 102, I, “a”"
-            ]
-          },
-          {
-            "title": "ADC e ADPF",
-            "items": [
-              "ADC (33º e 41º): lei federal com controvérsia judicial",
-              "ADPF (46º): lei estadual de 1984, anterior à CF/88",
-              "Art. 102, § 1º, e Lei 9.882/99"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Também caíram",
-        "title": "Reclamação e ação popular",
-        "lead": "Reclamação (32º e 42º):",
-        "body": "ato administrativo que contraria súmula vinculante vai direto ao STF (art. 103-A, § 3º). **Ação popular (37º e 44º):** o cidadão ataca ato lesivo ao patrimônio público e à moralidade (art. 5º, LXXIII).",
-        "box": "Pista da ação popular no 44º: autora eleitora, precisa de instrução probatória e quer isenção de custas e sucumbência."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "MS",
-            "v": "4 vezes"
-          },
-          {
-            "k": "ADI",
-            "v": "3 vezes"
-          },
-          {
-            "k": "ADC",
-            "v": "2 vezes"
-          },
-          {
-            "k": "RCL",
-            "v": "2 vezes"
-          },
-          {
-            "k": "AP",
-            "v": "2 vezes"
-          }
-        ],
-        "title": "Treina essas 5",
-        "body": "Salva e comenta qual peça você aposta para o próximo exame."
-      }
-    ],
-    "icone": "documento",
-    "icones": [
-      "grafico",
-      "coluna"
-    ],
-    "legenda": "O que caiu na peça. Do 32º ao 46º Exame: as peças que a FGV mais cobra.\n\nNo carrossel:\nAs que mais caem\nMandado de segurança\nADI, ADC ou ADPF?\nReclamação e ação popular\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "remedios-constitucionais",
-    "name": "Remédios constitucionais",
-    "tema": "Remédios constitucionais (art. 5º, LXVIII a LXXIII)",
-    "seams": [
-      1,
-      3
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Remédios constitucionais",
-        "sub": "O que cada um protege e quando usar."
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Conceito",
-        "title": "Cada um protege uma coisa",
-        "items": [
-          {
-            "n": "HC",
-            "t": "**Liberdade de locomoção** (LXVIII)"
-          },
-          {
-            "n": "MS",
-            "t": "**Direito líquido e certo** não amparado por HC ou HD (LXIX)"
-          },
-          {
-            "n": "MI",
-            "t": "**Falta de norma regulamentadora** que inviabiliza um direito (LXXI)"
-          },
-          {
-            "n": "HD",
-            "t": "**Informações pessoais** em bancos de dados (LXXII)"
-          },
-          {
-            "n": "AP",
-            "t": "**Patrimônio público**, moralidade, meio ambiente e patrimônio histórico e cultural (LXXIII)"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "01",
-        "ref": "Art. 5º, LXIX",
-        "title": "Mandado de segurança",
-        "rows": [
-          {
-            "k": "Protege",
-            "v": "Direito líquido e certo, provado de plano"
-          },
-          {
-            "k": "Contra",
-            "v": "Ilegalidade ou abuso de poder de autoridade pública"
-          },
-          {
-            "k": "Prazo",
-            "v": "120 dias da ciência do ato (Lei 12.016/09, art. 23)"
-          }
-        ],
-        "tip": "o MS é residual. Se o caso é de HC ou HD, não cabe MS."
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "02",
-        "ref": "Art. 5º, LXXIII",
-        "title": "Ação popular",
-        "rows": [
-          {
-            "k": "Quem",
-            "v": "Qualquer cidadão (eleitor)"
-          },
-          {
-            "k": "Objeto",
-            "v": "Anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural"
-          },
-          {
-            "k": "Custas",
-            "v": "Isento, salvo comprovada má-fé"
-          }
-        ],
-        "tip": "pessoa jurídica não pode propor ação popular (Súmula 365 do STF)."
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "Não confunda",
-        "title": "MI x ADO",
-        "cols": [
-          {
-            "title": "Mandado de injunção",
-            "items": [
-              "Art. 5º, LXXI",
-              "Controle difuso, caso concreto",
-              "Proposto por quem é prejudicado pela falta da norma"
-            ]
-          },
-          {
-            "title": "ADO",
-            "items": [
-              "Art. 103, § 2º",
-              "Controle concentrado, no STF",
-              "Só os legitimados do art. 103"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "HC",
-            "v": "liberdade de locomoção"
-          },
-          {
-            "k": "MS",
-            "v": "direito líquido e certo"
-          },
-          {
-            "k": "MI",
-            "v": "falta de norma"
-          },
-          {
-            "k": "HD",
-            "v": "dados pessoais"
-          },
-          {
-            "k": "AP",
-            "v": "patrimônio público"
-          }
-        ],
-        "title": "Salva pra revisar",
-        "body": "E manda pra quem vai fazer a 2ª fase com você."
-      }
-    ],
-    "icone": "escudo",
-    "icones": [
-      "escudo",
-      "balanca"
-    ],
-    "legenda": "Remédios constitucionais. O que cada um protege e quando usar.\n\nNo carrossel:\nCada um protege uma coisa\nMandado de segurança\nAção popular\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "controle-concentrado",
-    "name": "Controle concentrado",
-    "tema": "ADI, ADC, ADO e ADPF",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Controle concentrado",
-        "sub": "ADI, ADC, ADO e ADPF direto ao ponto.",
-        "ts": 150
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Conceito",
-        "title": "Quem julga?",
-        "lead": "O STF, originariamente.",
-        "body": "É controle abstrato: discute-se a lei em tese, sem caso concreto. ADI e ADC estão no art. 102, I, “a”; a ADO, no art. 103, § 2º; a ADPF, no art. 102, § 1º.",
-        "box": "ADI e ADC: eficácia contra todos e efeito vinculante (art. 102, § 2º)."
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "01",
-        "ref": "Art. 102, I, “a”",
-        "title": "ADI",
-        "rows": [
-          {
-            "k": "Objeto",
-            "v": "Lei ou ato normativo federal ou estadual"
-          },
-          {
-            "k": "Pedido",
-            "v": "Declaração de inconstitucionalidade"
-          }
-        ],
-        "tip": "lei municipal não é objeto de ADI no STF. O caminho é a ADPF."
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "02",
-        "ref": "Art. 102, I, “a”",
-        "title": "ADC",
-        "rows": [
-          {
-            "k": "Objeto",
-            "v": "Lei ou ato normativo federal"
-          },
-          {
-            "k": "Requisito",
-            "v": "Relevante controvérsia judicial (Lei 9.868/99, art. 14, III)"
-          }
-        ],
-        "tip": "não cabe ADC de lei estadual: só federal."
-      },
-      {
-        "type": "compare",
-        "bg": "dark",
-        "kicker": "Não confunda",
-        "title": "ADO x ADPF",
-        "cols": [
-          {
-            "title": "ADO · art. 103, § 2º",
-            "items": [
-              "Omissão que impede a efetividade de norma constitucional",
-              "Dá ciência ao Poder competente",
-              "Órgão administrativo: 30 dias"
-            ]
-          },
-          {
-            "title": "ADPF · art. 102, § 1º",
-            "items": [
-              "Descumprimento de preceito fundamental",
-              "Subsidiária (Lei 9.882/99, art. 4º, § 1º)",
-              "Cabe contra lei municipal e anterior à CF/88"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "ADI",
-            "v": "lei federal ou estadual"
-          },
-          {
-            "k": "ADC",
-            "v": "só lei federal"
-          },
-          {
-            "k": "ADO",
-            "v": "omissão"
-          },
-          {
-            "k": "ADPF",
-            "v": "subsidiária"
-          }
-        ],
-        "title": "Salva e revisa",
-        "body": "Comenta qual dessas mais te confunde."
-      }
-    ],
-    "icone": "coluna",
-    "icones": [
-      "martelo",
-      "balanca"
-    ],
-    "legenda": "Controle concentrado. ADI, ADC, ADO e ADPF direto ao ponto.\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "legitimados-art-103",
-    "name": "Legitimados do art. 103",
-    "tema": "Quem pode propor ADI, ADC, ADO e ADPF",
-    "seams": [
-      1,
-      3
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Quem pode propor ADI?",
-        "sub": "Os 9 legitimados do art. 103 e a pertinência temática."
-      },
-      {
-        "type": "mnemo",
-        "bg": "mint",
-        "kicker": "Macete",
-        "word": "3 · 3 · 3",
-        "cols": "1fr",
-        "rows": [
-          {
-            "l": "3",
-            "t": "**Pessoas**: Presidente da República, Governador e PGR"
-          },
-          {
-            "l": "3",
-            "t": "**Mesas**: do Senado, da Câmara e da Assembleia Legislativa (ou Câmara Legislativa do DF)"
-          },
-          {
-            "l": "3",
-            "t": "**Entidades**: Conselho Federal da OAB, partido político e confederação sindical ou entidade de classe nacional"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Legitimados universais",
-        "title": "Não provam interesse",
-        "items": [
-          {
-            "n": "I",
-            "t": "Presidente da República"
-          },
-          {
-            "n": "II",
-            "t": "Mesa do Senado Federal"
-          },
-          {
-            "n": "III",
-            "t": "Mesa da Câmara dos Deputados"
-          },
-          {
-            "n": "VI",
-            "t": "Procurador-Geral da República"
-          },
-          {
-            "n": "VII",
-            "t": "Conselho Federal da OAB"
-          },
-          {
-            "n": "VIII",
-            "t": "Partido político com representação no Congresso"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Legitimados especiais",
-        "title": "Pertinência temática",
-        "lead": "Precisam mostrar que a norma atinge seus interesses:",
-        "body": "Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF (IV), Governador de Estado ou do DF (V) e confederação sindical ou entidade de classe de âmbito nacional (IX).",
-        "box": "Sem ligação entre a norma e as finalidades do autor, a ação não é conhecida."
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "VIII",
-        "ref": "Art. 103, VIII",
-        "title": "Partido político",
-        "rows": [
-          {
-            "k": "Requisito",
-            "v": "Representação no Congresso Nacional"
-          },
-          {
-            "k": "Momento",
-            "v": "Aferida na propositura: perder a bancada depois não prejudica a ação"
-          },
-          {
-            "k": "Quem assina",
-            "v": "O diretório nacional"
-          }
-        ],
-        "tip": "diretório estadual ou municipal não tem legitimidade."
-      },
-      {
-        "type": "cta",
-        "bg": "light",
-        "summary": [
-          {
-            "k": "3",
-            "v": "pessoas"
-          },
-          {
-            "k": "3",
-            "v": "mesas"
-          },
-          {
-            "k": "3",
-            "v": "entidades"
-          }
-        ],
-        "title": "Salva o macete",
-        "body": "E envia pra quem sempre esquece um legitimado."
-      }
-    ],
-    "icone": "pessoas",
-    "icones": [
-      "pessoas",
-      "alvo"
-    ],
-    "legenda": "Quem pode propor ADI? Os 9 legitimados do art. 103 e a pertinência temática.\n\nNo carrossel:\nNão provam interesse\nPertinência temática\nPartido político\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "nacionalidade",
-    "name": "Nacionalidade",
-    "tema": "Brasileiro nato x naturalizado (art. 12)",
-    "seams": [
-      1,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Nato ou naturalizado?",
-        "sub": "O que muda entre eles no art. 12 da CF."
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "Conceito",
-        "title": "Nato x naturalizado",
-        "cols": [
-          {
-            "title": "Natos · art. 12, I",
-            "items": [
-              "Nasceu no Brasil, salvo pais estrangeiros a serviço do seu país",
-              "Nasceu fora, filho de brasileiro a serviço do Brasil",
-              "Nasceu fora, filho de brasileiro, com registro ou opção"
-            ]
-          },
-          {
-            "title": "Naturalizados · art. 12, II",
-            "items": [
-              "Países de língua portuguesa: 1 ano de residência e idoneidade moral",
-              "Demais: mais de 15 anos de residência e sem condenação penal"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "mnemo",
-        "bg": "mint",
-        "kicker": "Privativos de nato · art. 12, § 3º",
-        "word": "MP3.COM",
-        "cols": "1fr",
-        "rows": [
-          {
-            "l": "M",
-            "t": "Ministro do STF"
-          },
-          {
-            "l": "P",
-            "t": "Presidente e Vice-Presidente da República"
-          },
-          {
-            "l": "P",
-            "t": "Presidente da Câmara dos Deputados"
-          },
-          {
-            "l": "P",
-            "t": "Presidente do Senado Federal"
-          },
-          {
-            "l": "C",
-            "t": "Carreira diplomática"
-          },
-          {
-            "l": "O",
-            "t": "Oficial das Forças Armadas"
-          },
-          {
-            "l": "M",
-            "t": "Ministro de Estado da Defesa"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "LI",
-        "ref": "Art. 5º, LI e LII",
-        "title": "Extradição",
-        "rows": [
-          {
-            "k": "Nato",
-            "v": "Nunca é extraditado"
-          },
-          {
-            "k": "Naturalizado",
-            "v": "Só por crime comum anterior à naturalização ou tráfico de drogas comprovado"
-          },
-          {
-            "k": "Estrangeiro",
-            "v": "Nunca por crime político ou de opinião"
-          }
-        ],
-        "tip": "quem julga o pedido de extradição é o STF (art. 102, I, “g”)."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Art. 12, § 2º",
-        "title": "Sem distinção",
-        "lead": "A lei não pode diferenciar natos e naturalizados.",
-        "body": "Só a própria Constituição pode, como nos cargos privativos e na extradição.",
-        "box": "Na prova: distinção criada por lei, e não pela CF, é inconstitucional."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Nato",
-            "v": "art. 12, I"
-          },
-          {
-            "k": "Naturalizado",
-            "v": "art. 12, II"
-          },
-          {
-            "k": "MP3.COM",
-            "v": "cargos privativos"
-          },
-          {
-            "k": "Extradição",
-            "v": "art. 5º, LI"
-          }
-        ],
-        "title": "Salva pra revisar",
-        "body": "E marca quem confunde nato com naturalizado."
-      }
-    ],
-    "icone": "passaporte",
-    "icones": [
-      "passaporte",
-      "balanca"
-    ],
-    "legenda": "Nato ou naturalizado? O que muda entre eles no art. 12 da CF.\n\nNo carrossel:\nNato x naturalizado\nPrivativos de nato · art. 12, § 3º\nExtradição\nSem distinção\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "direitos-politicos",
-    "name": "Direitos políticos",
-    "tema": "Idade mínima, alistamento, perda e suspensão (arts. 14 e 15)",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Quem pode ser votado?",
-        "sub": "Idades mínimas, perda e suspensão dos direitos políticos."
-      },
-      {
-        "type": "list",
-        "bg": "dark",
-        "kicker": "Condição de elegibilidade",
-        "title": "Idade por cargo",
-        "items": [
-          {
-            "n": "35",
-            "t": "**Presidente**, Vice-Presidente e **Senador**"
-          },
-          {
-            "n": "30",
-            "t": "**Governador** e Vice-Governador"
-          },
-          {
-            "n": "21",
-            "t": "**Deputados**, Prefeito, Vice-Prefeito e juiz de paz"
-          },
-          {
-            "n": "18",
-            "t": "**Vereador**"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "mint",
-        "kicker": "Alistamento e voto · art. 14, §§ 1º e 2º",
-        "title": "Obrigatório x facultativo",
-        "cols": [
-          {
-            "title": "Obrigatório",
-            "items": [
-              "Maiores de 18 anos",
-              "Não se alistam: estrangeiros e conscritos no serviço militar obrigatório"
-            ]
-          },
-          {
-            "title": "Facultativo",
-            "items": [
-              "Analfabetos",
-              "Maiores de 70 anos",
-              "Entre 16 e 18 anos"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Art. 15",
-        "title": "Cassação? Nunca.",
-        "lead": "A CF proíbe a cassação de direitos políticos.",
-        "body": "Só cabe perda ou suspensão nos casos do art. 15: cancelamento da naturalização, incapacidade civil absoluta, condenação criminal transitada em julgado, recusa de obrigação a todos imposta e improbidade."
-      },
-      {
-        "type": "compare",
-        "bg": "dark",
-        "kicker": "Não confunda",
-        "title": "Perda x suspensão",
-        "cols": [
-          {
-            "title": "Perda",
-            "items": [
-              "Cancelamento da naturalização por sentença transitada em julgado (I)",
-              "Recusa de obrigação a todos imposta (IV), para parte da doutrina"
-            ]
-          },
-          {
-            "title": "Suspensão",
-            "items": [
-              "Incapacidade civil absoluta (II)",
-              "Condenação criminal, enquanto durarem os efeitos (III)",
-              "Improbidade administrativa (V)"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "35",
-            "v": "Presidente e Senador"
-          },
-          {
-            "k": "30",
-            "v": "Governador"
-          },
-          {
-            "k": "21",
-            "v": "Deputado e Prefeito"
-          },
-          {
-            "k": "18",
-            "v": "Vereador"
-          }
-        ],
-        "title": "Salva e revisa",
-        "body": "Envia pra quem vai fazer a 2ª fase com você."
-      }
-    ],
-    "icone": "urna",
-    "icones": [
-      "urna",
-      "alerta"
-    ],
-    "legenda": "Quem pode ser votado? Idades mínimas, perda e suspensão dos direitos políticos.\n\nNo carrossel:\nIdade por cargo\nObrigatório x facultativo\nCassação? Nunca.\nPerda x suspensão\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "competencias-legislativas",
-    "name": "Competências legislativas",
-    "tema": "Privativa (art. 22), concorrente (art. 24) e municipal (art. 30)",
-    "seams": [
-      2,
-      5
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "mint",
-        "align": "flex-start",
-        "title": "Quem legisla sobre o quê?",
-        "sub": "União, Estados e Municípios com dois macetes."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Conceito",
-        "title": "Privativa x concorrente",
-        "lead": "Privativa (art. 22):",
-        "body": "só a União legisla, mas lei complementar pode autorizar os Estados em questões específicas. **Concorrente (art. 24):** a União faz as normas gerais e os Estados suplementam."
-      },
-      {
-        "type": "mnemo",
-        "bg": "light",
-        "kicker": "Privativa da União · art. 22, I",
-        "word": "CAPACETE DE PM",
-        "cols": "1fr 1fr",
-        "rows": [
-          {
-            "l": "C",
-            "t": "Civil"
-          },
-          {
-            "l": "A",
-            "t": "Agrário"
-          },
-          {
-            "l": "P",
-            "t": "Penal"
-          },
-          {
-            "l": "A",
-            "t": "Aeronáutico"
-          },
-          {
-            "l": "C",
-            "t": "Comercial"
-          },
-          {
-            "l": "E",
-            "t": "Eleitoral"
-          },
-          {
-            "l": "T",
-            "t": "Trabalho"
-          },
-          {
-            "l": "E",
-            "t": "Espacial"
-          },
-          {
-            "l": "P",
-            "t": "Processual"
-          },
-          {
-            "l": "M",
-            "t": "Marítimo"
-          }
-        ]
-      },
-      {
-        "type": "mnemo",
-        "bg": "mint",
-        "kicker": "Concorrente · art. 24, I e II",
-        "word": "PUFETO",
-        "cols": "1fr 1fr",
-        "rows": [
-          {
-            "l": "P",
-            "t": "Penitenciário"
-          },
-          {
-            "l": "U",
-            "t": "Urbanístico"
-          },
-          {
-            "l": "F",
-            "t": "Financeiro"
-          },
-          {
-            "l": "E",
-            "t": "Econômico"
-          },
-          {
-            "l": "T",
-            "t": "Tributário"
-          },
-          {
-            "l": "O",
-            "t": "Orçamento"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "dark",
-        "kicker": "Art. 24, §§ 1º a 4º",
-        "title": "Como funciona",
-        "items": [
-          {
-            "n": "1",
-            "t": "A União edita **normas gerais**"
-          },
-          {
-            "n": "2",
-            "t": "Os Estados **suplementam**"
-          },
-          {
-            "n": "3",
-            "t": "Sem lei federal, o Estado tem **competência plena**"
-          },
-          {
-            "n": "4",
-            "t": "Lei federal posterior **suspende a eficácia** da estadual no que for contrária"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "30",
-        "ref": "Art. 30, I e II",
-        "title": "Municípios",
-        "rows": [
-          {
-            "k": "Legislam",
-            "v": "Sobre assuntos de interesse local"
-          },
-          {
-            "k": "Suplementam",
-            "v": "A legislação federal e estadual, no que couber"
-          },
-          {
-            "k": "Exemplo",
-            "v": "Horário do comércio local (Súmula Vinculante 38)"
-          }
-        ],
-        "tip": "horário de atendimento bancário é da União (Súmula 19 do STJ)."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Capacete de PM",
-            "v": "art. 22"
-          },
-          {
-            "k": "PUFETO",
-            "v": "art. 24"
-          },
-          {
-            "k": "Interesse local",
-            "v": "art. 30"
-          }
-        ],
-        "title": "Salva os macetes",
-        "body": "Comenta qual competência mais te pega na prova."
-      }
-    ],
-    "icone": "camadas",
-    "icones": [
-      "documento",
-      "casa"
-    ],
-    "legenda": "Quem legisla sobre o quê? União, Estados e Municípios com dois macetes.\n\nNo carrossel:\nPrivativa x concorrente\nPrivativa da União · art. 22, I\nConcorrente · art. 24, I e II\nComo funciona\nMunicípios\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "intervencao-federal",
-    "name": "Intervenção federal",
-    "tema": "Hipóteses, iniciativa e controle (arts. 34 a 36)",
-    "seams": [
-      1,
-      3
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Intervenção federal",
-        "sub": "Quando a União pode intervir nos Estados."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Regra",
-        "title": "Exceção, não regra",
-        "lead": "A União não intervirá nos Estados nem no DF,",
-        "body": "salvo nas hipóteses do art. 34. Quem decreta e executa a intervenção é o **Presidente da República** (art. 84, X)."
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "Art. 34",
-        "title": "Hipóteses",
-        "items": [
-          {
-            "n": "I·II",
-            "t": "Manter a **integridade nacional** e repelir **invasão**"
-          },
-          {
-            "n": "III",
-            "t": "Pôr termo a grave comprometimento da **ordem pública**"
-          },
-          {
-            "n": "IV",
-            "t": "Garantir o livre exercício dos **Poderes**"
-          },
-          {
-            "n": "V",
-            "t": "Reorganizar as **finanças** da unidade"
-          },
-          {
-            "n": "VI",
-            "t": "Prover a execução de **lei federal ou decisão judicial**"
-          },
-          {
-            "n": "VII",
-            "t": "Assegurar os **princípios sensíveis**"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "dark",
-        "kicker": "Art. 36",
-        "title": "Quem provoca?",
-        "cols": [
-          {
-            "title": "Solicitação ou requisição",
-            "items": [
-              "Poder coacto ou impedido solicita (inciso IV)",
-              "Coação contra o Judiciário: requisição do STF",
-              "Ordem judicial descumprida: requisição do STF, STJ ou TSE"
-            ]
-          },
-          {
-            "title": "Representação do PGR",
-            "items": [
-              "Princípios sensíveis e recusa à execução de lei federal",
-              "Julgada pelo STF: é a ADI interventiva"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "24H",
-        "ref": "Art. 36, §§ 1º e 3º",
-        "title": "Controle político",
-        "rows": [
-          {
-            "k": "Regra",
-            "v": "O decreto vai ao Congresso Nacional em 24 horas"
-          },
-          {
-            "k": "Dispensa",
-            "v": "Art. 34, VI e VII, se bastar suspender o ato impugnado"
-          },
-          {
-            "k": "Emendas",
-            "v": "A CF não pode ser emendada durante a intervenção (art. 60, § 1º)"
-          }
-        ],
-        "tip": "a União não intervém em Município de Estado; quem intervém é o Estado (art. 35)."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Decreta",
-            "v": "Presidente"
-          },
-          {
-            "k": "Controla",
-            "v": "Congresso, em 24 h"
-          },
-          {
-            "k": "Sensíveis",
-            "v": "ADI interventiva"
-          }
-        ],
-        "title": "Salva pra revisar",
-        "body": "Envia pra quem está estudando organização do Estado."
-      }
-    ],
-    "icone": "bandeira",
-    "icones": [
-      "bandeira",
-      "martelo"
-    ],
-    "legenda": "Intervenção federal. Quando a União pode intervir nos Estados.\n\nNo carrossel:\nExceção, não regra\nQuem provoca?\nControle político\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "estado-de-defesa-x-sitio",
-    "name": "Estado de defesa x sítio",
-    "tema": "Estado de defesa e estado de sítio (arts. 136 a 139)",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Defesa x sítio",
-        "sub": "Quem decreta, quem autoriza e por quanto tempo."
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "01",
-        "ref": "Art. 136",
-        "title": "Estado de defesa",
-        "rows": [
-          {
-            "k": "Quando",
-            "v": "Ordem pública ou paz social ameaçadas, em locais restritos, ou calamidade de grandes proporções"
-          },
-          {
-            "k": "Prazo",
-            "v": "Até 30 dias, prorrogável uma vez"
-          },
-          {
-            "k": "Controle",
-            "v": "Decreto vai ao CN em 24 horas; o CN decide em 10 dias"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "02",
-        "ref": "Art. 137",
-        "title": "Estado de sítio",
-        "rows": [
-          {
-            "k": "Quando",
-            "v": "Comoção grave nacional, ineficácia do estado de defesa, guerra ou agressão estrangeira"
-          },
-          {
-            "k": "Prazo",
-            "v": "30 dias por vez ou enquanto durar a guerra"
-          },
-          {
-            "k": "Controle",
-            "v": "Autorização prévia do CN, por maioria absoluta"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "A diferença que cai",
-        "title": "Antes ou depois?",
-        "cols": [
-          {
-            "title": "Estado de defesa",
-            "items": [
-              "O Presidente decreta e o CN aprecia depois",
-              "Locais restritos e determinados"
-            ]
-          },
-          {
-            "title": "Estado de sítio",
-            "items": [
-              "O CN autoriza antes do decreto",
-              "O decreto indica as áreas abrangidas (art. 138)"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Nos dois",
-        "title": "Pontos em comum",
-        "lead": "O Presidente ouve o Conselho da República e o Conselho de Defesa Nacional,",
-        "body": "mas a opinião deles não vincula. E a CF não pode ser emendada durante estado de defesa ou de sítio (art. 60, § 1º)."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Defesa",
-            "v": "controle posterior"
-          },
-          {
-            "k": "Sítio",
-            "v": "autorização prévia"
-          },
-          {
-            "k": "Prazo",
-            "v": "30 dias"
-          }
-        ],
-        "title": "Salva e compartilha",
-        "body": "Comenta: defesa ou sítio, qual mais te confunde?"
-      }
-    ],
-    "icone": "alerta",
-    "icones": [
-      "escudo",
-      "relogio"
-    ],
-    "legenda": "Defesa x sítio. Quem decreta, quem autoriza e por quanto tempo.\n\nNo carrossel:\nEstado de defesa\nEstado de sítio\nAntes ou depois?\nPontos em comum\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "placar-controle-x-remedios",
-    "name": "Placar: controle x remédios",
-    "tema": "Dados das peças do 32º ao 46º Exame, por família",
-    "seams": [
-      1,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Controle x remédios",
-        "sub": "O placar das peças do 32º ao 46º Exame."
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Linha do tempo",
-        "title": "Exame a exame",
-        "items": [
-          {
-            "n": "32–34",
-            "t": "**Reclamação**, **ADC**, **MS**"
-          },
-          {
-            "n": "35–37",
-            "t": "**ADI**, **ADI**, **ação popular**"
-          },
-          {
-            "n": "38–40",
-            "t": "**MI coletivo**, **MS coletivo**, **ADI**"
-          },
-          {
-            "n": "41–43",
-            "t": "**ADC**, **reclamação**, **MS**"
-          },
-          {
-            "n": "44–46",
-            "t": "**Ação popular**, **MS**, **ADPF**"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "mint",
-        "kicker": "O placar",
-        "title": "7 x 6 x 2",
-        "cols": [
-          {
-            "title": "Remédios · 7",
-            "items": [
-              "MS: 4 (um coletivo)",
-              "Ação popular: 2",
-              "MI coletivo: 1",
-              "Art. 5º, LXIX a LXXIII"
-            ]
-          },
-          {
-            "title": "Controle · 6 + RCL 2",
-            "items": [
-              "ADI: 3 · ADC: 2 · ADPF: 1",
-              "Art. 102, I, “a”, e § 1º",
-              "Reclamação: 2 (art. 103-A, § 3º)"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "MS",
-        "ref": "Art. 5º, LXIX",
-        "title": "A peça do período",
-        "rows": [
-          {
-            "k": "Vezes",
-            "v": "4 em 15 exames (34º, 39º, 43º e 45º)"
-          },
-          {
-            "k": "Intervalo",
-            "v": "Caiu no 43º e voltou no 45º"
-          },
-          {
-            "k": "Coletivo",
-            "v": "No 39º, por associação (art. 5º, LXX, “b”)"
-          }
-        ],
-        "tip": "a ADI caiu em dois exames seguidos (35º e 36º): peça que acabou de cair pode voltar."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Não caíram de 32 a 46",
-        "title": "Não abandone",
-        "lead": "HC, habeas data, ACP, RE, ROC e procedimento comum",
-        "body": "não apareceram nesses 15 exames, mas seguem no edital. **Treine todas**, com mais repetições nas que mais caem.",
-        "box": "Dado mostra tendência, não garante a próxima peça."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Remédios",
-            "v": "7 peças"
-          },
-          {
-            "k": "Controle",
-            "v": "6 peças"
-          },
-          {
-            "k": "Reclamação",
-            "v": "2 peças"
-          },
-          {
-            "k": "MS",
-            "v": "o campeão"
-          }
-        ],
-        "title": "Salva o placar",
-        "body": "E comenta qual família você aposta para o próximo exame."
-      }
-    ],
-    "icone": "grafico",
-    "icones": [
-      "grafico",
-      "trofeu"
-    ],
-    "legenda": "Controle x remédios. O placar das peças do 32º ao 46º Exame.\n\nNo carrossel:\nExame a exame\nA peça do período\nNão abandone\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "grifar-para-se-salvar",
-    "name": "Grifar para se salvar",
-    "tema": "Técnica de estudo: grifos no caso da peça",
-    "seams": [
-      2
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Grifar para se salvar",
-        "sub": "O que grifar no caso para achar a peça certa."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Por quê?",
-        "title": "O rascunho é seu",
-        "lead": "A folha com o caso não é entregue como resposta.",
-        "body": "Então dá para fazer **riscos e anotações com tranquilidade**. Comece a grifar e circular na **2ª ou 3ª leitura**, nas palavras e frases que parecem relevantes."
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "O que grifar",
-        "title": "5 alvos",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Pessoas envolvidas** (entes, pessoas físicas)"
-          },
-          {
-            "n": "2",
-            "t": "**Questões de direito** (ex.: valores da administração violados, art. 37)"
-          },
-          {
-            "n": "3",
-            "t": "**Expressões que remetem ao problema**"
-          },
-          {
-            "n": "4",
-            "t": "**Informações da peça** (prazos, juízos)"
-          },
-          {
-            "n": "5",
-            "t": "**Informes do cliente** (para ver se é legitimado)"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "05",
-        "ref": "Art. 103, VIII",
-        "title": "Exemplo: o cliente",
-        "rows": [
-          {
-            "k": "Grifo",
-            "v": "“partido político com representação no Congresso”"
-          },
-          {
-            "k": "Leitura",
-            "v": "Legitimado universal para ADI e ADC"
-          },
-          {
-            "k": "Resultado",
-            "v": "O controle concentrado entra no radar"
-          }
-        ],
-        "tip": "informe do cliente sozinho não fecha a peça: cruze com juízo e pedido."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Seja coerente",
-        "title": "Menos é mais",
-        "lead": "Grifo sem sentido só confunde.",
-        "body": "Os grifos e círculos precisam ser **coerentes**, para facilitar a compreensão e dar **mais precisão para procurar a peça** que melhor se amolda ao caso."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Quando",
-            "v": "2ª ou 3ª leitura"
-          },
-          {
-            "k": "O quê",
-            "v": "pessoas, direito, peça, cliente"
-          },
-          {
-            "k": "Como",
-            "v": "com coerência"
-          }
-        ],
-        "title": "Salva pra revisar",
-        "body": "E envia pra quem grifa o caso inteiro de amarelo."
-      }
-    ],
-    "icone": "marcador",
-    "icones": [
-      "marcador"
-    ],
-    "legenda": "Grifar para se salvar. O que grifar no caso para achar a peça certa.\n\nNo carrossel:\nO rascunho é seu\nExemplo: o cliente\nMenos é mais\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "tecnica-de-exclusao",
-    "name": "Técnica de exclusão",
-    "tema": "Técnica de estudo: excluir peças até sobrar uma",
-    "seams": [
-      1,
-      3
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Técnica de exclusão",
-        "sub": "Na dúvida sobre a peça, compare e elimine."
-      },
-      {
-        "type": "text",
-        "bg": "mint",
-        "kicker": "Como funciona",
-        "title": "Compatibilidade",
-        "lead": "Você compara os termos e circunstâncias do caso",
-        "body": "com as **características principais de cada peça** e verifica o que é compatível. O que não bate, sai."
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "STF",
-        "ref": "Art. 102, I, “a”",
-        "title": "Exemplo prático",
-        "rows": [
-          {
-            "k": "Caso",
-            "v": "Lei inconstitucional questionada no STF, em controle concentrado"
-          },
-          {
-            "k": "Exclua",
-            "v": "Remédios constitucionais, recursos e peças à parte"
-          },
-          {
-            "k": "Sobra",
-            "v": "ADI, ADC, ADO ou ADPF"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "dark",
-        "kicker": "Exclua assim",
-        "title": "Pistas rápidas",
-        "items": [
-          {
-            "n": "Réu",
-            "t": "Cliente se defende de processo: **contestação ou reconvenção**"
-          },
-          {
-            "n": "Omissão",
-            "t": "Omissão a suprir: **MI ou ADO** (art. 5º, LXXI, e art. 103, § 2º)"
-          },
-          {
-            "n": "Opinião",
-            "t": "Pediram opinião fundamentada: **parecer**"
-          },
-          {
-            "n": "Foro",
-            "t": "Sem foro por prerrogativa: saem quase todos os remédios"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Não é nenhuma?",
-        "title": "Residual",
-        "lead": "Excluiu tudo e nada encaixou?",
-        "body": "É **ação de procedimento comum**.",
-        "box": "Ela é a peça residual: entra quando nenhuma específica cabe."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "1",
-            "v": "compare o caso"
-          },
-          {
-            "k": "2",
-            "v": "exclua o que não bate"
-          },
-          {
-            "k": "3",
-            "v": "nada? procedimento comum"
-          }
-        ],
-        "title": "Salva a técnica",
-        "body": "E comenta qual dupla de peças mais te confunde."
-      }
-    ],
-    "icone": "filtro",
-    "icones": [
-      "lupa",
-      "filtro"
-    ],
-    "legenda": "Técnica de exclusão. Na dúvida sobre a peça, compare e elimine.\n\nNo carrossel:\nCompatibilidade\nExemplo prático\nPistas rápidas\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "palavras-chave-da-banca",
-    "name": "Palavras-chave da banca",
-    "tema": "Técnica de estudo: a palavra que indica a peça",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "mint",
-        "align": "flex-start",
-        "title": "Palavras-chave da banca",
-        "sub": "A FGV sempre deixa uma pista da peça no enunciado."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Por quê?",
-        "title": "Prova à prova de recurso",
-        "lead": "Para evitar recursos, a banca coloca",
-        "body": "no mínimo **uma palavra ou expressão que impossibilita o ajuizamento de outras peças**. Você **consegue** saber qual é a peça."
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "Exemplo 1",
-        "title": "MI ou ADO?",
-        "cols": [
-          {
-            "title": "MI · art. 5º, LXXI",
-            "items": [
-              "Omissão que inviabiliza direito",
-              "Caso concreto do cliente"
-            ]
-          },
-          {
-            "title": "ADO · art. 103, § 2º",
-            "items": [
-              "Aparece “controle concentrado”",
-              "Legitimado do art. 103"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "200",
-        "ref": "Art. 5º, LXX",
-        "title": "Exemplo 2: o prazo",
-        "rows": [
-          {
-            "k": "Dúvida",
-            "v": "ACP ou MS coletivo?"
-          },
-          {
-            "k": "Pista",
-            "v": "“Se passaram 200 dias”"
-          },
-          {
-            "k": "Leitura",
-            "v": "Passou o prazo de 120 dias do MS: é ACP"
-          }
-        ],
-        "tip": "o MS tem 120 dias (Lei 12.016/09, art. 23); a ACP, 5 anos."
-      },
-      {
-        "type": "text",
-        "bg": "mint",
-        "kicker": "E se eu não achar?",
-        "title": "Procure até achar",
-        "lead": "Geralmente é uma informação explícita no texto:",
-        "body": "**legitimados, juízo, prazo** ou uma **característica essencial da peça**."
-      },
-      {
-        "type": "cta",
-        "bg": "light",
-        "summary": [
-          {
-            "k": "Regra",
-            "v": "sempre há pista"
-          },
-          {
-            "k": "ADO",
-            "v": "“controle concentrado”"
-          },
-          {
-            "k": "ACP",
-            "v": "prazo do MS vencido"
-          }
-        ],
-        "title": "Salva e treina",
-        "body": "E envia pra quem ainda chuta a peça."
-      }
-    ],
-    "icone": "chave",
-    "icones": [
-      "chave",
-      "lupa"
-    ],
-    "legenda": "Palavras-chave da banca. A FGV sempre deixa uma pista da peça no enunciado.\n\nNo carrossel:\nProva à prova de recurso\nMI ou ADO?\nExemplo 2: o prazo\nProcure até achar\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "vade-mecum-clipes-e-remissoes",
-    "name": "Vade Mecum: clipes e remissões",
-    "tema": "Técnica de estudo: preparar o Vade Mecum",
-    "seams": [
-      1,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Clipes, grifos e remissões",
-        "sub": "Seu Vade Mecum pronto para achar tudo rápido."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "O básico",
-        "title": "Índice remissivo",
-        "lead": "É o “Google” que você pode levar pra prova.",
-        "body": "Tenha um Vade Mecum **de acordo com o edital** e com um **excelente índice remissivo**: nele você encontra as respostas das questões."
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "O segredo dos clipes",
-        "title": "Onde colocar",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Foro e competência** (ex.: art. 102 e art. 109)"
-          },
-          {
-            "n": "2",
-            "t": "**Recurso**: tem folha de rosto x não tem"
-          },
-          {
-            "n": "3",
-            "t": "**Pedidos** das peças"
-          },
-          {
-            "n": "4",
-            "t": "**Legitimados** (ex.: art. 103)"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "Marcações",
-        "title": "Grifo x remissão",
-        "cols": [
-          {
-            "title": "Grifo",
-            "items": [
-              "Marca-texto, lápis ou giz",
-              "Destaca o mais relevante",
-              "Ex.: os pedidos de uma peça"
-            ]
-          },
-          {
-            "title": "Remissão",
-            "items": [
-              "Citação a outro artigo ligado",
-              "Feita a lápis",
-              "Ex.: no art. 5º, LXIX, anote “Lei 12.016/09”"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Por quê?",
-        "title": "Pontos fracos",
-        "lead": "Clipe no ponto fraco",
-        "body": "faz você achar rápido as características para **comparar as peças**. Bônus: marcar as folhas dos **pedidos** ajuda no final da peça."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Índice",
-            "v": "seu Google"
-          },
-          {
-            "k": "Clipes",
-            "v": "foro, recurso, pedidos, legitimados"
-          },
-          {
-            "k": "Remissão",
-            "v": "a lápis"
-          }
-        ],
-        "title": "Salva o checklist",
-        "body": "E comenta quantos clipes tem o seu Vade Mecum."
-      }
-    ],
-    "icone": "livro",
-    "icones": [
-      "livro",
-      "clipe"
-    ],
-    "legenda": "Clipes, grifos e remissões. Seu Vade Mecum pronto para achar tudo rápido.\n\nNo carrossel:\nÍndice remissivo\nOnde colocar\nGrifo x remissão\nPontos fracos\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "como-treinar-com-as-provas",
-    "name": "Como treinar com as provas",
-    "tema": "Técnica de estudo: usar as provas da FGV (32º ao 46º)",
-    "seams": [
-      2
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Treine com a FGV",
-        "sub": "As provas anteriores como seu melhor material."
-      },
-      {
-        "type": "mnemo",
-        "bg": "light",
-        "kicker": "Roteiro",
-        "word": "LER · GRIFAR · EXCLUIR",
-        "cols": "1fr",
-        "rows": [
-          {
-            "l": "1",
-            "t": "**Ler** o caso até a 2ª leitura sem escrever"
-          },
-          {
-            "l": "2",
-            "t": "**Grifar** pessoas, direito, peça e cliente"
-          },
-          {
-            "l": "3",
-            "t": "**Excluir** o que não bate até sobrar uma peça"
-          },
-          {
-            "l": "4",
-            "t": "**Conferir** com o gabarito da FGV"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "Comece pelas que mais caem",
-        "title": "Ordem de treino",
-        "items": [
-          {
-            "n": "MS",
-            "t": "34º, 39º, 43º e 45º (art. 5º, LXIX e LXX)"
-          },
-          {
-            "n": "ADI",
-            "t": "35º, 36º e 40º (art. 102, I, “a”)"
-          },
-          {
-            "n": "ADC",
-            "t": "33º e 41º"
-          },
-          {
-            "n": "RCL",
-            "t": "32º e 42º (art. 103-A, § 3º)"
-          },
-          {
-            "n": "AP",
-            "t": "37º e 44º (art. 5º, LXXIII)"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "MS",
-        "ref": "Art. 5º, LXIX",
-        "title": "Compare pares",
-        "rows": [
-          {
-            "k": "Individual",
-            "v": "34º, 43º e 45º"
-          },
-          {
-            "k": "Coletivo",
-            "v": "39º, impetrado por associação"
-          },
-          {
-            "k": "Olhe",
-            "v": "O que muda na legitimidade e nos pedidos"
-          }
-        ],
-        "tip": "refazer a mesma peça em exames diferentes mostra o que a banca repete."
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Depois do treino",
-        "title": "Anote o erro",
-        "lead": "Errou a peça?",
-        "body": "Escreva **qual palavra-chave** deixou passar e **coloque um clipe** nesse ponto do Vade Mecum. É assim que o ponto fraco vira ponto forte."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "1",
-            "v": "ler e grifar"
-          },
-          {
-            "k": "2",
-            "v": "excluir"
-          },
-          {
-            "k": "3",
-            "v": "conferir o gabarito"
-          },
-          {
-            "k": "4",
-            "v": "anotar o erro"
-          }
-        ],
-        "title": "Salva o roteiro",
-        "body": "E comenta qual exame você vai refazer primeiro."
-      }
-    ],
-    "icone": "check",
-    "icones": [
-      "lapis"
-    ],
-    "legenda": "Treine com a FGV. As provas anteriores como seu melhor material.\n\nNo carrossel:\nOrdem de treino\nCompare pares\nAnote o erro\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-estrutura-que-pontua",
-    "name": "A estrutura que pontua",
-    "tema": "Argumentação: resposta direta, aplicação ao caso e fundamento",
-    "seams": [
-      1,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "A estrutura que pontua",
-        "sub": "Três funções para qualquer resposta discursiva."
-      },
-      {
-        "type": "compare",
-        "bg": "light",
-        "kicker": "Informar não é argumentar",
-        "title": "Informação x argumento",
-        "cols": [
-          {
-            "title": "Informação isolada",
-            "items": [
-              "“A Constituição protege a liberdade de expressão.”",
-              "Pode estar correta, mas não resolve sozinha o caso"
-            ]
-          },
-          {
-            "title": "Argumento jurídico",
-            "items": [
-              "“A proibição é incompatível com a liberdade de expressão, pois impede previamente a manifestação do candidato.”"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "As três funções",
-        "title": "Resposta, caso, norma",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Resposta direta**: “Sim”, “Não”, “É cabível”, “O ato é inconstitucional”"
-          },
-          {
-            "n": "2",
-            "t": "**Aplicação ao caso**: o fato decisivo e por que ele preenche, viola ou afasta a hipótese"
-          },
-          {
-            "n": "3",
-            "t": "**Fundamento**: dispositivo, princípio, súmula ou tese, a serviço da conclusão"
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "✓",
-        "ref": "Art. 5º, IX",
-        "title": "Modelo base",
-        "rows": [
-          {
-            "k": "Resposta",
-            "v": "“Não, a medida não é válida,"
-          },
-          {
-            "k": "Caso",
-            "v": "pois restringe previamente a manifestação sem hipótese constitucional autorizadora,"
-          },
-          {
-            "k": "Fundamento",
-            "v": "em desacordo com a liberdade de expressão.”"
-          }
-        ],
-        "tip": "a ordem pode variar, mas nenhuma das três funções pode faltar nem se contradizer."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Dica do Líbero",
-        "title": "Teste do copia e cola",
-        "lead": "Sua resposta serviria em qualquer questão do mesmo tema?",
-        "body": "Então provavelmente **falta aplicação ao caso concreto**.",
-        "box": "Clareza vale mais que ornamentação."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "1",
-            "v": "resposta direta"
-          },
-          {
-            "k": "2",
-            "v": "aplicação ao caso"
-          },
-          {
-            "k": "3",
-            "v": "fundamento"
-          }
-        ],
-        "title": "Salva a estrutura",
-        "body": "E comenta qual das três você mais esquece na prova."
-      }
-    ],
-    "icone": "documento",
-    "icones": [
-      "balao",
-      "check"
-    ],
-    "legenda": "A estrutura que pontua. Três funções para qualquer resposta discursiva.\n\nNo carrossel:\nInformação x argumento\nResposta, caso, norma\nModelo base\nTeste do copia e cola\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-verbos-da-banca",
-    "name": "Os verbos da banca",
-    "tema": "Argumentação: ler o comando antes de procurar a resposta",
-    "seams": [
-      2
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Os verbos da banca",
-        "sub": "O comando diz o que o examinador quer receber."
-      },
-      {
-        "type": "list",
-        "bg": "dark",
-        "kicker": "Leia o comando",
-        "title": "4 movimentos",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Circule o verbo** principal do comando"
-          },
-          {
-            "n": "2",
-            "t": "**Separe cada pergunta** (itens A, B e subitens)"
-          },
-          {
-            "n": "3",
-            "t": "Veja se pede **conclusão, justificativa, medida ou fundamento**"
-          },
-          {
-            "n": "4",
-            "t": "**Reescreva o comando** como pergunta simples"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "mint",
-        "kicker": "Verbos que pedem pouco",
-        "title": "Diga o quê",
-        "items": [
-          {
-            "n": "Indique",
-            "t": "Nomeie instituto, órgão, medida ou fundamento"
-          },
-          {
-            "n": "Fundamente",
-            "t": "Aponte a base normativa ou jurisprudencial"
-          },
-          {
-            "n": "Diferencie",
-            "t": "Dê o critério que separa e aplique"
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Verbos que pedem mais",
-        "title": "Mostre o porquê",
-        "items": [
-          {
-            "n": "Justifique",
-            "t": "Dê a razão jurídica ligada ao fato decisivo"
-          },
-          {
-            "n": "Explique",
-            "t": "Mostre o caminho da regra à consequência"
-          },
-          {
-            "n": "Analise",
-            "t": "Validade, requisitos, limites e consequências"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Não confunda",
-        "title": "Indique e justifique",
-        "lead": "“Indique” pode aceitar resposta mais curta.",
-        "body": "“Justifique”, “explique” e “analise” exigem desenvolvimento. Se o comando reúne **“indique e justifique”**, cumpra as duas tarefas."
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "?",
-        "ref": "CF/88",
-        "title": "Decomponha",
-        "rows": [
-          {
-            "k": "Comando",
-            "v": "“É cabível a medida? Justifique à luz da Constituição.”"
-          },
-          {
-            "k": "1",
-            "v": "A medida é cabível ou não?"
-          },
-          {
-            "k": "2",
-            "v": "Qual fato determina a conclusão?"
-          },
-          {
-            "k": "3",
-            "v": "Qual norma constitucional sustenta a resposta?"
-          }
-        ],
-        "tip": "começar narrando o tema sem dizer se a medida é cabível."
-      },
-      {
-        "type": "cta",
-        "bg": "light",
-        "summary": [
-          {
-            "k": "Verbo",
-            "v": "circule"
-          },
-          {
-            "k": "Itens",
-            "v": "separe"
-          },
-          {
-            "k": "Comando",
-            "v": "reescreva"
-          }
-        ],
-        "title": "Salva e treina",
-        "body": "Pegue 5 comandos e escreva só a primeira frase de cada resposta."
-      }
-    ],
-    "icone": "balao",
-    "icones": [
-      "balao"
-    ],
-    "legenda": "Os verbos da banca. O comando diz o que o examinador quer receber.\n\nNo carrossel:\n4 movimentos\nDiga o quê\nMostre o porquê\nIndique e justifique\nDecomponha\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-fato-decisivo",
-    "name": "Fato decisivo",
-    "tema": "Argumentação: separar fatos relevantes e achar o problema jurídico",
-    "seams": [
-      1,
-      3
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "mint",
-        "align": "flex-start",
-        "title": "O fato decisivo",
-        "sub": "Nem todo dado do enunciado muda a solução."
-      },
-      {
-        "type": "compare",
-        "bg": "dark",
-        "kicker": "Separe",
-        "title": "Secundário x decisivo",
-        "cols": [
-          {
-            "title": "Fato secundário",
-            "items": [
-              "A personagem tem 52 anos",
-              "Nunca havia se envolvido em situação semelhante"
-            ]
-          },
-          {
-            "title": "Fato decisivo",
-            "items": [
-              "A autoridade negou acesso a dados pessoais em banco público",
-              "Mesmo após requerimento administrativo"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Marcação inteligente",
-        "title": "Poucas categorias",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Personagem** e qualidade jurídica"
-          },
-          {
-            "n": "2",
-            "t": "**Conduta ou omissão**"
-          },
-          {
-            "n": "3",
-            "t": "**Direito afetado**"
-          },
-          {
-            "n": "4",
-            "t": "**Prazo**"
-          },
-          {
-            "n": "5",
-            "t": "**Comando**"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Teste de relevância",
-        "title": "Tire o fato",
-        "lead": "Se eu retirar este fato, a conclusão jurídica muda?",
-        "body": "Se muda, ele é **relevante**. Se não muda, provavelmente só **contextualiza** o caso.",
-        "box": "Marcar tudo equivale a não priorizar nada."
-      },
-      {
-        "type": "item",
-        "bg": "mint",
-        "num": "HD",
-        "ref": "Art. 5º, LXXII",
-        "title": "Do fato ao problema",
-        "rows": [
-          {
-            "k": "Fato",
-            "v": "Órgão público nega retificar dado pessoal incorreto"
-          },
-          {
-            "k": "Direito",
-            "v": "Conhecimento e correção de informação pessoal"
-          },
-          {
-            "k": "Problema",
-            "v": "Qual instrumento permite retificar o dado?"
-          }
-        ],
-        "tip": "escreva o problema como pergunta. Se não consegue, não está pronto para o índice."
-      },
-      {
-        "type": "cta",
-        "bg": "light",
-        "summary": [
-          {
-            "k": "Fato",
-            "v": "decisivo"
-          },
-          {
-            "k": "Direito",
-            "v": "afetado"
-          },
-          {
-            "k": "Problema",
-            "v": "jurídico"
-          }
-        ],
-        "title": "Salva o método",
-        "body": "E envia pra quem grifa o enunciado inteiro."
-      }
-    ],
-    "icone": "lupa",
-    "icones": [
-      "lupa",
-      "alvo"
-    ],
-    "legenda": "O fato decisivo. Nem todo dado do enunciado muda a solução.\n\nNo carrossel:\nSecundário x decisivo\nPoucas categorias\nTire o fato\nDo fato ao problema\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-ponte-fato-norma",
-    "name": "A ponte entre fato e norma",
-    "tema": "Argumentação: ligar a conclusão aos fatos",
-    "seams": [
-      2,
-      4
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "A ponte fato-norma",
-        "sub": "O coração da argumentação."
-      },
-      {
-        "type": "compare",
-        "bg": "mint",
-        "kicker": "Veja a diferença",
-        "title": "Sem ponte x com ponte",
-        "cols": [
-          {
-            "title": "Sem ponte",
-            "items": [
-              "“É cabível habeas data, conforme o art. 5º, LXXII, da Constituição.”"
-            ]
-          },
-          {
-            "title": "Com ponte",
-            "items": [
-              "“É cabível habeas data, pois a interessada busca retificar dado pessoal incorreto mantido em registro público, hipótese protegida pelo art. 5º, LXXII.”"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Perguntas da aplicação",
-        "title": "Teste a ponte",
-        "items": [
-          {
-            "n": "1",
-            "t": "Qual **expressão da norma** corresponde ao fato?"
-          },
-          {
-            "n": "2",
-            "t": "O fato **cumpre os requisitos** ou viola a regra?"
-          },
-          {
-            "n": "3",
-            "t": "Existe **exceção ou limite** relevante?"
-          },
-          {
-            "n": "4",
-            "t": "Qual **consequência** a norma determina?"
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "bg": "dark",
-        "kicker": "Dica do Líbero",
-        "title": "Conectivos-ponte",
-        "lead": "“Pois, no caso”, “uma vez que”, “tendo em vista que”, “porque”.",
-        "body": "Eles **obrigam você a explicar** a relação entre a conclusão e os fatos."
-      },
-      {
-        "type": "item",
-        "bg": "light",
-        "num": "3",
-        "ref": "Art. 5º, LXXII",
-        "title": "Roteiro de 3 frases",
-        "rows": [
-          {
-            "k": "Frase 1",
-            "v": "“É cabível habeas data.”"
-          },
-          {
-            "k": "Frase 2",
-            "v": "“A interessada pretende retificar informação pessoal incorreta em banco de caráter público.”"
-          },
-          {
-            "k": "Frase 3",
-            "v": "“A garantia está no art. 5º, LXXII, da Constituição.”"
-          }
-        ]
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Modelo",
-            "v": "“É cabível ___, pois ___, nos termos de ___.”"
-          }
-        ],
-        "title": "Salva o modelo",
-        "body": "E comenta “ponte” se você costuma citar artigo solto."
-      }
-    ],
-    "icone": "ponte",
-    "icones": [
-      "ponte",
-      "lapis"
-    ],
-    "legenda": "A ponte fato-norma. O coração da argumentação.\n\nNo carrossel:\nSem ponte x com ponte\nTeste a ponte\nConectivos-ponte\nRoteiro de 3 frases\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-nao-lembra-o-artigo",
-    "name": "Não lembra o artigo?",
-    "tema": "Argumentação: estratégia de segurança para o fundamento",
-    "seams": [
-      1,
-      4
-    ],
-    "rail": "dashed",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "light",
-        "align": "flex-start",
-        "title": "Esqueceu o artigo?",
-        "sub": "Não abandone a tese nem invente numeração."
-      },
-      {
-        "type": "list",
-        "bg": "dark",
-        "kicker": "Ordem de reação",
-        "title": "5 passos",
-        "items": [
-          {
-            "n": "1",
-            "t": "Defina a **conclusão** e o instituto correto"
-          },
-          {
-            "n": "2",
-            "t": "Explique a **aplicação aos fatos**"
-          },
-          {
-            "n": "3",
-            "t": "Procure pelo **índice** ou pela organização da CF"
-          },
-          {
-            "n": "4",
-            "t": "Não achou? Cite o **diploma e a garantia**"
-          },
-          {
-            "n": "5",
-            "t": "Nunca troque fundamento seguro por **número duvidoso**"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "mint",
-        "kicker": "Na prática",
-        "title": "Arriscado x seguro",
-        "cols": [
-          {
-            "title": "Conduta arriscada",
-            "items": [
-              "“Conforme o art. 5º, inciso XLI”, sem segurança sobre o número ou o conteúdo"
-            ]
-          },
-          {
-            "title": "Conduta segura",
-            "items": [
-              "“Conforme a garantia constitucional do habeas data”, com o instituto certo e a numeração não confirmada"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "HD",
-        "ref": "Art. 5º, LXXII",
-        "title": "Busca em camadas",
-        "rows": [
-          {
-            "k": "1ª",
-            "v": "Termo mais específico: habeas data"
-          },
-          {
-            "k": "2ª",
-            "v": "Direito afetado: dados pessoais"
-          },
-          {
-            "k": "3ª",
-            "v": "Sinônimo ou gênero mais amplo"
-          },
-          {
-            "k": "4ª",
-            "v": "Capítulo constitucional relacionado"
-          }
-        ],
-        "tip": "fundamento genérico não substitui o dispositivo quando o espelho exige indicação específica."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Memória por famílias",
-        "title": "Agrupe por tema",
-        "lead": "Remédios, direitos fundamentais, competências, controle e processo legislativo.",
-        "body": "A **memória temática** facilita a localização do dispositivo no Vade Mecum."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "Tese",
-            "v": "preserve"
-          },
-          {
-            "k": "Artigo",
-            "v": "procure no índice"
-          },
-          {
-            "k": "Dúvida",
-            "v": "cite a garantia"
-          }
-        ],
-        "title": "Salva pra prova",
-        "body": "E envia pra quem trava quando esquece um inciso."
-      }
-    ],
-    "icone": "livro",
-    "icones": [
-      "lampada",
-      "livro"
-    ],
-    "legenda": "Esqueceu o artigo? Não abandone a tese nem invente numeração.\n\nNo carrossel:\nArriscado x seguro\nBusca em camadas\nAgrupe por tema\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "argumentacao-erros-que-tiram-pontos",
-    "name": "Erros que tiram pontos",
-    "tema": "Argumentação: erros comuns e como reescrever a resposta fraca",
-    "seams": [
-      2
-    ],
-    "rail": "solid",
-    "link": "icones",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "dark",
-        "align": "flex-start",
-        "title": "Erros que tiram pontos",
-        "sub": "E como transformar uma resposta fraca."
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "Os mais comuns",
-        "title": "Evite",
-        "items": [
-          {
-            "n": "1",
-            "t": "**Responder sem concluir**: não diz sim, não ou qual medida"
-          },
-          {
-            "n": "2",
-            "t": "**Copiar o enunciado** sem explicar a relevância"
-          },
-          {
-            "n": "3",
-            "t": "**Citar artigo solto**, sem relação com a conclusão"
-          },
-          {
-            "n": "4",
-            "t": "**Misturar itens** A e B no mesmo bloco"
-          },
-          {
-            "n": "5",
-            "t": "**Inventar numeração** que não conferiu"
-          },
-          {
-            "n": "6",
-            "t": "**Contradizer-se** entre conclusão e justificativa"
-          }
-        ]
-      },
-      {
-        "type": "compare",
-        "bg": "mint",
-        "kicker": "Reescrita",
-        "title": "Fraca x melhorada",
-        "cols": [
-          {
-            "title": "Versão fraca",
-            "items": [
-              "“Sim, porque é um direito fundamental.”"
-            ]
-          },
-          {
-            "title": "Versão melhorada",
-            "items": [
-              "“Sim. É cabível a medida porque a interessada pretende conhecer informação pessoal mantida em banco público, situação protegida pela garantia constitucional correspondente.”"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "item",
-        "bg": "dark",
-        "num": "4",
-        "ref": "Art. 5º, LXXII",
-        "title": "Método de reescrita",
-        "rows": [
-          {
-            "k": "1",
-            "v": "Troque palavras vagas pelo instituto correto"
-          },
-          {
-            "k": "2",
-            "v": "Inclua o fato que ativa a regra"
-          },
-          {
-            "k": "3",
-            "v": "Acrescente o fundamento confirmado"
-          },
-          {
-            "k": "4",
-            "v": "Retire o que não muda a conclusão"
-          }
-        ],
-        "tip": "deixar o examinador inferir sozinho o que é essencial. Escreva expressamente."
-      },
-      {
-        "type": "text",
-        "bg": "light",
-        "kicker": "Resposta objetiva",
-        "title": "Nem mais, nem menos",
-        "lead": "Objetividade não é superficialidade.",
-        "body": "É dizer **tudo o que pontua** e retirar **tudo o que não contribui** para a solução."
-      },
-      {
-        "type": "cta",
-        "bg": "mint",
-        "summary": [
-          {
-            "k": "✓",
-            "v": "conclusão visível"
-          },
-          {
-            "k": "✓",
-            "v": "fato decisivo"
-          },
-          {
-            "k": "✓",
-            "v": "fundamento específico"
-          },
-          {
-            "k": "✓",
-            "v": "sem contradição"
-          }
-        ],
-        "title": "Checklist relâmpago",
-        "body": "Salva e confere antes de entregar a resposta."
-      }
-    ],
-    "icone": "erro",
-    "icones": [
-      "lapis"
-    ],
-    "legenda": "Erros que tiram pontos. E como transformar uma resposta fraca.\n\nNo carrossel:\nFraca x melhorada\nMétodo de reescrita\nNem mais, nem menos\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  },
-  {
-    "id": "mapas-mentais-venda",
-    "name": "Mapas Mentais de Constitucional",
-    "tema": "Venda dos 100 Mapas Mentais de Constitucional (R$ 29,99)",
-    "seams": [],
-    "rail": "solid",
-    "link": "icones",
-    "icone": "camadas",
-    "slides": [
-      {
-        "type": "cover",
-        "bg": "mint",
-        "align": "flex-start",
-        "title": "mapas mentais de ==Constitucional==",
-        "sub": "Um PDF por tema, pra **OAB e concursos**.",
-        "ts": 104,
-        "img": "leque.png",
-        "imgX": 210,
-        "imgY": 760,
-        "imgW": 980,
-        "imgRot": -6,
-        "numero": "100",
-        "tn": 300
-      },
-      {
-        "type": "vitrine",
-        "bg": "light",
-        "kicker": "Por dentro",
-        "title": "Um tema, uma página",
-        "img": "mapa-42.png",
-        "sangra": 40,
-        "legenda": "Habeas corpus num mapa só: objeto, espécies, sujeitos, acesso e gratuidade."
-      },
-      {
-        "type": "vitrine",
-        "bg": "mint",
-        "kicker": "Nada de mapa igual",
-        "title": "Um desenho por tema",
-        "img": "mosaico.png",
-        "sangra": 40,
-        "legenda": "Comparação vira colunas, rito vira etapas, regra com exceção vira quadro."
-      },
-      {
-        "type": "vitrine",
-        "bg": "dark",
-        "kicker": "Artigo, prova e pergunta",
-        "title": "Feito pra revisar",
-        "img": "mapa-67.png",
-        "sangra": 40,
-        "legenda": "Em cada mapa: a referência da CF, o ponto que cai **na prova** e uma pergunta com resposta pra **conferir**."
-      },
-      {
-        "type": "list",
-        "bg": "light",
-        "kicker": "O que vem nos 100 mapas",
-        "title": "Da teoria ao controle",
-        "ts": 76,
-        "items": [
-          {
-            "n": "1",
-            "t": "**Teoria da Constituição** e princípios fundamentais"
-          },
-          {
-            "n": "2",
-            "t": "**Direitos fundamentais**, nacionalidade e cidadania"
-          },
-          {
-            "n": "3",
-            "t": "**Remédios constitucionais**"
-          },
-          {
-            "n": "4",
-            "t": "**Organização do Estado** e Administração Pública"
-          },
-          {
-            "n": "5",
-            "t": "**Poderes** e funções essenciais à Justiça"
-          },
-          {
-            "n": "6",
-            "t": "**Controle de constitucionalidade** e ordem social"
-          }
-        ]
-      },
-      {
-        "type": "oferta",
-        "bg": "dark",
-        "kicker": "Mapas Mentais · OAB e concursos",
-        "img": "pilha.png",
-        "imgW": 560,
-        "pre": "Os 100 mapas por",
-        "preco": "R$ 29,99",
-        "itens": [
-          "100 mapas mentais",
-          "um PDF por tema",
-          "celular, tablet ou impresso"
-        ],
-        "botao": "Quero os mapas",
-        "nota": "O link tá na bio."
-      }
-    ],
-    "icones": [],
-    "legenda": "Mapas mentais de Constitucional. Um PDF por tema, pra OAB e concursos.\n\nHabeas corpus num mapa só: objeto, espécies, sujeitos, acesso e gratuidade.\n\nNo carrossel:\nUm tema, uma página\nUm desenho por tema\nFeito pra revisar\nDa teoria ao controle\nMapas Mentais · OAB e concursos\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
-  }
+ {
+  "id": "pecas-que-cairam",
+  "name": "Peças que caíram",
+  "tema": "Peças cobradas do 32º ao 46º Exame (Direito Constitucional)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Peça · Constitucional · 32º ao 46º",
+    "title": "em 15 provas. Sabe qual peça é a ==campeã==?",
+    "sub": "Fiz o placar das peças de Constitucional. Dá pra saber onde colocar o treino.",
+    "numero": "4×"
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "O ranking",
+    "title": "As que mais caem",
+    "items": [
+     {
+      "n": "4X",
+      "t": "**Mandado de segurança** (34º, 43º, 45º e o coletivo no 39º)"
+     },
+     {
+      "n": "3X",
+      "t": "**ADI** (35º, 36º e 40º)"
+     },
+     {
+      "n": "2X",
+      "t": "**ADC** (33º e 41º)"
+     },
+     {
+      "n": "2X",
+      "t": "**Reclamação** (32º e 42º)"
+     },
+     {
+      "n": "2X",
+      "t": "**Ação popular** (37º e 44º)"
+     },
+     {
+      "n": "1X",
+      "t": "**MI coletivo** (38º) e **ADPF** (46º)"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "limao",
+    "ref": "Art. 5º, LXIX",
+    "title": "Por que o MS lidera",
+    "rows": [
+     {
+      "k": "Pista",
+      "v": "“procedimento mais célere”, sem instrução probatória e sem honorários"
+     },
+     {
+      "k": "Juízo",
+      "v": "Vara Cível ou de Fazenda Pública da Comarca X"
+     }
+    ],
+    "alerta": "no 39º a impetrante era uma associação: MS coletivo (art. 5º, LXX, “b”)."
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "Controle concentrado",
+    "title": "ADI, ADC ou ADPF?",
+    "a": {
+     "t": "ADI · 35º, 36º e 40º",
+     "items": [
+      "Lei estadual (35º e 36º) ou federal (40º), com pedido de inconstitucionalidade. Art. 102, I, “a”."
+     ]
+    },
+    "b": {
+     "t": "ADC e ADPF",
+     "items": [
+      "ADC (33º e 41º): lei federal com controvérsia judicial.",
+      "ADPF (46º): lei estadual de 1984, anterior à CF/88."
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "As outras duas",
+    "title": "Reclamação e ação popular",
+    "frase": "Ato que contraria súmula vinculante vai direto ao STF.",
+    "body": "É a **reclamação** (32º e 42º, art. 103-A, § 3º). Já a **ação popular** (37º e 44º) é do cidadão contra ato lesivo ao patrimônio público e à moralidade (art. 5º, LXXIII)."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "MS",
+      "v": "4 vezes"
+     },
+     {
+      "k": "ADI",
+      "v": "3 vezes"
+     },
+     {
+      "k": "ADC · RCL · AP",
+      "v": "2 vezes cada"
+     }
+    ],
+    "title": "Treina essas 5 primeiro",
+    "body": "Comenta qual peça você aposta para o próximo exame."
+   }
+  ],
+  "legenda": "Uma peça caiu 4 vezes em 15 provas. Sabe qual é a campeã?\n\nFiz o placar das peças de Constitucional. Dá pra saber onde colocar o treino.\n\nNo carrossel:\nAs que mais caem\nPor que o MS lidera\nADI, ADC ou ADPF?\nReclamação e ação popular\n\nTreina essas 5 primeiro. Comenta qual peça você aposta para o próximo exame.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "remedios-constitucionais",
+  "name": "Remédios constitucionais",
+  "tema": "Remédios constitucionais (art. 5º, LXVIII a LXXIII)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "Art. 5º, LXVIII a LXXIII",
+    "title": "remédios. ==1 pergunta== resolve todos",
+    "sub": "O que foi violado? A resposta já diz qual remédio usar.",
+    "numero": "5"
+   },
+   {
+    "type": "lista",
+    "bg": "mata",
+    "rotulo": "Cada um protege uma coisa",
+    "title": "O que foi violado?",
+    "items": [
+     {
+      "n": "HC",
+      "t": "**Liberdade de locomoção** (LXVIII)"
+     },
+     {
+      "n": "HD",
+      "t": "**Informação pessoal** em banco de dados (LXXII)"
+     },
+     {
+      "n": "MI",
+      "t": "Direito travado por **falta de norma** (LXXI)"
+     },
+     {
+      "n": "AP",
+      "t": "**Patrimônio público**, moralidade e meio ambiente (LXXIII)"
+     },
+     {
+      "n": "MS",
+      "t": "**Direito líquido e certo** que sobrou (LXIX)"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "limao",
+    "ref": "Art. 5º, LXIX",
+    "title": "Mandado de segurança",
+    "rows": [
+     {
+      "k": "Protege",
+      "v": "Direito líquido e certo, provado de plano"
+     },
+     {
+      "k": "Contra",
+      "v": "Ilegalidade ou abuso de autoridade pública"
+     },
+     {
+      "k": "Prazo",
+      "v": "120 dias da ciência do ato (Lei 12.016/09, art. 23)"
+     }
+    ],
+    "alerta": "o MS é residual. Se o caso é de HC ou HD, não cabe MS."
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 5º, LXXIII",
+    "title": "Ação popular",
+    "rows": [
+     {
+      "k": "Quem",
+      "v": "Qualquer cidadão (eleitor)"
+     },
+     {
+      "k": "Para",
+      "v": "Anular ato lesivo ao patrimônio público, à moralidade, ao meio ambiente e ao patrimônio histórico e cultural"
+     },
+     {
+      "k": "Custas",
+      "v": "Isento, salvo má-fé comprovada"
+     }
+    ],
+    "alerta": "pessoa jurídica não pode propor ação popular (Súmula 365 do STF)."
+   },
+   {
+    "type": "versus",
+    "bg": "mata",
+    "rotulo": "A dupla que a banca troca",
+    "title": "MI ou ADO?",
+    "a": {
+     "t": "Mandado de injunção",
+     "items": [
+      "Art. 5º, LXXI. Caso concreto.",
+      "Quem é prejudicado pela falta da norma."
+     ]
+    },
+    "b": {
+     "t": "ADO",
+     "items": [
+      "Art. 103, § 2º. Controle concentrado no STF.",
+      "Só os legitimados do art. 103."
+     ]
+    },
+    "neutro": true
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "HC",
+      "v": "liberdade de locomoção"
+     },
+     {
+      "k": "HD",
+      "v": "dados pessoais"
+     },
+     {
+      "k": "MI",
+      "v": "falta de norma"
+     },
+     {
+      "k": "AP",
+      "v": "patrimônio público"
+     },
+     {
+      "k": "MS",
+      "v": "o que sobrar"
+     }
+    ],
+    "title": "Salva pra revisar",
+    "body": "E manda pra quem vai fazer a 2ª fase com você."
+   }
+  ],
+  "legenda": "5 remédios. 1 pergunta resolve todos\n\nO que foi violado? A resposta já diz qual remédio usar.\n\nNo carrossel:\nO que foi violado?\nMandado de segurança\nAção popular\nMI ou ADO?\n\nSalva pra revisar. E manda pra quem vai fazer a 2ª fase com você.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "controle-concentrado",
+  "name": "Controle concentrado",
+  "tema": "ADI, ADC, ADO e ADPF",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "limao",
+    "gancho": "ADI · ADC · ADO · ADPF",
+    "title": "4 ações no STF e uma ==pegadinha== em cada",
+    "sub": "O que cada uma ataca e onde a banca te derruba."
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Antes de tudo",
+    "title": "Lei em tese, sem caso concreto",
+    "frase": "Quem julga é o STF, originariamente.",
+    "body": "ADI e ADC estão no **art. 102, I, “a”**; a ADO, no **art. 103, § 2º**; a ADPF, no **art. 102, § 1º**. ADI e ADC têm eficácia contra todos e efeito vinculante (art. 102, § 2º)."
+   },
+   {
+    "type": "ficha",
+    "bg": "limao",
+    "ref": "Art. 102, I, “a”",
+    "title": "ADI",
+    "rows": [
+     {
+      "k": "Ataca",
+      "v": "Lei ou ato normativo federal ou estadual"
+     },
+     {
+      "k": "Pede",
+      "v": "Declaração de inconstitucionalidade"
+     }
+    ],
+    "alerta": "lei municipal não é objeto de ADI no STF. O caminho é a ADPF."
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 102, I, “a”",
+    "title": "ADC",
+    "rows": [
+     {
+      "k": "Ataca",
+      "v": "Só lei ou ato normativo federal"
+     },
+     {
+      "k": "Exige",
+      "v": "Relevante controvérsia judicial (Lei 9.868/99, art. 14, III)"
+     }
+    ],
+    "alerta": "não cabe ADC de lei estadual."
+   },
+   {
+    "type": "versus",
+    "bg": "mata",
+    "neutro": true,
+    "rotulo": "As duas que mais confundem",
+    "title": "ADO ou ADPF?",
+    "a": {
+     "t": "ADO · art. 103, § 2º",
+     "items": [
+      "Omissão que impede a efetividade de norma constitucional.",
+      "Dá ciência ao Poder competente; órgão administrativo tem 30 dias."
+     ]
+    },
+    "b": {
+     "t": "ADPF · art. 102, § 1º",
+     "items": [
+      "Descumprimento de preceito fundamental. Subsidiária (Lei 9.882/99, art. 4º, § 1º).",
+      "Cabe contra lei municipal e anterior à CF/88."
+     ]
+    }
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "ADI",
+      "v": "lei federal ou estadual"
+     },
+     {
+      "k": "ADC",
+      "v": "só lei federal"
+     },
+     {
+      "k": "ADO",
+      "v": "omissão"
+     },
+     {
+      "k": "ADPF",
+      "v": "subsidiária"
+     }
+    ],
+    "title": "Salva e revisa",
+    "body": "Comenta qual dessas mais te confunde."
+   }
+  ],
+  "legenda": "4 ações no STF e uma pegadinha em cada\n\nO que cada uma ataca e onde a banca te derruba.\n\nNo carrossel:\nLei em tese, sem caso concreto\nADI\nADC\nADO ou ADPF?\n\nSalva e revisa. Comenta qual dessas mais te confunde.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "legitimados-art-103",
+  "name": "Legitimados do art. 103",
+  "tema": "Quem pode propor ADI, ADC, ADO e ADPF",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Art. 103 da Constituição",
+    "title": "legitimados. Decora com ==3 · 3 · 3==",
+    "sub": "E descubra quais deles precisam provar interesse.",
+    "numero": "9"
+   },
+   {
+    "type": "macete",
+    "bg": "papel",
+    "rotulo": "O macete",
+    "word": "3 · 3 · 3",
+    "rows": [
+     {
+      "l": "3",
+      "t": "**Pessoas**: Presidente da República, Governador e PGR"
+     },
+     {
+      "l": "3",
+      "t": "**Mesas**: do Senado, da Câmara e da Assembleia Legislativa (ou da Câmara Legislativa do DF)"
+     },
+     {
+      "l": "3",
+      "t": "**Entidades**: Conselho Federal da OAB, partido político e confederação sindical ou entidade de classe nacional"
+     }
+    ]
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "Universais",
+    "title": "Não precisam provar interesse",
+    "items": [
+     {
+      "n": "I",
+      "t": "Presidente da República"
+     },
+     {
+      "n": "II",
+      "t": "Mesa do Senado Federal"
+     },
+     {
+      "n": "III",
+      "t": "Mesa da Câmara dos Deputados"
+     },
+     {
+      "n": "VI",
+      "t": "Procurador-Geral da República"
+     },
+     {
+      "n": "VII",
+      "t": "Conselho Federal da OAB"
+     },
+     {
+      "n": "VIII",
+      "t": "Partido político com representação no Congresso"
+     }
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Especiais",
+    "title": "Pertinência temática",
+    "frase": "Precisam mostrar que a norma atinge os seus interesses.",
+    "body": "Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF (IV), Governador de Estado ou do DF (V) e confederação sindical ou entidade de classe nacional (IX). Sem essa ligação, a ação não é conhecida."
+   },
+   {
+    "type": "ficha",
+    "bg": "mata",
+    "ref": "Art. 103, VIII",
+    "title": "Partido político",
+    "rows": [
+     {
+      "k": "Requisito",
+      "v": "Representação no Congresso Nacional"
+     },
+     {
+      "k": "Quando",
+      "v": "Na propositura: perder a bancada depois não prejudica a ação"
+     },
+     {
+      "k": "Assina",
+      "v": "O diretório nacional"
+     }
+    ],
+    "alerta": "diretório estadual ou municipal não tem legitimidade."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "3",
+      "v": "pessoas"
+     },
+     {
+      "k": "3",
+      "v": "mesas"
+     },
+     {
+      "k": "3",
+      "v": "entidades"
+     }
+    ],
+    "title": "Salva o macete",
+    "body": "E envia pra quem sempre esquece um legitimado."
+   }
+  ],
+  "legenda": "9 legitimados. Decora com 3 · 3 · 3\n\nE descubra quais deles precisam provar interesse.\n\nNo carrossel:\n3 · 3 · 3\nNão precisam provar interesse\nPertinência temática\nPartido político\n\nSalva o macete. E envia pra quem sempre esquece um legitimado.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "nacionalidade",
+  "name": "Nacionalidade",
+  "tema": "Brasileiro nato x naturalizado (art. 12)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "Art. 12 da Constituição",
+    "title": "Nato ou naturalizado? A ==diferença== cai",
+    "sub": "Quem é cada um, os cargos só de nato e a extradição."
+   },
+   {
+    "type": "versus",
+    "bg": "mata",
+    "neutro": true,
+    "rotulo": "Quem é quem",
+    "title": "Nato x naturalizado",
+    "a": {
+     "t": "Natos · art. 12, I",
+     "items": [
+      "Nasceu no Brasil (salvo pais estrangeiros a serviço do seu país).",
+      "Nasceu fora, filho de brasileiro a serviço do Brasil, ou com registro ou opção."
+     ]
+    },
+    "b": {
+     "t": "Naturalizados · art. 12, II",
+     "items": [
+      "Países de língua portuguesa: 1 ano de residência e idoneidade moral.",
+      "Demais: mais de 15 anos de residência e sem condenação penal."
+     ]
+    }
+   },
+   {
+    "type": "macete",
+    "bg": "limao",
+    "rotulo": "Cargos só de nato · art. 12, § 3º",
+    "word": "MP3.COM",
+    "cols": "1fr",
+    "rows": [
+     {
+      "l": "M",
+      "t": "Ministro do STF"
+     },
+     {
+      "l": "P",
+      "t": "Presidente e Vice-Presidente da República"
+     },
+     {
+      "l": "P",
+      "t": "Presidente da Câmara"
+     },
+     {
+      "l": "P",
+      "t": "Presidente do Senado"
+     },
+     {
+      "l": "C",
+      "t": "Carreira diplomática"
+     },
+     {
+      "l": "O",
+      "t": "Oficial das Forças Armadas"
+     },
+     {
+      "l": "M",
+      "t": "Ministro de Estado da Defesa"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 5º, LI e LII",
+    "title": "Extradição",
+    "rows": [
+     {
+      "k": "Nato",
+      "v": "Nunca é extraditado"
+     },
+     {
+      "k": "Naturalizado",
+      "v": "Só por crime comum anterior à naturalização ou tráfico de drogas comprovado"
+     },
+     {
+      "k": "Estrangeiro",
+      "v": "Nunca por crime político ou de opinião"
+     }
+    ],
+    "alerta": "quem julga o pedido de extradição é o STF (art. 102, I, “g”)."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Art. 12, § 2º",
+    "title": "Lei não pode diferenciar",
+    "frase": "Só a própria Constituição pode tratar nato e naturalizado de forma diferente.",
+    "body": "Na prova: distinção criada **por lei**, e não pela CF, é **inconstitucional**."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Nato",
+      "v": "art. 12, I"
+     },
+     {
+      "k": "Naturalizado",
+      "v": "art. 12, II"
+     },
+     {
+      "k": "MP3.COM",
+      "v": "cargos privativos"
+     },
+     {
+      "k": "Extradição",
+      "v": "art. 5º, LI"
+     }
+    ],
+    "title": "Salva pra revisar",
+    "body": "E marca quem confunde nato com naturalizado."
+   }
+  ],
+  "legenda": "Nato ou naturalizado? A diferença cai\n\nQuem é cada um, os cargos só de nato e a extradição.\n\nNo carrossel:\nNato x naturalizado\nMP3.COM\nExtradição\nLei não pode diferenciar\n\nSalva pra revisar. E marca quem confunde nato com naturalizado.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "direitos-politicos",
+  "name": "Direitos políticos",
+  "tema": "Idade mínima, alistamento, perda e suspensão (arts. 14 e 15)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "limao",
+    "gancho": "Arts. 14 e 15",
+    "title": "anos e você já pode ser ==prefeito==",
+    "sub": "As idades mínimas, o voto facultativo e o que a CF proíbe.",
+    "numero": "21"
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Idade mínima · art. 14, § 3º, VI",
+    "title": "Idade por cargo",
+    "items": [
+     {
+      "n": "35",
+      "t": "**Presidente**, Vice-Presidente e **Senador**"
+     },
+     {
+      "n": "30",
+      "t": "**Governador** e Vice-Governador"
+     },
+     {
+      "n": "21",
+      "t": "**Deputados**, Prefeito, Vice-Prefeito e juiz de paz"
+     },
+     {
+      "n": "18",
+      "t": "**Vereador**"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "limao",
+    "neutro": true,
+    "rotulo": "Art. 14, §§ 1º e 2º",
+    "title": "Obrigatório ou facultativo?",
+    "a": {
+     "t": "Obrigatório",
+     "items": [
+      "Maiores de 18 anos.",
+      "Não se alistam: estrangeiros e conscritos no serviço militar obrigatório."
+     ]
+    },
+    "b": {
+     "t": "Facultativo",
+     "items": [
+      "Analfabetos, maiores de 70 anos e quem tem entre 16 e 18 anos."
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Art. 15",
+    "title": "Cassação? Nunca.",
+    "frase": "A Constituição proíbe a cassação de direitos políticos.",
+    "body": "Só cabe **perda ou suspensão**: cancelamento da naturalização, incapacidade civil absoluta, condenação criminal transitada em julgado, recusa de obrigação a todos imposta e improbidade."
+   },
+   {
+    "type": "versus",
+    "bg": "mata",
+    "neutro": true,
+    "rotulo": "Não confunda",
+    "title": "Perda x suspensão",
+    "a": {
+     "t": "Perda",
+     "items": [
+      "Cancelamento da naturalização por sentença transitada em julgado (I).",
+      "Recusa de obrigação a todos imposta (IV), para parte da doutrina."
+     ]
+    },
+    "b": {
+     "t": "Suspensão",
+     "items": [
+      "Incapacidade civil absoluta (II).",
+      "Condenação criminal, enquanto durarem os efeitos (III).",
+      "Improbidade administrativa (V)."
+     ]
+    }
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "35",
+      "v": "Presidente e Senador"
+     },
+     {
+      "k": "30",
+      "v": "Governador"
+     },
+     {
+      "k": "21",
+      "v": "Deputado e Prefeito"
+     },
+     {
+      "k": "18",
+      "v": "Vereador"
+     }
+    ],
+    "title": "Salva e revisa",
+    "body": "Envia pra quem vai fazer a prova com você."
+   }
+  ],
+  "legenda": "21 anos e você já pode ser prefeito\n\nAs idades mínimas, o voto facultativo e o que a CF proíbe.\n\nNo carrossel:\nIdade por cargo\nObrigatório ou facultativo?\nCassação? Nunca.\nPerda x suspensão\n\nSalva e revisa. Envia pra quem vai fazer a prova com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "competencias-legislativas",
+  "name": "Competências legislativas",
+  "tema": "Privativa (art. 22), concorrente (art. 24) e municipal (art. 30)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Arts. 22, 24 e 30",
+    "title": "Quem legisla sobre o quê? ==2 macetes== resolvem",
+    "sub": "União, Estados e Municípios sem decoreba de lista."
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "A diferença que manda",
+    "title": "Privativa x concorrente",
+    "a": {
+     "t": "Privativa · art. 22",
+     "items": [
+      "Só a União legisla. Lei complementar pode autorizar os Estados em questões específicas."
+     ]
+    },
+    "b": {
+     "t": "Concorrente · art. 24",
+     "items": [
+      "A União faz as normas gerais e os Estados suplementam."
+     ]
+    }
+   },
+   {
+    "type": "macete",
+    "bg": "limao",
+    "rotulo": "Privativa da União · art. 22, I",
+    "word": "CAPACETE DE PM",
+    "cols": "1fr 1fr",
+    "rows": [
+     {
+      "l": "C",
+      "t": "Civil"
+     },
+     {
+      "l": "A",
+      "t": "Agrário"
+     },
+     {
+      "l": "P",
+      "t": "Penal"
+     },
+     {
+      "l": "A",
+      "t": "Aeronáutico"
+     },
+     {
+      "l": "C",
+      "t": "Comercial"
+     },
+     {
+      "l": "E",
+      "t": "Eleitoral"
+     },
+     {
+      "l": "T",
+      "t": "Trabalho"
+     },
+     {
+      "l": "E",
+      "t": "Espacial"
+     },
+     {
+      "l": "P",
+      "t": "Processual"
+     },
+     {
+      "l": "M",
+      "t": "Marítimo"
+     }
+    ]
+   },
+   {
+    "type": "macete",
+    "bg": "papel",
+    "rotulo": "Concorrente · art. 24, I e II",
+    "word": "PUFETO",
+    "cols": "1fr 1fr",
+    "rows": [
+     {
+      "l": "P",
+      "t": "Penitenciário"
+     },
+     {
+      "l": "U",
+      "t": "Urbanístico"
+     },
+     {
+      "l": "F",
+      "t": "Financeiro"
+     },
+     {
+      "l": "E",
+      "t": "Econômico"
+     },
+     {
+      "l": "T",
+      "t": "Tributário"
+     },
+     {
+      "l": "O",
+      "t": "Orçamento"
+     }
+    ]
+   },
+   {
+    "type": "lista",
+    "bg": "mata",
+    "rotulo": "Art. 24, §§ 1º a 4º",
+    "title": "Como a concorrente funciona",
+    "items": [
+     {
+      "t": "A União edita **normas gerais**"
+     },
+     {
+      "t": "Os Estados **suplementam**"
+     },
+     {
+      "t": "Sem lei federal, o Estado tem **competência plena**"
+     },
+     {
+      "t": "Lei federal posterior **suspende a eficácia** da estadual no que for contrária"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 30, I e II",
+    "title": "E o Município?",
+    "rows": [
+     {
+      "k": "Legisla",
+      "v": "Sobre assuntos de interesse local"
+     },
+     {
+      "k": "Suplementa",
+      "v": "A legislação federal e estadual, no que couber"
+     },
+     {
+      "k": "Exemplo",
+      "v": "Horário do comércio local (Súmula Vinculante 38)"
+     }
+    ],
+    "alerta": "horário de atendimento bancário é da União (Súmula 19 do STJ)."
+   },
+   {
+    "type": "fim",
+    "bg": "mata",
+    "resumo": [
+     {
+      "k": "Capacete de PM",
+      "v": "art. 22"
+     },
+     {
+      "k": "PUFETO",
+      "v": "art. 24"
+     },
+     {
+      "k": "Interesse local",
+      "v": "art. 30"
+     }
+    ],
+    "title": "Salva os macetes",
+    "body": "Comenta qual competência mais te pega."
+   }
+  ],
+  "legenda": "Quem legisla sobre o quê? 2 macetes resolvem\n\nUnião, Estados e Municípios sem decoreba de lista.\n\nNo carrossel:\nPrivativa x concorrente\nCAPACETE DE PM\nPUFETO\nComo a concorrente funciona\nE o Município?\n\nSalva os macetes. Comenta qual competência mais te pega.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "intervencao-federal",
+  "name": "Intervenção federal",
+  "tema": "Hipóteses, iniciativa e controle (arts. 34 a 36)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "Arts. 34 a 36",
+    "title": "Quando a União pode ==intervir== num Estado",
+    "sub": "As hipóteses, quem provoca e o prazo de 24 horas."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "A regra",
+    "title": "Intervir é exceção",
+    "frase": "A União não intervirá nos Estados nem no DF, salvo nas hipóteses do art. 34.",
+    "body": "Quem decreta e executa é o **Presidente da República** (art. 84, X)."
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "Art. 34",
+    "title": "As hipóteses",
+    "items": [
+     {
+      "n": "I·II",
+      "t": "Manter a **integridade nacional** e repelir **invasão**"
+     },
+     {
+      "n": "III",
+      "t": "Pôr termo a grave comprometimento da **ordem pública**"
+     },
+     {
+      "n": "IV",
+      "t": "Garantir o livre exercício dos **Poderes**"
+     },
+     {
+      "n": "V",
+      "t": "Reorganizar as **finanças** da unidade"
+     },
+     {
+      "n": "VI",
+      "t": "Prover a execução de **lei federal ou decisão judicial**"
+     },
+     {
+      "n": "VII",
+      "t": "Assegurar os **princípios sensíveis**"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "Art. 36",
+    "title": "Quem provoca?",
+    "a": {
+     "t": "Solicitação ou requisição",
+     "items": [
+      "Poder coacto ou impedido solicita (inciso IV); coação contra o Judiciário: requisição do STF.",
+      "Ordem judicial descumprida: requisição do STF, STJ ou TSE."
+     ]
+    },
+    "b": {
+     "t": "Representação do PGR",
+     "items": [
+      "Princípios sensíveis e recusa à execução de lei federal.",
+      "Julgada pelo STF: é a ADI interventiva."
+     ]
+    }
+   },
+   {
+    "type": "ficha",
+    "bg": "mata",
+    "ref": "Art. 36, §§ 1º e 3º",
+    "title": "O controle político",
+    "rows": [
+     {
+      "k": "Regra",
+      "v": "O decreto vai ao Congresso em 24 horas"
+     },
+     {
+      "k": "Dispensa",
+      "v": "Art. 34, VI e VII, se bastar suspender o ato"
+     },
+     {
+      "k": "Emendas",
+      "v": "A CF não pode ser emendada durante a intervenção (art. 60, § 1º)"
+     }
+    ],
+    "alerta": "a União não intervém em Município de Estado; quem intervém é o Estado (art. 35)."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Decreta",
+      "v": "Presidente"
+     },
+     {
+      "k": "Controla",
+      "v": "Congresso, em 24 h"
+     },
+     {
+      "k": "Sensíveis",
+      "v": "ADI interventiva"
+     }
+    ],
+    "title": "Salva pra revisar",
+    "body": "Envia pra quem está estudando organização do Estado."
+   }
+  ],
+  "legenda": "Quando a União pode intervir num Estado\n\nAs hipóteses, quem provoca e o prazo de 24 horas.\n\nNo carrossel:\nIntervir é exceção\nAs hipóteses\nQuem provoca?\nO controle político\n\nSalva pra revisar. Envia pra quem está estudando organização do Estado.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "estado-de-defesa-x-sitio",
+  "name": "Estado de defesa x sítio",
+  "tema": "Estado de defesa e estado de sítio (arts. 136 a 139)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Arts. 136 a 139",
+    "title": "Defesa ou sítio? O Congresso decide ==antes== ou depois",
+    "sub": "É essa a diferença que a banca mais cobra."
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 136",
+    "title": "Estado de defesa",
+    "rows": [
+     {
+      "k": "Quando",
+      "v": "Ordem pública ou paz social ameaçadas em locais restritos, ou calamidade de grandes proporções"
+     },
+     {
+      "k": "Prazo",
+      "v": "Até 30 dias, prorrogável uma vez"
+     },
+     {
+      "k": "Controle",
+      "v": "Decreto vai ao Congresso em 24 horas; ele decide em 10 dias"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "limao",
+    "ref": "Art. 137",
+    "title": "Estado de sítio",
+    "rows": [
+     {
+      "k": "Quando",
+      "v": "Comoção grave nacional, ineficácia do estado de defesa, guerra ou agressão estrangeira"
+     },
+     {
+      "k": "Prazo",
+      "v": "30 dias por vez, ou enquanto durar a guerra"
+     },
+     {
+      "k": "Controle",
+      "v": "Autorização prévia do Congresso, por maioria absoluta"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "A diferença que cai",
+    "title": "Antes ou depois?",
+    "a": {
+     "t": "Estado de defesa",
+     "items": [
+      "O Presidente decreta e o Congresso aprecia depois.",
+      "Locais restritos e determinados."
+     ]
+    },
+    "b": {
+     "t": "Estado de sítio",
+     "items": [
+      "O Congresso autoriza antes do decreto.",
+      "O decreto indica as áreas abrangidas (art. 138)."
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Nos dois",
+    "title": "O que é igual",
+    "frase": "O Presidente ouve o Conselho da República e o de Defesa Nacional, mas a opinião deles não vincula.",
+    "body": "E a Constituição **não pode ser emendada** durante estado de defesa ou de sítio (art. 60, § 1º)."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Defesa",
+      "v": "controle depois"
+     },
+     {
+      "k": "Sítio",
+      "v": "autorização antes"
+     },
+     {
+      "k": "Prazo",
+      "v": "30 dias"
+     }
+    ],
+    "title": "Salva e compartilha",
+    "body": "Comenta: defesa ou sítio, qual mais te confunde?"
+   }
+  ],
+  "legenda": "Defesa ou sítio? O Congresso decide antes ou depois\n\nÉ essa a diferença que a banca mais cobra.\n\nNo carrossel:\nEstado de defesa\nEstado de sítio\nAntes ou depois?\nO que é igual\n\nSalva e compartilha. Comenta: defesa ou sítio, qual mais te confunde?\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "placar-controle-x-remedios",
+  "name": "Placar: controle x remédios",
+  "tema": "Dados das peças do 32º ao 46º Exame, por família",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "limao",
+    "gancho": "Peças do 32º ao 46º Exame",
+    "title": "Controle x remédios: quem ==ganha== na peça?",
+    "sub": "O placar de 15 exames, família por família.",
+    "numero": "7×6"
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Linha do tempo",
+    "title": "Exame a exame",
+    "items": [
+     {
+      "n": "32–34",
+      "t": "**Reclamação**, **ADC**, **MS**"
+     },
+     {
+      "n": "35–37",
+      "t": "**ADI**, **ADI**, **ação popular**"
+     },
+     {
+      "n": "38–40",
+      "t": "**MI coletivo**, **MS coletivo**, **ADI**"
+     },
+     {
+      "n": "41–43",
+      "t": "**ADC**, **reclamação**, **MS**"
+     },
+     {
+      "n": "44–46",
+      "t": "**Ação popular**, **MS**, **ADPF**"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "limao",
+    "neutro": true,
+    "rotulo": "O placar",
+    "title": "7 x 6 (+ 2)",
+    "a": {
+     "t": "Remédios · 7",
+     "items": [
+      "MS: 4 (um coletivo). Ação popular: 2. MI coletivo: 1."
+     ]
+    },
+    "b": {
+     "t": "Controle · 6 + reclamação 2",
+     "items": [
+      "ADI: 3 · ADC: 2 · ADPF: 1.",
+      "Reclamação: 2 (art. 103-A, § 3º)."
+     ]
+    }
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 5º, LXIX",
+    "title": "O campeão: MS",
+    "rows": [
+     {
+      "k": "Vezes",
+      "v": "4 em 15 exames (34º, 39º, 43º e 45º)"
+     },
+     {
+      "k": "Intervalo",
+      "v": "Caiu no 43º e voltou no 45º"
+     },
+     {
+      "k": "Coletivo",
+      "v": "No 39º, por associação (art. 5º, LXX, “b”)"
+     }
+    ],
+    "alerta": "a ADI caiu em dois exames seguidos (35º e 36º): peça que acabou de cair pode voltar."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Não caíram de 32 a 46",
+    "title": "Não abandone",
+    "frase": "HC, habeas data, ACP, RE, ROC e procedimento comum seguem no edital.",
+    "body": "**Treine todas**, com mais repetições nas que mais caem. O dado mostra tendência, não garante a próxima peça."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Remédios",
+      "v": "7 peças"
+     },
+     {
+      "k": "Controle",
+      "v": "6 peças"
+     },
+     {
+      "k": "Reclamação",
+      "v": "2 peças"
+     },
+     {
+      "k": "MS",
+      "v": "o campeão"
+     }
+    ],
+    "title": "Salva o placar",
+    "body": "E comenta qual família você aposta."
+   }
+  ],
+  "legenda": "Controle x remédios: quem ganha na peça? O placar deu 7 x 6.\n\nO placar de 15 exames, família por família.\n\nNo carrossel:\nExame a exame\n7 x 6 (+ 2)\nO campeão: MS\nNão abandone\n\nSalva o placar. E comenta qual família você aposta.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "grifar-para-se-salvar",
+  "name": "Grifar para se salvar",
+  "tema": "Técnica de estudo: grifos no caso da peça",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "Técnica de prova",
+    "title": "Você grifa o caso ==inteiro== de amarelo?",
+    "sub": "Grifo demais esconde a peça. Veja o que marcar."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Pode riscar",
+    "title": "O caderno de prova é seu",
+    "frase": "A folha com o caso não é entregue como resposta.",
+    "body": "Então dá para **riscar e anotar com tranquilidade**. Comece a grifar na **2ª ou 3ª leitura**, quando já entendeu a história."
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "O que grifar",
+    "title": "Só 5 alvos",
+    "items": [
+     {
+      "t": "**Pessoas envolvidas** (entes, pessoas físicas)"
+     },
+     {
+      "t": "**Questões de direito** (ex.: princípio da administração violado)"
+     },
+     {
+      "t": "**Expressões** que remetem ao problema"
+     },
+     {
+      "t": "**Dados da peça** (prazos, juízos)"
+     },
+     {
+      "t": "**Informações do cliente** (para ver se é legitimado)"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 103, VIII",
+    "title": "Exemplo: o cliente",
+    "rows": [
+     {
+      "k": "Grifo",
+      "v": "“partido político com representação no Congresso”"
+     },
+     {
+      "k": "Leitura",
+      "v": "Legitimado universal para ADI e ADC"
+     },
+     {
+      "k": "Resultado",
+      "v": "O controle concentrado entra no radar"
+     }
+    ],
+    "alerta": "o dado do cliente sozinho não fecha a peça: cruze com juízo e pedido."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Menos é mais",
+    "title": "Grifo com sentido",
+    "frase": "Grifo sem critério só confunde.",
+    "body": "Cada marca precisa ter um **motivo**. Assim você procura a peça com **mais precisão**."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Quando",
+      "v": "2ª ou 3ª leitura"
+     },
+     {
+      "k": "O quê",
+      "v": "pessoas, direito, peça, cliente"
+     },
+     {
+      "k": "Como",
+      "v": "com critério"
+     }
+    ],
+    "title": "Salva pra revisar",
+    "body": "E envia pra quem grifa o caso inteiro."
+   }
+  ],
+  "legenda": "Você grifa o caso inteiro de amarelo?\n\nGrifo demais esconde a peça. Veja o que marcar.\n\nNo carrossel:\nO caderno de prova é seu\nSó 5 alvos\nExemplo: o cliente\nGrifo com sentido\n\nSalva pra revisar. E envia pra quem grifa o caso inteiro.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "tecnica-de-exclusao",
+  "name": "Técnica de exclusão",
+  "tema": "Técnica de estudo: excluir peças até sobrar uma",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Técnica de prova",
+    "title": "Não sabe a peça? ==Elimine== até sobrar uma",
+    "sub": "Comparar e excluir é mais seguro que chutar."
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Como funciona",
+    "title": "O que não bate, sai",
+    "frase": "Compare os termos do caso com as características principais de cada peça.",
+    "body": "Fica só o que é **compatível**. O resto você risca."
+   },
+   {
+    "type": "ficha",
+    "bg": "limao",
+    "ref": "Art. 102, I, “a”",
+    "title": "Exemplo prático",
+    "rows": [
+     {
+      "k": "Caso",
+      "v": "Lei inconstitucional questionada no STF, em controle concentrado"
+     },
+     {
+      "k": "Exclua",
+      "v": "Remédios, recursos e peças de defesa"
+     },
+     {
+      "k": "Sobra",
+      "v": "ADI, ADC, ADO ou ADPF"
+     }
+    ]
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Exclua rápido",
+    "title": "Pistas que cortam",
+    "items": [
+     {
+      "n": "Réu",
+      "t": "Cliente se defende: **contestação ou reconvenção**"
+     },
+     {
+      "n": "Omissão",
+      "t": "Falta norma: **MI ou ADO** (art. 5º, LXXI, e art. 103, § 2º)"
+     },
+     {
+      "n": "Opinião",
+      "t": "Pediram opinião fundamentada: **parecer**"
+     }
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Não sobrou nenhuma?",
+    "title": "É procedimento comum",
+    "frase": "Excluiu tudo e nada encaixou?",
+    "body": "É a **ação de procedimento comum**, a peça residual: entra quando nenhuma específica cabe."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "1",
+      "v": "compare o caso"
+     },
+     {
+      "k": "2",
+      "v": "exclua o que não bate"
+     },
+     {
+      "k": "3",
+      "v": "nada? procedimento comum"
+     }
+    ],
+    "title": "Salva a técnica",
+    "body": "E comenta qual dupla de peças mais te confunde."
+   }
+  ],
+  "legenda": "Não sabe a peça? Elimine até sobrar uma\n\nComparar e excluir é mais seguro que chutar.\n\nNo carrossel:\nO que não bate, sai\nExemplo prático\nPistas que cortam\nÉ procedimento comum\n\nSalva a técnica. E comenta qual dupla de peças mais te confunde.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "palavras-chave-da-banca",
+  "name": "Palavras-chave da banca",
+  "tema": "Técnica de estudo: a palavra que indica a peça",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "limao",
+    "gancho": "Técnica de prova",
+    "title": "A FGV ==sempre== deixa a pista da peça",
+    "sub": "Está no enunciado. Você só precisa saber onde olhar."
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Por quê",
+    "title": "Prova à prova de recurso",
+    "frase": "Para evitar recursos, a banca coloca pelo menos uma palavra que impede as outras peças.",
+    "body": "Então **dá para saber** qual é a peça. Ela está escrita ali."
+   },
+   {
+    "type": "versus",
+    "bg": "limao",
+    "neutro": true,
+    "rotulo": "Exemplo 1",
+    "title": "MI ou ADO?",
+    "a": {
+     "t": "MI · art. 5º, LXXI",
+     "items": [
+      "Omissão que inviabiliza um direito do cliente, num caso concreto."
+     ]
+    },
+    "b": {
+     "t": "ADO · art. 103, § 2º",
+     "items": [
+      "Aparece “controle concentrado” e o cliente é legitimado do art. 103."
+     ]
+    }
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 5º, LXX",
+    "title": "Exemplo 2: o prazo",
+    "rows": [
+     {
+      "k": "Dúvida",
+      "v": "ACP ou MS coletivo?"
+     },
+     {
+      "k": "Pista",
+      "v": "“Se passaram 200 dias”"
+     },
+     {
+      "k": "Leitura",
+      "v": "Passou o prazo de 120 dias do MS: é ACP"
+     }
+    ],
+    "alerta": "o MS tem 120 dias (Lei 12.016/09, art. 23)."
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "E se eu não achar?",
+    "title": "Procure até achar",
+    "frase": "Quase sempre é uma informação explícita no texto.",
+    "body": "**Legitimados, juízo, prazo** ou uma **característica essencial** da peça."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Regra",
+      "v": "sempre há pista"
+     },
+     {
+      "k": "ADO",
+      "v": "“controle concentrado”"
+     },
+     {
+      "k": "ACP",
+      "v": "prazo do MS vencido"
+     }
+    ],
+    "title": "Salva e treina",
+    "body": "E envia pra quem ainda chuta a peça."
+   }
+  ],
+  "legenda": "A FGV sempre deixa a pista da peça\n\nEstá no enunciado. Você só precisa saber onde olhar.\n\nNo carrossel:\nProva à prova de recurso\nMI ou ADO?\nExemplo 2: o prazo\nProcure até achar\n\nSalva e treina. E envia pra quem ainda chuta a peça.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "vade-mecum-clipes-e-remissoes",
+  "name": "Vade Mecum: clipes e remissões",
+  "tema": "Técnica de estudo: preparar o Vade Mecum",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "Vade Mecum na 2ª fase",
+    "title": "para achar o artigo. Seu Vade ==consegue==",
+    "sub": "Clipes, grifos e remissões no lugar certo.",
+    "numero": "10s"
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "O básico",
+    "title": "O índice é o seu Google",
+    "frase": "É a única ferramenta de busca que você leva pra prova.",
+    "body": "Tenha um Vade Mecum **de acordo com o edital** e com um **bom índice remissivo**: nele estão as respostas."
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "Onde vão os clipes",
+    "title": "4 lugares",
+    "items": [
+     {
+      "t": "**Foro e competência** (ex.: arts. 102 e 109)"
+     },
+     {
+      "t": "**Recursos**: o que tem folha de rosto e o que não tem"
+     },
+     {
+      "t": "**Pedidos** das peças"
+     },
+     {
+      "t": "**Legitimados** (ex.: art. 103)"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "Marcações",
+    "title": "Grifo x remissão",
+    "a": {
+     "t": "Grifo",
+     "items": [
+      "Marca-texto, lápis ou giz. Destaca o mais relevante, como os pedidos de uma peça."
+     ]
+    },
+    "b": {
+     "t": "Remissão",
+     "items": [
+      "A lápis, cita outro artigo ligado. Ex.: no art. 5º, LXIX, anote “Lei 12.016/09”."
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "O segredo",
+    "title": "Clipe no ponto fraco",
+    "frase": "Você acha rápido justo o que costuma esquecer.",
+    "body": "E marcar as folhas dos **pedidos** salva o final da peça."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Índice",
+      "v": "seu Google"
+     },
+     {
+      "k": "Clipes",
+      "v": "foro, recursos, pedidos, legitimados"
+     },
+     {
+      "k": "Remissão",
+      "v": "a lápis"
+     }
+    ],
+    "title": "Salva o checklist",
+    "body": "E comenta quantos clipes tem o seu Vade."
+   }
+  ],
+  "legenda": "Seu Vade pode achar o artigo em 10 segundos.\n\nClipes, grifos e remissões no lugar certo.\n\nNo carrossel:\nO índice é o seu Google\n4 lugares\nGrifo x remissão\nClipe no ponto fraco\n\nSalva o checklist. E comenta quantos clipes tem o seu Vade.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "como-treinar-com-as-provas",
+  "name": "Como treinar com as provas",
+  "tema": "Técnica de estudo: usar as provas da FGV (32º ao 46º)",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "Peças do 32º ao 46º",
+    "title": "O melhor material é ==de graça==: as provas da FGV",
+    "sub": "Um roteiro para treinar com elas."
+   },
+   {
+    "type": "macete",
+    "bg": "mata",
+    "rotulo": "O roteiro",
+    "word": "LER · GRIFAR · EXCLUIR",
+    "rows": [
+     {
+      "l": "1",
+      "t": "**Ler** o caso duas vezes sem escrever"
+     },
+     {
+      "l": "2",
+      "t": "**Grifar** pessoas, direito, peça e cliente"
+     },
+     {
+      "l": "3",
+      "t": "**Excluir** o que não bate até sobrar uma peça"
+     },
+     {
+      "l": "4",
+      "t": "**Conferir** com o gabarito da FGV"
+     }
+    ]
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "Comece pelas que mais caem",
+    "title": "Ordem de treino",
+    "items": [
+     {
+      "n": "MS",
+      "t": "34º, 39º, 43º e 45º (art. 5º, LXIX e LXX)"
+     },
+     {
+      "n": "ADI",
+      "t": "35º, 36º e 40º (art. 102, I, “a”)"
+     },
+     {
+      "n": "ADC",
+      "t": "33º e 41º"
+     },
+     {
+      "n": "RCL",
+      "t": "32º e 42º (art. 103-A, § 3º)"
+     },
+     {
+      "n": "AP",
+      "t": "37º e 44º (art. 5º, LXXIII)"
+     }
+    ]
+   },
+   {
+    "type": "ficha",
+    "bg": "papel",
+    "ref": "Art. 5º, LXIX",
+    "title": "Compare pares",
+    "rows": [
+     {
+      "k": "Individual",
+      "v": "34º, 43º e 45º"
+     },
+     {
+      "k": "Coletivo",
+      "v": "39º, impetrado por associação"
+     },
+     {
+      "k": "Olhe",
+      "v": "O que muda na legitimidade e nos pedidos"
+     }
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Depois do treino",
+    "title": "Anote o erro",
+    "frase": "Errou a peça? Escreva qual palavra-chave deixou passar.",
+    "body": "E **coloque um clipe** nesse ponto do Vade. É assim que o ponto fraco vira ponto forte."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "1",
+      "v": "ler e grifar"
+     },
+     {
+      "k": "2",
+      "v": "excluir"
+     },
+     {
+      "k": "3",
+      "v": "conferir o gabarito"
+     },
+     {
+      "k": "4",
+      "v": "anotar o erro"
+     }
+    ],
+    "title": "Salva o roteiro",
+    "body": "E comenta qual exame você vai refazer primeiro."
+   }
+  ],
+  "legenda": "O melhor material é de graça: as provas da FGV\n\nUm roteiro para treinar com elas.\n\nNo carrossel:\nLER · GRIFAR · EXCLUIR\nOrdem de treino\nCompare pares\nAnote o erro\n\nSalva o roteiro. E comenta qual exame você vai refazer primeiro.\n\n#direitoconstitucional #oab #segundafase #examedeordem #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-estrutura-que-pontua",
+  "name": "A estrutura que pontua",
+  "tema": "Argumentação: resposta direta, aplicação ao caso e fundamento",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "2ª fase · discursivas",
+    "title": "Sua resposta está certa e ==não pontua==?",
+    "sub": "Falta uma das três funções. Veja qual."
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "rotulo": "Informar não é argumentar",
+    "title": "Qual resolve o caso?",
+    "a": {
+     "t": "Informação solta",
+     "items": [
+      "“A Constituição protege a liberdade de expressão.”"
+     ]
+    },
+    "b": {
+     "t": "Argumento",
+     "items": [
+      "“A proibição é incompatível com a liberdade de expressão, **pois impede previamente** a manifestação do candidato.”"
+     ]
+    }
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "As três funções",
+    "title": "Resposta, caso, norma",
+    "items": [
+     {
+      "t": "**Resposta direta**: “Sim”, “Não”, “É cabível”"
+     },
+     {
+      "t": "**Aplicação ao caso**: o fato decisivo e por que ele ativa a regra"
+     },
+     {
+      "t": "**Fundamento**: dispositivo, princípio, súmula ou tese"
+     }
+    ]
+   },
+   {
+    "type": "prova",
+    "bg": "papel",
+    "rotulo": "Na folha de resposta",
+    "title": "O modelo base",
+    "frase": "**Não, a medida não é válida,** pois restringe previamente a manifestação sem hipótese constitucional autorizadora, **em desacordo com a liberdade de expressão (art. 5º, IX).**",
+    "notas": [
+     "A ordem pode variar",
+     "Nenhuma das três pode faltar ou se contradizer"
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Teste rápido",
+    "title": "O teste do copia e cola",
+    "frase": "Sua resposta serviria em qualquer questão do mesmo tema?",
+    "body": "Então **falta aplicação ao caso**. Clareza vale mais que enfeite."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "1",
+      "v": "resposta direta"
+     },
+     {
+      "k": "2",
+      "v": "aplicação ao caso"
+     },
+     {
+      "k": "3",
+      "v": "fundamento"
+     }
+    ],
+    "title": "Salva a estrutura",
+    "body": "E comenta qual das três você mais esquece."
+   }
+  ],
+  "legenda": "Sua resposta está certa e não pontua?\n\nFalta uma das três funções. Veja qual.\n\nNo carrossel:\nQual resolve o caso?\nResposta, caso, norma\nO modelo base\nO teste do copia e cola\n\nSalva a estrutura. E comenta qual das três você mais esquece.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-verbos-da-banca",
+  "name": "Os verbos da banca",
+  "tema": "Argumentação: ler o comando antes de procurar a resposta",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "2ª fase · discursivas",
+    "title": "“Indique” e “justifique” ==não== pedem a mesma coisa",
+    "sub": "O verbo do comando diz o tamanho da resposta."
+   },
+   {
+    "type": "lista",
+    "bg": "mata",
+    "rotulo": "Antes de responder",
+    "title": "Leia o comando em 4 passos",
+    "items": [
+     {
+      "t": "**Circule o verbo** principal"
+     },
+     {
+      "t": "**Separe cada pergunta** (itens A, B e subitens)"
+     },
+     {
+      "t": "Veja se pede **conclusão, justificativa, medida ou fundamento**"
+     },
+     {
+      "t": "**Reescreva o comando** como pergunta simples"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "limao",
+    "neutro": true,
+    "rotulo": "O tamanho da resposta",
+    "title": "Pedem pouco x pedem mais",
+    "a": {
+     "t": "Indique · fundamente · diferencie",
+     "items": [
+      "Nomeie o instituto, aponte a base normativa ou dê o critério que separa."
+     ]
+    },
+    "b": {
+     "t": "Justifique · explique · analise",
+     "items": [
+      "Dê a razão ligada ao fato, mostre o caminho da regra à consequência ou examine validade e limites."
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Comando duplo",
+    "title": "Cumpra as duas tarefas",
+    "frase": "Se o comando diz “indique e justifique”, só indicar perde metade.",
+    "body": "“Indique” aceita resposta curta. “Justifique”, “explique” e “analise” exigem **desenvolvimento**."
+   },
+   {
+    "type": "prova",
+    "bg": "mata",
+    "rotulo": "Decomponha",
+    "title": "“É cabível a medida? Justifique.”",
+    "frase": "**1.** A medida é cabível ou não? **2.** Qual fato determina a conclusão? **3.** Qual norma sustenta a resposta?",
+    "notas": [
+     "Erro comum: começar narrando o tema sem dizer se é cabível"
+    ]
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Verbo",
+      "v": "circule"
+     },
+     {
+      "k": "Itens",
+      "v": "separe"
+     },
+     {
+      "k": "Comando",
+      "v": "reescreva"
+     }
+    ],
+    "title": "Salva e treina",
+    "body": "Pegue 5 comandos e escreva só a primeira frase de cada resposta."
+   }
+  ],
+  "legenda": "“Indique” e “justifique” não pedem a mesma coisa\n\nO verbo do comando diz o tamanho da resposta.\n\nNo carrossel:\nLeia o comando em 4 passos\nPedem pouco x pedem mais\nCumpra as duas tarefas\n“É cabível a medida? Justifique.”\n\nSalva e treina. Pegue 5 comandos e escreva só a primeira frase de cada resposta.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-fato-decisivo",
+  "name": "Fato decisivo",
+  "tema": "Argumentação: separar fatos relevantes e achar o problema jurídico",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "limao",
+    "gancho": "2ª fase · discursivas",
+    "title": "Metade do enunciado ==não muda== a resposta",
+    "sub": "Saiba achar o único fato que decide a questão."
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "neutro": true,
+    "rotulo": "Separe",
+    "title": "Secundário x decisivo",
+    "a": {
+     "t": "Fato secundário",
+     "items": [
+      "A personagem tem 52 anos.",
+      "Nunca havia se envolvido em situação parecida."
+     ]
+    },
+    "b": {
+     "t": "Fato decisivo",
+     "items": [
+      "A autoridade negou acesso a dados pessoais em banco público.",
+      "Mesmo após requerimento administrativo."
+     ]
+    }
+   },
+   {
+    "type": "lista",
+    "bg": "limao",
+    "rotulo": "Marcação inteligente",
+    "title": "Só 5 categorias",
+    "items": [
+     {
+      "t": "**Personagem** e qualidade jurídica"
+     },
+     {
+      "t": "**Conduta ou omissão**"
+     },
+     {
+      "t": "**Direito afetado**"
+     },
+     {
+      "t": "**Prazo**"
+     },
+     {
+      "t": "**Comando**"
+     }
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Teste de relevância",
+    "title": "Tire o fato da história",
+    "frase": "Se eu retirar esse fato, a conclusão muda?",
+    "body": "Se muda, ele é **relevante**. Se não muda, só **contextualiza**. Marcar tudo é não priorizar nada."
+   },
+   {
+    "type": "ficha",
+    "bg": "mata",
+    "ref": "Art. 5º, LXXII",
+    "title": "Do fato ao problema",
+    "rows": [
+     {
+      "k": "Fato",
+      "v": "Órgão público nega retificar dado pessoal incorreto"
+     },
+     {
+      "k": "Direito",
+      "v": "Conhecer e corrigir informação pessoal"
+     },
+     {
+      "k": "Problema",
+      "v": "Qual instrumento permite retificar o dado?"
+     }
+    ],
+    "alerta": "escreva o problema como pergunta. Se não consegue, ainda não é hora de ir ao índice."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Fato",
+      "v": "decisivo"
+     },
+     {
+      "k": "Direito",
+      "v": "afetado"
+     },
+     {
+      "k": "Problema",
+      "v": "jurídico"
+     }
+    ],
+    "title": "Salva o método",
+    "body": "E envia pra quem grifa o enunciado inteiro."
+   }
+  ],
+  "legenda": "Metade do enunciado não muda a resposta\n\nSaiba achar o único fato que decide a questão.\n\nNo carrossel:\nSecundário x decisivo\nSó 5 categorias\nTire o fato da história\nDo fato ao problema\n\nSalva o método. E envia pra quem grifa o enunciado inteiro.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-ponte-fato-norma",
+  "name": "A ponte entre fato e norma",
+  "tema": "Argumentação: ligar a conclusão aos fatos",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "2ª fase · discursivas",
+    "title": "Você citou o artigo certo e ==perdeu== o ponto",
+    "sub": "O erro não é o fundamento. É o que falta entre ele e o caso."
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "rotulo": "O mesmo caso, duas respostas",
+    "title": "Qual leva o ponto?",
+    "a": {
+     "t": "Artigo solto",
+     "items": [
+      "“É cabível habeas data, conforme o art. 5º, LXXII, da Constituição.”"
+     ]
+    },
+    "b": {
+     "t": "Com ponte",
+     "items": [
+      "“É cabível habeas data, **pois** a interessada quer retificar um dado pessoal incorreto mantido em registro público, hipótese do art. 5º, LXXII.”"
+     ]
+    }
+   },
+   {
+    "type": "texto",
+    "bg": "limao",
+    "rotulo": "O que mudou",
+    "title": "A ponte é o porquê",
+    "frase": "O examinador não quer saber se você conhece o artigo. Quer ver que você sabe por que ele resolve o caso.",
+    "body": "A ponte liga **o fato** à **expressão da norma**. Sem ela, a resposta serve para qualquer questão do tema."
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Antes de escrever",
+    "title": "4 perguntas que constroem a ponte",
+    "items": [
+     {
+      "t": "Qual **expressão da norma** bate com o fato?"
+     },
+     {
+      "t": "O fato **preenche os requisitos** ou viola a regra?"
+     },
+     {
+      "t": "Existe **exceção ou limite** que muda a resposta?"
+     },
+     {
+      "t": "Qual **consequência** a norma manda aplicar?"
+     }
+    ]
+   },
+   {
+    "type": "prova",
+    "bg": "mata",
+    "rotulo": "Na folha de resposta",
+    "title": "O roteiro de 3 frases",
+    "frase": "**É cabível habeas data.** A interessada pretende **retificar informação pessoal incorreta** em banco de caráter público. A garantia está no **art. 5º, LXXII**, da Constituição.",
+    "notas": [
+     "Frase 1: a resposta direta",
+     "Frase 2: o fato que ativa a norma",
+     "Frase 3: o fundamento"
+    ]
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "Modelo",
+      "v": "“É cabível ___, pois ___, nos termos de ___.”"
+     },
+     {
+      "k": "Conectivos",
+      "v": "pois, uma vez que, tendo em vista que"
+     }
+    ],
+    "title": "Salva e treina hoje",
+    "body": "Comenta **PONTE** se você costuma citar artigo solto."
+   }
+  ],
+  "legenda": "Você citou o artigo certo e perdeu o ponto\n\nO erro não é o fundamento. É o que falta entre ele e o caso.\n\nNo carrossel:\nQual leva o ponto?\nA ponte é o porquê\n4 perguntas que constroem a ponte\nO roteiro de 3 frases\n\nSalva e treina hoje. Comenta PONTE se você costuma citar artigo solto.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-nao-lembra-o-artigo",
+  "name": "Não lembra o artigo?",
+  "tema": "Argumentação: estratégia de segurança para o fundamento",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "papel",
+    "gancho": "2ª fase · discursivas",
+    "title": "Esqueceu o artigo? ==Não invente== o número",
+    "sub": "O que fazer para não perder a tese nem o ponto."
+   },
+   {
+    "type": "lista",
+    "bg": "mata",
+    "rotulo": "Ordem de reação",
+    "title": "5 passos com calma",
+    "items": [
+     {
+      "t": "Defina a **conclusão** e o instituto correto"
+     },
+     {
+      "t": "Explique a **aplicação aos fatos**"
+     },
+     {
+      "t": "Procure pelo **índice** ou pela organização da CF"
+     },
+     {
+      "t": "Não achou? Cite o **diploma e a garantia**"
+     },
+     {
+      "t": "Nunca troque fundamento seguro por **número duvidoso**"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "papel",
+    "rotulo": "Na prática",
+    "title": "Arriscado x seguro",
+    "a": {
+     "t": "Arriscado",
+     "items": [
+      "“Conforme o art. 5º, inciso XLI”, sem certeza do número nem do conteúdo."
+     ]
+    },
+    "b": {
+     "t": "Seguro",
+     "items": [
+      "“Conforme a garantia constitucional do habeas data”: o instituto certo, sem número não conferido."
+     ]
+    }
+   },
+   {
+    "type": "ficha",
+    "bg": "mata",
+    "ref": "Habeas data",
+    "title": "Busca em camadas",
+    "rows": [
+     {
+      "k": "1ª",
+      "v": "Termo mais específico: habeas data"
+     },
+     {
+      "k": "2ª",
+      "v": "Direito afetado: dados pessoais"
+     },
+     {
+      "k": "3ª",
+      "v": "Sinônimo ou gênero mais amplo"
+     },
+     {
+      "k": "4ª",
+      "v": "Capítulo da CF relacionado"
+     }
+    ],
+    "alerta": "fundamento genérico não substitui o dispositivo quando o espelho pede indicação específica."
+   },
+   {
+    "type": "texto",
+    "bg": "papel",
+    "rotulo": "Memória por famílias",
+    "title": "Agrupe por tema",
+    "frase": "Remédios, direitos fundamentais, competências, controle e processo legislativo.",
+    "body": "Pensar por **família** ajuda a achar o dispositivo no Vade."
+   },
+   {
+    "type": "fim",
+    "bg": "mata",
+    "resumo": [
+     {
+      "k": "Tese",
+      "v": "preserve"
+     },
+     {
+      "k": "Artigo",
+      "v": "procure no índice"
+     },
+     {
+      "k": "Dúvida",
+      "v": "cite a garantia"
+     }
+    ],
+    "title": "Salva pra prova",
+    "body": "E envia pra quem trava quando esquece um inciso."
+   }
+  ],
+  "legenda": "Esqueceu o artigo? Não invente o número\n\nO que fazer para não perder a tese nem o ponto.\n\nNo carrossel:\n5 passos com calma\nArriscado x seguro\nBusca em camadas\nAgrupe por tema\n\nSalva pra prova. E envia pra quem trava quando esquece um inciso.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "argumentacao-erros-que-tiram-pontos",
+  "name": "Erros que tiram pontos",
+  "tema": "Argumentação: erros comuns e como reescrever a resposta fraca",
+  "slides": [
+   {
+    "type": "capa",
+    "bg": "mata",
+    "gancho": "2ª fase · discursivas",
+    "title": "erros que ==tiram ponto== de resposta certa",
+    "sub": "E como reescrever uma resposta fraca.",
+    "numero": "6"
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Os mais comuns",
+    "title": "Evite",
+    "items": [
+     {
+      "t": "**Responder sem concluir**: não diz sim, não ou qual medida"
+     },
+     {
+      "t": "**Copiar o enunciado** sem explicar a relevância"
+     },
+     {
+      "t": "**Citar artigo solto**, sem ligação com a conclusão"
+     },
+     {
+      "t": "**Misturar os itens** A e B no mesmo bloco"
+     },
+     {
+      "t": "**Inventar numeração** que não conferiu"
+     },
+     {
+      "t": "**Contradizer-se** entre conclusão e justificativa"
+     }
+    ]
+   },
+   {
+    "type": "versus",
+    "bg": "limao",
+    "rotulo": "Reescrita",
+    "title": "Fraca x melhorada",
+    "a": {
+     "t": "Fraca",
+     "items": [
+      "“Sim, porque é um direito fundamental.”"
+     ]
+    },
+    "b": {
+     "t": "Melhorada",
+     "items": [
+      "“Sim. É cabível a medida porque a interessada quer conhecer informação pessoal mantida em banco público, situação protegida pela garantia constitucional correspondente.”"
+     ]
+    }
+   },
+   {
+    "type": "lista",
+    "bg": "papel",
+    "rotulo": "Método",
+    "title": "Reescreva em 4 passos",
+    "items": [
+     {
+      "t": "Troque palavras vagas pelo **instituto correto**"
+     },
+     {
+      "t": "Inclua o **fato que ativa a regra**"
+     },
+     {
+      "t": "Acrescente o **fundamento confirmado**"
+     },
+     {
+      "t": "Tire o que **não muda a conclusão**"
+     }
+    ]
+   },
+   {
+    "type": "texto",
+    "bg": "mata",
+    "rotulo": "Objetividade",
+    "title": "Nem mais, nem menos",
+    "frase": "Objetividade não é superficialidade.",
+    "body": "É dizer **tudo o que pontua** e tirar **tudo o que não contribui** para a solução."
+   },
+   {
+    "type": "fim",
+    "bg": "papel",
+    "resumo": [
+     {
+      "k": "✓",
+      "v": "conclusão visível"
+     },
+     {
+      "k": "✓",
+      "v": "fato decisivo"
+     },
+     {
+      "k": "✓",
+      "v": "fundamento específico"
+     },
+     {
+      "k": "✓",
+      "v": "sem contradição"
+     }
+    ],
+    "title": "Checklist relâmpago",
+    "body": "Salva e confere antes de entregar a resposta."
+   }
+  ],
+  "legenda": "6 erros que tiram ponto de resposta certa\n\nE como reescrever uma resposta fraca.\n\nNo carrossel:\nEvite\nFraca x melhorada\nReescreva em 4 passos\nNem mais, nem menos\n\nChecklist relâmpago. Salva e confere antes de entregar a resposta.\n\n#oab #segundafase #provadiscursiva #direitoconstitucional #constitucionalgabaritado",
+  "versao": 2
+ },
+ {
+  "id": "mapas-mentais-venda",
+  "name": "Mapas Mentais de Constitucional",
+  "tema": "Venda dos 100 Mapas Mentais de Constitucional (R$ 29,99)",
+  "seams": [],
+  "rail": "solid",
+  "link": "icones",
+  "icone": "camadas",
+  "slides": [
+   {
+    "type": "cover",
+    "bg": "mint",
+    "align": "flex-start",
+    "title": "mapas mentais de ==Constitucional==",
+    "sub": "Um PDF por tema, pra **OAB e concursos**.",
+    "ts": 104,
+    "img": "leque.png",
+    "imgX": 210,
+    "imgY": 760,
+    "imgW": 980,
+    "imgRot": -6,
+    "numero": "100",
+    "tn": 300
+   },
+   {
+    "type": "vitrine",
+    "bg": "light",
+    "kicker": "Por dentro",
+    "title": "Um tema, uma página",
+    "img": "mapa-42.png",
+    "sangra": 40,
+    "legenda": "Habeas corpus num mapa só: objeto, espécies, sujeitos, acesso e gratuidade."
+   },
+   {
+    "type": "vitrine",
+    "bg": "mint",
+    "kicker": "Nada de mapa igual",
+    "title": "Um desenho por tema",
+    "img": "mosaico.png",
+    "sangra": 40,
+    "legenda": "Comparação vira colunas, rito vira etapas, regra com exceção vira quadro."
+   },
+   {
+    "type": "vitrine",
+    "bg": "dark",
+    "kicker": "Artigo, prova e pergunta",
+    "title": "Feito pra revisar",
+    "img": "mapa-67.png",
+    "sangra": 40,
+    "legenda": "Em cada mapa: a referência da CF, o ponto que cai **na prova** e uma pergunta com resposta pra **conferir**."
+   },
+   {
+    "type": "list",
+    "bg": "light",
+    "kicker": "O que vem nos 100 mapas",
+    "title": "Da teoria ao controle",
+    "ts": 76,
+    "items": [
+     {
+      "n": "1",
+      "t": "**Teoria da Constituição** e princípios fundamentais"
+     },
+     {
+      "n": "2",
+      "t": "**Direitos fundamentais**, nacionalidade e cidadania"
+     },
+     {
+      "n": "3",
+      "t": "**Remédios constitucionais**"
+     },
+     {
+      "n": "4",
+      "t": "**Organização do Estado** e Administração Pública"
+     },
+     {
+      "n": "5",
+      "t": "**Poderes** e funções essenciais à Justiça"
+     },
+     {
+      "n": "6",
+      "t": "**Controle de constitucionalidade** e ordem social"
+     }
+    ]
+   },
+   {
+    "type": "oferta",
+    "bg": "dark",
+    "kicker": "Mapas Mentais · OAB e concursos",
+    "img": "pilha.png",
+    "imgW": 560,
+    "pre": "Os 100 mapas por",
+    "preco": "R$ 29,99",
+    "itens": [
+     "100 mapas mentais",
+     "um PDF por tema",
+     "celular, tablet ou impresso"
+    ],
+    "botao": "Quero os mapas",
+    "nota": "O link tá na bio."
+   }
+  ],
+  "icones": [],
+  "legenda": "Mapas mentais de Constitucional. Um PDF por tema, pra OAB e concursos.\n\nHabeas corpus num mapa só: objeto, espécies, sujeitos, acesso e gratuidade.\n\nNo carrossel:\nUm tema, uma página\nUm desenho por tema\nFeito pra revisar\nDa teoria ao controle\nMapas Mentais · OAB e concursos\n\nSalva pra revisar e manda pra quem tá estudando com você.\n\n#direitoconstitucional #oab #concursos #examedeordem #constitucionalgabaritado"
+ }
 ]

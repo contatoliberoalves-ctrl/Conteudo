@@ -35,6 +35,7 @@ for (const c of dados) {
     const ligs = [...document.querySelectorAll('[data-ligacao]')].map(e => e.getBoundingClientRect());
     document.querySelectorAll('[data-conteudo]').forEach((cont, i) => {
       const n = i + 1;
+      const pf = cont.firstElementChild; if (pf && pf.getBoundingClientRect().top < cont.getBoundingClientRect().top - 1) out.push(`slide ${n}: conteúdo passa do topo`);
       if (cont.scrollHeight > cont.clientHeight + 1) out.push(`slide ${n}: conteúdo passa ${cont.scrollHeight - cont.clientHeight}px da altura`);
       const cr = cont.getBoundingClientRect();
       cont.querySelectorAll('*').forEach(el => {
