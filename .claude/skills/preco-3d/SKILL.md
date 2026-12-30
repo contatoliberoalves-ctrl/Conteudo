@@ -5,7 +5,7 @@ description: Calcula o preço de venda de uma peça impressa em 3D a partir do l
 
 # Preço da peça 3D
 
-Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9bed-4f84-b800-f287e585b178`), código em `aplicativos/preco-3d/`. O dono usa uma **Anycubic Kobra X com PETG**. A página não abre outros sites: quem lê o link colado nela é o conector **Leitor 3D** (função `preco-3d` no Supabase do dono, veja "O conector"). Link mandado na conversa segue os passos abaixo: o Claude calcula e grava a peça no banco da página, onde ela aparece na hora.
+Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9bed-4f84-b800-f287e585b178`), código em `aplicativos/preco-3d/`. O dono usa uma **Anycubic Kobra X com PETG**. A página não abre outros sites: quem lê o link colado nela é o conector **Leitor 3d** (função `preco-3d` no Supabase do dono, veja "O conector"). Link mandado na conversa segue os passos abaixo: o Claude calcula e grava a peça no banco da página, onde ela aparece na hora.
 
 ## Chegou um link
 
@@ -37,7 +37,7 @@ O site costuma mostrar PLA em impressora Bambu. A conversão para PETG soma 2% n
 `funcao.ts` é um servidor MCP com uma ferramenta só de leitura, `ler_modelo_3d({ link })`: abre o site do modelo e devolve os perfis de impressão. Não usa banco nem guarda nada; a escolha do perfil e o preço são feitos na página, com os custos do dono (`Preco3D.montar`).
 
 - Fica no projeto do Supabase onde roda o `promo-bot`, com `verify_jwt: false`: quem protege é a chave no fim do endereço. No código vai só o SHA-256 dela. Endereço, chave e ref do projeto nunca vão para o repositório; quem tem o endereço é o dono, no conector dele em claude.ai/customize/connectors.
-- O nome do conector tem de ser exatamente `Leitor 3D`: a página o chama por esse nome (`CONECTOR` em `tela.js`) e ele está na declaração `mcp` do artefato (`declare_capabilities`, sempre junto com `db`).
+- O nome do conector tem de ser exatamente `Leitor 3d` (d minúsculo, como o dono cadastrou): a página o chama por esse nome (`CONECTOR` em `tela.js`) e ele está na declaração `mcp` do artefato (`declare_capabilities`, sempre junto com `db`).
 - Mudou `funcao.ts`, `sites.mjs` ou `links.js`? Publique de novo com `deploy_edge_function` (nome `preco-3d`, entrada `funcao.ts`, os três arquivos). Chave nova: gere outra, troque o `CHAVE` pelo SHA-256 dela, publique e passe o endereço novo ao dono.
 - Teste local: copie os três arquivos para uma pasta e rode `deno run --allow-net --allow-env funcao.ts`.
 - O MakerOnline às vezes trava ou dá 503; a função tenta três vezes. Site que passar a recusar (403) não se contorna: o link vai pela conversa ou os números são digitados.

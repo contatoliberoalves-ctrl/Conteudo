@@ -1,5 +1,5 @@
 /* As três telas do aplicativo: calcular, peças e custos.
-   A conta está em calculo.js; links e arquivos, em links.js e leitor.js; a leitura do site do modelo, em funcao.ts (conector "Leitor 3D").
+   A conta está em calculo.js; links e arquivos, em links.js e leitor.js; a leitura do site do modelo, em funcao.ts (conector "Leitor 3d").
    Banco da página: `config/geral` (os custos do dono) e `pecas/<id>` (uma peça por documento). */
 {
   const P = window.Preco3D, L = window.Leitor3D;
@@ -266,7 +266,7 @@
 
   /* ---------- link e arquivo ---------- */
   // A página não abre outros sites: quem lê o modelo é o conector, com a permissão do dono. Sem ele, o link vai pela conversa.
-  const CONECTOR = "Leitor 3D";
+  const CONECTOR = "Leitor 3d";
   let ponte = null, vez = 0, doSite = null; // doSite: o último modelo lido, para trocar de perfil
   const pedirPonte = async () => { try { return (await window.claude?.use?.("mcp")) || null; } catch { return null; } };
   async function lerNoSite(l) {

@@ -1,4 +1,4 @@
-/* Leitor de links: o conector "Leitor 3D", que a página chama para ler o site do modelo.
+/* Leitor de links: o conector "Leitor 3d", que a página chama para ler o site do modelo.
    É um servidor MCP com uma ferramenta só de leitura, publicado no Supabase como a função `preco-3d`
    (junto com sites.mjs e links.js). Não usa banco nem guarda nada, e só abre os três sites da lista.
    O endereço termina com uma chave, que só o dono tem: aqui fica o SHA-256 dela. */
