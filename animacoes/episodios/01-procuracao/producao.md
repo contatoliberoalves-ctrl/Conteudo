@@ -27,3 +27,9 @@ Final de todo prompt de imagem: `vertical 9:16, no text, no letters, no logos, n
 Cena inteira em `text-to-dialogue` (v3). Três duplas da biblioteca do ElevenLabs em teste (Líbero / Doutor): 1 Guilherme / Nassif; 2 Gabriel Casual / Dr. Horwards; 3 Zel / Antonio de Jesus. Duração de 21 a 28 s, sem a pausa da cartela. Texto usado:
 
 Doutor: Sem a assinatura do preso, o senhor não entra. / Líbero: Tá. E ele assina onde? / Doutor: Ué... lá dentro. / Líbero: E eu entro como? / Doutor: Com a procura... é. / Líbero: Pra falar com ele, doutor, nem precisa disso. / Doutor: Tá bom. Mas eu fico junto. / Líbero: Não fica, não. A conversa é reservada. / Doutor: Ei! Essa sala é minha! / Líbero: Nem com procuração, doutor.
+
+## Teste 1 (vídeo, 30/12/2026)
+Primeira metade da cena, 15 s, 768×1344, feita no Canva (`create-video`, guia `generic`, motor `h3max`, estilo `anime`), sem Higgsfield nem ElevenLabs: a fala nasce junto com o desenho. O Líbero reprovou as vozes do ElevenLabs duas vezes; este é o caminho preferido até ele dizer o contrário.
+- Referência do Líbero: `Professor_anime.png` enviado ao Canva, papel `presenter`. O delegado só pode ir descrito em palavras (repetir a descrição em todo plano); uma imagem do cenário é permitida.
+- Conferido: rosto e roupa iguais nos cinco planos, transcrição igual ao roteiro, uma voz por personagem. O blazer ficou azul-marinho, como no desenho.
+- Limite do motor: 15 s, cinco planos, última fala 3 s antes do fim. A segunda metade é outro pedido; o delegado e a sala precisam bater com este.
