@@ -5,17 +5,31 @@ Bíblia de estudo no navegador: cinco versões em português, palavras ligadas a
 Site estático, sem compilação. Para abrir: `cd vereda && python3 -m http.server 8123`. Para hospedar, basta copiar a pasta (sem `scripts/` e `conteudo/`) para qualquer hospedagem com HTTPS; ali o `sw.js` guarda o que já foi aberto para ler sem internet.
 
 ## Pastas
-- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (caminho das épocas, continuar, momentos, trilhas, página de cada livro), `caminho.js` (panorama ilustrado em SVG, viajante e recortes usados nos cabeçalhos), `ir.js` ("Ir para": rodas de passagem, livros, momentos, lugares), `leitor.js`, `mapa.js` (jornadas, lugares, construções), `historia.js` (narrativa, quadro de reis e profetas, galeria), `palavra.js` + `vocab.js` (textos das coleções), `estudos.js` (cadernos, página anotada, editor, apresentação), `guia.js` (estudo guiado), `arte.js` (gravuras e visor de imagem), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js` (explicação de cada peça das construções), `estado.js` (dados do usuário).
-- `css/app.css`: tudo num arquivo só (base e leitor; mapa, história, palavras e estudos; app vivo no fim, que manda no visual).
+- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (início, página de cada livro, trilhas), `epocas.js` (as nove épocas, fotos de lugar e o painel de fotos), `ir.js` ("Ir para"), `leitor.js`, `mapa.js`, `historia.js`, `palavra.js` + `vocab.js` (dicionário e coleções), `estudos.js` (visão geral, esboços em lista e quadro, anotações, editor), `guia.js` (estudo guiado), `planos.js` (planos de leitura), `memoria.js` (memorização com revisão espaçada), `conta.js` (cadastro, login, perfil, avisos), `admin.js` (administração), `arte.js` (gravuras), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js`, `estado.js` (dados do usuário). `caminho.js` (panorama ilustrado da versão anterior) não é mais usado.
+- `supabase/001_contas.sql`: tabelas, regras de acesso e funções das contas.
+- `css/app.css`: tudo num arquivo só (base e leitor; mapa, história, palavras e estudos; o aplicativo no fim, que manda no visual).
 - `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `linha.json`, `destaques.json`, `trilhas.json`, `dossies.json` (60 lugares, conferidos pelo `scripts/9_dossies.py`).
 - `conteudo/`: títulos de cada assunto e partes de cada livro, escritos à mão. `scripts/8_estrutura.py` gera deles `titulos.json`, `esquema.json` e `paragrafos.json`.
 - `scripts/`: refaz os dados, em ordem: `baixar.sh`, `1_` a `7_` (com `VEREDA_FONTES=/pasta/das/fontes`). O `7_glosas.py` roda sempre depois do `2_lexico.py`.
 
 ## Identidade
-App vivo e orgânico: chão branco, tinta verde-azulada e uma cor por seção (Ler verde, Mapa mar, História barro, Palavras romã, Estudos trigo). O panorama do `caminho.js` é a marca visual: mesma paisagem no início, na História, nos livros, nas trilhas e nas capas dos estudos. Barra lateral no computador, barra de baixo no celular e "Ir para" em qualquer tela. Letras: Alegreya Sans (títulos e interface), Alegreya (leitura), Noto Serif Hebrew. Gravuras de Gustave Doré (1866, domínio público, Projeto Gutenberg 8710) tingidas com a cor da seção. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: arquivo novo pede juntar ou tirar outro.
+Fundo branco, tinta quase preta e um azul só (`#1d3f7a`); quem traz cor são as fotografias dos lugares bíblicos. Símbolo: Bíblia aberta com um caminho na dobra (`marca/icone.svg`). Letras: Hanken Grotesk (títulos e interface), Literata (leitura), Noto Serif Hebrew. Nada de panorama ilustrado, cor por seção ou cantos irregulares: o usuário achou infantil. Gráficos numa cor só, com tabela equivalente. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: `scripts/pacote.py` monta essa pasta (511 no total hoje).
 
 ## Dados do usuário
-Ficam no `localStorage` do navegador. Quando publicado como artifact com `db` e `user`, sincronizam em `data/users/<id>`. Para ter contas em domínio próprio, troque só o `estado.js`.
+Três situações, a mesma interface (`estado.js`):
+- **Hospedagem própria, sem conta:** ficam no `localStorage` do navegador.
+- **Hospedagem própria, com conta:** vão para o Supabase (`vereda_itens`), com fila para quando faltar internet.
+- **Página do Claude (artifact):** sincronizam em `data/users/<id>`. Ali o navegador bloqueia o Supabase, então login e administração aparecem como prévia, com pessoas inventadas.
+
+## Contas e administração
+Projeto Supabase compartilhado com outras plataformas do dono; tudo daqui começa com `vereda_`. A chave em `conta.js` é a pública. Quem administra está em `vereda_admins` (por e-mail; não gravar e-mail no repositório). O login é a base comum do projeto: um gatilho antigo também lista cada cadastro novo como aluno em outra plataforma.
+- Cada pessoa só lê os próprios itens. A administração vê contagens (capítulos, dias, grifos), nunca o texto das notas.
+- `#admin`: visão geral, alunos (busca, filtros, ações em lote, ficha, planilha), turmas com código, convites, avisos, relatórios, equipe, ajustes (cadastro aberto ou só por convite) e registro de ações.
+
+## Publicar com login
+1. Criar um projeto na Vercel com a pasta `vereda/` (o `vercel.json` e o `.vercelignore` já estão prontos) ou copiar a pasta para outra hospedagem com HTTPS.
+2. No Supabase, em Authentication, URL Configuration, Redirect URLs, acrescentar o endereço do site com `/**` no fim. Sem isso o link de confirmação leva para o site de outra plataforma.
+3. Entrar com o e-mail de administrador; o item Admin aparece no menu.
 
 ## Limites conhecidos
 - Almeida Revista e Atualizada, NVI, NVT e NAA pedem licença da editora; por isso não estão aqui.

@@ -3,6 +3,7 @@ import { $, $$, esc, json, LIVROS, IX, VERSOES, RE_PAL, NOTAS, DESTAQUES, ESQUEM
 import { itens, prefs, salvaPrefs, lista, salva, apaga, restaura, lido, marcaLido, aoMudar } from './estado.js';
 import { fichaPalavra, semTraducao } from './palavra.js';
 import { morfo } from './morfo.js';
+import { memoriza, naMemoria } from './memoria.js';
 import { gravuras, img, abreImagem } from './arte.js';
 
 const CORES = ['amarelo', 'verde', 'azul', 'rosa', 'laranja'];
@@ -150,7 +151,7 @@ function acoes() {
   const fav = daqui('f').some(x => x.v === sel.v), tem = daqui('m').some(m => faixa().includes(m.v));
   a.innerHTML = `<div class="ac-l"><b>${sel.i != null ? 'Trecho de ' : ''}${siglaRef(P.l, P.c, sel.v, sel.v2)}</b>${palAt ? `<button type="button" class="ac-p"><span ${palAt.k[0] === 'H' ? 'lang="hbo"' : 'lang="grc"'}>${esc(palAt.o[0])}</span> ${esc(TRANS(palAt.o[1]))}</button>` : ''}<button class="bi" data-a="x" type="button" aria-label="Fechar">${ico('x')}</button></div>
   <div class="ac-c">${CORES.map(c => `<span class="cor-n"><button type="button" class="cor c-${c}" data-cor="${c}" aria-label="Grifar de ${c}: ${esc(sentidos()[c])}"></button><span>${esc(sentidos()[c])}</span></span>`).join('')}<button type="button" class="est" data-a="est" aria-pressed="${est === 'linha'}" aria-label="Grifar sublinhando"><u>A</u></button>${tem ? `<button type="button" class="est" data-a="limpa" aria-label="Tirar grifo">${ico('lixo')}</button>` : ''}</div>
-  <div class="ac-b"><button type="button" data-a="nota">${ico('nota')}Anotar</button><button type="button" data-a="fav" aria-pressed="${fav}">${ico('fav')}${fav ? 'Salvo' : 'Salvar'}</button><button type="button" data-a="comp">${ico('compara')}Comparar</button><button type="button" data-a="esb">${ico('esb')}Pôr no esboço</button><button type="button" data-a="copia">${ico('copia')}Copiar</button></div>`;
+  <div class="ac-b"><button type="button" data-a="nota">${ico('nota')}Anotar</button><button type="button" data-a="fav" aria-pressed="${fav}">${ico('fav')}${fav ? 'Salvo' : 'Salvar'}</button><button type="button" data-a="comp">${ico('compara')}Comparar</button><button type="button" data-a="mem" aria-pressed="${naMemoria({ ...P, v: sel.v, v2: sel.v2 })}">${ico('alvo')}Memorizar</button><button type="button" data-a="esb">${ico('esb')}Pôr no esboço</button><button type="button" data-a="copia">${ico('copia')}Copiar</button></div>`;
   $('.ac-p', a)?.addEventListener('click', () => abrePainel('pal'));
   a.onclick = async e => {
     const c = e.target.closest('[data-cor]'), b = e.target.closest('[data-a]'); if (c) return grifa(c.dataset.cor); if (!b) return; const k = b.dataset.a;
@@ -158,6 +159,7 @@ function acoes() {
     if (k === 'limpa') { const vs = faixa(), M = daqui('m').filter(m => vs.includes(m.v)); M.forEach(m => apaga(m.id)); pintaMarcas(); acoes(); }
     if (k === 'nota') { abrePainel('ver'); novaNota(); } if (k === 'comp') { abrePainel('ver'); $('.comp', el)?.scrollIntoView({ block: 'start', behavior: reduz.matches ? 'instant' : 'smooth' }); }
     if (k === 'fav') { const f = daqui('f').find(x => x.v === sel.v); f ? apaga(f.id) : salva({ t: 'f', ...P, v: sel.v, v2: sel.v2 }); pintaMarcas(); acoes(); }
+    if (k === 'mem') { memoriza({ ...P, v: sel.v, v2: sel.v2 }); acoes(); }
     if (k === 'copia') copiar(`${textoSel()}\n${nomeRef(P.l, P.c, sel.v, sel.v2)} (${VERSOES[prefs.ver].n})`, 'Versículo copiado');
     if (k === 'esb') (await import('./estudos.js')).poeNoEsboco({ ...P, v: sel.v, v2: sel.v2 || sel.v, ver: prefs.ver, tx: textoSel() });
   };

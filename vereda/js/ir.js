@@ -1,7 +1,7 @@
 // "Ir para": rodas de passagem, livros, momentos e lugares. Aparece na busca vazia e no nome da passagem da leitura.
 import { $, $$, esc, json, LIVROS, IX, GRUPOS, EPOCAS, hashRef, nomeRef, textoRef, capitulo, limpo, ico, reduz, CREDITOS, VERSOES } from './base.js';
 import { prefs, lido, itens } from './estado.js';
-import { EP, epocaDe } from './caminho.js';
+import { EP, epocaDe } from './epocas.js';
 export const MOMENTOS = [ // nome, cor, [ref, de..até]
   ['Ansiedade', '#0c7f8f', ['php-4-6-7', 'mat-6-25-27', '1pe-5-7-7', 'psa-94-19-19']], ['Medo', '#4b3f8f', ['psa-27-1-1', 'isa-41-10-10', 'jos-1-9-9', '2ti-1-7-7']], ['Tristeza', '#2f62a3', ['psa-34-18-18', 'psa-42-11-11', 'mat-5-4-4', 'jhn-16-22-22']], ['Gratidão', '#4b8b2c', ['psa-103-1-2', '1th-5-18-18', 'psa-136-1-1', 'col-3-16-17']], ['Cansaço', '#a8660b', ['mat-11-28-30', 'isa-40-29-31', 'psa-127-2-2', 'gal-6-9-9']], ['Raiva', '#b33324', ['jas-1-19-20', 'pro-15-1-1', 'eph-4-26-27', 'psa-37-8-8']], ['Solidão', '#6d4a86', ['psa-68-6-6', 'gen-2-18-18', 'deu-31-6-6', 'mat-28-20-20']], ['Dúvida', '#7a7311', ['mrk-9-24-24', 'jhn-20-27-29', 'hab-1-2-3', 'jas-1-5-5']], ['Perdão', '#a8285a', ['luk-15-20-20', 'eph-4-32-32', 'psa-51-1-2', 'mat-18-21-22']], ['Luto', '#465666', ['jhn-11-33-35', 'psa-23-4-4', 'rev-21-4-4', '1th-4-13-14']], ['Decisão', '#c04a21', ['pro-3-5-6', 'jas-1-5-5', 'psa-119-105-105', 'pro-15-22-22']], ['Trabalho', '#5b7f1e', ['col-3-23-23', 'pro-16-3-3', 'ecc-3-12-13', 'gen-2-15-15']], ['Dinheiro', '#8a6a10', ['mat-6-19-21', '1ti-6-9-10', 'pro-30-8-9', 'heb-13-5-5']], ['Família', '#b8501f', ['rut-1-16-17', 'col-3-13-14', 'psa-127-3-3', 'eph-6-1-4']]];
 const L = { l: 'jhn', c: 1, v: 1 }; let aba = 'pas';

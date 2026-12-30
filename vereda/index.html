@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Vereda</title>
-<meta name="claude:search" content="Bíblia de estudo interativa em português, em forma de aplicativo: um caminho ilustrado para percorrer as épocas, rodas para escolher livro, capítulo e versículo, cinco versões, hebraico e grego ao tocar na palavra, grifos, notas, esboços e estudo guiado. Tem mapa 3D com jornadas e lugares, nove construções bíblicas em 3D, linha do tempo com reis e profetas, passagens por momento de vida e modo escuro opcional. Também: app da Bíblia, interlinear, atlas bíblico.">
+<meta name="claude:search" content="Bíblia de estudo interativa em português: fotografias dos lugares para percorrer as épocas, cinco versões, hebraico e grego ao tocar na palavra, dicionário bíblico com 14 mil palavras, grifos, notas, esboços com data e estágio, estudo guiado, memorização de versículos e planos de leitura. Tem mapa 3D com jornadas, construções bíblicas em 3D, linha do tempo, modo escuro, conta de aluno e painel de administração com turmas e relatórios.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="marca/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=Alegreya:ital,wght@0,400..700;1,400..600&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Literata:ital,opsz,wght@0,7..72,400..650;1,7..72,400..500&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <script>try{if(JSON.parse(localStorage.getItem('vereda:prefs')||'{}').tema==='escuro')document.documentElement.dataset.tema='escuro'}catch(e){}</script>
 </head>
 <body>
 <header id="topo">
-  <a class="marca" href="#inicio" aria-label="Vereda, início"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 27C10 15 17 14 24 20S34 24 37 17V37H3Z" fill="#4d8a34"/><path d="M12 37C14 30 27 30 24 24S17 19 21 14L24 14C22 19 34 21 32 27S22 33 22 37Z" fill="#fbe9c3"/><circle cx="28" cy="9" r="5" fill="#f0b93a"/></svg><b>Vereda</b></a>
+  <a class="marca" href="#inicio" aria-label="Vereda, início"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1d3f7a"/><path fill="#fff" d="M24 13.200C19.500 10 13.500 9.300 7.500 10.200V35.600C12 34.900 16 35.200 19.300 36.600C20.600 31.500 27 29 25.700 24.200C24.800 21 22.300 18.600 24 13.200ZM25.800 13.200C30 10 35 9.300 40.500 10.200V35.600C36 34.900 32 35.200 28 37C28.300 32.500 31.400 29.500 30.300 25C29.300 21 25 18.500 25.800 13.200Z"/></svg><b>Vereda</b></a>
   <button id="abreBusca" type="button"><span class="ib"></span><span class="tx">Ir para…</span></button>
-  <nav id="nav" aria-label="Seções"><i class="ind"></i><a href="#inicio" data-v="inicio">Início</a><a href="#ler" data-v="ler">Ler</a><a href="#mapa" data-v="mapa">Mapa</a><a href="#historia" data-v="historia">História</a><a href="#palavras" data-v="palavras">Palavras</a><a href="#estudos" data-v="estudos">Estudos</a></nav>
+  <nav id="nav" aria-label="Seções"><i class="ind"></i><a href="#inicio" data-v="inicio">Início</a><a href="#ler" data-v="ler">Ler</a><a href="#mapa" data-v="mapa">Mapa</a><a href="#historia" data-v="historia">História</a><a href="#palavras" data-v="palavras">Palavras</a><a href="#estudos" data-v="estudos">Estudos</a><a href="#admin" data-v="admin" hidden>Admin</a></nav>
+  <a id="eu" href="#conta" class="eu"></a>
   <button id="tema" class="bi" type="button" aria-label="Trocar entre claro e escuro"></button>
 </header>
 <main id="tela" tabindex="-1"><p class="carrega">Abrindo a Vereda…</p></main>

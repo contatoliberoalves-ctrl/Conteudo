@@ -1,5 +1,6 @@
 import { $, $$, esc, json, inicia, LIVROS, IX, NOTAS, VERSOES, CREDITOS, RE_PAL, lugares, leRef, deHash, deCod, hashRef, nomeRef, siglaRef, textoRef, capitulo, limpo, semAcento, foto, credito, ico, TRANS, reduz, aviso } from './base.js';
-import { prefs, salvaPrefs, ligaNuvem, lista } from './estado.js';
+import { prefs, salvaPrefs } from './estado.js';
+import { ligaConta, chegada, telaConta, privacidade, previa } from './conta.js';
 import { abreLeitor, teclas, calar, cartao } from './leitor.js';
 import { abreEstudos } from './estudos.js';
 import { abreGuia } from './guia.js';
@@ -8,32 +9,34 @@ import { mapa, marcaVoo } from './mapa.js';
 import { historia } from './historia.js';
 import { gravuras } from './arte.js';
 import { pintaIr } from './ir.js';
-import { ceu } from './caminho.js';
 import { abrePalavras, verbete } from './palavra.js';
 
 const tela = $('#tela'); let vista = '', limpa = null, giro = 0;
-$('#abreBusca .ib').innerHTML = ico('busca'); const NI = { inicio: ['M4 11.5L12 4.5l8 7V20H4z', 'M3 12.3L12 4.5l9 7.8M5.5 10.5V20h13v-9.5M10 20v-5h4v5'], ler: ['M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5z', 'M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5 3-1.9 6-2.1 9-1.5V5c-3-.6-6-.4-9 1.5zM12 6.5v13'], mapa: ['M3 20l6-10 4 6 2.5-3.5L21 20z', 'M3 20l6-10 4 6 2.5-3.5L21 20zM17 9.5c-2-2-2.6-3-2.6-4.2a2.6 2.6 0 0 1 5.2 0c0 1.200-.6 2.200-2.600 4.200z'], historia: ['M6 9h12v9H6z', 'M4 20.5h16M5 9h14L12 4zM7 9v9M12 9v9M17 9v9M5.5 18h13'], palavras: ['M4 5h16v11H11l-4 4v-4H4z', 'M4 5h16v11H11l-4 4v-4H4zM9 13l3-6 3 6M10 11.3h4'], estudos: ['M14.5 5.5l4 4L8.5 19.5l-5 1 1-5z', 'M14.5 5.5l4 4L8.5 19.5l-5 1 1-5zM14.5 5.5l1.700-1.700a1.700 1.700 0 0 1 2.400 0l1.600 1.600a1.700 1.700 0 0 1 0 2.400L18.500 9.500M13 20.5h7.5'] };
+$('#abreBusca .ib').innerHTML = ico('busca'); const NI = { inicio: ['M4 11.5L12 4.5l8 7V20H4z', 'M3 12.3L12 4.5l9 7.8M5.5 10.5V20h13v-9.5M10 20v-5h4v5'], ler: ['M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5z', 'M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5 3-1.9 6-2.1 9-1.5V5c-3-.6-6-.4-9 1.5zM12 6.5v13'], mapa: ['M3 20l6-10 4 6 2.5-3.5L21 20z', 'M3 20l6-10 4 6 2.5-3.5L21 20zM17 9.5c-2-2-2.6-3-2.6-4.2a2.6 2.6 0 0 1 5.2 0c0 1.200-.6 2.200-2.600 4.200z'], historia: ['M6 9h12v9H6z', 'M4 20.5h16M5 9h14L12 4zM7 9v9M12 9v9M17 9v9M5.5 18h13'], palavras: ['M4 5h16v11H11l-4 4v-4H4z', 'M4 5h16v11H11l-4 4v-4H4zM9 13l3-6 3 6M10 11.3h4'], admin: ['M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z', 'M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7zM2.5 20h19'], estudos: ['M14.5 5.5l4 4L8.5 19.5l-5 1 1-5z', 'M14.5 5.5l4 4L8.5 19.5l-5 1 1-5zM14.5 5.5l1.700-1.700a1.700 1.700 0 0 1 2.400 0l1.600 1.600a1.700 1.700 0 0 1 0 2.400L18.500 9.500M13 20.5h7.5'] };
 $$('#nav a').forEach(x => x.insertAdjacentHTML('afterbegin', `<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path class="nf" d="${NI[x.dataset.v][0]}"/><path class="nl" d="${NI[x.dataset.v][1]}"/></svg>`));
 const indica = () => { const a = $('#nav [aria-current]'), i = $('#nav .ind'); if (!a) { i.style.opacity = 0; return; } i.style.cssText = `opacity:1;width:${a.offsetWidth}px;height:${a.offsetHeight}px;transform:translate(${a.offsetLeft}px,${a.offsetTop}px)`; }; addEventListener('resize', indica); document.fonts?.ready.then(indica);
 // ---------- tema
 const escuro = () => document.documentElement.dataset.tema === 'escuro'; // branco sempre; escuro só quando a pessoa escolhe
-const btT = $('#tema'), pinTema = () => { btT.innerHTML = ico(escuro() ? 'sol' : 'lua'); $('meta[name=theme-color]').content = escuro() ? '#0f1b1a' : '#ffffff'; }; pinTema(); btT.onclick = () => { const e = !escuro(); if (e) document.documentElement.dataset.tema = 'escuro'; else delete document.documentElement.dataset.tema; salvaPrefs({ tema: e ? 'escuro' : 'claro' }); pinTema(); $$('.cam,.cort').forEach(x => x.className = x.className.replace(/ceu-\w+/, 'ceu-' + ceu())); };
+const btT = $('#tema'), pinTema = () => { btT.innerHTML = ico(escuro() ? 'sol' : 'lua'); $('meta[name=theme-color]').content = escuro() ? '#101418' : '#ffffff'; }; pinTema(); btT.onclick = () => { const e = !escuro(); if (e) document.documentElement.dataset.tema = 'escuro'; else delete document.documentElement.dataset.tema; salvaPrefs({ tema: e ? 'escuro' : 'claro' }); pinTema(); };
 
 // ---------- rotas
-const ROTAS = { inicio: r => inicio(r, { abreBusca }), historia: r => historia(r, f => limpa = f), palavras: r => abrePalavras(r), estudos: r => abreEstudos(r), fontes };
+const ROTAS = { inicio: r => inicio(r, { abreBusca }), historia: r => historia(r, f => limpa = f), palavras: r => abrePalavras(r), fontes, privacidade: r => { privacidade(r); r.insertAdjacentHTML('beforeend', rodape()); } };
 async function rota() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'inicio'; let [a, ...resto] = h.split('-'); const arg = resto.join('-'); calar(); $('#janela').close?.(); $('#busca').close?.();
   const g = ++giro; let f, v = a;
   if (a === 'ler') { const p = deHash(arg) || prefs.pos || { l: 'jhn', c: 1 }; if (!IX[p.l] || p.c > IX[p.l].caps) p.c = 1; f = r => abreLeitor(r, p); }
   else if (a === 'livro' && IX[arg]) { v = 'ler'; f = r => livro(r, arg); }
   else if (a === 'trilha') { v = 'inicio'; f = r => trilha(r, arg); }
+  else if (a === 'estudos') f = r => abreEstudos(r, null, arg);
+  else if (a === 'conta') f = r => telaConta(r, arg);
+  else if (a === 'admin') f = async r => (await import('./admin.js')).telaAdmin(r, arg);
   else if (a === 'esboco') { v = 'estudos'; f = r => abreEstudos(r, arg); }
   else if (a === 'guia') { v = 'estudos'; f = r => abreGuia(r, arg); }
   else if (a === 'palavra') { v = 'palavras'; f = r => abrePalavras(r, arg); }
   else if (a === 'mapa') f = r => mapa(r, arg, f => limpa = f);
   else { f = ROTAS[a] || ROTAS.inicio; if (!ROTAS[a]) v = 'inicio'; }
-  const troca = async () => { limpa?.(); limpa = null; const w = ['livro', 'trilha', 'palavra', 'esboco', 'guia'].includes(a) ? h : v; if (w !== 'ler' || vista !== 'ler') tela.replaceChildren(); document.body.dataset.vista = v; if (vista !== w) scrollTo(0, 0); vista = w; $$('#nav a').forEach(x => x.dataset.v === v ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); indica(); await f(tela); };
-  if (document.startViewTransition && !reduz.matches && (v !== vista || a !== v) && vista) { try { const t = document.startViewTransition(() => { const p = troca(); return Promise.race([p, new Promise(r => setTimeout(r, 350))]); }); t.ready.catch(() => { }); t.finished.catch(() => { }); await t.updateCallbackDone; } catch (e) { console.error(e); } } else await troca().catch(e => { console.error(e); if (g === giro) tela.innerHTML = '<p class="carrega">Não consegui abrir esta parte. Confira a conexão e recarregue.</p>'; });
+  const troca = async () => { limpa?.(); limpa = null; const w = ['livro', 'trilha', 'palavra', 'esboco', 'guia', 'estudos', 'conta', 'admin'].includes(a) ? h : v; if (w !== 'ler' || vista !== 'ler') tela.replaceChildren(); document.body.dataset.vista = v; if (vista !== w) scrollTo(0, 0); vista = w; $$('#nav a').forEach(x => x.dataset.v === v ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); indica(); await f(tela); };
+  if (document.startViewTransition && !reduz.matches && (v !== vista || a !== v) && vista && vista.split('-')[0] !== v) { try { const t = document.startViewTransition(() => { const p = troca(); return Promise.race([p, new Promise(r => setTimeout(r, 350))]); }); t.ready.catch(() => { }); t.finished.catch(() => { }); await t.updateCallbackDone; } catch (e) { console.error(e); } } else await troca().catch(e => { console.error(e); if (g === giro) tela.innerHTML = '<p class="carrega">Não consegui abrir esta parte. Confira a conexão e recarregue.</p>'; });
 }
 addEventListener('click', e => { const a = e.target.closest?.('[data-voa]'); if (a) marcaVoo(a.dataset.voa.split(',').map(Number)); const c = e.target.closest?.('[data-cap]'); if (c) { const [l, k] = c.dataset.cap.split('-'), i = IX[l].i * 1e6 + k * 1e3; lugares().then(X => { const x = X.find(x => x.vs.some(v => v >= i && v < i + 1000)); if (x) location.hash = 'mapa-' + x.id; }); e.preventDefault(); } }, true);
 
@@ -60,5 +63,5 @@ function arrasta(d) { const a = $('.puxa', d); let y0 = 0; a.onpointerdown = e =
 $('#abreBusca').onclick = () => abreBusca(); addEventListener('ir', e => abreBusca('', e.detail)); $('#janela').addEventListener('click', e => { if (e.target.id === 'janela' || e.target.closest('a')) e.currentTarget.close(); });
 addEventListener('keydown', e => { if ((e.key === '/' && !e.target.closest('input,textarea,select')) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); abreBusca(); } else teclas(e); });
 addEventListener('hashchange', rota);
-inicia().then(rota).then(ligaNuvem).catch(e => { console.error(e); tela.innerHTML = '<p class="carrega">Não consegui abrir a Vereda. Confira a conexão e recarregue.</p>'; });
+chegada(); $('#nav [data-v=admin]').hidden = !previa; inicia().then(rota).then(ligaConta).catch(e => { console.error(e); tela.innerHTML = '<p class="carrega">Não consegui abrir a Vereda. Confira a conexão e recarregue.</p>'; });
 if ('serviceWorker' in navigator && !self.claude && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
