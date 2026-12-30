@@ -159,6 +159,37 @@
     return { gramas, segundos: Math.round(horas * 3600), filamentos: [{ tipo: familia(tipo), gramas }] };
   }
 
+  /* ---------- do site para a peça ---------- */
+  // Perfil de impressão, nesta ordem: o pedido (`id`, ou o do link); o da impressora do dono; o padrão do autor ou o mais usado; no Printables, o do meio.
+  function escolher(lido, c, id) {
+    const pedido = lido.perfis.find(x => x.ids.includes(id || lido.perfil));
+    if (pedido) return { ...pedido, motivo: "o perfil pedido" };
+    const limpo = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, ""), dono = limpo(c.impressora.nome), tipo = familia(acharFilamento(c).tipo);
+    const minha = x => x.impressoras.some(i => limpo(i).length > 1 && dono.endsWith(limpo(i)));
+    const do04 = lido.perfis.filter(x => x.bico === 0.4), lista = do04.length ? do04 : lido.perfis;
+    const meus = lista.filter(minha).sort((a, b) => (familia(b.filamentos[0]?.tipo) === tipo) - (familia(a.filamentos[0]?.tipo) === tipo) || b.usos - a.usos);
+    if (meus.length) return { ...meus[0], impressoras: [c.impressora.nome], motivo: "feito para a sua impressora" };
+    if (lido.site === "Printables") {
+      const c02 = lista.filter(x => x.camada === 0.2), q = [...(c02.length ? c02 : lista)].sort((a, b) => a.segundos - b.segundos);
+      return { ...q[Math.floor((q.length - 1) / 2)], motivo: `o do meio entre ${q.length} arquivos` };
+    }
+    const q = [...lista].sort((a, b) => b.padrao - a.padrao || b.usos - a.usos)[0];
+    return { ...q, motivo: q.padrao ? "o padrão do autor" : "o mais usado" };
+  }
+
+  // O que `lerSite` (sites.mjs) devolve vira { peca, perfil, resultado }, já no filamento e com os custos do dono.
+  function montar(lido, cfg, nome, id) {
+    const c = completar(cfg), perfil = escolher(lido, c, id), meu = acharFilamento(c), k = converter(perfil, meu.tipo, c), min = Math.max(1, Math.round(k.segundos / 60));
+    const peca = {
+      nome: String(nome || lido.titulo || "Peça sem nome").trim().slice(0, 90), link: lido.link, site: lido.site,
+      perfil: [perfil.nome, perfil.impressoras.find(Boolean), `bico ${String(perfil.bico).replace(".", ",")}`].filter(Boolean).join(" · ").slice(0, 160),
+      filamentos: k.filamentos.map(f => ({ id: meu.id, tipo: f.tipo, gramas: f.gramas })), horas: Math.floor(min / 60), minutos: min % 60,
+      porImpressao: 1, trabalho: c.trabalho, extras: [], original: { tipo: perfil.filamentos[0]?.tipo || "PLA", gramas: Math.round(perfil.gramas * 10) / 10, segundos: perfil.segundos },
+      ajustado: k.ajustado, estimado: !!perfil.incompleto,
+    };
+    return { peca, perfil, resultado: calcular(peca, c) };
+  }
+
   const fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const moeda = v => fmt.format(Math.abs(v) < 0.005 ? 0 : v).replace(/\u00a0/g, " ");
   const numero = (v, casas = 2) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: casas }).format(v);
@@ -174,5 +205,5 @@
     return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? parseFloat(s) : NaN;
   }
 
-  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, arredondar, converter, estimar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
+  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, arredondar, converter, estimar, montar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
 })(globalThis);

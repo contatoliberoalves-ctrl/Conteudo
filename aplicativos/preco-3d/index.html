@@ -250,6 +250,7 @@ select { width: 100%; height: 48px; border: 1.5px solid var(--borda); border-rad
             <label class="rotulo" for="nome">Nome</label>
             <span class="caixa"><input id="nome" maxlength="90"></span>
             <p class="dica" id="origem" hidden style="margin-top:8px"></p>
+            <div id="perfis" hidden style="margin-top:14px"><label class="rotulo" for="perfil">Perfil de impressão</label><select id="perfil"></select></div>
           </div>
           <div>
             <span class="rotulo" id="l-fil">Filamento</span>
@@ -344,6 +345,7 @@ select { width: 100%; height: 48px; border: 1.5px solid var(--borda); border-rad
 <div class="aviso" id="aviso" role="status" hidden></div>
 
 <script src="calculo.js"></script>
+<script src="links.js"></script>
 <script src="leitor.js"></script>
 <script src="tela.js"></script>
 </body>

@@ -7,24 +7,24 @@
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
-import { lerLink } from "./sites.mjs";
+import "./calculo.js";
+import { lerSite } from "./sites.mjs";
 
-const rodar = promisify(execFile), { moeda, tempo, numero } = globalThis.Preco3D;
+const rodar = promisify(execFile), { montar, moeda, tempo, numero } = globalThis.Preco3D;
 const args = process.argv.slice(2), valor = n => { const i = args.indexOf(n); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
 const nome = valor("--nome"), config = valor("--config"), doc = valor("--doc"), listar = args.includes("--perfis"), link = args.find(a => !a.startsWith("--"));
 if (!link) { console.error("Uso: node aplicativos/preco-3d/link.mjs LINK [--nome …] [--config …] [--doc …] [--perfis]"); process.exit(2); }
 
 // curl em vez de fetch: respeita o proxy e os certificados do ambiente
 async function buscar(url, corpo) {
-  const a = ["-sS", "--fail", "--location", "--max-time", "30", "--max-filesize", "30000000", "-A", "Mozilla/5.0 (compatible; curl)"];
+  const a = ["-sS", "--fail", "--location", "--max-time", "15", "--retry", "2", "--max-filesize", "30000000", "-A", "Mozilla/5.0 (compatible; curl)"];
   if (corpo) a.push("-H", "Content-Type: application/json", "--data-binary", JSON.stringify(corpo));
   try { return (await rodar("curl", [...a, "--", url], { maxBuffer: 64e6 })).stdout; }
   catch (e) { throw Object.assign(new Error(`O site não respondeu (${String(e.stderr || e.message).trim().slice(0, 160)}).`), { codigo: "rede" }); }
 }
 
 try {
-  const r = await lerLink(link, buscar, config ? JSON.parse(readFileSync(config, "utf8")) : null, nome);
-  const { peca: p, resultado: q, perfil: f } = r, g = l => l.reduce((s, x) => s + x.gramas, 0);
+  const r = await lerSite(link, buscar), { peca: p, resultado: q, perfil: f } = montar(r, config ? JSON.parse(readFileSync(config, "utf8")) : null, nome), g = l => l.reduce((s, x) => s + x.gramas, 0);
   console.log(`${p.nome} (${r.site})`);
   console.log(`Perfil: ${p.perfil} — ${f.motivo}; ${f.mesas} mesa(s), ${f.filamentos.length} cor(es)`);
   console.log(`No site: ${numero(p.original.gramas, 1)} g de ${p.original.tipo}, ${tempo(p.original.segundos / 3600)}`);
@@ -34,5 +34,8 @@ try {
   const n = { material: "filamento", impressora: "energia e desgaste", trabalho: "trabalho", perdas: "perdas", extras: "extras", taxa: "taxa" };
   console.log("  " + Object.entries(n).filter(([k]) => q.partes[k] > 0.004).map(([k, t]) => `${t} ${moeda(q.partes[k])}`).join(" · "));
   if (listar) for (const x of r.perfis.slice(0, 15)) console.log(`  - ${x.ids[0]} | ${x.nome.slice(0, 60)} | ${x.impressoras[0]} | bico ${x.bico} | ${numero(x.gramas, 1)} g | ${tempo(x.segundos / 3600)} | ${x.filamentos.map(y => y.tipo).join("+")}`);
-  if (doc) { writeFileSync(doc, JSON.stringify(p, null, 1)); console.log("Documento da peça em " + doc); }
+  if (doc) {
+    const agora = new Date().toISOString(), c = v => Math.round(v * 100) / 100;
+    writeFileSync(doc, JSON.stringify({ ...p, novo: true, criado: agora, atualizado: agora, resultado: { preco: q.preco, custo: c(q.custo), lucro: c(q.lucro) } }, null, 1)); console.log("Documento da peça em " + doc);
+  }
 } catch (e) { console.error(`Não deu: ${e.message}`); process.exit(1); }

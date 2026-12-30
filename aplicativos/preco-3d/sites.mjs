@@ -1,10 +1,9 @@
 /* Lê peso e tempo de impressão direto do site do modelo (MakerWorld, Printables e MakerOnline).
-   Roda fora da página, que não pode abrir outros sites. `buscar(url, corpo?)` devolve o texto da resposta;
-   com `corpo`, faz um POST em JSON. Tudo o que vem dos sites é dado de terceiros: nada aqui é executado. */
-import "./calculo.js";
-import "./leitor.js";
+   Roda fora da página, que não pode abrir outros sites: no conector (funcao.ts) e no link.mjs.
+   `buscar(url, corpo?)` devolve o texto da resposta; com `corpo`, faz um POST em JSON.
+   Tudo o que vem dos sites é dado de terceiros: nada aqui é executado. */
+import "./links.js";
 
-const { familia, converter, calcular, completar, acharFilamento } = globalThis.Preco3D;
 const { reconhecer, duracao } = globalThis.Leitor3D;
 const erro = (codigo, msg) => Object.assign(new Error(msg), { codigo });
 const soma = (l, f) => l.reduce((s, x) => s + f(x), 0);
@@ -111,42 +110,18 @@ export function estadoNuxt(html) {
   return valor();
 }
 
-/* ---------- escolha do perfil ---------- */
-// ordem: o perfil do próprio link; a impressora do dono; o padrão do autor ou o mais usado; no Printables, o do meio
-function escolher(perfis, l, cfg) {
-  const bons = perfis.filter(x => x.gramas > 0 && x.segundos > 0);
-  if (!bons.length) return null;
-  const pedido = l.perfil && bons.find(x => x.ids.includes(l.perfil));
-  if (pedido) return { ...pedido, motivo: "o perfil do link" };
-  const limpo = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, ""), dono = limpo(cfg.impressora.nome), tipo = familia(acharFilamento(cfg).tipo);
-  const minha = x => x.impressoras.some(i => limpo(i).length > 1 && dono.endsWith(limpo(i)));
-  const do04 = bons.filter(x => x.bico === 0.4), lista = do04.length ? do04 : bons;
-  const meus = lista.filter(minha).sort((a, b) => (familia(b.filamentos[0]?.tipo) === tipo) - (familia(a.filamentos[0]?.tipo) === tipo) || b.usos - a.usos);
-  if (meus.length) return { ...meus[0], impressoras: [cfg.impressora.nome], motivo: "feito para a sua impressora" };
-  if (l.site === "printables") {
-    const c02 = lista.filter(x => x.camada === 0.2), q = (c02.length ? c02 : lista).sort((a, b) => a.segundos - b.segundos);
-    return { ...q[Math.floor((q.length - 1) / 2)], motivo: `o do meio entre ${q.length} arquivos` };
-  }
-  const q = [...lista].sort((a, b) => b.padrao - a.padrao || b.usos - a.usos)[0];
-  return { ...q, motivo: q.padrao ? "o padrão do autor" : "o mais usado" };
-}
+/* ---------- link → perfis ---------- */
+const curto = (t, n) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
-// link → { titulo, site, perfil, perfis, peca, resultado }; `peca` é o documento pronto para a coleção `pecas` do aplicativo
-export async function lerLink(texto, buscar, config, nome) {
-  const cfg = completar(config), l = reconhecer(texto);
+// link → { titulo, site, link, perfil, perfis }; `perfil` é o que o link pede (ou null). A escolha e o preço ficam em calculo.js.
+export async function lerSite(texto, buscar) {
+  const l = reconhecer(texto);
   if (!l) throw erro("sem-link", "Não achei um link nesse texto.");
+  if (l.semModelo) throw erro("sem-link", `Esse link do ${l.nome} não é da página de um modelo.`);
   if (!l.le) throw erro("sem-dados", `O ${l.nome} não informa peso e tempo de impressão.`);
-  const m = await { makerworld, printables, makeronline }[l.site](l, buscar), perfil = escolher(m.perfis, l, cfg);
-  if (!perfil) throw erro("sem-dados", "Esse modelo não tem perfil de impressão com peso e tempo.");
-  const meu = acharFilamento(cfg), c = converter(perfil, meu.tipo, cfg), min = Math.max(1, Math.round(c.segundos / 60)), agora = new Date().toISOString();
-  const peca = {
-    nome: String(nome || m.titulo || "Peça sem nome").trim().slice(0, 90), link: l.url, site: l.nome,
-    perfil: [perfil.nome, perfil.impressoras.find(Boolean), `bico ${String(perfil.bico).replace(".", ",")}`].filter(Boolean).join(" · ").slice(0, 160),
-    filamentos: c.filamentos.map(f => ({ id: meu.id, tipo: f.tipo, gramas: f.gramas })), horas: Math.floor(min / 60), minutos: min % 60,
-    porImpressao: 1, trabalho: cfg.trabalho, extras: [], original: { tipo: perfil.filamentos[0]?.tipo || "PLA", gramas: Math.round(perfil.gramas * 10) / 10, segundos: perfil.segundos },
-    ajustado: c.ajustado, estimado: !!perfil.incompleto, novo: true, criado: agora, atualizado: agora,
-  };
-  const r = calcular(peca, cfg);
-  peca.resultado = { preco: r.preco, custo: Math.round(r.custo * 100) / 100, lucro: Math.round(r.lucro * 100) / 100 };
-  return { titulo: m.titulo, site: l.nome, perfil, perfis: m.perfis.filter(x => x.gramas > 0 && x.segundos > 0), peca, resultado: r };
+  const m = await { makerworld, printables, makeronline }[l.site](l, buscar), pedido = x => !!l.perfil && x.ids.includes(l.perfil);
+  const perfis = m.perfis.filter(x => x.gramas > 0 && x.segundos > 0).sort((a, b) => pedido(b) - pedido(a) || b.padrao - a.padrao || b.usos - a.usos).slice(0, 80)
+    .map(x => ({ ...x, nome: curto(x.nome, 100), impressoras: x.impressoras.slice(0, 12).map(i => curto(i, 40)), gramas: Math.round(x.gramas * 100) / 100, filamentos: x.filamentos.slice(0, 16).map(f => ({ tipo: curto(f.tipo, 24), gramas: Math.round(f.gramas * 100) / 100 })) }));
+  if (!perfis.length) throw erro("sem-dados", "Esse modelo não tem perfil de impressão com peso e tempo.");
+  return { titulo: curto(m.titulo, 120), site: l.nome, link: l.url, perfil: l.perfil || null, perfis };
 }

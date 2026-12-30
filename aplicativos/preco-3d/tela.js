@@ -1,5 +1,5 @@
 /* As três telas do aplicativo: calcular, peças e custos.
-   A conta está em calculo.js; a leitura de links e arquivos, em leitor.js.
+   A conta está em calculo.js; links e arquivos, em links.js e leitor.js; a leitura do site do modelo, em funcao.ts (conector "Leitor 3D").
    Banco da página: `config/geral` (os custos do dono) e `pecas/<id>` (uma peça por documento). */
 {
   const P = window.Preco3D, L = window.Leitor3D;
@@ -40,14 +40,14 @@
   let tRascunho;
   const rascunho = () => { clearTimeout(tRascunho); tRascunho = setTimeout(() => guarda("preco3d-rascunho", S), 300); };
   function mexeu() { if (S.peca.exemplo) { delete S.peca.exemplo; recado(""); } S.sujo = true; mostrar(); rascunho(); }
-  function usar(peca, id = null, sujo = true) { S = { peca, id, se: "", sujo }; preencher(); rascunho(); }
+  function usar(peca, id = null, sujo = true) { vez++; S = { peca, id, se: "", sujo }; preencher(); rascunho(); }
 
   /* ---------- recados e avisos ---------- */
   function recado(texto, botoes = []) {
     const r = $("recado");
     r.replaceChildren(); r.hidden = !texto;
     if (!texto) return;
-    r.append(el("p", {}, texto));
+    r.append(el("p", {}, ...[].concat(texto)));
     if (botoes.length) r.append(el("div", { class: "botoes" }, ...botoes.map(([t, f]) => el("button", { type: "button", class: "leve", onclick: f }, t))));
   }
   let tAviso;
@@ -230,6 +230,10 @@
     if (p.original && p.ajustado) itens.push(`No site: ${P.numero(p.original.gramas, 1)} g de ${p.original.tipo} e ${P.tempo(p.original.segundos / 3600)}. O peso e o tempo abaixo já estão ajustados para ${P.acharFilamento(cfg(), p.filamentos[0]).tipo}. `);
     if (p.estimado) itens.push("O peso é uma estimativa: confira no fatiador antes de fechar o preço.");
     o.replaceChildren(...itens); o.hidden = !itens.length;
+    // o site oferece mais de um perfil: deixa trocar
+    const v = doSite && doSite.link === p.link && doSite.perfis.length > 1 ? doSite : null;
+    $("perfis").hidden = !v;
+    if (v) { $("perfil").replaceChildren(...v.perfis.map(x => new Option(`${P.numero(x.gramas, 0)} g, ${P.tempo(x.segundos / 3600)} · ${x.nome || "sem nome"}`, x.ids[0]))); $("perfil").value = v.usado; }
   }
   function preencher() {
     const p = S.peca, c = cfg();
@@ -261,16 +265,59 @@
   });
 
   /* ---------- link e arquivo ---------- */
+  // A página não abre outros sites: quem lê o modelo é o conector, com a permissão do dono. Sem ele, o link vai pela conversa.
+  const CONECTOR = "Leitor 3D";
+  let ponte = null, vez = 0, doSite = null; // doSite: o último modelo lido, para trocar de perfil
+  const pedirPonte = async () => { try { return (await window.claude?.use?.("mcp")) || null; } catch { return null; } };
+  async function lerNoSite(l) {
+    const mcp = await Promise.race([(ponte ||= pedirPonte()), new Promise(r => setTimeout(r, 10000, null))]);
+    if (!mcp) return { falta: "ponte" };
+    try { const r = (await mcp.callTool(CONECTOR, "ler_modelo_3d", { link: l.url })).payload; return { modelo: P.montar(r, cfg()), lido: r }; }
+    catch (e) {
+      const c = e?.code, m = c === "tool_error" && e.result?.structuredContent;
+      if (m) return { falta: m.codigo === "rede" ? "tentar" : "dados", texto: String(m.mensagem) };
+      if (["not_granted", "capability_disabled", "capability_removed", "held_export"].includes(c)) return { falta: "ponte" };
+      if (["server_not_connected", "server_not_found", "needs_reauth", "selection_required"].includes(c)) return { falta: "conector" };
+      if (["not_in_manifest", "consent_required", "approval_required", "blocked_by_policy", "cancelled"].includes(c)) return { falta: "tentar", texto: "A leitura do link não foi permitida." };
+      return { falta: "tentar", texto: `Não consegui ler o ${l.nome} agora.` };
+    }
+  }
+  $("perfil").addEventListener("change", e => {
+    const m = P.montar(doSite, cfg(), "", (doSite.usado = e.target.value)).peca;
+    for (const k of ["perfil", "filamentos", "horas", "minutos", "original", "ajustado", "estimado"]) S.peca[k] = m[k];
+    S.sujo = true; preencher(); rascunho();
+  });
+
   $("form-link").addEventListener("submit", e => { e.preventDefault(); usarLink($("link").value); });
-  function usarLink(texto) {
+  async function usarLink(texto) {
+    const n = ++vez;
     const l = L.reconhecer(texto);
     if (!l) return recado("Não achei um link aí. Copie o endereço da página do modelo e cole no campo.");
+    if (l.semModelo) return recado(`Esse link do ${l.nome} não é da página de um modelo. Abra o modelo que você quer e copie o endereço dele.`);
     const ja = pecas.find(x => { const k = x.p.link && L.reconhecer(x.p.link); return k && k.site === l.site && (l.id ? k.id === l.id && (!l.perfil || !k.perfil || k.perfil === l.perfil) : k.url === l.url); });
     if (ja) { abrir(ja.id); return recado("Esse link já estava calculado. Abri a peça."); }
     const digitar = () => { usar({ ...nova(), link: l.url, site: l.nome }); recado(""); $("gramas").focus(); };
     const copiar = async () => { try { await navigator.clipboard.writeText(l.url); avisar("Link copiado. Agora é só colar na conversa com o Claude."); } catch { avisar("Não consegui copiar. Copie direto do campo."); } };
+    let r = {};
+    if (l.le) {
+      recado(`Lendo o modelo no ${l.nome}…`);
+      const demora = setTimeout(() => n === vez && recado(`Ainda lendo no ${l.nome}. Se o Claude pediu permissão, escolha Permitir.`), 8000);
+      r = await lerNoSite(l); clearTimeout(demora);
+      if (n !== vez) return; // já pediram outro link ou outra peça
+    }
+    if (r.modelo) {
+      const antes = S;
+      doSite = { ...r.lido, usado: r.modelo.perfil.ids[0] };
+      ir("calcular"); usar(r.modelo.peca);
+      recado(`Li o modelo no ${l.nome}. Confira o nome, o peso e o tempo e salve a peça.`); scrollTo({ top: 0 });
+      if (antes.sujo) avisar("A peça que estava aberta saiu da tela.", "Desfazer", () => { S = antes; preencher(); rascunho(); recado(""); });
+      return;
+    }
+    if (r.falta === "tentar") return recado(`${r.texto} Tente de novo ou mande o link na conversa com o Claude.`, [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", copiar], ["Digitar peso e tempo", digitar]]);
+    if (r.falta === "dados") return recado(`${r.texto} Se já tem o arquivo fatiado, abra aqui.`, [["Digitar peso e tempo", digitar]]);
+    if (r.falta === "conector") return recado([`Falta ligar o conector ${CONECTOR}, que lê o link para esta página. `, el("a", { href: "https://claude.ai/customize/connectors", target: "_blank", rel: "noopener" }, "Abrir os conectores"), ". Enquanto isso, mande o link na conversa com o Claude e a peça aparece aqui já com o preço."], [["Tentar de novo", () => usarLink(texto)], ["Copiar o link", copiar], ["Digitar peso e tempo", digitar]]);
     const porque = l.le
-      ? `É um modelo do ${l.nome}. Esta página não consegue abrir outros sites, mas o Claude consegue: mande o link na conversa e a peça aparece aqui já com o preço.`
+      ? `É um modelo do ${l.nome}. Aqui a página não consegue abrir outros sites, mas o Claude consegue: mande o link na conversa e a peça aparece aqui já com o preço.`
       : l.loja
         ? `Anúncio de loja não mostra peso nem tempo de impressão. Mande o link na conversa com o Claude, que ele procura o modelo e estima, ou digite os números.`
         : `O site ${l.nome} não mostra peso e tempo de impressão. Baixe o modelo, fatie e abra o arquivo aqui, ou digite os números.`;
@@ -520,7 +567,7 @@
     if (r?.peca?.filamentos?.length) S = { se: "", id: null, sujo: false, ...r };
     preencher(); trocar(); listar();
     if (S.peca.exemplo) recado("Este vaso é um exemplo. Mude os números ou cole o link do seu modelo.");
-    ligar();
+    ligar(); ponte = pedirPonte();
   }
   window.claude?.hot?.snapshot?.(() => S);
   if (window.claude?.hot?.ready) window.claude.hot.ready(comecar); else comecar(window.claude?.hot?.data ?? {});
