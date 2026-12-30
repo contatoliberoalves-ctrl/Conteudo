@@ -3,7 +3,7 @@ import { $, $$, esc, LIVROS, IX, VERSOES, RE_PAL, TITULOS, semAcento, capitulo, 
 import { itens, prefs, salvaPrefs, lista, salva, apaga, novoId, nuvem, aoMudar } from './estado.js';
 import { cartaoNota, ligaNotas, desfaz, sentidos } from './leitor.js';
 import { novoGuia, feitoGuia, contexto } from './guia.js';
-import { capitular } from './arte.js';
+import { recorte, EP, epocaDe } from './caminho.js';
 const TP = { secao: ['Parte', 'Título da parte'], ponto: ['Ponto', 'Ideia principal deste ponto'], texto: ['Texto', 'Escreva aqui'], versiculo: ['Versículo', 'João 3.16'], ilustracao: ['Ilustração', 'Uma história, uma imagem, um exemplo'], aplicacao: ['Aplicação', 'O que muda na prática?'] };
 const b = (tp, tx = '') => ({ id: novoId(), tp, tx });
 const MODELOS = {
@@ -39,7 +39,7 @@ function vazia() { // primeira visita: uma página de exemplo, anotada
 const progresso = g => Math.round(feitoGuia(g) * 100);
 function capas() { // esboços e estudos guiados como livretos
   const L = [...lista('e'), ...lista('g')].filter(naPasta).sort((a, z) => z.upd - a.upd); if (!L.length) return '';
-  return `<section class="cps" aria-label="Seus estudos">${L.map(x => { const f = leRef((x.pas || '').split(/[;]/)[0].replace(/-\d+$/, '')), k = f ? IX[f.l].n.replace(/^\d\S*\s*/, '') : (x.ti || 'V'), ps = itens[x.pst], g = x.t === 'g'; return `<a class="capa${ps && !ps.del ? ' c-g-' + ps.cor : ''}" href="#${g ? 'guia' : 'esboco'}-${x.id}"><span class="cp-c">${capitular(k.normalize('NFD')[0].toUpperCase())}<b>${esc(g ? x.pas : x.ti || 'Sem título')}</b><i>${esc(g ? 'Estudo guiado' : x.pas || 'Esboço')}</i></span><small>${g ? (progresso(x) ? `${progresso(x)}% respondido` : 'Ainda não começado') : `Esboço, ${data(x.upd)}`}</small></a>`; }).join('')}</section>`;
+  return `<section class="cps" aria-label="Seus estudos">${L.map(x => { const f = leRef((x.pas || '').split(/[;]/)[0].replace(/-\d+$/, '')), ep = f ? epocaDe(f.l) : 7, ps = itens[x.pst], g = x.t === 'g'; return `<a class="capa${ps && !ps.del ? ' c-g-' + ps.cor : ''}" href="#${g ? 'guia' : 'esboco'}-${x.id}"><span class="cp-c"${ps && !ps.del ? '' : ` style="--c:${EP[ep][0]}"`}>${recorte(ep, ep === 7 ? 90 : 0, 330, false)}<b>${esc(g ? x.pas : x.ti || 'Sem título')}</b><i>${esc(g ? 'Estudo guiado' : x.pas || 'Esboço')}</i></span><small>${g ? (progresso(x) ? `${progresso(x)}% respondido` : 'Ainda não começado') : `Esboço, ${data(x.upd)}`}</small></a>`; }).join('')}</section>`;
 }
 function miolo() {
   const m = $('.ms-m', el), P = itens[pasta], A = todos().filter(naPasta), cont = t => A.filter(x => x.t === t).length;

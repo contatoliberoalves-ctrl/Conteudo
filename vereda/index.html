@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Vereda</title>
-<meta name="claude:search" content="Bíblia de estudo interativa em português, com desenho de Bíblia impressa: fundo branco, letras capitulares e gravuras de Gustave Doré. Permite ler cinco versões, tocar numa palavra para ver o hebraico ou grego, grifar, anotar, montar esboços e fazer estudo guiado de uma passagem. Tem mapa 3D com jornadas, lugares e o que aconteceu em cada um, nove construções bíblicas em 3D explicadas peça por peça, linha do tempo com reis e profetas e modo escuro opcional. Também: app da Bíblia, interlinear, atlas bíblico.">
+<meta name="claude:search" content="Bíblia de estudo interativa em português, em forma de aplicativo: um caminho ilustrado para percorrer as épocas, rodas para escolher livro, capítulo e versículo, cinco versões, hebraico e grego ao tocar na palavra, grifos, notas, esboços e estudo guiado. Tem mapa 3D com jornadas e lugares, nove construções bíblicas em 3D, linha do tempo com reis e profetas, passagens por momento de vida e modo escuro opcional. Também: app da Bíblia, interlinear, atlas bíblico.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="marca/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/abas.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=Alegreya:ital,wght@0,400..700;1,400..600&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
 <script>try{if(JSON.parse(localStorage.getItem('vereda:prefs')||'{}').tema==='escuro')document.documentElement.dataset.tema='escuro'}catch(e){}</script>
 </head>
 <body>
 <header id="topo">
-  <a class="marca" href="#inicio" aria-label="Vereda, início">Vereda</a>
-  <nav id="nav" aria-label="Seções">
-    <div><a href="#ler" data-v="ler" data-i="livro">Ler</a><a href="#mapa" data-v="mapa" data-i="mapa">Mapa</a><a href="#historia" data-v="historia" data-i="hist">História</a></div>
-    <div><a href="#palavras" data-v="palavras" data-i="pal">Palavras</a><a href="#estudos" data-v="estudos" data-i="caderno">Estudos</a></div>
-  </nav>
-  <button id="abreBusca" type="button"><span class="ib"></span><span class="tx">Buscar</span></button>
+  <a class="marca" href="#inicio" aria-label="Vereda, início"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 27C10 15 17 14 24 20S34 24 37 17V37H3Z" fill="#4d8a34"/><path d="M12 37C14 30 27 30 24 24S17 19 21 14L24 14C22 19 34 21 32 27S22 33 22 37Z" fill="#fbe9c3"/><circle cx="28" cy="9" r="5" fill="#f0b93a"/></svg><b>Vereda</b></a>
+  <button id="abreBusca" type="button"><span class="ib"></span><span class="tx">Ir para…</span></button>
+  <nav id="nav" aria-label="Seções"><i class="ind"></i><a href="#inicio" data-v="inicio">Início</a><a href="#ler" data-v="ler">Ler</a><a href="#mapa" data-v="mapa">Mapa</a><a href="#historia" data-v="historia">História</a><a href="#palavras" data-v="palavras">Palavras</a><a href="#estudos" data-v="estudos">Estudos</a></nav>
   <button id="tema" class="bi" type="button" aria-label="Trocar entre claro e escuro"></button>
 </header>
 <main id="tela" tabindex="-1"><p class="carrega">Abrindo a Vereda…</p></main>

@@ -38,7 +38,7 @@ function indice() {
 }
 function barra() {
   const L = IX[P.l], vs = Object.entries(VERSOES).map(([k, x]) => `<option value="${k}" ${k === prefs.ver ? 'selected' : ''} ${x.nt && !L.nt ? 'disabled' : ''}>${x.n}</option>`).join('');
-  $('.barra', el).innerHTML = `<button class="bi b-ind" type="button" aria-label="Mostrar ou esconder o índice do livro">${ico('indice')}</button><button class="passagem" type="button"><b>${L.n} ${P.c}</b>${ico('baixo')}</button>
+  $('.barra', el).innerHTML = `<button class="bi b-ind" type="button" aria-label="Mostrar ou esconder o índice do livro">${ico('indice')}</button><div class="pas-g">${viz(-1) ? `<a class="bi" href="${hashRef(viz(-1).l, viz(-1).c)}" aria-label="Capítulo anterior">${ico('esq')}</a>` : ''}<button class="passagem" type="button"><b>${L.n} ${P.c}</b>${ico('baixo')}</button>${viz(1) ? `<a class="bi" href="${hashRef(viz(1).l, viz(1).c)}" aria-label="Próximo capítulo">${ico('dir')}</a>` : ''}</div>
     <label class="sele"><span class="so-leitor">Versão</span><select id="selVer">${vs}</select>${ico('baixo')}</label>
     <div class="modos" role="group" aria-label="Modo de leitura">${[['texto', 'Texto'], ['interlinear', 'Original'], ['paralelo', 'Paralelo'], ['historica', 'Com história']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${prefs.modo === k}">${n}</button>`).join('')}</div>
     <button class="bi ouve" type="button" aria-label="Ouvir o capítulo">${ico('som')}</button><button class="bi ajuste" type="button" aria-label="Ajustar o texto">${ico('aA')}</button>`;
@@ -56,6 +56,15 @@ function palavras(t, al, v) {
   let i = 0, out = '', u = 0; const a = (al || '').split(',');
   for (const m of t.matchAll(RE_PAL)) { out += esc(t.slice(u, m.index)); const o = a[i]; out += `<w data-i="${i}"${o ? ` data-o="${o}"` : ''}>${esc(m[0])}</w>`; u = m.index + m[0].length; i++; }
   return (out + esc(t.slice(u))).replace(/\n/g, '<br>');
+}
+let antes = 0;
+// régua de capítulos no alto do texto: toca e vai
+function regua(f, h) {
+  const n = IX[P.l].caps; f.innerHTML = (n > 1 ? `<nav class="regua" aria-label="Capítulos de ${IX[P.l].n}"><div>${Array.from({ length: n }, (_, i) => `<a href="${hashRef(P.l, i + 1)}" class="${lido(P.l, i + 1) ? 'ok' : ''}"${i + 1 === P.c ? ' aria-current="page"' : ''}>${i + 1}</a>`).join('')}</div></nav>` : '') + h;
+  const r = $('.regua', f), a = $('[aria-current]', r || f); if (r && a) r.scrollLeft = a.offsetLeft - r.clientWidth / 2 + a.offsetWidth / 2;
+  if (f.dataset.desliza) return; f.dataset.desliza = 1; let x0, y0, t0; // deslizar para o lado troca de capítulo
+  f.addEventListener('touchstart', e => { x0 = e.target.closest('.regua,.orig,button,textarea') || e.touches.length > 1 ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  f.addEventListener('touchend', e => { if (x0 == null || String(getSelection()) || sel) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 70 && Math.abs(dy) < 45 && Date.now() - t0 < 600) { const v = viz(dx < 0 ? 1 : -1); if (v) location.hash = hashRef(v.l, v.c); } }, { passive: true });
 }
 function pinta(b, ver2) {
   const L = IX[P.l], f = $('.folha', el), m = prefs.modo; f.className = `folha m-${m} f-${prefs.fonte}`; f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`;
@@ -78,7 +87,7 @@ function pinta(b, ver2) {
   }
   const an = viz(-1), px = viz(1), ld = lido(P.l, P.c);
   h += `</div><footer class="fim"><button class="lido" type="button" aria-pressed="${ld}">${ico('ok')}<span>${ld ? 'Capítulo lido' : 'Marcar como lido'}</span></button><section class="resumo"><h2>O que fica deste capítulo?</h2><p>Escreva com as suas palavras. Fica guardado em Estudos.</p><label class="so-leitor" for="resumo">Seu resumo</label><textarea id="resumo" rows="3" placeholder="A ideia principal, uma pergunta, algo para praticar">${esc(resumoAtual()?.tx || '')}</textarea></section><div>${an ? `<a href="${hashRef(an.l, an.c)}">${ico('esq')}${IX[an.l].s} ${an.c}</a>` : '<span></span>'}${px ? `<a class="px" href="${hashRef(px.l, px.c)}">${IX[px.l].n} ${px.c}${ico('dir')}</a>` : ''}</div><p class="lic">${esc(VERSOES[prefs.ver].lic)}</p></footer>`;
-  f.innerHTML = h; f.classList.remove('entra'); void f.offsetWidth; f.classList.add('entra');
+  const k = IX[P.l].i * 1e3 + P.c; f.style.setProperty('--vol', antes && k < antes ? -1 : 1); antes = k; regua(f, h); f.classList.remove('entra'); void f.offsetWidth; f.classList.add('entra');
   f.onclick = clicaTexto; f.onpointerup = () => setTimeout(selecaoLivre, 10);
   $('#selVer2', f)?.addEventListener('change', e => { salvaPrefs({ ver2: e.target.value }); reabre(); });
   $('.lido', f).onclick = e => { const s = !lido(P.l, P.c); marcaLido(P.l, P.c, s); e.currentTarget.setAttribute('aria-pressed', s); $('span', e.currentTarget).textContent = s ? 'Capítulo lido' : 'Marcar como lido'; indice(); };
@@ -217,17 +226,7 @@ async function palavra(v, i, w) {
 }
 
 // ---------- escolher passagem, ajustes, áudio
-let sepLiv = 'tipo';
-function escolhePassagem() {
-  const d = $('#janela'); d.className = 'jan-pass'; let L = IX[P.l], q = '';
-  const pinta = () => {
-    const F = LIVROS.filter(x => !q || semAcento(x.n).includes(q)), G = sepLiv === 'az' ? [['', [...F].sort((a, b) => a.n.localeCompare(b.n, 'pt'))]] : sepLiv === 'ordem' ? [['Antigo Testamento', F.filter(x => !x.nt)], ['Novo Testamento', F.filter(x => x.nt)]] : [...new Set(LIVROS.map(x => x.g))].map(g => [g, F.filter(x => x.g === g)]);
-    d.innerHTML = `<header><h2>Escolher passagem</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><div class="ps-g"><div class="ps-l"><label class="campo">${ico('busca')}<span class="so-leitor">Filtrar livros</span><input id="qLiv" type="search" autocomplete="off" placeholder="Filtrar livros" value="${esc(q)}"></label><div class="filtro">${[['tipo', 'Por tipo'], ['ordem', 'Na ordem'], ['az', 'A a Z']].map(([k, n]) => `<button type="button" data-sp="${k}" aria-pressed="${sepLiv === k}">${n}</button>`).join('')}</div><div class="livs">${G.filter(g => g[1].length).map(([g, X]) => `${g ? `<h3>${g}</h3>` : ''}<div>${X.map(x => `<button type="button" data-l="${x.id}" class="${x === L ? 'at' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div></div>
-    <div class="ps-c"><h3>${L.n}<button type="button" class="troca">Trocar livro</button></h3><ol>${Array.from({ length: L.caps }, (_, i) => i + 1).map(c => `<li><a href="${hashRef(L.id, c)}" class="${lido(L.id, c) ? 'ok' : ''}${L.id === P.l && c === P.c ? ' at' : ''}"><b>${c}</b><span>${esc(titCap(L.id, c)[0] || '')}</span></a></li>`).join('')}</ol></div></div>`;
-    $('.fecha', d).onclick = () => d.close(); $('.troca', d).onclick = () => { $('.ps-g', d).scrollTop = 0; }; $$('[data-l]', d).forEach(b => b.onclick = () => { const y = $('.ps-l', d).scrollTop; L = IX[b.dataset.l]; pinta(); $('.ps-l', d).scrollTop = y; if (innerWidth < 760) $('.ps-c', d).scrollIntoView({ block: 'start' }); }); $$('[data-sp]', d).forEach(b => b.onclick = () => { sepLiv = b.dataset.sp; pinta(); });
-    const i = $('#qLiv', d); i.oninput = () => { q = semAcento(i.value.trim()); pinta(); const k = $('#qLiv', d); k.focus(); k.setSelectionRange(k.value.length, k.value.length); };
-  }; pinta(); d.showModal(); $('.ps-c .at', d)?.scrollIntoView({ block: 'center' });
-}
+const escolhePassagem = () => dispatchEvent(new CustomEvent('ir', { detail: { ...P, v: sel?.v } }));
 function ajustes() {
   const d = $('#janela'); d.className = 'jan-aj'; const linha = (n, k, op) => `<div class="aj"><span>${n}</span><div role="group">${op.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(prefs[k]) === String(v)}">${t}</button>`).join('')}</div></div>`;
   const pin = () => { d.innerHTML = `<header><h2>Ajustar o texto</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header>${linha('Tamanho', 'tam', [[17, 'P'], [19, 'M'], [22, 'G'], [26, 'GG']])}${linha('Entrelinha', 'alt', [[1.55, 'Justa'], [1.75, 'Média'], [2.1, 'Aberta']])}${linha('Letra', 'fonte', [['serifa', 'Com serifa'], ['lisa', 'Sem serifa']])}${linha('Coluna', 'larg', [[32, 'Estreita'], [40, 'Média'], [54, 'Larga']])}${linha('Versículos', 'linhas', [[0, 'Texto corrido'], [1, 'Um por linha']])}${linha('Títulos de assunto', 'titulos', [[true, 'Mostrar'], [false, 'Esconder']])}${linha('Números', 'numeros', [[true, 'Mostrar'], [false, 'Esconder']])}`; $('.fecha', d).onclick = () => d.close(); $$('[data-k]', d).forEach(b => b.onclick = () => { const v = b.dataset.v; salvaPrefs({ [b.dataset.k]: v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v }); const cp = $('.corpo', el); cp?.classList.toggle('linhas', !!prefs.linhas); cp?.classList.toggle('sem-t', prefs.titulos === false); cp?.classList.toggle('sem-n', prefs.numeros === false); const f = $('.folha', el); f.className = f.className.replace(/f-\w+/, 'f-' + prefs.fonte); f.style.cssText = `--tam:${prefs.tam}px;--alt:${prefs.alt};--larg:${prefs.larg * prefs.tam}px`; pin(); }); }; pin(); d.showModal();
