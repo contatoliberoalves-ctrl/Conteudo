@@ -172,13 +172,21 @@
     $("medias").replaceChildren(...(falta.length ? [`Usei valores médios para ${junta(falta)}. `, el("a", { href: "#custos" }, "Colocar os meus valores")] : []));
     $("zap").href = "https://wa.me/?text=" + encodeURIComponent(orcamento());
     $("salvar").textContent = S.id ? "Salvar alterações" : "Salvar peça";
-    mostrarSe(); mostrarParecidos();
+    mostrarSe(); mostrarParecidos(); mostrarAcerto();
   }
 
   function mostrarSe() {
     const v = lido(S.se), o = $("se-r"), s = v ? P.seVender(v, R) : 0;
+    $("se-usar").hidden = !(v >= 1 && R.custo > 0 && s >= 0 && Math.round(v) !== R.preco);
     o.classList.toggle("ruim", v > 0 && s < -0.004);
     o.textContent = !(R.custo > 0) ? "" : !v ? `Abaixo de ${P.moeda(R.minimo)} você perde dinheiro.` : s < -0.004 ? `Prejuízo de ${P.moeda(-s)} por peça.` : `Sobram ${P.moeda(s)} por peça, ${P.numero((s / R.custo) * 100, 0)}% sobre o custo.`;
+  }
+
+  // fecha a peça num preço escolhido; a margem se ajusta para dar nele
+  function usarPreco(v) {
+    const antes = { lucro: S.peca.lucro, arredondar: S.peca.arredondar }, p = S.peca;
+    Object.assign(p, P.paraPreco(v, R)); mexeu(); $("lucro").value = dec(p.lucro); escolhas();
+    avisar(R.preco === v ? `Preço mudado para ${P.moeda(v)}.` : `Em ${R.canal.nome}, ${P.moeda(R.preco)} deixa o mesmo lucro, por causa das taxas.`, "Desfazer", () => { if (S.peca !== p) return; Object.assign(p, antes); preencher(); rascunho(); });
   }
 
   const orcamento = () => {
@@ -213,13 +221,13 @@
     $("lucros").replaceChildren(...[50, 100, 150, 200].map(v => pilula("lucros", v, v + "%", v === margem, () => { p.lucro = v; $("lucro").value = dec(v); mexeu(); })));
     $("canais").replaceChildren(...c.canais.map(x => pilula("canais", x.id, x.nome, x === canal, () => { p.canal = x.id; $("canal-dica").textContent = `Taxa: ${resumoCanal(x)}.`; mexeu(); })));
     $("canal-dica").textContent = `Taxa: ${resumoCanal(canal)}.`;
-    $("arredondar").value = p.arredondar || c.arredondar;
+    $("arredondar").value = P.calcular(p, c).modo;
   }
   function mostrarOrigem() {
     const p = S.peca, o = $("origem"), l = p.link ? L.reconhecer(p.link) : null, itens = [];
     if (l && /^https?:/.test(l.url)) itens.push(el("a", { href: l.url, target: "_blank", rel: "noopener" }, `Ver no ${l.nome}`), ". ");
     if (p.perfil) itens.push(`Perfil: ${p.perfil}. `);
-    if (p.original && p.ajustado) itens.push(`No site: ${P.numero(p.original.gramas, 1)} g de ${p.original.tipo} e ${P.tempo(p.original.segundos / 3600)}. O peso e o tempo abaixo já estão ajustados para ${P.acharFilamento(cfg(), p.filamentos[0]).tipo}. `);
+    if (p.original && p.ajustado) itens.push(`No site: ${P.numero(p.original.gramas, 1)} g de ${p.original.tipo} e ${P.tempo(p.original.segundos / 3600)}. Abaixo já está em ${P.acharFilamento(cfg(), p.filamentos[0]).tipo}. `);
     if (p.estimado) itens.push("O peso é uma estimativa: confira no fatiador antes de fechar o preço.");
     o.replaceChildren(...itens); o.hidden = !itens.length;
     // o site oferece mais de um perfil: deixa trocar
@@ -227,13 +235,48 @@
     $("perfis").hidden = !v;
     if (v) { $("perfil").replaceChildren(...v.perfis.map(x => new Option(`${P.numero(x.gramas, 0)} g, ${P.tempo(x.segundos / 3600)} · ${x.nome || "sem nome"}`, x.ids[0]))); $("perfil").value = v.usado; }
   }
+  // O projeto pode ter várias mesas (partes da peça ou peças diferentes): "Todas" ou só as que a pessoa marcar.
+  const miniaturas = new Map(); // mesasId → a imagem de cada mesa, só enquanto a página está aberta
+  function mostrarMesas() {
+    const l = S.peca.mesas || [], g = $("mesas-lista"), id = S.peca.mesasId || "", todas = l.every(m => m.usar);
+    $("mesas").hidden = l.length < 2;
+    if (l.length < 2) return g.replaceChildren();
+    if (g.dataset.de !== id || g.children.length !== l.length + 1) {
+      const fotos = miniaturas.get(id) || [], peso = m => m.filamentos.reduce((s, f) => s + f.gramas, 0);
+      const botao = (i, nome, det, fig) => el("button", { type: "button", onclick: () => marcarMesa(i) }, fig, el("b", {}, nome), el("small", {}, det));
+      g.dataset.de = id;
+      g.replaceChildren(botao(-1, "Todas", P.tempo(l.reduce((s, m) => s + m.segundos, 0) / 3600), el("span", { class: "figura" }, String(l.length))),
+        ...l.map((m, i) => botao(i, m.nome || `Mesa ${i + 1}`, `${P.numero(peso(m), 1)} g, ${P.tempo(m.segundos / 3600)}`, el("span", { class: "figura" }, fotos[i] ? el("img", { src: fotos[i], alt: "" }) : String(i + 1)))));
+      $("mesas-titulo").textContent = `Este projeto tem ${l.length} mesas. Qual entra na sua peça?`;
+    }
+    [...g.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i ? !todas && l[i - 1].usar : todas)));
+  }
+  function marcarMesa(i) {
+    const p = S.peca, l = p.mesas, todas = l.every(m => m.usar);
+    if (i < 0) l.forEach(m => (m.usar = true)); else if (todas) l.forEach((m, k) => (m.usar = k === i)); else l[i].usar = !l[i].usar;
+    if (!l.some(m => m.usar)) l.forEach(m => (m.usar = true));
+    Object.assign(p, P.medir(l, !!p.link, cfg())); S.sujo = true; preencher(); rascunho();
+  }
+  // A pessoa corrigiu o tempo que veio do site: a diferença pode valer para os próximos links.
+  function mostrarAcerto() {
+    const c = cfg(), p = S.peca, d = P.diferenca(p, c), conta = d === null ? 0 : Math.round((p.original.segundos * (1 + c.petgTempo / 100)) / 60), minutos = Math.round(P.horasDe(p) * 60);
+    const muda = d !== null && d !== c.petgTempo && d >= -60 && d <= 300 && Math.abs(minutos - conta) > 1;
+    $("acerto").hidden = !muda;
+    if (muda) $("acerto-texto").textContent = `O seu tempo dá ${Math.abs(d)}% ${d < 0 ? "a menos" : "a mais"} que o do site.`;
+  }
+  $("acertar").addEventListener("click", () => {
+    const antes = cfg().petgTempo, d = P.diferenca(S.peca, cfg());
+    if (d === null) return;
+    mudar({ petgTempo: d }, "petgTempo");
+    avisar("Pronto. Os próximos links já vêm com essa diferença.", "Desfazer", () => mudar({ petgTempo: antes }));
+  });
   function preencher() {
     const p = S.peca, c = cfg();
     $("nome").value = p.nome || "";
     for (const k of ["horas", "minutos", "porImpressao", "trabalho"]) $(k).value = p[k] || p[k] === 0 ? dec(p[k]) : "";
     $("lucro").value = dec(p.lucro ?? c.lucro);
     $("se").value = S.se;
-    linhasFilamento(); linhasExtras(); escolhas(); mostrarOrigem(); mostrar(); mostrarFoto();
+    linhasFilamento(); linhasExtras(); escolhas(); mostrarOrigem(); mostrarMesas(); mostrar(); mostrarFoto();
   }
 
   $("nome").addEventListener("input", e => { S.peca.nome = e.target.value; mexeu(); });
@@ -292,7 +335,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
   }
 
   function mostrarParecidos() {
-    const p = S.peca, t = termoDe(p), b = p.parecidos, q = P.moeda, meu = R.gramas > 0 && R.horas > 0 ? R.preco : 0;
+    const p = S.peca, t = termoDe(p), b = p.parecidos, q = v => P.moeda(Math.round(v)).replace(" ", "\u00a0"), meu = R.gramas > 0 && R.horas > 0 ? R.preco : 0;
     if (!foco("termo")) $("termo").value = t;
     $("lojas").hidden = !t;
     LOJAS.forEach(([, url], i) => ($("lojas").children[i + 1].href = url(/3d/i.test(t) ? t : t + " 3d")));
@@ -302,6 +345,13 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     $("vendas").replaceChildren(...linhas);
     $("par-resumo").textContent = !n ? "" : (n > 1 ? `Achei ${n}, de ${q(l[0].preco)} a ${q(l[n - 1].preco)}.` : `Achei uma, por ${q(l[0].preco)}.`)
       + (!meu ? "" : !abaixo ? " A sua é a mais barata." : !acima ? " A sua é a mais cara." : ` A sua é mais cara que ${abaixo} e mais barata que ${acima}.`);
+    const s = meu && P.sugerir(l, R), sobra = s ? P.seVender(s.preco, R) : 0;
+    $("sugestao").hidden = !s;
+    if (s) {
+      $("sug-preco").textContent = q(s.preco);
+      $("sug-porque").textContent = (s.abaixo ? `As parecidas saem por menos do que a sua custa para você. Este é o menor preço sem prejuízo.` : s.n > 1 ? `É o preço do meio entre ${s.n} parecidas${s.so3d ? " impressas em 3D" : ""}, que vão de ${q(s.de)} a ${q(s.ate)}.` : "É perto do preço da única parecida que achei.") + ` Sobram ${P.moeda(Math.max(0, sobra))} por peça.`;
+      $("sug-usar").hidden = s.preco === meu;
+    }
     const dia = new Date(b?.quando);
     $("par-nota").textContent = n ? `Busca por “${b.termo}”${isNaN(dia) ? "" : ` em ${dia.toLocaleDateString("pt-BR")}`}. Confira o preço e o frete no anúncio.` : "";
   }
@@ -340,6 +390,8 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     } finally { clearTimeout(demora); }
   }
   $("form-parecidos").addEventListener("submit", e => { e.preventDefault(); procurar(); });
+  $("sug-usar").addEventListener("click", () => { const s = P.sugerir(S.peca.parecidos?.itens, R); if (s) usarPreco(s.preco); });
+  $("se-usar").addEventListener("click", () => { const v = lido(S.se); if (!v) return $("se").focus(); S.se = $("se").value = ""; usarPreco(Math.round(v)); });
   $("termo").addEventListener("input", e => { if (e.target.value.trim()) S.peca.termo = e.target.value; else delete S.peca.termo; mostrarParecidos(); rascunho(); });
   $("termo").addEventListener("change", e => (e.target.value = termoDe(S.peca)));
 
@@ -353,6 +405,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     try {
       const x = await mcp.callTool(CONECTOR, "ler_modelo_3d", { link: l.url + "#com-foto" }), r = x.payload, modelo = P.montar(r, cfg()), f = r.fotoDados || x.structuredContent?.fotoDados;
       if (ehData(f)) modelo.peca.foto = f;
+      comMiniaturas(modelo);
       return { modelo, lido: r };
     } catch (e) {
       const c = e?.code, m = c === "tool_error" && e.result?.structuredContent;
@@ -363,20 +416,24 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     }
     return { falta: "tentar", texto: `Não consegui ler o ${l.nome} agora.` };
   }
+  function comMiniaturas({ peca, perfil }) {
+    if (peca.mesas) miniaturas.set((peca.mesasId = novoId()), perfil.partes.map(q => (ehData(q.foto) ? q.foto : "")));
+  }
   $("perfil").addEventListener("change", e => {
-    const m = P.montar(doSite, cfg(), "", (doSite.usado = e.target.value)).peca;
-    for (const k of ["perfil", "filamentos", "horas", "minutos", "original", "ajustado", "estimado"]) S.peca[k] = m[k];
+    const x = P.montar(doSite, cfg(), "", (doSite.usado = e.target.value)), m = x.peca;
+    comMiniaturas(x);
+    for (const k of ["perfil", "filamentos", "horas", "minutos", "original", "ajustado", "estimado", "mesas", "mesasId"]) if (m[k] === undefined) delete S.peca[k]; else S.peca[k] = m[k];
     S.sujo = true; preencher(); rascunho();
   });
 
   $("form-link").addEventListener("submit", e => { e.preventDefault(); usarLink($("link").value); });
-  async function usarLink(texto) {
+  async function usarLink(texto, outra) {
     const n = ++vez;
     const l = L.reconhecer(texto);
     if (!l) return recado("Não achei um link aí. Copie o endereço da página do modelo e cole no campo.");
     if (l.semModelo) return recado(`Esse link do ${l.nome} não é da página de um modelo. Abra o modelo que você quer e copie o endereço dele.`);
     const ja = pecas.find(x => { const k = x.p.link && L.reconhecer(x.p.link); return k && k.site === l.site && (l.id ? k.id === l.id && (!l.perfil || !k.perfil || k.perfil === l.perfil) : k.url === l.url); });
-    if (ja) { abrir(ja.id); return recado("Esse link já estava calculado. Abri a peça."); }
+    if (ja && !outra) { abrir(ja.id); return recado("Esse link já estava calculado. Abri a peça.", [["Fazer outra peça com ele", () => usarLink(texto, true)]]); }
     const digitar = () => { usar({ ...nova(), link: l.url, site: l.nome }); recado(""); $("gramas").focus(); };
     const copiar = async () => { try { await navigator.clipboard.writeText(l.url); avisar("Link copiado. Agora é só colar na conversa com o Claude."); } catch { avisar("Não consegui copiar. Copie direto do campo."); } };
     let r = {};
@@ -391,7 +448,8 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
       const antes = S;
       doSite = { ...r.lido, usado: r.modelo.perfil.ids[0] };
       ir("calcular"); usar(r.modelo.peca);
-      recado(`Li o modelo no ${l.nome}. Confira o nome, o peso e o tempo e salve a peça.`); scrollTo({ top: 0 });
+      recado(`Li o modelo no ${l.nome}. ${S.peca.mesas ? "Escolha a mesa que você vai vender" : "Confira o nome, o peso e o tempo"} e salve a peça.`); scrollTo({ top: 0 });
+      perguntar.then(s => s && S.peca === r.modelo.peca && procurar());
       if (antes.sujo) avisar("A peça que estava aberta saiu da tela.", "Desfazer", () => { S = antes; preencher(); rascunho(); recado(""); });
       return;
     }
@@ -412,12 +470,14 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     try {
       const c = cfg(), r = await L.lerArquivo(arq), malha = r.fonte === "malha", x = malha ? P.estimar(r.malhas, P.acharFilamento(c).tipo, c) : r;
       const min = Math.max(1, Math.round(x.segundos / 60)), g = x.filamentos.reduce((s, f) => s + f.gramas, 0);
+      const mesas = r.mesas?.length > 1 ? r.mesas.map(m => ({ nome: "", segundos: m.segundos, filamentos: m.filamentos, usar: true })) : null, id = novoId();
+      if (mesas) miniaturas.set(id, r.mesas.map(m => (m.foto ? URL.createObjectURL(m.foto) : "")));
       ir("calcular");
-      usar({ ...nova(), nome: r.nome.slice(0, 90), horas: Math.floor(min / 60), minutos: min % 60, filamentos: x.filamentos.map(f => { const k = P.acharFilamento(c, f); return { id: k.id, tipo: k.tipo, gramas: Math.round(f.gramas * 10) / 10 }; }), ...(malha ? { estimado: true } : {}) });
+      usar({ ...nova(), nome: r.nome.slice(0, 90), ...P.medir([x], false, c), ...(mesas ? { mesas, mesasId: id } : {}), ...(malha ? { estimado: true } : {}) });
       if (r.foto) porFoto(S.peca, r.foto).catch(() => {});
       recado(malha
         ? `O arquivo traz só o modelo, sem fatiar. Pelo volume, estimei ${P.numero(g, 0)} g e ${P.tempo(min / 60)} (2 paredes, 15% de preenchimento). Para o número certo, abra aqui o arquivo já fatiado.`
-        : `Li do arquivo fatiado: ${P.numero(g, 1)} g e ${P.tempo(min / 60)}${r.mesas > 1 ? `, somando ${r.mesas} mesas` : ""}.`);
+        : `Li do arquivo fatiado: ${P.numero(g, 1)} g e ${P.tempo(min / 60)}${mesas ? `, somando ${mesas.length} mesas. Escolha abaixo a que você vai vender` : ""}.`);
     } catch (e) { recado(e && e.codigo ? e.message : "Não consegui ler esse arquivo. Tente o .gcode ou o .3mf fatiado."); }
   }
   $("arquivo").addEventListener("change", e => { abrirArquivo(e.target.files[0]); e.target.value = ""; });
@@ -466,7 +526,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
     if (!(R.gramas > 0 && R.horas > 0)) { avisar("Informe o peso e o tempo antes de salvar."); return $(R.gramas > 0 ? "horas" : "gramas").focus(); }
     const agora = new Date().toISOString(), p = limpo(S.peca), id = S.id || novoId();
     delete p.exemplo;
-    Object.assign(p, { nome: (p.nome || "").trim() || "Peça sem nome", lucro: R.margem, canal: R.canal.id, arredondar: p.arredondar || cfg().arredondar, resultado: resumo(R), novo: false, criado: p.criado || agora, atualizado: agora });
+    Object.assign(p, { nome: (p.nome || "").trim() || "Peça sem nome", lucro: R.margem, canal: R.canal.id, arredondar: R.modo, resultado: resumo(R), novo: false, criado: p.criado || agora, atualizado: agora });
     S.peca = p; S.id = id; S.sujo = false; recado(""); preencher(); rascunho();
     const d = limpo(p), antiga = pecas.find(x => x.id === id)?.p.foto;
     let fim = "Peça salva.";
@@ -506,7 +566,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
 
   /* ---------- custos ---------- */
   const CAMPOS = [...document.querySelectorAll("[data-cfg]")];
-  const COM_MEDIA = ["impressora.preco", "impressora.vida", "impressora.manutencao", "impressora.watts", "energia", "maoDeObra", "trabalho", "perdas", "petgTempo"];
+  const COM_MEDIA = ["impressora.preco", "impressora.vida", "impressora.manutencao", "impressora.watts", "energia", "maoDeObra", "trabalho", "perdas"];
   const pegar = k => k.split(".").reduce((o, x) => o[x], cfg());
   const mostrarCampo = e => { const v = pegar(e.dataset.cfg); e.value = "texto" in e.dataset ? v : "reais" in e.dataset ? reais(v) : dec(v); };
   const marca = k => (cfg().conferidos[k] ? "" : " (média)");
@@ -570,7 +630,7 @@ Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o 
   for (const e of CAMPOS) {
     e.addEventListener("input", () => {
       const k = e.dataset.cfg, v = "texto" in e.dataset ? e.value : P.lerNumero(e.value);
-      if (typeof v === "number" && !(v >= 0)) return;
+      if (typeof v === "number" && !(v >= (k === "petgTempo" ? -60 : 0))) return;
       const [a, b] = k.split(".");
       mudar(b ? { [a]: { ...cfg()[a], [b]: v } } : { [a]: v }, k);
     });

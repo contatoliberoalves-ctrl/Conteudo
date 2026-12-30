@@ -18,8 +18,8 @@
     perdas: 10, // % sobre filamento, energia e desgaste
     lucro: 100, // % sobre o custo
     canal: "direto",
-    arredondar: "90",
-    petgTempo: 20, // % a mais de tempo quando o site mostra o perfil em PLA
+    arredondar: "redondo",
+    petgTempo: 3, // % a mais de tempo (ou a menos, se negativo) quando o site mostra o perfil em PLA: medido na Kobra X, 36 min em PETG para 35 min no site
     // `ate`: preço máximo da faixa (null = sem limite); `taxa` em %; `fixo` em R$ por venda
     canais: [
       { id: "direto", nome: "Pix", faixas: [{ ate: null, taxa: 0, fixo: 0 }] },
@@ -50,7 +50,6 @@
   const pos = (v, padrao = 0) => Math.max(0, N(v, padrao));
   const soma = (l, f = x => x) => l.reduce((s, x) => s + f(x), 0);
   const cent = v => Math.round(v * 100) / 100;
-  const paraCima = v => Math.ceil(v * 100 - 1e-6) / 100;
 
   // junta o que o dono salvou com os valores de partida
   function completar(cfg) {
@@ -70,15 +69,11 @@
     );
   }
 
-  const MODOS = { 90: "Terminar em ,90", inteiro: "Real inteiro", 5: "De 5 em 5 reais", nao: "Não arredondar" };
-  function arredondar(v, modo) {
-    if (!(v > 0)) return 0;
-    const p = paraCima(v);
-    if (modo === "90") return cent(Math.max(0, Math.ceil(p - 0.9 - 1e-9)) + 0.9);
-    if (modo === "inteiro") return Math.ceil(p - 1e-9);
-    if (modo === "5") return Math.ceil(p / 5 - 1e-9) * 5;
-    return p;
-  }
+  // Preço nunca tem centavos. "redondo" anda de 1 em 1 até R$ 20, de 5 em 5 até R$ 200 e de 10 em 10 daí em diante.
+  const MODOS = { redondo: "Redondo: 70, 75, 80", inteiro: "Real inteiro: 71, 72, 73" };
+  const passo = (v, modo) => (modo === "inteiro" || v <= 20 ? 1 : v <= 200 ? 5 : 10);
+  const arredondar = (v, modo) => (v > 0 ? Math.max(1, Math.ceil(v / passo(v, modo) - 1e-6)) * passo(v, modo) : 0);
+  const modoDe = (peca, c) => [peca.arredondar, c.arredondar].find(m => Object.hasOwn(MODOS, m)) || PADRAO.arredondar;
 
   function faixas(canal) {
     const l = ((canal && canal.faixas) || []).map(f => ({ ate: N(f.ate, Infinity) || Infinity, taxa: Math.min(95, pos(f.taxa)) / 100, fixo: pos(f.fixo) }));
@@ -99,8 +94,8 @@
     if (!(liquido > 0)) return 0;
     let melhor = Infinity, de = 0;
     for (const f of faixas(canal)) {
-      const base = Math.max(de, (liquido + f.fixo) / (1 - f.taxa)), r = arredondar(base, modo);
-      melhor = Math.min(melhor, r <= f.ate ? r : paraCima(base) <= f.ate ? f.ate : Infinity);
+      const base = Math.max(de, (liquido + f.fixo) / (1 - f.taxa)), r = arredondar(base, modo), teto = Math.floor(f.ate);
+      melhor = Math.min(melhor, r <= f.ate ? r : base <= teto ? teto : Infinity);
       de = cent(f.ate + 0.01);
     }
     return melhor;
@@ -123,12 +118,12 @@
     const custo = (material + energia + desgaste + perdas + trabalho) / n + extras;
     const canal = c.canais.find(x => x.id === peca.canal) || c.canais.find(x => x.id === c.canal) || c.canais[0];
     const margem = pos(peca.lucro, pos(c.lucro));
-    const preco = precoNoCanal(custo * (1 + margem / 100), canal, peca.arredondar || c.arredondar);
+    const modo = modoDe(peca, c), preco = precoNoCanal(custo * (1 + margem / 100), canal, modo);
     const taxa = preco - liquidoEm(preco, canal), lucro = preco - taxa - custo;
     return {
-      preco, custo, lucro, taxa, canal, horas, margem, porImpressao: n, linhas,
+      preco, custo, lucro, taxa, canal, horas, margem, modo, porImpressao: n, linhas,
       gramas: soma(linhas, l => l.gramas),
-      minimo: precoNoCanal(custo, canal, "nao"),
+      minimo: precoNoCanal(custo, canal, "inteiro"),
       porHora: horas > 0 ? (lucro * n) / horas : 0,
       partes: { material: material / n, impressora: (energia + desgaste) / n, trabalho: trabalho / n, perdas: perdas / n, extras, taxa, lucro: Math.max(0, lucro) },
       detalhe: { energia: energia / n, desgaste: desgaste / n },
@@ -138,15 +133,30 @@
   // lucro se vender por outro preço
   const seVender = (preco, r) => liquidoEm(preco, r.canal) - r.custo;
 
+  // O que muda na peça para ela sair por `preco`: a margem que dá nele e, se ele não for redondo, o arredondamento de real em real.
+  function paraPreco(preco, r) {
+    const p = Math.max(1, Math.round(preco)), modo = arredondar(p, r.modo) === p ? r.modo : "inteiro";
+    return { lucro: Math.max(0, Math.floor((seVender(p, r) / r.custo) * 1e4) / 100), arredondar: modo };
+  }
+
+  // Preço sugerido pelas peças parecidas à venda: o do meio entre as impressas em 3D (entre todas, se forem menos de três), sem prejuízo.
+  function sugerir(itens, r) {
+    const l = (itens || []).filter(x => x.preco > 0), im = l.filter(x => x.impressa), so3d = im.length > 2, v = (so3d ? im : l).map(x => x.preco).sort((a, b) => a - b), n = v.length;
+    if (!n || !(r.custo > 0)) return null;
+    const meio = (v[(n - 1) >> 1] + v[n >> 1]) / 2, k = passo(meio, r.modo), perto = Math.max(1, Math.round(meio / k)) * k, piso = arredondar(r.minimo, r.modo);
+    return { preco: Math.max(perto, piso), de: v[0], ate: v[n - 1], n, so3d, abaixo: perto < piso };
+  }
+
   // Leva o peso e o tempo de um perfil para o filamento do dono.
-  // Peso: pela densidade. Tempo: PETG imprime mais devagar que PLA (`petgTempo`, em %).
+  // Peso: pela densidade. Tempo: a diferença entre o site, que quase sempre mostra PLA, e a impressora do dono em PETG (`petgTempo`, em %).
+  const aMais = c => Math.min(300, Math.max(-60, N(c.petgTempo, PADRAO.petgTempo)));
   function converter(perfil, tipo, cfg) {
     const c = completar(cfg), para = familia(tipo);
     const lista = perfil.filamentos && perfil.filamentos.length ? perfil.filamentos : [{ tipo: "PLA", gramas: perfil.gramas }];
     const total = soma(lista, f => pos(f.gramas)) || 1, k = pos(perfil.gramas) ? perfil.gramas / total : 1;
     const filamentos = lista.map(f => ({ tipo: para, gramas: Math.round(pos(f.gramas) * k * (DENSIDADE[para] / densidade(f.tipo)) * 10) / 10 }));
     const emPla = soma(lista, f => (familia(f.tipo) === "PLA" ? pos(f.gramas) : 0)) / total;
-    const fator = para === "PETG" ? 1 + (emPla * pos(c.petgTempo)) / 100 : 1;
+    const fator = para === "PETG" ? 1 + (emPla * aMais(c)) / 100 : 1;
     return { filamentos, gramas: soma(filamentos, f => f.gramas), segundos: Math.round(perfil.segundos * fator), ajustado: lista.some(f => familia(f.tipo) !== para) };
   }
 
@@ -154,7 +164,7 @@
   // uma cor, bico 0,4 mm: horas = 0,107 × gramas^0,78; o erro típico é de uma vez e meia para mais ou para menos.
   function estimar(malhas, tipo, cfg) {
     const c = completar(cfg), cm3 = soma(malhas, m => { const casca = Math.min(m.volume, m.area * 0.9); return casca + (m.volume - casca) * 0.15; }) / 1000;
-    const horas = 0.107 * Math.pow(Math.max(0.1, cm3 * DENSIDADE.PLA), 0.78) * (familia(tipo) === "PETG" ? 1 + pos(c.petgTempo) / 100 : 1);
+    const horas = 0.107 * Math.pow(Math.max(0.1, cm3 * DENSIDADE.PLA), 0.78) * (familia(tipo) === "PETG" ? 1 + aMais(c) / 100 : 1);
     const gramas = Math.round(cm3 * densidade(tipo) * 10) / 10;
     return { gramas, segundos: Math.round(horas * 3600), filamentos: [{ tipo: familia(tipo), gramas }] };
   }
@@ -177,21 +187,41 @@
     return { ...q, motivo: q.padrao ? "o padrão do autor" : "o mais usado" };
   }
 
+  // Um projeto pode ter várias mesas: as partes de uma peça ou peças diferentes. As marcadas (`usar`) dão o peso e o tempo da peça.
+  // O que veio de um site é convertido para o filamento do dono; o arquivo que ele mesmo fatiou vale como está.
+  function medir(mesas, doSite, cfg) {
+    const c = completar(cfg), meu = acharFilamento(c), uso = mesas.filter(m => m.usar !== false), junto = new Map();
+    for (const f of uso.flatMap(m => m.filamentos)) { const k = familia(f.tipo) + "/" + (f.cor || ""), a = junto.get(k) || { tipo: f.tipo, gramas: 0 }; a.gramas += pos(f.gramas); junto.set(k, a); }
+    const x = { filamentos: [...junto.values()], segundos: soma(uso, m => pos(m.segundos)) };
+    x.gramas = soma(x.filamentos, f => f.gramas);
+    const k = doSite ? converter(x, meu.tipo, c) : x, min = Math.max(1, Math.round(k.segundos / 60));
+    return {
+      filamentos: k.filamentos.map(f => { const t = doSite ? meu : acharFilamento(c, f); return { id: t.id, tipo: t.tipo, gramas: Math.round(f.gramas * 10) / 10 }; }), horas: Math.floor(min / 60), minutos: min % 60,
+      ...(doSite ? { original: { tipo: x.filamentos[0]?.tipo || "PLA", gramas: Math.round(x.gramas * 10) / 10, segundos: x.segundos }, ajustado: k.ajustado } : {}),
+    };
+  }
+
+  // Quanto a impressora do dono leva a mais (ou a menos) que o site, em %, pelo tempo que ele digitou; null quando não dá para comparar
+  function diferenca(peca, cfg) {
+    const o = peca.original, h = horasDe(peca), c = completar(cfg);
+    if (!o || !(o.segundos > 0) || !(h > 0) || familia(o.tipo) !== "PLA" || familia(acharFilamento(c, (peca.filamentos || [])[0]).tipo) !== "PETG") return null;
+    return Math.round(((h * 3600) / o.segundos - 1) * 100);
+  }
+
   // O que `lerSite` (sites.mjs) devolve vira { peca, perfil, resultado }, já no filamento e com os custos do dono.
   function montar(lido, cfg, nome, id) {
-    const c = completar(cfg), perfil = escolher(lido, c, id), meu = acharFilamento(c), k = converter(perfil, meu.tipo, c), min = Math.max(1, Math.round(k.segundos / 60));
+    const c = completar(cfg), perfil = escolher(lido, c, id), mesas = (perfil.partes || []).length > 1 ? perfil.partes.map(m => ({ nome: m.nome || "", segundos: m.segundos, filamentos: m.filamentos, usar: true })) : null;
     const peca = {
       nome: String(nome || lido.titulo || "Peça sem nome").trim().slice(0, 90), link: lido.link, site: lido.site,
       perfil: [perfil.nome, perfil.impressoras.find(Boolean), `bico ${String(perfil.bico).replace(".", ",")}`].filter(Boolean).join(" · ").slice(0, 160),
-      filamentos: k.filamentos.map(f => ({ id: meu.id, tipo: f.tipo, gramas: f.gramas })), horas: Math.floor(min / 60), minutos: min % 60,
-      porImpressao: 1, trabalho: c.trabalho, extras: [], original: { tipo: perfil.filamentos[0]?.tipo || "PLA", gramas: Math.round(perfil.gramas * 10) / 10, segundos: perfil.segundos },
-      ajustado: k.ajustado, estimado: !!perfil.incompleto,
+      ...medir([perfil], true, c), ...(mesas ? { mesas } : {}), porImpressao: 1, trabalho: c.trabalho, extras: [], estimado: !!perfil.incompleto,
     };
     return { peca, perfil, resultado: calcular(peca, c) };
   }
 
-  const fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-  const moeda = v => fmt.format(Math.abs(v) < 0.005 ? 0 : v).replace(/\u00a0/g, " ");
+  // "R$ 70" e "R$ 4,38": centavos só aparecem quando existem
+  const fmt = casas => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: casas, maximumFractionDigits: casas }), semCent = fmt(0), comCent = fmt(2);
+  const moeda = v => { const x = cent(v) || 0; return (Number.isInteger(x) ? semCent : comCent).format(x).replace(/\u00a0/g, " "); };
   const numero = (v, casas = 2) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: casas }).format(v);
   function tempo(horas) {
     const m = Math.round(horas * 60), h = Math.floor(m / 60);
@@ -205,5 +235,5 @@
     return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s) ? parseFloat(s) : NaN;
   }
 
-  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, arredondar, converter, estimar, montar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
+  g.Preco3D = { PADRAO, MODOS, completar, calcular, precoNoCanal, liquidoEm, seVender, paraPreco, sugerir, arredondar, converter, estimar, medir, diferenca, montar, familia, acharFilamento, horasDe, moeda, numero, tempo, lerNumero };
 })(globalThis);

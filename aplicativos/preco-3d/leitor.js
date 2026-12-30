@@ -70,7 +70,7 @@
       const k = x.tipo + x.cor, a = f.get(k) || { tipo: x.tipo, cor: x.cor, gramas: 0 };
       a.gramas += x.gramas; f.set(k, a);
     }
-    return { segundos: soma(mesas, m => m.segundos), gramas: soma(mesas, m => m.gramas), filamentos: [...f.values()].filter(x => x.gramas > 0), mesas: mesas.length };
+    return { segundos: soma(mesas, m => m.segundos), gramas: soma(mesas, m => m.gramas), filamentos: [...f.values()].filter(x => x.gramas > 0), mesas };
   }
 
   // Metadata/slice_info.config do Bambu Studio, OrcaSlicer e Anycubic Slicer Next
@@ -80,7 +80,7 @@
       const meta = k => parseFloat((m.match(new RegExp('<metadata\\s+key="' + k + '"\\s+value="([^"]*)"')) || [])[1]) || 0;
       const filamentos = [...m.matchAll(/<filament\b([^>]*)>/g)].map(([, a]) => ({ tipo: attr(a, "type") || "", cor: attr(a, "color") || "", gramas: parseFloat(attr(a, "used_g")) || 0 }));
       const segundos = meta("prediction"), gramas = meta("weight") || soma(filamentos, f => f.gramas);
-      if (segundos > 0 && gramas > 0) mesas.push({ segundos, gramas, filamentos });
+      if (segundos > 0 && gramas > 0) mesas.push({ indice: meta("index"), segundos, gramas, filamentos });
     }
     return mesas.length ? juntar(mesas) : null;
   }
@@ -186,9 +186,11 @@
       let r = lerFatia(await zip.ler("Metadata/slice_info.config"));
       if (!r) {
         const mesas = [];
-        for (const n of zip.nomes.filter(x => /\.gcode$/i.test(x) && zip.tamanho(x) < LIMITE)) { const q = lerGcode(await zip.ler(n)); if (q) mesas.push(q); }
+        for (const n of zip.nomes.filter(x => /\.gcode$/i.test(x) && zip.tamanho(x) < LIMITE)) { const q = lerGcode(await zip.ler(n)); if (q) mesas.push({ ...q, indice: +(n.match(/(\d+)\.gcode$/i) || [])[1] || 0 }); }
         if (mesas.length) r = juntar(mesas);
       }
+      // com mais de uma mesa, a imagem de cada uma ajuda a escolher as que entram na peça
+      if (r && r.mesas.length > 1) for (const m of r.mesas) { const b = m.indice && (await zip.bytes(`Metadata/plate_${m.indice}_small.png`) || await zip.bytes(`Metadata/plate_${m.indice}.png`)); if (b && b.byteLength < 2e6) m.foto = new Blob([b]); }
       if (r) return { nome: base, fonte: "fatiado", foto, ...r };
       malhas = await lerMalha3mf(zip);
     } else if (/\.stl$/i.test(nome)) {

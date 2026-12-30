@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Preço a partir do link de um modelo 3D.
-     node aplicativos/preco-3d/link.mjs LINK [--nome "Vaso espiral"] [--config config.json] [--doc saida.json] [--foto capa.webp] [--perfis]
+     node aplicativos/preco-3d/link.mjs LINK [--nome "Vaso espiral"] [--mesas 1,3] [--config config.json] [--doc saida.json] [--foto capa.webp] [--perfis]
+   --mesas   quais mesas do projeto entram na peça (sem isto, todas)
    --config  documento `config/geral` do aplicativo (os custos do dono); sem ele, valem os valores de partida
    --doc     grava a peça pronta para a coleção `pecas` do aplicativo
    --foto    baixa a foto de capa (suba com upload_asset e ponha o id no campo `foto` da peça)
@@ -11,10 +12,10 @@ import { promisify } from "node:util";
 import "./calculo.js";
 import { lerSite } from "./sites.mjs";
 
-const rodar = promisify(execFile), { montar, moeda, tempo, numero } = globalThis.Preco3D;
+const rodar = promisify(execFile), { calcular, medir, montar, moeda, tempo, numero } = globalThis.Preco3D;
 const args = process.argv.slice(2), valor = n => { const i = args.indexOf(n); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-const nome = valor("--nome"), config = valor("--config"), doc = valor("--doc"), foto = valor("--foto"), listar = args.includes("--perfis"), link = args.find(a => !a.startsWith("--"));
-if (!link) { console.error("Uso: node aplicativos/preco-3d/link.mjs LINK [--nome …] [--config …] [--doc …] [--foto …] [--perfis]"); process.exit(2); }
+const nome = valor("--nome"), config = valor("--config"), doc = valor("--doc"), foto = valor("--foto"), usar = valor("--mesas"), listar = args.includes("--perfis"), link = args.find(a => !a.startsWith("--"));
+if (!link) { console.error("Uso: node aplicativos/preco-3d/link.mjs LINK [--nome …] [--mesas …] [--config …] [--doc …] [--foto …] [--perfis]"); process.exit(2); }
 
 // curl em vez de fetch: respeita o proxy e os certificados do ambiente
 async function buscar(url, corpo) {
@@ -25,9 +26,16 @@ async function buscar(url, corpo) {
 }
 
 try {
-  const r = await lerSite(link, buscar), { peca: p, resultado: q, perfil: f } = montar(r, config ? JSON.parse(readFileSync(config, "utf8")) : null, nome), g = l => l.reduce((s, x) => s + x.gramas, 0);
+  const cfg = config ? JSON.parse(readFileSync(config, "utf8")) : null, r = await lerSite(link, buscar), { peca: p, perfil: f } = montar(r, cfg, nome), g = l => l.reduce((s, x) => s + x.gramas, 0);
+  if (usar && p.mesas) {
+    const quais = usar.split(",").map(Number);
+    if (!quais.every(n => p.mesas[n - 1])) throw new Error(`Esse perfil tem ${p.mesas.length} mesas; escolha entre 1 e ${p.mesas.length}.`);
+    p.mesas.forEach((m, i) => (m.usar = quais.includes(i + 1))); Object.assign(p, medir(p.mesas, true, cfg));
+  }
+  const q = calcular(p, cfg);
   console.log(`${p.nome} (${r.site})`);
   console.log(`Perfil: ${p.perfil} — ${f.motivo}; ${f.mesas} mesa(s), ${f.filamentos.length} cor(es)`);
+  if (p.mesas) console.log(`Mesas ${usar ? "usadas: " + usar : "(todas entram; para escolher, --mesas 1 ou --mesas 1,3)"}\n` + p.mesas.map((m, i) => `  ${m.usar ? "x" : " "} ${i + 1} ${m.nome || ""} ${numero(g(m.filamentos), 1)} g, ${tempo(m.segundos / 3600)}`).join("\n"));
   console.log(`No site: ${numero(p.original.gramas, 1)} g de ${p.original.tipo}, ${tempo(p.original.segundos / 3600)}`);
   if (p.ajustado) console.log(`Ajustado para ${p.filamentos[0].tipo}: ${numero(g(p.filamentos), 1)} g, ${tempo(q.horas)}`);
   if (p.estimado) console.log("Atenção: o site não deu o peso de todas as mesas; a parte que falta foi estimada pelo tempo.");

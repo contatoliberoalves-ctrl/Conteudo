@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>3d Gran</title>
-<meta name="claude:search" content="Calculadora de preço da 3d Gran para peças impressas em 3D. A pessoa cola o link do modelo, abre o arquivo fatiado ou digita peso e tempo, e vê a foto, o nome e o preço de venda, com custo, lucro e taxa do canal. Procura na internet peças parecidas à venda e mostra o preço delas ao lado do da pessoa. Guarda as peças em cartões com foto, como um catálogo, e os custos da impressora. Visual branco, grafite e laranja.">
+<meta name="claude:search" content="Calculadora de preço da 3d Gran para peças impressas em 3D. A pessoa cola o link do modelo, abre o arquivo fatiado ou digita peso e tempo, e vê a foto, o nome e o preço de venda, com custo, lucro e taxa do canal. Projeto com várias mesas: ela escolhe quais entram. Procura na internet peças parecidas à venda e sugere um preço redondo. Guarda as peças em cartões com foto, como um catálogo, e os custos da impressora. Visual branco, grafite e laranja.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,19 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .recado { background: var(--painel); border-radius: 16px; padding: 14px 16px; margin-top: 10px; display: grid; gap: 10px; }
 .botoes { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* as mesas do projeto */
+.mesas { margin-top: 14px; }
+.mesas p { font-weight: 600; margin-bottom: 8px; }
+.mesas > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 10px; }
+.mesas button { display: grid; align-content: start; padding: 6px 6px 9px; border: 2px solid var(--linha); border-radius: 18px; background: none; line-height: 1.3; }
+.mesas button[aria-pressed="true"] { border-color: var(--laranja); }
+.figura { display: grid; place-items: center; height: 84px; margin-bottom: 7px; border-radius: 12px; background: var(--vitrine); font: 800 30px/1 var(--titulo); overflow: hidden; }
+.mesas [aria-pressed="true"] .figura { background: var(--laranja); color: var(--grafite); }
+.figura img { width: 100%; height: 100%; object-fit: contain; }
+.mesas b { font-weight: 600; overflow-wrap: anywhere; }
+.mesas small { font-size: 13.5px; color: var(--tinta2); }
+@media (min-width: 640px) { .mesas > div { grid-template-columns: repeat(auto-fill, 128px); } }
+
 /* a peça: foto de um lado, etiqueta com o preço do outro */
 .cartao { display: grid; margin-top: 12px; border-radius: 26px; overflow: clip; }
 .foto { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--vitrine); }
@@ -116,6 +129,10 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .campo-link.fino { height: 54px; padding: 4px 4px 4px 13px; border: 1.5px solid var(--borda); border-radius: 16px; }
 .fino .ico { color: var(--tinta2); }
 .campo-link.fino button { padding: 0 16px; }
+.sugestao { display: grid; gap: 4px; justify-items: start; padding: 16px 18px 18px; border: 2px solid var(--laranja); border-radius: 18px; }
+.sugestao h3 { margin: 0; font: 600 15px/1.4 Inter, system-ui, sans-serif; }
+.sugestao strong { font: 800 38px/1.1 var(--titulo); letter-spacing: -.04em; }
+.sugestao .botao { margin-top: 10px; }
 .estado { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .estado button { flex: none; }
 .estado:empty, .parecidos p:empty { display: none; }
@@ -148,6 +165,8 @@ nav a[aria-current] span { background: var(--laranja); color: var(--grafite); }
 .sevender { display: grid; grid-template-columns: 1fr 132px; align-items: center; gap: 6px 12px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--linha); }
 .sevender label { font-weight: 600; }
 .sevender output { grid-column: 1 / -1; color: var(--tinta2); min-height: 1.5em; }
+.sevender button { justify-self: start; }
+.acerto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; font-size: 15px; }
 .ruim { color: var(--ruim) !important; font-weight: 600; }
 details.conta { border-top: 1px solid var(--linha); }
 summary { min-height: 50px; display: flex; align-items: center; gap: 10px; font-weight: 600; list-style: none; }
@@ -309,6 +328,7 @@ select { width: 100%; padding: 0 10px; }
       <label class="arquivo"><input type="file" id="arquivo" accept=".3mf,.gcode,.gco,.stl,model/3mf,model/stl"><svg class="ico"><use href="#i-arquivo"/></svg><span>Abrir arquivo .3mf, .gcode ou .stl</span></label>
     </form>
     <div class="recado" id="recado" hidden></div>
+    <div class="mesas" id="mesas" role="group" aria-labelledby="mesas-titulo" hidden><p id="mesas-titulo"></p><div id="mesas-lista"></div></div>
 
     <article class="cartao">
       <figure class="foto">
@@ -343,6 +363,12 @@ select { width: 100%; padding: 0 10px; }
         </div>
         <div class="estado" id="par-estado" role="status"></div>
         <p id="par-resumo"></p>
+        <div class="sugestao" id="sugestao" hidden>
+          <h3>Preço sugerido</h3>
+          <strong id="sug-preco"></strong>
+          <p id="sug-porque"></p>
+          <button type="button" class="botao cheio" id="sug-usar">Usar este preço</button>
+        </div>
       </form>
       <div>
         <ul class="vendas" id="vendas"></ul>
@@ -361,6 +387,7 @@ select { width: 100%; padding: 0 10px; }
           <label for="se">E se eu vender por</label>
           <span class="caixa"><i>R$</i><input id="se" inputmode="decimal" autocomplete="off"></span>
           <output id="se-r" for="se"></output>
+          <button type="button" class="leve" id="se-usar" hidden>Usar este preço</button>
         </div>
         <p class="medias" id="medias"></p>
       </div>
@@ -386,6 +413,7 @@ select { width: 100%; padding: 0 10px; }
               <label class="caixa"><input id="horas" inputmode="numeric" aria-label="Horas"><i>h</i></label>
               <label class="caixa"><input id="minutos" inputmode="numeric" aria-label="Minutos"><i>min</i></label>
             </div>
+            <div class="acerto" id="acerto" hidden><span id="acerto-texto"></span><button type="button" class="leve" id="acertar">Usar nos próximos links</button></div>
           </div>
           <div class="duas">
             <div><label class="rotulo" for="porImpressao">Peças por impressão</label><span class="caixa"><input id="porImpressao" inputmode="numeric"></span></div>
@@ -409,7 +437,7 @@ select { width: 100%; padding: 0 10px; }
             <div class="pilulas" id="canais" role="radiogroup" aria-labelledby="l-canal"></div>
             <p class="dica" id="canal-dica" style="margin-top:8px"></p>
           </div>
-          <div><label class="rotulo" for="arredondar">Arredondar para cima</label><select id="arredondar"></select></div>
+          <div><label class="rotulo" for="arredondar">Preço sem centavos</label><select id="arredondar"></select></div>
         </fieldset>
       </form>
     </div>
@@ -430,7 +458,7 @@ select { width: 100%; padding: 0 10px; }
         <div class="itens" id="c-filamentos"></div>
         <div><button type="button" class="mais" id="mais-filamento">Outro filamento</button></div>
         <div><label class="rotulo" for="c-filamento">O que eu mais uso</label><select id="c-filamento"></select><p class="dica" style="margin-top:6px">As peças que chegam por link são calculadas com ele.</p></div>
-        <div><label class="rotulo" for="c-petgTempo">Tempo a mais em PETG</label><p class="dica">Os sites quase sempre mostram o tempo em PLA. Compare com uma impressão sua e ajuste.</p><span class="caixa"><input id="c-petgTempo" data-cfg="petgTempo" inputmode="decimal"><i>%</i></span></div>
+        <div><label class="rotulo" for="c-petgTempo">Tempo a mais que o do site</label><p class="dica">Os sites quase sempre mostram o tempo em PLA. Em PETG na Kobra X, uma peça de 35 min levou 36: 3% a mais. Se o seu fatiador der outro tempo, corrija na peça e toque em “Usar nos próximos links”.</p><span class="caixa"><input id="c-petgTempo" data-cfg="petgTempo" inputmode="decimal"><i>%</i></span></div>
       </fieldset>
       <fieldset>
         <legend>Impressora e energia</legend>

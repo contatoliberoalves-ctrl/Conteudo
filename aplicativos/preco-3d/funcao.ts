@@ -64,8 +64,10 @@ const mcp = createMcpHandler(() => {
   }, async ({ link }) => {
     try {
       // A página pede a foto pondo #com-foto no fim do link: a ferramenta segue igual à que o dono autorizou, e na conversa a resposta fica curta.
-      const lido = await lerSite(link.replace(/#com-foto$/, ""), buscar), dados = link.endsWith("#com-foto") ? await fotoDados(lido.foto) : null;
+      const lido = await lerSite(link.replace(/#com-foto$/, ""), buscar), partes: { foto: string | null }[] = lido.perfis[0].partes ?? [], com = link.endsWith("#com-foto");
+      const [dados, ...mesas] = com ? await Promise.all([fotoDados(lido.foto), ...partes.slice(0, 8).map(q => fotoDados(q.foto))]) : [null];
       if (dados) Object.assign(lido, { fotoDados: dados });
+      partes.forEach((q, i) => (q.foto = mesas[i] ?? null));
       return { content: [{ type: "text", text: JSON.stringify(lido) }], structuredContent: lido };
     } catch (e) {
       const { codigo = "formato", message } = e as Error & { codigo?: string }, mensagem = codigo === "formato" ? "O site do modelo mudou e eu não consegui ler." : message;
