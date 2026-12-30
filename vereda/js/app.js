@@ -11,17 +11,22 @@ import { historia } from './historia.js';
 import { gravuras } from './arte.js';
 import { pintaIr } from './ir.js';
 import { abrePalavras, verbete } from './palavra.js';
+import { devocional } from './devocional.js';
+import { convida } from './passeio.js';
 
 const tela = $('#tela'); let vista = '', limpa = null, giro = 0;
-$('#abreBusca .ib').innerHTML = ico('busca'); const NI = { inicio: ['M4 11.5L12 4.5l8 7V20H4z', 'M3 12.3L12 4.5l9 7.8M5.5 10.5V20h13v-9.5M10 20v-5h4v5'], ler: ['M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5z', 'M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5 3-1.9 6-2.1 9-1.5V5c-3-.6-6-.4-9 1.5zM12 6.5v13'], mapa: ['M3 20l6-10 4 6 2.5-3.5L21 20z', 'M3 20l6-10 4 6 2.5-3.5L21 20zM17 9.5c-2-2-2.6-3-2.6-4.2a2.6 2.6 0 0 1 5.2 0c0 1.200-.6 2.200-2.600 4.200z'], historia: ['M6 9h12v9H6z', 'M4 20.5h16M5 9h14L12 4zM7 9v9M12 9v9M17 9v9M5.5 18h13'], palavras: ['M4 5h16v11H11l-4 4v-4H4z', 'M4 5h16v11H11l-4 4v-4H4zM9 13l3-6 3 6M10 11.3h4'], admin: ['M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z', 'M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7zM2.5 20h19'], estudos: ['M14.5 5.5l4 4L8.5 19.5l-5 1 1-5z', 'M14.5 5.5l4 4L8.5 19.5l-5 1 1-5zM14.5 5.5l1.700-1.700a1.700 1.700 0 0 1 2.400 0l1.600 1.600a1.700 1.700 0 0 1 0 2.400L18.500 9.500M13 20.5h7.5'] };
-$$('#nav a').forEach(x => x.insertAdjacentHTML('afterbegin', `<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path class="nf" d="${NI[x.dataset.v][0]}"/><path class="nl" d="${NI[x.dataset.v][1]}"/></svg>`));
-const indica = () => { const a = $('#nav [aria-current]'), i = $('#nav .ind'); if (!a) { i.style.opacity = 0; return; } i.style.cssText = `opacity:1;width:${a.offsetWidth}px;height:${a.offsetHeight}px;transform:translate(${a.offsetLeft}px,${a.offsetTop}px)`; }; addEventListener('resize', indica); document.fonts?.ready.then(indica);
+$('#abreBusca .ib').innerHTML = ico('busca'); const NI = { inicio: ['M4 11.5L12 4.5l8 7V20H4z', 'M3 12.3L12 4.5l9 7.8M5.5 10.5V20h13v-9.5M10 20v-5h4v5'], ler: ['M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5z', 'M12 6.5C9 4.6 6 4.4 3 5v13c3-.6 6-.4 9 1.5 3-1.9 6-2.1 9-1.5V5c-3-.6-6-.4-9 1.5zM12 6.5v13'], mapa: ['M3 20l6-10 4 6 2.5-3.5L21 20z', 'M3 20l6-10 4 6 2.5-3.5L21 20zM17 9.5c-2-2-2.6-3-2.6-4.2a2.6 2.6 0 0 1 5.2 0c0 1.200-.6 2.200-2.600 4.200z'], historia: ['M6 9h12v9H6z', 'M4 20.5h16M5 9h14L12 4zM7 9v9M12 9v9M17 9v9M5.5 18h13'], devocional: ['M7 4h10v16l-5-3.500L7 20z', 'M12 3v2.200M4.600 6.600l1.600 1.600M19.400 6.600l-1.600 1.600M2.500 14h2.200M19.300 14h2.200M7.500 14a4.500 4.500 0 0 1 9 0M2.500 18.500h19M7 21.500h10'], mais: ['M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z', 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z'], palavras: ['M4 5h16v11H11l-4 4v-4H4z', 'M4 5h16v11H11l-4 4v-4H4zM9 13l3-6 3 6M10 11.3h4'], admin: ['M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z', 'M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7zM2.5 20h19'], estudos: ['M14.5 5.5l4 4L8.5 19.5l-5 1 1-5z', 'M14.5 5.5l4 4L8.5 19.5l-5 1 1-5zM14.5 5.5l1.700-1.700a1.700 1.700 0 0 1 2.400 0l1.600 1.600a1.700 1.700 0 0 1 0 2.400L18.500 9.500M13 20.5h7.5'] };
+const nico = v => `<svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path class="nf" d="${NI[v][0]}"/><path class="nl" d="${NI[v][1]}"/></svg>`; $$('#nav a,#nav .mais').forEach(x => x.insertAdjacentHTML('afterbegin', nico(x.dataset.v || 'mais')));
+// no celular a barra tem quatro lugares e o resto abre em Mais
+const NOMAIS = [['historia', 'História', 'Períodos, reis, achados e vida diária'], ['palavras', 'Palavras', 'Dicionário do hebraico e do grego'], ['estudos', 'Estudos', 'Notas, grifos, esboços e planos'], ['conta', 'Conta', 'Seus dados e o seu acesso'], ['admin', 'Administração', 'Alunos, turmas, devocional e avisos']], noMais = v => NOMAIS.some(x => x[0] === v);
+$('#nav .mais').onclick = () => { const d = $('#janela'), adm = !$('#nav [data-v=admin]').hidden; d.className = 'jan-mais'; d.innerHTML = `<header><h2>Mais</h2><button class="bi fecha" type="button" aria-label="Fechar">${ico('x')}</button></header><nav aria-label="Outras seções">${NOMAIS.filter(x => x[0] !== 'admin' || adm).map(([k, n, x]) => `<a href="#${k}"${document.body.dataset.vista === k ? ' aria-current="page"' : ''}>${k === 'conta' ? ico('pessoa') : nico(k)}<span><b>${n}</b>${x}</span></a>`).join('')}<button type="button" data-passeio>${ico('trilha')}<span><b>Conhecer o app</b>Um passeio de um minuto</span></button></nav>`; $('.fecha', d).onclick = () => d.close(); d.showModal(); };
+const indica = () => { const a = $$('#nav [aria-current]').find(x => x.offsetWidth), i = $('#nav .ind'); if (!a) { i.style.opacity = 0; return; } i.style.cssText = `opacity:1;width:${a.offsetWidth}px;height:${a.offsetHeight}px;transform:translate(${a.offsetLeft}px,${a.offsetTop}px)`; }; addEventListener('resize', indica); document.fonts?.ready.then(indica);
 // ---------- tema
 const escuro = () => document.documentElement.dataset.tema === 'escuro'; // branco sempre; escuro só quando a pessoa escolhe
 const btT = $('#tema'), pinTema = () => { btT.innerHTML = ico(escuro() ? 'sol' : 'lua'); $('meta[name=theme-color]').content = escuro() ? '#101418' : '#ffffff'; }; pinTema(); btT.onclick = () => { const e = !escuro(); if (e) document.documentElement.dataset.tema = 'escuro'; else delete document.documentElement.dataset.tema; salvaPrefs({ tema: e ? 'escuro' : 'claro' }); pinTema(); };
 
 // ---------- rotas
-const ROTAS = { inicio: r => inicio(r, { abreBusca }), historia: r => historia(r, f => limpa = f), palavras: r => abrePalavras(r), fontes, privacidade: r => { privacidade(r); r.insertAdjacentHTML('beforeend', rodape()); } };
+const ROTAS = { inicio: r => inicio(r, { abreBusca }), fontes, privacidade: r => { privacidade(r); r.insertAdjacentHTML('beforeend', rodape()); } };
 async function rota() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'inicio'; let [a, ...resto] = h.split('-'); const arg = resto.join('-'); calar(); $('#janela').close?.(); $('#busca').close?.();
   const g = ++giro; let f, v = a;
@@ -29,6 +34,9 @@ async function rota() {
   else if (a === 'livro' && IX[arg]) { v = 'ler'; f = r => livro(r, arg); }
   else if (a === 'trilha') { v = 'inicio'; f = r => trilha(r, arg); }
   else if (a === 'estudos') f = r => abreEstudos(r, null, arg);
+  else if (a === 'historia') f = r => historia(r, arg);
+  else if (a === 'palavras') f = r => abrePalavras(r, arg);
+  else if (a === 'devocional') f = r => devocional(r, arg);
   else if (a === 'conta') f = r => telaConta(r, arg);
   else if (a === 'admin') f = async r => (await import('./admin.js')).telaAdmin(r, arg);
   else if (a === 'esboco') { v = 'estudos'; f = r => abreEstudos(r, arg); }
@@ -36,7 +44,7 @@ async function rota() {
   else if (a === 'palavra') { v = 'palavras'; f = r => abrePalavras(r, arg); }
   else if (a === 'mapa') f = r => mapa(r, arg, f => limpa = f);
   else { f = ROTAS[a] || ROTAS.inicio; if (!ROTAS[a]) v = 'inicio'; }
-  const troca = async () => { limpa?.(); limpa = null; const w = ['livro', 'trilha', 'palavra', 'esboco', 'guia', 'estudos', 'conta', 'admin'].includes(a) ? h : v; if (w !== 'ler' || vista !== 'ler') tela.replaceChildren(); document.body.dataset.vista = v; if (vista !== w) scrollTo(0, 0); vista = w; $$('#nav a').forEach(x => x.dataset.v === v ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); indica(); await f(tela); };
+  const troca = async () => { limpa?.(); limpa = null; const w = ['livro', 'trilha', 'palavra', 'esboco', 'guia', 'estudos', 'conta', 'admin', 'historia', 'palavras', 'devocional'].includes(a) ? h : v; if (w !== 'ler' || vista !== 'ler') tela.replaceChildren(); document.body.dataset.vista = v; if (vista !== w) scrollTo(0, 0); vista = w; $$('#nav a').forEach(x => x.dataset.v === v ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')); const bm = $('#nav .mais'); noMais(v) ? bm.setAttribute('aria-current', 'page') : bm.removeAttribute('aria-current'); indica(); await f(tela); };
   if (document.startViewTransition && !reduz.matches && (v !== vista || a !== v) && vista && vista.split('-')[0] !== v) { try { const t = document.startViewTransition(() => { const p = troca(); return Promise.race([p, new Promise(r => setTimeout(r, 350))]); }); t.ready.catch(() => { }); t.finished.catch(() => { }); await t.updateCallbackDone; } catch (e) { console.error(e); } } else await troca().catch(e => { console.error(e); if (g === giro) tela.innerHTML = '<p class="carrega">Não consegui abrir esta parte. Confira a conexão e recarregue.</p>'; });
 }
 addEventListener('click', e => { const a = e.target.closest?.('[data-voa]'); if (a) marcaVoo(a.dataset.voa.split(',').map(Number)); const c = e.target.closest?.('[data-cap]'); if (c) { const [l, k] = c.dataset.cap.split('-'), i = IX[l].i * 1e6 + k * 1e3; lugares().then(X => { const x = X.find(x => x.vs.some(v => v >= i && v < i + 1000)); if (x) location.hash = 'mapa-' + x.id; }); e.preventDefault(); } }, true);
@@ -64,5 +72,5 @@ function arrasta(d) { const a = $('.puxa', d); let y0 = 0; a.onpointerdown = e =
 $('#abreBusca').onclick = () => abreBusca(); addEventListener('ir', e => abreBusca('', e.detail)); $('#janela').addEventListener('click', e => { if (e.target.id === 'janela' || e.target.closest('a')) e.currentTarget.close(); });
 addEventListener('keydown', e => { if ((e.key === '/' && !e.target.closest('input,textarea,select')) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); abreBusca(); } else teclas(e); });
 addEventListener('hashchange', rota);
-chegada(); $('#nav [data-v=admin]').hidden = !previa; inicia().then(rota).then(ligaConta).catch(e => { console.error(e); tela.innerHTML = '<p class="carrega">Não consegui abrir a Vereda. Confira a conexão e recarregue.</p>'; });
+chegada(); $('#nav [data-v=admin]').hidden = !previa; inicia().then(rota).then(() => { if (!location.hash || location.hash === '#inicio') setTimeout(convida, 700); return ligaConta(); }).catch(e => { console.error(e); tela.innerHTML = '<p class="carrega">Não consegui abrir a Vereda. Confira a conexão e recarregue.</p>'; });
 if ('serviceWorker' in navigator && !self.claude && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

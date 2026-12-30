@@ -50,7 +50,7 @@ function vai(semClaude) {
 // ---------- tocador
 function marca(n) {
   i = n; $$('.lendo').forEach(x => x.classList.remove('lendo')); const e = n ? F.alvo(n) : null; if (e) { e.classList.add('lendo'); const r = e.getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 190) e.scrollIntoView({ block: 'center', behavior: reduz.matches ? 'instant' : 'smooth' }); }
-  const b = $('#toca'); if (b) { $('.tc-n b', b).textContent = F.nome + (n ? '.' + n : ''); $('.pg', b).style.setProperty('--p', Math.round(n / (F.L.length - 1) * 100) + '%'); }
+  const b = $('#toca'); if (b) { $('.tc-n b', b).textContent = F.nome + (n && !F.sem ? '.' + n : ''); $('.pg', b).style.setProperty('--p', Math.round(n / (F.L.length - 1) * 100) + '%'); }
 }
 function muda(s) { est = s; const b = $('#toca .tc-p'); if (b) { b.innerHTML = ico(s === 'tocando' ? 'pausa' : 'toca'); b.setAttribute('aria-label', s === 'tocando' ? 'Pausar' : 'Continuar'); } rotulo(); }
 const rotulo = () => { const s = $('#toca .tc-n span'); if (!s) return; const v = escolhida(); s.textContent = `${v.c ? 'Voz ' + NATURAIS.find(n => n[0] === v.c)[1].toLowerCase() : v.d ? nomeVoz(v.d) : 'Voz do aparelho'}${ritmo() !== 1 ? `, ${String(ritmo()).replace('.', ',')}×` : ''}`; };

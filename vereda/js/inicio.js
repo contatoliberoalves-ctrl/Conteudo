@@ -1,32 +1,41 @@
-// Início (épocas, o seu dia, momentos, trilhas, construções), página de cada livro e página de trilha.
+// Início (mensagem de hoje, leitura, semana, épocas, momentos, trilhas, construções), página de cada livro e página de trilha.
 import { $, $$, esc, json, LIVROS, IX, NOTAS, EPOCAS, ESQUEMA, titCap, lugares, hashRef, nomeRef, textoRef, ico, reduz } from './base.js';
 import { prefs, salvaPrefs, lista, lido, itens } from './estado.js';
 import { cartao } from './leitor.js';
 import { gravuras, img, revela } from './arte.js';
 import { palco, capa, epocaDe, fotoDe } from './epocas.js';
 import { MOMENTOS, momento } from './ir.js';
-import { planoDoDia, ligaPlano, escolhePlano } from './planos.js';
-import { avisosNaTela } from './conta.js';
+import { planoDoDia, ligaPlano, escolhePlano, hojeISO } from './planos.js';
+import { doDia, parteRef, porExtenso, maisDias, feitos, fecha } from './devocional.js';
+import { avisosNaTela, eu } from './conta.js';
 
 export const tracado = j => { const X = j.p.map(p => p[0]), Y = j.p.map(p => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y), e = Math.min(168 / (b - a || 1), 80 / (d - c || 1)), ox = (200 - (b - a) * e) / 2, oy = (110 - (d - c) * e) / 2, P = j.p.map(p => [ox + (p[0] - a) * e, oy + (d - p[1]) * e]); return `<polyline pathLength="1" points="${P.map(p => p.map(n => n.toFixed(1)).join()).join(' ')}"/>${P.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 0 || i === P.length - 1 ? 4.5 : 2.6}"/>`).join('')}`; };
 const nLidos = l => itens['lido-' + l]?.caps?.length || 0;
-export const rodape = () => `<footer class="rod"><p>Vereda, Bíblia de estudo em português</p><nav><a href="#privacidade">Privacidade</a><a href="#fontes">Fontes e licenças</a></nav></footer>`;
-const DIA = 'gen-2-7 isa-6-8 luk-15-20 dan-3-17 jhn-4-14 rut-1-16 mrk-4-39 ezk-37-5 luk-2-10 mat-5-9 gen-18-14 jhn-11-25 pro-3-5 mat-14-27 gen-50-20 luk-24-32 dan-6-22 gen-22-8 luk-10-37 jon-4-2 act-1-8 exo-3-14'.split(' ');
+export const rodape = () => `<footer class="rod"><p>Vereda, Bíblia de estudo em português</p><nav><button type="button" data-passeio>Conhecer o app</button><a href="#privacidade">Privacidade</a><a href="#fontes">Fontes e licenças</a></nav></footer>`;
 const PT = { jesus: 'galileia', comeco: 'hermom', parabolas: 'getsemani', abraao: 'ur', davi: 'ela', mulheres: 'silo', paulo: 'corinto-g', 'dias-dificeis': 'nebo', sabedoria: 'jerusalem', exodo: 'jordao', exilio: 'ishtar' };
 const VIT = [['herodes', 'Templo de Herodes', 'A casa que Jesus conheceu, do mercado ao véu'], ['tabernaculo', 'Tabernáculo', 'A tenda do deserto e o sentido de cada peça'], ['barco', 'Barco da Galileia', 'Experimente à noite, com tempestade'], ['templo', 'Templo de Salomão', 'Colunas de bronze, cedro e querubins'], ['arca', 'Arca de Noé', 'Suba a rampa e veja o tamanho'], ['casa', 'Casa israelita', 'Animais embaixo, família em cima'], ['babel', 'Torre de Babel', 'Um zigurate de tijolo e betume'], ['sepulcro', 'O sepulcro', 'O jardim, a pedra e os panos'], ['sinagoga', 'Sinagoga', 'Onde Jesus leu Isaías']];
 const feitas = t => t.p.filter(([r]) => { const [l, c] = r.split('-'); return lido(l, +c); }).length;
 const barra = (n, t) => `<i class="pg" style="--p:${t ? n / t * 100 : 0}%"></i>`;
 
+const SEC = [['ler', 'livro', 'Ler a Bíblia', 'Cinco versões e o original em cada palavra'], ['mapa', 'mapa', 'Mapa', 'Viagens, cidades, povos e construções'], ['historia', 'hist', 'História', 'Dos patriarcas às primeiras igrejas'], ['palavras', 'aA', 'Palavras', 'Dicionário e cartões para praticar'], ['estudos', 'nota', 'Estudos', 'Notas, esboços e estudo guiado'], ['estudos-planos', 'cal', 'Planos', 'Leitura organizada por dia']];
 export async function inicio(r) {
-  const dia = DIA[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % DIA.length].split('-').map((x, i) => i ? +x : x), p = prefs.pos || { l: 'jhn', c: 1 }, l = IX[p.l], nl = nLidos(p.l);
-  const [TR, vd] = await Promise.all([json('trilhas.json'), textoRef(prefs.ver, ...dia).catch(() => '')]);
-  r.innerHTML = `<section class="abre"></section><div class="avs"></div>
-  <section class="epo" aria-live="polite"></section>
-  <section class="faixa hoje rv"><h2>O seu dia</h2><div class="hj"><a class="cont" href="${hashRef(p.l, p.c)}">${capa(fotoDe(p.l))}<div><span>${prefs.pos ? 'Continue a leitura' : 'Um bom começo'}</span><b>${l.n} ${p.c}</b><small>${esc(titCap(p.l, p.c)[0] || l.tema)}</small>${barra(nl, l.caps)}<em>${nl ? `${nl} de ${l.caps} capítulos lidos` : `${l.caps} ${l.caps === 1 ? 'capítulo' : 'capítulos'}`}</em></div></a>
-    <div class="hj-p"></div><a class="vdia" href="${hashRef(...dia)}"><span>Versículo de hoje</span><p>${esc(vd)}</p><b>${nomeRef(...dia)}</b></a></div></section>
+  const hj = hojeISO(), h = new Date().getHours(), p = prefs.pos || { l: 'jhn', c: 1 }, l = IX[p.l], nl = nLidos(p.l);
+  const [TR, J, d] = await Promise.all([json('trilhas.json'), json('jornadas.json'), doDia()]), [dl, dc, dv, dv2] = parteRef(d.ref), vt = await textoRef(prefs.ver, dl, dc, dv, dv2).catch(() => ''), corta = t => t.length > 190 ? t.slice(0, t.lastIndexOf(' ', 185)).replace(/[,;:.]$/, '') + '…' : t;
+  const S7 = Array.from({ length: 7 }, (_, i) => maisDias(hj, i - 6)), sem = S7.map(s => { const x = itens['dia-' + s]; return { s, le: x?.le || 0, ma: x?.ma || 0 }; }), mx = Math.max(3, ...sem.map(x => x.le)), tot = sem.reduce((n, x) => n + x.le, 0), tm = sem.reduce((n, x) => n + x.ma, 0), DV = feitos(), dvs = S7.filter(s => DV.has(s)).length;
+  const quem = () => eu() ? ', ' + esc(eu().nome.trim().split(' ')[0]) : '', sauda = h < 5 || h > 17 ? 'Boa noite' : h < 12 ? 'Bom dia' : 'Boa tarde';
+  if (!r.isConnected) return;
+  r.innerHTML = `<section class="ini"><header class="ini-h"><div><h1>${sauda}<span>${quem()}</span></h1><p>${porExtenso(hj).replace(/^./, c => c.toUpperCase())}</p></div><button type="button" class="btn-c" data-passeio>${ico('trilha')}Conhecer o app</button></header><div class="avs"></div>
+  <div class="ini-g"><a class="ini-d" href="#devocional"><img src="fotos/${d.f}.webp" alt=""><div><span>Mensagem de hoje</span><h2>${esc(d.t)}</h2><p>${esc(fecha(corta(vt)))}</p><b>${nomeRef(dl, dc, dv, dv2)}</b><i class="btn-w">${DV.has(hj) ? 'Ler de novo' : 'Ler a mensagem'}</i></div></a>
+    <a class="ini-c" href="${hashRef(p.l, p.c)}">${capa(fotoDe(p.l))}<div><span>${prefs.pos ? 'Continue a leitura' : 'Um bom começo'}</span><b>${l.n} ${p.c}</b><small>${esc(titCap(p.l, p.c)[0] || l.tema)}</small>${barra(nl, l.caps)}<em>${nl ? `${nl} de ${l.caps} capítulos lidos` : `${l.caps} ${l.caps === 1 ? 'capítulo' : 'capítulos'}`}</em></div></a>
+    <div class="hj-p"></div></div></section>
+  <nav class="faixa sec" aria-label="Partes do app">${SEC.map(([k, i, n, x]) => `<a href="#${k}">${ico(i)}<span><b>${n}</b>${x}</span></a>`).join('')}</nav>
+  <section class="faixa smn rv"><div><h2>Sua semana</h2><p>${tot || tm || dvs ? `${tot} ${tot === 1 ? 'capítulo' : 'capítulos'}, ${tm} ${tm === 1 ? 'anotação' : 'anotações'} e ${dvs} ${dvs === 1 ? 'devocional' : 'devocionais'}.` : 'Marque um capítulo como lido e ele aparece aqui.'}</p></div><ol>${sem.map(x => `<li aria-label="${porExtenso(x.s)}: ${x.le} ${x.le === 1 ? 'capítulo' : 'capítulos'}"><b>${x.le || ''}</b><i style="--a:${x.le / mx * 100}%"></i><span>${x.s === hj ? 'Hoje' : porExtenso(x.s).slice(0, 3)}</span></li>`).join('')}</ol></section>
+  <section class="faixa eps rv"><div class="tit-l"><h2>Explorar por época</h2></div><div class="abre"></div><div class="epo" aria-live="polite"></div></section>
   <section class="faixa mom rv"><div><h2>Passagens para o momento</h2><p class="lead">Escolha o que você está vivendo.</p></div><div><div class="mms">${MOMENTOS.map((m, i) => `<button type="button" data-mm="${i}">${m[0]}</button>`).join('')}</div><div class="mm-r"></div></div></section>
   <section class="faixa trs-s rv"><div class="tit-l"><h2>Trilhas de leitura</h2><div class="filtro" id="ftr" role="group" aria-label="Separar as trilhas"></div></div><div class="trs" tabindex="0" aria-label="Trilhas"></div></section>
-  <section class="faixa cons rv"><div class="tit-l"><h2>Construções em 3D</h2></div><div class="vit" tabindex="0" aria-label="Construções">${VIT.map(o => `<a href="#mapa-obra-${o[0]}"><span class="vt-i"><img src="fotos/obra-${o[0]}.webp" alt="" loading="lazy"></span><b>${o[1]}</b><span>${o[2]}</span></a>`).join('')}</div></section>${rodape()}`;
+  <section class="faixa vgs rv"><div class="tit-l"><h2>Viagens no mapa</h2><a class="lk" href="#mapa">Todas as ${J.length}</a></div><div class="vgl" tabindex="0" aria-label="Viagens">${['jesus', 'exodo', 'abraao', 'paulo1', 'davi', 'elias', 'nascimento', 'paulo3', 'jonas'].map(k => J.find(j => j.id === k)).filter(Boolean).map(j => `<a href="#mapa-${j.id}"><svg viewBox="0 0 200 110" aria-hidden="true">${tracado(j)}</svg><b>${esc(j.n)}</b><span>${esc(j.d)}</span></a>`).join('')}</div></section>
+  <section class="faixa cons rv"><div class="tit-l"><h2>Construções em 3D</h2><a class="lk" href="#mapa-obras">Todas as ${VIT.length}</a></div><div class="vit" tabindex="0" aria-label="Construções">${VIT.map(o => `<a href="#mapa-obra-${o[0]}"><span class="vt-i"><img src="fotos/obra-${o[0]}.webp" alt="" loading="lazy"></span><b>${o[1]}</b><span>${o[2]}</span></a>`).join('')}</div></section>${rodape()}`;
+  addEventListener('conta', () => { const s = $('.ini-h h1 span', r); if (s) s.innerHTML = quem(); }, { once: true });
   const e = $('.epo', r), epoca = i => { const L = EPOCAS[i][1]; salvaPrefs({ epoca: i }); e.innerHTML = `<header><h2>Livros desta época</h2><button type="button" class="lk tds">Todos os 66</button></header><div class="ep-b">${L.map((x, k) => { const b = IX[x], q = nLidos(x); return `<a href="#livro-${x}" style="--i:${k}"><b>${b.n}</b><span>${q ? `${q} de ${b.caps}` : b.caps === 1 ? '1 capítulo' : b.caps + ' capítulos'}</span>${barra(q, b.caps)}</a>`; }).join('')}</div>`; $('.tds', e).onclick = () => dispatchEvent(new CustomEvent('ir', { detail: { aba: 'liv' } })); };
   const i0 = prefs.epoca ?? epocaDe(p.l); epoca(i0); palco($('.abre', r), i0, epoca); revela(r); avisosNaTela($('.avs', r));
   const hp = $('.hj-p', r), pinP = async () => { const h = await planoDoDia(); if (!hp.isConnected) return; hp.innerHTML = h; ligaPlano(hp, pinP); const b = $('[data-novo-pl]', hp); if (b) b.onclick = () => escolhePlano(pinP); }; pinP();
