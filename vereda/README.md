@@ -5,15 +5,15 @@ Bíblia de estudo no navegador: cinco versões em português, palavras ligadas a
 Site estático, sem compilação. Para abrir: `cd vereda && python3 -m http.server 8123`. Para hospedar, basta copiar a pasta (sem `scripts/` e `conteudo/`) para qualquer hospedagem com HTTPS; ali o `sw.js` guarda o que já foi aberto para ler sem internet.
 
 ## Pastas
-- `js/`: `app.js` (rotas, busca, tema, fontes), `inicio.js` (início, página de cada livro, trilhas), `epocas.js` (as nove épocas, fotos de lugar e o painel de fotos), `ir.js` ("Ir para"), `leitor.js`, `mapa.js`, `historia.js`, `palavra.js` + `vocab.js` (dicionário e coleções), `estudos.js` (visão geral, esboços em lista e quadro, anotações, editor), `voz.js` (leitura em voz alta), `guia.js` (estudo guiado), `planos.js` (planos de leitura), `memoria.js` (memorização com revisão espaçada), `conta.js` (cadastro, login, perfil, avisos), `admin.js` (administração), `arte.js` (gravuras), `cena.js`/`obras.js`/`obras2.js` (3D), `pecas.js`, `estado.js` (dados do usuário). `caminho.js` (panorama ilustrado da versão anterior) não é mais usado.
-- `supabase/001_contas.sql`: tabelas, regras de acesso e funções das contas.
+- `js/`: `app.js` (rotas, busca, tema, fontes, menu Mais do celular), `passeio.js` (boas-vindas na primeira entrada e passeio guiado), `devocional.js` (mensagem do dia, anotação, comentários), `inicio.js` (início, página de cada livro, trilhas), `epocas.js` (as nove épocas, fotos de lugar e o painel de fotos), `ir.js` ("Ir para"), `leitor.js`, `mapa.js`, `historia.js`, `palavra.js` + `vocab.js` (dicionário e coleções), `estudos.js` (visão geral, esboços em lista e quadro, anotações, editor), `voz.js` (leitura em voz alta), `guia.js` (estudo guiado), `planos.js` (planos de leitura), `memoria.js` (memorização com revisão espaçada), `conta.js` (cadastro, login, perfil, avisos), `admin.js` (administração), `arte.js` (gravuras), `cena.js`/`obras.js`/`obras2.js`/`obras3.js` (3D, 15 construções), `pecas.js`, `estado.js` (dados do usuário). `caminho.js` (panorama ilustrado da versão anterior) não é mais usado.
+- `supabase/001_contas.sql`: tabelas, regras de acesso e funções das contas. `002_devocional.sql`: mensagens escritas pela administração e comentários com aprovação.
 - `css/app.css`: tudo num arquivo só (base e leitor; mapa, história, palavras e estudos; o aplicativo no fim, que manda no visual).
-- `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `linha.json`, `destaques.json`, `trilhas.json`, `dossies.json` (60 lugares, conferidos pelo `scripts/9_dossies.py`).
+- `dados/`: texto, original, léxico, referências, lugares e relevo são gerados. **Escritos à mão:** `livros.json`, `notas.json`, `jornadas.json`, `destaques.json`, `trilhas.json`. Gerados com o texto escrito dentro do próprio script: `jornadas.json`, `dossies.json` e `povos.json` (`10_amplia.py`), `historia.json` (`11_historia.py`), `devocionais.json` (`12_devocional.py`).
 - `conteudo/`: títulos de cada assunto e partes de cada livro, escritos à mão. `scripts/8_estrutura.py` gera deles `titulos.json`, `esquema.json` e `paragrafos.json`.
 - `scripts/`: refaz os dados, em ordem: `baixar.sh`, `1_` a `7_` (com `VEREDA_FONTES=/pasta/das/fontes`). O `7_glosas.py` roda sempre depois do `2_lexico.py`.
 
 ## Identidade
-Fundo branco, tinta quase preta e um azul só (`#1d3f7a`); quem traz cor são as fotografias dos lugares bíblicos. Símbolo: Bíblia aberta com um caminho na dobra (`marca/icone.svg`). Letras: Hanken Grotesk (títulos e interface), Literata (leitura), Noto Serif Hebrew. Nada de panorama ilustrado, cor por seção ou cantos irregulares: o usuário achou infantil. Gráficos numa cor só, com tabela equivalente. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: `scripts/pacote.py` monta essa pasta (511 no total hoje).
+Fundo branco, tinta quase preta e um azul só (`#1d3f7a`); quem traz cor são as fotografias dos lugares bíblicos. Símbolo: Bíblia aberta com um caminho na dobra (`marca/icone.svg`). Letras: Hanken Grotesk (títulos e interface), Literata (leitura), Noto Serif Hebrew. Nada de panorama ilustrado, cor por seção ou cantos irregulares: o usuário achou infantil. Gráficos numa cor só, com tabela equivalente. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: `scripts/pacote.py` monta essa pasta e junta os JSON pequenos (498 no total hoje).
 
 ## Dados do usuário
 Três situações, a mesma interface (`estado.js`):
@@ -27,7 +27,10 @@ Na página do Claude usa a capacidade `tts` (quatro vozes naturais). Fora dela s
 ## Contas e administração
 Projeto Supabase compartilhado com outras plataformas do dono; tudo daqui começa com `vereda_`. A chave em `conta.js` é a pública. Quem administra está em `vereda_admins` (por e-mail; não gravar e-mail no repositório). O login é a base comum do projeto: um gatilho antigo também lista cada cadastro novo como aluno em outra plataforma.
 - Cada pessoa só lê os próprios itens. A administração vê contagens (capítulos, dias, grifos), nunca o texto das notas.
-- `#admin`: visão geral, alunos (busca, filtros, ações em lote, ficha, planilha), turmas com código, convites, avisos, relatórios, equipe, ajustes (cadastro aberto ou só por convite) e registro de ações.
+- `#admin`: visão geral, alunos (busca, filtros, ações em lote, ficha, planilha), turmas com código, convites, avisos, relatórios, equipe, devocional (escrever e programar a mensagem de um dia), comentários (aprovar, recusar, em lote), ajustes (cadastro aberto ou só por convite, aceitar comentários) e registro de ações.
+
+## Devocional
+São 31 mensagens prontas que se revezam por dia. Uma mensagem escrita pela administração para uma data ganha da pronta. A anotação é particular. O comentário só aparece para os outros depois de aprovado; só quem tem conta lê e escreve comentários.
 
 ## Publicar com login
 1. Criar um projeto na Vercel com a pasta `vereda/` (o `vercel.json` e o `.vercelignore` já estão prontos) ou copiar a pasta para outra hospedagem com HTTPS.

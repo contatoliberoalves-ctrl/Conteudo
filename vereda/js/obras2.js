@@ -1,13 +1,13 @@
 // Mais construções: templo de Herodes, torre, casa, sinagoga, barco e sepulcro. Cada uma diz a sua escala na nota.
 import { usa, semente, acaso as a, liso, OURO, OURO2, LAMINA, BRONZE, madeira, pedra, tecido, bordado, reboco, uvMundo, oficina, gente, bicho, palmeiras, arvores, terreno, pedrinhas, fogueira, nuvens, brilho, candelabro } from './obra-kit.js';
-const casario = (T, d, n, r0, r1, fora, cx = 0, cz = 0, e = 1) => { // bairro em volta: caixas de pedra com laje
+export const casario = (T, d, n, r0, r1, fora, cx = 0, cz = 0, e = 1) => { // bairro em volta: caixas de pedra com laje
   const C = [], L = []; for (let i = 0; i < n; i++) { const t = a() * 6.283, r = r0 + a() * (r1 - r0), x = cx + Math.cos(t) * r, z = cz + Math.sin(t) * r; if (fora(x, z) || C.some(c => Math.hypot(c[0] - x, c[2] - z) < 9 * e)) continue; const h = (4 + a() * 5) * e, w = (6 + a() * 5) * e, y = d.alt(x, z) - 1.2, ry = Math.round(a() * 2) * .5; C.push([x, y + h / 2, z, ry, [w, h, w * (.75 + a() * .4)], [0xffffff, 0xf0e2c6, 0xe6d3ae][i % 3]]); L.push([x, y + h + .15 * e, z, ry, [w + .7 * e, .7 * e, w * .95 + .7 * e]]); }
   d.varios(new T.BoxGeometry(1, 1, 1), reboco(0xe3cda3), C); d.varios(new T.BoxGeometry(1, 1, 1), reboco(0xc9ae80), L);
 };
-const olival = (d, n, r0, r1, fora = () => 0, cor = 0x76835a) => { const o = []; for (let i = 0; i < n; i++) { const t = a() * 6.283, r = r0 + a() * (r1 - r0), x = Math.cos(t) * r, z = Math.sin(t) * r; if (!fora(x, z)) o.push([x, d.alt(x, z) - .3, z, a() * 6, 1 + a()]); } arvores(d, o, cor); };
-const jarro = T => new T.LatheGeometry([[0, 0], [.3, 0], [.62, .5], [.68, 1], [.5, 1.5], [.26, 1.75], [.24, 2], [.34, 2.15], [.26, 2.15]].map(p => new T.Vector2(...p)), 18);
-const TUN = [[{}], [{ tun: 0x8b5a3c, faixa: 0xd9b878, turb: 0xe6d6b8 }], [{ tun: 0x3f5a7d, faixa: 0xc8a25d, turb: 0xb84a37 }]].map(x => x[0]);
-const povo = (d, L, e = 1) => [0, 1, 2].forEach(k => gente(d, L.filter((_, i) => i % 3 === k).map(p => [p[0], p[1], p[2], p[3] ?? a() * 6, e]), TUN[k]));
+export const olival = (d, n, r0, r1, fora = () => 0, cor = 0x76835a) => { const o = []; for (let i = 0; i < n; i++) { const t = a() * 6.283, r = r0 + a() * (r1 - r0), x = Math.cos(t) * r, z = Math.sin(t) * r; if (!fora(x, z)) o.push([x, d.alt(x, z) - .3, z, a() * 6, 1 + a()]); } arvores(d, o, cor); };
+export const jarro = T => new T.LatheGeometry([[0, 0], [.3, 0], [.62, .5], [.68, 1], [.5, 1.5], [.26, 1.75], [.24, 2], [.34, 2.15], [.26, 2.15]].map(p => new T.Vector2(...p)), 18);
+export const TUN = [[{}], [{ tun: 0x8b5a3c, faixa: 0xd9b878, turb: 0xe6d6b8 }], [{ tun: 0x3f5a7d, faixa: 0xc8a25d, turb: 0xb84a37 }]].map(x => x[0]);
+export const povo = (d, L, e = 1) => [0, 1, 2].forEach(k => gente(d, L.filter((_, i) => i % 3 === k).map(p => [p[0], p[1], p[2], p[3] ?? a() * 6, e]), TUN[k]));
 
 export const OBRAS2 = [
   { id: 'herodes', n: 'O templo de Herodes', d: 'O templo que Jesus conheceu', ref: 'jhn-2-20', capa: 'Evangelhos e Atos', nota: 'Baseado em Josefo, na Mishná e nas escavações do monte. Aqui 1 unidade é cerca de 1 metro no santuário; a esplanada foi encurtada para caber na tela.', planta: 210, foco: [0, 0, 0], ceu: 'cidade',

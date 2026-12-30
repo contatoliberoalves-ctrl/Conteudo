@@ -1,6 +1,42 @@
 // Peça por peça: o que era, medida, para que servia e o que significa. a: 0 fechado, 1 sem teto, 2 sem véu.
 // [nome, xyz, distância, inclinação, giro, aberto, medida, o que era, significado, [refs], strong]
 export const PECAS = {
+  jerico: [
+    ['Base de pedra', [44, 5, 42], 40, 1.35, .8, 0, '4 a 5 metros de altura', 'Muro de arrimo que segurava a encosta de terra.', 'É a parte que ainda se vê hoje. O que caiu foi o tijolo de cima.', ['jos-6-20', 'heb-11-30'], 'H2346'],
+    ['Casa no muro', [37, 20, 46], 40, 1.35, .75, 0, 'Encostada entre os dois muros', 'Os pobres moravam ali, onde o ataque chegava primeiro.', 'A casa mais exposta foi a única que ficou de pé. Raabe entra na família de Davi e de Jesus.', ['jos-2-15', 'jos-6-25', 'mat-1-5'], null],
+    ['Feixes de linho', [36, 31, 42], 26, 1.1, .75, 0, 'Secando no telhado', 'Colhido no começo da primavera, perto da Páscoa.', 'O detalhe marca a época do ano, e foi nele que os espias se esconderam.', ['jos-2-6', 'exo-9-31'], 'H6593'],
+    ['Porta', [0, 6, 62], 44, 1.42, .1, 0, 'Madeira com faixas de bronze', 'Fechada de dentro por uma tranca.', 'O texto diz que ninguém entrava nem saía: a cidade se trancou por medo.', ['jos-6-1', 'jos-2-5'], 'H8179'],
+    ['Cortejo', [0, 4, 86], 60, 1.3, .1, 0, 'Uma volta por dia', 'Guarda armada, sete sacerdotes, a arca e o povo.', 'No centro da marcha vai a arca, não a espada.', ['jos-6-6', 'jos-6-9'], 'H727']],
+  babilonia: [
+    ['Dragão de Marduque', [12.4, 13.5, 8.6], 15, 1.5, -.42, 0, 'Cerca de 1,30 metro', 'Corpo de serpente, patas de leão e garras de águia.', 'Era o animal do deus da cidade. Jeremias anuncia a queda de Bel, outro nome de Marduque.', ['jer-51-44', 'isa-46-1'], null],
+    ['Leão', [15.9, 9.6, 48.4], 20, 1.5, -.8, 0, 'Cerca de 2 metros', 'Animal da deusa Ishtar, em tijolo moldado e esmaltado.', 'Na visão de Daniel, Babilônia aparece como um leão com asas.', ['dan-7-4', 'jer-50-17'], 'H738'],
+    ['Portas de cedro', [4.6, 9, 6.4], 28, 1.4, -.1, 0, 'Madeira coberta de bronze', 'O rei conta em inscrição que trouxe os cedros do Líbano.', 'Isaías fala de portas de bronze que se abririam diante de Ciro.', ['isa-45-1', 'jer-51-58'], null],
+    ['Calçada', [0, 1, 40], 34, .95, .1, 0, 'Pedra clara no meio, vermelha dos lados', 'Por ela passavam as estátuas dos deuses no ano-novo.', 'Os exilados viam essa festa todo ano. O salmo 137 é a resposta deles.', ['psa-137-1', 'isa-46-7'], null],
+    ['Zigurate', [-86, 40, -210], 170, 1.3, .3, 0, 'Sete andares, uns 90 metros', 'O nome era Etemenanki, casa do fundamento do céu e da terra.', 'Lembra a torre que queria chegar ao céu.', ['gen-11-4', 'jer-51-53'], null]],
+  betesda: [
+    ['Pórtico do meio', [0, 5, 1], 62, 1.05, .4, 1, '6,5 metros de largura', 'Corredor sobre a barragem que separava os dois tanques.', 'Explica os cinco pórticos de João, que muitos achavam ser só um símbolo.', ['jhn-5-2'], null],
+    ['Esteira', [12.6, 1, 57], 15, 1.05, .3, 1, 'Palha ou pano', 'Cama de pobre, que se enrolava e levava no ombro.', 'Carregar a esteira no sábado foi o que virou briga.', ['jhn-5-8', 'jhn-5-10'], 'G2895'],
+    ['Escadas', [0, -5, 17], 44, 1, 0, 1, 'Da largura do tanque', 'Degraus longos, bons para muita gente descer junta.', 'Vários estudiosos veem aqui um grande banho de purificação para quem ia ao templo.', ['jhn-5-7', 'jhn-9-7'], null],
+    ['A água', [0, -4.4, -28], 58, 1, .3, 1, 'Até 13 metros de fundo', 'Água de chuva guardada, que passava de um tanque para o outro.', 'O versículo do anjo que mexia a água falta nos manuscritos mais antigos e costuma vir entre colchetes.', ['jhn-5-4', 'jhn-5-7'], 'G2861'],
+    ['Porta das Ovelhas', [112, 6, 15], 110, 1.25, -.7, 0, 'No muro norte', 'Por ali entravam os animais do sacrifício.', 'O primeiro trecho refeito por Neemias foi o dessa porta.', ['neh-3-1', 'jhn-5-2'], null]],
+  manjedoura: [
+    ['Manjedoura', [1.6, 5.2, -1.4], 11, 1, .9, 1, 'Pedra ou barro', 'Cocho cavado na beira do chão alto, na altura da cabeça dos animais.', 'Lucas repete a palavra três vezes. É o sinal para reconhecer o menino.', ['luk-2-7', 'luk-2-12', 'isa-1-3'], 'G5336'],
+    ['Faixas', [1.6, 5.6, -1.4], 8, .95, .8, 1, 'Tiras de pano', 'Todo recém-nascido era enrolado assim.', 'Mostra cuidado, não abandono. Um filho sem faixas era sinal de desprezo.', ['luk-2-7', 'ezk-16-4'], 'G4683'],
+    ['Quarto de hóspedes', [-9, 19, 0], 30, 1.3, .3, 0, 'No telhado ou ao lado', 'Reservado a parentes e visitas.', 'É a mesma palavra da sala da última ceia.', ['luk-2-7', 'luk-22-11'], 'G2646'],
+    ['Parte dos animais', [9, 2, -3], 24, 1, 1, 1, 'Uns 80 centímetros mais baixa', 'Boi, jumento e ovelhas dormiam dentro de casa.', 'O boi e o jumento não estão em Lucas. Vieram de Isaías 1.3.', ['isa-1-3', 'luk-13-15'], null],
+    ['Pastores', [9, 3, 21], 26, 1.25, .3, 0, 'Dos campos perto da aldeia', 'Gente simples, que passava a noite fora com o rebanho.', 'Foram os primeiros a ouvir e os primeiros a contar.', ['luk-2-8', 'luk-2-17'], 'G4166']],
+  navio: [
+    ['Sacos de trigo', [8, 5, 0], 20, .7, .6, 1, 'Centenas de toneladas', 'Trigo do Egito, base do pão distribuído em Roma.', 'Jogar o trigo ao mar era perder tudo para salvar vidas.', ['act-27-38', 'act-27-10'], 'G4621'],
+    ['Lemes', [-27, 4, 5], 30, 1.35, -.4, 0, 'Dois remos grandes', 'Um de cada lado da popa. Podiam ser levantados e amarrados.', 'Lucas acerta o detalhe: soltaram as cordas dos lemes, no plural.', ['act-27-40', 'jas-3-4'], 'G4079'],
+    ['Âncoras', [-24, 8, 5.4], 18, 1.3, -.2, 0, 'Ferro ou madeira com chumbo', 'O normal era soltar pela proa. Pela popa, o navio já ficava virado para a praia.', 'Quatro âncoras e uma noite inteira de espera.', ['act-27-29', 'heb-6-19'], 'G45'],
+    ['Cordas em volta do casco', [6, 5, 7], 32, 1.35, .3, 0, 'Passadas por baixo', 'Seguravam as tábuas quando o mar forçava o casco.', 'Fizeram isso na tempestade perto da ilha de Cauda.', ['act-27-17'], null],
+    ['Olho na proa', [24.6, 8.2, 3.7], 16, 1.4, .4, 0, 'Pintado dos dois lados', 'Costume antigo de marinheiro, para o navio achar o caminho.', 'O navio seguinte de Paulo levava a figura dos Gêmeos, Castor e Pólux.', ['act-28-11'], null]],
+  teatro: [
+    ['Orquestra', [0, .5, 0], 32, .95, .3, 0, 'Meio círculo de pedra', 'Lugar do coro e, nas assembleias, de quem era ouvido.', 'Aqui ficaram Gaio e Aristarco, sem conseguir falar.', ['act-19-29'], 'G2302'],
+    ['Arquibancada', [0, 16, -40], 70, 1.15, .2, 0, '66 fileiras em três andares', 'Cada cidadão tinha o seu setor. O som do palco chegava até o alto.', 'Paulo diz que os apóstolos viraram espetáculo para o mundo. A palavra é teatro.', ['1co-4-9', 'act-19-29'], 'G2302'],
+    ['Palco', [0, 5, 16], 30, 1.3, 2.8, 0, 'Dois andares de colunas', 'Fachada de mármore com portas e estátuas.', 'O escrivão lembra que havia tribunal para isso. A lei protegeu Paulo mais de uma vez.', ['act-19-35', 'act-19-38'], null],
+    ['Estátuas', [-3, 10.4, 18.6], 15, 1.4, 2.9, 0, 'Entre as colunas', 'Deuses, imperadores e benfeitores da cidade.', 'Os ourives vendiam miniaturas de prata do templo. A pregação mexeu no bolso deles.', ['act-19-24', 'act-19-27'], 'G735'],
+    ['Rua do porto', [0, 3, 70], 74, 1.2, .5, 0, 'Mais de 500 metros', 'Ligava o teatro ao cais, com lojas dos dois lados.', 'Por ela chegavam navios, mercadorias e notícias. As cartas de Paulo também.', ['act-18-19', 'eph-1-1'], null]],
   tabernaculo: [
     ['Cerca de linho', [10, 2, 25], 34, 1.3, .4, 0, '100 por 50 côvados, 5 de altura', 'Cortinas de linho fino presas em postes com bases de bronze.', 'Separava o espaço santo do acampamento. Quem estava fora via apenas o branco: chegar perto de Deus pedia uma porta, e só havia uma.', ['exo-27-9', 'psa-84-2'], 'H6944'],
     ['Porta do pátio', [50, 3, 0], 34, 1.36, 1.28, 0, '20 côvados de largura', 'Cortina em azul, púrpura e carmesim, sempre do lado do nascente.', 'Era larga e tinha a mesma cor do véu: um convite a entrar. Cristãos leem aqui a frase de Jesus: eu sou a porta.', ['exo-27-16', 'jhn-10-9'], null],
