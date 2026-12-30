@@ -53,7 +53,7 @@ const itens = [
       <text x="100" y="118" text-anchor="middle" font-size="54">🔥</text></svg>`;
     const fh = st ? 1000 : 640;
     return pg(w, h, `background:${C.vi3};color:${C.cr}`, `
-    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;${bg(FOTO.chocotone, 'center 68%')}"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;${bg(FOTO.dubai, st ? 'center 58%' : 'center 52%')}"></div>
     <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;background:linear-gradient(180deg,rgba(63,6,16,.5) 0%,rgba(63,6,16,0) 22%,rgba(63,6,16,0) 70%,${C.vi3} 100%)"></div>
     <div style="position:absolute;top:${T(st) - 10}px;left:64px">${marca(C.cr, st ? 40 : 34)}</div>
     <div style="position:absolute;top:${fh - (st ? 220 : 190)}px;right:56px;transform:rotate(12deg)">${sel(st ? 250 : 210, 'SAIU DO FORNO • SAIU DO FORNO • ')}</div>
