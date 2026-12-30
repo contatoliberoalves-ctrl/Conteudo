@@ -1,4 +1,4 @@
-/* Tira peso e tempo de um arquivo (.gcode, .3mf fatiado, .3mf ou .stl só com a malha).
+/* Tira peso, tempo e foto de um arquivo (.gcode, .3mf fatiado, .3mf ou .stl só com a malha).
    Script clássico, carregado depois de links.js: completa window.Leitor3D / globalThis.Leitor3D. */
 (function (g) {
   "use strict";
@@ -37,15 +37,28 @@
     return {
       nomes: [...itens.keys()],
       tamanho: nome => (itens.get(nome) || { cru: 0 }).cru,
-      async ler(nome) {
+      async ler(nome) { const b = await this.bytes(nome); return b && texto(b); },
+      async bytes(nome) {
         const e = itens.get(nome);
         if (!e) return null;
         const h = await ver(e.off, 30), a = e.off + 30 + h.getUint16(26, true) + h.getUint16(28, true), b = arq.slice(a, a + e.comp);
-        if (e.met === 0) return texto(await b.arrayBuffer());
+        if (e.met === 0) return b.arrayBuffer();
         if (e.met !== 8) throw erro("formato", "O 3MF usa uma compactação que não sei abrir.");
-        return texto(await new Response(b.stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+        return new Response(b.stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
       },
     };
+  }
+
+  /* ---------- foto ---------- */
+  // do melhor para o pior: foto do autor, capa do projeto, imagem da mesa
+  const FOTOS = [/^Auxiliaries\/Model Pictures\/.+\.(png|jpe?g|webp)$/i, /^Auxiliaries\/\.thumbnails\/thumbnail_middle\.png$/i, /^Metadata\/plate_1\.png$/i, /(^|\/)thumbnail[^/]*\.(png|jpe?g)$/i];
+  async function foto3mf(zip) {
+    const n = FOTOS.map(re => zip.nomes.find(x => re.test(x) && zip.tamanho(x) > 500 && zip.tamanho(x) < 30e6)).find(Boolean);
+    return n ? new Blob([await zip.bytes(n)]) : null;
+  }
+  function fotoGcode(t) {
+    const l = [...t.matchAll(/^; thumbnail(?:_JPG)? begin .*\n((?:;.*\n)+?); thumbnail(?:_JPG)? end/gm)].map(m => m[1].replace(/[;\s]/g, "")).filter(b => /^(iVBOR|\/9j\/)[\w+/]+=*$/.test(b)).sort((a, b) => b.length - a.length);
+    return l.length ? new Blob([Uint8Array.from(atob(l[0]), x => x.charCodeAt(0))]) : null;
   }
 
   /* ---------- fatiado ---------- */
@@ -164,18 +177,19 @@
       const t = arq.size > 3e6 ? texto(await arq.slice(0, 1e6).arrayBuffer()) + "\n" + texto(await arq.slice(arq.size - 2e6).arrayBuffer()) : texto(await arq.arrayBuffer());
       const r = lerGcode(t);
       if (!r) throw erro("sem-dados", "Esse G-code não traz o peso e o tempo nos comentários.");
-      return { nome: base, fonte: "fatiado", ...r };
+      return { nome: base, fonte: "fatiado", foto: fotoGcode(t.replaceAll("\r", "")), ...r };
     }
-    let malhas;
+    let malhas, foto = null;
     if (/\.3mf$/i.test(nome)) {
       const zip = await abrirZip(arq);
+      foto = await foto3mf(zip).catch(() => null);
       let r = lerFatia(await zip.ler("Metadata/slice_info.config"));
       if (!r) {
         const mesas = [];
         for (const n of zip.nomes.filter(x => /\.gcode$/i.test(x) && zip.tamanho(x) < LIMITE)) { const q = lerGcode(await zip.ler(n)); if (q) mesas.push(q); }
         if (mesas.length) r = juntar(mesas);
       }
-      if (r) return { nome: base, fonte: "fatiado", ...r };
+      if (r) return { nome: base, fonte: "fatiado", foto, ...r };
       malhas = await lerMalha3mf(zip);
     } else if (/\.stl$/i.test(nome)) {
       if (arq.size > LIMITE) throw erro("grande", "O STL é grande demais para medir aqui.");
@@ -183,7 +197,7 @@
     } else throw erro("tipo", "Abra um arquivo .3mf, .gcode ou .stl.");
     malhas = malhas.filter(m => m.volume > 1);
     if (!malhas.length) throw erro("formato", "Não achei nenhuma peça nesse arquivo.");
-    return { nome: base, fonte: "malha", malhas };
+    return { nome: base, fonte: "malha", foto, malhas };
   }
 
   Object.assign(g.Leitor3D, { lerArquivo, lerGcode, lerFatia });

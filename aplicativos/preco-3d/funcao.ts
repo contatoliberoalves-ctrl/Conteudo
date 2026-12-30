@@ -4,7 +4,8 @@
    O endereço termina com uma chave, que só o dono tem: aqui fica o SHA-256 dela. */
 import { createMcpHandler, McpServer } from "npm:@modelcontextprotocol/server@2.6.0";
 import { z } from "npm:zod@4.6.7";
-import { lerSite } from "./sites.mjs";
+import { Buffer } from "node:buffer";
+import { daFoto, lerSite } from "./sites.mjs";
 
 const CHAVE = "ce3a7ae9b567bcdca1533b9c1b4b4165cdc26423dc272a2652aab9aeee47fb75";
 const SITES = new Set(["makerworld.com", "api.printables.com", "www.makeronline.com", "makeronline.com"]);
@@ -40,8 +41,21 @@ async function buscar(endereco: string, corpo?: unknown): Promise<string> {
   throw motivo;
 }
 
+// A página não abre imagem de outro site: a foto vai dentro da resposta. Sem ela, o resto vale do mesmo jeito.
+async function fotoDados(endereco: string | null) {
+  if (!endereco || !daFoto(endereco)) return null;
+  try {
+    const r = await fetch(endereco, { redirect: "error", signal: AbortSignal.timeout(6_000), headers: { "User-Agent": "Mozilla/5.0 (compatible; curl)" } });
+    const tipo = /^image\/(?:webp|jpeg|png)$/.exec((r.headers.get("content-type") ?? "").split(";")[0])?.[0], partes: Uint8Array[] = [];
+    if (!r.ok || !tipo) { await r.body?.cancel(); return null; }
+    let n = 0;
+    for await (const p of r.body ?? []) { if ((n += p.length) > 400_000) return null; partes.push(p); }
+    return `data:${tipo};base64,${Buffer.concat(partes).toString("base64")}`;
+  } catch { return null; }
+}
+
 const mcp = createMcpHandler(() => {
-  const s = new McpServer({ name: "leitor-3d", version: "1.0.0" });
+  const s = new McpServer({ name: "leitor-3d", version: "1.1.0" });
   s.registerTool("ler_modelo_3d", {
     title: "Ler modelo 3D",
     description: "Lê o peso, o tempo de impressão e os filamentos de cada perfil de um modelo 3D, a partir do link do MakerWorld, do Printables ou do MakerOnline.",
@@ -49,7 +63,9 @@ const mcp = createMcpHandler(() => {
     annotations: { readOnlyHint: true, openWorldHint: true },
   }, async ({ link }) => {
     try {
-      const lido = await lerSite(link, buscar);
+      // A página pede a foto pondo #com-foto no fim do link: a ferramenta segue igual à que o dono autorizou, e na conversa a resposta fica curta.
+      const lido = await lerSite(link.replace(/#com-foto$/, ""), buscar), dados = link.endsWith("#com-foto") ? await fotoDados(lido.foto) : null;
+      if (dados) Object.assign(lido, { fotoDados: dados });
       return { content: [{ type: "text", text: JSON.stringify(lido) }], structuredContent: lido };
     } catch (e) {
       const { codigo = "formato", message } = e as Error & { codigo?: string }, mensagem = codigo === "formato" ? "O site do modelo mudou e eu não consegui ler." : message;

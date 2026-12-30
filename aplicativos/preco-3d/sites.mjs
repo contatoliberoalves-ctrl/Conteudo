@@ -8,6 +8,11 @@ const { reconhecer, duracao } = globalThis.Leitor3D;
 const erro = (codigo, msg) => Object.assign(new Error(msg), { codigo });
 const soma = (l, f) => l.reduce((s, x) => s + f(x), 0);
 
+// As fotos vêm só destes servidores; os três sabem entregar uma versão reduzida.
+const FOTOS = ["makerworld.bblmw.com", "media.printables.com", "cdn-acop.makeronline.com"];
+export const daFoto = u => { try { const x = new URL(u); return x.protocol === "https:" && !x.port && !x.username && FOTOS.includes(x.hostname); } catch { return false; } };
+const menor = u => u && `${String(u).split("?")[0]}?x-oss-process=image/resize,w_960/quality,q_80/format,webp`;
+
 /* ---------- MakerWorld ---------- */
 async function makerworld(l, buscar) {
   const d = JSON.parse(await buscar(`https://makerworld.com/api/v1/design-service/design/${l.id}`));
@@ -19,12 +24,12 @@ async function makerworld(l, buscar) {
       padrao: x.id === d.defaultInstanceId || !!x.isDefault, filamentos: (x.instanceFilaments || []).map(f => ({ tipo: f.type || "", gramas: +f.usedG || 0 })),
     };
   });
-  return { titulo: d.title, perfis };
+  return { titulo: d.title, foto: menor(d.coverUrl), perfis };
 }
 
 /* ---------- Printables ---------- */
 async function printables(l, buscar) {
-  const query = "query P($id: ID!) { print(id: $id) { name gcodes { id name printer { name } material { name } weight printDuration layerHeight nozzleDiameter } } }";
+  const query = "query P($id: ID!) { print(id: $id) { name image { filePath } gcodes { id name printer { name } material { name } weight printDuration layerHeight nozzleDiameter } } }";
   const r = JSON.parse(await buscar("https://api.printables.com/graphql/", { query, variables: { id: l.id } }));
   const p = r.data?.print;
   if (!p) throw erro("nao-achei", "O Printables não encontrou esse modelo.");
@@ -33,7 +38,8 @@ async function printables(l, buscar) {
     gramas: +x.weight || 0, segundos: Math.round((+x.printDuration || 0) * 3600), mesas: 1, usos: 0, padrao: false,
     filamentos: [{ tipo: x.material?.name || "PLA", gramas: +x.weight || 0 }],
   }));
-  return { titulo: p.name, perfis };
+  const f = /^(.*\/)([^/]+)\.(\w+)$/.exec(p.image?.filePath || "");
+  return { titulo: p.name, foto: f && encodeURI(`https://media.printables.com/${f[1]}thumbs/inside/1280x960/${f[3].toLowerCase()}/${f[2]}.webp`), perfis };
 }
 
 /* ---------- MakerOnline (Anycubic) ---------- */
@@ -56,7 +62,8 @@ async function makeronline(l, buscar) {
       usos: +x.down_num || 0, padrao: false, filamentos, incompleto,
     };
   });
-  return { titulo: m.title, perfis };
+  const capa = (m.images || []).filter(x => x?.url);
+  return { titulo: m.title, foto: menor((capa.find(x => x.is_main) || capa[0])?.url), perfis };
 }
 
 // Lê `window.__NUXT__=(function(a,b,…){…return {…}}(valores…))` sem executar nada: só textos, números, listas e objetos.
@@ -113,7 +120,7 @@ export function estadoNuxt(html) {
 /* ---------- link → perfis ---------- */
 const curto = (t, n) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
-// link → { titulo, site, link, perfil, perfis }; `perfil` é o que o link pede (ou null). A escolha e o preço ficam em calculo.js.
+// link → { titulo, site, link, perfil, foto, perfis }; `perfil` é o que o link pede e `foto`, o endereço da capa (ou null). A escolha e o preço ficam em calculo.js.
 export async function lerSite(texto, buscar) {
   const l = reconhecer(texto);
   if (!l) throw erro("sem-link", "Não achei um link nesse texto.");
@@ -123,5 +130,5 @@ export async function lerSite(texto, buscar) {
   const perfis = m.perfis.filter(x => x.gramas > 0 && x.segundos > 0).sort((a, b) => pedido(b) - pedido(a) || b.padrao - a.padrao || b.usos - a.usos).slice(0, 80)
     .map(x => ({ ...x, nome: curto(x.nome, 100), impressoras: x.impressoras.slice(0, 12).map(i => curto(i, 40)), gramas: Math.round(x.gramas * 100) / 100, filamentos: x.filamentos.slice(0, 16).map(f => ({ tipo: curto(f.tipo, 24), gramas: Math.round(f.gramas * 100) / 100 })) }));
   if (!perfis.length) throw erro("sem-dados", "Esse modelo não tem perfil de impressão com peso e tempo.");
-  return { titulo: curto(m.titulo, 120), site: l.nome, link: l.url, perfil: l.perfil || null, perfis };
+  return { titulo: curto(m.titulo, 120), site: l.nome, link: l.url, perfil: l.perfil || null, foto: daFoto(m.foto) ? m.foto : null, perfis };
 }

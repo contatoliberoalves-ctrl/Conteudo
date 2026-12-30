@@ -1,6 +1,7 @@
 /* As três telas do aplicativo: calcular, peças e custos.
    A conta está em calculo.js; links e arquivos, em links.js e leitor.js; a leitura do site do modelo, em funcao.ts (conector "Leitor 3d").
-   Banco da página: `config/geral` (os custos do dono) e `pecas/<id>` (uma peça por documento). */
+   A busca de peças parecidas à venda é feita pelo Claude de quem usa a página (`sample` com pesquisa na web).
+   Banco da página: `config/geral` (os custos do dono) e `pecas/<id>` (uma peça por documento). As fotos ficam nos arquivos da página (`assets`). */
 {
   const P = window.Preco3D, L = window.Leitor3D;
   const $ = id => document.getElementById(id);
@@ -38,9 +39,11 @@
   const nova = () => { const c = cfg(), f = P.acharFilamento(c); return { nome: "", filamentos: [{ id: f.id, tipo: f.tipo, gramas: 0 }], horas: 0, minutos: 0, porImpressao: 1, trabalho: c.trabalho, extras: [] }; };
 
   let tRascunho;
-  const rascunho = () => { clearTimeout(tRascunho); tRascunho = setTimeout(() => guarda("preco3d-rascunho", S), 300); };
+  const gravarRascunho = () => { clearTimeout(tRascunho); tRascunho = 0; guarda("preco3d-rascunho", S); };
+  const rascunho = () => { clearTimeout(tRascunho); tRascunho = setTimeout(gravarRascunho, 300); };
+  addEventListener("pagehide", () => tRascunho && gravarRascunho());
   function mexeu() { if (S.peca.exemplo) { delete S.peca.exemplo; recado(""); } S.sujo = true; mostrar(); rascunho(); }
-  function usar(peca, id = null, sujo = true) { vez++; S = { peca, id, se: "", sujo }; preencher(); rascunho(); }
+  function usar(peca, id = null, sujo = true) { vez++; $("form-link").classList.remove("lendo"); pararBusca(); S = { peca, id, se: "", sujo }; preencher(); rascunho(); }
 
   /* ---------- recados e avisos ---------- */
   function recado(texto, botoes = []) {
@@ -57,81 +60,70 @@
     a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => (a.hidden = true), botao ? 9000 : 4000);
   }
 
-  /* ---------- o vaso: 50 camadas, cada uma vale 2% do preço ---------- */
-  // o número é o bloco: custo, taxa e lucro ficam separados por um vão maior
-  const PARTES = [["material", "Filamento", 0], ["impressora", "Impressora", 0], ["trabalho", "Seu trabalho", 0], ["extras", "Extras", 0], ["taxa", "Taxa", 1], ["lucro", "Lucro", 2]];
-  const CAMADAS = 50, PASSO = 4.9, CHAO = 298, CX = 67;
-  const RAIO = (() => {
-    const k = [[0, 0.6], [0.2, 0.86], [0.42, 1], [0.64, 0.87], [0.84, 0.62], [0.92, 0.6], [1, 0.7]];
-    const m = k.map((p, i) => { const a = k[i - 1] || p, b = k[i + 1] || p; return (p[1] - a[1]) * (b[1] - p[1]) < 0 ? 0 : (b[1] - a[1]) / (b[0] - a[0]); });
-    return Array.from({ length: CAMADAS }, (_, n) => {
-      const t = n / (CAMADAS - 1), i = Math.min(k.length - 2, k.findLastIndex(p => p[0] <= t)), h = k[i + 1][0] - k[i][0], u = (t - k[i][0]) / h, u2 = u * u, u3 = u2 * u;
-      return 61 * ((2 * u3 - 3 * u2 + 1) * k[i][1] + (u3 - 2 * u2 + u) * h * m[i] + (3 * u2 - 2 * u3) * k[i + 1][1] + (u3 - u2) * h * m[i + 1]);
-    });
-  })();
-  let rects = [], explica = {};
-
-  function dividir(l, total) {
-    for (const x of l) { x.q = (x.v / total) * CAMADAS; x.n = Math.max(1, Math.floor(x.q)); }
-    let falta = CAMADAS - l.reduce((s, x) => s + x.n, 0);
-    for (; falta > 0; falta--) l.reduce((a, b) => (b.q - b.n > a.q - a.n ? b : a)).n++;
-    for (; falta < 0; falta++) l.filter(x => x.n > 1).reduce((a, b) => (b.n - b.q > a.n - a.q ? b : a)).n--;
+  /* ---------- foto ---------- */
+  // Enquanto a peça não é salva, a foto é um data: dentro dela. Ao salvar, vira um arquivo da página e a peça guarda só o id.
+  const locais = {}; // id → data:, para a foto não piscar logo depois de salvar
+  const ehData = f => typeof f === "string" && /^data:image\/(webp|jpeg|png);base64,[\w+/]+=*$/.test(f);
+  const urlFoto = p => (ehData(p.foto) ? p.foto : typeof p.foto === "string" && /^[\w-]{8,64}$/.test(p.foto) ? locais[p.foto] || "/_blob/" + p.foto : "");
+  const pedir = async n => { try { return (await window.claude?.use?.(n)) || null; } catch { return null; } };
+  let arquivos = null;
+  async function subirFoto(f) {
+    try {
+      const [tipo, b] = f.slice(5).split(";base64,"), { id } = await (await (arquivos ||= pedir("assets"))).upload(new Blob([Uint8Array.from(atob(b), x => x.charCodeAt(0))], { type: tipo }));
+      locais[id] = f;
+      return id;
+    } catch { return null; }
   }
-
-  function desenhar() {
-    const v = $("vaso");
-    if (!rects.length) {
-      rects = RAIO.map((r, i) => svg("rect", { class: "camada", x: CX - r, width: 2 * r, height: 4.3, rx: 2.1, style: "--i:" + i }));
-      v.append(
-        svg("rect", { class: "mesa", x: 0, y: CHAO + 1, width: 2 * CX, height: 5, rx: 2.5 }), ...rects,
-        svg("g", { id: "bico-lugar" }, svg("path", { class: "bico", d: "M-2.5 0h5l4.5-8h-14zM-9-14H9v6H-9zM-15-28a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-24a3 3 0 0 1-3-3z" })),
-        svg("g", { id: "nomes" }),
-      );
-      v.classList.add("nasce");
-      setTimeout(() => v.classList.remove("nasce"), 1100);
-      const acha = e => e.target.closest("[data-k]")?.dataset.k;
-      v.addEventListener("pointerover", e => destacar(acha(e)));
-      v.addEventListener("pointerdown", e => destacar(acha(e)));
-      v.addEventListener("pointerleave", () => destacar());
-    }
-    const valor = { ...R.partes, impressora: R.partes.impressora + R.partes.perdas };
-    const l = PARTES.map(([k, nome, bloco]) => ({ k, nome, bloco, v: valor[k] })).filter(x => x.v > 0.004);
-    const nomes = $("nomes");
-    nomes.replaceChildren();
-    if (!l.length) {
-      rects.forEach((r, i) => { r.setAttribute("y", CHAO - (i + 1) * PASSO); r.style.fill = "var(--linha)"; delete r.dataset.k; });
-      $("bico-lugar").setAttribute("transform", `translate(${CX} ${CHAO - CAMADAS * PASSO - 1.5})`);
-      v.setAttribute("aria-label", "Sem peso e tempo ainda não há preço."); $("legenda").textContent = "";
-      return;
-    }
-    dividir(l, l.reduce((s, x) => s + x.v, 0));
-    let i = 0, vao = 0;
-    l.forEach((x, j) => {
-      if (j) vao += x.bloco === l[j - 1].bloco ? 2 : 7;
-      const a = i;
-      for (; i < a + x.n; i++) { const r = rects[i]; r.setAttribute("y", (CHAO - (i + 1) * PASSO - vao).toFixed(2)); r.style.fill = `var(--c-${x.k})`; r.dataset.k = x.k; }
-      const m = Math.min(CAMADAS - 1, Math.floor(a + x.n / 2));
-      x.y = CHAO - ((a + i) / 2) * PASSO - vao; x.x = CX + RAIO[m] + 4; x.ly = x.y;
-    });
-    $("bico-lugar").setAttribute("transform", `translate(${CX} ${(CHAO - CAMADAS * PASSO - vao - 1.5).toFixed(2)})`);
-    // nomes à direita, de cima para baixo, sem encostar um no outro
-    const d = [...l].reverse(), G = 28;
-    d.forEach((x, j) => (x.ly = Math.max(j ? d[j - 1].ly + G : 20, x.ly)));
-    for (let j = d.length - 1, teto = CHAO - 6; j >= 0; j--) { d[j].ly = Math.min(d[j].ly, teto); teto = d[j].ly - G; }
-    const curto = R.preco >= 1000 ? n => "R$ " + P.numero(n, 0) : P.moeda;
-    for (const x of d) nomes.append(svg("g", { class: "parte", "data-k": x.k },
-      svg("rect", { x: 150, y: x.ly - 14, width: 190, height: G, fill: "transparent" }),
-      svg("path", { class: "guia", d: `M${x.x.toFixed(1)} ${x.y.toFixed(1)}L${(x.x + 8).toFixed(1)} ${x.y.toFixed(1)}L156 ${x.ly.toFixed(1)}H161` }),
-      svg("rect", { x: 164, y: x.ly - 5, width: 10, height: 10, rx: 3, style: `fill:var(--c-${x.k})` }),
-      svg("text", { x: 180, y: x.ly + 5 }, x.nome), svg("text", { class: "valor", x: 340, y: x.ly + 5 }, curto(x.v))));
-    v.setAttribute("aria-label", `Preço de ${P.moeda(R.preco)}: ${junta(l.map(x => `${x.nome.toLowerCase()} ${P.moeda(x.v)}`))}.`);
-    destacar();
+  // apaga o arquivo quando nenhuma peça usa mais aquela foto
+  async function largarFoto(id) {
+    if (!id || ehData(id) || S.peca.foto === id || pecas.some(x => x.p.foto === id)) return;
+    try { await (await (arquivos ||= pedir("assets")))?.delete(id); } catch { /* sobra um arquivo sem uso */ }
   }
-  function destacar(k) {
-    const v = $("vaso");
-    v.classList.toggle("foco", !!k);
-    for (const e of v.querySelectorAll("[data-k]")) e.classList.toggle("sim", e.dataset.k === k);
-    $("legenda").textContent = k ? explica[k] : "Cada camada do vaso vale 2% do preço.";
+  // imagem → JPEG de até 960 px em fundo claro (a imagem do fatiador vem com fundo transparente)
+  async function reduzir(arq) {
+    const i = await createImageBitmap(arq), k = Math.min(1, 960 / Math.max(i.width, i.height)), c = el("canvas"), x = c.getContext("2d");
+    c.width = Math.round(i.width * k) || 1; c.height = Math.round(i.height * k) || 1;
+    x.fillStyle = "#ececea"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); i.close();
+    return c.toDataURL("image/jpeg", 0.84);
+  }
+  // o desenho de quando não há foto: um vaso saindo da impressora
+  {
+    const k = [0.6, 0.78, 0.93, 1, 0.97, 0.86, 0.7, 0.6, 0.62, 0.74], N = 27, v = $("vaso");
+    v.append(svg("rect", { x: 18, y: 172, width: 164, height: 7, rx: 3.5, style: "fill:var(--borda)" }), svg("path", { d: "M128 172h42l-14-6h-32z", style: "fill:rgb(0 0 0/.16)" }));
+    for (let n = 0; n < N; n++) {
+      const t = (n / (N - 1)) * (k.length - 1), i = Math.min(k.length - 2, Math.floor(t)), u = t - i, r = 47 * (k[i] + (k[i + 1] - k[i]) * u * u * (3 - 2 * u)), y = 167 - n * 4.8;
+      v.append(svg("rect", { x: 100 - r, y, width: 2 * r, height: 4.2, rx: 2.1, fill: "#fc6d01" }), svg("rect", { x: 100 + r * 0.34, y, width: r * 0.66, height: 4.2, rx: 2.1, fill: "#d05700" }));
+    }
+    v.append(svg("path", { transform: "translate(100 39)", d: "M-2.5 0h5l4.5-8h-14zM-9-14H9v6H-9zM-15-30a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-24a3 3 0 0 1-3-3z", style: "fill:var(--borda)" }));
+  }
+  const desenho = () => svg("svg", { "aria-hidden": "true" }, svg("use", { href: "#vaso" }));
+  function mostrarFoto() {
+    const u = urlFoto(S.peca);
+    for (const i of [$("r-foto"), $("b-foto")]) { if (!u) i.removeAttribute("src"); else if (i.getAttribute("src") !== u) i.src = u; i.hidden = !u; }
+    $("r-foto").alt = u ? `Foto de ${S.peca.nome || "peça sem nome"}` : "";
+    $("r-vaso").toggleAttribute("hidden", !!u);
+    $("foto-texto").textContent = u ? "Trocar foto" : "Colocar foto";
+  }
+  $("r-foto").addEventListener("error", () => { $("r-foto").hidden = $("b-foto").hidden = true; $("r-vaso").removeAttribute("hidden"); });
+  const porFoto = (p, arq) => reduzir(arq).then(f => { p.foto = f; if (S.peca === p) { mostrarFoto(); rascunho(); } });
+  $("foto-arquivo").addEventListener("change", e => {
+    const a = e.target.files[0], p = S.peca;
+    e.target.value = "";
+    if (a) porFoto(p, a).then(() => S.peca === p && mexeu(), () => avisar("Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG."));
+  });
+
+  /* ---------- para onde vai o preço ---------- */
+  // "129,3 g de PETG em 2 cores"
+  function porTipo(linhas) {
+    const m = new Map();
+    for (const l of linhas) { const x = m.get(l.filamento.nome) || [0, 0]; m.set(l.filamento.nome, [x[0] + l.gramas, x[1] + 1]); }
+    return [...m].map(([nome, [g, n]]) => `${P.numero(g, 1)} g de ${nome}${n > 1 ? ` em ${n} cores` : ""}`);
+  }
+  const PARTES = [["material", "Filamento"], ["impressora", "Impressora"], ["trabalho", "Seu trabalho"], ["extras", "Extras"], ["taxa", "Taxa"], ["lucro", "Lucro"]];
+  function desenhar(explica) {
+    const valor = { ...R.partes, impressora: R.partes.impressora + R.partes.perdas }, l = PARTES.filter(([k]) => valor[k] > 0.004);
+    $("faixa").replaceChildren(...l.map(([k]) => el("i", { class: "p-" + k, style: `flex-grow:${valor[k].toFixed(3)}` })));
+    $("partes").replaceChildren(...l.map(([k, nome]) => el("li", {}, el("i", { class: "p-" + k }), el("div", {}, el("b", {}, nome), el("small", {}, explica[k])), el("strong", {}, P.moeda(valor[k])))));
   }
 
   /* ---------- resultado ---------- */
@@ -145,21 +137,21 @@
     const n = R.porImpressao, div = n > 1 ? `, dividido por ${n} peças` : "", i = c.impressora, fx = faixaDe(R.canal, R.preco), sobre = R.custo > 0 ? (R.lucro / R.custo) * 100 : 0;
     $("r-nome").textContent = p.nome || "Peça sem nome";
     $("r-preco").textContent = $("b-preco").textContent = q(R.preco);
+    $("r-preco").style.setProperty("--n", q(R.preco).length);
     $("r-sub").textContent = R.gramas > 0 && R.horas > 0 ? `por peça · ${R.canal.nome}` : "Falta o peso ou o tempo de impressão.";
     $("r-custo").textContent = q(R.custo);
     $("r-lucro").textContent = q(R.lucro);
     $("r-hora").textContent = q(R.porHora);
     $("b-lucro").textContent = `Lucro de ${q(R.lucro)}`;
     const gasto = c.impressora.preco / Math.max(1, i.vida) + i.manutencao;
-    explica = {
-      material: `${junta(R.linhas.map(l => `${P.numero(l.gramas, 1)} g de ${l.filamento.nome}`))}${div}.`,
-      impressora: `${P.tempo(R.horas)} ligada: ${q(R.detalhe.energia)} de energia, ${q(R.detalhe.desgaste)} de desgaste e ${q(R.partes.perdas)} de impressões perdidas.`,
+    desenhar({
+      material: `${junta(porTipo(R.linhas))}${div}.`,
+      impressora: `${P.tempo(R.horas)}: ${q(R.detalhe.energia)} de energia, ${q(R.detalhe.desgaste)} de desgaste e ${q(R.partes.perdas)} de impressões perdidas.`,
       trabalho: `${P.numero(p.trabalho || 0)} min da sua hora de ${q(c.maoDeObra)}${div}.`,
       extras: junta((p.extras || []).filter(e => e.valor > 0).map(e => e.nome || "Extra")) + ".",
       taxa: `${R.canal.nome} fica com ${textoFaixa(fx)}.`,
       lucro: `${P.numero(sobre, 0)}% sobre o custo, já arredondado.`,
-    };
-    desenhar();
+    });
 
     const linha = (nome, det, v, total) => el("tr", total ? { class: "total" } : {}, el("td", {}, nome, det ? el("small", {}, det) : null), el("td", {}, q(v)));
     $("tabela").replaceChildren(
@@ -179,8 +171,8 @@
     for (const [k, t] of [["impressora.preco", "a impressora"], ["energia", "a energia"], ["maoDeObra", "a sua hora de trabalho"]]) if (!c.conferidos[k]) falta.push(t);
     $("medias").replaceChildren(...(falta.length ? [`Usei valores médios para ${junta(falta)}. `, el("a", { href: "#custos" }, "Colocar os meus valores")] : []));
     $("zap").href = "https://wa.me/?text=" + encodeURIComponent(orcamento());
-    $("salvar").textContent = $("b-salvar").textContent = S.id ? "Salvar alterações" : "Salvar peça";
-    mostrarSe();
+    $("salvar").textContent = S.id ? "Salvar alterações" : "Salvar peça";
+    mostrarSe(); mostrarParecidos();
   }
 
   function mostrarSe() {
@@ -205,7 +197,7 @@
       const g = el("input", { inputmode: "decimal", "aria-label": `Gramas do filamento ${i + 1}`, value: f.gramas ? dec(f.gramas) : "", oninput: e => { f.gramas = lido(e.target.value); mexeu(); } });
       if (i === 0) g.id = "gramas";
       return el("div", { class: "item", ...(l.length === 1 ? { style: "grid-template-columns:1fr 118px" } : {}) }, s, el("span", { class: "caixa" }, g, el("i", {}, "g")),
-        l.length > 1 ? el("button", { type: "button", class: "tira", "aria-label": `Tirar o filamento ${i + 1}`, onclick: () => { l.splice(i, 1); linhasFilamento(); mexeu(); } }) : null);
+        l.length > 1 ? el("button", { type: "button", class: "tira-fora", "aria-label": `Tirar o filamento ${i + 1}`, onclick: () => { l.splice(i, 1); linhasFilamento(); mexeu(); } }) : null);
     }));
   }
   function linhasExtras(novo) {
@@ -213,7 +205,7 @@
     $("extras").replaceChildren(...l.map((x, i) => el("div", { class: "item" },
       el("span", { class: "caixa" }, el("input", { "aria-label": `Nome do extra ${i + 1}`, maxlength: 40, value: x.nome || "", placeholder: "Nome", oninput: e => { x.nome = e.target.value; mexeu(); } })),
       el("span", { class: "caixa" }, el("i", {}, "R$"), el("input", { inputmode: "decimal", "aria-label": `Valor do extra ${i + 1}`, value: x.valor ? reais(x.valor) : "", oninput: e => { x.valor = lido(e.target.value); mexeu(); } })),
-      el("button", { type: "button", class: "tira", "aria-label": `Tirar o extra ${i + 1}`, onclick: () => { l.splice(i, 1); linhasExtras(); mexeu(); } }))));
+      el("button", { type: "button", class: "tira-fora", "aria-label": `Tirar o extra ${i + 1}`, onclick: () => { l.splice(i, 1); linhasExtras(); mexeu(); } }))));
     if (novo) $("extras").lastElementChild.querySelector("input").focus();
   }
   function escolhas() {
@@ -241,7 +233,7 @@
     for (const k of ["horas", "minutos", "porImpressao", "trabalho"]) $(k).value = p[k] || p[k] === 0 ? dec(p[k]) : "";
     $("lucro").value = dec(p.lucro ?? c.lucro);
     $("se").value = S.se;
-    linhasFilamento(); linhasExtras(); escolhas(); mostrarOrigem(); mostrar();
+    linhasFilamento(); linhasExtras(); escolhas(); mostrarOrigem(); mostrar(); mostrarFoto();
   }
 
   $("nome").addEventListener("input", e => { S.peca.nome = e.target.value; mexeu(); });
@@ -254,9 +246,9 @@
   $("mais-extra").addEventListener("click", () => { (S.peca.extras ||= []).push({ nome: "", valor: 0 }); linhasExtras(true); });
   $("nova").addEventListener("click", () => {
     const antes = S;
-    usar(nova(), null, false); recado(""); $("link").value = "";
+    ir("calcular"); usar(nova(), null, false); recado(""); $("link").value = "";
     avisar("Peça nova, tudo zerado.", "Desfazer", () => { S = antes; preencher(); rascunho(); });
-    scrollTo({ top: 0 }); $("nome").focus({ preventScroll: true });
+    scrollTo({ top: 0 }); $("link").focus({ preventScroll: true });
   });
   $("dados").addEventListener("submit", e => e.preventDefault());
   $("copiar").addEventListener("click", async () => {
@@ -264,23 +256,112 @@
     try { await navigator.clipboard.writeText(t); avisar("Orçamento copiado."); } catch { recado(t); avisar("Não consegui copiar. O texto está no topo da página."); }
   });
 
+  /* ---------- peças parecidas à venda ---------- */
+  // Só entra na lista o anúncio com preço e com endereço de um site que a pesquisa achou: preço tirado da memória fica de fora.
+  const trilha = t => semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const LOJAS = [
+    ["Shopee", t => "https://shopee.com.br/search?keyword=" + encodeURIComponent(t)],
+    ["Mercado Livre", t => "https://lista.mercadolivre.com.br/" + trilha(t)],
+    ["Elo7", t => "https://www.elo7.com.br/lista/" + trilha(t)],
+    ["Google", t => "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(t)],
+  ];
+  $("lojas").append(...LOJAS.map(([nome]) => el("a", { target: "_blank", rel: "noopener noreferrer" }, nome)));
+  const curto = (t, n) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+  const dominio = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.hostname.split(".").slice(/\.(com|net|org)\.br$/.test(x.hostname) ? -3 : -2).join(".") : ""; } catch { return ""; } };
+  // o que a pessoa escreveu; senão, o nome em português que veio da última busca; senão, o nome da peça
+  const termoDe = p => curto(String(p.termo ?? p.parecidos?.termo ?? p.nome ?? "").replace(/[^\p{L}\p{N}.,-]+/gu, " "), 80);
+  const pergunta = (termo, gramas) => `Procure na internet peças à venda no Brasil parecidas com a minha, para eu comparar o preço.
+A minha peça: "${termo}", impressa em 3D${gramas > 0 ? `, com cerca de ${P.numero(gramas, 0)} g de plástico` : ""}.
+Se o nome estiver em inglês ou for o de um modelo, procure pelo que a peça é, em português, do jeito que se procura numa loja.
+Faça uma busca com "impressão 3D" e outra com "elo7", onde há muita peça impressa em 3D. Depois tente Mercado Livre, Shopee, Magalu e lojas de impressão 3D.
+Primeiro as que têm o mesmo tema e servem para a mesma coisa. Se forem menos de quatro, complete com peças impressas em 3D que servem para a mesma coisa, com outro tema. Deixe de fora o que só tem "3D" no nome, como luz com efeito 3D. Três bem parecidas valem mais que oito forçadas.
+Use só preços em reais que você viu nos resultados desta pesquisa, de uma unidade. Nunca estime nem converta preço. Deixe de fora kits, impressoras, filamentos e arquivos para imprimir.
+Responda só com este JSON, sem nada antes nem depois:
+{"termo":"2 a 4 palavras em português para procurar na loja","itens":[{"nome":"nome curto do anúncio","preco":46.54,"loja":"Elo7","detalhe":"15 cm, PLA","impressa":true,"url":"https://…"}]}
+Traga até 8 itens, de lojas diferentes se der. "detalhe" é só o tamanho ou o material, ou fica vazio. "url" é a página onde você viu o preço. "impressa" só é true quando o anúncio diz que é impressão 3D. Se não achar nenhuma parecida com preço, mande "itens":[].`;
+
+  function entender({ text, sources }) {
+    let d = null;
+    for (let i = text.indexOf("{"); i >= 0 && !d; i = text.indexOf("{", i + 1)) try { d = JSON.parse(text.slice(i, text.lastIndexOf("}") + 1)); } catch { /* tenta da próxima chave */ }
+    const achados = new Set((sources || []).map(s => dominio(s.url)).filter(Boolean)), vistos = new Set();
+    const itens = [].concat(d?.itens || []).map(x => {
+      const url = String(x?.url ?? ""), l = L.reconhecer(url);
+      return { nome: curto(x?.nome, 90), preco: Math.round(P.lerNumero(x?.preco) * 100) / 100, loja: l?.loja ? l.nome : curto(x?.loja, 24) || dominio(url), detalhe: curto(x?.detalhe, 50), impressa: x?.impressa === true, url };
+    }).filter(x => { const k = x.nome + x.preco; return x.nome && x.preco >= 1 && x.preco < 1e5 && achados.has(dominio(x.url)) && !vistos.has(k) && vistos.add(k); });
+    return { termo: curto(d?.termo, 60), itens: itens.slice(0, 10) };
+  }
+
+  function mostrarParecidos() {
+    const p = S.peca, t = termoDe(p), b = p.parecidos, q = P.moeda, meu = R.gramas > 0 && R.horas > 0 ? R.preco : 0;
+    if (!foco("termo")) $("termo").value = t;
+    $("lojas").hidden = !t;
+    LOJAS.forEach(([, url], i) => ($("lojas").children[i + 1].href = url(/3d/i.test(t) ? t : t + " 3d")));
+    const l = (b?.itens || []).filter(x => dominio(x.url) && x.preco > 0).sort((x, y) => x.preco - y.preco), n = l.length, abaixo = l.filter(x => x.preco < meu).length, acima = l.filter(x => x.preco > meu).length;
+    const linhas = l.map(x => el("li", {}, el("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, el("b", {}, x.nome), el("small", {}, [x.loja, x.detalhe, x.impressa && "impressa em 3D"].filter(Boolean).join(" · "))), el("strong", {}, q(x.preco))));
+    if (n && meu) linhas.splice(n - acima, 0, el("li", { class: "sua" }, el("b", {}, "A sua peça"), el("strong", {}, q(meu))));
+    $("vendas").replaceChildren(...linhas);
+    $("par-resumo").textContent = !n ? "" : (n > 1 ? `Achei ${n}, de ${q(l[0].preco)} a ${q(l[n - 1].preco)}.` : `Achei uma, por ${q(l[0].preco)}.`)
+      + (!meu ? "" : !abaixo ? " A sua é a mais barata." : !acima ? " A sua é a mais cara." : ` A sua é mais cara que ${abaixo} e mais barata que ${acima}.`);
+    const dia = new Date(b?.quando);
+    $("par-nota").textContent = n ? `Busca por “${b.termo}”${isNaN(dia) ? "" : ` em ${dia.toLocaleDateString("pt-BR")}`}. Confira o preço e o frete no anúncio.` : "";
+  }
+
+  let perguntar = null, busca = null; // busca: o controle da busca em andamento
+  const ligarBusca = async () => { try { const s = await pedir("sample"); return s && (await s.limits()).webSearch ? s : null; } catch { return null; } };
+  const estadoBusca = (texto, botao, acao) => $("par-estado").replaceChildren(...(texto ? [el("span", {}, texto), ...(botao ? [el("button", { type: "button", class: "leve", onclick: acao }, botao)] : [])] : []));
+  const fimBusca = (texto = "") => { busca = null; $("form-parecidos").classList.remove("lendo"); estadoBusca(texto); };
+  function pararBusca() { busca?.abort(); fimBusca(); }
+  async function procurar() {
+    if (busca) return;
+    const termo = termoDe(S.peca);
+    if (!termo) { estadoBusca("Escreva o nome da peça para procurar."); return $("termo").focus(); }
+    const esta = (busca = new AbortController());
+    $("form-parecidos").classList.add("lendo");
+    estadoBusca("Procurando na internet. Costuma levar até um minuto.", "Parar", pararBusca);
+    const demora = setTimeout(() => busca === esta && estadoBusca("Ainda procurando. Se o Claude pediu permissão, escolha Permitir.", "Parar", pararBusca), 25000);
+    try {
+      const s = await perguntar;
+      if (!s) throw { code: "web_search_unavailable" };
+      const r = entender(await s(pergunta(termo, R.gramas / R.porImpressao), { webSearch: true, signal: esta.signal, cache: false }));
+      if (busca !== esta) return;
+      if (r.itens.length) S.peca.parecidos = { termo: r.termo || termo, quando: new Date().toISOString(), itens: r.itens }; else delete S.peca.parecidos;
+      fimBusca(r.itens.length ? "" : `Não achei preço de “${termo}”. Tente um nome mais comum ou procure direto na loja.`);
+      mostrarParecidos(); rascunho();
+      if (S.id && !S.sujo) mudarPeca(S.id, { parecidos: S.peca.parecidos });
+    } catch (e) {
+      if (busca !== esta) return;
+      const c = e?.code, fora = ["sampling_disabled", "not_declared", "capability_disabled", "capability_removed", "web_search_unavailable"].includes(c);
+      if (fora || c === "not_granted") $("par-buscar").hidden = true;
+      fimBusca(c === "not_granted" ? "A busca precisa da sua permissão para usar o Claude. Recarregue a página para tentar de novo ou procure direto na loja."
+        : fora ? "A busca automática não funciona aqui. Procure direto na loja."
+        : c === "rate_limited" ? "O limite de uso do Claude acabou por enquanto. Tente mais tarde ou procure direto na loja."
+        : c === "session_expired" ? "Entre de novo no Claude e tente outra vez."
+        : "A busca falhou. Tente de novo ou procure direto na loja.");
+    } finally { clearTimeout(demora); }
+  }
+  $("form-parecidos").addEventListener("submit", e => { e.preventDefault(); procurar(); });
+  $("termo").addEventListener("input", e => { if (e.target.value.trim()) S.peca.termo = e.target.value; else delete S.peca.termo; mostrarParecidos(); rascunho(); });
+  $("termo").addEventListener("change", e => (e.target.value = termoDe(S.peca)));
+
   /* ---------- link e arquivo ---------- */
   // A página não abre outros sites: quem lê o modelo é o conector, com a permissão do dono. Sem ele, o link vai pela conversa.
   const CONECTOR = "Leitor 3d";
   let ponte = null, vez = 0, doSite = null; // doSite: o último modelo lido, para trocar de perfil
-  const pedirPonte = async () => { try { return (await window.claude?.use?.("mcp")) || null; } catch { return null; } };
   async function lerNoSite(l) {
-    const mcp = await Promise.race([(ponte ||= pedirPonte()), new Promise(r => setTimeout(r, 10000, null))]);
+    const mcp = await Promise.race([(ponte ||= pedir("mcp")), new Promise(r => setTimeout(r, 10000, null))]);
     if (!mcp) return { falta: "ponte" };
-    try { const r = (await mcp.callTool(CONECTOR, "ler_modelo_3d", { link: l.url })).payload; return { modelo: P.montar(r, cfg()), lido: r }; }
-    catch (e) {
+    try {
+      const x = await mcp.callTool(CONECTOR, "ler_modelo_3d", { link: l.url + "#com-foto" }), r = x.payload, modelo = P.montar(r, cfg()), f = r.fotoDados || x.structuredContent?.fotoDados;
+      if (ehData(f)) modelo.peca.foto = f;
+      return { modelo, lido: r };
+    } catch (e) {
       const c = e?.code, m = c === "tool_error" && e.result?.structuredContent;
-      if (m) return { falta: m.codigo === "rede" ? "tentar" : "dados", texto: String(m.mensagem) };
+      if (m?.codigo) return { falta: m.codigo === "rede" ? "tentar" : "dados", texto: String(m.mensagem) };
       if (["not_granted", "capability_disabled", "capability_removed", "held_export"].includes(c)) return { falta: "ponte" };
       if (["server_not_connected", "server_not_found", "needs_reauth", "selection_required"].includes(c)) return { falta: "conector" };
       if (["not_in_manifest", "consent_required", "approval_required", "blocked_by_policy", "cancelled"].includes(c)) return { falta: "tentar", texto: "A leitura do link não foi permitida." };
-      return { falta: "tentar", texto: `Não consegui ler o ${l.nome} agora.` };
     }
+    return { falta: "tentar", texto: `Não consegui ler o ${l.nome} agora.` };
   }
   $("perfil").addEventListener("change", e => {
     const m = P.montar(doSite, cfg(), "", (doSite.usado = e.target.value)).peca;
@@ -300,10 +381,11 @@
     const copiar = async () => { try { await navigator.clipboard.writeText(l.url); avisar("Link copiado. Agora é só colar na conversa com o Claude."); } catch { avisar("Não consegui copiar. Copie direto do campo."); } };
     let r = {};
     if (l.le) {
-      recado(`Lendo o modelo no ${l.nome}…`);
+      recado(`Lendo o modelo no ${l.nome}…`); $("form-link").classList.add("lendo");
       const demora = setTimeout(() => n === vez && recado(`Ainda lendo no ${l.nome}. Se o Claude pediu permissão, escolha Permitir.`), 8000);
       r = await lerNoSite(l); clearTimeout(demora);
       if (n !== vez) return; // já pediram outro link ou outra peça
+      $("form-link").classList.remove("lendo");
     }
     if (r.modelo) {
       const antes = S;
@@ -332,6 +414,7 @@
       const min = Math.max(1, Math.round(x.segundos / 60)), g = x.filamentos.reduce((s, f) => s + f.gramas, 0);
       ir("calcular");
       usar({ ...nova(), nome: r.nome.slice(0, 90), horas: Math.floor(min / 60), minutos: min % 60, filamentos: x.filamentos.map(f => { const k = P.acharFilamento(c, f); return { id: k.id, tipo: k.tipo, gramas: Math.round(f.gramas * 10) / 10 }; }), ...(malha ? { estimado: true } : {}) });
+      if (r.foto) porFoto(S.peca, r.foto).catch(() => {});
       recado(malha
         ? `O arquivo traz só o modelo, sem fatiar. Pelo volume, estimei ${P.numero(g, 0)} g e ${P.tempo(min / 60)} (2 paredes, 15% de preenchimento). Para o número certo, abra aqui o arquivo já fatiado.`
         : `Li do arquivo fatiado: ${P.numero(g, 1)} g e ${P.tempo(min / 60)}${r.mesas > 1 ? `, somando ${r.mesas} mesas` : ""}.`);
@@ -349,7 +432,6 @@
   });
 
   /* ---------- peças salvas ---------- */
-  const data = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
   function abrir(id) {
     const x = pecas.find(k => k.id === id);
     if (!x) return;
@@ -360,31 +442,45 @@
     const q = semAcento($("busca").value.trim()), c = cfg(), l = pecas.filter(x => !q || semAcento(`${x.p.nome} ${x.p.site || ""}`).includes(q));
     $("ir-pecas").textContent = pecas.length ? `Peças (${pecas.length})` : "Peças";
     $("vazio").hidden = !!l.length;
-    $("vazio").textContent = q && pecas.length ? "Nenhuma peça com esse nome." : modo === "abrindo" ? "Abrindo as suas peças…" : "Nenhuma peça salva ainda. Calcule uma e toque em Salvar peça, ou mande um link na conversa com o Claude.";
+    $("vazio-texto").textContent = q && pecas.length ? "Nenhuma peça com esse nome." : modo === "abrindo" ? "Abrindo as suas peças…" : "Nenhuma peça salva ainda. Calcule uma e toque em Salvar peça, ou mande um link na conversa com o Claude.";
     $("lista").replaceChildren(...l.map(({ id, p }) => {
-      const hoje = P.calcular(p, c), r = p.resultado || hoje, k = p.link ? L.reconhecer(p.link) : null, mudou = Math.abs(hoje.preco - r.preco) > 0.009, dia = p.atualizado ? new Date(p.atualizado) : null;
+      const hoje = P.calcular(p, c), r = p.resultado || hoje, k = p.link ? L.reconhecer(p.link) : null, mudou = Math.abs(hoje.preco - r.preco) > 0.009;
+      const u = urlFoto(p), mini = el("span", { class: "mini" }, u ? el("img", { src: u, alt: "", loading: "lazy", onerror: () => mini.replaceChildren(desenho()) }) : desenho());
       return el("li", {},
-        el("button", { type: "button", class: "nome", onclick: () => abrir(id) }, p.nome || "Peça sem nome"), el("span", { class: "quanto" }, P.moeda(r.preco)),
-        el("p", {}, `Custo ${P.moeda(r.custo)}, lucro ${P.moeda(r.lucro)}. ${P.numero(hoje.gramas, 0)} g, ${P.tempo(hoje.horas)}.${dia && !isNaN(dia) ? " " + data.format(dia) + "." : ""}`),
-        mudou ? el("p", {}, `Com os custos de hoje, sairia por ${P.moeda(hoje.preco)}.`) : null,
-        el("div", { class: "botoes" },
-          el("button", { type: "button", class: "leve", onclick: () => abrir(id) }, "Abrir"),
-          mudou ? el("button", { type: "button", class: "leve", onclick: () => mudarPeca(id, { resultado: resumo(hoje), atualizado: new Date().toISOString() }) }, "Atualizar o preço") : null,
-          el("button", { type: "button", class: "leve", onclick: () => { const d = limpo(p); delete d.criado; delete d.novo; d.nome = `${d.nome || "Peça"} (cópia)`; usar(d); recado(""); ir("calcular"); scrollTo({ top: 0 }); } }, "Duplicar"),
+        el("button", { type: "button", class: "abre", onclick: () => abrir(id) }, mini, el("span", { class: "nome" }, p.nome || "Peça sem nome"), el("span", { class: "quanto" }, P.moeda(r.preco)), el("small", {}, `Lucro de ${P.moeda(r.lucro)}`)),
+        mudou ? el("div", { class: "hoje" }, `Com os custos de hoje, sairia por ${P.moeda(hoje.preco)}.`, el("button", { type: "button", class: "leve", onclick: () => mudarPeca(id, { resultado: resumo(hoje), atualizado: new Date().toISOString() }) }, "Atualizar")) : null,
+        el("details", { class: "menu" }, el("summary", { "aria-label": `Mais opções de ${p.nome || "peça sem nome"}` }, svg("svg", { class: "ico" }, svg("use", { href: "#i-pontos" }))), el("div", {},
+          el("button", { type: "button", onclick: () => { const d = limpo(p); delete d.criado; delete d.novo; d.nome = `${d.nome || "Peça"} (cópia)`; usar(d); recado(""); ir("calcular"); scrollTo({ top: 0 }); } }, "Duplicar"),
           k && /^https?:/.test(k.url) ? el("a", { href: k.url, target: "_blank", rel: "noopener" }, `Ver no ${k.nome}`) : null,
-          el("button", { type: "button", class: "leve", onclick: () => apagar(id) }, "Excluir")));
+          el("button", { type: "button", onclick: () => apagar(id) }, "Excluir"))));
     }));
   }
   $("busca").addEventListener("input", listar);
+  addEventListener("click", e => { for (const d of document.querySelectorAll(".menu[open]")) if (!d.contains(e.target)) d.open = false; });
+  addEventListener("keydown", e => { const d = e.key === "Escape" && document.querySelector(".menu[open]"); if (d) { d.open = false; d.firstChild.focus(); } });
 
   const resumo = r => ({ preco: r.preco, custo: Math.round(r.custo * 100) / 100, lucro: Math.round(r.lucro * 100) / 100 });
+  let salvando = false;
   async function salvar() {
+    if (salvando) return;
     if (!(R.gramas > 0 && R.horas > 0)) { avisar("Informe o peso e o tempo antes de salvar."); return $(R.gramas > 0 ? "horas" : "gramas").focus(); }
     const agora = new Date().toISOString(), p = limpo(S.peca), id = S.id || novoId();
     delete p.exemplo;
     Object.assign(p, { nome: (p.nome || "").trim() || "Peça sem nome", lucro: R.margem, canal: R.canal.id, arredondar: p.arredondar || cfg().arredondar, resultado: resumo(R), novo: false, criado: p.criado || agora, atualizado: agora });
     S.peca = p; S.id = id; S.sujo = false; recado(""); preencher(); rascunho();
-    if (await gravarPeca(id, p)) avisar("Peça salva.", "Ver peças", () => ir("pecas"));
+    const d = limpo(p), antiga = pecas.find(x => x.id === id)?.p.foto;
+    let fim = "Peça salva.";
+    if (ehData(d.foto)) {
+      salvando = true; avisar("Salvando…");
+      if (modo === "abrindo") await pronto;
+      const f = modo === "local" ? d.foto : await subirFoto(d.foto);
+      salvando = false;
+      if (!f) { delete d.foto; fim = "Salvei a peça, mas a foto não subiu. Toque em salvar para tentar de novo."; }
+      else { if (S.id === id && S.peca.foto === d.foto) { S.peca.foto = f; rascunho(); } d.foto = f; }
+    }
+    if (!(await gravarPeca(id, d))) return;
+    avisar(fim, "Ver peças", () => ir("pecas"));
+    if (d.foto && antiga !== d.foto) largarFoto(antiga);
   }
   $("salvar").addEventListener("click", salvar);
   $("b-salvar").addEventListener("click", salvar);
@@ -393,6 +489,7 @@
     if (!x || !(await gravarPeca(id, null))) return;
     if (S.id === id) { S.id = null; mostrar(); rascunho(); }
     avisar(`${x.p.nome} foi excluída.`, "Desfazer", () => gravarPeca(id, x.p));
+    setTimeout(largarFoto, 10000, x.p.foto); // depois do prazo de desfazer
   }
   const mudarPeca = (id, m) => { const x = pecas.find(k => k.id === id); return x && gravarPeca(id, { ...x.p, ...m }); };
 
@@ -445,7 +542,7 @@
     $("c-filamentos").replaceChildren(...l.map(f => el("div", { class: "item", style: "grid-template-columns:1fr 156px 40px" },
       el("span", { class: "caixa" }, el("input", { "aria-label": "Nome do filamento", maxlength: 40, value: f.nome, onchange: e => { const nome = e.target.value.trim() || f.nome; e.target.value = nome; troca(f.id, { nome, tipo: P.familia(nome) }); listasCustos(); } })),
       el("span", { class: "caixa" }, el("i", {}, "R$"), el("input", { inputmode: "decimal", "aria-label": `Preço do quilo de ${f.nome}`, value: reais(f.precoKg), onchange: e => { const v = lido(e.target.value); e.target.value = reais(v); troca(f.id, { precoKg: v }, "fil:" + f.id); } }), el("i", {}, "o kg")),
-      l.length > 1 ? el("button", { type: "button", class: "tira", "aria-label": `Tirar ${f.nome}`, onclick: () => { const antes = cfg().filamentos; mudar({ filamentos: antes.filter(x => x.id !== f.id) }); preencherCustos(); custosFilamentos(); avisar(`${f.nome} saiu da lista.`, "Desfazer", () => { mudar({ filamentos: antes }); preencherCustos(); custosFilamentos(); }); } }) : null)));
+      l.length > 1 ? el("button", { type: "button", class: "tira-fora", "aria-label": `Tirar ${f.nome}`, onclick: () => { const antes = cfg().filamentos; mudar({ filamentos: antes.filter(x => x.id !== f.id) }); preencherCustos(); custosFilamentos(); avisar(`${f.nome} saiu da lista.`, "Desfazer", () => { mudar({ filamentos: antes }); preencherCustos(); custosFilamentos(); }); } }) : null)));
   }
   function custosCanais() {
     const l = cfg().canais, um = id => cfg().canais.find(c => c.id === id), troca = (id, m) => mudar({ canais: cfg().canais.map(c => (c.id === id ? { ...c, ...m } : c)) });
@@ -463,7 +560,7 @@
             campo("Preço até", f.ate ? reais(f.ate) : "", "", "R$", v => faixa(j, "ate", v || null)),
             campo("Taxa", dec(f.taxa), "%", "", v => faixa(j, "taxa", Math.min(95, v))),
             campo("Por venda", reais(f.fixo), "", "R$", v => faixa(j, "fixo", v)),
-            c.faixas.length > 1 ? el("button", { type: "button", class: "tira", "aria-label": "Tirar esta faixa", onclick: () => refaz(um(c.id).faixas.filter((_, k) => k !== j)) }) : null)),
+            c.faixas.length > 1 ? el("button", { type: "button", class: "tira-fora", "aria-label": "Tirar esta faixa", onclick: () => refaz(um(c.id).faixas.filter((_, k) => k !== j)) }) : null)),
           el("p", { class: "dica" }, "Deixe “Preço até” vazio na última faixa, que vale para os preços maiores."),
           el("div", { class: "botoes", style: "display:flex;gap:0 20px;flex-wrap:wrap" },
             el("button", { type: "button", class: "leve", onclick: () => refaz([...um(c.id).faixas, { ate: null, taxa: 0, fixo: 0 }]) }, "Adicionar faixa de preço"),
@@ -491,17 +588,15 @@
   });
 
   /* ---------- telas ---------- */
-  const TITULOS = { calcular: "Quanto cobrar por esta peça?", pecas: "Peças calculadas", custos: "Meus custos" };
+  const TELAS = ["calcular", "pecas", "custos"];
   function ir(t) { if (location.hash !== "#" + t) location.hash = t; else trocar(); }
   function trocar() {
     const t = location.hash.slice(1), antes = tela;
-    tela = TITULOS[t] ? t : "calcular";
-    for (const k in TITULOS) $(k).hidden = k !== tela;
-    $("titulo").textContent = TITULOS[tela];
-    $("form-link").hidden = tela !== "calcular"; $("recado").style.display = tela === "calcular" ? "" : "none";
+    tela = TELAS.includes(t) ? t : "calcular";
+    for (const k of TELAS) $(k).hidden = k !== tela;
     for (const a of document.querySelectorAll("nav a")) if (a.hash === "#" + tela) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     if (tela === "custos") preencherCustos();
-    if (tela === "pecas") listar();
+    if (tela === "pecas") { listar(); if (/Ver peças$/.test($("aviso").textContent)) $("aviso").hidden = true; }
     if (tela === "calcular" && antes !== tela) preencher();
     if (antes !== tela) scrollTo({ top: 0 });
     barra();
@@ -567,7 +662,8 @@
     if (r?.peca?.filamentos?.length) S = { se: "", id: null, sujo: false, ...r };
     preencher(); trocar(); listar();
     if (S.peca.exemplo) recado("Este vaso é um exemplo. Mude os números ou cole o link do seu modelo.");
-    ligar(); ponte = pedirPonte();
+    ligar(); ponte = pedir("mcp"); perguntar = ligarBusca();
+    perguntar.then(s => ($("par-buscar").hidden = !s));
   }
   window.claude?.hot?.snapshot?.(() => S);
   if (window.claude?.hot?.ready) window.claude.hot.ready(comecar); else comecar(window.claude?.hot?.data ?? {});

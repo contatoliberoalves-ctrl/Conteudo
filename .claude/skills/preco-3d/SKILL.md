@@ -1,9 +1,9 @@
 ---
 name: preco-3d
-description: Calcula o preço de venda de uma peça impressa em 3D a partir do link do modelo (MakerWorld, Printables, MakerOnline), de um anúncio de loja, de um arquivo fatiado ou do peso e do tempo, e guarda a peça no aplicativo "Preço da peça 3D" do usuário. Use quando o usuário mandar o link de um modelo ou produto 3D, pedir "quanto cobrar", "calcula o preço dessa peça" ou quiser mudar o aplicativo.
+description: Calcula o preço de venda de uma peça impressa em 3D a partir do link do modelo (MakerWorld, Printables, MakerOnline), de um anúncio de loja, de um arquivo fatiado ou do peso e do tempo, e guarda a peça no aplicativo "3d Gran" do usuário. Use quando o usuário mandar o link de um modelo ou produto 3D, pedir "quanto cobrar", "calcula o preço dessa peça" ou quiser mudar o aplicativo.
 ---
 
-# Preço da peça 3D
+# 3d Gran: o preço da peça impressa em 3D
 
 Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9bed-4f84-b800-f287e585b178`), código em `aplicativos/preco-3d/`. O dono usa uma **Anycubic Kobra X com PETG**. A página não abre outros sites: quem lê o link colado nela é o conector **Leitor 3d** (função `preco-3d` no Supabase do dono, veja "O conector"). Link mandado na conversa segue os passos abaixo: o Claude calcula e grava a peça no banco da página, onde ela aparece na hora.
 
@@ -12,12 +12,13 @@ Aplicativo: https://claude.ai/artifact/UYx6BqnwCPitoEz6QSndMh (slug `df1cc031-9b
 1. Leia os custos do dono: `db_get` (servidor claude-artifacts) com o slug e `path: config/geral`. Se existir, grave o `data` num JSON no scratchpad; se não existir, ele ainda não mudou nada e valem os valores de partida.
 2. Calcule:
    ```bash
-   node aplicativos/preco-3d/link.mjs "LINK" --nome "Nome em português" --config config.json --doc peca.json --perfis
+   node aplicativos/preco-3d/link.mjs "LINK" --nome "Nome em português" --config config.json --doc peca.json --foto capa.webp --perfis
    ```
    Sem `config/geral`, tire o `--config`. O nome vem do site em inglês ou chinês: passe um nome curto em português.
 3. Confira o perfil escolhido. A ordem é: o perfil do próprio link, um feito para a impressora do dono, o padrão do autor ou o mais usado. Se o modelo tiver tamanhos ou versões muito diferentes (veja o `--perfis`), diga qual foi usado e o preço das outras.
-4. Grave no aplicativo: `db_write`, `op: set`, `path: pecas/<id>` (id novo, só letras, números e hífen), `data` = conteúdo de `peca.json`. O documento já vem com `novo: true`, que faz a página abrir a peça sozinha ou avisar que ela chegou.
-5. Responda curto: preço, custo e lucro, peso e tempo usados (e que foram ajustados de PLA para PETG, se foram) e o link do aplicativo. Se `Atenção` apareceu na saída, diga que parte do peso é estimativa. Se o dono ainda não trocou os valores médios, lembre que o preço sai de médias.
+4. Veja o preço das parecidas: com o WebSearch, ache até 8 peças parecidas à venda no Brasil (mesma função e mesmo tema, de preferência impressas em 3D; "elo7" na busca ajuda) e ponha em `peca.json`: `"parecidos": {"termo": "vaso decorativo", "quando": "<data ISO>", "itens": [{"nome", "preco", "loja", "detalhe", "impressa", "url"}]}`. Só entra preço visto no resultado da busca, com o endereço da página dele.
+5. Grave no aplicativo: suba a `capa.webp` com `upload_asset` e ponha o `opaque_id` dela no campo `foto` do `peca.json`; depois `db_write`, `op: set`, `path: pecas/<id>` (id novo, só letras, números e hífen), `data` = conteúdo de `peca.json`. O documento já vem com `novo: true`, que faz a página abrir a peça sozinha ou avisar que ela chegou.
+6. Responda curto: preço, custo e lucro, a faixa de preço das parecidas, peso e tempo usados (e que foram ajustados de PLA para PETG, se foram) e o link do aplicativo. Se `Atenção` apareceu na saída, diga que parte do peso é estimativa. Se o dono ainda não trocou os valores médios, lembre que o preço sai de médias.
 
 ## Site sem peso e tempo
 
@@ -34,16 +35,22 @@ O site costuma mostrar PLA em impressora Bambu. A conversão para PETG soma 2% n
 
 ## O conector
 
-`funcao.ts` é um servidor MCP com uma ferramenta só de leitura, `ler_modelo_3d({ link })`: abre o site do modelo e devolve os perfis de impressão. Não usa banco nem guarda nada; a escolha do perfil e o preço são feitos na página, com os custos do dono (`Preco3D.montar`).
+`funcao.ts` é um servidor MCP com uma ferramenta só de leitura, `ler_modelo_3d({ link })`: abre o site do modelo e devolve os perfis de impressão e o endereço da capa. Com `#com-foto` no fim do link, que é como a página chama, a capa reduzida vem junto em `fotoDados` (a página não abre imagem de outro site); na conversa, deixe sem, para a resposta ficar curta. Não usa banco nem guarda nada; a escolha do perfil e o preço são feitos na página, com os custos do dono (`Preco3D.montar`).
 
 - Fica no projeto do Supabase onde roda o `promo-bot`, com `verify_jwt: false`: quem protege é a chave no fim do endereço. No código vai só o SHA-256 dela. Endereço, chave e ref do projeto nunca vão para o repositório; quem tem o endereço é o dono, no conector dele em claude.ai/customize/connectors.
-- O nome do conector tem de ser exatamente `Leitor 3d` (d minúsculo, como o dono cadastrou): a página o chama por esse nome (`CONECTOR` em `tela.js`) e ele está na declaração `mcp` do artefato (`declare_capabilities`, sempre junto com `db`).
+- O nome do conector tem de ser exatamente `Leitor 3d` (d minúsculo, como o dono cadastrou): a página o chama por esse nome (`CONECTOR` em `tela.js`) e ele está na declaração do artefato.
 - Mudou `funcao.ts`, `sites.mjs` ou `links.js`? Publique de novo com `deploy_edge_function` (nome `preco-3d`, entrada `funcao.ts`, os três arquivos). Chave nova: gere outra, troque o `CHAVE` pelo SHA-256 dela, publique e passe o endereço novo ao dono.
 - Teste local: copie os três arquivos para uma pasta e rode `deno run --allow-net --allow-env funcao.ts`.
 - O MakerOnline às vezes trava ou dá 503; a função tenta três vezes. Site que passar a recusar (403) não se contorna: o link vai pela conversa ou os números são digitados.
 
+## Peças parecidas à venda
+
+A página pergunta ao Claude de quem está usando (`sample` com `webSearch`), só quando a pessoa toca em "Ver preços", e isso gasta o limite do plano dela. A pergunta está em `pergunta`, no `tela.js`; `entender` descarta o anúncio sem preço ou de um site que não está nas fontes da pesquisa. Onde a pesquisa não existe, o botão some e ficam os atalhos das lojas. Mudou a pergunta? Teste antes com uma peça de verdade: a primeira versão trazia luminária qualquer no lugar de água-viva.
+
 ## Mudar o aplicativo
 
+- A declaração do artefato (`declare_capabilities`) vai sempre inteira: `{"db": {}, "assets": {}, "sample": {"webSearch": true}, "mcp": {"servers": [{"server": "Leitor 3d", "tools": ["ler_modelo_3d"]}]}}`.
+- A foto da peça fica nos arquivos da página (`assets`) e o campo `foto` guarda só o id. A logo do dono (`logo-grafite.svg` e `logo-laranja.svg`, uma cor em cada, usadas como máscara) não vai para o git: a cópia está no artefato e continua lá quando a publicação não cita os dois arquivos. As cores do aplicativo saem dela.
 - `index.html` (página e estilo), `tela.js` (telas e banco), `calculo.js` (a conta, a escolha do perfil e os valores de partida, em `PADRAO`), `links.js` (reconhece o link) e `leitor.js` (arquivos) vão para o artefato; `sites.mjs` lê os sites e serve ao conector e ao `link.mjs`, que roda aqui.
 - Publique sempre no mesmo artefato: `list_files` e depois `publish_files` com o `slug` e a `base_version`, mandando só os arquivos que mudaram. O banco (`config/geral` e `pecas/<id>`) não se perde. Nunca apague nem sobrescreva `config/geral`: são os números do dono.
 - Preços de peças, nomes de clientes e custos do dono ficam no banco da página, nunca no repositório, que é público.

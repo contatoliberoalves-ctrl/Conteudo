@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Preço a partir do link de um modelo 3D.
-     node aplicativos/preco-3d/link.mjs LINK [--nome "Vaso espiral"] [--config config.json] [--doc saida.json] [--perfis]
+     node aplicativos/preco-3d/link.mjs LINK [--nome "Vaso espiral"] [--config config.json] [--doc saida.json] [--foto capa.webp] [--perfis]
    --config  documento `config/geral` do aplicativo (os custos do dono); sem ele, valem os valores de partida
    --doc     grava a peça pronta para a coleção `pecas` do aplicativo
+   --foto    baixa a foto de capa (suba com upload_asset e ponha o id no campo `foto` da peça)
    --perfis  lista os perfis de impressão que o site oferece (para escolher outro, use o link com #profileId-…) */
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -12,8 +13,8 @@ import { lerSite } from "./sites.mjs";
 
 const rodar = promisify(execFile), { montar, moeda, tempo, numero } = globalThis.Preco3D;
 const args = process.argv.slice(2), valor = n => { const i = args.indexOf(n); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
-const nome = valor("--nome"), config = valor("--config"), doc = valor("--doc"), listar = args.includes("--perfis"), link = args.find(a => !a.startsWith("--"));
-if (!link) { console.error("Uso: node aplicativos/preco-3d/link.mjs LINK [--nome …] [--config …] [--doc …] [--perfis]"); process.exit(2); }
+const nome = valor("--nome"), config = valor("--config"), doc = valor("--doc"), foto = valor("--foto"), listar = args.includes("--perfis"), link = args.find(a => !a.startsWith("--"));
+if (!link) { console.error("Uso: node aplicativos/preco-3d/link.mjs LINK [--nome …] [--config …] [--doc …] [--foto …] [--perfis]"); process.exit(2); }
 
 // curl em vez de fetch: respeita o proxy e os certificados do ambiente
 async function buscar(url, corpo) {
@@ -38,4 +39,8 @@ try {
     const agora = new Date().toISOString(), c = v => Math.round(v * 100) / 100;
     writeFileSync(doc, JSON.stringify({ ...p, novo: true, criado: agora, atualizado: agora, resultado: { preco: q.preco, custo: c(q.custo), lucro: c(q.lucro) } }, null, 1)); console.log("Documento da peça em " + doc);
   }
+  if (foto) try {
+    if (!r.foto) throw 0;
+    await rodar("curl", ["-sS", "--fail", "--max-time", "15", "--max-filesize", "3000000", "-A", "Mozilla/5.0 (compatible; curl)", "-o", foto, "--", r.foto]); console.log("Foto em " + foto);
+  } catch { console.log("O site não entregou a foto."); }
 } catch (e) { console.error(`Não deu: ${e.message}`); process.exit(1); }
