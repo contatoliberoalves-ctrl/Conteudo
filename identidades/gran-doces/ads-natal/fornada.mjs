@@ -45,20 +45,20 @@ const itens = [
       <div style="margin-top:${st ? 54 : 40}px"><div style="transform:scale(${st ? 1.35 : 1.2});transform-origin:center top">${pedido(C.vm, '#fff', 'Garanta o seu')}</div></div>
     </div>`) },
   // Últimas unidades com foto: panetone inteiro no alto (foto em bloco, sem texto por cima), carimbo girando
-  // "saiu do forno", título vazado + cheio embaixo e barra de estoque quase no fim.
+  // "encomende o seu", título vazado + cheio embaixo e barra de estoque quase no fim.
   { id: 'ultimas-foto', fn: (w, h, st) => {
     const sel = (r, txt) => `<svg viewBox="0 0 200 200" style="width:${r}px;height:${r}px"><defs><path id="cc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
       <circle cx="100" cy="100" r="98" fill="${C.vm}"/><circle cx="100" cy="100" r="88" fill="none" stroke="${C.ou}" stroke-width="2" stroke-dasharray="3 5"/>
-      <text font-family="Anton" font-size="21" letter-spacing="3.2" fill="${C.ou}"><textPath href="#cc">${txt}</textPath></text>
-      <text x="100" y="118" text-anchor="middle" font-size="54">🔥</text></svg>`;
+      <text font-family="Anton" font-size="17.5" letter-spacing="1.6" fill="${C.ou}"><textPath href="#cc">${txt}</textPath></text>
+      <text x="100" y="118" text-anchor="middle" font-size="54">🎁</text></svg>`;
     const fh = st ? 1000 : 640;
     return pg(w, h, `background:${C.vi3};color:${C.cr}`, `
     <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;${bg(FOTO.dubai, st ? 'center 58%' : 'center 52%')}"></div>
     <div style="position:absolute;left:0;right:0;top:0;height:${fh}px;background:linear-gradient(180deg,rgba(63,6,16,.5) 0%,rgba(63,6,16,0) 22%,rgba(63,6,16,0) 70%,${C.vi3} 100%)"></div>
     <div style="position:absolute;top:${T(st) - 10}px;left:64px">${marca(C.cr, st ? 40 : 34)}</div>
-    <div style="position:absolute;top:${fh - (st ? 220 : 190)}px;right:56px;transform:rotate(12deg)">${sel(st ? 250 : 210, 'SAIU DO FORNO • SAIU DO FORNO • ')}</div>
+    <div style="position:absolute;top:${fh - (st ? 350 : 250)}px;right:56px;transform:rotate(12deg)">${sel(st ? 250 : 210, 'ENCOMENDE O SEU • ENCOMENDE O SEU • ')}</div>
     <div style="position:absolute;left:64px;right:64px;top:${fh - (st ? 70 : 60)}px">
-      <div class="cav" style="font-size:${st ? 82 : 66}px;color:${C.ou};line-height:1">Fornada de panetones</div>
+      <div class="cav" style="font-size:${st ? 70 : 66}px;color:${C.ou};line-height:1;white-space:nowrap">Fornada de panetones <span style="background:${C.vm};color:#fff;border-radius:12px;padding:0 .22em">de amanhã</span></div>
       <div style="display:flex;align-items:baseline;gap:${st ? 0 : 26}px;flex-wrap:wrap;margin-top:${st ? 40 : 30}px">
         <div class="ant" style="font-size:${st ? 236 : 196}px;color:transparent;-webkit-text-stroke:${st ? 3 : 2.5}px ${C.cr}">Últimas</div>
         <div class="ant" style="font-size:${st ? 236 : 196}px;color:${C.ou}">unidades</div>
