@@ -13,7 +13,7 @@ Site estático, sem compilação. Para abrir: `cd vereda && python3 -m http.serv
 - `scripts/`: refaz os dados, em ordem: `baixar.sh`, `1_` a `7_` (com `VEREDA_FONTES=/pasta/das/fontes`). O `7_glosas.py` roda sempre depois do `2_lexico.py`.
 
 ## Identidade
-Fundo branco, tinta quase preta e um azul só (`#1d3f7a`); quem traz cor são as fotografias dos lugares bíblicos. Símbolo: Bíblia aberta com um caminho na dobra (`marca/icone.svg`). Letras: Hanken Grotesk (títulos e interface), Literata (leitura), Noto Serif Hebrew. Nada de panorama ilustrado, cor por seção ou cantos irregulares: o usuário achou infantil. Gráficos numa cor só, com tabela equivalente. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: `scripts/pacote.py` monta essa pasta e junta os JSON pequenos (498 no total hoje).
+Fundo branco, tinta quase preta e um azul só (`#1d3f7a`); quem traz cor são as fotografias dos lugares bíblicos. Símbolo: Bíblia aberta com um caminho na dobra (`marca/icone.svg`). Letras: Hanken Grotesk (títulos e interface), Literata (leitura), Noto Serif Hebrew. Nada de panorama ilustrado, cor por seção ou cantos irregulares: o usuário achou infantil. Gráficos numa cor só, com tabela equivalente. O movimento desliga com `prefers-reduced-motion`. O fundo é sempre branco; o escuro só entra quando a pessoa escolhe no botão (`data-tema=escuro`), nunca pelo tema do sistema. O artifact aceita 511 arquivos: `scripts/pacote.py` monta essa pasta e junta os JSON pequenos (499 no total hoje).
 
 ## Dados do usuário
 Três situações, a mesma interface (`estado.js`):

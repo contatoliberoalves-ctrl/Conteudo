@@ -4,7 +4,7 @@ Deixa de fora o que só serve à hospedagem própria e junta os JSON pequenos de
 import json, re, shutil, sys
 from pathlib import Path
 R, S = Path(__file__).resolve().parent.parent, Path(sys.argv[1])
-FORA = {'README.md', 'sw.js', 'vercel.json', '.vercelignore', 'js/caminho.js', 'fotos/amarna.webp', 'marca/icone.svg'}
+FORA = {'README.md', 'sw.js', 'vercel.json', '.vercelignore', 'js/caminho.js', 'marca/icone.svg'}
 JUNTA = {p.name: 'pacote' for p in (R / 'dados').glob('*.json') if p.stat().st_size < 60_000}
 JUNTA |= {p.relative_to(R / 'dados').as_posix(): 'curtos' for l in ('oba', 'phm', '2jn', '3jn', 'jud') for p in (R / 'dados/biblia').glob(f'*/{l}.json')} # livros de um capítulo
 n = 0
