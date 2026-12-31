@@ -1,0 +1,443 @@
+{
+  "id": "remedios-livre",
+  "nome": "Remédios constitucionais",
+  "arquivo": "Podconst-Remedios-Constitucionais",
+  "capa": {
+    "tema": "dicas",
+    "pre": "Dicas de Constitucional",
+    "titulo": [
+      "Remédios",
+      "constitucionais"
+    ],
+    "sub": "Habeas corpus, mandado de segurança, habeas data, mandado de injunção e ação popular: quando cabe cada um e onde a banca prepara a armadilha.",
+    "chips": [
+      "CF, art. 5º, LXVIII a LXXIII",
+      "5 partes",
+      "3 questões comentadas"
+    ]
+  },
+  "missao": "Sair daqui sabendo **escolher o remédio certo em 10 segundos**: ler o caso, achar o direito violado e bater o olho em quem pode entrar com a ação. É assim que esse tema aparece na prova.",
+  "aviso": "Material de revisão do Desafio Reta Final OAB 48. Confira sempre o texto atualizado da Constituição e das leis citadas.",
+  "fim": "Releia as dicas numeradas na véspera, refaça as questões que errou e marque os checkpoints. Remédio constitucional é ponto certo: quem domina a tabela da Parte 1 já sai na frente.",
+  "blocos": [
+    {
+      "tipo": "secao",
+      "n": 1,
+      "titulo": "O mapa dos remédios",
+      "sub": "Antes dos detalhes, a visão de cima: qual direito cada ação protege."
+    },
+    {
+      "tipo": "texto",
+      "texto": [
+        "Os remédios constitucionais são **ações** que a própria Constituição criou para proteger direitos quando o Estado (ou quem age em nome dele) falha. Quase toda questão sobre o tema se resolve com uma pergunta: [[qual direito foi violado?]]"
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Os seis remédios em uma tabela",
+      "cab": [
+        "Remédio",
+        "Protege",
+        "Base"
+      ],
+      "larguras": [
+        "1.2fr",
+        "2.6fr",
+        "1fr"
+      ],
+      "linhas": [
+        [
+          "Habeas corpus",
+          "Liberdade de locomoção (ir, vir e permanecer) contra ilegalidade ou abuso de poder",
+          "Art. 5º, LXVIII"
+        ],
+        [
+          "Mandado de segurança",
+          "Direito líquido e certo não amparado por habeas corpus ou habeas data",
+          "Art. 5º, LXIX"
+        ],
+        [
+          "MS coletivo",
+          "O mesmo, em defesa de interesses de um grupo, por legitimados específicos",
+          "Art. 5º, LXX"
+        ],
+        [
+          "Mandado de injunção",
+          "Exercício de direito constitucional travado pela falta de norma regulamentadora",
+          "Art. 5º, LXXI"
+        ],
+        [
+          "Habeas data",
+          "Conhecimento e retificação de informações sobre a própria pessoa em bancos de dados públicos",
+          "Art. 5º, LXXII"
+        ],
+        [
+          "Ação popular",
+          "Patrimônio público, moralidade administrativa, meio ambiente e patrimônio histórico e cultural",
+          "Art. 5º, LXXIII"
+        ]
+      ],
+      "nota": "O mandado de segurança é **residual**: só entra quando não couber habeas corpus nem habeas data."
+    },
+    {
+      "tipo": "mnemonico",
+      "titulo": "Os dois [[H]] são de graça",
+      "itens": [
+        [
+          "H",
+          "Habeas corpus",
+          "gratuito (art. 5º, LXXVII)"
+        ],
+        [
+          "H",
+          "Habeas data",
+          "gratuito (art. 5º, LXXVII)"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Gratuidade: **habeas corpus e habeas data são gratuitos** (art. 5º, LXXVII). Na ação popular, o autor fica **isento de custas e sucumbência, salvo comprovada má-fé** (art. 5º, LXXIII). São regras diferentes: não troque uma pela outra."
+      ]
+    },
+    {
+      "tipo": "checkpoint",
+      "itens": [
+        "Sei qual direito cada remédio protege",
+        "Sei por que o MS é residual",
+        "Sei quais remédios são gratuitos",
+        "Sei a regra de custas da ação popular"
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 2,
+      "titulo": "Habeas corpus",
+      "sub": "O remédio da liberdade de ir e vir."
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXVIII",
+      "texto": "conceder-se-á habeas corpus sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder;",
+      "traducao": "cabe quando a pessoa **já está** presa ou constrangida (habeas corpus repressivo ou liberatório) e quando **está ameaçada** de ser (habeas corpus preventivo, que gera o salvo-conduto)."
+    },
+    {
+      "tipo": "regra",
+      "ref": "Lei 8.906/1994, art. 1º, § 1º",
+      "texto": [
+        "**Qualquer pessoa** pode impetrar habeas corpus, em favor de si ou de outra pessoa, **sem advogado**: a impetração de habeas corpus não é atividade privativa da advocacia."
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "**Pena só de multa não abre habeas corpus.** Se a única pena prevista ou aplicada é a multa, não há risco à liberdade de locomoção (Súmula 693 do STF)."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "E as punições disciplinares militares?",
+      "texto": [
+        "O art. 142, § 2º, diz que **não cabe habeas corpus em relação a punições disciplinares militares**. O STF, porém, admite o habeas corpus para examinar a **legalidade** da punição (por exemplo, se a autoridade era competente e se a pena estava prevista), nunca o mérito."
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Viu **liberdade de locomoção** no caso? Pense primeiro em habeas corpus. Viu prisão por causa de **multa**? Descarte o habeas corpus."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 3,
+      "titulo": "Mandado de segurança",
+      "sub": "Individual e coletivo: o remédio de prova pronta."
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXIX",
+      "texto": "conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público;",
+      "traducao": "direito **líquido e certo** é o que se prova **de cara, com documentos** (prova pré-constituída). No mandado de segurança não há produção de prova."
+    },
+    {
+      "tipo": "cartoes",
+      "colunas": 3,
+      "itens": [
+        {
+          "titulo": "Prazo",
+          "texto": "**120 dias** contados da ciência do ato impugnado. O prazo é decadencial.",
+          "ref": "Lei 12.016/2009, art. 23"
+        },
+        {
+          "titulo": "Honorários",
+          "texto": "**Não há condenação** em honorários advocatícios no mandado de segurança.",
+          "ref": "Lei 12.016/2009, art. 25"
+        },
+        {
+          "titulo": "Efeitos financeiros",
+          "texto": "Não alcançam período anterior à impetração: o passado se cobra pela via própria.",
+          "ref": "Súmula 271 do STF"
+        }
+      ]
+    },
+    {
+      "tipo": "pegadinha",
+      "rotulo": "Três súmulas que a banca adora",
+      "texto": [
+        "Não cabe mandado de segurança **contra lei em tese** (Súmula 266 do STF).",
+        "O mandado de segurança **não substitui ação de cobrança** (Súmula 269 do STF).",
+        "Concessão de MS **não produz efeitos patrimoniais pretéritos** (Súmula 271 do STF)."
+      ]
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXX",
+      "texto": "o mandado de segurança coletivo pode ser impetrado por: a) partido político com representação no Congresso Nacional; b) organização sindical, entidade de classe ou associação legalmente constituída e em funcionamento há pelo menos um ano, em defesa dos interesses de seus membros ou associados;"
+    },
+    {
+      "tipo": "comparar",
+      "titulo": "Quem pode impetrar o MS coletivo",
+      "lados": [
+        {
+          "nome": "Partido político",
+          "sub": "alínea a",
+          "itens": [
+            "Precisa ter **representação no Congresso Nacional**",
+            "Basta um parlamentar, em qualquer das Casas"
+          ]
+        },
+        {
+          "nome": "Sindicato, entidade de classe, associação",
+          "sub": "alínea b",
+          "itens": [
+            "Legalmente constituídos e em funcionamento",
+            "Para o STF, o requisito de **um ano** vale para as **associações**",
+            "Atuam em defesa dos **membros ou associados**"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "regra",
+      "ref": "Súmulas 629 e 630 do STF",
+      "texto": [
+        "A entidade de classe impetra o MS coletivo **sem autorização** dos associados (Súmula 629) e pode fazê-lo **mesmo que o interesse seja de só uma parte** da categoria (Súmula 630)."
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "texto": [
+        "Associação de servidores criada há **oito meses** impetra MS coletivo contra ato do governador. A impetração não preenche o requisito constitucional: a associação ainda não tem **um ano de funcionamento** (art. 5º, LXX, b)."
+      ]
+    },
+    {
+      "tipo": "radar",
+      "titulo": "Como o tema costuma aparecer",
+      "texto": [
+        "O enunciado descreve o legitimado e muda um detalhe: partido **sem** representação no Congresso, associação com **menos de um ano**, ou exige autorização dos associados. Leia o legitimado com lupa."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 4,
+      "titulo": "Habeas data e mandado de injunção",
+      "sub": "Um protege seus dados; o outro destrava um direito sem lei."
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXXII",
+      "texto": "conceder-se-á habeas data: a) para assegurar o conhecimento de informações relativas à pessoa do impetrante, constantes de registros ou bancos de dados de entidades governamentais ou de caráter público; b) para a retificação de dados, quando não se prefira fazê-lo por processo sigiloso, judicial ou administrativo;",
+      "traducao": "o habeas data serve para **conhecer** e **corrigir** dados **sobre o próprio impetrante**. A Lei 9.507/1997 acrescenta a **anotação** de contestação ou explicação sobre dado verdadeiro mas controvertido (art. 7º, III)."
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "Sem pedido administrativo antes, **não cabe habeas data**: é preciso provar a **recusa** da informação (Súmula 2 do STJ e Lei 9.507/1997, art. 8º, parágrafo único)."
+      ]
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXXI",
+      "texto": "conceder-se-á mandado de injunção sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania;",
+      "traducao": "o direito existe na Constituição, mas **depende de uma lei que não foi feita**. O mandado de injunção ataca essa omissão no caso concreto."
+    },
+    {
+      "tipo": "tabela",
+      "titulo": "Mandado de injunção na Lei 13.300/2016",
+      "cab": [
+        "Ponto",
+        "O que a lei diz"
+      ],
+      "larguras": [
+        "1fr",
+        "2.6fr"
+      ],
+      "linhas": [
+        [
+          "Decisão",
+          "Reconhecida a mora, o juiz dá **prazo razoável** para a edição da norma e fixa as condições para o exercício do direito se o prazo não for cumprido (art. 8º)"
+        ],
+        [
+          "Alcance",
+          "Em regra, vale **só para as partes**, podendo ter eficácia ultra partes ou erga omnes quando isso for indispensável ao exercício do direito (art. 9º)"
+        ],
+        [
+          "Coletivo",
+          "Pode ser impetrado por Ministério Público, partido político com representação no Congresso, organização sindical, entidade de classe ou associação em funcionamento há pelo menos um ano e Defensoria Pública (art. 12)"
+        ]
+      ]
+    },
+    {
+      "tipo": "dica",
+      "itens": [
+        "Dado **sobre você** em banco público: **habeas data**. Direito **sem lei** que o regulamente: **mandado de injunção**. Se a questão fala em informação de interesse coletivo ou de terceiro, não é habeas data."
+      ]
+    },
+    {
+      "tipo": "secao",
+      "n": 5,
+      "titulo": "Ação popular",
+      "sub": "O cidadão fiscalizando o patrimônio de todos."
+    },
+    {
+      "tipo": "lei",
+      "ref": "CF, art. 5º, LXXIII",
+      "texto": "qualquer cidadão é parte legítima para propor ação popular que vise a anular ato lesivo ao patrimônio público ou de entidade de que o Estado participe, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural, ficando o autor, salvo comprovada má-fé, isento de custas judiciais e do ônus da sucumbência;",
+      "traducao": "**cidadão** aqui é o **eleitor**: a prova da cidadania se faz com o título eleitoral (Lei 4.717/1965, art. 1º, § 3º)."
+    },
+    {
+      "tipo": "pegadinha",
+      "texto": [
+        "**Pessoa jurídica não pode propor ação popular** (Súmula 365 do STF). O Ministério Público também não propõe a ação, mas pode dar seguimento a ela se o autor desistir (Lei 4.717/1965, art. 9º)."
+      ]
+    },
+    {
+      "tipo": "exemplo",
+      "texto": [
+        "Uma eleitora descobre que a prefeitura vendeu um imóvel público muito abaixo do valor. Ela pode propor ação popular para anular a venda e, se não agir de má-fé, não paga custas nem honorários se perder."
+      ]
+    },
+    {
+      "tipo": "linha",
+      "titulo": "Qual remédio usar? Pergunte nesta ordem",
+      "fases": [
+        {
+          "nome": "1. Liberdade de ir e vir?",
+          "passos": [
+            "Sim: habeas corpus"
+          ]
+        },
+        {
+          "nome": "2. Dados sobre a própria pessoa?",
+          "passos": [
+            "Sim: habeas data",
+            "Antes, pedido administrativo"
+          ]
+        },
+        {
+          "nome": "3. Falta lei para exercer o direito?",
+          "passos": [
+            "Sim: mandado de injunção"
+          ]
+        },
+        {
+          "nome": "4. Ato lesivo ao patrimônio público?",
+          "passos": [
+            "Cidadão: ação popular"
+          ]
+        },
+        {
+          "nome": "5. Nenhum dos anteriores?",
+          "passos": [
+            "Direito líquido e certo",
+            "Mandado de segurança"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "itens": [
+        "Habeas corpus protege a **liberdade de locomoção**, pode ser impetrado **sem advogado** e é **gratuito**.",
+        "Não cabe habeas corpus quando a pena é **só de multa** (Súmula 693 do STF).",
+        "Mandado de segurança exige **prova pré-constituída**, tem prazo de **120 dias** e é **residual**.",
+        "MS coletivo: partido **com representação no Congresso**; associação com **um ano** de funcionamento.",
+        "Habeas data exige **recusa administrativa** prévia e é **gratuito**.",
+        "Mandado de injunção combate a **falta de norma regulamentadora**.",
+        "Ação popular: **só o cidadão eleitor**; pessoa jurídica não (Súmula 365 do STF)."
+      ]
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "A Associação dos Servidores da Saúde do Estado Alfa foi legalmente constituída há oito meses. Inconformada com ato do Secretário de Saúde que suprimiu uma gratificação de todos os seus associados, a entidade pretende impetrar mandado de segurança coletivo. Sobre o caso, assinale a afirmativa correta."
+      ],
+      "opcoes": [
+        "A associação pode impetrar, desde que apresente autorização expressa de cada associado.",
+        "A associação não preenche o requisito constitucional, pois ainda não está em funcionamento há pelo menos um ano.",
+        "A associação pode impetrar, pois o requisito de tempo de funcionamento só se aplica aos partidos políticos.",
+        "Apenas o Ministério Público poderia impetrar o mandado de segurança coletivo no caso.",
+        "A associação deve propor ação popular, pois o ato atinge interesse coletivo."
+      ],
+      "gabarito": "B",
+      "comentario": "O art. 5º, LXX, b, exige que a associação esteja legalmente constituída e em funcionamento há pelo menos um ano. A autorização dos associados é dispensada (Súmula 629 do STF), e a ação popular é exclusiva do cidadão."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "Carlos suspeita que um órgão federal mantém em seu banco de dados informações incorretas a seu respeito. Sem fazer qualquer requerimento ao órgão, procura você, como advogado(a), para impetrar habeas data. Qual é a orientação correta?"
+      ],
+      "opcoes": [
+        "Impetrar imediatamente o habeas data, que dispensa qualquer providência prévia.",
+        "Impetrar mandado de segurança, pois o habeas data só serve para retificar dados.",
+        "Primeiro requerer as informações ao órgão, pois o habeas data exige a prova da recusa.",
+        "Propor ação popular, já que se trata de banco de dados de entidade pública.",
+        "Impetrar habeas data, mas somente após o pagamento das custas iniciais."
+      ],
+      "gabarito": "C",
+      "comentario": "Sem recusa administrativa, falta interesse de agir para o habeas data (Súmula 2 do STJ e Lei 9.507/1997, art. 8º, parágrafo único). Além disso, o habeas data é gratuito (art. 5º, LXXVII)."
+    },
+    {
+      "tipo": "questao",
+      "fonte": "Questão autoral no estilo FGV",
+      "enunciado": [
+        "A sociedade empresária Beta Ltda. tomou conhecimento de contrato firmado pelo Município Gama com evidente prejuízo ao patrimônio público e deseja propor ação popular para anulá-lo. Assinale a afirmativa correta."
+      ],
+      "opcoes": [
+        "A ação é cabível, pois qualquer pessoa, física ou jurídica, pode propor ação popular.",
+        "A ação é cabível, desde que a sociedade comprove a regularidade fiscal.",
+        "A sociedade não tem legitimidade, pois a ação popular só pode ser proposta por cidadão.",
+        "A sociedade deve impetrar mandado de injunção contra o Município.",
+        "A ação é cabível apenas se proposta em conjunto com o Ministério Público."
+      ],
+      "gabarito": "C",
+      "comentario": "O art. 5º, LXXIII, legitima apenas o cidadão, e a Súmula 365 do STF afirma que pessoa jurídica não tem legitimidade para propor ação popular."
+    },
+    {
+      "tipo": "checkpoint",
+      "titulo": "Checkpoint final",
+      "itens": [
+        "Escolho o remédio certo pelo direito violado",
+        "Sei os legitimados do MS coletivo",
+        "Sei quando não cabe habeas corpus",
+        "Sei que o habeas data exige recusa prévia",
+        "Sei quem pode propor ação popular",
+        "Acertei as três questões"
+      ]
+    },
+    {
+      "tipo": "insignia",
+      "id": "radar-constitucional",
+      "nome": "Radar Constitucional",
+      "texto": "Você fechou as cinco partes dos remédios constitucionais e já sabe onde a banca prepara a armadilha."
+    },
+    {
+      "tipo": "anotacoes",
+      "linhas": 6
+    }
+  ],
+  "modo": "livre"
+}

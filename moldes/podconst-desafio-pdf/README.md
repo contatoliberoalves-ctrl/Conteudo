@@ -8,15 +8,19 @@ Arquivos: a logo vai em `marca/podconst-crop.png` (fora do git, ver `marca/LEIA.
 
 `dados.json`: lista `{id, conteudo}`; cada material em `conteudo/<id>.json`:
 `{id, nome, arquivo, capa: {tema, fase, fases, modulo, pre, titulo[], ts, sub, chips[], estilo}, missao, comoUsar, aviso, fim, proxima, blocos: [...]}`.
-- `capa.tema`: `dicas` (lâmpada), `resumo` (raio), `mapas` (nós), `questoes` (checklist), `apoio` (tela com play).
-- `capa.fase` / `fases`: trilha "fase X de 5". Fase ímpar sai com capa azul-marinho, par com capa branca (ou force `estilo: "escuro" | "claro"`).
+- `capa.tema`: `dicas`, `resumo`, `mapas`, `questoes`, `apoio` (só informativo; a capa não tem ícone).
+- `capa.fase` / `fases`: selo "fase X de 5" no pé da capa e "fase n de total" em cada capítulo (`capa.trilha: false` tira o selo). Fase ímpar sai com capa azul-marinho, par com capa branca (ou force `estilo: "escuro" | "claro"`).
 - `capa.titulo`: 1 a 3 linhas; a última sai em verde (em azul na capa clara). Diminui sozinho se não couber.
 - `missao`: frase da página "Sua missão neste material". `comoUsar`: troca os 4 passos (`[[titulo, texto], ...]`). `proxima`: texto do botão "Próxima fase" no fim.
+
+**Versão livre** (`"modo": "livre"`), para outros PDFs: capa sem módulo, sem fase e sem selo de progresso; capítulos viram "Parte 01" sem trilha; sumário em vez de "Mapa das fases"; fim sem "Próxima fase" (o botão, se houver `proxima`, diz "A seguir"). `"selo"` troca o texto "Desafio Reta Final · OAB 48" da capa, do cabeçalho e do fim. Exemplo: `conteudo/remedios-livre.json`.
+
+A capa não tem símbolo: é tipográfica (título do meio para baixo, última linha em verde), sobre azul-marinho com grade e brilho azul.
 
 Páginas fixas: capa, "Sua missão + Mapa das fases" (sumário com páginas preenchidas sozinhas) e fim ("Missão cumprida"). O resto corre pelas páginas: blocos que não cabem vão para a próxima; tabelas, linhas e revisões se dividem por linha ("continuação"); títulos e fases não ficam sozinhos no pé.
 
 Blocos (`tipo`):
-- `secao` {n, titulo, sub}: abre uma fase (faixa azul-marinho, número no círculo azul, trilha "n de total").
+- `secao` {n, titulo, sub}: abre uma fase (faixa azul-marinho, número no círculo azul, "fase n de total"; na versão livre, "Parte n" sem contagem).
 - `titulo` {texto} · `texto` {titulo, texto[]}
 - `dica` {itens[]}: numeradas no material inteiro.
 - `regra` {texto[], ref} · `pegadinha` {texto[], rotulo} · `exemplo` {texto[], rotulo}

@@ -1,6 +1,6 @@
 // PodConst · Desafio Reta Final OAB 48 · PDF A4 retrato (materiais do desafio: dicas, resumo, mapas, questões, apoio).
-// Capa no visual das capas do kit do desafio (azul-marinho com grade, emblema azul com ícone do tema, número do
-// módulo em selo verde, trilha "fase X de 5"); miolo com a didática dos materiais de concurso do Líbero (motor de
+// Capa tipográfica na identidade do kit do desafio (azul-marinho com grade e brilho azul, título com a última linha
+// em verde, selo "fase X de 5"); com "modo": "livre", sai sem módulo, sem fases e sem trilha (partes e sumário). Miolo com a didática dos materiais de concurso do Líbero (motor de
 // paginação da Revisão Gabaritada): capítulos em "fases", dicas numeradas, Regra / Pegadinha / Exemplo, lei seca
 // com tradução, tabelas, linha do tempo, comparativos, mnemônicos, revisão relâmpago, questões com gabarito,
 // checkpoint, insígnia desbloqueada e anotações. Identidade: Poppins; #101F43, #006CFF, branco e #B5EFB3.
@@ -56,9 +56,9 @@ let nDica = 0, nQuestao = 0, totalSec = 0, CTX = null;
 function bloco(b) {
   switch (b.tipo) {
     case 'secao': return `<div class="b secao" data-kwn="1" id="sec-${b.n}">
-      <div class="sec-n"><span>Fase</span>${n2(b.n)}</div>
+      <div class="sec-n"><span>${LIVRE ? 'Parte' : 'Fase'}</span>${n2(b.n)}</div>
       <div class="sec-c"><h2>${esc(b.titulo)}</h2>${b.sub ? `<div class="sec-sub">${rico(b.sub)}</div>` : ''}
-      <div class="sec-tr">${trilha(170, totalSec, b.n, { r: 5.5, fundo: COR.navy })}<span>${b.n} de ${totalSec}</span></div></div></div>`;
+      ${LIVRE ? '' : `<div class="sec-tr"><span>fase ${b.n} de ${totalSec}</span></div>`}</div></div>`;
     case 'titulo': return `<div class="b tit" data-kwn="1"><h3>${rico(b.texto)}</h3></div>`;
     case 'texto': return `<div class="b texto">${b.titulo ? `<h4>${rico(b.titulo)}</h4>` : ''}${pars(b.texto)}</div>`;
     case 'dica': return lista(b.itens).map(t => `<div class="b dica"><div class="dica-n">${ic('dicas', 17, COR.azul)}<span>Dica ${n2(++nDica)}</span></div><div class="dica-t">${rico(t)}</div></div>`).join('');
@@ -81,7 +81,7 @@ function bloco(b) {
       const n = ++nQuestao;
       return `<div class="b quest"><div class="q-k"><span>Teste-se</span><span class="q-n">Questão ${n2(n)}</span>${b.fonte ? `<span class="q-f">${esc(b.fonte)}</span>` : ''}</div><div class="q-e">${pars(b.enunciado)}</div><div class="q-o">${lista(b.opcoes).map((o, i) => `<div class="op"><span>${'ABCDE'[i]}</span>${rico(o)}</div>`).join('')}</div><div class="q-g"><b>Gabarito: ${esc(b.gabarito)}.</b> ${rico(b.comentario)}</div></div>`;
     }
-    case 'checkpoint': return `<div class="b check"><div class="chk-k">${ic('check', 14, COR.navy)}<span>${esc(b.titulo || 'Checkpoint da fase')}</span></div><div class="chk-g">${lista(b.itens).map(t => `<div class="chk-i"><span class="box"></span>${rico(t)}</div>`).join('')}</div></div>`;
+    case 'checkpoint': return `<div class="b check"><div class="chk-k">${ic('check', 14, COR.navy)}<span>${esc(b.titulo || (LIVRE ? 'Checkpoint' : 'Checkpoint da fase'))}</span></div><div class="chk-g">${lista(b.itens).map(t => `<div class="chk-i"><span class="box"></span>${rico(t)}</div>`).join('')}</div></div>`;
     case 'insignia': {
       const img = CTX.arq(`assets/insignia-${b.id}-colorida.png`);
       return `<div class="b insig">${img ? `<img src="${img}">` : ''}<div><div class="ins-k">Insígnia desbloqueada</div><div class="ins-n">${esc(b.nome)}</div><div class="ins-t">${rico(b.texto || '')}</div></div></div>`;
@@ -95,26 +95,23 @@ function bloco(b) {
 const TEMAS = { dicas: 'dicas', resumo: 'resumo', mapas: 'mapas', questoes: 'questoes', apoio: 'apoio' };
 function capa(c, ctx) {
   const k = c.capa, fase = k.fase || 1, total = k.fases || 5;
-  const escuro = k.estilo ? k.estilo !== 'claro' : fase % 2 === 1;
+  const escuro = k.estilo ? k.estilo !== 'claro' : (LIVRE || fase % 2 === 1);
   const tit = lista(k.titulo);
   const logo = ctx.arq('marca/podconst-crop.png');
-  const icone = TEMAS[k.tema] || 'dicas';
+  const pre = k.pre || (LIVRE ? 'Constitucional para a OAB' : `Módulo ${n2(k.modulo || fase)}`);
+  const pe = LIVRE || k.trilha === false ? '<div></div>'
+    : `<div class="cap-tr"><span>fase ${fase} de ${total}</span></div>`;
   return `<section class="pagina capa ${escuro ? 'escura' : 'clara'}">
-  <div class="glow"></div>
-  <div class="cap-top">${logo ? `<img class="cap-logo" src="${logo}">` : '<b class="cap-logo-txt">PODCONST</b>'}<div class="cap-ed">Desafio Reta Final · OAB 48</div></div>
-  <div class="emblema">
-    <svg width="520" height="520" viewBox="-260 -260 520 520"><circle r="246" fill="none" stroke="${COR.verde}" stroke-width="4" stroke-dasharray="5 16" stroke-linecap="round"/><circle r="205" fill="${COR.azul}"/><circle r="156" fill="${COR.navy}" opacity=".2"/></svg>
-    <div class="emb-ic">${ic(icone, 230, '#fff')}</div>
-    <div class="emb-n">${n2(k.modulo || fase)}</div>
-  </div>
+  <div class="glow"></div><div class="glow g2"></div>
+  <div class="cap-top">${logo ? `<img class="cap-logo" src="${logo}">` : '<b class="cap-logo-txt">PODCONST</b>'}<div class="cap-ed">${esc(SELO)}</div></div>
   <div class="cap-meio">
-    <div class="cap-pre">${esc(k.pre || `Módulo ${n2(k.modulo || fase)}`)}</div>
-    <h1 style="font-size:${k.ts || 66}px">${tit.map((l, i) => `<span class="${i === tit.length - 1 ? 'ult' : ''}">${esc(l)}</span>`).join('<br>')}</h1>
+    <div class="cap-pre">${esc(pre)}</div>
+    <h1 style="font-size:${k.ts || 78}px">${tit.map((l, i) => `<span class="${i === tit.length - 1 ? 'ult' : ''}">${esc(l)}</span>`).join('<br>')}</h1>
     ${k.sub ? `<div class="cap-sub">${rico(k.sub)}</div>` : ''}
     <div class="cap-chips">${lista(k.chips).map(t => `<span>${esc(t)}</span>`).join('')}</div>
   </div>
   <div class="cap-pe">
-    <div class="cap-tr">${trilha(330, total, fase, { r: 10, cor: escuro ? COR.verde : COR.azul, vazio: escuro ? 'rgba(255,255,255,.25)' : '#D0D9EA', fundo: escuro ? COR.navy : '#fff' })}<span>fase ${fase} de ${total}</span></div>
+    ${pe}
     <div class="cap-aut"><b>Natália Valença e Líbero Filho</b><span>Constitucional no centro da sua revisão</span></div>
   </div>
 </section>`;
@@ -123,7 +120,7 @@ function capa(c, ctx) {
 function abertura(c) {
   const secoes = c.blocos.filter(b => b.tipo === 'secao');
   const passos = c.comoUsar || [
-    ['Leia a fase', 'Texto curto, lei seca traduzida e tabelas: o essencial, sem enrolação.'],
+    [LIVRE ? 'Leia cada parte' : 'Leia a fase', 'Texto curto, lei seca traduzida e tabelas: o essencial, sem enrolação.'],
     ['Marque as dicas', 'Toda dica é numerada. São elas que você relê na véspera.'],
     ['Fuja das pegadinhas', 'As caixas Regra, Pegadinha e Exemplo mostram o ponto que a banca usa para confundir.'],
     ['Teste-se e marque o checkpoint', 'Revisão relâmpago, questões com gabarito comentado e a lista do que você já domina.'],
@@ -135,8 +132,8 @@ function abertura(c) {
     <h2 class="abre-t">Sua missão neste <span>material</span></h2>
     ${c.missao ? `<p class="abre-m">${rico(c.missao)}</p>` : ''}
     <div class="abre-g">${passos.map(([t, d], i) => `<div class="abre-i"><span>${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>
-    <div class="sum-k">Mapa das fases</div>
-    <div class="sumario">${secoes.map((s, i) => `<a class="sum-i" href="#sec-${s.n}"><span class="sum-dot ${i === secoes.length - 1 ? 'ult' : ''}"></span><span class="sum-n">Fase ${n2(s.n)}</span><span class="sum-t">${esc(s.titulo)}</span><span class="sum-d"></span><span class="sum-p" data-sec="sec-${s.n}"></span></a>`).join('')}</div>
+    <div class="sum-k">${LIVRE ? 'Sumário' : 'Mapa das fases'}</div>
+    <div class="sumario">${secoes.map((s, i) => `<a class="sum-i" href="#sec-${s.n}"><span class="sum-dot ${i === secoes.length - 1 ? 'ult' : ''}"></span><span class="sum-n">${LIVRE ? 'Parte' : 'Fase'} ${n2(s.n)}</span><span class="sum-t">${esc(s.titulo)}</span><span class="sum-d"></span><span class="sum-p" data-sec="sec-${s.n}"></span></a>`).join('')}</div>
     ${c.aviso ? `<div class="abre-av">${rico(c.aviso)}</div>` : ''}
   </div>
   ${pe(2)}
@@ -152,19 +149,19 @@ function fim(c, ctx) {
   <div class="fim-in">
     <div class="cap-pre">Fim do material</div>
     <h1 style="font-size:64px">Missão<br><span class="ult">cumprida</span></h1>
-    <p>${rico(c.fim || 'Releia as dicas numeradas na véspera, refaça as questões que errou e marque o checkpoint. A próxima fase te espera.')}</p>
-    ${c.proxima ? `<div class="fim-cta"><b>Próxima fase</b><span>${esc(c.proxima)}</span></div>` : ''}
+    <p>${rico(c.fim || 'Releia as dicas numeradas na véspera, refaça as questões que errou e marque o checkpoint.' + (LIVRE ? ' Bons estudos e boa prova!' : ' A próxima fase te espera.'))}</p>
+    ${c.proxima ? `<div class="fim-cta"><b>${LIVRE ? 'A seguir' : 'Próxima fase'}</b><span>${esc(c.proxima)}</span></div>` : ''}
   </div>
-  <div class="cap-pe">${logo ? `<img class="cap-logo" src="${logo}" style="width:120px">` : ''}<div class="cap-aut"><b>Natália Valença e Líbero Filho</b><span>Desafio Reta Final · OAB 48</span></div></div>
+  <div class="cap-pe">${logo ? `<img class="cap-logo" src="${logo}" style="width:120px">` : ''}<div class="cap-aut"><b>Natália Valença e Líbero Filho</b><span>${esc(SELO)}</span></div></div>
 </section>`;
 }
 
-let NOME = '';
-const cab = c => `<div class="cab"><span><b>Podconst</b> · Desafio Reta Final OAB 48</span><span class="cab-m">${esc(c.nome)}</span></div>`;
+let NOME = '', LIVRE = false, SELO = '';
+const cab = c => `<div class="cab"><span><b>Podconst</b> · ${esc(SELO)}</span><span class="cab-m">${esc(c.nome)}</span></div>`;
 const pe = n => `<div class="pe"><span>Natália Valença e Líbero Filho · Material de uso individual. Repasse proibido.</span><b class="pn">${n}</b></div>`;
 
 export function renderCarrossel(c, ctx) {
-  nDica = 0; nQuestao = 0; CTX = ctx; NOME = c.nome;
+  nDica = 0; nQuestao = 0; CTX = ctx; NOME = c.nome; LIVRE = c.modo === 'livre'; SELO = c.selo || 'Desafio Reta Final · OAB 48';
   totalSec = c.blocos.filter(b => b.tipo === 'secao').length;
   const fonte = c.blocos.map(bloco).join('\n');
   const css = `*{box-sizing:border-box}body{margin:0;background:#888;font-family:'Poppins',sans-serif;color:${COR.tinta};-webkit-font-smoothing:antialiased}
@@ -183,17 +180,13 @@ b{font-weight:700}mark{background:linear-gradient(transparent 50%,${COR.verde} 5
 /* capa */
 .capa.escura{background:${COR.navy};background-image:${GRADE};background-size:38px 38px;color:#fff}
 .capa.clara{background:#fff;background-image:${PONTOS};background-size:28px 28px;color:${COR.navy}}
-.glow{position:absolute;left:260px;top:40px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,${COR.azul}88 0%,${COR.azul}00 68%)}
-.capa.clara .glow{background:radial-gradient(circle,${COR.azul}40 0%,${COR.azul}00 68%)}
+.glow{position:absolute;left:300px;top:-60px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,${COR.azul}88 0%,${COR.azul}00 68%)}
+.glow.g2{left:-260px;top:620px;width:560px;height:560px;opacity:.55}\n.capa.clara .glow{background:radial-gradient(circle,${COR.azul}40 0%,${COR.azul}00 68%)}
 .cap-top{position:absolute;left:54px;right:54px;top:44px;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .cap-logo{width:132px;display:block}
 .cap-logo-txt{font-size:26px;font-weight:800;color:${COR.azul}}
 .cap-ed{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.emblema{position:absolute;left:${W / 2 - 260}px;top:150px;width:520px;height:520px;z-index:3}
-.emblema svg{position:absolute;inset:0}
-.emb-ic{position:absolute;left:145px;top:145px}
-.emb-n{position:absolute;left:372px;top:62px;width:104px;height:104px;border-radius:50%;background:${COR.verde};color:${COR.navy};display:grid;place-items:center;font-size:42px;font-weight:800;letter-spacing:-1px}
-.cap-meio{position:absolute;left:60px;right:60px;top:716px;z-index:6}
+.cap-meio{position:absolute;left:60px;right:60px;top:520px;z-index:6}
 .cap-pre{font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:${COR.verde};margin-bottom:6px}
 .capa.clara .cap-pre{color:${COR.azul}}
 .capa h1{font-weight:800;line-height:1.08;margin:0;letter-spacing:-1.5px}
@@ -204,7 +197,7 @@ b{font-weight:700}mark{background:linear-gradient(transparent 50%,${COR.verde} 5
 .cap-chips span{font-size:10.5px;font-weight:600;letter-spacing:.03em;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);padding:5px 13px;border-radius:999px}
 .capa.clara .cap-chips span{border-color:${COR.linha};background:${COR.azulClaro};color:${COR.navy}}
 .cap-pe{position:absolute;left:54px;right:54px;bottom:42px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6}
-.cap-tr{display:flex;align-items:center;gap:12px}.cap-tr span{font-size:13px;font-weight:600;opacity:.85}
+.cap-tr span{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${COR.navy};background:${COR.verde};padding:7px 14px;border-radius:999px}\n.capa.clara .cap-tr span{background:${COR.azul};color:#fff}
 .cap-aut{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}
 .cap-aut b{font-size:12.5px}.cap-aut span{font-size:10.5px;opacity:.75}
 /* abertura */
@@ -236,7 +229,7 @@ b{font-weight:700}mark{background:linear-gradient(transparent 50%,${COR.verde} 5
 .sec-c{position:relative;z-index:2}
 .secao h2{font-size:24px;font-weight:800;line-height:1.15;margin:0;letter-spacing:-.5px}
 .sec-sub{font-size:11.2px;color:#C9D6F5;margin-top:4px;max-width:520px;line-height:1.45}
-.sec-tr{display:flex;align-items:center;gap:8px;margin-top:8px}.sec-tr span{font-size:9.5px;font-weight:600;color:${COR.verde}}
+.sec-tr{display:flex;align-items:center;gap:8px;margin-top:6px}.sec-tr span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:${COR.verde}}
 .tit h3{font-size:17px;font-weight:800;color:${COR.navy};margin:6px 0 -3px;display:flex;align-items:center;gap:9px;letter-spacing:-.3px}
 .tit h3::before{content:"";flex:none;width:11px;height:11px;background:${COR.azul};border-radius:3px;box-shadow:3px 3px 0 ${COR.verde}}
 .texto h4,.radar h4{font-size:12.5px;font-weight:700;margin:0 0 4px;color:${COR.navy}}
@@ -329,7 +322,7 @@ b{font-weight:700}mark{background:linear-gradient(transparent 50%,${COR.verde} 5
 .lin{height:26px;border-bottom:1px solid #C9D3E6}
 .cont{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${COR.cinza};padding:6px 12px}
 /* fim */
-.fim-ins{position:absolute;left:${W / 2 - 170}px;top:120px;width:340px;z-index:4;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+.fim-ins{position:absolute;left:${W / 2 - 95}px;top:290px;width:190px;z-index:4;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
 .fim-in{position:absolute;left:60px;right:60px;top:560px;z-index:6;text-align:center}
 .fim-in .cap-pre{margin-bottom:8px}
 .fim-in p{font-size:14px;line-height:1.6;opacity:.88;margin:16px auto 22px;max-width:540px}

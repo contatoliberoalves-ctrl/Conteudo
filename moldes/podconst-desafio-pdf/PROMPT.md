@@ -12,7 +12,7 @@ Você vai criar um material didático em **PDF A4 retrato** para o **Desafio Ret
 
 - Material de revisão de **reta final da 1ª fase da OAB**, com Direito Constitucional como eixo.
 - Didático como os bons materiais de concurso: frases curtas, um assunto por bloco, lei seca **traduzida**, tabelas para comparar, pegadinhas destacadas, dicas numeradas para reler na véspera, e treino com gabarito comentado.
-- Gamificado sem ficar infantil: o material é dividido em **fases**, com trilha de progresso, checkpoints para marcar e uma **insígnia desbloqueada** no fim. Nada de mascote, emoji, balão de quadrinho ou excesso de cor.
+- Gamificado sem ficar infantil: o material é dividido em **fases** (ou partes, na versão livre), com checkpoints para marcar e uma **insígnia desbloqueada** no fim. Nada de mascote, emoji, balão de quadrinho ou excesso de cor.
 - Tom: direto, próximo, de professor que conversa com o aluno ("você"). Sem enrolação, sem frases genéricas de IA ("neste material você vai mergulhar..."), sem travessões (use vírgula, dois-pontos ou ponto).
 
 ## 2. Regras de conteúdo (obrigatórias)
@@ -33,13 +33,13 @@ Você vai criar um material didático em **PDF A4 retrato** para o **Desafio Ret
 | Nome | Hex | Uso |
 |---|---|---|
 | Azul-marinho | `#101F43` | fundos da capa, do fim, faixas de fase, cabeçalho de tabela e de questão, títulos |
-| Azul | `#006CFF` | emblema da capa, números, ícones, rótulos, bordas de dica e de cartão, links |
+| Azul | `#006CFF` | números, ícones, rótulos, bordas de dica e de cartão, links |
 | Branco | `#FFFFFF` | fundo predominante do miolo |
-| Verde | `#B5EFB3` | destaques sobre o azul-marinho (última linha do título, selo do módulo, trilha concluída, checks), marca-texto |
+| Verde | `#B5EFB3` | destaques sobre o azul-marinho (última linha do título, selo da fase, checks), marca-texto |
 
 **Cores de apoio:** texto `#14213D`, cinza `#5D6B85`, linhas `#DCE3F0`, papel `#F5F8FD`, azul-claro `#EAF2FF`, verde-claro `#EEFBEE`, verde de texto `#1F7A3A` (rótulos sobre verde-claro, porque o `#B5EFB3` não tem contraste sobre branco), laranja `#E8890C` / `#FFF4E3` / `#A55F00` **só** na caixa Pegadinha, vermelho `#E5484D` só para destacar uma palavra proibitiva.
 
-**Texturas e formas:** grade fina branca a 5% sobre o azul-marinho (quadros de 38 px); pontos azuis a 13% sobre a capa clara; brilho radial azul atrás do emblema; cantos arredondados de 10 a 16 px; pílulas só em chips e na numeração da página. Sem sombras pesadas, sem degradês fora do bloco Revisão relâmpago (azul para azul-marinho).
+**Texturas e formas:** grade fina branca a 5% sobre o azul-marinho (quadros de 38 px); pontos azuis a 13% sobre a capa clara; dois brilhos radiais azuis suaves na capa; cantos arredondados de 10 a 16 px; pílulas só em chips e na numeração da página. Sem sombras pesadas, sem degradês fora do bloco Revisão relâmpago (azul para azul-marinho).
 
 **Ícones de traço** (estilo linha, 3,5 px num quadro de 48): lâmpada (dicas), raio (resumo), nós ligados (mapas), prancheta com check (questões), tela com play (apoio), radar, alerta triangular, balança (regra e lei), balão (exemplo), lápis (anotações), check.
 
@@ -47,13 +47,17 @@ Você vai criar um material didático em **PDF A4 retrato** para o **Desafio Ret
 
 Página A4 = 794 × 1123 px a 96 dpi; margens laterais de 54 px. Corpo do texto 11,6 px com entrelinha 1,58 (nunca apertado).
 
-### Página 1: capa (mesmo visual das capas 900×1200 do kit)
-- Fundo azul-marinho com grade nos módulos ímpares; fundo branco com pontos azuis nos pares.
+### Página 1: capa (tipográfica, sem símbolo)
+- Fundo azul-marinho com grade fina e dois brilhos azuis suaves (um no alto à direita, outro embaixo à esquerda). Capa branca com pontos azuis só se pedirem.
 - Topo: logo Podconst à esquerda (132 px de largura), "DESAFIO RETA FINAL · OAB 48" à direita (caixa alta, 10,5 px, espaçamento largo).
-- Centro alto: **emblema**, um círculo azul `#006CFF` de 410 px com um círculo interno mais escuro, anel tracejado verde em volta e o **ícone do tema** em branco (230 px). No alto à direita do emblema, selo verde redondo (104 px) com o número do módulo em azul-marinho ("01").
-- Do meio para baixo: rótulo "MÓDULO 01 · DICAS DE CONSTITUCIONAL" (verde, caixa alta, 15 px); título em Poppins 800, cerca de 66 px, 1 a 3 linhas, **última linha em verde** (em azul na capa clara); subtítulo de uma ou duas linhas; 2 a 4 chips (ex.: "CF, art. 5º, LXVIII a LXXIII", "5 fases", "3 questões comentadas").
-- Rodapé: trilha de progresso com 5 bolinhas ligadas, as concluídas em verde, a última maior, e o texto "fase 1 de 5"; à direita "Natália Valença e Líbero Filho" e "Constitucional no centro da sua revisão".
-- Nunca texto em cima do emblema; nada de foto nessa capa.
+- **Sem emblema, ícone grande ou ilustração.** A metade de cima fica só com o fundo.
+- Do meio para baixo (começa em cerca de 46% da altura): rótulo verde em caixa alta (ex.: "MÓDULO 01 · DICAS DE CONSTITUCIONAL"); título em Poppins 800, cerca de 78 px, 1 a 3 linhas, **última linha em verde**; subtítulo de uma ou duas linhas; 2 a 4 chips.
+- Rodapé: à esquerda, selo verde "FASE 1 DE 5" (só na versão do desafio); à direita "Natália Valença e Líbero Filho" e "Constitucional no centro da sua revisão".
+
+### Versão livre (para outros PDFs)
+- Sem número de módulo, sem fases, sem selo de progresso e sem trilha.
+- Rótulo da capa só com o tipo ou a matéria (ex.: "DICAS DE CONSTITUCIONAL"); capítulos como "PARTE 01"; "Sumário" no lugar de "Mapa das fases"; checkpoints chamados só de "Checkpoint"; fim sem "Próxima fase".
+- O texto "Desafio Reta Final · OAB 48" pode ser trocado por outro selo (nome da série ou do curso).
 
 ### Página 2: "Sua missão neste material"
 - Rótulo "ANTES DE COMEÇAR" em azul; título "Sua missão neste **material**" com a última palavra num marca-texto verde.
@@ -74,7 +78,7 @@ Página A4 = 794 × 1123 px a 96 dpi; margens laterais de 54 px. Corpo do texto 
 
 | Bloco | Quando usar | Visual |
 |---|---|---|
-| **Fase** | Abre cada capítulo (3 a 6 por material) | Faixa azul-marinho com grade, número da fase num círculo azul com anel verde, título branco 24 px, subtítulo, mini trilha "n de total" |
+| **Fase** (ou **Parte**, na versão livre) | Abre cada capítulo (3 a 6 por material) | Faixa azul-marinho com grade, número num círculo azul com anel verde, título branco 24 px, subtítulo e, só na versão do desafio, "FASE n DE total" |
 | **Título** | Subtópico dentro da fase | Poppins 800 17 px azul-marinho com quadradinho azul e sombra verde |
 | **Texto** | Explicação curta (2 a 4 linhas por parágrafo) | Corpo normal, título opcional em 12,5 px |
 | **Lei seca** | Todo dispositivo central | Fundo papel, rótulo azul com a referência, citação em itálico com barra verde, "**Traduzindo:**" abaixo |
@@ -104,7 +108,7 @@ Marcação dentro dos textos: **negrito** para palavras-chave (no máximo 2 por 
 - **Questões comentadas** (tema checklist): fases por assunto, 3 a 6 questões por fase, cada comentário com fonte; uma pegadinha resumindo o erro mais comum de cada fase; insígnia "Primeira resposta" após a primeira fase e "Missão cumprida" no fim.
 - **Apoio das aulas** (tema play): uma fase por aula, com "o que a aula cobre", lei seca, caixas e espaço de anotações maior; checkpoint por aula.
 
-Fase da capa: Dicas = 1, Resumo = 2, Mapas = 3, Questões = 4, Apoio = 5 (a trilha mostra "fase X de 5").
+Fase da capa: Dicas = 1, Resumo = 2, Mapas = 3, Questões = 4, Apoio = 5 (o selo da capa mostra "fase X de 5"; na versão livre não há fase).
 
 ## 7. Qualidade antes de entregar
 
@@ -128,12 +132,14 @@ Tem que sair ✓. Depois: conferir os PNGs, enviar o PDF, `python3 galeria/atual
 
 ## 9. Se você NÃO estiver no repositório
 
-Crie um único arquivo HTML com uma `<section>` de 794 × 1123 px por página, `@page { size: A4; margin: 0 }`, Poppins do Google Fonts e a especificação acima; exporte em PDF A4 com fundos impressos (Chrome: Imprimir, margens Nenhuma, Gráficos de fundo ligado). Desenhe emblema, trilha e ícones em SVG. Se não tiver a logo, escreva "PODCONST" em Poppins 800 azul `#006CFF` no lugar e avise.
+Crie um único arquivo HTML com uma `<section>` de 794 × 1123 px por página, `@page { size: A4; margin: 0 }`, Poppins do Google Fonts e a especificação acima; exporte em PDF A4 com fundos impressos (Chrome: Imprimir, margens Nenhuma, Gráficos de fundo ligado). Desenhe os ícones pequenos em SVG. Se não tiver a logo, escreva "PODCONST" em Poppins 800 azul `#006CFF` no lugar e avise.
 
 ## DADOS DO MATERIAL (troque aqui)
 
+- Versão: [desafio (com módulo e fases) | livre (sem módulo, sem fases)]
+- Selo (só na livre, opcional): [ex.: Revisão OAB 48]
 - Tipo: [Dicas de Constitucional | Resumo de reta final | Mapas mentais | Questões comentadas | Apoio das aulas]
-- Módulo: [01 a 05]
+- Módulo (só na versão desafio): [01 a 05]
 - Tema: [ex.: Remédios constitucionais]
 - Título da capa (1 a 3 linhas): [ex.: Remédios / constitucionais]
 - Subtítulo da capa: [uma frase]
