@@ -14756,7 +14756,7 @@ const AV_OPC = {
   nariz: [['curva', 'Clássico'], ['botao', 'Botão'], ['largo', 'Largo']],
   boca: [['sorriso', 'Sorriso'], ['aberto', 'Sorrisão'], ['neutra', 'Neutra'], ['seria', 'Séria'], ['batom', 'Batom'], ['lingua', 'Brincalhona']],
   barba: [['nada', 'Sem barba'], ['bigode', 'Bigode'], ['cavanhaque', 'Cavanhaque'], ['curta', 'Barba curta'], ['cheia', 'Barba cheia']],
-  oculos: [['nada', 'Sem óculos'], ['redondo', 'Redondos'], ['quadrado', 'Quadrados'], ['gatinho', 'Gatinho'], ['aviador', 'Aviador'], ['escuros', 'Escuros']],
+  oculos: [['nada', 'Sem óculos'], ['redondo', 'Redondos'], ['quadrado', 'Quadrados'], ['gatinho', 'Retrô'], ['aviador', 'Aviador'], ['escuros', 'Escuros']],
   chapeu: [['nada', 'Nada'], ['bone', 'Boné'], ['gorro', 'Gorro'], ['chapeu', 'Chapéu'], ['tiara', 'Tiara'], ['laco', 'Laço'], ['fone', 'Fone']],
   brinco: [['nada', 'Sem brinco'], ['argola', 'Argolas'], ['ponto', 'Ponto de luz']],
   roupa: [['camiseta', 'Camiseta'], ['golav', 'Gola V'], ['moletom', 'Moletom'], ['camisa', 'Camisa'], ['jaqueta', 'Jaqueta'], ['regata', 'Regata'], ['sueter', 'Suéter'], ['listrada', 'Listrada']],
@@ -16991,7 +16991,7 @@ function rvAcessoFicha() {
   /* a folha "Validade e código" fechou: atualiza o cartão da ficha */
   new MutationObserver(() => { const f = document.getElementById('folha'); if (f && !f.innerHTML && E.modo !== 'aluno' && E.vista === 'p-alunos' && document.getElementById('rv-acesso')) rvAcessoFicha(); }).observe(document.getElementById('folha'), { childList: true }); }
 
-/* ================== v19: mascotes por destino (bichinhos autorais) ================== */
+/* ================== v19: mascotes por destino (bonequinhos-objeto autorais; os desenhos valem os de nb, no fim do arquivo) ================== */
 const V19_ESC = '#16213A';
 function v19Rosto(m, y, o = {}) {
   const dx = o.dx || 11, cx = 50, r = o.r || 5.2, ty = m === 'triste' ? y + 1.5 : y;
@@ -17041,7 +17041,7 @@ function v19MascSvg(id, h) { return `<svg viewBox="0 0 100 100" aria-hidden="tru
 function mascote(h) { return v19MascSvg(v19MascId(), h); }
 function v19AbreMasc() {
   const at = E.v19Masc || '', auto = (() => { const g = E.v19Masc; E.v19Masc = ''; const r = v19MascId(); E.v19Masc = g; return r; })();
-  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c larga v19-mf" role="dialog" aria-modal="true" aria-label="Escolher companheiro de viagem"><div class="v19-mf-t"><div><span class="olho">Companheiro de viagem</span><h2>Quem estuda com você?</h2><p>Cada destino tem o seu bichinho. Deixe no automático para ele mudar com o destino, ou escolha o seu preferido.</p></div><button class="fechar" type="button" id="folha-x" aria-label="Fechar">${ic('i-x')}</button></div>
+  $('#folha').innerHTML = `<div class="folha" id="folha-fundo"><div class="folha-c larga v19-mf" role="dialog" aria-modal="true" aria-label="Escolher companheiro de viagem"><div class="v19-mf-t"><div><span class="olho">Companheiro de viagem</span><h2>Quem estuda com você?</h2><p>Cada destino tem o seu bonequinho. Deixe no automático para ele mudar com o destino, ou escolha o seu preferido.</p></div><button class="fechar" type="button" id="folha-x" aria-label="Fechar">${ic('i-x')}</button></div>
     <div class="v19-mg"><button type="button" class="v19-mc ${!at ? 'on' : ''}" data-v19-m=""><span class="v19-mi">${v19MascSvg(auto, 'uau')}</span><b>Automático</b><small>segue o destino</small></button>${Object.entries(V19_MASC).map(([k, m]) => `<button type="button" class="v19-mc ${at === k ? 'on' : ''}" data-v19-m="${k}"><span class="v19-mi">${v19MascSvg(k, 'feliz')}</span><b>${m.nome}</b><small>${m.de}</small></button>`).join('')}</div></div></div>`;
   $('#folha-x').onclick = fechaFolha; $('#folha-fundo').onclick = e => { if (e.target.id === 'folha-fundo') fechaFolha(); }; $('#folha-x').focus({ preventScroll: true });
   $$('#folha [data-v19-m]').forEach(b => b.onclick = () => { E.v19Masc = b.dataset.v19M; salva(); fechaFolha(); render(); toast(E.v19Masc ? `${V19_MASC[E.v19Masc].nome} agora estuda com você.` : 'O companheiro volta a seguir o seu destino.'); });
@@ -20330,6 +20330,100 @@ function iuProximoEncontro(agora) {
 }
 /* sem proposta indicada, abre a lista de propostas em vez de avisar erro */
 { const a0 = mxAbreEscrita; mxAbreEscrita = function (pid, o) { if (!pid && typeof mxAbreRedacoes === 'function') return mxAbreRedacoes(); return a0(pid, o); }; }
+
+/* ================== nb: mascotes viram bonequinhos-objeto (sem animais) ==================
+   Mesmas chaves de V19_MASC (tucano, urso, ...) para manter a escolha salva em E.v19Masc e o SC_MASC do ranking. */
+const NB_K = '#16213A';
+const NB_O = `stroke="${NB_K}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+function nbRosto(m, y, o = {}) {
+  const cx = o.cx || 50, dx = o.dx || 11, r = o.r || 5.2, ty = m === 'triste' ? y + 1.2 : y;
+  const olho = x => m === 'uau'
+    ? `<circle cx="${x}" cy="${ty}" r="${r + 1}" fill="${NB_K}"/><circle cx="${x - 2}" cy="${ty - 2.2}" r="${(r * .44).toFixed(1)}" fill="#fff"/><circle cx="${x + 2.2}" cy="${ty + 2}" r="1.1" fill="#fff"/>`
+    : `<circle cx="${x}" cy="${ty}" r="${r}" fill="${NB_K}"/><circle cx="${x - 1.7}" cy="${ty - 1.9}" r="${(r * .35).toFixed(1)}" fill="#fff"/>`;
+  const sob = m === 'triste' ? `<path d="M${cx - dx - 5} ${y - 7.5}l9-3M${cx + dx + 5} ${y - 7.5}l-9-3" stroke="${NB_K}" stroke-width="2.4" stroke-linecap="round"/><path d="M${cx + dx + 5.5} ${y + 5}q3 5 0 7q-3-2 0-7z" fill="#7CC4F0" stroke="#fff" stroke-width=".6"/>` : '';
+  const by = y + (o.by ?? 8), bx = o.bx ?? dx + 7;
+  const blush = `<ellipse cx="${cx - bx}" cy="${by}" rx="4.4" ry="2.8" fill="${o.blush || '#FF8FA3'}" opacity="${o.bo || .7}"/><ellipse cx="${cx + bx}" cy="${by}" rx="4.4" ry="2.8" fill="${o.blush || '#FF8FA3'}" opacity="${o.bo || .7}"/>`;
+  const my = y + (o.my ?? 9);
+  const boca = m === 'uau' ? `<path d="M${cx - 5} ${my - 1}q5 10 10 0z" fill="#B3202F" stroke="${NB_K}" stroke-width="1.8" stroke-linejoin="round"/>` : m === 'triste' ? `<path d="M${cx - 4} ${my + 3}q4-4 8 0" fill="none" stroke="${NB_K}" stroke-width="2.2" stroke-linecap="round"/>` : `<path d="M${cx - 5} ${my}q5 5.5 10 0" fill="none" stroke="${NB_K}" stroke-width="2.2" stroke-linecap="round"/>`;
+  return `${sob}${blush}<g class="m-olho">${olho(cx - dx)}${olho(cx + dx)}</g>${boca}`;
+}
+/* bracinhos finos com luva branca (acenam com .m-asa) e perninhas com sapato vermelho: a assinatura da família */
+function nbBracos(m, xe, xd, y, o = {}) {
+  const b = (x, s, alto) => { const ex = x + s * (alto ? 9 : 8), ey = alto ? y - 10 : m === 'triste' ? y + 11 : y + 8, qx = x + s * (alto ? 8 : 6), qy = alto ? y : y + 1; const d = `M${x} ${y}Q${qx} ${qy} ${ex} ${ey}`; return `<g class="m-asa"><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><circle cx="${ex}" cy="${ey}" r="5.6" fill="#fff" opacity=".9"/><path d="${d}" fill="none" stroke="${NB_K}" stroke-width="3" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="3.6" fill="${o.luva || '#fff'}" stroke="${NB_K}" stroke-width="2"/></g>`; };
+  return b(xe, -1, m === 'uau') + b(xd, 1, m !== 'triste');
+}
+function nbPernas(y, o = {}) {
+  const a = o.a ?? 43, b = o.b ?? 57, c = o.sap || '#D7263D';
+  return `<path d="M${a} ${y}V91M${b} ${y}V91" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><ellipse cx="${a - 2}" cy="92" rx="7" ry="4.6" fill="#fff" opacity=".9"/><ellipse cx="${b + 2}" cy="92" rx="7" ry="4.6" fill="#fff" opacity=".9"/><path d="M${a} ${y}V91M${b} ${y}V91" stroke="${NB_K}" stroke-width="3" stroke-linecap="round"/><ellipse cx="${a - 2}" cy="92" rx="5.6" ry="3.2" fill="${c}" stroke="${NB_K}" stroke-width="2"/><ellipse cx="${b + 2}" cy="92" rx="5.6" ry="3.2" fill="${c}" stroke="${NB_K}" stroke-width="2"/>`;
+}
+/* várias formas com um contorno só (união) */
+const nbUne = (formas, cor) => `<g fill="${NB_K}" stroke="${NB_K}" stroke-width="4.8" stroke-linejoin="round">${formas}</g><g fill="${cor}">${formas}</g>`;
+Object.assign(V19_MASC, {
+  /* Brasil: coco verde com canudo e guarda-sol */
+  tucano: { nome: 'Coco gelado', de: 'Brasil', f: m => `${nbPernas(82)}${nbBracos(m, 24, 76, 62)}
+    <path d="M45 33L37 13" stroke="${NB_K}" stroke-width="2.4" stroke-linecap="round"/><path d="M24 20q4-13 17-13q10 2 12 11q-15-5-29 2z" fill="#E8452C" ${NB_O}/><path d="M33 9q3 3 3 8M43 8q2 4 1 8" fill="none" stroke="#F6C445" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M56 34L64 9" stroke="${NB_K}" stroke-width="7.4" stroke-linecap="round"/><path d="M56 34L64 9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M58.5 26.500L61 18.5" stroke="#D7263D" stroke-width="3.2" stroke-dasharray="3 3"/>
+    <circle cx="50" cy="58" r="27" fill="#35A862" ${NB_O}/><path d="M29 50q3-11 12-15" fill="none" stroke="#7FD49B" stroke-width="3" stroke-linecap="round"/><path d="M33 76q8 7 17 7" fill="none" stroke="#1F7F47" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="50" cy="35" rx="14" ry="5.2" fill="#FFF6DD" ${NB_O}/><ellipse cx="50" cy="35.6" rx="8.5" ry="2.6" fill="#BFE8F4"/>${nbRosto(m, 59, { dx: 11.5 })}` },
+  /* Inglaterra: xícara de chá */
+  urso: { nome: 'Xícara de chá', de: 'Inglaterra', f: m => `${nbPernas(82)}${nbBracos(m, 25, 71, 62)}
+    <path d="M44 22q-5-5 0-9q4-4 0-8M56 22q-5-5 0-9q4-4 0-8" fill="none" stroke="#A9CBEA" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M74 46q15-1 15 11q0 11-17 12" fill="none" stroke="${NB_K}" stroke-width="8" stroke-linecap="round"/><path d="M74 46q15-1 15 11q0 11-17 12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M23 34h54v22q0 28-27 28q-27 0-27-28z" fill="#fff" ${NB_O}/><path d="M23 41h54v5.500h-54z" fill="#D7263D"/><path d="M23 48.500h54" stroke="#1E3A6E" stroke-width="1.8"/><path d="M23 34h54v22q0 28-27 28q-27 0-27-28z" fill="none" ${NB_O}/>
+    <ellipse cx="50" cy="34" rx="27" ry="6.5" fill="#fff" ${NB_O}/><ellipse cx="50" cy="34.5" rx="21.5" ry="4.2" fill="#C77B3B"/><path d="M38 34q5-2 10-.5" fill="none" stroke="#E7A868" stroke-width="1.6" stroke-linecap="round"/>${nbRosto(m, 62, { dx: 11.5 })}` },
+  /* Estados Unidos: hambúrguer com bandeirinha de estrela */
+  aguia: { nome: 'Hambúrguer', de: 'Estados Unidos', f: m => `${nbPernas(82)}${nbBracos(m, 21, 79, 64)}
+    <path d="M50 20V6" stroke="${NB_K}" stroke-width="2.4" stroke-linecap="round"/><path d="M50 6h15l-4 4.5 4 4.500h-15z" fill="#1E4E8C" ${NB_O}/><path d="M56 8l.9 1.7 1.9.200-1.4 1.3.400 1.9-1.8-.900-1.7.900.3-1.9-1.3-1.3 1.9-.200z" fill="#fff"/>
+    <rect x="23" y="68" width="54" height="16" rx="8" fill="#E7A74A" ${NB_O}/><rect x="20" y="60" width="60" height="11" rx="5.5" fill="#7A4326" ${NB_O}/>
+    <path d="M21 55h58l-9 8.5-6-5-7 6-7-6-7 5.5-6-5-7 4z" fill="#F6C445" ${NB_O}/><path d="M19 54q4-5 8-1q4-5 8 0q4-5 8 0q4-5 7 0q4-5 8 0q4-5 8 0q4-5 8 0q4-4 7 1q-3 6-8 3q-4 4-8 0q-4 4-8 0q-3 4-7 0q-4 4-8 0q-4 4-8 0q-4 4-8 0q-5 3-7-3z" fill="#58B947" ${NB_O}/>
+    <path d="M21 52q0-33 29-33q29 0 29 33z" fill="#E7A74A" ${NB_O}/><path d="M28 38q4-11 14-14" fill="none" stroke="#F6CB7E" stroke-width="3" stroke-linecap="round"/><g fill="#FFF3D2"><ellipse cx="38" cy="25" rx="2.4" ry="1.3" transform="rotate(-25 38 25)"/><ellipse cx="50" cy="23.5" rx="2.4" ry="1.3"/><ellipse cx="62" cy="25" rx="2.4" ry="1.3" transform="rotate(25 62 25)"/><ellipse cx="69" cy="33" rx="2.4" ry="1.3" transform="rotate(50 69 33)"/></g>${nbRosto(m, 38, { dx: 10.5, r: 4.8, my: 8, by: 7 })}` },
+  /* Canadá: folha de bordo */
+  castor: { nome: 'Folha de bordo', de: 'Canadá', f: m => `${nbPernas(72, { a: 44, b: 56 })}${nbBracos(m, 21, 79, 58)}
+    <path d="M50 11L57 25L66 21L64 37L80 31L76 45L89 51L75 61L78 72L56 70L50 76L44 70L22 72L25 61L11 51L24 45L20 31L36 37L34 21L43 25Z" fill="#DD2C3F" stroke="${NB_K}" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M50 20v12M31 33l7 6M69 33l-7 6" fill="none" stroke="#F4707F" stroke-width="2.4" stroke-linecap="round"/>${nbRosto(m, 50, { dx: 11, blush: '#FFC2C9', bo: .9 })}` },
+  /* Austrália: prancha de surfe */
+  coala: { nome: 'Prancha de surfe', de: 'Austrália', f: m => `${nbPernas(84)}${nbBracos(m, 29, 71, 60)}
+    <path d="M50 8q22 16 22 46q0 26-22 32q-22-6-22-32q0-30 22-46z" fill="#19A79A"/><path d="M36 26q14-6 28 0l3.5 7q-17.5-6-35 0z" fill="#F6C445"/><path d="M31.5 36q18.5-6 37 0l1.5 5q-20-6-40 0z" fill="#fff"/><path d="M50 9v14M50 76v9" stroke="#0F7C72" stroke-width="2" stroke-linecap="round"/>
+    <path d="M31 72q9 3 12-3q5 6 11 1q6 5 15 1q-4 11-19 14q-14-3-19-14z" fill="#58C4F0"/><path d="M50 8q22 16 22 46q0 26-22 32q-22-6-22-32q0-30 22-46z" fill="none" ${NB_O}/>${nbRosto(m, 55, { dx: 10.5, bx: 16 })}` },
+  /* Irlanda: trevo de quatro folhas com cartola */
+  ovelha: { nome: 'Trevo da sorte', de: 'Irlanda', f: m => `${nbPernas(80)}${nbBracos(m, 22, 78, 55)}
+    ${nbUne('<circle cx="41" cy="33" r="10"/><circle cx="59" cy="33" r="10"/><path d="M32 37L50 55L68 37L59 28H41Z"/><circle cx="41" cy="73" r="10"/><circle cx="59" cy="73" r="10"/><path d="M32 69L50 51L68 69L59 78H41Z"/><circle cx="30" cy="44" r="10"/><circle cx="30" cy="62" r="10"/><path d="M34 35L52 53L34 71L25 62V44Z"/><circle cx="70" cy="44" r="10"/><circle cx="70" cy="62" r="10"/><path d="M66 35L48 53L66 71L75 62V44Z"/><circle cx="50" cy="53" r="14"/>', '#33A85F')}
+    <path d="M67.5 35.5l-4 4M32.5 35.5l4 4M67.5 70.5l-4-4M32.5 70.5l4-4" stroke="${NB_K}" stroke-width="2.6" stroke-linecap="round"/><path d="M50 26v6M50 74v6M23 53h5M72 53h5" stroke="#1F7F47" stroke-width="2.2" stroke-linecap="round"/><path d="M33 32q2-5 7-6" fill="none" stroke="#86DBA3" stroke-width="2.6" stroke-linecap="round"/>
+    <g transform="rotate(-10 50 20)"><path d="M39 22l2-17h18l2 17z" fill="#1F7F47" ${NB_O}/><path d="M40 16h20l.700 6h-21.400z" fill="${NB_K}"/><rect x="46" y="15" width="8" height="8" rx="1.5" fill="#F6C445" stroke="${NB_K}" stroke-width="1.6"/><rect x="32" y="21" width="36" height="5.5" rx="2.750" fill="#1F7F47" ${NB_O}/></g>${nbRosto(m, 54, { dx: 11 })}` },
+  /* França: croissant de boina e lenço listrado */
+  gato: { nome: 'Croissant de boina', de: 'França', f: m => `${nbPernas(80)}${nbBracos(m, 16, 84, 66)}
+    ${nbUne('<ellipse cx="17" cy="69" rx="8" ry="12" transform="rotate(38 17 69)"/><ellipse cx="83" cy="69" rx="8" ry="12" transform="rotate(-38 83 69)"/><ellipse cx="30" cy="60" rx="13" ry="20" transform="rotate(20 30 60)"/><ellipse cx="70" cy="60" rx="13" ry="20" transform="rotate(-20 70 60)"/>', '#DB9238')}
+    <ellipse cx="50" cy="56" rx="21" ry="27" fill="#EFB252" ${NB_O}/><path d="M24 46q-4 8-3 18M76 46q4 8 3 18M13 63q-1 5 1 10M87 63q1 5-1 10" fill="none" stroke="#F4C679" stroke-width="2.4" stroke-linecap="round"/><path d="M35 44q2-7 8-10" fill="none" stroke="#FBD896" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M31 73q19 9 38 0l1 6q-20 9-40 0z" fill="#fff" ${NB_O}/><path d="M38 76.500v6M46 78.500v6M54 78.500v6M62 76.500v6" stroke="#D7263D" stroke-width="2.6"/>
+    <path d="M27 32q-3-14 16-18q22-4 31 8q4 8-6 10q-20-5-41 0z" fill="#1E3A6E" ${NB_O}/><path d="M52 14l2-7" stroke="${NB_K}" stroke-width="3" stroke-linecap="round"/><path d="M35 22q5-4 12-5" fill="none" stroke="#4A6BA8" stroke-width="2.4" stroke-linecap="round"/>${nbRosto(m, 53, { dx: 10, r: 4.9, bx: 15.5 })}` },
+  /* Espanha: violão */
+  touro: { nome: 'Violão', de: 'Espanha', f: m => `${nbPernas(86, { a: 44, b: 56 })}${nbBracos(m, 26, 74, 66)}
+    <rect x="45.5" y="14" width="9" height="20" fill="#7A4326" ${NB_O}/><path d="M45.5 20h9M45.5 26h9" stroke="#E0C08A" stroke-width="1.4"/><rect x="43" y="3" width="14" height="13" rx="3" fill="#D7263D" ${NB_O}/><g fill="#F6C445" stroke="${NB_K}" stroke-width="1.4"><circle cx="41.5" cy="7" r="2.2"/><circle cx="41.5" cy="12.5" r="2.2"/><circle cx="58.5" cy="7" r="2.2"/><circle cx="58.5" cy="12.5" r="2.2"/></g>
+    ${nbUne('<circle cx="50" cy="41" r="16.5"/><circle cx="50" cy="64" r="24.5"/>', '#F0A93C')}<path d="M30 56q3-8 10-11" fill="none" stroke="#F9CC7A" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="50" cy="38" r="6.5" fill="#5A2E1A" stroke="#D7263D" stroke-width="2.2"/><circle cx="50" cy="38" r="8.6" fill="none" stroke="#F6C445" stroke-width="1.2"/><rect x="42" y="80" width="16" height="3.6" rx="1.8" fill="#7A4326"/>${nbRosto(m, 62, { dx: 10.5, r: 4.9, bx: 16.5, my: 8.5 })}` },
+  /* Argentina: cuia de mate com bomba */
+  capivara: { nome: 'Cuia de mate', de: 'Argentina', f: m => `${nbPernas(84)}${nbBracos(m, 24, 76, 64)}
+    <path d="M57 30L67 8l8-2" fill="none" stroke="${NB_K}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 30L67 8l8-2" fill="none" stroke="#D5DBE5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 34q-9 9-9 26q0 26 27 26q27 0 27-26q0-17-9-26z" fill="#A5673A" ${NB_O}/><path d="M29 52q2-9 7-14" fill="none" stroke="#C98B58" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M24.5 49q25.5-7 51 0l.900 5q-26.4-7-52.8 0z" fill="#74ACDF"/><path d="M32 34q-9 9-9 26q0 26 27 26q27 0 27-26q0-17-9-26z" fill="none" ${NB_O}/>
+    <ellipse cx="50" cy="31" rx="17" ry="5.6" fill="#6FB03C" ${NB_O}/><path d="M40 30q3-2 6-.5M52 32q3-1.5 6 0" fill="none" stroke="#A8DB73" stroke-width="1.8" stroke-linecap="round"/><path d="M31 33q19 9 38 0v6q-19 8-38 0z" fill="#D5DBE5" ${NB_O}/>${nbRosto(m, 64, { dx: 11.5 })}` },
+  /* México: cacto de sombrero (os braços do cacto acenam) */
+  axolote: { nome: 'Cacto de sombrero', de: 'México', f: m => { const br = (s, alto) => { const x0 = 50 + s * 15, x1 = 50 + s * 31, y0 = alto ? 60 : 66, y1 = alto ? 44 : m === 'triste' ? 78 : 52, d = `M${x0} ${y0}H${x1 - s * 3}Q${x1} ${y0} ${x1} ${y0 + (y1 > y0 ? 3 : -3)}V${y1}`; return `<g class="m-asa"><path d="${d}" fill="none" stroke="${NB_K}" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#3FA66B" stroke-width="9.2" stroke-linecap="round"/></g>`; };
+    return `${nbPernas(84)}${br(-1, m === 'uau')}${br(1, m !== 'triste')}<rect x="32" y="26" width="36" height="60" rx="18" fill="#3FA66B" ${NB_O}/><path d="M38 44v30M62 44v30" stroke="#2A8752" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <g transform="translate(${m === 'triste' ? 81 : 81} ${m === 'triste' ? 60 : 43})"><circle r="3.4" cx="-3" cy="-1" fill="#F06FA0"/><circle r="3.4" cx="3" cy="-1" fill="#F06FA0"/><circle r="3.4" cy="-5" fill="#F06FA0"/><circle r="2" cy="-2" fill="#F6C445"/></g>
+    <ellipse cx="50" cy="29" rx="33" ry="7.5" fill="#F2D27A" ${NB_O}/><path d="M35 28q1-21 15-21q14 0 15 21q-15 5-30 0z" fill="#F7DE94" ${NB_O}/><path d="M35.5 23q14.5 5 29 0l.500 5q-15 5-30 0z" fill="#D7263D"/><path d="M39 26.500l3.5-2 3.5 3 4-3 4 3 3.5-3 3.5 2" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M35 28q1-21 15-21q14 0 15 21" fill="none" ${NB_O}/>${nbRosto(m, 58, { dx: 9.5, r: 4.8, bx: 13.5, my: 8.5 })}`; } },
+  /* Chile: montanha nevada dos Andes */
+  pinguim: { nome: 'Montanha nevada', de: 'Chile', f: m => `${nbPernas(84)}${nbBracos(m, 24, 76, 66)}
+    <path d="M50 26V8" stroke="${NB_K}" stroke-width="2.4" stroke-linecap="round"/><path d="M50 8h15l-4 4.5 4 4.500h-15z" fill="#D7263D" ${NB_O}/><path d="M56 10l.9 1.7 1.9.200-1.4 1.3.400 1.9-1.8-.900-1.7.900.3-1.9-1.3-1.3 1.9-.200z" fill="#fff"/>
+    <path d="M43 26q7-9 14 0l25 49q5 11-7 11h-50q-12 0-7-11z" fill="#5E7CC9"/><path d="M43 26q7-9 14 0l8.5 16.5-6.5 5-5-5.5-4 6.5-5-6-6.5 4z" fill="#fff"/><path d="M28 80q4-8 8-14" fill="none" stroke="#8FA8E6" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M43 26q7-9 14 0l25 49q5 11-7 11h-50q-12 0-7-11z" fill="none" ${NB_O}/><path d="M34.5 46.500l6.5-4 5 6 4-6.5 5 5.5 6.5-5" fill="none" stroke="${NB_K}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>${nbRosto(m, 63, { dx: 11 })}` },
+  /* Andes: gorro andino (chullo) com pompom */
+  lhama: { nome: 'Gorro andino', de: 'Andes', f: m => `${nbPernas(78)}${nbBracos(m, 21, 79, 60)}
+    <path d="M26 72q-9 5-9 15q9 1 14-6zM74 72q9 5 9 15q-9 1-14-6z" fill="#D7263D" ${NB_O}/><path d="M18 87v6M82 87v6" stroke="#F6C445" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M23 78q-3-57 27-57q30 0 27 57z" fill="#E23A4E"/><path d="M27.5 40q22.5-9 45 0l1.5 6q-24-9-48 0z" fill="#19A79A"/><path d="M30 35.500l4-3.5 4 3 4-3.5 4 3.5 4-3.5 4 3.5 4-3.5 4 3.5 4-3 4 3.5" fill="none" stroke="#F6C445" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M23 69h54v9h-54z" fill="#F6C445"/><path d="M26 73.500l4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 4 2.5 4-2.5 4 2.5" fill="none" stroke="#19A79A" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M23 78q-3-57 27-57q30 0 27 57z" fill="none" ${NB_O}/><circle cx="50" cy="17" r="8" fill="#fff" ${NB_O}/><path d="M46 14q2-2 5-2" fill="none" stroke="#D9E1EE" stroke-width="1.8" stroke-linecap="round"/>${nbRosto(m, 56, { dx: 11, blush: '#FFC2C9', bo: .9 })}` },
+});
 
 render();
 </script>
