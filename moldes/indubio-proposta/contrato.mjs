@@ -21,11 +21,12 @@ const logo = (cor, sub, px) => `<div style="font-family:Montserrat;font-weight:7
 const tabela = linhas => `<table class="tab"><thead><tr><th>Conteúdo</th><th>Frequência</th><th>Serviço incluído</th></tr></thead><tbody>${linhas.map(l => `<tr><td class="q">${esc(l[0])}</td><td class="f">${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</tbody></table>`;
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTES}">
 <style>
-@page{size:A4;margin:16mm 18mm 18mm}
+@page{size:A4;margin:16mm 0 18mm}
 @page :first{margin-top:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,sans-serif;color:${COR.tinta};font-size:9.9pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.capa{margin:0 -18mm 22px;padding:15mm 18mm 12mm;background:radial-gradient(80% 90% at 90% 100%,#2E2820 0%,${COR.preto} 62%);color:#fff;position:relative;overflow:hidden}
+body{margin:0;font-family:Inter,sans-serif;color:${COR.tinta};font-size:9.5pt;line-height:1.46;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.corpo{padding:0 18mm}
+.capa{margin:0 0 22px;padding:15mm 18mm 12mm;background:radial-gradient(80% 90% at 90% 100%,#2E2820 0%,${COR.preto} 62%);color:#fff;position:relative;overflow:hidden}
 .capa svg{position:absolute;right:-60px;bottom:-90px;width:300px;opacity:.16}
 .pil{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:8pt;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(217,193,142,.12);color:${COR.ouroClaro};border:1px solid rgba(217,193,142,.35)}
 .pil i{width:5px;height:5px;border-radius:50%;background:currentColor}
@@ -37,7 +38,7 @@ h1{font-family:'Bricolage Grotesque';font-weight:800;text-transform:uppercase;le
 .nome{font-family:'Bricolage Grotesque';font-weight:800;font-size:13pt;letter-spacing:-.02em;line-height:1.15;margin:6px 0 6px;color:${COR.preto}}
 .parte p{margin:0;font-size:9.4pt;line-height:1.55;color:#4A4844}
 .parte .nota{margin-top:8px;padding-top:8px;border-top:1px solid ${COR.linha}}
-.cl{margin-top:15px}
+.cl{margin-top:12px}
 .topo{break-inside:avoid}
 .cl h2{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque';font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:14pt;line-height:1.1;color:${COR.preto};margin:0 0 7px;break-after:avoid}
 .cl h2 b{flex:none;width:30px;height:30px;border-radius:9px;background:${COR.preto};color:${COR.ouroClaro};display:flex;align-items:center;justify-content:center;font-size:12pt}
@@ -55,7 +56,7 @@ h1{font-family:'Bricolage Grotesque';font-weight:800;text-transform:uppercase;le
 .preco .de{font-size:9pt;text-decoration:line-through;color:#5A4A26}
 .preco .sub{font-size:8.6pt;font-weight:600;color:#3A2E14}
 .fim{margin-top:22px;break-inside:avoid}
-.data{font-size:10pt;margin-bottom:44px}
+.data{font-size:10pt;margin-bottom:36px}
 .ass{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .ass div{border-top:1.5px solid ${COR.preto};padding-top:8px;font-size:9.2pt;line-height:1.7}
 .ass b{font-family:'Bricolage Grotesque';font-weight:800;font-size:11pt;letter-spacing:-.01em;color:${COR.preto}}
@@ -66,14 +67,14 @@ h1{font-family:'Bricolage Grotesque';font-weight:800;text-transform:uppercase;le
   <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative">${logo('#fff', COR.ouroClaro, 24)}<span class="pil"><i></i>${esc(c.plano)}</span></div>
   <h1>${c.titulo.map(ouro).join('<br>')}</h1><div class="barra"></div>
 </div>
-<div class="partes">${c.partes.map(p => `<div class="parte"><div class="rot">${esc(p.rotulo)}</div><div class="nome">${esc(p.nome)}</div><p>${esc(p.texto)}</p>${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ''}</div>`).join('')}</div>
+<div class="corpo"><div class="partes">${c.partes.map(p => `<div class="parte"><div class="rot">${esc(p.rotulo)}</div><div class="nome">${esc(p.nome)}</div><p>${esc(p.texto)}</p>${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ''}</div>`).join('')}</div>
 ${c.clausulas.map(k => { const it = ([n, t]) => n === 'tabela' ? tabela(t) : `<div class="it"><span>${esc(n)}</span><p>${esc(t)}</p></div>`;
   // título + preço + 1º item juntos, para o título nunca ficar sozinho no pé da página
   return `<div class="cl"><div class="topo"><h2><b>${esc(k.n)}</b>${esc(k.t)}</h2>
   ${k.preco ? `<div class="preco"><div class="por">${esc(k.preco.por)}</div><div><div class="de">de ${esc(k.preco.de)}</div><div class="sub">${esc(k.preco.sub)}</div></div></div>` : ''}
   ${it(k.itens[0])}</div>${k.itens.slice(1).map(it).join('')}</div>`; }).join('')}
 <div class="fim"><div class="data">${esc(c.local)}, ______________________________________.</div>
-<div class="ass">${c.assinaturas.map(a => `<div><b>${esc(a.nome)}</b><br>${(a.linhas || []).map(l => `<span class="l">${esc(l)}</span> ______________________`).join('<br>')}${(a.sub || []).map(esc).join('<br>')}</div>`).join('')}</div></div>
+<div class="ass">${c.assinaturas.map(a => `<div><b>${esc(a.nome)}</b><br>${(a.linhas || []).map(l => `<span class="l">${esc(l)}</span> ______________________`).join('<br>')}${(a.sub || []).map(esc).join('<br>')}</div>`).join('')}</div></div></div>
 </body></html>`;
 
 const build = path.join(root, 'build'), out = path.join(root, 'saida', 'contratos');
