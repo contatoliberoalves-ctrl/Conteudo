@@ -1,5 +1,5 @@
 // Guarda o que já foi aberto para ler sem internet (só na hospedagem própria).
-const C = 'vereda-9';
+const C = 'vereda-10';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'css/app.css', 'js/app.js']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
