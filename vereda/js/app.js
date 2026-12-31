@@ -42,7 +42,7 @@ async function rota() {
   else if (conf.oculta?.includes(PARTE[a] || a)) f = async r => { r.innerHTML = '<div class="pag"><p class="vazio">Esta parte está desligada no momento. <a href="#inicio">Voltar ao início</a></p></div>'; };
   else if (a === 'devocional') f = r => devocional(r, arg);
   else if (a === 'conta') f = r => telaConta(r, arg);
-  else if (a === 'admin') f = async r => { let m; try { m = await import('./admin.js'); } catch { r.innerHTML = '<div class="pag"><p class="vazio" role="alert">O painel não carregou. Confira a internet e tente de novo.</p><p class="vazio"><button class="b" type="button">Tentar de novo</button></p></div>'; $('button', r).onclick = () => location.reload(); return; } return m.telaAdmin(r, arg); };
+  else if (a === 'admin') f = async r => { let m; try { m = await import('./admin.js'); } catch { r.innerHTML = '<div class="pag"><p class="vazio" role="alert">O painel não carregou. Confira a internet e tente de novo.</p><p class="vazio"><button class="btn" type="button">Tentar de novo</button></p></div>'; $('button', r).onclick = () => location.reload(); return; } return m.telaAdmin(r, arg); };
   else if (a === 'esboco') { v = 'estudos'; f = r => abreEstudos(r, arg); }
   else if (a === 'guia') { v = 'estudos'; f = r => abreGuia(r, arg); }
   else if (a === 'palavra') { v = 'palavras'; f = r => abrePalavras(r, arg); }
