@@ -49,3 +49,8 @@ Fotos: `"fotos": {"capa": "...", "recorte": "PNG sem fundo", "libero": "...", "n
 ## Capas de vídeo do YouTube (`capas-youtube.mjs`)
 
 `node capas-youtube.mjs [id]` gera `saida/youtube/<id>.png` e `.jpg` (1280×720) com a dupla recortada (`fotos/rec-dupla-0039.png`, fora do git: baixe `_-0039.jpg` da pasta das fotos da dupla no Drive, reduza para 1400 px de altura e rode `python3 ../carrossel-libero/recortar_pessoa.py`; o rembg apaga um pedaço da manga da Natália, então confira o recorte). Cada capa é um item de `CAPAS` no próprio script: fundo (azul, magenta, navy), título em Bebas Neue com tarja amarela ou magenta e o logo PODCONST.
+
+## Campanha de lançamento do site e do Desafio Esquenta (`lancamento.mjs`, `reels.mjs`)
+- `lancamento.mjs`, grupos 5a–5f: criativos de tela única (site no ar, "Qual é a peça?", calouro ou ministro, Desafio Esquenta, 29,6%, 28/02). 5g–5i: carrosséis de 7 páginas (o Podconst virou site; entra no Desafio em 4 passos; a 2ª fase virou jogo). Usam prints reais do site e da plataforma (`fotos/tela-*.png`, 780 px de largura) e as figurinhas (`fotos/fig-*.png`), tudo fora do git.
+- `reels.mjs`: 7 reels 1080×1920 (cenas em HTML animado capturadas a 30 fps e montadas com ffmpeg). Narração na voz do Líbero (clone no ElevenLabs, `VOZ_ID`), trilhas do ElevenLabs Music em `saida/reels/musica/`. Gera `saida/reels/<id>.mp4` (voz + trilha), `<id>-so-trilha.mp4` e `<id>-capa.jpg`. Todos terminam no CTA "COMENTA DESAFIO" (função `CTA`; troque a palavra para casar com a automação de direct).
+- Gerar: `CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node reels.mjs [id]` (cerca de 1 min por reel). As falas ficam em cache em `saida/reels/voz/`.

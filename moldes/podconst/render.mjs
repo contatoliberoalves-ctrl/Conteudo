@@ -8,6 +8,7 @@ import path from 'node:path';
 import { paginaHtml } from './posts.mjs';
 import { quizHtml } from './quiz.mjs';
 import { calmoHtml } from './calmo.mjs';
+import { lancamentoHtml } from './lancamento.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const dados = JSON.parse(fs.readFileSync(process.env.DADOS || path.join(root, 'dados.json'), 'utf8'));  // DADOS=outro.json para prévias fora da galeria
@@ -28,7 +29,7 @@ for (const c of dados) {
   if (filtro && c.id !== filtro) continue;
   const avisos = [];
   // Grupos escritos em código (posts.mjs): página própria; fotos entram nos <img data-foto="nome">.
-  const html = paginaHtml(c.grupo) || quizHtml(c.grupo) || calmoHtml(c.grupo);
+  const html = paginaHtml(c.grupo) || quizHtml(c.grupo) || calmoHtml(c.grupo) || lancamentoHtml(c.grupo);
   if (html) {
     const build = path.join(root, 'build');
     fs.mkdirSync(build, { recursive: true });
