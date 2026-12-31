@@ -32,3 +32,7 @@ Com `paginas: [{tipo, ...}]` a proposta vira capa + essas páginas + encerrament
 - `passos`: `titulo`, `passos[{t, d}]`, `definir[]` (caixa "A definir juntos").
 `**negrito**` também funciona nos textos.
 - `marca: {nome, sub}` troca o logo da Indubio pelo nome (propostas sem a marca da agência) e tira o ícone de play. Tipo de página `plano`: um plano por página (`num`, `titulo`, `texto`, `valor`, `itens[]`, `bonus[]`, `selo`, `escuro`). No `planos`, um item com `valores` [texto por plano] mostra texto no lugar do ✓.
+
+## Contratos (`contrato.mjs`)
+Contrato de prestação de serviço na identidade da Indubio (capa preta com o logo, cartões das partes, cláusulas numeradas, tabela de entregas, faixa dourada do preço, assinaturas), A4 com paginação automática e rodapé "Página X de Y".
+`node contrato.mjs <id>` lê `contratos/<id>.json` e gera `saida/contratos/<id>.pdf`. A pasta `contratos/` fica **fora do git** (CPF, CNPJ, endereço, e-mail). Campos: `plano`, `titulo` (linhas, `[[...]]` em dourado), `rodape`, `partes[{rotulo, nome, texto, nota}]`, `clausulas[{n, t, preco?{por, de, sub}, itens:[[num, texto] | ["tabela", linhas]]}]`, `local`, `assinaturas[{nome, linhas? | sub?}]`. O texto do contrato entra como veio; só muda a diagramação.
