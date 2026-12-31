@@ -35,3 +35,11 @@ E o Congresso continua funcionando até o fim das medidas (art. 138, § 3º).
 Salva para revisar antes da prova.
 
 #direitoconstitucional #estadodesitio #estadodedefesa #oab #constitucionalgabaritado
+
+## Versão 2 (31/12/2026)
+`saida/episodio-06-v2.mp4`, 52,8 s; as três cenas foram refeitas a pedido do Líbero. A versão 1 está em `saida/v1/`.
+- O livro virou a CF: capa desenhada em HTML (verde, "CF" grande, losango) e enviada como referência de produto. Texto curto e grande saiu legível nas três cenas.
+- Presidente inventado, de cabelo preto cacheado, sem barba e com a faixa verde e amarela. Uma imagem de corpo inteiro como referência segurou o rosto nas três cenas.
+- `@liberofilho` no vídeo todo, abaixo das legendas (em cima, passava sobre o rosto no salto).
+- Tela final: "Que outro conteúdo você quer explicado assim? Siga @liberofilho pra mais".
+- Trilha nova: `saida/trilha-v2.mp3`.

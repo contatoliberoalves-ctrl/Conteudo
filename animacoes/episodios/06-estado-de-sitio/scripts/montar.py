@@ -30,8 +30,8 @@ f.append(f"[{p}][{n}:v]overlay=enable='lt(t,{cta[0] if cta else tot})'[mk]");p='
 m=[]
 for j,(n,t,g) in enumerate(fx):
     q=add(n);f.append(f'[{q}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,adelay={int(max(t,0)*1000)}:all=1[x{j}]');m.append(f'[x{j}]')
-q=add('trilha.mp3')
+q=add('trilha-v2.mp3')
 f.append(f'[{q}:a]aresample=48000,aformat=channel_layouts=stereo,volume=-9dB,apad,atrim=0:{tot},afade=t=out:st={tot-1.5}:d=1.5[T0];[A]asplit[A1][K];[T0][K]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=350[T]')
 f.append('[A1][T]'+''.join(m)+f'amix=inputs={len(m)+2}:duration=first:normalize=0,loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000[Z]')
 print('dur',round(tot,2),[round(x,2) for x in st])
-subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(f),'-map',f'[{p}]','-map','[Z]','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','4.5M','-bufsize','9M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(tot),'episodio-06.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',';'.join(f),'-map',f'[{p}]','-map','[Z]','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','4.5M','-bufsize','9M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(tot),'episodio-06-v2.mp4'],check=True)
