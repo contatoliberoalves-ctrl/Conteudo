@@ -15,7 +15,7 @@
 | 2,5–6 | Correndo, ele abre a CF. A luz mostra uma mancha preta no papel | **Líbero:** Proibiu mulher de fazer concurso! |
 | 6–8,5 | A lei se desdobra num dragão de origami que toma o corredor. Líbero não recua | **Líbero:** Isso a Constituição não deixa. |
 | 8,5–11 | Ele desliza por baixo do dragão e o corta com a luz da CF. Chove papel picado | |
-| 11–15 | Líbero se levanta, ajeita os óculos e fala para a câmera | **Líbero:** ADI: pede ao STF pra derrubar a lei. |
+| 11–15 | Líbero se levanta, ajeita os óculos e fala para a câmera | **Líbero:** ADI: pede ao Supremo pra derrubar a lei. |
 
 Na tela: **ADI** · Ação Direta de Inconstitucionalidade · **DERRUBA**
 
@@ -25,7 +25,7 @@ Na tela: **ADI** · Ação Direta de Inconstitucionalidade · **DERRUBA**
 | 0–3 | Uma lei dourada, saudável, é puxada por dois juízes de papel, um de cada lado | **Juízes:** Vale! Não vale! |
 | 3–5 | Bento chega correndo com uma tesoura enorme | **Bento:** Derruba também? |
 | 5–9 | Líbero segura a tesoura no ar com uma mão só | **Líbero:** Não! Cada juiz decide de um jeito. |
-| 9–14,9 | Ele ergue a CF. A luz dourada envolve a lei, e os dois juízes param e concordam | **Líbero:** ADC: pede ao STF pra confirmar que ela vale. |
+| 9–14,9 | Ele ergue a CF. A luz dourada envolve a lei, e os dois juízes param e concordam | **Líbero:** ADC: pede ao Supremo pra confirmar que ela vale. |
 
 Na tela: **ADC** · Ação Declaratória de Constitucionalidade · **CONFIRMA**
 
@@ -35,7 +35,7 @@ Na tela: **ADC** · Ação Declaratória de Constitucionalidade · **CONFIRMA**
 | 0–3 | Sala de espera lotada. Dona Norma, com um barrigão, abana-se | **Bento:** Grávida há quantos meses? |
 | 3–5,5 | Ela vira devagar. Silêncio total | **Dona Norma:** Desde 1988. |
 | 5,5–10 | Líbero mostra a página da CF: um berço de luz, vazio | **Líbero:** A Constituição mandou fazer a lei. Ninguém fez. |
-| 10–15 | Ele soca o botão vermelho. A sirene acende a cidade inteira | **Líbero:** ADO: pede ao STF pra cobrar essa lei. |
+| 10–15 | Ele soca o botão vermelho. A sirene acende a cidade inteira | **Líbero:** ADO: pede ao Supremo pra cobrar essa lei. |
 
 Na tela: **ADO** · Ação Direta de Inconstitucionalidade por Omissão · **COBRA**
 
