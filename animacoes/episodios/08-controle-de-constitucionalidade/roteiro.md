@@ -1,50 +1,48 @@
-# Episódio 8: As quatro armas
+# Episódio 8: Pronto-Socorro das Leis
 
-**Situação:** roteiro, à espera do ok do Líbero. **Duração:** cerca de 1 min 15 s (4 cenas de 15 s, regra e tela final).
-**Pergunta na tela:** ADI, ADC, ADO ou ADPF?
-**Erro do aluno:** usar ADI para tudo, até contra lei municipal ou lei anterior a 1988.
-**Ideia:** cada ação é uma arma que sai da CF, e cada uma só funciona contra um tipo de problema. O vídeo abre com a arma errada falhando e só explica o motivo no fim.
+**Situação:** roteiro, versão 2, à espera do ok do Líbero. **Duração:** cerca de 1 min 15 s (4 cenas de 15 s, regra e tela final).
+**Pergunta na tela:** ADI serve pra tudo?
+**Erro do aluno:** responder ADI para qualquer lei, até municipal ou anterior a 1988.
+**Ideia:** série de hospital em anime. Os pacientes são leis: gente e bichos de origami. O hospital foi inaugurado em 1988, junto com a Constituição, e tem quatro portas. Cada paciente só é atendido em uma.
+**Humor:** o residente grita "ADI!" para todo mundo, e a lei que nunca nasceu está grávida desde 1988. Nenhuma piada dos episódios anteriores.
 
-**Elenco:** Líbero (terno marinho, CF verde); Kim Son Ana, agora de roupa de treino azul-escura, aprendiz de guardiã; a Fera Antiga, bicho enorme de pedra e musgo, com papéis velhos presos no corpo.
+**Elenco:** Líbero (jaleco branco sobre o terno marinho, CF verde no lugar da prancheta); Bento, residente de 23 anos, afobado, cabelo ruivo espetado, jaleco grande demais; Dona Norma, grávida de papel azul, impaciente; Seu Decreto, velhinho de papel amarelado, bengala; a Lei Nova, um dragão de origami.
 
-## Cena 1: a espada que não corta (0–15 s)
+## Cena 1: a emergência (0–15 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3,5 | Cidade à noite, chuva. Kim salta de um telhado e golpeia a Fera Antiga. A espada de luz atravessa o bicho como fumaça | **Kim:** A espada não corta! |
-| 3,5–6 | A pata desce. Líbero puxa Kim no último instante, e o chão explode | **Líbero:** Arma errada! |
-| 6–9,5 | Escondidos num beco. Ele abre a CF, e quatro luzes saem dela: espada, escudo, sino e arco | **Líbero:** São quatro. Uma para cada problema. |
-| 9,5–12 | Um monstro novo, de metal e papel branco, cai na rua | **Kim:** Lei nova contra a Constituição! |
-| 12–15 | Kim gira e corta o monstro ao meio. Ele vira papel picado | **Kim:** ADI! A espada! |
+| 0–3 | A ambulância derrapa na chuva. As portas do hospital se abrem com um estrondo, e uma maca entra voando | **Bento:** Doutor! Lei passando mal! |
+| 3–6 | Líbero corre ao lado da maca e abre a CF. A luz mostra uma mancha preta crescendo no papel | **Líbero:** Ela contraria a Constituição! |
+| 6–9 | O paciente se desdobra num dragão de origami que toma o corredor. As luzes estouram | |
+| 9–12 | Líbero desliza por baixo do dragão, e a luz da CF o corta de ponta a ponta. Chove papel picado | **Líbero:** ADI! Derruba! |
+| 12–15 | Bento, coberto de papel, com os olhos brilhando | **Bento:** ADI cura tudo! |
 
-Na tela: **ADI: derruba** lei federal ou estadual.
-
-## Cena 2: escudo e sino (15–30 s)
+## Cena 2: o residente erra (15–30 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3,5 | Uma criatura pequena e dourada, encolhida, cercada por sombras em forma de martelos de juiz. Metade ataca, metade defende | **Kim:** Essa lei é boa! |
-| 3,5–7 | Líbero crava o escudo no chão, e a luz varre as sombras | **Líbero:** Juízes em dúvida? ADC! O escudo! |
-| 7–11 | Praça vazia. Um pedestal sem nada em cima, e uma fila enorme esperando sob a chuva | **Kim:** Cadê a lei? Ninguém fez! |
-| 11–15 | Kim bate no sino gigante. A onda de som acende as janelas da cidade, uma por uma | **Líbero:** ADO! O sino acorda! |
+| 0–3 | Uma lei pequena e dourada, saudável, sentada na maca. Bento chega com uma tesoura enorme | **Bento:** Outra! ADI! |
+| 3–7 | Líbero segura a tesoura no ar. Atrás dele, dois grupos de juízes de papel discutem aos gritos | **Líbero:** Calma! Só os juízes divergem. |
+| 7–9,5 | Ele carimba a lei, e uma luz dourada cala a discussão | **Líbero:** ADC! Confirma! |
+| 9,5–12,5 | Dona Norma, com um barrigão, abana-se na sala de espera | **Bento:** Grávida há quantos meses? |
+| 12,5–15 | Ela vira devagar, com cara de poucos amigos. Silêncio total | **Dona Norma:** Desde 1988. |
 
-Na tela: **ADC: confirma** lei federal. **ADO: cobra** a norma que falta.
-
-## Cena 3: a última arma (30–45 s)
+## Cena 3: ninguém atende (30–45 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | O chão treme. A Fera Antiga ergue os dois contra uma parede. O escudo racha | **Kim:** Ela voltou! |
-| 3–7 | Líbero ilumina o peito da fera com a CF, e aparecem anéis, como os de um tronco | **Líbero:** Ela nasceu antes de 1988! |
-| 7–10 | Close de Kim. O reflexo do arco se acende nos olhos dela | **Kim:** Então, só resta uma. |
-| 10–15 | Kim puxa o arco, o tempo desacelera, e a flecha dourada atravessa a fera, que se desfaz em folhas e luz | **Kim:** ADPF! |
+| 0–3 | Líbero aperta um botão vermelho, e a sirene toca no hospital inteiro | **Líbero:** Falta a lei? ADO! Cobra! |
+| 3–6 | A luz pisca. No fim do corredor, Seu Decreto, muito velho, se desfaz em pó a cada passo | **Seu Decreto:** Nenhuma porta me atende. |
+| 6–9 | Bento corre com ele nos braços. As portas ADI, ADC e ADO se fecham, uma por uma, na cara dos dois | **Bento:** Por que não abrem? |
+| 9–11,5 | Close do velhinho | **Seu Decreto:** Nasci antes do hospital. |
+| 11,5–15 | Bento para. A ficha cai, e uma quarta porta se acende no escuro. Ele a abre com o ombro | **Bento:** Antes de 1988? ADPF! |
 
-Na tela: **ADPF: socorre** quando nenhum outro meio eficaz resolve.
-
-## Cena 4: amanhece (45–60 s)
+## Cena 4: a alta (45–60 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–4 | Sol nascendo, a cidade limpa. Kim, com o arco no ombro, sorri | **Kim:** Posso usar quando eu quiser? |
-| 4–8 | Líbero fecha a CF, e as quatro armas voltam para dentro dela | **Líbero:** Não. Só quem está no artigo 103. |
-| 8–10,5 | Kim levanta uma sobrancelha | **Kim:** E você está? |
-| 10,5–15 | O raio de sol cai só no Líbero. Óculos escuros, muito sério | **Líbero:** Eu? Só na Coreia do Sol. |
+| 0–3 | Sala clara e silenciosa. Bento, ofegante, põe o velhinho na cadeira | **Bento:** Ele vai se salvar? |
+| 3–6 | Líbero põe a mão no ombro de Bento | **Líbero:** Vai ser julgado. |
+| 6–9 | Bento respira e, pela primeira vez, lê a CF antes de falar. Líbero sorri | **Líbero:** Agora você olhou o paciente. |
+| 9–12 | Um grito no corredor. Todos correm, derrapando | **Dona Norma:** Doutor! Agora vai nascer! |
+| 12–15 | Todos em volta dela, prendendo a respiração. Ela pensa um segundo e volta a se abanar | **Dona Norma:** Alarme falso. |
 
 ## Regra na tela (60–70 s)
 1. **ADI derruba**: lei ou ato normativo federal ou estadual
@@ -56,7 +54,7 @@ Na tela: **ADPF: socorre** quando nenhum outro meio eficaz resolve.
 Que outro conteúdo você quer explicado assim? Siga @liberofilho pra mais
 
 ## Legenda
-A espada não cortou. E você, saberia qual arma usar?
+O residente quis resolver tudo com ADI. Você também?
 
 ADI: derruba lei ou ato normativo federal ou estadual que contraria a Constituição (art. 102, I, "a").
 ADC: confirma lei ou ato normativo federal quando há controvérsia judicial relevante (Lei 9.868/1999, art. 14, III).
@@ -73,8 +71,8 @@ Que outro conteúdo você quer explicado assim?
 
 ## Para a produção
 - Regra conferida em 31/12/2026 no Planalto: CF, arts. 102 e 103; Leis 9.868 e 9.882. O art. 13 da Lei 9.868 ainda lista só quatro legitimados para a ADC, mas a EC 45/2004 igualou a lista no art. 103 da CF. Não citar o art. 13.
-- "Essa lei é boa" é a posição de quem propõe a ADC. O STF pode julgar o contrário (Lei 9.868, art. 24).
-- A cena da ADO não mostra Congresso, político ou partido.
-- Siglas faladas letra por letra: "a dê i", "a dê cê", "a dê ó", "a dê pê éfe".
-- O bicho some em folhas e luz, sem sangue. Texto nunca sobre o rosto.
-- Referências: Líbero e Kim iguais às do episódio 7. Fazer antes uma imagem da Kim com a roupa nova.
+- Seu Decreto "vai ser julgado", não "curado": a ADPF examina a norma antiga, e o resultado pode ser contra ela. Manter essa fala.
+- A sirene da ADO cobra; não faz a lei nascer. Por isso o alarme é falso. Não mostrar Congresso, político ou partido.
+- Pacientes sempre de papel, sem sangue nem morte de pessoa. Dona Norma é digna e engraçada; o riso é da demora, não do corpo dela.
+- Siglas faladas letra por letra: "a dê i", "a dê cê", "a dê ó", "a dê pê éfe". "1988" exige plano de 2,5 s ou mais.
+- Nada escrito nas portas nem nos papéis: as siglas entram na montagem. Texto nunca sobre o rosto.
