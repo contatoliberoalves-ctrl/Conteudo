@@ -7,9 +7,9 @@ C=__import__('json').load(open('../scripts/cortes.json'))
 def seg(i):
     s,a,b,v,q,L=C[i];n=round((b-a)/v*30);d=n/30;T='(on/30)'
     sh=f'if(gte({T},{q}),exp(-6*({T}-{q}))*sin(75*({T}-{q})),0)' if q is not None else '0'
-    z='1.07' if q is not None else f'1.0+0.04*{T}/{d}'
+    z='1.07' if q is not None else f'{1.04 if v<.3 else 1.0}+0.04*{T}/{d}'
     vf=f"setpts=(PTS-STARTPTS)/{v},fps=30,scale=2160:3840:force_original_aspect_ratio=increase:flags=bicubic,crop=2160:3840,setsar=1,zoompan=z='{z}':x='iw/2-iw/zoom/2+55*({sh})':y='(ih-ih/zoom)*0.4+60*({sh})':d=1:s=1080x1920:fps=30,format=yuv420p,tpad=stop_mode=clone:stop_duration=1"
-    af=f'volume=4dB,aresample=48000,aformat=channel_layouts=stereo,atempo={max(v,.5)},apad,atrim=0:{d},afade=t=in:d=0.02,afade=t=out:st={d-.05}:d=0.05'
+    af=f'volume={"-90" if v<.3 else 4}dB,aresample=48000,aformat=channel_layouts=stereo,atempo={max(v,.5)},apad,atrim=0:{d},afade=t=in:d=0.02,afade=t=out:st={d-.05}:d=0.05'
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(a),'-t',str(b-a),'-i',s,'-filter_complex',f'[0:v]{vf}[v];[0:a]{af}[a]','-map','[v]','-map','[a]','-frames:v',str(n),'-t',str(d),'-c:v','libx264','-preset','ultrafast','-crf','12','-c:a','pcm_s16le',f'{M}/s{i}.mkv'],check=True)
     return d
 with ThreadPoolExecutor(3) as e: D=list(e.map(seg,range(len(C))))

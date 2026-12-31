@@ -1,6 +1,6 @@
 # Episódio 8: Pronto-Socorro das Leis
 
-**Situação:** roteiro, versão 3, à espera do ok do Líbero. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
+**Situação:** vídeo montado em 31/12/2026 (1 min 32 s), à espera da avaliação do Líbero.
 **Pergunta na tela:** ADI, ADC, ADO, ADPF: o que cada uma faz?
 **Para quem:** quem nunca entendeu as siglas. Cada caso segue a mesma ordem: o problema, um exemplo, o nome da ação e o pedido ao STF em uma palavra (derrubar, confirmar, cobrar, julgar a lei antiga).
 **Ideia:** série de hospital em anime. Os pacientes são leis de origami, e a Constituição é o livro do médico. O hospital abriu em 1988.
@@ -42,7 +42,7 @@ Na tela: **ADO** · Ação Direta de Inconstitucionalidade por Omissão · **COB
 ## Cena 4: ADPF (45–60 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | O teto racha. Seu Decreto, gigante, acorrenta pilhas de jornais | **Seu Decreto:** Em 1967, jornal obedecia! |
+| 0–3 | O teto racha. Seu Decreto, gigante, acorrenta pilhas de jornais | **Seu Decreto:** No meu tempo, jornal obedecia! |
 | 3–5,5 | Bento lança a luz da ADI. Ela atravessa o gigante e não faz nada | **Bento:** A ADI não pegou! |
 | 5,5–9 | Líbero salta de corrente em corrente e lê a data no ombro dele | **Líbero:** Claro! Ele é anterior à Constituição. |
 | 9–11 | Uma quarta porta se acende. Líbero a abre com um chute, e a luz engole as correntes | **Líbero:** ADPF! |
