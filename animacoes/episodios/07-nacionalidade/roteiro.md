@@ -32,15 +32,14 @@
 | 0–2,5 | A tesoura já se fecha sobre o fio de Kim Son Ana. Resta uma fibra | |
 | 2,5–5,5 | Quase invisível, ela segura o próprio fio entre as lâminas | **Kim Son Ana:** Eu não pedi! |
 | 5,5–9 | O fio acende, a tesoura se parte, e os fios se religam pelo mundo todo, vistos do espaço | |
-| 9–11,5 | O Guardião, sem a tesoura, baixa a cabeça | **Guardião:** E se ela pedir? |
+| 9–11,5 | O Guardião, sem a tesoura, baixa a cabeça | **Guardião:** E se um dia ela pedir? |
 | 11,5–15 | Líbero devolve a ele um pedaço da tesoura | **Líbero:** Aí perde. Mas pode voltar. |
 
 ## Cena 4: em casa (45–53 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
 | 0–3,5 | Desembarque, manhã. Kim Son Ana, inteira de novo, corre de hanbok para o abraço da avó | **Avó:** Demorou, minha brasileira. |
-| 3,5–5,5 | Ao lado, o Guardião, agora com uma prancheta, encara o Líbero | **Guardião:** E o senhor? |
-| 5,5–8 | O mesmo raio de sol cai no Líbero. Óculos escuros de novo, muito sério | **Líbero:** Brasileiro nato. Da Coreia do Sol. |
+| 3,5–8 | O mesmo raio de sol cai no Líbero. Óculos escuros de novo, muito sério | **Líbero:** Eu? Brasileiro nato. Da Coreia do Sol. |
 
 ## Regra na tela (53–61 s)
 1. **TER OUTRA NACIONALIDADE** não tira a brasileira. EC 131/2023
