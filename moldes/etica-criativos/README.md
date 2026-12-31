@@ -27,5 +27,6 @@ Desafio Ética Gabaritada, fora do git).
 | `plano` | missões do app | `kicker`, `linhas`, `sub`, `botao` |
 | `numero` | número gigante | `kicker`, `numero`, `tn` (px), `rotulo` (linhas), `texto`, `boneco` (fotos/; sem ele, o celular), `acao` |
 | `lista` | o que vem no desafio | `kicker`, `linhas`, `ts`, `itens` (com ✓), `ti` (px), `botao` |
+| `zap` | quadrado 1080×1080 para grupo de WhatsApp (`"formato": "quadrado"`; margem de 80 px, marca do app no alto) | `fundo` (degrade/escuro/claro), `kicker`, `numero`, `tn`, `linhas`, `ts`, `sub`, e um visual: `tela` (fotos/zap-tela-*.webp, tela real em 390×884), `boneco` (`bx`, `bh`) ou `cards` (lista de [número, texto], até 4); `botao` |
 
 Fotos (de pessoas) ficam em `fotos/`, fora do git (repositório público).

@@ -6,11 +6,13 @@
 import { COR } from '../carrossel-etica/template.mjs';
 
 const W = 1080;
-const ALTURA = { feed: 1350, story: 1920 };
+const ALTURA = { feed: 1350, story: 1920, quadrado: 1080 };
 const TITULO = "font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase";
 const TEXTO = "font-family:'Schibsted Grotesk','Noto Color Emoji',sans-serif";
 const IOS = "font-family:'Inter','Noto Color Emoji',sans-serif";
 const PERFIL = '@eticagabaritadanaoba';
+// Ícone do app Desafio Ética Gabaritada (o "E" com o ponto rosa).
+const MARK = '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="4" height="16" rx="1.5" fill="#fff"/><rect x="5" y="4" width="13" height="3.6" rx="1.8" fill="#fff"/><rect x="5" y="16.4" width="13" height="3.6" rx="1.8" fill="#fff"/><rect x="5" y="10.2" width="7.4" height="3.6" rx="1.8" fill="#fff"/><circle cx="16.4" cy="12" r="2.7" fill="#f4a3c4"/></svg>';
 const RUIDO = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 const ESCURO = `radial-gradient(90% 55% at 50% 28%,${COR.vinhoMedio} 0%,${COR.vinhoEscuro} 55%,#1A0610 100%)`;
 const DEGRADE = `radial-gradient(135% 95% at 100% 0%,${COR.rosa} 0%,#C94A82 26%,${COR.vinhoMedio} 56%,${COR.vinhoEscuro} 100%)`;
@@ -61,6 +63,31 @@ function celular(w, a, extra = '') {
 const arroba = (cor, baixo) => `<div style="position:absolute;left:0;right:0;bottom:${baixo}px;text-align:center;${TEXTO};font-size:26px;font-weight:700;letter-spacing:.08em;color:${cor};z-index:20">${PERFIL}</div>`;
 
 const LAYOUTS = {
+  // Quadrado 1080×1080 para grupo de WhatsApp: margem de segurança de 80 px, marca do app no alto (ícone "E" +
+  // Ética Gabaritada), título grande para ler na miniatura e um visual à direita: celular com tela real do app
+  // (tela), boneco do Líbero (boneco) ou cards de números (cards). fundo: degrade | escuro | claro.
+  zap(p) {
+    const M = 80, claro = p.fundo === 'claro';
+    const fundo = claro ? `linear-gradient(160deg,#fff 0%,${COR.rosaClaro} 100%)` : p.fundo === 'escuro' ? ESCURO : DEGRADE;
+    const cTit = claro ? COR.vinho : '#fff', cDest = claro ? COR.magenta : COR.rosaSuave, cTxt = claro ? COR.tinta : '#FDEEF4';
+    const marca = `<div style="position:absolute;left:${M}px;top:${M}px;display:flex;align-items:center;gap:18px;z-index:8">
+      <div style="width:76px;height:76px;border-radius:24px;background:linear-gradient(140deg,${COR.vinhoMedio},${COR.vinhoEscuro});display:grid;place-items:center;box-shadow:0 10px 24px rgba(20,4,12,.35)${claro ? '' : ';border:2px solid rgba(255,255,255,.25)'}">${MARK.replace('<svg', '<svg width="50" height="50"')}</div>
+      <div style="${TEXTO};line-height:1.05"><div style="font-size:34px;font-weight:800;color:${cTit};letter-spacing:-.01em">Ética Gabaritada</div><div style="font-size:21px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${cDest};margin-top:4px">Desafio · OAB 48</div></div></div>`;
+    const temVis = p.tela || p.boneco || p.cards;
+    let vis = '';
+    if (p.cards) vis = `<div style="position:absolute;left:${M}px;right:${M}px;bottom:${M + 140}px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;z-index:4">${lista(p.cards).map(([n, t]) => `<div style="background:${claro ? '#fff' : 'rgba(255,255,255,.1)'};border:2px solid ${claro ? '#F3D9E4' : 'rgba(255,255,255,.22)'};border-radius:28px;padding:24px 24px 22px"><div style="${TITULO};font-size:96px;line-height:.9;color:${claro ? COR.vinho : '#fff'}">${esc(n)}</div><div style="${TEXTO};font-size:26px;font-weight:700;line-height:1.15;color:${cDest};margin-top:8px">${esc(t)}</div></div>`).join('')}</div>`;
+    else if (p.boneco) vis = `<div style="position:absolute;right:${M - 10}px;bottom:0;width:470px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(240,139,180,.5),rgba(240,139,180,0) 68%);z-index:2"></div><img src="${foto(p, p.boneco)}" style="position:absolute;right:${p.bx ?? 40}px;bottom:0;height:${p.bh || 640}px;filter:drop-shadow(0 30px 40px rgba(20,4,12,.45));z-index:3">`;
+    else if (p.tela) vis = `<div style="position:absolute;right:${p.cx ?? 20}px;top:${p.cy ?? 250}px;transform:rotate(${p.rot ?? 6}deg);z-index:3">${celular(400, { _img: foto(p, p.tela) })}</div>`;
+    const larg = temVis && !p.cards ? 520 : 920;
+    const corpo = `<div data-area style="position:absolute;left:${M}px;width:${larg}px;top:${M + 140}px;bottom:${p.cards ? M + 400 : M + 120}px;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:6">
+      ${p.kicker ? `<div style="${TEXTO};font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${cDest}">${esc(p.kicker)}</div>` : ''}
+      ${p.numero ? `<div style="${TITULO};font-size:${p.tn || 300}px;line-height:.8;background:linear-gradient(180deg,#fff,${COR.rosaSuave});-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:8px">${esc(p.numero)}</div>` : ''}
+      <div style="${TITULO};font-size:${p.ts || 120}px;line-height:.88;color:${cTit}">${lista(p.linhas).map(l => rico(l, cDest)).join('<br>')}</div>
+      ${p.sub ? `<div style="${TEXTO};font-size:${p.tsub || 36}px;font-weight:600;line-height:1.28;color:${cTxt}">${rico(p.sub, cDest)}</div>` : ''}
+    </div>`;
+    const botao = `<div style="position:absolute;left:${M}px;bottom:${M}px;z-index:7"><span style="display:inline-block;background:${claro ? COR.vinho : '#fff'};color:${claro ? '#fff' : COR.vinho};${TEXTO};font-size:36px;font-weight:800;border-radius:48px 48px 48px 0;padding:22px 40px;box-shadow:0 18px 36px rgba(20,4,12,.3)">${rico(p.botao || 'Entre pelo link', claro ? COR.rosaSuave : COR.magenta)}</span></div>`;
+    return `<div style="position:absolute;inset:0;background:${fundo}"></div>${marca}${vis}${corpo}${botao}${textura(claro ? .25 : .35)}`;
+  },
   // Ref. "Como criar um produto digital lucrativo do zero": celular (ou foto) no alto, título empilhado com uma
   // palavra em degradê rosa, acento manuscrito e linha de apoio.
   manchete(p, c, H, story) {
