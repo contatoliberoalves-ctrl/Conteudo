@@ -1,6 +1,7 @@
 // Devocional: uma mensagem por dia, com capa, anotação pessoal e comentários que só aparecem depois de aprovados.
 // As mensagens do app entram em rodízio; as que a administração programa para uma data passam na frente.
-import { $, $$, esc, json, IX, nomeRef, hashRef, textoRef, credito, CREDITOS, ico, aviso, copiar } from './base.js';
+import { $, $$, esc, json, IX, nomeRef, hashRef, textoRef, credito, CREDITOS, capaDe, ico, aviso, copiar } from './base.js';
+export { capaDe };
 import { prefs, itens, lista, salva } from './estado.js';
 import { rpc, publico, eu, previa, msg } from './conta.js';
 import { hojeISO } from './planos.js';
@@ -17,11 +18,14 @@ export const fecha = t => (t.match(/“/g) || []).length > (t.match(/”/g) || [
 const cap1 = s => s[0].toUpperCase() + s.slice(1);
 
 // na prévia, comentários e mensagens programadas ficam só na memória, com pessoas inventadas
-export const ENS = { abertos: true, dev: [], com: null };
+export const ENS = { abertos: true, dev: [], com: null, trocas: {} };
 export const ensCom = () => ENS.com ??= [['Raquel Dias', 0, 'Li no ônibus e fiquei pensando o dia todo. Vou ler de novo à noite.', 'aprovado', 7], ['Samuel Rocha', 0, 'Compartilhei com o meu grupo. Rendeu conversa boa.', 'aprovado', 5], ['Lívia Nunes', 0, 'Nunca tinha reparado nesse detalhe.', 'pendente', 2], ['Hugo Freitas', 1, 'Obrigado por esta mensagem. Chegou no dia certo.', 'pendente', 22], ['Tânia Pires', 1, 'Visitem a minha loja, link no perfil!', 'pendente', 26], ['Caio Lima', 2, 'Essa parte eu preciso reler com calma.', 'aprovado', 50]].map(([nome, d, texto, estado, h], i) => ({ id: 'c' + i, nome, dias: d, texto, estado, criado: new Date(Date.now() - h * 36e5).toISOString() }));
 
 let BASE = null, PROG = null, quando = 0;
-export const base = async () => BASE ??= await json('devocionais.json');
+// as mensagens que vêm no app, já com a capa que a administração tiver trocado
+export const base = async () => { BASE ??= await json('devocionais.json'); const T = previa ? ENS.trocas : await trocas(); return BASE.map(d => T[d.id] ? { ...d, f: T[d.id], f0: d.f } : d); };
+let TRO = null; const trocas = () => TRO ??= Promise.race([publico('vereda_trocas?select=dev,capa').then(L => Object.fromEntries(L.map(x => [x.dev, x.capa]))), new Promise(r => setTimeout(r, 2500, null))]).then(x => { if (!x) TRO = null; return x || {}; }).catch(() => { TRO = null; return {}; });
+export const esqueceTrocas = () => { TRO = null; PROG = null; };
 export const doBanco = x => ({ id: 'd-' + x.dia, t: x.titulo, ref: x.ref, f: x.capa, tx: x.texto.split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean), q: x.pergunta, o: x.oracao, dia: x.dia });
 async function programadas() {
   if (previa) return ENS.dev.filter(x => x.ativo && x.dia <= hojeISO()).map(doBanco);
@@ -36,7 +40,7 @@ const meu = id => itens['dev-' + id]?.del ? null : itens['dev-' + id];
 const guarda = (id, o) => salva({ ...(meu(id) || {}), id: 'dev-' + id, t: 'dv', dev: id, ...o }, true);
 export const feitos = () => new Set(lista('dv').flatMap(x => x.ok || []));
 export const sequencia = () => { const S = feitos(); let n = 0, d = hojeISO(); if (!S.has(d)) d = maisDias(d, -1); while (S.has(d)) { n++; d = maisDias(d, -1); } return n; };
-const imagem = (f, x = '') => `<img src="fotos/${f}.webp" alt="" ${x}>`, cred = f => f.startsWith('g-') ? '<p class="cred">Gravura de Gustave Doré, 1866</p>' : CREDITOS[f] ? credito(f) : '';
+const imagem = (f, x = '') => `<img src="${capaDe(f)}" alt="" ${x}>`, cred = f => f.startsWith('g-') ? '<p class="cred">Gravura de Gustave Doré, 1866</p>' : CREDITOS[f] ? credito(f) : '';
 
 export async function devocional(r, arg = '') {
   if (arg === 'todos') return arquivo(r);

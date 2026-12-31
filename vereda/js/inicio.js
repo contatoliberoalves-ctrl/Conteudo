@@ -1,5 +1,5 @@
 // Início (mensagem de hoje, leitura, semana, épocas, momentos, trilhas, construções), página de cada livro e página de trilha.
-import { $, $$, esc, json, LIVROS, IX, NOTAS, EPOCAS, ESQUEMA, titCap, lugares, hashRef, nomeRef, textoRef, ico, reduz } from './base.js';
+import { capaDe, $, $$, esc, json, LIVROS, IX, NOTAS, EPOCAS, ESQUEMA, titCap, lugares, hashRef, nomeRef, textoRef, ico, reduz } from './base.js';
 import { prefs, salvaPrefs, lista, lido, itens } from './estado.js';
 import { cartao } from './leitor.js';
 import { gravuras, img, revela } from './arte.js';
@@ -25,7 +25,7 @@ export async function inicio(r) {
   const quem = () => eu() ? ', ' + esc(eu().nome.trim().split(' ')[0]) : '', sauda = h < 5 || h > 17 ? 'Boa noite' : h < 12 ? 'Bom dia' : 'Boa tarde';
   if (!r.isConnected) return;
   r.innerHTML = `<section class="ini"><header class="ini-h"><div><h1>${sauda}<span>${quem()}</span></h1><p>${porExtenso(hj).replace(/^./, c => c.toUpperCase())}</p></div><button type="button" class="btn-c" data-passeio>${ico('trilha')}Conhecer o app</button></header><div class="avs"></div>
-  <div class="ini-g"><a class="ini-d" href="#devocional"><img src="fotos/${d.f}.webp" alt=""><div><span>Mensagem de hoje</span><h2>${esc(d.t)}</h2><p>${esc(fecha(corta(vt)))}</p><b>${nomeRef(dl, dc, dv, dv2)}</b><i class="btn-w">${DV.has(hj) ? 'Ler de novo' : 'Ler a mensagem'}</i></div></a>
+  <div class="ini-g"><a class="ini-d" href="#devocional"><img src="${capaDe(d.f)}" alt=""><div><span>Mensagem de hoje</span><h2>${esc(d.t)}</h2><p>${esc(fecha(corta(vt)))}</p><b>${nomeRef(dl, dc, dv, dv2)}</b><i class="btn-w">${DV.has(hj) ? 'Ler de novo' : 'Ler a mensagem'}</i></div></a>
     <a class="ini-c" href="${hashRef(p.l, p.c)}">${capa(fotoDe(p.l))}<div><span>${prefs.pos ? 'Continue a leitura' : 'Um bom começo'}</span><b>${l.n} ${p.c}</b><small>${esc(titCap(p.l, p.c)[0] || l.tema)}</small>${barra(nl, l.caps)}<em>${nl ? `${nl} de ${l.caps} capítulos lidos` : `${l.caps} ${l.caps === 1 ? 'capítulo' : 'capítulos'}`}</em></div></a>
     <div class="hj-p"></div></div></section>
   <nav class="faixa sec" aria-label="Partes do app">${SEC.map(([k, i, n, x]) => `<a href="#${k}">${ico(i)}<span><b>${n}</b>${x}</span></a>`).join('')}</nav>
