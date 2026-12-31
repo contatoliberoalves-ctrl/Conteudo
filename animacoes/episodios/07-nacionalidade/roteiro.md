@@ -1,6 +1,6 @@
 # 07 · O último fio (nacionalidade, CF, art. 12)
 
-**Situação:** versão 3, em produção no Canva. **Duração:** cerca de 1 min 05 s (3 cenas de 15 s, 1 de 8 s, regra e tela final).
+**Situação:** versão 3, vídeo montado (1 min 16 s). **Duração:** 1 min 16 s.
 **Pergunta na tela:** Virou coreana. Deixou de ser brasileira?
 **Erro do aluno:** responder pela regra antiga, em que adquirir outra nacionalidade levava à perda. A EC 131/2023 mudou isso.
 **Ideia:** dorama que vira filme de ação. Cada brasileiro é um fio dourado num arquivo gigante. O Guardião corta fios seguindo uma página que não vale mais.
@@ -35,18 +35,18 @@
 | 9–11,5 | O Guardião, sem a tesoura, baixa a cabeça | **Guardião:** E se um dia ela pedir? |
 | 11,5–15 | Líbero devolve a ele um pedaço da tesoura | **Líbero:** Aí perde. Mas pode voltar. |
 
-## Cena 4: em casa (45–53 s)
+## Cena 4: em casa (47–62 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
 | 0–3,5 | Desembarque, manhã. Kim Son Ana, inteira de novo, corre de hanbok para o abraço da avó | **Avó:** Demorou, minha brasileira. |
 | 3,5–8 | O mesmo raio de sol cai no Líbero. Óculos escuros de novo, muito sério | **Líbero:** Eu? Brasileiro nato. Da Coreia do Sol. |
 
-## Regra na tela (53–61 s)
+## Regra na tela (62–71 s)
 1. **TER OUTRA NACIONALIDADE** não tira a brasileira. EC 131/2023
 2. **SÓ PERDE SE PEDIR**, e se não ficar sem pátria. CF, art. 12, § 4º, II
 3. **NATURALIZADO** também perde por fraude ou atentado à ordem constitucional, com sentença judicial. CF, art. 12, § 4º, I
 
-## Tela final (61–66 s)
+## Tela final (71–76 s)
 Que outro conteúdo você quer explicado assim? Siga @liberofilho pra mais
 
 ## Legenda
