@@ -1,8 +1,9 @@
-// História em quatro partes: períodos, reis e profetas, achados e lugares, vida diária.
+// História em cinco partes: períodos, personagens, reis e profetas, achados e lugares, vida diária.
 import { $, $$, esc, json, IX, NOTAS, CREDITOS, credito, siglaRef, hashRef, deHash, ico, reduz } from './base.js';
 import { prefs, salvaPrefs } from './estado.js';
 import { rodape } from './inicio.js';
 import { abreImagem, revela, gravuras } from './arte.js';
+import { galeria, pessoa } from './personagens.js';
 // quadro: [linha, nome, início, fim, ref, avaliação?] (anos antes de Cristo; datas aproximadas)
 const QD = [['Impérios', [['Assíria', 935, 609, '2ki-17-6'], ['Babilônia', 609, 539, '2ki-24-1'], ['Pérsia', 539, 400, 'ezr-1-1']]],
 ['Reis de Israel', [['Jeroboão I', 930, 909, '1ki-12-20'], ['Baasa', 908, 886, '1ki-15-33'], ['Onri', 885, 874, '1ki-16-23'], ['Acabe', 874, 853, '1ki-16-29'], ['Jorão', 852, 841, '2ki-3-1'], ['Jeú', 841, 814, '2ki-10-30'], ['Jeoacaz e Jeoás', 814, 782, '2ki-13-1'], ['Jeroboão II', 782, 753, '2ki-14-23'], ['Seis reis em 30 anos', 753, 722, '2ki-15-8']]],
@@ -13,15 +14,16 @@ const QD = [['Impérios', [['Assíria', 935, 609, '2ki-17-6'], ['Babilônia', 60
 ['No exílio e na volta', [['Daniel', 605, 535, 'dan-1-6'], ['Ezequiel', 593, 571, 'ezk-1-1'], ['Ester', 483, 465, 'est-2-17'], ['Esdras e Neemias', 458, 430, 'ezr-7-6']]]];
 const COR = ['ap', 'lei', 'eva', 'pau', 'pro', 'pro', 'his'], MARCO = [[930, 'O reino se divide'], [722, 'Queda de Samaria'], [586, 'Queda de Jerusalém'], [539, 'Ciro libera a volta']];
 
-const PARTES = [['', 'Períodos', 'De Abraão às primeiras igrejas, uma época por vez.'], ['reis', 'Reis e profetas', 'Do reino dividido à volta do exílio. Toque num nome para ver com quem ele conviveu.'], ['achados', 'Achados e lugares', 'O que a terra guardou, e o que cada achado ajuda a entender.'], ['vida', 'Vida diária', 'Como se comia, vestia, viajava e trabalhava.']];
+const PARTES = [['', 'Períodos', 'De Abraão às primeiras igrejas, uma época por vez.'], ['personagens', 'Personagens', 'Gente de carne e osso: quem confiou, quem tropeçou e quem escolheu o outro lado.'], ['reis', 'Reis e profetas', 'Do reino dividido à volta do exílio. Toque num nome para ver com quem ele conviveu.'], ['achados', 'Achados e lugares', 'O que a terra guardou, e o que cada achado ajuda a entender.'], ['vida', 'Vida diária', 'Como se comia, vestia, viajava e trabalhava.']];
 const rf = x => siglaRef(...Object.values(deHash(x)));
 const cred = (k, GV) => k.startsWith('g-') ? 'Gustave Doré, 1866.' : k.startsWith('obra-') ? 'Modelo 3D da Vereda.' : credito(k);
 
 export async function historia(r, arg) {
+  if (arg?.startsWith('pessoa-')) return pessoa(r, arg.slice(7), rodape);
   const [H, GV] = await Promise.all([json('historia.json'), gravuras()]), ip = H.per.findIndex(p => p.id === arg), qual = ip >= 0 ? '' : PARTES.some(p => p[0] === arg) ? arg : '', at = PARTES.find(p => p[0] === qual);
   r.innerHTML = `<div class="hi"><header class="hi-h"><h1>História</h1><p>${at[2]}</p><nav class="hi-n" aria-label="Partes da história">${PARTES.map(([k, n]) => `<a href="#historia${k ? '-' + k : ''}"${k === qual ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header><div class="hi-c"></div>${rodape()}</div>`;
   const n = $('.hi-n', r), a = $('[aria-current]', n); n.scrollLeft = a.offsetLeft - n.offsetLeft - 20;
-  ({ '': () => periodos($('.hi-c', r), H.per, GV, ip >= 0 ? ip : Math.min(prefs.per || 0, H.per.length - 1)), reis: () => reis($('.hi-c', r)), achados: () => achados($('.hi-c', r)), vida: () => vida($('.hi-c', r), H.vida, GV) })[qual]();
+  ({ '': () => periodos($('.hi-c', r), H.per, GV, ip >= 0 ? ip : Math.min(prefs.per || 0, H.per.length - 1)), personagens: () => galeria($('.hi-c', r)), reis: () => reis($('.hi-c', r)), achados: () => achados($('.hi-c', r)), vida: () => vida($('.hi-c', r), H.vida, GV) })[qual]();
 }
 
 function periodos(r, P, GV, i0) {

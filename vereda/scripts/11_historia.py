@@ -96,9 +96,10 @@ V = [
  ('dia', 'O dia e a semana', 'O dia começa quando o sol se põe', 'galileia', ['O dia ia de um pôr do sol ao outro, como em Gênesis: houve tarde e manhã. As horas eram contadas desde o amanhecer.', 'Os dias da semana só tinham número. O único com nome era o sábado, e ninguém trabalhava nele, nem o animal.'], 'O português guardou isso: segunda, terça, quarta.', ['gen-1-5', 'exo-20-10', 'mrk-1-32'], ('Festas e tempo', 'palavras-fes')),
  ('morte', 'A morte', 'Enterro no mesmo dia', 'g-lazaro', ['Enterrava-se logo, por causa do calor. O corpo era lavado, ungido e enrolado em panos. Havia flauta e choro em voz alta.', 'Famílias com recursos tinham um túmulo cavado na rocha. Um ano depois, os ossos iam para uma caixa de pedra.'], 'Lázaro estava no túmulo havia quatro dias, e Marta avisa do cheiro.', ['jhn-11-39', 'mat-9-23', 'gen-50-26'], ('Entrar no túmulo', 'mapa-obra-sepulcro')),
 ]
+GEN = {p['n']: p['id'] for p in L('personagens')['p']} | {'João': 'joao', 'Priscila': 'priscila'}  # quem tem página em Personagens
 R = dict(per=[], vida=[])
 for i, n, d, f, pos, fr, tx, ev, ge, mu, ir in P:
-    R['per'].append(dict(id=i, n=n, d=d, f=foto(f, True), pos=pos, fr=fr, tx=tx, ev=[[a, b, c, ref(r), foto(k)] for a, b, c, r, k in ev], ge=[[a, b, rota(h)] for a, b, h in ge], mu=[list(x) for x in mu], ir=[[a, rota(h)] for a, h in ir]))
+    R['per'].append(dict(id=i, n=n, d=d, f=foto(f, True), pos=pos, fr=fr, tx=tx, ev=[[a, b, c, ref(r), foto(k)] for a, b, c, r, k in ev], ge=[[a, b, 'historia-pessoa-' + GEN[a] if a in GEN else rota(h)] for a, b, h in ge], mu=[list(x) for x in mu], ir=[[a, rota(h)] for a, h in ir]))
 for i, t, fr, f, tx, cu, rs, a in V:
     if a and a[1].startswith('palavra-'): assert a[1][8:] in {x[0] for x in L('lexico-indice')}
     elif a: rota(a[1])
