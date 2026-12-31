@@ -1,69 +1,85 @@
 # Episódio 8: Pronto-Socorro das Leis
 
-**Situação:** roteiro, versão 2, à espera do ok do Líbero. **Duração:** cerca de 1 min 15 s (4 cenas de 15 s, regra e tela final).
-**Pergunta na tela:** ADI serve pra tudo?
-**Erro do aluno:** responder ADI para qualquer lei, até municipal ou anterior a 1988.
-**Ideia:** série de hospital em anime. Os pacientes são leis: gente e bichos de origami. O hospital foi inaugurado em 1988, junto com a Constituição, e tem quatro portas. Cada paciente só é atendido em uma.
-**Humor:** o residente grita "ADI!" para todo mundo, e a lei que nunca nasceu está grávida desde 1988. Nenhuma piada dos episódios anteriores.
+**Situação:** roteiro, versão 3, à espera do ok do Líbero. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
+**Pergunta na tela:** ADI, ADC, ADO, ADPF: o que cada uma faz?
+**Para quem:** quem nunca entendeu as siglas. Cada caso segue a mesma ordem: o problema, um exemplo, o nome da ação e o pedido ao STF em uma palavra (derrubar, confirmar, cobrar, julgar a lei antiga).
+**Ideia:** série de hospital em anime. Os pacientes são leis de origami, e a Constituição é o livro do médico. O hospital abriu em 1988.
+**Protagonista:** Líbero, em todas as cenas: ele descobre o problema, age e explica. Bento só pergunta e se atrapalha.
 
-**Elenco:** Líbero (jaleco branco sobre o terno marinho, CF verde no lugar da prancheta); Bento, residente de 23 anos, afobado, cabelo ruivo espetado, jaleco grande demais; Dona Norma, grávida de papel azul, impaciente; Seu Decreto, velhinho de papel amarelado, bengala; a Lei Nova, um dragão de origami.
+**Elenco:** Líbero (jaleco branco sobre o terno marinho, CF verde); Bento, residente de 23 anos, afobado, cabelo ruivo espetado; Dona Norma, grávida de papel azul, impaciente; Seu Decreto, gigante velho e rabugento de papel amarelado.
 
-## Cena 1: a emergência (0–15 s)
+## Cena 1: ADI (0–15 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | A ambulância derrapa na chuva. As portas do hospital se abrem com um estrondo, e uma maca entra voando | **Bento:** Doutor! Lei passando mal! |
-| 3–6 | Líbero corre ao lado da maca e abre a CF. A luz mostra uma mancha preta crescendo no papel | **Líbero:** Ela contraria a Constituição! |
-| 6–9 | O paciente se desdobra num dragão de origami que toma o corredor. As luzes estouram | |
-| 9–12 | Líbero desliza por baixo do dragão, e a luz da CF o corta de ponta a ponta. Chove papel picado | **Líbero:** ADI! Derruba! |
-| 12–15 | Bento, coberto de papel, com os olhos brilhando | **Bento:** ADI cura tudo! |
+| 0–2,5 | Chuva. Líbero abre as portas do hospital com o ombro, empurrando uma maca em alta velocidade | **Bento:** Doutor! Lei passando mal! |
+| 2,5–6 | Correndo, ele abre a CF. A luz mostra uma mancha preta no papel | **Líbero:** Proibiu mulher de fazer concurso! |
+| 6–8,5 | A lei se desdobra num dragão de origami que toma o corredor. Líbero não recua | **Líbero:** Isso a Constituição não deixa. |
+| 8,5–11 | Ele desliza por baixo do dragão e o corta com a luz da CF. Chove papel picado | |
+| 11–15 | Líbero se levanta, ajeita os óculos e fala para a câmera | **Líbero:** ADI: pede ao STF pra derrubar a lei. |
 
-## Cena 2: o residente erra (15–30 s)
+Na tela: **ADI** · Ação Direta de Inconstitucionalidade · **DERRUBA**
+
+## Cena 2: ADC (15–30 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | Uma lei pequena e dourada, saudável, sentada na maca. Bento chega com uma tesoura enorme | **Bento:** Outra! ADI! |
-| 3–7 | Líbero segura a tesoura no ar. Atrás dele, dois grupos de juízes de papel discutem aos gritos | **Líbero:** Calma! Só os juízes divergem. |
-| 7–9,5 | Ele carimba a lei, e uma luz dourada cala a discussão | **Líbero:** ADC! Confirma! |
-| 9,5–12,5 | Dona Norma, com um barrigão, abana-se na sala de espera | **Bento:** Grávida há quantos meses? |
-| 12,5–15 | Ela vira devagar, com cara de poucos amigos. Silêncio total | **Dona Norma:** Desde 1988. |
+| 0–3 | Uma lei dourada, saudável, é puxada por dois juízes de papel, um de cada lado | **Juízes:** Vale! Não vale! |
+| 3–5 | Bento chega correndo com uma tesoura enorme | **Bento:** Derruba também? |
+| 5–9 | Líbero segura a tesoura no ar com uma mão só | **Líbero:** Não! Cada juiz decide de um jeito. |
+| 9–14,9 | Ele ergue a CF. A luz dourada envolve a lei, e os dois juízes param e concordam | **Líbero:** ADC: pede ao STF pra confirmar que ela vale. |
 
-## Cena 3: ninguém atende (30–45 s)
+Na tela: **ADC** · Ação Declaratória de Constitucionalidade · **CONFIRMA**
+
+## Cena 3: ADO (30–45 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | Líbero aperta um botão vermelho, e a sirene toca no hospital inteiro | **Líbero:** Falta a lei? ADO! Cobra! |
-| 3–6 | A luz pisca. No fim do corredor, Seu Decreto, muito velho, se desfaz em pó a cada passo | **Seu Decreto:** Nenhuma porta me atende. |
-| 6–9 | Bento corre com ele nos braços. As portas ADI, ADC e ADO se fecham, uma por uma, na cara dos dois | **Bento:** Por que não abrem? |
-| 9–11,5 | Close do velhinho | **Seu Decreto:** Nasci antes do hospital. |
-| 11,5–15 | Bento para. A ficha cai, e uma quarta porta se acende no escuro. Ele a abre com o ombro | **Bento:** Antes de 1988? ADPF! |
+| 0–3 | Sala de espera lotada. Dona Norma, com um barrigão, abana-se | **Bento:** Grávida há quantos meses? |
+| 3–5,5 | Ela vira devagar. Silêncio total | **Dona Norma:** Desde 1988. |
+| 5,5–10 | Líbero mostra a página da CF: um berço de luz, vazio | **Líbero:** A Constituição mandou fazer a lei. Ninguém fez. |
+| 10–15 | Ele soca o botão vermelho. A sirene acende a cidade inteira | **Líbero:** ADO: pede ao STF pra cobrar essa lei. |
 
-## Cena 4: a alta (45–60 s)
+Na tela: **ADO** · Ação Direta de Inconstitucionalidade por Omissão · **COBRA**
+
+## Cena 4: ADPF (45–60 s)
 | Tempo | Imagem | Fala |
 |---|---|---|
-| 0–3 | Sala clara e silenciosa. Bento, ofegante, põe o velhinho na cadeira | **Bento:** Ele vai se salvar? |
-| 3–6 | Líbero põe a mão no ombro de Bento | **Líbero:** Vai ser julgado. |
-| 6–9 | Bento respira e, pela primeira vez, lê a CF antes de falar. Líbero sorri | **Líbero:** Agora você olhou o paciente. |
-| 9–12 | Um grito no corredor. Todos correm, derrapando | **Dona Norma:** Doutor! Agora vai nascer! |
-| 12–15 | Todos em volta dela, prendendo a respiração. Ela pensa um segundo e volta a se abanar | **Dona Norma:** Alarme falso. |
+| 0–3 | O teto racha. Seu Decreto, gigante, acorrenta pilhas de jornais | **Seu Decreto:** Em 1967, jornal obedecia! |
+| 3–5,5 | Bento lança a luz da ADI. Ela atravessa o gigante e não faz nada | **Bento:** A ADI não pegou! |
+| 5,5–9 | Líbero salta de corrente em corrente e lê a data no ombro dele | **Líbero:** Claro! Ele é anterior à Constituição. |
+| 9–11 | Uma quarta porta se acende. Líbero a abre com um chute, e a luz engole as correntes | **Líbero:** ADPF! |
+| 11–15 | Os jornais voam livres. Líbero cai de pé e fala para a câmera | **Líbero:** Julga até lei antiga, se nada mais resolve. |
 
-## Regra na tela (60–70 s)
-1. **ADI derruba**: lei ou ato normativo federal ou estadual
-2. **ADC confirma**: só federal, com controvérsia judicial relevante
-3. **ADO cobra**: falta norma para cumprir a Constituição
-4. **ADPF socorre**: até municipal e anterior a 1988, se não houver outro meio eficaz
+Na tela: **ADPF** · Arguição de Descumprimento de Preceito Fundamental · **ÚLTIMO RECURSO**
 
-## Tela final (70–75 s)
+## Cena 5: a prova (60–75 s)
+| Tempo | Imagem | Fala |
+|---|---|---|
+| 0–6 | Corredor calmo. Bento, com um caderninho, anda ao lado de Líbero, que responde sem parar de andar | **Líbero:** ADI derruba. ADC confirma. ADO cobra. |
+| 6–9,5 | Bento levanta o dedo. Líbero para e aponta para ele | **Bento:** E a ADPF socorre o resto! |
+| 9,5–12 | Líbero sorri, orgulhoso. Um grito ao fundo | **Dona Norma:** Doutor! Agora vai nascer! |
+| 12–15 | Os dois derrapam até ela. Ela pensa um segundo e volta a se abanar | **Dona Norma:** Alarme falso. |
+
+## Resumo na tela (75–85 s)
+1. **ADI derruba:** lei federal ou estadual que contraria a Constituição
+2. **ADC confirma:** lei federal em que os juízes divergem
+3. **ADO cobra:** lei que a Constituição exige e ninguém fez
+4. **ADPF, último recurso:** até lei municipal ou anterior a 1988
+
+Rodapé: quem decide é o STF; quem pode pedir está no art. 103 da CF.
+
+## Tela final (85–90 s)
 Que outro conteúdo você quer explicado assim? Siga @liberofilho pra mais
 
 ## Legenda
-O residente quis resolver tudo com ADI. Você também?
+ADI, ADC, ADO e ADPF: o que cada uma faz, sem complicar.
 
-ADI: derruba lei ou ato normativo federal ou estadual que contraria a Constituição (art. 102, I, "a").
-ADC: confirma lei ou ato normativo federal quando há controvérsia judicial relevante (Lei 9.868/1999, art. 14, III).
-ADO: cobra a norma que falta para tornar efetiva a Constituição (art. 103, § 2º).
-ADPF: alcança também lei municipal e norma anterior à Constituição, quando não há outro meio eficaz (Lei 9.882/1999, arts. 1º e 4º, § 1º).
+Toda lei precisa respeitar a Constituição. Quando há dúvida ou problema, certas autoridades e entidades (art. 103 da CF) podem pedir que o STF decida.
 
-Quem pode propor está no art. 103 da CF: são nove legitimados.
+ADI: pede para derrubar lei ou ato normativo federal ou estadual que contraria a Constituição.
+ADC: pede para confirmar que uma lei ou ato normativo federal é válido, quando há divergência relevante entre juízes.
+ADO: cobra a norma que a Constituição exige e ninguém fez.
+ADPF: é o último recurso. Alcança até lei municipal e lei anterior a 1988, quando não há outro meio eficaz.
 
-A pegadinha: lei municipal ou anterior a 1988 não é caso de ADI no STF.
+Exemplo real: a Lei de Imprensa, de 1967, foi julgada pelo STF em uma ADPF, a 130.
 
 Que outro conteúdo você quer explicado assim?
 
@@ -71,8 +87,10 @@ Que outro conteúdo você quer explicado assim?
 
 ## Para a produção
 - Regra conferida em 31/12/2026 no Planalto: CF, arts. 102 e 103; Leis 9.868 e 9.882. O art. 13 da Lei 9.868 ainda lista só quatro legitimados para a ADC, mas a EC 45/2004 igualou a lista no art. 103 da CF. Não citar o art. 13.
-- Seu Decreto "vai ser julgado", não "curado": a ADPF examina a norma antiga, e o resultado pode ser contra ela. Manter essa fala.
 - A sirene da ADO cobra; não faz a lei nascer. Por isso o alarme é falso. Não mostrar Congresso, político ou partido.
 - Pacientes sempre de papel, sem sangue nem morte de pessoa. Dona Norma é digna e engraçada; o riso é da demora, não do corpo dela.
 - Siglas faladas letra por letra: "a dê i", "a dê cê", "a dê ó", "a dê pê éfe". "1988" exige plano de 2,5 s ou mais.
 - Nada escrito nas portas nem nos papéis: as siglas entram na montagem. Texto nunca sobre o rosto.
+- Líbero é o protagonista sempre: abre o vídeo, resolve os quatro casos e dá todas as explicações.
+- A lei do concurso é exemplo inventado. O caso de Seu Decreto lembra a Lei de Imprensa (Lei 5.250/1967, ADPF 130); conferir no site do STF antes de publicar a legenda.
+- "Julga até lei antiga": o STF decide se ela continua valendo. Não dizer que a ADPF sempre derruba.
