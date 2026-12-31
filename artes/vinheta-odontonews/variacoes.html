@@ -1,0 +1,311 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fontes/fontes.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="tela" width="1080" height="1920"></canvas>
+<script>
+// Três variações da vinheta em story (1080×1920, 7 s), com o mesmo logo e o mesmo telefone: ?v=noite|sorriso|plantao.
+//   noite: poeira de ouro vira o logo no azul-marinho e uma caneta de luz escreve o "News";
+//   sorriso: os traços do dente se encaixam, as letras pulam e um sorriso sobe com o telefone;
+//   plantao: abertura de telejornal, com barras, tarja e batidas em 132 bpm.
+// Cada cena é uma função do tempo: window.setTime(t) desenha o quadro do instante t (s), com borrão de movimento
+// (média de vários instantes) onde a cena pede. O logo vem de window.LOGO (entrada/logo.json, feito pelo tracar.py)
+// e o caminho da caneta que escreve o "News", de window.CANETA_NEWS (entrada/caneta.json).
+const P = new URLSearchParams(location.search), W = 1080, H = 1920, DUR = 7, QPS = 30, TAU = Math.PI * 2;
+const TEL = P.get("tel") || "(87) 99183-8662";
+const L = window.LOGO, [x0, y0, x1, y1] = L.caixa, lw = x1 - x0, lh = y1 - y0, u = lw / 979; // u: escala da imagem do logo
+const AZUL = `rgb(${L.azul})`, OURO = `rgb(${L.ouro})`;
+
+// ---------- base ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, p) => a + (b - a) * p;
+const prog = (t, ini, dur) => clamp((t - ini) / dur);
+const sai = (p) => 1 - (1 - p) ** 3, expo = (p) => (p >= 1 ? 1 : 1 - 2 ** (-10 * p)), vaiVem = (p) => (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+// mola amortecida: sai de 0, passa um pouco de 1 e assenta (t em segundos)
+const mola = (t, freq = 2.6, am = .45) => { if (t <= 0) return 0; const w = TAU * freq, d = w * Math.sqrt(1 - am * am); return 1 - Math.exp(-am * w * t) * (Math.cos(d * t) + (am * w / d) * Math.sin(d * t)); };
+const tremor = (t, forca, q = 13) => (t < 0 ? [0, 0] : [forca * Math.exp(-q * t) * Math.cos(74 * t), forca * Math.exp(-q * t) * Math.sin(61 * t + .6)]);
+let semente = 7; // números "ao acaso" fixos: o mesmo filme a cada render
+const acaso = (a = 0, b = 1) => a + (b - a) * ((semente = (semente * 16807) % 2147483647) / 2147483647);
+const sino = () => (acaso() + acaso() + acaso() + acaso() - 2) * .87; // perto de uma normal
+const folha = (w = W, h = H) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d"); };
+const cores = (r, pontos) => (pontos.forEach(([p, c]) => r.addColorStop(p, c)), r);
+const reto = (g, a, b, ...pontos) => cores(g.createLinearGradient(...a, ...b), pontos);
+const redondo = (g, x, y, r, ...pontos) => cores(g.createRadialGradient(x, y, 0, x, y, r), pontos);
+const circulo = (g, x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); };
+const GRAO = (() => { const g = folha(256, 256), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = acaso() < .5 ? 0 : 255; d.data[i + 3] = acaso() * 255; } g.putImageData(d, 0, 0); return g.canvas; })();
+const grao = (g, t, forca) => { const q = Math.round(t * QPS); g.save(); g.globalAlpha = forca; g.fillStyle = g.createPattern(GRAO, "repeat"); g.translate(-(q * 97 % 256), -(q * 57 % 256)); g.fillRect(0, 0, W + 256, H + 256); g.restore(); };
+const vinheta = (g, cor, forca) => { g.fillStyle = redondo(g, W / 2, H / 2, 1180, [.55, `rgba(${cor},0)`], [1, `rgba(${cor},${forca})`]); g.fillRect(0, 0, W, H); };
+
+// ---------- logo ----------
+// letras encostadas vêm num caminho só: separa pelos contornos (o furo fica com a letra que o contém)
+const soltas = (d) => {
+  const c = d.split("Z").filter(Boolean).map((s) => { const n = s.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2); return { d: s + "Z", c: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }; }).sort((a, b) => b.c[2] - b.c[0] - a.c[2] + a.c[0]);
+  const fora = [];
+  for (const k of c) { const m = fora.find((f) => k.c[0] > f.c[0] && k.c[2] < f.c[2] && k.c[1] > f.c[1] && k.c[3] < f.c[3]); if (m) m.d += k.d; else fora.push(k); }
+  return fora.sort((a, b) => a.c[0] - b.c[0]);
+};
+const uniao = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
+const DENTE_A = new Path2D(L.dente_azul.d), DENTE_O = new Path2D(L.dente_ouro.d), NEWS = new Path2D(L.news.d);
+const LETRAS = L.letras.flatMap((l) => soltas(l.d)).map((l) => ({ p: new Path2D(l.d), c: l.c }));
+const DENTE = [L.dente_azul, L.dente_ouro].flatMap((d) => soltas(d.d)).map((k) => k.c).reduce(uniao), DC = [(DENTE[0] + DENTE[2]) / 2, (DENTE[1] + DENTE[3]) / 2];
+const ODONTO = LETRAS.map((l) => l.c).reduce(uniao), NC = L.news.caixa;
+const noLogo = (g, cx, cy, s) => { g.translate(cx, cy); g.scale(s, s); g.translate(-(x0 + x1) / 2, -(y0 + y1) / 2); };
+// caminho da caneta no "News" (N-e-w e depois o s), em medidas da caixa da palavra (410 × 168); sem ele, vaivém simples
+const CANETA = (window.CANETA_NEWS || [Array.from({ length: 48 }, (_, i) => [i * 8.7, i % 2 ? 160 : 8])]).map((pts) => {
+  const q = pts.map(([x, y]) => [NC[0] + (x - 4) / 410 * (NC[2] - NC[0]), NC[1] + (y - 4) / 168 * (NC[3] - NC[1])]), r = [];
+  for (let i = 0; i < q.length - 1; i++) { // curva que passa pelos pontos (Catmull-Rom)
+    const [a, b, c, d] = [q[Math.max(0, i - 1)], q[i], q[i + 1], q[Math.min(q.length - 1, i + 2)]];
+    for (let k = 0; k < 8; k++) { const t = k / 8; r.push([0, 1].map((e) => .5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3))); }
+  }
+  return [...r, q.at(-1)];
+});
+const PENA = CANETA.flatMap((tr, n) => tr.map((p, i) => ({ p, n, d: i ? Math.hypot(p[0] - tr[i - 1][0], p[1] - tr[i - 1][1]) : n ? 34 * u : 0 }))); // pequena pausa antes do s
+PENA.reduce((s, k) => (k.ate = s + k.d), 0);
+const PENA_TOTAL = PENA.at(-1).ate, noPonto = (p) => Math.max(0, PENA.findLastIndex((k) => k.ate <= p * PENA_TOTAL));
+const risco = (g, de, ate) => { g.beginPath(); for (let i = de; i <= ate; i++) (i === de || PENA[i].n !== PENA[i - 1].n) ? g.moveTo(...PENA[i].p) : g.lineTo(...PENA[i].p); };
+
+// ---------- telefone ----------
+const FONE = new Path2D("M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z");
+const fone = (g, x, y, tam, cor, giro = 0) => { g.save(); g.translate(x, y); g.rotate(giro); g.scale(tam / 24, tam / 24); g.translate(-12, -12); g.fillStyle = cor; g.fill(FONE); g.restore(); };
+const medir = (fonte, esp) => { const g = folha(8, 8); g.font = fonte; g.letterSpacing = esp + "px"; return { fonte, letras: [...TEL].map((c, i) => ({ c, x: g.measureText(TEL.slice(0, i)).width, w: g.measureText(c).width - esp })), largura: g.measureText(TEL).width - esp }; };
+
+// ---------- 1. noite ----------
+function noite() {
+  const cx = W / 2, cy = 836, s = .8 * W / lw, yTel = 1232, no = (x, y) => [cx + (x - (x0 + x1) / 2) * s, cy + (y - (y0 + y1) / 2) * s];
+  const [ex, ey] = no(x0, y0), [dx, dy] = no(x1, y1);
+  const T = { varre: 1.95, escreve: 2.42, tel: 3.2 };
+  // fundo: azul-marinho com luz no meio, feixe suave e bolhas de luz desfocadas
+  const fundo = folha(); fundo.fillStyle = redondo(fundo, cx, 830, 1350, [0, "#1a2f74"], [.32, "#101f52"], [.68, "#081234"], [1, "#040920"]); fundo.fillRect(0, 0, W, H);
+  const feixe = folha(700, 1700); feixe.filter = "blur(46px)"; feixe.fillStyle = reto(feixe, [0, 0], [0, 1600], [0, "rgba(150,175,255,.5)"], [1, "rgba(150,175,255,0)"]); feixe.beginPath(); feixe.moveTo(300, 40); feixe.lineTo(400, 40); feixe.lineTo(620, 1600); feixe.lineTo(80, 1600); feixe.fill();
+  const luz = (cor) => { const g = folha(128, 128); g.fillStyle = redondo(g, 64, 64, 64, [0, `rgba(${cor},1)`], [.18, `rgba(${cor},.55)`], [.5, `rgba(${cor},.13)`], [1, `rgba(${cor},0)`]); g.fillRect(0, 0, 128, 128); return g.canvas; };
+  const disco = (cor) => { const g = folha(128, 128); g.fillStyle = redondo(g, 64, 64, 62, [0, `rgba(${cor},.5)`], [.8, `rgba(${cor},.62)`], [.93, `rgba(${cor},.95)`], [1, `rgba(${cor},0)`]); g.fillRect(0, 0, 128, 128); return g.canvas; };
+  const LUZ = luz("255,232,178"), BRANCA = luz("255,255,255"), DISCO = [disco("226,190,112"), disco("120,150,235")];
+  const bolhas = Array.from({ length: 34 }, () => ({ x: acaso(0, W), y: acaso(0, H), r: acaso(10, 62), v: acaso(8, 30), f: acaso(0, TAU), o: acaso(.03, .13), c: +(acaso() < .38) }));
+  const solta = Array.from({ length: 120 }, () => ({ x: acaso(0, W), y: acaso(0, H), r: acaso(3, 9), v: acaso(14, 46), f: acaso(0, TAU), o: acaso(.25, .8) }));
+  const ouroD = (g, a, b) => reto(g, [0, a], [0, b], [0, "#f6e6bb"], [.42, "#d8b978"], [.62, "#b89554"], [1, "#d3b373"]);
+  const branco = (g, a, b) => reto(g, [0, a], [0, b], [0, "#ffffff"], [1, "#ccd5ef"]);
+  const solido = (g) => { g.fillStyle = ouroD(g, DENTE[1], DENTE[3]); g.fill(DENTE_O, "evenodd"); g.fillStyle = branco(g, DENTE[1], DENTE[3]); g.fill(DENTE_A, "evenodd"); g.fillStyle = ouroD(g, ODONTO[1], ODONTO[3]); LETRAS.forEach((l) => g.fill(l.p, "evenodd")); };
+  // poeira: cada grão tem um lugar no logo e chega girando de um dos dois braços da espiral
+  const amostra = folha(); amostra.save(); noLogo(amostra, cx, cy, s); amostra.fillStyle = "#f00"; amostra.fill(DENTE_A, "evenodd"); amostra.fillStyle = "#0f0"; amostra.fill(DENTE_O, "evenodd"); LETRAS.forEach((l) => amostra.fill(l.p, "evenodd")); amostra.restore();
+  const px = amostra.getImageData(0, 0, W, H).data, vagas = [];
+  for (let y = Math.floor(ey); y < dy; y++) for (let x = Math.floor(ex); x < dx; x++) if (px[(y * W + x) * 4 + 3] > 200) vagas.push(y * W + x);
+  const TONS = ["#ffe6ad", "#f2c76c", "#d8a64c", "#a97b33", "#ffffff", "#dfe7ff", "#aebdf0"];
+  const poeira = Array.from({ length: 9500 }, () => {
+    const v = vagas[Math.floor(acaso(0, vagas.length))], x = v % W, y = Math.floor(v / W), azul = px[v * 4] > 128, vx = x + acaso(-.5, .5) - cx, vy = (y + acaso(-.5, .5) - cy) / 1.2;
+    const a = Math.atan2(vy, vx), braco = (acaso() < .5 ? .9 : .9 + Math.PI) + sino() * .5, giro = ((braco - a) % TAU + TAU) % TAU + 1.5;
+    return { a, r: Math.hypot(vx, vy), giro, r0: acaso(640, 1250), ini: -.35 + .62 * (x - ex) / (dx - ex) + acaso(0, .55), dur: acaso(1.15, 1.75), x, n: acaso(0, TAU), cor: azul ? 4 + Math.floor(acaso(0, 3)) : Math.floor(acaso(0, 4)), g: acaso() < .12 ? 2 : acaso() < .5 ? 1 : 0 };
+  });
+  const onde = (k, t) => { const f = (1 - prog(t, k.ini, k.dur)) ** 2.7, a = k.a + k.giro * f, r = k.r + (k.r0 - k.r) * f + Math.sin(k.n + t * 3) * 26 * f; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * 1.2]; };
+  const apoio = folha(), tinta = folha(), estrela = (g, x, y, r, giro, o) => { if (o <= 0 || r <= 0) return; g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = o; g.translate(x, y); g.rotate(giro); for (const [a, b] of [[1, .045], [.045, 1]]) { g.save(); g.scale(a, b); g.fillStyle = redondo(g, 0, 0, r, [0, "rgba(255,248,226,1)"], [.25, "rgba(255,236,190,.55)"], [1, "rgba(255,226,160,0)"]); circulo(g, 0, 0, r); g.fill(); g.restore(); } g.drawImage(LUZ, -r * .34, -r * .34, r * .68, r * .68); g.restore(); };
+  // faixa de luz que corre por dentro do logo
+  const reflexo = (g, xs, larg, forca, comNews) => {
+    if (forca <= 0) return;
+    apoio.save(); apoio.clearRect(0, 0, W, H); noLogo(apoio, cx, cy, s); apoio.fillStyle = "#fff"; apoio.fill(DENTE_A, "evenodd"); apoio.fill(DENTE_O, "evenodd"); LETRAS.forEach((l) => apoio.fill(l.p, "evenodd")); if (comNews) apoio.fill(NEWS, "evenodd"); apoio.restore();
+    apoio.globalCompositeOperation = "destination-in"; apoio.fillStyle = reto(apoio, [xs - larg, cy + larg * .25], [xs + larg, cy - larg * .25], [0, "rgba(255,255,255,0)"], [.5, "#fff"], [1, "rgba(255,255,255,0)"]); apoio.fillRect(0, 0, W, H); apoio.globalCompositeOperation = "source-over";
+    g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = forca; g.drawImage(apoio.canvas, 0, 0); g.filter = "blur(16px)"; g.globalAlpha = forca * .8; g.drawImage(apoio.canvas, 0, 0); g.restore();
+  };
+  const tel = medir("600 76px Montserrat", 2.4), raio = 48, meiaL = (tel.largura + raio * 2 + 30 + 74) / 2, meiaA = 74;
+  const faiscas = Array.from({ length: 90 }, (_, i) => ({ q: i / 89, vx: acaso(-150, 90), vy: acaso(-130, 60), d: acaso(.3, .75), r: acaso(3, 8) }));
+  return {
+    borrao: () => 1,
+    quadro(g, t) {
+      g.globalAlpha = 1; g.drawImage(fundo.canvas, 0, 0);
+      g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha = .34 * sai(prog(t, 0, 1.6)); g.translate(cx, -120); g.rotate(.09 * Math.sin(t * .35 + .4)); g.drawImage(feixe.canvas, -350, 0); g.globalAlpha *= .7; g.rotate(-.3 + .05 * Math.sin(t * .5)); g.drawImage(feixe.canvas, -350, 0); g.restore();
+      g.save(); g.globalCompositeOperation = "lighter";
+      for (const b of bolhas) { g.globalAlpha = b.o * (.7 + .3 * Math.sin(t * .9 + b.f)) * sai(prog(t, 0, .9)); const y = ((b.y - t * b.v) % (H + 160) + H + 160) % (H + 160) - 80; g.drawImage(DISCO[b.c], b.x + Math.sin(t * .4 + b.f) * 14 - b.r, y - b.r, b.r * 2, b.r * 2); }
+      for (const b of solta) { g.globalAlpha = b.o * (.35 + .65 * Math.sin(t * 2.1 + b.f) ** 2) * sai(prog(t, .5, 1.5)); const y = ((b.y - t * b.v) % H + H) % H; g.drawImage(LUZ, b.x + Math.sin(t * .7 + b.f) * 20 - b.r, y - b.r, b.r * 2, b.r * 2); }
+      g.restore();
+      const z = 1 + .035 * vaiVem(prog(t, 0, DUR)); g.save(); g.translate(cx, 940); g.scale(z, z); g.translate(-cx, -940);
+      // halo atrás do logo quando ele acende
+      const halo = sai(prog(t, 1.2, 1.2)); g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha = .5 * halo; g.translate(cx, cy); g.scale(1, .62); g.fillStyle = redondo(g, 0, 0, 640, [0, "rgba(196,160,92,.42)"], [.5, "rgba(120,110,150,.14)"], [1, "rgba(60,80,160,0)"]); circulo(g, 0, 0, 640); g.fill(); g.restore();
+      const pv = vaiVem(prog(t, T.varre, .78)), xs = mix(ex - 170, dx + 170, pv);
+      // poeira
+      if (t < T.varre + 1) {
+        const lotes = new Map();
+        for (const k of poeira) {
+          const p = prog(t, k.ini, k.dur); let o = clamp(p * 3.4) * (p < 1 ? .85 : .62 + .38 * Math.sin(k.n + t * 11)); o *= 1 - clamp((xs - k.x) / 90 + .3); if (o < .03) continue;
+          const [ax, ay] = onde(k, t), [bx, by] = onde(k, t - .024), c = `${k.cor}|${k.g}|${Math.min(4, Math.floor(o * 5))}`; if (!lotes.has(c)) lotes.set(c, []); lotes.get(c).push(ax, ay, bx, by);
+        }
+        g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+        for (const [c, l] of lotes) { const [cor, gr, o] = c.split("|").map(Number); g.globalCompositeOperation = cor < 4 ? "source-over" : "lighter"; g.strokeStyle = TONS[cor]; g.lineWidth = [1.3, 2, 3.1][gr]; g.globalAlpha = (o + .8) / 5; g.beginPath(); for (let i = 0; i < l.length; i += 4) { g.moveTo(l[i], l[i + 1]); g.lineTo(l[i + 2] + .01, l[i + 3]); } g.stroke(); }
+        g.restore();
+      }
+      // a luz passa e a poeira vira metal
+      if (pv > 0) {
+        tinta.save(); tinta.clearRect(0, 0, W, H); noLogo(tinta, cx, cy, s); solido(tinta); tinta.restore();
+        if (pv < 1) { tinta.globalCompositeOperation = "destination-in"; tinta.fillStyle = reto(tinta, [xs - 80, cy + 20], [xs + 10, cy - 20], [0, "#fff"], [1, "rgba(255,255,255,0)"]); tinta.fillRect(0, 0, W, H); tinta.globalCompositeOperation = "source-over"; }
+        g.drawImage(tinta.canvas, 0, 0); reflexo(g, xs - 30, 120, pv < 1 ? 1 : 0, false);
+        const [tx, ty] = [xs - 20, cy + 40]; g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = Math.sin(Math.PI * pv) * .75; g.drawImage(LUZ, tx - 340, ty - 26, 680, 52); g.drawImage(LUZ, tx - 120, ty - 120, 240, 240); g.restore();
+      }
+      // caneta de luz escreve o "News"
+      const pe = prog(t, T.escreve, .92), pw = pe < .5 ? 2 * pe * pe * .92 + .08 * pe * 2 * .5 : 1 - (1 - pe) ** 2 * 2 * .92 - .08 * (1 - pe);
+      if (pe > 0) {
+        const i = noPonto(clamp(pw)), pt = PENA[i].p;
+        tinta.save(); tinta.clearRect(0, 0, W, H); noLogo(tinta, cx, cy, s);
+        if (pe < 1) { tinta.lineWidth = 37 * u; tinta.lineCap = tinta.lineJoin = "round"; tinta.strokeStyle = "#fff"; risco(tinta, 0, i); tinta.stroke(); tinta.globalCompositeOperation = "source-in"; }
+        tinta.fillStyle = branco(tinta, NC[1], NC[3]); tinta.fill(NEWS, "evenodd"); tinta.restore(); tinta.globalCompositeOperation = "source-over"; g.drawImage(tinta.canvas, 0, 0);
+        const fresca = pe < 1 ? 1 : 1 - prog(t, T.escreve + .92, .35);
+        if (fresca > 0) { g.save(); g.globalCompositeOperation = "lighter"; g.filter = "blur(9px)"; noLogo(g, cx, cy, s); g.lineCap = g.lineJoin = "round"; for (const [q, o] of [[44, .22], [24, .3], [10, .45]]) { g.globalAlpha = o * fresca; g.strokeStyle = "#ffe6ad"; g.lineWidth = 26 * u; risco(g, Math.max(0, i - q), i); g.stroke(); } g.restore(); }
+        const [qx, qy] = no(...pt); g.save(); g.globalCompositeOperation = "lighter";
+        for (const f of faiscas) { const tb = T.escreve + f.q * .92, d = t - tb; if (d < 0 || d > f.d) continue; const e = f.q, k = noPonto(clamp(e < .5 ? 1.84 * e * e + .08 * e : 1 - 1.84 * (1 - e) ** 2 - .08 * (1 - e))), [bx, by] = no(...PENA[k].p), o = 1 - d / f.d; g.globalAlpha = o; const r = f.r * (.5 + .5 * o); g.drawImage(LUZ, bx + f.vx * d - r, by + f.vy * d + 300 * d * d - r, r * 2, r * 2); }
+        if (pe < 1) { g.globalAlpha = 1; g.drawImage(BRANCA, qx - 34, qy - 34, 68, 68); g.globalAlpha = .7; g.drawImage(LUZ, qx - 120, qy - 120, 240, 240); }
+        g.restore(); estrela(g, ...no(...PENA.at(-1).p), 190 * Math.sin(Math.PI * prog(t, T.escreve + .84, .6)), .5 * prog(t, T.escreve + .84, .6), Math.sin(Math.PI * prog(t, T.escreve + .84, .6)));
+      }
+      // telefone numa cápsula de fio dourado
+      const pc = vaiVem(prog(t, T.tel, .62));
+      if (pc > 0) {
+        const e = cx - meiaL, d = cx + meiaL; g.save(); g.lineWidth = 3; g.lineCap = "round"; g.strokeStyle = reto(g, [e, 0], [d, 0], [0, "#f1dba6"], [.5, "#b89554"], [1, "#f1dba6"]);
+        g.globalAlpha = .55 * pc; g.fillStyle = "#0a1642"; g.beginPath(); g.roundRect(e, yTel - meiaA, meiaL * 2, meiaA * 2, meiaA); g.fill(); g.globalAlpha = 1;
+        const volta = Math.PI * meiaA + (meiaL * 2 - meiaA * 2) * 1 ; for (const k of [1, -1]) { g.save(); g.translate(0, yTel); g.scale(1, k); g.setLineDash([volta * pc, volta * 2]); g.beginPath(); g.moveTo(e, 0); g.arc(e + meiaA, 0, meiaA, Math.PI, TAU * .75); g.lineTo(d - meiaA, -meiaA); g.arc(d - meiaA, 0, meiaA, -Math.PI / 2, 0); g.stroke(); g.restore(); }
+        const pi = mola(t - T.tel - .1, 2.4, .5), xi = e + 26 + raio; g.save(); g.translate(xi, yTel); g.scale(pi, pi); g.fillStyle = reto(g, [-raio, -raio], [raio, raio], [0, "#f6e4b4"], [.5, "#cfae6a"], [1, "#a78545"]); circulo(g, 0, 0, raio); g.fill(); fone(g, 0, 0, 54, "#0b1741", .32 * Math.exp(-3.2 * Math.max(0, t - T.tel - .3)) * Math.sin(38 * Math.max(0, t - T.tel - .3))); g.restore();
+        g.font = tel.fonte; g.textBaseline = "alphabetic"; g.fillStyle = "#fff"; tel.letras.forEach((k, i) => { const p = sai(prog(t, T.tel + .22 + i * .024, .42)); if (p <= 0) return; g.save(); g.globalAlpha = p; if (p < .98) g.filter = `blur(${(9 * (1 - p)).toFixed(2)}px)`; g.fillText(k.c, xi + raio + 30 + k.x + 26 * (1 - p), yTel + 27); g.restore(); }); g.restore();
+      }
+      // brilhos com tudo parado
+      reflexo(g, mix(ex - 160, dx + 160, vaiVem(prog(t, 4.35, 1.05))), 105, Math.sin(Math.PI * prog(t, 4.35, 1.05)) * .62, true);
+      for (const [q, x, y, r] of [[4.05, DENTE[2] - 26 * u, DENTE[1] + 30 * u, 150], [5.55, ODONTO[0] + 42 * u, ODONTO[1] + 18 * u, 130], [6.2, DENTE[0] + 26 * u, DENTE[1] + 26 * u, 150]]) { const p = prog(t, q, .75); estrela(g, ...no(x, y), r * Math.sin(Math.PI * p), .9 * p, Math.sin(Math.PI * p)); }
+      g.restore();
+      vinheta(g, "2,5,18", .62); grao(g, t, .034);
+      const ab = 1 - sai(prog(t, 0, .35)); if (ab > 0) { g.globalAlpha = ab; g.fillStyle = "#040920"; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    },
+  };
+}
+
+// ---------- 2. sorriso ----------
+function sorriso() {
+  const cx = W / 2, cy = 664, s = .8 * W / lw, G = 3.05 / u, no = (x, y) => [cx + (x - (x0 + x1) / 2) * s, cy + (y - (y0 + y1) / 2) * s], fim = no(...DC), meio = [cx, 800];
+  const T = { bate: .46, brilha: .82, encolhe: 1.3, letras: 1.52, news: 1.98, sobe: 2.14, tel: 2.8 };
+  const CORES = [AZUL, OURO, "#e2c684", "#b9c8ee"], CREME = "#f7f5f0";
+  const estrela4 = (g, x, y, r, giro, cor) => { if (r <= 0) return; g.save(); g.translate(x, y); g.rotate(giro); g.fillStyle = cor; g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * TAU / 4, b = a + TAU / 4; if (!i) g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.quadraticCurveTo(0, 0, Math.cos(b) * r, Math.sin(b) * r); } g.fill(); g.restore(); };
+  const forma = (g, tipo, r, cor) => { g.fillStyle = g.strokeStyle = cor; g.lineCap = "round"; g.lineWidth = r * .5; if (tipo === 0) { circulo(g, 0, 0, r * .62); g.fill(); } else if (tipo === 1) { g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.stroke(); } else if (tipo === 2) { g.beginPath(); g.moveTo(-r * .8, 0); g.lineTo(r * .8, 0); g.moveTo(0, -r * .8); g.lineTo(0, r * .8); g.stroke(); } else estrela4(g, 0, 0, r * 1.35, 0, cor); };
+  const confete = Array.from({ length: 30 }, (_, i) => ({ a: i / 30 * TAU + acaso(-.12, .12), d: acaso(300, 640), r: acaso(11, 25), tipo: i % 4, cor: CORES[Math.floor(acaso(0, 4))], giro: acaso(-5, 5), vida: acaso(.75, 1.2) }));
+  const enfeite = [[120, 330, 13, 2, 1], [262, 236, 9, 0, 0], [842, 262, 15, 3, 1], [968, 398, 9, 0, 3], [708, 176, 11, 2, 0], [92, 560, 9, 0, 2], [418, 330, 12, 3, 2], [992, 610, 12, 2, 1], [560, 268, 8, 0, 3]].map(([x, y, r, tipo, c], i) => ({ x, y, r, tipo, cor: CORES[c], f: i * 1.7, t: 2.0 + i * .07 }));
+  const fundo = folha(); fundo.fillStyle = CREME; fundo.fillRect(0, 0, W, H);
+  const mancha = (cor) => { const g = folha(600, 600); g.fillStyle = redondo(g, 300, 300, 300, [0, `rgba(${cor},.95)`], [.5, `rgba(${cor},.42)`], [1, `rgba(${cor},0)`]); g.fillRect(0, 0, 600, 600); return g.canvas; };
+  const CEU = mancha("205,217,246"), MEL = mancha("240,221,176"), BRANCO = mancha("255,255,255");
+  const tel = medir("700 98px Montserrat", 1.5), yTel = 1392, xTel = cx - tel.largura / 2;
+  const curva = (g, yc, a) => { g.beginPath(); g.moveTo(-30, H + 60); for (let x = -30; x <= W + 30; x += 15) g.lineTo(x, yc - a * ((x - cx) / cx) ** 2); g.lineTo(W + 30, H + 60); g.closePath(); };
+  const toque = (t) => [T.tel + .12, 4.35, 5.75].reduce((v, q) => { const d = t - q; return d > 0 && d < 1 ? v + .3 * Math.exp(-3.4 * d) * Math.sin(TAU * 7.5 * d) : v; }, 0);
+  return {
+    borrao: (t) => (t < .56 ? 12 : t < 2.1 ? 8 : t < 2.85 ? 12 : t < 3.9 ? 6 : 2),
+    quadro(g, t) {
+      g.globalAlpha = 1; g.drawImage(fundo.canvas, 0, 0);
+      const boia = (f) => Math.sin(t * .5 + f) * 40; g.drawImage(CEU, -420 + boia(0), -360 + boia(2), 1200, 1200); g.drawImage(MEL, 420 + boia(1), 420 + boia(3), 1100, 1100); g.drawImage(BRANCO, cx - 620, mix(800, cy, prog(t, T.encolhe, .6)) - 620, 1240, 1240);
+      // enfeites que ficam boiando
+      for (const e of enfeite) { const p = mola(t - e.t, 2.2, .5); if (p <= 0) continue; g.save(); g.globalAlpha = .75; g.translate(e.x + Math.sin(t * .8 + e.f) * 9, e.y + Math.cos(t * .7 + e.f) * 12); g.rotate(Math.sin(t * .6 + e.f) * .5); g.scale(p, p); forma(g, e.tipo, e.r, e.cor); g.restore(); }
+      // batida: anéis e confete
+      const d = t - T.bate;
+      if (d > 0) {
+        for (const [q, cor, w] of [[0, OURO, 30], [.08, AZUL, 14]]) { const p = prog(d, q, .62); if (p > 0 && p < 1) { g.strokeStyle = cor; g.globalAlpha = 1 - p * p; g.lineWidth = w * (1 - p) + .5; circulo(g, ...meio, mix(250, 720, expo(p))); g.stroke(); } }
+        g.globalAlpha = 1; for (const c of confete) { const p = d / c.vida; if (p >= 1) continue; const r = 330 + c.d * expo(p), e = p < .55 ? 1 : 1 - ((p - .55) / .45) ** 2; g.save(); g.translate(meio[0] + Math.cos(c.a) * r, meio[1] + Math.sin(c.a) * r * 1.08 + 190 * p * p); g.rotate(c.a + c.giro * p); g.scale(e, e); forma(g, c.tipo, c.r, c.cor); g.restore(); }
+      }
+      // sorriso: a faixa dourada sobe torta, balança e vira sorriso; o azul vem logo atrás
+      const onda = (t0) => { const o = Math.sin(t * 1.5) * 5; return [mix(H + 330, 1128, mola(t - t0, 1.2, .68)), mix(-300, 214, mola(t - t0 - .04, 1.45, .47)) + o]; }, [y1c, a1] = onda(T.sobe), [y2c, a2] = onda(T.sobe + .06);
+      if (t > T.sobe) {
+        g.save(); g.shadowColor = "rgba(60,50,30,.22)"; g.shadowBlur = 46; g.shadowOffsetY = -8; curva(g, y1c, a1); g.fillStyle = reto(g, [0, 0], [W, 0], [0, "#c3a76c"], [.5, "#dcc186"], [1, "#a98d55"]); g.fill(); g.restore();
+        g.save(); curva(g, y2c + 60, a2 - 28); g.fillStyle = reto(g, [0, 1000], [0, H], [0, "#0d1d52"], [.45, "#09153c"], [1, "#050c26"]); g.fill(); g.clip();
+        g.strokeStyle = "#cdb079"; g.lineWidth = 2; for (let j = 0; j < 9; j++) { const f = (j + (t * .22) % 1) * 96; g.globalAlpha = .13 * clamp(f / 120) * clamp((800 - f) / 300); g.beginPath(); for (let x = -30; x <= W + 30; x += 20) { const y = y2c + 60 + f - (a2 - 28) * (1 + f / 900) * ((x - cx) / cx) ** 2; x < 0 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
+        for (const k of [T.tel + .12, 4.35, 5.75]) for (const at of [0, .16, .32]) { const p = prog(t, k + at, .95); if (p > 0 && p < 1) { g.globalAlpha = .5 * (1 - p) ** 1.5; g.strokeStyle = "#f0dcae"; g.lineWidth = 5 * (1 - p) + 1; circulo(g, cx, y1c + 34, mix(92, 330, sai(p))); g.stroke(); } }
+        g.restore();
+      }
+      const pi = mola(t - T.tel, 2.3, .42); if (pi > 0) { g.save(); g.translate(cx, y1c + 34); g.scale(pi, pi); g.fillStyle = "#d9bd80"; circulo(g, 0, 0, 98); g.fill(); g.fillStyle = CREME; circulo(g, 0, 0, 86); g.fill(); fone(g, 0, 0, 98, AZUL, toque(t)); g.restore(); }
+      // dente: os dois traços chegam, param um instante e se encaixam
+      const chega = sai(prog(t, 0, .3)), fecha = prog(t, .33, T.bate - .33) ** 2.2, longe = (1 - chega) * 860 + (1 - fecha) * 175, vira = (1 - chega) * 1.2 + (1 - fecha) * .42;
+      const e = vaiVem(prog(t, T.encolhe, .54)), toma = 1 + .07 * Math.sin(Math.PI * prog(t, T.encolhe - .16, .3)), esc = Math.exp(mix(Math.log(G), Math.log(s), e)) * toma, q = d > 0 ? Math.exp(-6.2 * d) * Math.cos(TAU * 2.9 * d) : 0, pulo = -24 * Math.sin(Math.PI * prog(t, T.encolhe + .54, .28));
+      g.save(); g.translate(mix(meio[0], fim[0], e), mix(meio[1], fim[1], e) + pulo); g.rotate(-.05 * Math.sin(Math.PI * e)); g.scale(esc * (1 - .15 * q), esc * (1 + .13 * q));
+      for (const [p, cor, k] of [[DENTE_O, OURO, 1], [DENTE_A, AZUL, -1]]) { g.save(); g.translate(k * longe / esc, 0); g.rotate(k * vira); g.translate(-DC[0], -DC[1]); g.fillStyle = cor; g.fill(p, "evenodd"); g.restore(); }
+      g.restore();
+      // brilho no dente grande
+      const pb = prog(t, T.brilha, .5); if (pb > 0 && pb < 1) { const f = Math.sin(Math.PI * pb ** .8), bx = meio[0] + (DENTE[2] - DC[0]) * G * .93, by = meio[1] + (DENTE[1] - DC[1]) * G * .86; estrela4(g, bx, by, 150 * f, .9 * pb, "#e7c776"); estrela4(g, bx, by, 88 * f, .9 * pb, "#fff"); estrela4(g, bx + 118, by + 112, 58 * Math.sin(Math.PI * prog(t, T.brilha + .1, .42)), -.6 * pb, OURO); }
+      // letras pulam para o lugar
+      LETRAS.forEach((l, i) => { const p = mola(t - T.letras - i * .055, 2.9, .42), a = prog(t, T.letras + i * .055, .06); if (a <= 0) return; const [mx, my] = no((l.c[0] + l.c[2]) / 2, l.c[3]); g.save(); g.translate(mx, my + (1 - p) * -78); g.rotate((1 - p) * (i % 2 ? .5 : -.5)); g.scale(s * p, s * p); g.translate(-(l.c[0] + l.c[2]) / 2, -l.c[3]); g.fillStyle = OURO; g.fill(l.p, "evenodd"); g.restore(); });
+      const pn = mola(t - T.news, 2.3, .4); if (pn > 0) { const [nx, ny] = no(NC[0], NC[3]); g.save(); g.translate(nx, ny); g.rotate((1 - pn) * .62); g.scale(s * Math.max(.02, pn), s * Math.max(.02, pn)); g.translate(-NC[0], -NC[3]); g.fillStyle = AZUL; g.fill(NEWS, "evenodd"); g.restore(); }
+      for (const [k, x, y, r] of [[3.95, DENTE[2] - 14 * u, DENTE[1] + 16 * u, 64], [5.15, NC[2] - 8 * u, NC[1] + 60 * u, 50], [6.1, DENTE[2] - 14 * u, DENTE[1] + 16 * u, 64]]) { const p = prog(t, k, .7), f = Math.sin(Math.PI * p); if (p > 0 && p < 1) { const [bx, by] = no(x, y); estrela4(g, bx, by, r * f, p, "#e7c776"); estrela4(g, bx, by, r * .56 * f, p, "#fff"); } }
+      // número: os algarismos giram até parar
+      const pt = t - T.tel - .1; if (pt > 0) {
+        g.save(); g.beginPath(); g.rect(0, yTel - 60, W, 120); g.clip(); g.font = tel.fonte; g.textAlign = "center"; g.fillStyle = "#fff";
+        tel.letras.forEach((k, i) => { const p = prog(pt, i * .028, .58), x = xTel + k.x + k.w / 2, f = 1 - (1 - p) ** 3.2; if (p <= 0 || k.c === " ") return; if (/\d/.test(k.c)) { const v = +k.c - (9 + i % 3) * (1 - f), b = Math.floor(v), r = v - b; for (const [n, y] of [[b, -r], [b + 1, 1 - r]]) if (Math.abs(y) < 1) { g.globalAlpha = clamp(p * 6) * (1 - Math.abs(y) * .75); g.fillText(String((n % 10 + 10) % 10), x, yTel + 35 + y * 116); } } else { g.globalAlpha = f; g.fillText(k.c, x, yTel + 35 + (1 - f) * 60); } });
+        g.restore();
+      }
+      g.globalAlpha = 1; vinheta(g, "70,58,30", .1); grao(g, t, .022);
+    },
+  };
+}
+
+// ---------- 3. plantão ----------
+function plantao() {
+  const b = 60 / 132, cx = W / 2, cy = 812, s = .82 * W / lw, no = (x, y) => [cx + (x - (x0 + x1) / 2) * s, cy + (y - (y0 + y1) / 2) * s], fim = no(...DC);
+  const T = { faixa: b, dente: 1.5 * b, letras: 2 * b, news: 3 * b, tel: 4 * b, final: 6 * b };
+  const Y0 = 548, Y1 = 1076, V0 = 1092, V1 = 1268, INC = Math.tan(14 * Math.PI / 180);
+  const fundo = folha(); fundo.fillStyle = reto(fundo, [0, 0], [W, H], [0, "#12276a"], [.5, "#0a1744"], [1, "#050b25"]); fundo.fillRect(0, 0, W, H);
+  // faixa inclinada nas pontas: x0..x1 na altura do meio
+  const barra = (g, xa, xb, ya, yb) => { const m = (yb - ya) / 2 * INC; g.beginPath(); g.moveTo(xa + m, ya); g.lineTo(xb + m, ya); g.lineTo(xb - m, yb); g.lineTo(xa - m, yb); g.closePath(); };
+  const riscos = [[0, 210, "#c9ab6d", .40], [.035, 90, "#ffffff", .36], [.05, 330, "#1f3f9a", .42], [.085, 130, "#ead7a6", .38], [.11, 420, "#0b1a4e", .42], [.13, 60, "#ffffff", .36], [.15, 260, "#c9ab6d", .40]];
+  const fundas = Array.from({ length: 9 }, () => ({ x: acaso(-400, 1500), w: acaso(40, 210), v: acaso(26, 80), o: acaso(.05, .15) }));
+  const tel = medir("700 87px Montserrat", 0), xTel = 262 + (W - 262 - tel.largura) / 2 - 6;
+  const pancada = (t, k, dur) => prog(t, k - dur, dur) ** 2.4; // acelera e chega em k
+  return {
+    borrao: (t) => (t < .56 ? 16 : t < 2.6 ? 10 : 2),
+    quadro(g, t) {
+      g.globalAlpha = 1; g.drawImage(fundo.canvas, 0, 0);
+      const [a1, c1] = tremor(t - T.dente, 17), [a2, c2] = tremor(t - T.news, 13), [a3, c3] = tremor(t - T.tel, 15), soco = 1 + .03 * Math.exp(-7 * Math.max(0, t - T.final)) * (t >= T.final ? 1 : 0) + .05 * (1 - expo(prog(t, T.faixa, .5))) + .012 * prog(t, 2.8, 4.2);
+      g.save(); g.translate(cx + a1 + a2 + a3, 900 + c1 + c2 + c3); g.scale(soco, soco); g.translate(-cx, -900);
+      // fundo: listras lentas, dente gigante em linha e malha de pontos com uma onda passando
+      for (const f of fundas) { const x = ((f.x + t * f.v) % 2100 + 2100) % 2100 - 500; g.globalAlpha = f.o; g.fillStyle = "#4d74e6"; g.beginPath(); g.moveTo(x + H * INC * .5, -40); g.lineTo(x + f.w + H * INC * .5, -40); g.lineTo(x + f.w - H * INC * .5, H + 40); g.lineTo(x - H * INC * .5, H + 40); g.fill(); }
+      g.save(); g.globalAlpha = .26 * sai(prog(t, .3, .8)); g.translate(cx + 24 - t * 5, 940); g.rotate(-.05 + t * .008); const eg = 5.5 / u; g.scale(eg, eg); g.translate(-DC[0], -DC[1]); g.strokeStyle = "#8ea9ff"; g.lineWidth = 3 / eg; g.stroke(DENTE_A); g.strokeStyle = "#e2c684"; g.stroke(DENTE_O); g.restore();
+      const lotes = [[], [], [], [], []]; for (let y = 24; y < H; y += 40) { if (y > Y0 - 10 && y < V1 - 6 && t > T.tel) continue; for (let x = 20; x < W; x += 40) { const f = Math.sin((x * .9 + y * .55) * .0052 - t * 2.6) * .5 + .5; lotes[Math.min(4, Math.floor(f ** 3 * 5))].push(x, y); } }
+      g.fillStyle = "#a9bdf7"; lotes.forEach((l, i) => { g.globalAlpha = [.07, .13, .22, .36, .55][i]; const r = [1.6, 2, 2.6, 3.3, 4][i]; g.beginPath(); for (let k = 0; k < l.length; k += 2) { g.moveTo(l[k] + r, l[k + 1]); g.arc(l[k], l[k + 1], r, 0, TAU); } g.fill(); }); g.globalAlpha = 1;
+      // faixa branca
+      const pf = expo(prog(t, T.faixa - .1, .42));
+      if (pf > 0) {
+        const xb = mix(-260, W + 260, pf); g.save(); g.shadowColor = "rgba(0,4,24,.5)"; g.shadowBlur = 44; g.shadowOffsetY = 14; barra(g, -400, xb, Y0, Y1); g.fillStyle = reto(g, [0, Y0], [0, Y1], [0, "#ffffff"], [1, "#e9ecf4"]); g.fill(); g.restore();
+        g.save(); barra(g, -400, xb, Y0, Y1); g.clip(); g.fillStyle = "#dfe4f0"; g.globalAlpha = .55; for (let i = -2; i < 9; i++) { const x = i * 190 + (t * 34) % 190; barra(g, x, x + 74, Y0, Y1); g.fill(); } g.globalAlpha = 1; g.fillStyle = reto(g, [120, 0], [W - 120, 0], [0, "rgba(255,255,255,0)"], [.22, "rgba(255,255,255,.93)"], [.78, "rgba(255,255,255,.93)"], [1, "rgba(255,255,255,0)"]); g.fillRect(0, Y0, W, Y1 - Y0); g.restore();
+        const pl = expo(prog(t, T.faixa + .02, .6)), pl2 = expo(prog(t, T.final, .7)); g.fillStyle = "#c9ab6d"; barra(g, W + 60 - 760 * pl - 240 * pl2, W + 200, Y0 - 34, Y0 - 16); g.fill(); g.fillStyle = "#fff"; barra(g, W + 60 - 250 * pl, W + 200, Y0 - 58, Y0 - 47); g.fill();
+      }
+      // dente carimba a faixa
+      const pd = pancada(t, T.dente, .17), dd = t - T.dente;
+      if (pd > 0) {
+        if (dd > 0 && dd < .5) { const p = dd / .5; g.strokeStyle = OURO; g.globalAlpha = (1 - p) ** 1.5; g.lineWidth = 16 * (1 - p) + 1; circulo(g, ...fim, mix(120, 420, expo(p))); g.stroke(); g.globalAlpha = 1; }
+        const e = s * (pd < 1 ? mix(4.6, 1, pd) : 1 - .09 * Math.exp(-9 * dd) * Math.cos(TAU * 4 * dd)); g.save(); g.globalAlpha = clamp(pd * 2.2); g.translate(...fim); g.rotate((1 - pd) * -.3); g.scale(e, e); g.translate(-DC[0], -DC[1]); g.fillStyle = OURO; g.fill(DENTE_O, "evenodd"); g.fillStyle = AZUL; g.fill(DENTE_A, "evenodd"); g.restore();
+      }
+      // "Odonto" sobe de trás da linha; "News" entra correndo e empurra
+      const dn = t - T.news, empurra = dn > 0 ? -20 * Math.exp(-9 * dn) * Math.cos(TAU * 3 * dn) : 0, base = ODONTO[3] + 5 * u;
+      if (t > T.letras - .02) { g.save(); noLogo(g, cx + empurra, cy, s); LETRAS.forEach((l, i) => { const p = expo(prog(t, T.letras + i * b / 8, .4)); if (p <= 0) return; g.save(); g.beginPath(); g.rect(l.c[0] - 6 * u, ODONTO[1] - 10 * u, l.c[2] - l.c[0] + 12 * u, base - ODONTO[1] + 10 * u); g.clip(); g.translate(0, (1 - p) * 190 * u); g.fillStyle = OURO; g.fill(l.p, "evenodd"); g.restore(); }); g.restore(); }
+      const pn = pancada(t, T.news, .2); if (pn > 0) { g.save(); noLogo(g, cx + (1 - pn) * 980 + empurra * .7, cy, s); const inc = (1 - pn) * -.5 + (dn > 0 ? .12 * Math.exp(-8 * dn) * Math.cos(TAU * 3.2 * dn) : 0); g.translate(0, NC[3]); g.transform(1, 0, inc, 1, 0, 0); g.translate(0, -NC[3]); g.fillStyle = AZUL; g.fill(NEWS, "evenodd"); g.restore(); }
+      // reflexo correndo pelo logo
+      for (const k of [T.final, 4.7]) { const p = prog(t, k, .7); if (p > 0 && p < 1) { const x = mix(x0 - 120 * u, x1 + 200 * u, vaiVem(p)); g.save(); noLogo(g, cx, cy, s); const c = new Path2D(); [DENTE_O, DENTE_A, NEWS, ...LETRAS.map((l) => l.p)].forEach((q) => c.addPath(q)); g.clip(c, "evenodd"); g.fillStyle = reto(g, [x - 70 * u, 0], [x + 70 * u, 24 * u], [0, "rgba(255,255,255,0)"], [.5, "rgba(255,255,255,.8)"], [1, "rgba(255,255,255,0)"]); g.fillRect(x - 200 * u, y0 - 20 * u, 400 * u, lh + 40 * u); g.restore(); } }
+      // tarja do telefone: quadro azul vem da esquerda, barra dourada da direita, e se encontram na batida
+      const pt = pancada(t, T.tel, .22), dt = t - T.tel, volta = dt > 0 ? 18 * Math.exp(-10 * dt) * Math.cos(TAU * 3.4 * dt) : 0;
+      if (pt > 0) {
+        const xg = mix(W + 120, 236, pt) + volta, xa = mix(-330, 236, pt) - volta * .4; g.save(); g.shadowColor = "rgba(0,4,24,.45)"; g.shadowBlur = 34; g.shadowOffsetY = 12; barra(g, xg, W + 400, V0, V1); g.fillStyle = reto(g, [0, V0], [0, V1], [0, "#e3ca8f"], [.5, "#c9ab6d"], [1, "#b1935a"]); g.fill(); g.restore();
+        g.save(); barra(g, xg, W + 400, V0, V1); g.clip(); g.fillStyle = "#fff"; g.globalAlpha = .13; for (let i = -1; i < 7; i++) { const x = i * 210 + (t * 60) % 210; barra(g, x, x + 60, V0, V1); g.fill(); } for (const k of [T.final + .25, 5.0]) { const p = prog(t, k, .7); if (p > 0 && p < 1) { const x = mix(100, W + 260, vaiVem(p)); g.globalAlpha = 1; g.fillStyle = reto(g, [x - 130, 0], [x + 130, 30], [0, "rgba(255,255,255,0)"], [.5, "rgba(255,255,255,.6)"], [1, "rgba(255,255,255,0)"]); g.fillRect(x - 200, V0, 400, V1 - V0); } } g.restore();
+        barra(g, -300, xa - 14, V0, V1); g.fillStyle = reto(g, [0, V0], [0, V1], [0, "#2a4db4"], [1, "#16307e"]); g.fill();
+        const bat = t > T.tel ? ((t - T.tel) % (2 * b)) : 9, inc = t > T.tel + .1 ? .16 * Math.exp(-7 * bat) : 0, xi = xa - 128; for (const at of [0, .13]) { const p = prog(bat, at, .62); if (t > T.tel && p > 0 && p < 1) { g.save(); barra(g, -300, xa - 14, V0, V1); g.clip(); g.globalAlpha = .75 * (1 - p) ** 1.6; g.strokeStyle = "#f0dcae"; g.lineWidth = 6 * (1 - p) + 1; circulo(g, xi, (V0 + V1) / 2, mix(50, 128, sai(p))); g.stroke(); g.restore(); } }
+        fone(g, xi, (V0 + V1) / 2, 92 * (1 + inc), "#fff", inc * 1.4 * Math.sin(bat * 46));
+        const ym = (V0 + V1) / 2 + 31; g.save(); g.beginPath(); g.rect(0, V0 + 26, W, V1 - V0 - 52); g.clip(); g.font = tel.fonte; g.fillStyle = AZUL; tel.letras.forEach((k, i) => { const p = expo(prog(t, T.tel + .06 + i * .02, .42)); if (p > 0) g.fillText(k.c, xTel + k.x + volta * .5, ym + (1 - p) * 118); }); g.restore();
+        const pl = expo(prog(t, T.tel + .08, .6)), pl2 = expo(prog(t, T.final, .7)); g.fillStyle = "#fff"; barra(g, -200, -60 + 420 * pl + 260 * pl2, V1 + 16, V1 + 28); g.fill(); g.fillStyle = "#c9ab6d"; barra(g, -200, -60 + 190 * pl, V1 + 40, V1 + 54); g.fill();
+      }
+      g.restore();
+      // barras de abertura, por cima de tudo
+      for (const [at, w, cor, dur] of riscos) { const p = prog(t, at, dur); if (p > 0 && p < 1) { const x = mix(-900, W + 900, p < .5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2), m = H * INC * .62; g.fillStyle = cor; g.beginPath(); g.moveTo(x + m, -20); g.lineTo(x + w + m, -20); g.lineTo(x + w - m, H + 20); g.lineTo(x - m, H + 20); g.fill(); } }
+      const cl = .5 * Math.exp(-16 * Math.max(0, t - T.dente)) * (t >= T.dente ? 1 : 0) + .28 * Math.exp(-14 * Math.max(0, t - T.tel)) * (t >= T.tel ? 1 : 0); if (cl > .01) { g.globalAlpha = cl; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+      vinheta(g, "2,6,24", .5); grao(g, t, .028);
+    },
+  };
+}
+
+// ---------- quadro ----------
+const tela = document.getElementById("tela").getContext("2d", { alpha: false }), passo = folha();
+Promise.all([600, 700].map((p) => document.fonts.load(`${p} 80px Montserrat`, TEL))).then(() => {
+  const cena = { noite, sorriso, plantao }[P.get("v") || "noite"](), OBTURADOR = .5 / QPS;
+  window.setTime = (t) => {
+    const n = cena.borrao(t);
+    for (let i = 0; i < n; i++) { // média dos instantes em que o "obturador" fica aberto
+      passo.setTransform(1, 0, 0, 1, 0, 0); passo.globalAlpha = 1; passo.globalCompositeOperation = "source-over";
+      cena.quadro(passo, Math.max(0, t + (n > 1 ? (i / (n - 1) - .5) * OBTURADOR : 0)));
+      tela.globalAlpha = 1 / (i + 1); tela.drawImage(passo.canvas, 0, 0);
+    }
+  };
+  window.setTime(+P.get("t") || 0);
+  window.pronto = true;
+});
+</script>
+</body></html>
