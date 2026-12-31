@@ -23,8 +23,10 @@ for i,c in enumerate(C):
     if c[4] is not None: fx.append(('impacto.mp3',st[i]+c[4],-5))
     for l,x,y in c[5]:
         n=add(f'{M}/{l}.png');f.append(f"[{p}][{n}:v]overlay=enable='between(t,{st[i]+(x-c[1])/c[3]:.3f},{st[i]+(y-c[1])/c[3]-.01:.3f})'[o{n}]");p=f'o{n}'
-        if l[0]=='r': fx.append((X+'/whoosh.mp3',st[i]+(x-c[1])/c[3]-.1,-12))
+        if l[0]=='r' or l=='cta': fx.append((X+'/whoosh.mp3',st[i]+(x-c[1])/c[3]-.1,-12))
         if l=='l6': fx.append(('luzes.mp3',st[i]+(y-c[1])/c[3]-1.2,-8))
+n=add(f'{M}/marca.png');cta=[st[i] for i,c in enumerate(C) if any(l[0]=='cta' for l in c[5])]
+f.append(f"[{p}][{n}:v]overlay=enable='lt(t,{cta[0] if cta else tot})'[mk]");p='mk'
 m=[]
 for j,(n,t,g) in enumerate(fx):
     q=add(n);f.append(f'[{q}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g}dB,adelay={int(max(t,0)*1000)}:all=1[x{j}]');m.append(f'[x{j}]')

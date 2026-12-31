@@ -11,4 +11,6 @@ const g=async(n,h)=>{await p.setContent(F+h,{waitUntil:'networkidle'});await p.e
 for(let i=0;i<L.length;i++)await g('l'+i,leg(L[i]));
 await g('gancho',`<style>${B}div{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;font:700 104px/1.12 Antonio;text-transform:uppercase;color:#fff;-webkit-text-stroke:16px #0d1424;paint-order:stroke fill}</style><div>O presidente pode decretar estado de sítio sozinho?</div>`);
 for(const n of[1,2,3])await g('r'+n,regra(n));
+await g('marca',`<style>${B}div{position:absolute;left:0;right:0;top:190px;text-align:center;font:600 40px/1 Poppins;color:rgba(255,255,255,.92);text-shadow:0 0 10px rgba(5,10,25,.95),0 2px 6px rgba(5,10,25,.95)}</style><div>@liberofilho</div>`);
+await g('cta',`<style>${B}body{background:rgba(8,14,32,.6);color:#fff;text-align:center}h1{position:absolute;left:80px;right:80px;top:470px;font:700 124px/1.14 Antonio;text-transform:uppercase}p{position:absolute;left:0;right:0;top:1190px;font:600 50px/1.3 Poppins}b{display:block;font:700 92px/1.25 Poppins;color:#ffd98a}</style><h1>Que outro conteúdo você quer explicado assim?</h1><p>Siga<b>@liberofilho</b>pra mais</p>`);
 await b.close()})()
