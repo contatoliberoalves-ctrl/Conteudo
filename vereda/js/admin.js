@@ -1,6 +1,6 @@
 // Painel de administração. A administração vê cadastro e números; o texto das notas nunca sai da conta do aluno.
 import { $, $$, esc, IX, semAcento, ico, aviso, copiar } from './base.js';
-import { eu, previa, msg } from './conta.js';
+import { eu, previa, msg, sai } from './conta.js';
 import { PLANOS, nomeP, hojeISO } from './planos.js';
 import { maisDias } from './devocional.js';
 import { N, pl, DT, DH, linha, ligaGraf, faisca, barras } from './graf.js';
@@ -12,7 +12,7 @@ const MAE = { aluno: 'alunos', convites: 'alunos', turma: 'turmas', registro: 'a
 
 export async function telaAdmin(r, arg = '') {
   E.R = r; E.arg = arg; E.abre = () => telaAdmin(E.R, E.arg); if (!previa && !eu()) { r.innerHTML = `<div class="pag"><p class="vazio">Entre com uma conta da administração para abrir o painel. <a href="#conta-entrar">Entrar</a></p></div>`; addEventListener('conta', () => { if (r.isConnected && document.body.dataset.vista === 'admin') telaAdmin(r, arg); }, { once: true }); return; }
-  if (!previa && (!eu().admin || eu().status !== 'ativo')) { r.innerHTML = '<div class="pag"><p class="vazio">Esta conta não faz parte da administração.</p></div>'; return; }
+  if (!previa && (!eu().admin || eu().status !== 'ativo')) { r.innerHTML = `<div class="pag"><p class="vazio">Você entrou com ${esc(eu().email)}, que não faz parte da administração.</p><p class="bts"><button type="button" class="btn" id="aTr">Sair e entrar com outra conta</button><a class="btn-c" href="#inicio">Voltar ao início</a></p></div>`; $('#aTr', r).onclick = () => sai(); return; }
   const [a0, ...x] = arg.split('-'), a = MAE[a0] || ABAS.some(b => b[0] === a0) ? a0 : '', sec = MAE[a] || a, v = ++E.vez, ab = ABAS.filter(b => pode(b[3])), resto = x.join('-');
   if (!$('.adm', r)) r.innerHTML = `<div class="wk adm"><aside class="wk-l"><p class="wk-t">Administração</p><nav aria-label="Partes da administração"></nav></aside><section class="ad">${previa ? '<p class="ad-pv">Prévia com pessoas inventadas. Os alunos de verdade aparecem no endereço próprio do app.</p>' : ''}<div class="ad-m"><p class="peq">Abrindo…</p></div></section></div>`;
   const nv = $('.wk-l nav', r); nv.innerHTML = ab.map(([k, n, i]) => `<a href="#admin${k ? '-' + k : ''}"${k === sec ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span></a>`).join(''); E.M = $('.ad-m', r); const M = E.M, at = $('[aria-current]', nv); if (at) nv.scrollTo({ left: at.offsetLeft - nv.offsetLeft - 20 });
