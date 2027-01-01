@@ -148,7 +148,8 @@ const SVG = {
   alfinete:c => `<svg viewBox="0 0 30 40"><circle cx="15" cy="12" r="10" fill="${c}"/><circle cx="11.5" cy="8.5" r="3" fill="#fff" opacity=".55"/><path d="M15 22v16" stroke="#777" stroke-width="2"/></svg>`
 };
 function silhueta(edit) {
-  return `<span class="ex-ph"><svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet"><circle cx="50" cy="44" r="17"/><path d="M12 124c0-30 16-50 38-50s38 20 38 50z"/></svg>${edit ? '<i>Toque para pôr a sua foto</i>' : ''}</span>`;
+  // Sem foto: composição tipográfica (no lugar da antiga silhueta genérica).
+  return `<span class="ex-ph"><b>sua foto</b><em>retrato · luz natural</em>${edit ? '<i>Toque para pôr a sua foto</i>' : ''}</span>`;
 }
 function vars(idt) {
   const c = idt.c, f = idt.f;
@@ -187,7 +188,7 @@ function slides(tid, ctx) {
     else if (s.t === 'cta') c = `${topo()}${deco()}<div class="ex-centro">${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-tt')}${E(k + 'sub', s.sub, 'ex-lead')}<div class="ex-acoes"><span>Salvar</span><span>Compartilhar</span><span>Comentar</span></div></div>${rod(i)}`;
     else if (s.t === 'story' && s.v === 'caixa') c = `${foto(s.foto, 'f-full')}<div class="ex-sombra est"></div>${E(k + 'topo', s.topo, 'ex-pill st-topo')}<div class="ex-caixinha"><div class="ex-cx-h"><span class="ex-av">${esc((nome || 'A')[0])}</span>${E(k + 'titulo', s.titulo, 'mx-t ex-cx-t')}</div>${E(k + 'caixa', s.caixa, 'ex-cx-in')}</div><div class="ex-st s1">${SVG.brilho('var(--ac2)')}</div><div class="ex-st s2">${SVG.brilho('#fff')}</div>`;
     else if (s.t === 'story' && s.v === 'quiz') c = `<div class="ex-notas-b"><span>‹ Notas</span><span>◎ ⋯ OK</span></div>${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-qt')}<div class="ex-quiz">${E(k + 'pergunta', s.pergunta, 'ex-qp')}${s.ops.map((o, j) => `<div class="ex-op ${String(j) === String(s.certa) ? 'ok' : ''}"><i>${'ABC'[j]}</i>${E(k + 'ops.' + j, o, '', 'span')}</div>`).join('')}</div>${E(k + 'nota', s.nota, 'ex-mao ex-qn')}<div class="ex-seta">${SVG.seta('var(--ink)')}</div>`;
-    else if (s.t === 'story' && s.v === 'bastidor') c = `${foto(s.foto, 'f-full')}<div class="ex-sombra est"></div><div class="ex-hora">${E(k + 'hora', s.hora, '', 'span')}</div>${E(k + 'pre', s.pre, 'ex-bpre')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-bt')}${E(k + 'sub', s.sub, 'ex-pill st-sub')}<div class="ex-assin est">${esc(handle)}</div>`;
+    else if (s.t === 'story' && s.v === 'bastidor') c = `${foto(s.foto, 'f-full')}<div class="ex-sombra est"></div><div class="ex-hora">${E(k + 'hora', s.hora, '', 'span')}</div><div class="ex-bbox">${E(k + 'pre', s.pre, 'ex-bpre')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-bt')}</div>${E(k + 'sub', s.sub, 'ex-pill st-sub')}<div class="ex-assin est">${esc(handle)}</div>`;
     out.push(wrap(s, i, c, s.t === 'story' ? 'story' : 'feed'));
   });
   return out;
