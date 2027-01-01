@@ -1,0 +1,102 @@
+[
+ {
+  "nome": "ANO-PCDL-L2-01-ANO-FEED",
+  "layout": "revista",
+  "formato": "feed",
+  "masthead": "REVISÃO",
+  "edicao": "Nº 1 · Janeiro de 2027 · Delegado PCPE",
+  "material": "pag:04-pp-20",
+  "matPos": "center 30%",
+  "chamada": "14/03: objetiva de manhã,\n[[peça à tarde.]]",
+  "secundarias": [
+   "[[391]] temas em 12 matérias, um por página",
+   "A peça vale [[70 pontos]]: é uma representação"
+  ],
+  "canto": "Cebraspe · 45 vagas · Prova prevista 14/03",
+  "cta": "Link na bio"
+ },
+ {
+  "nome": "ANO-PCDL-L2-02-NUM-STORY",
+  "layout": "cartaz",
+  "formato": "story",
+  "numero": "70",
+  "rotulo": "PCPE · Delegado · Discursiva",
+  "apoio": "pontos na peça.\nE ela é [[uma representação.]]",
+  "linha": "Temporária ou preventiva, busca e apreensão, interceptação ou quebra de sigilo de dados.",
+  "cta": "ver os mapas",
+  "npx": 680,
+  "txtX": 540,
+  "apx": 56
+ },
+ {
+  "nome": "ANO-PCDL-L2-03-MAP-STORY",
+  "layout": "planner",
+  "formato": "story",
+  "meta": "Uma representação [[por dia.]]",
+  "cabecalho": "Sugestão de revisão · mapas de Processo Penal",
+  "dias": [
+   {
+    "dia": "QUI",
+    "txt": "prisão temporária"
+   },
+   {
+    "dia": "SEX",
+    "txt": "prisão preventiva"
+   },
+   {
+    "dia": "SÁB",
+    "txt": "busca e apreensão"
+   },
+   {
+    "dia": "DOM",
+    "txt": "interceptação e quebra de sigilo",
+    "forte": true
+   }
+  ],
+  "material": "pag:04-pp-21",
+  "matW": 470,
+  "matX": 560,
+  "matY": 600,
+  "rodape": "Mapas do Edital PCPE Delegado",
+  "cta": "ver as páginas",
+  "matH": 333,
+  "matPos": "center"
+ },
+ {
+  "nome": "ANO-PCDL-L2-04-PEG-FEED",
+  "layout": "macro",
+  "formato": "feed",
+  "headline": "Temporária\n[[não é de ofício.]]",
+  "rotulo": "Recorte real · Processo Penal · prisão temporária",
+  "recorte": "rec:pp-temp-comocai",
+  "rw": 1205,
+  "rh": 574,
+  "cw": 770,
+  "cx": 72,
+  "cy": 380,
+  "marcas": [
+   {
+    "t": "circ",
+    "x": 442,
+    "y": 280,
+    "w": 227,
+    "h": 66
+   },
+   {
+    "t": "sub",
+    "x": 509,
+    "y": 392,
+    "w": 321
+   }
+  ],
+  "nota": {
+   "txt": "só por\nrepresentação\nou requerimento\ndo MP",
+   "x": 850,
+   "y": 430,
+   "giro": -5,
+   "px": 40
+  },
+  "legenda": "O juiz decreta a temporária em face da [[representação]] do delegado ou do [[requerimento do MP]] (Lei 7.960/1989).",
+  "cta": "Link na bio"
+ }
+]

@@ -1,0 +1,326 @@
+[
+ {
+  "nome": "ANO-DPRN-L2-01a-ANO-FEED",
+  "layout": "pixels",
+  "formato": "feed",
+  "headline": "Seu 2027 começa\ncom [[531 temas.]]",
+  "provaRotulo": "04/04\nobjetiva, provável",
+  "marcos": [
+   {
+    "data": "13/01/2027",
+    "rotulo": "fim da inscrição"
+   }
+  ],
+  "conta": "531 mapas ÷ {{dias}} dias = [[{{mapasDia}} por dia]] (sugestão)",
+  "cta": "Link na bio",
+  "q": 40,
+  "g": 7,
+  "gy": 310
+ },
+ {
+  "nome": "ANO-DPRN-L2-01b-ANO-FEED",
+  "layout": "pixels",
+  "formato": "feed",
+  "headline": "Até 04/04 são\n[[{{dias}} quadrados.]]",
+  "provaRotulo": "04/04\nobjetiva, provável",
+  "marcos": [
+   {
+    "data": "13/01/2027",
+    "rotulo": "fim da inscrição"
+   }
+  ],
+  "conta": "531 mapas ÷ {{dias}} dias = [[{{mapasDia}} por dia]] (sugestão)",
+  "cta": "Link na bio",
+  "q": 40,
+  "g": 7,
+  "gy": 310
+ },
+ {
+  "nome": "ANO-DPRN-L2-03-NUM-FEED",
+  "layout": "metro",
+  "formato": "feed",
+  "headline": "Quatro linhas\nde [[25 questões.]]",
+  "linhas": [
+   {
+    "cor": "acento",
+    "pts": [
+     [
+      110,
+      380
+     ],
+     [
+      850,
+      380
+     ],
+     [
+      880,
+      410
+     ],
+     [
+      880,
+      900
+     ],
+     [
+      916,
+      990
+     ],
+     [
+      916,
+      1040
+     ]
+    ]
+   },
+   {
+    "cor": "claro",
+    "pts": [
+     [
+      110,
+      530
+     ],
+     [
+      874,
+      530
+     ],
+     [
+      904,
+      560
+     ],
+     [
+      904,
+      900
+     ],
+     [
+      916,
+      990
+     ],
+     [
+      916,
+      1040
+     ]
+    ]
+   },
+   {
+    "cor": "acento",
+    "pts": [
+     [
+      110,
+      680
+     ],
+     [
+      898,
+      680
+     ],
+     [
+      928,
+      710
+     ],
+     [
+      928,
+      900
+     ],
+     [
+      916,
+      990
+     ],
+     [
+      916,
+      1040
+     ]
+    ],
+    "contorno": true
+   },
+   {
+    "cor": "cinza",
+    "pts": [
+     [
+      110,
+      830
+     ],
+     [
+      922,
+      830
+     ],
+     [
+      952,
+      860
+     ],
+     [
+      952,
+      900
+     ],
+     [
+      916,
+      990
+     ],
+     [
+      916,
+      1040
+     ]
+    ]
+   }
+  ],
+  "estacoes": [
+   {
+    "x": 190,
+    "y": 380,
+    "nome": "Constitucional",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 440,
+    "y": 380,
+    "nome": "Administrativo",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 700,
+    "y": 380,
+    "nome": "Princípios Institucionais",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 190,
+    "y": 530,
+    "nome": "Penal",
+    "lado": "t",
+    "px": 22,
+    "cor": "claro"
+   },
+   {
+    "x": 440,
+    "y": 530,
+    "nome": "Processo Penal",
+    "lado": "t",
+    "px": 22,
+    "cor": "claro"
+   },
+   {
+    "x": 700,
+    "y": 530,
+    "nome": "Execução Penal",
+    "lado": "t",
+    "px": 22,
+    "cor": "claro"
+   },
+   {
+    "x": 190,
+    "y": 680,
+    "nome": "Civil",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 440,
+    "y": 680,
+    "nome": "Processo Civil",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 700,
+    "y": 680,
+    "nome": "Consumidor",
+    "lado": "t",
+    "px": 22,
+    "cor": "acento"
+   },
+   {
+    "x": 190,
+    "y": 830,
+    "nome": "Direitos Humanos",
+    "lado": "t",
+    "px": 22,
+    "cor": "cinza"
+   },
+   {
+    "x": 440,
+    "y": 830,
+    "nome": "Difusos e Coletivos",
+    "lado": "t",
+    "px": 22,
+    "cor": "cinza"
+   },
+   {
+    "x": 700,
+    "y": 830,
+    "nome": "Criança e Adolescente",
+    "lado": "t",
+    "px": 22,
+    "cor": "cinza"
+   },
+   {
+    "x": 916,
+    "y": 1040,
+    "nome": "04/04",
+    "sub": "(provável)",
+    "lado": "e",
+    "grande": true,
+    "px": 54,
+    "cor": "tinta"
+   }
+  ],
+  "rotulos": [
+   {
+    "txt": "Grupo I · 25 questões · 134 mapas",
+    "pos": "left:110px;top:406px",
+    "cor": "acento",
+    "px": 18
+   },
+   {
+    "txt": "Grupo II · 25 questões · 157 mapas",
+    "pos": "left:110px;top:556px",
+    "cor": "acento",
+    "px": 18
+   },
+   {
+    "txt": "Grupo III · 25 questões · 144 mapas",
+    "pos": "left:110px;top:706px",
+    "cor": "acento",
+    "px": 18
+   },
+   {
+    "txt": "Grupo IV · 25 questões · 96 mapas",
+    "pos": "left:110px;top:856px",
+    "cor": "tinta",
+    "px": 18
+   },
+   {
+    "txt": "Cada questão vale 0,10 · mínimo 6,00 · erro não desconta",
+    "pos": "left:72px;top:1150px",
+    "w": 560,
+    "px": 19,
+    "cor": "tinta"
+   }
+  ],
+  "cta": "Link na bio"
+ },
+ {
+  "nome": "ANO-DPRN-L2-04-MAP-STORY",
+  "layout": "caderno-prova",
+  "formato": "story",
+  "headline": "Instruções\npara [[04/04.]]",
+  "cabecalho": "Concurso com Líbero · Caderno de revisão · DPE-RN",
+  "instrucoes": [
+   "100 questões de A a E, em 4 grupos de 25.",
+   "Cada questão vale 0,10. Errada ou em branco vale 0.",
+   "Abaixo de 6,00 no conjunto, eliminado.",
+   "Na ampla concorrência, seguem os 400 primeiros.",
+   "Prova à tarde, 5 horas (data provável).",
+   "[[Revise por grupo: 531 mapas.]]"
+  ],
+  "material": "pag:03-princ-13",
+  "cta": "ver as páginas",
+  "cy": 560,
+  "ipx": 34,
+  "matProp": 1.414,
+  "matH": 160
+ }
+]
