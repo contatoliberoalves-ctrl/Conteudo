@@ -867,7 +867,7 @@ function modelos() {
     <div class="idt-info"><span class="muted">Combina com: ${(idt.ideal || []).map(a => `${dot(a)} ${E(AREA[a]?.nome || a)}`).join(' · ') || 'todas as áreas'}</span>${fontes.length ? `<span class="muted small">Fontes: ${fontes.map(f => E(f.split(',')[0].replace(/'/g, ''))).filter((x, i, l) => l.indexOf(x) === i).join(' + ')}</span>` : ''}</div></section>` : '') +
   `<section class="card"><div class="tabs" role="tablist">${GRUPOS.filter(([k]) => MC().TPL.some(t => t.grupo === k)).map(([k, n, ic]) => `<button data-mtab="${k}" role="tab" aria-selected="${abaMod === k}">${I(ic)}${n} <span>${MC().TPL.filter(t => t.grupo === k).length}</span></button>`).join('')}</div>
     ${lista.length ? `<div class="mods">${lista.map(t => { const sl = slidesDe(t.id, idt), tp = tipoTh(sl[0]);
-      const th = tp === 'quad' ? `<span class="dests">${sl.slice(0, 6).map(h => `<span class="th quad">${h}</span>`).join('')}</span>` : `<span class="th ${tp}">${sl[0]}</span>`;
+      const th = m.col === 'atelie' && tp !== 'quad' && tp !== 'story' && sl.length > 1 ? `<span class="par"><span class="th">${sl[0]}</span><span class="th">${sl[1]}</span></span>` : tp === 'quad' ? `<span class="dests">${sl.slice(0, 6).map(h => `<span class="th quad">${h}</span>`).join('')}</span>` : `<span class="th ${tp}">${sl[0]}</span>`;
       return `<button class="mod" data-mod="${t.id}">${th}<span class="mod-n">${minhasS.includes(t.id) && m.col === 'editorial' ? '<span class="st st-seu">Seu estilo</span>' : ''}<strong>${E(t.nome)}</strong><span class="rot">${sl.length} ${sl.length > 1 ? 'telas' : 'tela'}</span></span><small>${E(t.desc || '')}</small></button>` }).join('')}</div>` : '<p class="col-vazia">Nenhum modelo neste grupo.</p>'}</section>`;
 }
 function abrirMod(tid) { ed = { tid, foco:document.activeElement }; let el = $('#ed'); if (!el) { el = document.createElement('div'); el.id = 'ed'; document.body.append(el) } document.body.classList.add('travado'); $('#app').inert = true; desenhaEd(); $('.ed-x')?.focus() }
@@ -1006,7 +1006,7 @@ const focaveis = r => [...r.querySelectorAll('a[href], button:not([disabled]), i
 /* ---------- visualizador de peça ---------- */
 let vw = null;
 const rotDe = p => p.roteiro || roteiro(p), legDe = p => p.legenda || legenda(p);
-const CHECK_PUB = () => [...P.ETICA_CHECK, 'Capa ou gancho conferidos na tela do celular', 'Legenda revisada, com as hashtags', 'Texto longe das bordas (zona segura do vídeo)'];
+const CHECK_PUB = () => [...P.ETICA_CHECK, 'Capa ou gancho conferidos na tela do celular.', 'Legenda revisada, com as hashtags.', 'Texto longe das bordas (zona segura do vídeo).'];
 function proximaVaga(apos) {
   const dias = C.perfil.dias?.length ? C.perfil.dias : DIAS_FREQ[C.perfil.freq] || DIAS_FREQ[3], oc = new Set(C.posts.map(p => p.data)); let d = somaDias(dataDe(apos > iso(hoje()) ? apos : iso(hoje())), 1);
   for (let i = 0; i < 180; i++, d = somaDias(d, 1)) if (dias.includes(d.getDay()) && !oc.has(iso(d))) return iso(d);

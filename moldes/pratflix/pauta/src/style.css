@@ -687,6 +687,7 @@ td:first-child { font-family:var(--f-mono); font-size:12.5px }
 .mod .th { --s:.4 } .mod:hover .th { transform:translateY(-3px); box-shadow:0 0 0 2px var(--ink) }
 .mod strong { font-size:var(--t-md); font-weight:600 } .mod small { color:var(--muted); font-size:var(--t-sm); line-height:1.4 }
 .mod-n { display:flex; gap:8px; align-items:center; flex-wrap:wrap } .mod-n .st { font-size:11px }
+.par { display:flex; gap:6px; justify-content:center } .par .th { --s:.195 } .mod:hover .par .th { transform:none; box-shadow:none } .mod:hover .par { transform:translateY(-3px) }
 .dests { display:flex; gap:8px; justify-content:center; flex-wrap:wrap } .dests .th { --s:.13 }
 .col-vazia { padding:24px; text-align:center; color:var(--muted) }
 
@@ -883,7 +884,7 @@ body.modo-produzir .so-metricas { display:none !important }
   .nivel-g { grid-template-columns:auto minmax(0, 1fr) } .nivel-g .fogo { grid-column:1 / -1 } .ng-n { font-size:64px }
   .leitura { padding:20px } .leitura h2 { font-size:var(--t-2xl) }
   .vw-nums { grid-template-columns:repeat(2, minmax(0, 1fr)) }
-  .mods { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px 12px } .mod .th { --s:.29 } .dests .th { --s:.1 }
+  .mods { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px 12px } .mod .th { --s:.29 } .par .th { --s:.14 } .dests .th { --s:.1 }
   .idts { grid-template-columns:repeat(2, minmax(0, 1fr)) }
   .meus { grid-template-columns:minmax(0, 1fr) } .meu .th { --s:.14 }
   .est-grade { grid-template-columns:repeat(2, minmax(0, 1fr)) } .est .th { --s:.26 } .est-grade.series { grid-template-columns:minmax(0, 1fr) }

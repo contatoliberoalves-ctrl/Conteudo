@@ -153,7 +153,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&
 const limpa = s => String(s ?? '').replace(/\*(.+?)\*/g, '$1').replace(/_(.+?)_/g, '$1');
 function marca(s, hl) {
   return esc(s).replace(/\*(.+?)\*/g, (_, w) => {
-    if (hl === 'recorte') return `<span class="hl">${[...w].map((ch, i) => ch === ' ' ? ' ' : `<i class="r${(i * 7 + w.length) % 6}">${ch}</i>`).join('')}</span>`;
+    if (hl === 'recorte') { let i = 0; return `<span class="hl">${w.split(' ').map(pal => `<span class="rw">${[...pal].map(ch => `<i class="r${(i++ * 7 + w.length) % 6}">${ch}</i>`).join('')}</span>`).join(' ')}</span>` }
     if (hl === 'corte') return `<span class="hl" data-t="${w}">${w}</span>`;
     return `<span class="hl">${w}</span>`;
   }).replace(/_(.+?)_/g, '<b>$1</b>').replace(/\n/g, '<br>');

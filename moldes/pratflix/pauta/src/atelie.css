@@ -49,10 +49,10 @@
 .at.at-hl-sublinhado .hl { color:inherit; text-decoration:underline; text-decoration-color:var(--ac); text-decoration-thickness:.08em; text-underline-offset:.13em }
 .at.at-hl-marcatexto .hl { color:inherit; background:linear-gradient(transparent 52%, var(--ac) 52% 90%, transparent 90%); -webkit-box-decoration-break:clone; box-decoration-break:clone }
 .at.at-hl-faixa .hl { background:var(--ac); color:var(--on); padding:0 .1em; -webkit-box-decoration-break:clone; box-decoration-break:clone }
-.at.at-hl-tarja.at-capa .hl { white-space:nowrap; background:var(--ac2); color:transparent; padding:0 .08em; margin:0 -.02em; -webkit-box-decoration-break:clone; box-decoration-break:clone; clip-path:polygon(0 6%, 18% 0, 47% 5%, 76% 1%, 100% 4%, 99% 96%, 71% 100%, 38% 95%, 12% 100%, 1% 94%) }
+.at.at-hl-tarja.at-capa .hl { background:var(--ac2); color:var(--bg); padding:0 .08em; margin:0 -.02em; -webkit-box-decoration-break:clone; box-decoration-break:clone; border-radius:1px }
 .at.at-hl-tarja.at-meio .hl { color:inherit; text-decoration:underline; text-decoration-color:var(--ac); text-decoration-thickness:2px; text-underline-offset:.14em }
 .at.at-hl-manuscrita .hl { font-family:var(--fs); text-transform:none; font-weight:400; font-style:normal; color:var(--ac2); display:inline-block; transform:rotate(-6deg); font-size:.92em; letter-spacing:0; line-height:.5; margin:0 .04em; vertical-align:-.02em }
-.at.at-hl-recorte .hl { color:inherit; letter-spacing:0; white-space:nowrap }
+.at.at-hl-recorte .hl { color:inherit; letter-spacing:0 } .at.at-hl-recorte .hl .rw { white-space:nowrap }
 .at.at-hl-recorte .hl i { display:inline-block; font-style:normal; line-height:1; padding:.02em .07em .04em; margin:0 .012em; text-transform:uppercase; vertical-align:baseline }
 .at.at-hl-recorte .hl .r0 { background:var(--ac); color:#141414; font-family:'Alfa Slab One', serif; font-weight:400; transform:rotate(-3deg) }
 .at.at-hl-recorte .hl .r1 { background:#fff; color:#141414; font-family:'Special Elite', monospace; font-weight:400; transform:rotate(2deg); outline:1px solid #14141433 }
@@ -62,8 +62,8 @@
 .at.at-hl-recorte .hl .r5 { background:#F3E3A6; color:#141414; font-family:'Courier Prime', 'Special Elite', monospace; font-weight:700; transform:rotate(1.5deg) }
 .at.at-hl-duasvozes .hl { font-family:var(--fs); font-style:italic; font-weight:400; font-size:1.8em; letter-spacing:-.02em; line-height:.9; text-transform:none; color:var(--hc, inherit) }
 .at.at-hl-corte { --hlc:var(--ac) } .at.at-hl-corte.at-capa { --hlc:#FFFFFF }
-.at.at-hl-corte .hl { position:relative; display:inline-block; color:transparent }
-.at.at-hl-corte .hl::before, .at.at-hl-corte .hl::after { content:attr(data-t); position:absolute; left:0; top:0; color:var(--hlc); white-space:nowrap }
+.at.at-hl-corte .hl { position:relative; display:inline-block; color:transparent; max-width:100% }
+.at.at-hl-corte .hl::before, .at.at-hl-corte .hl::after { content:attr(data-t); position:absolute; left:0; right:0; top:0; color:var(--hlc); white-space:normal }
 .at.at-hl-corte .hl::before { clip-path:polygon(0 0, 100% 0, 100% 36%, 0 64%); transform:translateX(.07em) }
 .at.at-hl-corte .hl::after { clip-path:polygon(0 64%, 100% 36%, 100% 100%, 0 100%) }
 .at.at-hl-caneta .hl { font-family:var(--fs); color:var(--ac); font-weight:400; font-size:1.5em; letter-spacing:0; line-height:.7; text-transform:none }
@@ -323,15 +323,15 @@
 
 /* ============ M08 Bloco Amarelo ============ */
 .at-bloco.at-capa { background:#fff }
-.at-bloco .at-q1 { left:0; top:0; width:50%; height:50%; background:#fff; z-index:2 }
+.at-bloco .at-q1 { left:0; top:0; width:50%; height:50%; background:#fff; z-index:2; overflow:hidden }
 .at-bloco .at-gig { position:absolute; left:-24px; bottom:-30px; font-family:var(--ft); font-weight:800; font-size:190px; letter-spacing:-.07em; line-height:1; color:var(--ink); white-space:nowrap }
 .at-bloco .at-q2 { right:0; top:0; width:50%; height:50%; z-index:1 !important; background:var(--ac); display:flex; flex-direction:column; justify-content:flex-start; gap:8px; padding:26px 24px }
 .at-bloco .at-mono { font-weight:800; font-size:64px; letter-spacing:-.06em; line-height:.9 } .at-bloco .at-q2 small { font-size:12px; font-weight:600; letter-spacing:.02em }
 .at-bloco .at-q3 { left:0; right:0; bottom:0; height:50%; overflow:hidden; z-index:3 }
 .at-bloco .at-q3 .at-fcap { position:absolute; inset:0 }
 .at-bloco .at-q3 .at-veu { position:absolute; background:linear-gradient(180deg, #0000 20%, #000b) }
-.at-bloco .at-q3 .at-cv { position:absolute; left:32px; right:32px; bottom:28px; gap:8px; z-index:2; color:#fff }
-.at-bloco .at-ct { font-size:calc(46px * var(--k)); --tmax:170px; letter-spacing:-.04em; line-height:1.02 }
+.at-bloco .at-q3 .at-cv { position:absolute; left:32px; right:32px; bottom:44px; gap:8px; z-index:2; color:#fff }
+.at-bloco .at-ct { font-size:calc(46px * var(--k)); --tmax:170px; letter-spacing:-.04em; line-height:1.14 }
 .at-bloco .at-cs { font-size:14px; opacity:.85 }
 .at-bloco.story .at-q1, .at-bloco.story .at-q2 { height:33.33% } .at-bloco.story .at-q3 { height:66.67% } .at-bloco.story .at-q3 .at-cv { bottom:210px } .at-bloco.story .at-q2 { padding-top:120px }
 .at-bloco.story .at-gig { bottom:-34px } .at-bloco .at-comp .at-cb h4 { color:var(--ink) !important; background:var(--ac); width:fit-content; padding:2px 6px }
