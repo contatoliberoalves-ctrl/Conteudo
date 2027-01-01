@@ -35,9 +35,9 @@ L.heroi = t => `${fundoFoto()}
     ${rotulo(t.rotulo)}
     <div style="${T};font-size:${t.ts ?? 116}px;line-height:.88;color:${C.txt};margin-top:30px">${tit(t.titulo)}</div>
     <div style="font:500 30px/1.45 Manrope;color:${C.txt};opacity:.8;margin-top:30px">${esc(t.texto)}</div>
-    <div style="display:flex;gap:18px;margin-top:44px;align-items:center">
+    ${t.hashtag ? `<div style="display:flex;gap:18px;margin-top:44px;align-items:center">
       <span style="background:${C.areia};color:#111;border-radius:14px;padding:24px 34px;font:800 30px Manrope">💬 Comente <b>${esc(t.hashtag)}</b></span>
-      <span style="border:1px solid #3a3a38;border-radius:14px;padding:24px 30px;font:700 28px Manrope;color:${C.txt}">→ receba o link</span></div></div>`;
+      <span style="border:1px solid #3a3a38;border-radius:14px;padding:24px 30px;font:700 28px Manrope;color:${C.txt}">→ receba o link</span></div>` : ''}</div>`;
 // Card "PratFlix Original", como um título do catálogo, com a caixa de comentário embaixo.
 L.original = t => `${grao}
   <div style="position:absolute;left:80px;right:80px;top:76px;display:flex;justify-content:space-between;align-items:center">${logo(46)}${perfil(C.mute)}</div>
@@ -55,8 +55,8 @@ L.original = t => `${grao}
 L.tipo = t => `<div style="position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 0%,#2a271f 0%,${C.bg} 60%)"></div>${grao}
   <div style="position:absolute;left:90px;right:90px;top:80px;display:flex;justify-content:space-between;align-items:center">${rotulo(t.rotulo)}${logo(40)}</div>
   <div style="position:absolute;left:90px;right:60px;top:250px;${T};font-size:${t.ts ?? 150}px;line-height:.86;color:${C.txt}">${tit(t.titulo, x => `<span style="background:${C.areia};color:#111;padding:0 18px;display:inline-block;margin:10px 0 10px -6px">${x}</span>`)}</div>
-  <div style="position:absolute;left:90px;right:90px;bottom:200px">${comentario(t.hashtag)}</div>
-  <div style="position:absolute;left:90px;right:90px;bottom:100px;display:flex;justify-content:space-between;align-items:center;font:600 26px Manrope;color:${C.mute}"><span>${esc(t.cta ?? 'Comente e receba o link')}</span>${perfil(C.txt, C.azul)}</div>`;
+  ${t.hashtag ? `<div style="position:absolute;left:90px;right:90px;bottom:200px">${comentario(t.hashtag)}</div>` : ''}
+  <div style="position:absolute;left:90px;right:90px;bottom:100px;display:flex;justify-content:space-between;align-items:center;font:600 26px Manrope;color:${C.mute}"><span>${esc(t.cta ?? (t.hashtag ? 'Comente e receba o link' : ''))}</span>${perfil(C.txt, C.azul)}</div>`;
 // Versão clara: papel, título preto com trecho em ouro, anéis areia e faixa preta "Comente #tag".
 L.claro = t => `<div style="position:absolute;inset:0;background:#F4F1EA"></div>${grao}
   <div style="position:absolute;left:90px;right:90px;top:80px;display:flex;justify-content:space-between;align-items:center">${logo(46, '#111')}${perfil('#fff', '#111')}</div>
@@ -67,9 +67,9 @@ L.claro = t => `<div style="position:absolute;inset:0;background:#F4F1EA"></div>
     <div style="${T};font-size:${t.ts ?? 124}px;line-height:.88;color:#111;margin-top:24px">${tit(t.titulo, x => `<span style="color:${C.ouro}">${x}</span>`)}</div>
     <div style="width:110px;height:6px;background:#111;margin-top:40px"></div>
     <div style="font:500 32px/1.45 Manrope;color:#333;margin-top:34px;width:820px">${esc(t.texto)}</div></div>
-  <div style="position:absolute;left:90px;right:90px;bottom:120px;background:#111;border-radius:30px;padding:40px 44px;display:flex;align-items:center;gap:30px">
+  ${t.hashtag ? `<div style="position:absolute;left:90px;right:90px;bottom:120px;background:#111;border-radius:30px;padding:40px 44px;display:flex;align-items:center;gap:30px">
     <span style="font-size:64px">💬</span><div><div style="font:600 26px Manrope;color:#bbb">Comente</div><div style="${T};font-size:82px;line-height:.9;color:${C.areia}">${esc(t.hashtag)}</div></div>
-    <div style="margin-left:auto;font:700 26px/1.3 Manrope;color:#fff;text-align:right">e receba<br>o link →</div></div>`;
+    <div style="margin-left:auto;font:700 26px/1.3 Manrope;color:#fff;text-align:right">e receba<br>o link →</div></div>` : ''}`;
 // Feed com a caixa de comentário no pé: "Comenta #tag pra receber o link".
 L.comenta = t => `${fundoFoto('100%', `rgba(18,18,18,.55) 0%,rgba(18,18,18,.3) 30%,${C.bg} 70%`)}
   <div style="position:absolute;left:90px;right:90px;top:80px;display:flex;justify-content:space-between;align-items:flex-start">${logo(54)}${perfil()}</div>
