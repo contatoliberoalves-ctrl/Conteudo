@@ -15,7 +15,10 @@ const [id, soFam, soNome] = process.argv.slice(2);
 if (!id) { console.log('uso: node criativos-mapas.mjs <id> [familia] [nome]'); process.exit(1); }
 const FAMILIAS = ['marca', 'nativo', 'autoral'];
 const dirMapas = path.join(root, 'kits', id, 'mapas');
-const pack = JSON.parse(fs.readFileSync(path.join(dirMapas, 'pack.json'), 'utf8'));
+// Material real do pack. Numa sessão nova (conteúdo pago fora do git), as páginas vêm dos PDFs do Drive,
+// renderizadas em build/material/<id>/ (capa.png, boneco*.png e paginas/*.png): veja kits/README.md.
+const cache = path.join(root, 'build', 'material', id);
+const pack = fs.existsSync(path.join(dirMapas, 'pack.json')) ? JSON.parse(fs.readFileSync(path.join(dirMapas, 'pack.json'), 'utf8')) : {};
 const saidaMapas = path.join(dirMapas, 'saida');
 const fatos = JSON.parse(fs.readFileSync(path.join(root, 'kits', 'criativos', `mapas-${id}-fatos.json`), 'utf8'));
 
@@ -28,14 +31,29 @@ const r = (s, hl = fatos.cores.acentoClaro, b = 'inherit') => esc(sub(s)).replac
   .replace(/\[\[(.+?)\]\]/g, `<span style="color:${hl}">$1</span>`);
 const existe = f => fs.existsSync(f);
 // mapa('10-legislacao-tributaria__46') aceita o nome inteiro ou só "pasta__NN"
-const todos = fs.readdirSync(path.join(saidaMapas, 'png')).filter(f => f.endsWith('.png'));
+const lista = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.png')).sort() : [];
+const todos = lista(path.join(saidaMapas, 'png'));
+const doCache = lista(path.join(cache, 'paginas'));
+// pagina('03-informatica-p2-012') ou só um trecho do nome: página real do PDF, renderizada no cache
+const pagina = nome => {
+  const f = doCache.find(x => x === nome + '.png') || doCache.find(x => x.includes(nome));
+  if (!f) throw new Error('página não encontrada no cache: ' + nome);
+  return 'file://' + path.join(cache, 'paginas', f);
+};
+const paginas = (trecho = '') => doCache.filter(f => f.includes(trecho)).map(f => f.replace(/\.png$/, ''));
 const mapa = nome => {
   const f = todos.find(x => x === nome + '.png') || todos.find(x => x.startsWith(nome + '-') || x.startsWith(nome));
-  if (!f) throw new Error('mapa não encontrado: ' + nome);
+  if (!f) return pagina(nome);
   return 'file://' + path.join(saidaMapas, 'png', f);
 };
-const capa = () => 'file://' + path.join(saidaMapas, 'pack', 'capa.png');
-const boneco = n => { const f = fs.readdirSync(path.join(root, 'mapas', 'bonecos')).find(x => x.startsWith(n)); if (!f) throw new Error('boneco: ' + n); return 'file://' + path.join(root, 'mapas', 'bonecos', f); };
+const capa = () => 'file://' + (existe(path.join(saidaMapas, 'pack', 'capa.png')) ? path.join(saidaMapas, 'pack', 'capa.png') : path.join(cache, 'capa.png'));
+const boneco = n => {
+  for (const d of [path.join(root, 'mapas', 'bonecos'), cache, path.join(root, 'build', 'material')]) {
+    const f = lista(d).find(x => x.startsWith(n) || x.startsWith('boneco-' + n));
+    if (f) return 'file://' + path.join(d, f);
+  }
+  throw new Error('boneco: ' + n);
+};
 const listaMapas = pasta => todos.filter(f => f.startsWith(pasta)).map(f => f.replace(/\.png$/, ''));
 // Os layouts nasceram na paleta da Receita (fisco-menta). Para outro concurso, os tons fixos dessa paleta
 // são trocados pelos de fatos.cores (acento, acentoClaro, fundo, lilas): basta o fatos.json trazer as cores do tema.
@@ -47,7 +65,7 @@ const recolor = html => {
   if (c.acento) html = html.replaceAll('#25C996', c.acentoClaro || c.acento).replaceAll('#159E74', c.acentoTexto || c.acento).replaceAll('#CFCAE6', c.suave || '#CFCAE6');
   return html;
 };
-const ctx = { esc, r, sub, fatos, pack, mapa, capa, boneco, listaMapas, marca, simbolo, cores: fatos.cores };
+const ctx = { esc, r, sub, fatos, pack, mapa, pagina, paginas, capa, boneco, listaMapas, marca, simbolo, cores: fatos.cores };
 
 const FONTES = 'https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&family=Comic+Neue:wght@700&family=Caveat:wght@600;700&display=swap';
 
@@ -55,14 +73,22 @@ const launch = {};
 if (process.env.CHROMIUM_PATH) launch.executablePath = process.env.CHROMIUM_PATH;
 if (process.env.RENDER_PROXY) Object.assign(launch, { proxy: { server: process.env.RENDER_PROXY }, args: ['--ignore-certificate-errors'] });
 const browser = await chromium.launch(launch);
-const out = path.join(root, 'saida', 'mapas-' + id, 'criativos');
-fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(path.join(root, 'build'), { recursive: true });
+const base = path.join(root, 'saida', 'mapas-' + id);
+fs.mkdirSync(path.join(root, 'build'), { recursive: true });
+// famílias além das 3 fixas (ex.: lotes de campanha "ano-a"): qualquer kits/criativos/mapas-<id>-<familia>.json,
+// com layouts em criativos-mapas/<familia>.mjs; cada uma sai numa pasta própria, numerada a partir de 01.
+const extras = fs.readdirSync(path.join(root, 'kits', 'criativos')).map(f => (f.match(new RegExp(`^mapas-${id}-(.+)\\.json$`)) || [])[1])
+  .filter(f => f && f !== 'fatos' && !FAMILIAS.includes(f)).sort();
 
 let n = 0, avisos = 0, num = 0;
 const feitos = [];
-for (const fam of FAMILIAS) {
+let out;
+for (const fam of [...FAMILIAS, ...extras]) {
+  const propria = !FAMILIAS.includes(fam);
+  out = path.join(base, propria ? 'criativos-' + fam : 'criativos'); fs.mkdirSync(out, { recursive: true });
+  if (propria) num = 0;
   // a família "autoral" tem layouts próprios de cada concurso: criativos-mapas/autoral-<id>.mjs
-  const fj = path.join(root, 'kits', 'criativos', `mapas-${id}-${fam}.json`), fl = path.join(root, 'criativos-mapas', fam === 'autoral' ? `autoral-${id}.mjs` : fam + '.mjs');
+  const fj = path.join(root, 'kits', 'criativos', `mapas-${id}-${fam}.json`), fl = path.join(root, 'criativos-mapas', fam === 'autoral' ? `autoral-${id}.mjs` : existe(path.join(root, 'criativos-mapas', `${fam}-${id}.mjs`)) ? `${fam}-${id}.mjs` : fam + '.mjs');
   if (!existe(fj) || !existe(fl)) continue;
   const { layouts } = await import(fl + '?t=' + Date.now());
   const lista = JSON.parse(fs.readFileSync(fj, 'utf8'));
@@ -88,4 +114,4 @@ for (const fam of FAMILIAS) {
   }
 }
 await browser.close();
-console.log(avisos ? '!' : '✓', n, 'criativos em', out, avisos ? `(${avisos} avisos)` : '');
+console.log(avisos ? '!' : '✓', n, 'criativos em', base, avisos ? `(${avisos} avisos)` : '');
