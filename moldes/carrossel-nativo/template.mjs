@@ -15,7 +15,7 @@ const CORES = {
   azul: ['#0B4FD8', '#FFFFFF'], // azul do perfil, letra branca (texto das páginas)
 };
 const POS = { topo: 170, meio: 620, base: 1080 };
-const H = 1440;
+const ALTURA = 1440;
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FONTE = "'Figtree','Noto Color Emoji',sans-serif";
 
@@ -33,6 +33,7 @@ function bloco(b) {
 }
 
 export function renderCarrossel(c) {
+  const H = c.altura || ALTURA; // "altura": 1350 para 4:5
   const slides = c.slides || [];
   const avisos = [];
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">

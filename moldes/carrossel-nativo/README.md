@@ -10,6 +10,7 @@ Saída: `saida/<id>/1.png … N.png` e `painel.png`.
 ## Fotos e prints
 - `fotos/`: fotos do autor (ensaios, descontraídas, paisagens de viagem). **Fora do git** (o repositório é público). O render também acha as fotos dos outros moldes dele (`../carrossel-explicativo/fotos`, `../carrossel-libero/imagens`).
 - `prints/`: prints de materiais, plataforma etc. (campo `print`), também fora do git.
+- `"altura": 1350` no carrossel gera 4:5 (1080×1350) em vez de 3:4.
 - A foto é cortada em 3:4 pelo centro; use `fotoPos` (CSS `object-position`, ex.: `"center 30%"`) para escolher o enquadramento.
 
 ## dados.json
