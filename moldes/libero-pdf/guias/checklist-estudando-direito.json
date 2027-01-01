@@ -1,0 +1,677 @@
+{
+  "titulo": "Checklist: você está estudando direito?",
+  "paginas": [
+    {
+      "tipo": "capa",
+      "rotulo": "PDF gratuito · Checklist",
+      "pre": "Será que você está",
+      "titulo": [
+        "estudando",
+        "[[direito]]?"
+      ],
+      "ts": 120,
+      "y": 230,
+      "sub": "45 perguntas de sim ou não pra descobrir onde o seu estudo está vazando, e o que fazer com cada vazamento já na próxima semana. Responda com honestidade: ninguém vai ver além de você.",
+      "numeros": [
+        {
+          "numero": "6",
+          "texto": "blocos de checagem"
+        },
+        {
+          "numero": "45",
+          "texto": "perguntas de sim ou não"
+        },
+        {
+          "numero": "7 dias",
+          "texto": "de plano de ajuste pra preencher"
+        }
+      ]
+    },
+    {
+      "rotulo": "Antes de começar",
+      "titulo": "Por que eu fiz esse checklist",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "autor",
+          "foto": "estudio-oab48-c.jpg",
+          "pos": "center 30%",
+          "lf": 270,
+          "hf": 340,
+          "texto": [
+            "Sou professor de Direito Constitucional pra OAB e concursos. Passei em concurso público e hoje sou titular de cartório, então eu sei bem como é estudar sem ter certeza se está fazendo do jeito certo.",
+            "Aqui no @liberofilho e no **@constitucionalgabaritado** eu falo de Constitucional todo dia. Na **Mentoria com Líbero**, no **Método VDE** e no **PodConst**, com a Natália Valença, a pergunta que mais escuto é a mesma: **“professor, eu estudo muito e não sai do lugar. O que eu tô fazendo de errado?”**"
+          ],
+          "selos": [
+            "Direito Constitucional",
+            "OAB e concursos",
+            "Mentoria com Líbero",
+            "Método VDE",
+            "PodConst"
+          ],
+          "px": 14.6
+        },
+        {
+          "tipo": "texto",
+          "texto": [
+            "Quase nunca o problema é falta de esforço. É esforço no lugar errado: horas de vídeo sem questão, questão sem correção, material novo toda semana, revisão que nunca acontece. Esse checklist serve pra achar **onde** está o vazamento, sem achismo."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "etapas",
+          "titulo": "Como usar (leva 10 minutos)",
+          "itens": [
+            {
+              "titulo": "Imprima ou abra no tablet",
+              "texto": "Marque a caixinha só quando a resposta for **sim de verdade**, na maioria das semanas."
+            },
+            {
+              "titulo": "Não negocie com você",
+              "texto": "“Às vezes” conta como **não**. O checklist só funciona se doer um pouco."
+            },
+            {
+              "titulo": "Conte os “não” de cada bloco",
+              "texto": "Anote na página de resultado. O bloco com mais “não” é o seu primeiro ajuste.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Monte a semana",
+              "texto": "Use a última página pra escolher **no máximo 3** mudanças. Mais que isso ninguém sustenta."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 1 de 6",
+      "titulo": "Rotina e constância",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Aprovação não vem do dia heroico de 12 horas. Vem de **muitos dias normais seguidos**. Se o seu estudo depende de motivação, ele para na primeira semana ruim."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 18,
+          "px": 17,
+          "itens": [
+            "Eu estudo **pelo menos um pouco todos os dias**, mesmo nos dias ruins (nem que seja 10 questões no almoço).",
+            "Eu sei **quantas horas líquidas** estudei na semana passada, e não só quantas horas fiquei sentado.",
+            "Meu horário de estudo é **fixo**: não depende de “sobrar tempo”.",
+            "Eu começo o dia sabendo **exatamente o que vou estudar**, sem perder 30 minutos decidindo.",
+            "Eu tenho um **plano da semana** escrito (papel, planilha ou app), não só na cabeça.",
+            "Quando perco um dia, eu **volto no dia seguinte** sem tentar compensar tudo de uma vez.",
+            "Eu consigo manter essa rotina há **pelo menos 4 semanas** seguidas.",
+            "Eu sei **qual é a minha prova** (data, banca e edital) e o meu plano está amarrado a ela."
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Diminua a meta e aumente a frequência",
+          "texto": [
+            "Troque “4 horas por dia” por **1 hora que acontece todo dia, no mesmo horário**. Deixe o material da sessão seguinte separado na noite anterior. Depois de 3 semanas sem falhar, aí sim você aumenta.",
+            "Regra do dia ruim: se não der pra estudar, faça **uma questão**. Só uma. O objetivo é não quebrar a sequência."
+          ],
+          "px": 15.6,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 2 de 6",
+      "titulo": "Questões e correção dos erros",
+      "rodape": "Checklist de estudo",
+      "gap": 20,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Fazer questão e olhar se acertou é **metade do trabalho**. A outra metade, a que aprova, é descobrir **por que** você errou e garantir que não erre de novo."
+          ],
+          "px": 15.6
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 12,
+          "px": 16,
+          "itens": [
+            "Eu faço questões **toda semana**, desde o começo, e não só “quando terminar a teoria”.",
+            "Eu faço questões **da banca da minha prova** (na OAB, a FGV) na maior parte do tempo.",
+            "Quando erro, eu **leio o comentário e volto na lei ou na teoria** daquele ponto.",
+            "Eu sei dizer **o motivo** de cada erro: não sabia, confundi, li errado ou faltou tempo.",
+            "Eu anoto os erros num **caderno de erros** (ou flashcard) e revejo essas anotações.",
+            "Eu também reviso as questões que **acertei no chute**.",
+            "Eu sei meu **percentual de acerto por matéria** e sei qual é a minha pior."
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Modelo de caderno de erros (copie assim)",
+          "px": 12.6,
+          "cab": [
+            "Questão",
+            "Por que errei",
+            "O certo é",
+            "Onde está"
+          ],
+          "larguras": [
+            "18%",
+            "22%",
+            "40%",
+            "20%"
+          ],
+          "linhas": [
+            [
+              "OAB 45, Const.",
+              "**Confundi**",
+              "Lei anterior a 1988 não cabe ADI: o caminho é **ADPF**.",
+              "Lei 9.882/99, art. 1º"
+            ],
+            [
+              "Simulado 3, Ética",
+              "**Li errado**",
+              "A pergunta pedia a alternativa **incorreta**. Sublinhar o comando.",
+              "Comando da questão"
+            ],
+            [
+              "Caderno de questões",
+              "**Não sabia**",
+              "Escrever aqui a regra em uma frase, com as suas palavras.",
+              "Artigo ou aula"
+            ]
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "cor": "vermelho",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Corrija menos questões, mas corrija de verdade",
+          "texto": [
+            "Melhor 20 questões com cada erro explicado no caderno do que 100 questões só para ver o placar. Toda sexta, releia o caderno de erros da semana antes de começar matéria nova."
+          ],
+          "px": 14.8,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 3 de 6",
+      "titulo": "Material e método",
+      "rodape": "Checklist de estudo",
+      "gap": 20,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "O aluno macaco pula de galho em galho: vê um PDF novo no Instagram, baixa; vê um curso com desconto, compra. Termina o ano com 30 materiais começados e nenhum terminado. **Material bom é o que você termina.**"
+          ],
+          "px": 15.6
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 12,
+          "px": 16,
+          "itens": [
+            "Eu tenho **um material principal por matéria** e sigo ele até o fim.",
+            "Eu **não comprei nem baixei material novo** nas últimas 4 semanas (ou comprei para substituir, não para somar).",
+            "Eu estudo a **lei seca** junto com a teoria, principalmente nas matérias que a banca cobra na letra da lei.",
+            "Eu escolho o que estudar pelo **peso da matéria e pelo que mais cai**, não pelo que acho mais gostoso.",
+            "Minhas aulas têm **objetivo**: depois de cada uma, faço questões do mesmo assunto.",
+            "Eu sei a diferença entre **estudar e assistir**: vídeo sem questão depois não conta como estudo.",
+            "Meus resumos são **curtos e meus**, não cópia colorida do material.",
+            "Quando termino um material, eu **volto nele para revisar** em vez de pular para outro."
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "titulo": "Os três sinais do aluno macaco",
+          "colunas": 3,
+          "tc": 19,
+          "px": 13.2,
+          "itens": [
+            {
+              "titulo": "Pasta de downloads",
+              "texto": "Mais de 10 PDFs de uma matéria, e nenhum lido até o fim.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Troca de método",
+              "texto": "Todo mês um cronograma novo, “agora vai”.",
+              "cor": "vermelho"
+            },
+            {
+              "titulo": "Curso pela metade",
+              "texto": "Três cursos da mesma matéria, todos na aula 4.",
+              "cor": "vermelho"
+            }
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Faça uma faxina de material",
+          "texto": [
+            "Escolha **um** material por matéria e apague (ou arquive) o resto. Por 30 dias, proíba-se de comprar ou baixar qualquer coisa nova. Se aparecer algo “imperdível”, anote numa lista e decida só no fim do mês."
+          ],
+          "px": 14.8,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 4 de 6",
+      "titulo": "Revisão",
+      "rodape": "Checklist de estudo",
+      "gap": 24,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Sem revisão, você esquece a maior parte do que estudou em poucas semanas e passa o ano **estudando a mesma coisa pela primeira vez**. Revisão não é luxo da reta final: é parte do estudo desde o primeiro dia."
+          ],
+          "px": 15.6
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 15,
+          "px": 16.6,
+          "itens": [
+            "Eu tenho **horário reservado para revisão** toda semana, separado do horário de matéria nova.",
+            "Eu reviso em **intervalos**: no dia seguinte, depois de uma semana e depois de um mês.",
+            "Minha revisão é **ativa**: questões, flashcards ou tentar explicar de memória. Não é só reler.",
+            "Eu consigo explicar os temas que estudei no mês passado **sem abrir o material**.",
+            "Eu volto nos assuntos que **mais caem** mais vezes do que nos que quase não caem.",
+            "Meu caderno de erros entra na revisão **toda semana**.",
+            "Quando chega a reta final, eu **não** preciso estudar tudo do zero."
+          ]
+        },
+        {
+          "tipo": "linha",
+          "titulo": "Um jeito simples de espaçar a revisão",
+          "gap": 10,
+          "itens": [
+            {
+              "data": "Dia 0",
+              "texto": "Estudou o tema. Fez questões no mesmo dia."
+            },
+            {
+              "data": "Dia 1",
+              "texto": "10 minutos: refaz as questões que errou e relê o resumo."
+            },
+            {
+              "data": "Dia 7",
+              "texto": "Bloco curto de questões novas do mesmo tema."
+            },
+            {
+              "data": "Dia 30",
+              "texto": "Questões misturadas com outros temas. Errou? Volta pro caderno de erros.",
+              "destaque": true
+            }
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "cor": "vermelho",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Tire 20% do tempo de matéria nova",
+          "texto": [
+            "Se você estuda 10 horas por semana, **2 horas são de revisão**, com dia e horário marcados. Parece que atrasa. Na verdade é o que impede você de perder o que já estudou."
+          ],
+          "px": 14.8,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 5 de 6",
+      "titulo": "Simulados e dia de prova",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "“Vou fazer simulado quando estiver pronto.” Má notícia: você nunca vai se sentir pronto. O simulado não é a prova final do seu estudo, é **o treino da prova**: tempo, cansaço, ordem das questões e cabeça."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 18,
+          "px": 17,
+          "itens": [
+            "Eu já fiz **pelo menos um simulado completo**, no tempo real da prova.",
+            "Eu faço simulado **no mesmo horário** em que a prova vai acontecer.",
+            "Depois do simulado, eu **corrijo tudo** e passo os erros para o caderno de erros.",
+            "Eu sei **quanto tempo levo por questão** e em que matéria eu travo.",
+            "Eu tenho uma **estratégia de ordem**: por onde começo e o que deixo para o final.",
+            "Eu sei **quantos pontos preciso** fazer e acompanho se estou perto disso.",
+            "Eu sei lidar com a questão que não sei: **marco, pulo e volto**, sem perder 10 minutos nela."
+          ]
+        },
+        {
+          "tipo": "numeros",
+          "tn": 34,
+          "itens": [
+            {
+              "numero": "1",
+              "texto": "simulado completo por mês, **desde já**"
+            },
+            {
+              "numero": "2×",
+              "texto": "o tempo do simulado vai para a **correção**"
+            },
+            {
+              "numero": "1 por semana",
+              "texto": "na reta final (últimos 30 dias)",
+              "cor": "vermelho"
+            }
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Marque a data do próximo simulado hoje",
+          "texto": [
+            "Escolha um sábado ou domingo deste mês, no horário da prova, e coloque na agenda como compromisso. Não espere terminar o conteúdo: **o simulado vai te mostrar o que falta**."
+          ],
+          "px": 15.6,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Bloco 6 de 6",
+      "titulo": "Corpo, cabeça e ambiente",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Café e energético por uma semana, até vai. Viver disso dizendo que é “pelo rendimento”, não. Muita gente acha que tem falta de foco quando, na verdade, tem **falta de sono, excesso de tela e comida ruim**."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "lista",
+          "marcador": "caixa",
+          "gap": 18,
+          "px": 17,
+          "itens": [
+            "Eu durmo **pelo menos 7 horas** na maioria das noites.",
+            "Eu **não dependo** de café ou energético para conseguir estudar.",
+            "O celular fica **longe da mesa** (ou em modo foco) durante o estudo.",
+            "Eu **diminuí as saidinhas**: escolho os momentos que importam e digo não para o resto, sem culpa.",
+            "Eu **não fico contando para todo mundo** que estou estudando: só para quem me apoia de verdade.",
+            "Eu passo **menos tempo olhando a vida dos outros** nos stories do que estudando.",
+            "Eu faço **alguma atividade física** durante a semana, nem que seja caminhar.",
+            "Eu tenho **um dia ou um turno de descanso** por semana, planejado, sem culpa."
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "colunas": 2,
+          "tc": 19,
+          "px": 13.4,
+          "itens": [
+            {
+              "titulo": "Saidinha tem que ter critério",
+              "texto": "Você não é político pra estar em tudo toda hora. Aniversário da mãe, sim. O quinto churrasco do mês, tchau. Você volta quando for aprovado."
+            },
+            {
+              "titulo": "Stories não estudam por você",
+              "texto": "Se sobra tempo pra ver a vida dos outros e reclamar que “não é pra você”, esse tempo já tem destino: questão.",
+              "cor": "vermelho"
+            }
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "Marcou 3 ou mais “não”?",
+          "titulo": "Comece pelo sono, não pela força de vontade",
+          "texto": [
+            "Por 14 dias, defina um horário fixo para dormir e deixe o celular fora do quarto. É a mudança mais barata deste PDF, e a que mais aparece no rendimento."
+          ],
+          "px": 15.6,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Resultado",
+      "titulo": "Conte os seus “não”",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Volte em cada bloco, conte as caixinhas **sem marcar** e anote abaixo. Não some tudo para tirar uma “nota”: o que interessa é **qual bloco está pior**, porque é por ele que você começa."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "ficha",
+          "titulo": "Quantos “não” em cada bloco",
+          "colunas": 2,
+          "itens": [
+            "1. Rotina e constância (de 8):",
+            "2. Questões e erros (de 7):",
+            "3. Material e método (de 8):",
+            "4. Revisão (de 7):",
+            "5. Simulados e prova (de 7):",
+            "6. Corpo, cabeça e ambiente (de 8):"
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Como ler cada bloco",
+          "px": 13.6,
+          "cab": [
+            "“Não” no bloco",
+            "O que significa",
+            "O que fazer"
+          ],
+          "larguras": [
+            "18%",
+            "37%",
+            "45%"
+          ],
+          "linhas": [
+            [
+              "**0 a 2**",
+              "Esse bloco está funcionando. Não mexa no que dá certo.",
+              "Mantenha. Revise esse checklist de novo em 30 dias."
+            ],
+            [
+              "**3 ou 4**",
+              "Tem vazamento. Você estuda, mas parte do esforço se perde aqui.",
+              "Aplique a caixa “Marcou 3 ou mais” desse bloco nas próximas 2 semanas."
+            ],
+            [
+              "**5 ou mais**",
+              "{{É aqui que a sua aprovação está travando.}}",
+              "Esse é o seu **primeiro ajuste**, antes de qualquer outro. Um bloco por vez."
+            ]
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "cor": "vermelho",
+          "rotulo": "Empate?",
+          "titulo": "Comece por Questões ou por Rotina",
+          "texto": [
+            "Se dois blocos ficaram com o mesmo número de “não”, comece pelo **Bloco 2 (questões e erros)** ou pelo **Bloco 1 (rotina)**. São os dois que destravam todos os outros."
+          ],
+          "px": 15.6,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "rotulo": "Plano de ajuste",
+      "titulo": "Sua próxima semana",
+      "rodape": "Checklist de estudo",
+      "gap": 28,
+      "blocos": [
+        {
+          "tipo": "texto",
+          "texto": [
+            "Escolha **no máximo 3 mudanças**, todas tiradas dos blocos com mais “não”. Escreva de um jeito que dê para conferir no domingo: não vale “estudar mais”, vale “fazer 15 questões de FGV toda manhã às 7h”."
+          ],
+          "px": 16.4
+        },
+        {
+          "tipo": "ficha",
+          "titulo": "Minhas 3 mudanças para os próximos 7 dias",
+          "itens": [
+            "Mudança 1:",
+            "Mudança 2:",
+            "Mudança 3:",
+            "Minha prova é em (data):"
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "titulo": "Confira no fim de cada dia",
+          "px": 13,
+          "cab": [
+            "",
+            "Seg",
+            "Ter",
+            "Qua",
+            "Qui",
+            "Sex",
+            "Sáb",
+            "Dom"
+          ],
+          "larguras": [
+            "30%",
+            "10%",
+            "10%",
+            "10%",
+            "10%",
+            "10%",
+            "10%",
+            "10%"
+          ],
+          "linhas": [
+            [
+              "Mudança 1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mudança 2",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mudança 3",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fiz questões hoje?",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Dormi 7 horas?",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "rotulo": "No domingo",
+          "titulo": "Refaça só o bloco que você escolheu",
+          "texto": [
+            "Diminuiu o número de “não”? Mantenha e escolha o próximo bloco. Não diminuiu? Sem drama: troque a mudança por uma menor, que caiba de verdade na sua semana. E não pare até conseguir."
+          ],
+          "px": 15.6,
+          "ts": 28
+        }
+      ]
+    },
+    {
+      "escura": true,
+      "rodape": "Checklist de estudo",
+      "gap": 22,
+      "blocos": [
+        {
+          "tipo": "espaco",
+          "h": 230
+        },
+        {
+          "tipo": "destaque",
+          "cor": "vermelho",
+          "rotulo": "Último recado",
+          "titulo": "Estudar muito não é o mesmo que estudar direito",
+          "ts": 34,
+          "px": 15,
+          "texto": [
+            "Se esse checklist mostrou que você está no caminho, ótimo: continue. Se mostrou um monte de buraco, melhor ainda: agora você sabe **exatamente onde mexer**, e isso já te coloca na frente de muita gente que estuda no escuro."
+          ]
+        },
+        {
+          "tipo": "cartoes",
+          "colunas": 2,
+          "tc": 22,
+          "px": 13.4,
+          "itens": [
+            {
+              "titulo": "Me segue no @liberofilho",
+              "texto": "Dicas de estudo, Constitucional e os bastidores de quem já passou por isso."
+            },
+            {
+              "titulo": "Me conta no direct",
+              "texto": "Qual bloco teve mais “não”? Manda lá. Eu leio e as dúvidas que mais aparecem viram post.",
+              "cor": "vermelho"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

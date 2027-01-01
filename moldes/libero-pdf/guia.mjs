@@ -8,6 +8,15 @@ import path from 'node:path';
 import { COR, FONTES, TITULO, TEXTO, PERFIL, esc, lista, textura, anel } from '../libero-comum/identidade.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
+// Fotos do autor ficam fora do git: procura em fotos/ e nos outros moldes dele; embute em base64.
+const foto = n => {
+  if (!n) return '';
+  for (const d of ['fotos', '../carrossel-nativo/fotos', '../carrossel-libero/fotos', '../carrossel-explicativo/fotos']) {
+    const f = path.join(root, d, n);
+    if (fs.existsSync(f)) return `data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}`;
+  }
+  console.log('⚠ foto não encontrada:', n); return '';
+};
 const W = 794, H = 1122, M = 56;
 // **negrito**, [[caixa azul]], {{vermelho}}.
 const rico = (s, caixa = COR.azul) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b style="font-weight:800">$1</b>')
@@ -47,7 +56,7 @@ const BLOCOS = {
       <tbody>${lista(b.linhas).map((l, k) => `<tr style="background:${k % 2 ? '#fff' : '#F0F2F7'}">${l.map((c, i) => `<td style="padding:8px 10px;vertical-align:top;line-height:1.42;font-weight:${i ? 500 : 700}">${rico(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
   // Lista com marcador: "tipo": check (✓ azul), x (✗ vermelho), num.
   lista: b => `${b.titulo ? h3(b.titulo, b.ts) : ''}<div style="display:flex;flex-direction:column;gap:${b.gap ?? 7}px">${lista(b.itens).map((it, i) => {
-    const m = b.marcador === 'x' ? `<span style="color:${COR.vermelho};font-weight:900">✕</span>` : b.marcador === 'num' ? `<span style="${TITULO};font-size:20px;color:${COR.vermelho};line-height:1">${String(i + 1).padStart(2, '0')}</span>` : `<span style="color:${COR.azul};font-weight:900">✓</span>`;
+    const m = b.marcador === 'caixa' ? `<span style="display:inline-block;width:17px;height:17px;border:2.5px solid ${COR.navy};border-radius:4px;background:#fff;margin-top:2px"></span>` : b.marcador === 'x' ? `<span style="color:${COR.vermelho};font-weight:900">✕</span>` : b.marcador === 'num' ? `<span style="${TITULO};font-size:20px;color:${COR.vermelho};line-height:1">${String(i + 1).padStart(2, '0')}</span>` : `<span style="color:${COR.azul};font-weight:900">✓</span>`;
     return `<div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;width:22px;text-align:center;${TEXTO};font-size:14px">${m}</span><span style="${TEXTO};font-size:${b.px || 13.6}px;font-weight:500;line-height:1.5;color:${COR.navy}">${rico(it)}</span></div>`;
   }).join('')}</div>`,
   // Destaque: caixa navy (ou vermelha) com rótulo e texto.
@@ -61,6 +70,14 @@ const BLOCOS = {
       <div style="${TEXTO};font-size:11px;font-weight:700;line-height:1.35;color:${COR.navy};margin-top:5px">${rico(n.texto)}</div></div>`).join('')}</div>`,
   // Ficha para preencher: linhas com rótulo e espaço em branco ({rotulo}), em colunas.
   ficha: b => `${b.titulo ? h3(b.titulo) : ''}<div style="background:#fff;border:2px dashed #AEB7C8;border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:repeat(${b.colunas || 1},1fr);gap:12px 24px">${lista(b.itens).map(r => `<div style="display:flex;align-items:flex-end;gap:10px;${TEXTO};font-size:13px;font-weight:700;color:${COR.navy}"><span style="flex:none">${rico(r)}</span><span style="flex:1;border-bottom:2px solid #C9CFDB;height:20px"></span></div>`).join('')}</div>`,
+  // Quem escreve: foto do autor (arquivo em ../carrossel-nativo/fotos ou fotos/, fora do git) + texto e selos.
+  autor: b => `<div style="display:flex;gap:22px;align-items:stretch;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(10,30,80,.10)">
+      <div style="flex:none;width:${b.lf || 250}px;min-height:${b.hf || 300}px;background:${COR.navy} url('${foto(b.foto)}') ${b.pos || 'center 25%'}/cover no-repeat"></div>
+      <div style="flex:1;padding:20px 22px 18px 0;display:flex;flex-direction:column;gap:8px">
+        ${kick(b.rotulo || 'Quem escreve')}
+        <div style="${TITULO};font-size:30px;line-height:1;color:${COR.navy}">${rico(b.nome || 'Líbero Filho')}</div>
+        ${lista(b.texto).map(t => `<p style="${TEXTO};font-size:${b.px || 13.2}px;font-weight:500;line-height:1.5;color:${COR.navy};margin:0">${rico(t)}</p>`).join('')}
+        ${b.selos ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto">${lista(b.selos).map(t => `<span style="${TEXTO};font-size:10.5px;font-weight:800;color:${COR.azul};border:2px solid ${COR.azul};border-radius:6px;padding:3px 8px">${esc(t)}</span>`).join('')}</div>` : ''}</div></div>`,
   espaco: b => `<div style="height:${b.h || 10}px"></div>`,
   // Pirâmide das normas: degraus [{rotulo, texto}] do topo para a base; "nota" ao lado.
   piramide: b => {
@@ -170,7 +187,7 @@ function pagina(p, n, total) {
   if (p.tipo === 'capa') return capa(p);
   const fundo = p.escura ? `radial-gradient(120% 90% at 100% 0%,#1d3566 0%,${COR.navyFundo} 60%)` : COR.papel;
   return `<section class="pagina" style="background:${fundo}">${p.escura ? '' : faixa(p, n)}
-    <div class="conteudo" style="position:absolute;left:${M}px;right:${M}px;top:${p.escura ? 70 : 160}px;bottom:70px;display:flex;flex-direction:column;gap:${p.gap ?? 20}px">
+    <div class="conteudo" style="position:absolute;left:${M}px;right:${M}px;top:${p.escura ? 70 : 160}px;bottom:70px;display:flex;flex-direction:column;gap:${p.gap ?? 20}px${p.distribuir ? ';justify-content:space-between' : ''}">
       ${lista(p.blocos).map(b => (BLOCOS[b.tipo] || BLOCOS.texto)(b)).join('')}</div>
     <div style="position:absolute;left:${M}px;right:${M}px;bottom:30px;display:flex;justify-content:space-between;${TEXTO};font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${p.escura ? '#9FB0D0' : '#8A93A6'}">
       <span>${PERFIL}</span><span>${esc(p.rodape || '')}${n ? ` · ${n}/${total}` : ''}</span></div>
