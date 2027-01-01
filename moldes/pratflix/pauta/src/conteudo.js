@@ -106,10 +106,10 @@ P.FASES = [
 ];
 P.SEMANAS = [
   // Mês 1 · Fundação
-  { f:1, tema:'Base do perfil', tarefas:['Defina o nome do perfil com a sua área (ex.: “Ana Souza | Direito de Família”)','Faça uma foto de perfil com fundo limpo, rosto centralizado e boa luz','Escreva a bio no gerador da aba Perfil e coloque o número da OAB','Escolha 3 pilares de conteúdo para os próximos 6 meses'] },
-  { f:1, tema:'Identidade visual', tarefas:['Escolha a paleta e o par de fontes na aba Perfil › Identidade','Crie a capa padrão dos seus carrosséis','Separe 20 fotos suas (trabalhando, falando, retrato) para usar nos posts'] },
+  { f:1, tema:'Base do perfil', tarefas:['Defina o nome do perfil com a sua área (ex.: “Ana Souza | Direito de Família”)','Faça uma foto de perfil com fundo limpo, rosto centralizado e boa luz','Copie uma bio pronta em Identidade e coloque o número da OAB','Leia os 5 pilares do plano (Educar, Desmistificar, Passo a passo…) e marque os que mais combinam com você'] },
+  { f:1, tema:'Identidade visual', tarefas:['Escolha a cor da marca e o estilo das artes em Identidade','Crie a capa padrão dos seus carrosséis','Separe 20 fotos suas (trabalhando, falando, retrato) para usar nos posts'] },
   { f:1, tema:'Primeiros posts e destaques', tarefas:['Publique o post “Quem sou e como posso ajudar”','Monte de 4 a 6 destaques: Sobre mim, áreas, Dúvidas e Conteúdos','Fixe 3 posts no topo do perfil (apresentação, um educativo e um passo a passo)'] },
-  { f:1, tema:'Rotina de produção', tarefas:['Escolha um dia fixo para roteirizar e outro para gravar e criar','Favorite 30 ideias no Banco de ideias','Revisão do mês: anote alcance, salvamentos e compartilhamentos na aba Métricas'] },
+  { f:1, tema:'Rotina de produção', tarefas:['Escolha um dia fixo para roteirizar e outro para gravar e criar','Favorite 30 ideias no Banco de ideias','Revisão do mês: anote alcance, salvamentos e compartilhamentos em Analytics'] },
   // Mês 2 · Constância
   { f:2, tema:'Séries fixas', tarefas:['Crie 2 séries com nome (ex.: “Mito ou verdade”, “Pergunta da semana”)','Padronize a capa de cada série com a mesma estrutura','Anuncie as séries nos stories'] },
   { f:2, tema:'Stories todos os dias', tarefas:['Poste de 3 a 5 stories por dia: bastidor, conteúdo e interação','Use enquete ou caixa de perguntas 2 vezes na semana','Salve as melhores sequências em destaques'] },
@@ -214,7 +214,7 @@ P.GUIAS = {
 P.ETICA_REGRAS = [
   { re:/garant\w*\s+(o\s+|a\s+|de\s+)?(resultado|vit[oó]ria|êxito|exito|ganho|indeniza)|100\s?%\s*(de\s+)?(sucesso|êxito|exito|garantid)|causa ganha|ganhe (sua|a) (a[cç][aã]o|causa)|indeniza[cç][aã]o (garantida|certa)/i, nivel:'proibido', msg:'Promessa de resultado. A advocacia não pode garantir resultado.' },
   { re:/(o|a) melhor advogad|melhor escrit[oó]rio|n[uú]mero 1|mais barat|o mais (r[aá]pido|experiente) d/i, nivel:'proibido', msg:'Comparação ou autoexaltação. Evite superlativos e comparações com colegas.' },
-  { re:/R\$\s?\d|honor[aá]rios?\s+(a partir|de apenas|por apenas)|pre[cç]o (da|de) consulta|valor da consulta|promo[cç][aã]o|desconto|parcele/i, nivel:'proibido', msg:'Divulgação de valores, promoções ou descontos de serviços não é permitida.' },
+  { re:/R\$\s?\d|honor[aá]rios?\s+(a partir|de apenas|por apenas)|pre[cç]o (da|de) consulta|valor da consulta|(promo[cç][aã]o|desconto|parcel[ea])\s+(n[ao]s?\s+)?(honor[aá]rios|consultas?|servi[cç]os?|atendimentos?|contratos?)|consulta\s+gr[aá]tis/i, nivel:'proibido', msg:'Divulgação de valores, promoções ou descontos de serviços não é permitida.' },
   { re:/consulta (gr[aá]tis|gratuita)|primeira consulta (gr[aá]tis|gratuita)|atendimento gratuito/i, nivel:'atencao', msg:'Oferta de serviço gratuito pode ser vista como captação de clientela. Revise.' },
   { re:/(chame|me chame|fale comigo|entre em contato|clique)\b.{0,40}(contrat|resolv\w* seu caso|seu processo|entrar com)/i, nivel:'atencao', msg:'Chamada para contratar soa como captação. Prefira um convite informativo.' },
   { re:/(meu|minha|nosso|nossa) cliente|ganhei (a causa|o processo|a a[cç][aã]o)|caso real/i, nivel:'atencao', msg:'Menção a clientes ou casos reais. Use casos fictícios e não exponha ninguém.' },
