@@ -1,6 +1,6 @@
 # Episódio 10: O Dragão do Habeas Corpus
 
-**Situação:** roteiro pronto em 01/01/2027, aprovado pelo Líbero no mesmo dia, em produção no Canva. **Duração:** cerca de 1 min 35 s (5 cenas de 15 s, resumo e tela final).
+**Situação:** roteiro pronto em 01/01/2027, aprovado pelo Líbero no mesmo dia, produzido no Canva e entregue em 01/01/2027. **Duração:** 1 min 41 s (5 cenas de 15 s, resumo e tela final).
 **Pergunta na tela:** Preso, barrado ou ignorado: qual remédio usar?
 **Erro do aluno:** usar habeas corpus (ou mandado de segurança) para tudo.
 **Para quem:** quem nunca entendeu os remédios. Cada cena mostra o problema, o remédio errado falhando e o remédio certo funcionando.
@@ -74,3 +74,18 @@ Que outro conteúdo você quer explicado assim? Siga @liberofilho pra mais
 - Greve do servidor é o caso clássico (MI 670, 708 e 712): o STF mandou aplicar a lei de greve da iniciativa privada, no que couber. Não afirmar em ficha que a lei específica ainda não existe sem conferir de novo.
 - Nenhum personagem lembra político real. Nada escrito em papéis, placas ou porta.
 - Pitoco e Dona Zefa nascem na primeira cena em que aparecem; depois o quadro vira referência.
+
+## Legenda do post
+Preso, barrado ou ignorado: qual remédio constitucional usar?
+
+Habeas corpus: mexeu na sua liberdade de ir e vir.
+Habeas data: conhecer ou corrigir informação sobre você em banco de dados público, depois da recusa.
+Mandado de segurança: direito líquido e certo, com prova pronta, contra abuso de autoridade, quando não cabe habeas corpus nem habeas data.
+Mandado de injunção: o direito está na Constituição, mas falta a norma para você usar.
+Ação popular: qualquer cidadão pode pedir a anulação de ato que lesa o que é de todos.
+
+Tudo no art. 5º da Constituição, incisos LXVIII a LXXIII.
+
+Que outro conteúdo você quer explicado assim?
+
+#direitoconstitucional #remediosconstitucionais #oab #concursos #constituicaofederal

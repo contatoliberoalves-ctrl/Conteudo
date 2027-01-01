@@ -1,6 +1,6 @@
 # Episódio 8: Pronto-Socorro das Leis
 
-**Situação:** vídeo montado em 31/12/2026 (1 min 32 s), à espera da avaliação do Líbero.
+**Situação:** vídeo montado em 31/12/2026 (1 min 32 s), aprovado por ele.
 **Pergunta na tela:** ADI, ADC, ADO, ADPF: o que cada uma faz?
 **Para quem:** quem nunca entendeu as siglas. Cada caso segue a mesma ordem: o problema, um exemplo, o nome da ação e o pedido ao STF em uma palavra (derrubar, confirmar, cobrar, julgar a lei antiga).
 **Ideia:** série de hospital em anime. Os pacientes são leis de origami, e a Constituição é o livro do médico. O hospital abriu em 1988.
