@@ -28,5 +28,6 @@ Desafio Ética Gabaritada, fora do git).
 | `numero` | número gigante | `kicker`, `numero`, `tn` (px), `rotulo` (linhas), `texto`, `boneco` (fotos/; sem ele, o celular), `acao` |
 | `lista` | o que vem no desafio | `kicker`, `linhas`, `ts`, `itens` (com ✓), `ti` (px), `botao` |
 | `zap` | quadrado 1080×1080 para grupo de WhatsApp (`"formato": "quadrado"`; margem de 80 px, marca do app no alto) | `fundo` (degrade/escuro/claro), `kicker`, `numero`, `tn`, `linhas`, `ts`, `sub`, e um visual: `tela` (fotos/zap-tela-*.webp, tela real em 390×884), `boneco` (`bx`, `bh`) ou `cards` (lista de [número, texto], até 4); `botao` |
+| `ano` | ano novo / urgência, quadrado (`"formato": "quadrado"`), escolha com `estilo`: `calendario` (`kicker`, `linhas`, `sub`), `metas` (`itens` = [[feito, texto]], `boneco`, `sub`), `notificacao` (`notificacoes` = [[título, texto]]), `contagem` (`kicker`, `numero`, `linhas`, `sub`), `chat` (`mensagens` = [[eu, texto, hora]]), `carimbo` (`linhas`, `sub`, `selo`), `ingresso` (`linhas`, `campos` = [[rótulo, valor]], `canhoto`), `brinde` (`manuscrito`, `linhas`, `sub`), `split` (`antes`, `depois`); todos com `botao`. No `zap`, `festa` (semente) põe confete e `selo` um carimbo no canto |
 
 Fotos (de pessoas) ficam em `fotos/`, fora do git (repositório público).

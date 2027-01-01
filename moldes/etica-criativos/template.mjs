@@ -62,6 +62,128 @@ function celular(w, a, extra = '') {
 }
 const arroba = (cor, baixo) => `<div style="position:absolute;left:0;right:0;bottom:${baixo}px;text-align:center;${TEXTO};font-size:26px;font-weight:700;letter-spacing:.08em;color:${cor};z-index:20">${PERFIL}</div>`;
 
+
+// ---- Ano novo (layout "ano", quadrado): estilos diferentes dos clássicos, todos com a marca do app ----
+function rng(seed) { let x = 0; for (const ch of String(seed)) x = (x * 31 + ch.charCodeAt(0)) >>> 0; x = x || 7; return () => ((x = (x * 16807) % 2147483647) / 2147483647); }
+function confete(seed, n, cores, area = [0, 0, 1080, 1080]) {
+  const r = rng(seed); let h = '';
+  for (let i = 0; i < n; i++) { const w = 8 + r() * 14, t = r() < .5; h += `<div style="position:absolute;left:${area[0] + r() * area[2]}px;top:${area[1] + r() * area[3]}px;width:${w}px;height:${t ? w : w * .42}px;border-radius:${t && r() < .5 ? '50%' : '2px'};background:${cores[i % cores.length]};transform:rotate(${r() * 180}deg);opacity:${.55 + r() * .45};z-index:1"></div>`; }
+  return h;
+}
+function fogos(cx, cy, raio, cor, n = 22, seed = 'f') {
+  const r = rng(seed + cx); let h = `<svg style="position:absolute;left:${cx - raio}px;top:${cy - raio}px;z-index:1" width="${raio * 2}" height="${raio * 2}">`;
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = .75 + r() * .25, x1 = raio + Math.cos(a) * raio * .28, y1 = raio + Math.sin(a) * raio * .28, x2 = raio + Math.cos(a) * raio * k, y2 = raio + Math.sin(a) * raio * k;
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle cx="${x2}" cy="${y2}" r="4" fill="${cor}"/>`; }
+  return h + `<circle cx="${raio}" cy="${raio}" r="6" fill="${cor}"/></svg>`;
+}
+const seloAno = (txt, claro) => `<div style="position:absolute;right:80px;top:86px;z-index:8;transform:rotate(6deg);border:4px solid ${claro ? COR.magenta : '#F2C76E'};color:${claro ? COR.magenta : '#F2C76E'};border-radius:14px;padding:8px 18px;font-family:'Big Shoulders Display';font-weight:900;font-size:40px;letter-spacing:.04em;text-transform:uppercase">${esc(txt)}</div>`;
+function marcaApp(tema = 'escuro', pos = 'left:80px;top:80px') {
+  const claro = tema === 'claro', cT = claro ? COR.vinho : '#fff', cD = claro ? COR.magenta : COR.rosaSuave;
+  return `<div style="position:absolute;${pos};display:flex;align-items:center;gap:18px;z-index:12">
+    <div style="width:76px;height:76px;border-radius:24px;background:linear-gradient(140deg,${COR.vinhoMedio},${COR.vinhoEscuro});display:grid;place-items:center;box-shadow:0 10px 24px rgba(20,4,12,.35)${claro ? '' : ';border:2px solid rgba(255,255,255,.25)'}">${MARK.replace('<svg', '<svg width="50" height="50"')}</div>
+    <div style="${TEXTO};line-height:1.05"><div style="font-size:34px;font-weight:800;color:${cT};letter-spacing:-.01em">Ética Gabaritada</div><div style="font-size:21px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${cD};margin-top:4px">Desafio · OAB 48</div></div></div>`;
+}
+const botaoApp = (txt, tema = 'escuro', pos = 'left:80px;bottom:80px') => `<div style="position:absolute;${pos};z-index:12"><span style="display:inline-block;background:${tema === 'claro' ? COR.vinho : '#fff'};color:${tema === 'claro' ? '#fff' : COR.vinho};${TEXTO};font-size:36px;font-weight:800;border-radius:48px 48px 48px 0;padding:22px 40px;box-shadow:0 18px 36px rgba(20,4,12,.3);white-space:nowrap">${rico(txt, tema === 'claro' ? COR.rosaSuave : COR.magenta)}</span></div>`;
+const tit = (p, cor, dest, ts) => `<div style="${TITULO};font-size:${p.ts || ts}px;line-height:.88;color:${cor}">${lista(p.linhas).map(l => rico(l, dest)).join('<br>')}</div>`;
+const SKY = `radial-gradient(80% 60% at 50% 0%,#4A1030 0%,#1E0713 55%,#0D0308 100%)`;
+
+const ANO = {
+  // Folha de calendário de janeiro de 2027 com o dia 3 circulado à mão e a semana da rota marcada.
+  calendario(p) {
+    const ini = 5, dias = []; for (let i = 0; i < ini; i++) dias.push(''); for (let d = 1; d <= 31; d++) dias.push(d);
+    const cel = dias.map(d => { const rota = d >= 3 && d <= 9, tres = d === 3, nove = d === 9;
+      return `<div style="position:relative;height:64px;display:flex;align-items:center;justify-content:center;${TEXTO};font-size:28px;font-weight:${rota ? 800 : 600};color:${rota ? COR.vinho : d ? '#9b8790' : 'transparent'};${rota ? `background:${COR.rosaClaro};` : ''}${d === 3 ? 'border-radius:32px 0 0 32px;' : nove ? 'border-radius:0 32px 32px 0;' : ''}">${d}${tres ? `<svg style="position:absolute;left:-6px;top:-8px" width="82" height="80"><path d="M41 6 C66 5 78 22 76 41 C74 62 56 75 37 74 C17 73 5 58 6 39 C7 20 22 9 46 8" fill="none" stroke="${COR.magenta}" stroke-width="5" stroke-linecap="round"/></svg>` : ''}${nove ? `<span style="position:absolute;top:-6px;right:2px;font-size:22px">🏁</span>` : ''}</div>`; }).join('');
+    return `<div style="position:absolute;inset:0;background:linear-gradient(160deg,#fff,${COR.rosaClaro})"></div>${confete('cal', 28, [COR.magenta, COR.rosa, '#E8B04B'], [560, 160, 480, 200])}${marcaApp('claro')}
+      <div data-area style="position:absolute;left:80px;right:80px;top:200px;z-index:6">${p.kicker ? `<div style="${TEXTO};font-size:28px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${COR.magenta};margin-bottom:14px">${esc(p.kicker)}</div>` : ''}${tit(p, COR.vinho, COR.magenta, 104)}</div>
+      <div style="position:absolute;left:80px;width:360px;bottom:200px;${TEXTO};font-size:34px;font-weight:600;line-height:1.28;color:${COR.tinta};z-index:6">${rico(p.sub || '', COR.magenta)}</div>
+      <div style="position:absolute;right:80px;bottom:80px;width:520px;background:#fff;border-radius:28px;box-shadow:0 30px 60px rgba(90,20,48,.22);overflow:hidden;transform:rotate(-2.5deg);z-index:5">
+        <div style="background:linear-gradient(140deg,${COR.vinhoMedio},${COR.vinhoEscuro});padding:20px 28px;display:flex;justify-content:space-between;align-items:baseline"><span style="${TITULO};font-size:54px;color:#fff">Janeiro</span><span style="${TITULO};font-size:54px;color:${COR.rosaSuave}">2027</span></div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);padding:14px 20px 0;${TEXTO};font-size:20px;font-weight:800;color:${COR.magenta};text-align:center">${'DSTQQSS'.split('').map(x => `<div>${x}</div>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;padding:6px 20px 22px">${cel}</div></div>
+      ${botaoApp(p.botao || 'Garanta sua vaga', 'claro')}${textura(.22)}`;
+  },
+  // Folha de caderno com a lista de metas de 2027 escrita à mão e as de Ética riscadas de marca-texto.
+  metas(p) {
+    const its = lista(p.itens).map(([ok, t]) => `<div style="display:flex;align-items:center;gap:22px;height:78px;font-family:'Caveat';font-weight:700;font-size:60px;color:${ok ? COR.vinho : '#5b6b8c'}"><span style="flex:none;width:46px;height:46px;border:4px solid ${ok ? COR.magenta : '#7d8aa6'};border-radius:8px;display:grid;place-items:center;font-size:44px;color:${COR.magenta};line-height:1">${ok ? '✓' : ''}</span><span style="${ok ? `background:linear-gradient(180deg,transparent 52%,${COR.rosaSuave} 52%,${COR.rosaSuave} 90%,transparent 90%);padding:0 6px` : ''}">${esc(t)}</span></div>`).join('');
+    return `<div style="position:absolute;inset:0;background:#FFFDF7;background-image:repeating-linear-gradient(180deg,transparent 0 77px,#D6E2F2 77px 79px);background-position:0 30px"></div><div style="position:absolute;left:150px;top:0;bottom:0;width:3px;background:#F1A7B5;z-index:1"></div>
+      ${marcaApp('claro', 'right:80px;top:80px')}
+      <div data-area style="position:absolute;left:190px;right:80px;top:188px;z-index:6"><div style="font-family:'Caveat';font-weight:700;font-size:112px;line-height:1;color:${COR.magenta};transform:rotate(-3deg);transform-origin:left">${esc(p.titulo2 || 'Metas 2027')}</div><div style="margin-top:20px">${its}</div></div>
+      <img src="${foto(p, p.boneco)}" style="position:absolute;right:40px;bottom:0;height:470px;z-index:4;filter:drop-shadow(0 20px 30px rgba(90,20,48,.25))">
+      <div style="position:absolute;left:190px;width:480px;bottom:200px;${TEXTO};font-size:32px;font-weight:600;line-height:1.28;color:${COR.tinta};z-index:6">${rico(p.sub || '', COR.magenta)}</div>
+      ${botaoApp(p.botao || 'Entre no desafio', 'claro', 'left:190px;bottom:80px')}${textura(.2)}`;
+  },
+  // Tela de bloqueio à meia-noite da virada, com fogos e notificações do app.
+  notificacao(p) {
+    const nots = lista(p.notificacoes).map(([t, m], i) => `<div style="background:rgba(255,255,255,.2);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:34px;padding:24px 28px;display:flex;gap:22px;align-items:flex-start;${i ? 'transform:scale(.97);opacity:.92' : ''}">
+      <div style="flex:none;width:68px;height:68px;border-radius:18px;background:linear-gradient(140deg,${COR.vinhoMedio},${COR.vinhoEscuro});display:grid;place-items:center">${MARK.replace('<svg', '<svg width="44" height="44"')}</div>
+      <div style="flex:1;${IOS};color:#fff"><div style="display:flex;justify-content:space-between;font-size:24px;font-weight:700;opacity:.85"><span>ÉTICA GABARITADA</span><span style="font-weight:400">${i ? '00:01' : 'agora'}</span></div><div style="font-size:32px;font-weight:800;margin-top:6px;line-height:1.2">${esc(t)}</div><div style="font-size:30px;font-weight:400;line-height:1.25;margin-top:4px">${rico(m, COR.rosaSuave)}</div></div></div>`).join('');
+    return `<div style="position:absolute;inset:0;background:${SKY}"></div>${fogos(170, 250, 150, COR.rosa, 24, 'a')}${fogos(900, 190, 120, '#F2C76E', 20, 'b')}${fogos(760, 420, 80, COR.rosaSuave, 16, 'c')}
+      <div style="position:absolute;left:0;right:0;top:100px;text-align:center;${IOS};color:#fff;z-index:5"><div style="font-size:34px;font-weight:700;opacity:.9">sexta-feira, 1 de janeiro</div><div style="font-size:230px;font-weight:700;line-height:.95;letter-spacing:-.02em">00:00</div></div>
+      <div data-area style="position:absolute;left:80px;right:80px;top:420px;display:flex;flex-direction:column;gap:18px;z-index:6">${nots}</div>
+      ${botaoApp(p.botao || 'Garanta sua vaga', 'escuro')}${textura(.3)}`;
+  },
+  // Contagem regressiva: a data de início gigante em degradê, com fogos.
+  contagem(p) {
+    return `<div style="position:absolute;inset:0;background:${SKY}"></div>${fogos(880, 300, 170, COR.rosa, 26, 'd')}${fogos(960, 700, 110, '#F2C76E', 20, 'e')}${confete('cont', 40, [COR.rosa, '#F2C76E', '#fff'])}${marcaApp()}
+      <div data-area style="position:absolute;left:80px;right:80px;top:230px;z-index:6">
+        <div style="${TEXTO};font-size:34px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F2C76E">${esc(p.kicker)}</div>
+        <div style="${TITULO};font-size:${p.tn || 330}px;line-height:.85;margin-top:16px;background:linear-gradient(180deg,#fff 20%,${COR.rosa});-webkit-background-clip:text;background-clip:text;color:transparent">${esc(p.numero)}</div>
+        ${tit(p, '#fff', COR.rosaSuave, 92)}
+        <div style="${TEXTO};font-size:34px;font-weight:600;line-height:1.28;color:#FDEEF4;margin-top:20px;max-width:700px">${rico(p.sub || '', COR.rosaSuave)}</div></div>
+      ${botaoApp(p.botao || 'Garanta sua vaga')}${textura(.3)}`;
+  },
+  // Conversa de WhatsApp (o cabeçalho traz a marca do app).
+  chat(p) {
+    const msg = lista(p.mensagens).map(([eu, t, h]) => `<div style="align-self:${eu ? 'flex-end' : 'flex-start'};max-width:720px;background:${eu ? '#D9FDD3' : '#fff'};border-radius:${eu ? '26px 6px 26px 26px' : '6px 26px 26px 26px'};padding:18px 26px 14px;box-shadow:0 2px 3px rgba(0,0,0,.08);${IOS};font-size:38px;line-height:1.28;color:#111">${rico(t, COR.magenta)}<div style="text-align:right;font-size:22px;color:#8a8a8a;margin-top:2px">${h}${eu ? ' <span style="color:#53bdeb">✓✓</span>' : ''}</div></div>`).join('');
+    return `<div style="position:absolute;inset:0;background:#EFE6DC"></div>${confete('chat', 30, ['#E2D3C2', '#E8C7D4'])}
+      <div style="position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(140deg,${COR.vinhoMedio},${COR.vinhoEscuro});z-index:5"></div>${marcaApp('escuro', 'left:80px;top:60px')}
+      <div style="position:absolute;right:80px;top:82px;${IOS};font-size:26px;color:${COR.rosaSuave};z-index:12">online</div>
+      <div data-area style="position:absolute;left:80px;right:80px;top:230px;bottom:200px;display:flex;flex-direction:column;justify-content:center;gap:20px;z-index:6">${msg}</div>
+      ${botaoApp(p.botao || 'Entre pelo link', 'claro')}${textura(.15)}`;
+  },
+  // Papel com carimbo vermelho de REPROVADO riscado e o carimbo rosa de 2027.
+  carimbo(p) {
+    return `<div style="position:absolute;inset:0;background:#F7F1EA"></div>${marcaApp('claro')}
+      <div data-area style="position:absolute;left:80px;right:80px;top:210px;z-index:6">${tit(p, COR.vinho, COR.magenta, 104)}<div style="${TEXTO};font-size:34px;font-weight:600;line-height:1.28;color:${COR.tinta};margin-top:22px;max-width:500px">${rico(p.sub || '', COR.magenta)}</div></div>
+      <div style="position:absolute;right:60px;bottom:270px;transform:rotate(-10deg);z-index:4;opacity:.8"><div style="position:relative;border:8px solid #C9302C;border-radius:16px;padding:10px 30px;font-family:'Courier Prime';font-weight:700;font-size:72px;color:#C9302C;letter-spacing:.06em">REPROVADO<div style="font-size:30px;text-align:center;letter-spacing:.3em">OAB · 2026</div><div style="position:absolute;left:-20px;right:-20px;top:50%;height:10px;background:${COR.vinho};transform:rotate(8deg)"></div></div></div>
+      <div style="position:absolute;right:90px;bottom:100px;transform:rotate(5deg);z-index:5"><div style="border:8px solid ${COR.magenta};border-radius:16px;padding:12px 32px;${TITULO};font-size:76px;line-height:.9;color:${COR.magenta};text-align:center">2027<div style="font-size:40px;letter-spacing:.06em">${esc(p.selo || 'Ano de gabaritar')}</div></div></div>
+      ${botaoApp(p.botao || 'Entre pelo link', 'claro')}${textura(.35, 'multiply')}`;
+  },
+  // Ingresso destacável para 2027.
+  ingresso(p) {
+    const campos = lista(p.campos).map(([k, v]) => `<div><div style="${TEXTO};font-size:18px;font-weight:800;letter-spacing:.16em;color:${COR.magenta}">${esc(k)}</div><div style="${TITULO};font-size:46px;line-height:1;color:${COR.vinho};margin-top:4px">${esc(v)}</div></div>`).join('');
+    const barras = Array.from({ length: 34 }, (_, i) => `<div style="width:${[3, 6, 2, 4][i % 4]}px;height:100%;background:${COR.vinho}"></div>`).join('');
+    return `<div style="position:absolute;inset:0;background:${DEGRADE}"></div>${confete('ing', 40, ['#F2C76E', '#fff', COR.rosaSuave])}${marcaApp()}
+      <div data-area style="position:absolute;left:80px;right:80px;top:200px;z-index:6">${tit(p, '#fff', COR.rosaSuave, 112)}</div>
+      <div style="position:absolute;left:80px;right:80px;top:470px;height:340px;transform:rotate(-3deg);display:flex;filter:drop-shadow(0 30px 40px rgba(20,4,12,.45));z-index:5">
+        <div style="flex:1;background:#FFF7EE;border-radius:28px 0 0 28px;padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between">
+          <div><div style="${TEXTO};font-size:22px;font-weight:800;letter-spacing:.2em;color:${COR.magenta}">INGRESSO · OAB 48 · 1ª FASE</div><div style="${TITULO};font-size:66px;line-height:.9;color:${COR.vinho};margin-top:8px">Desafio Ética Gabaritada</div></div>
+          <div style="display:flex;gap:40px">${campos}</div></div>
+        <div style="width:0;border-left:6px dotted ${COR.rosa};background:#FFF7EE"></div>
+        <div style="width:190px;background:#FFF7EE;border-radius:0 28px 28px 0;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between"><div style="${TITULO};font-size:46px;line-height:.95;color:${COR.magenta};text-align:center">${esc(p.canhoto || 'Entrada 2027')}</div><div style="display:flex;gap:4px;height:90px">${barras}</div></div></div>
+      ${botaoApp(p.botao || 'Garanta sua vaga')}${textura(.3)}`;
+  },
+  // Brinde: 2027 gigante em contorno, confete dourado e rosa.
+  brinde(p) {
+    return `<div style="position:absolute;inset:0;background:${SKY}"></div>${confete('brinde', 70, ['#F2C76E', COR.rosa, '#fff', COR.rosaSuave])}
+      <div style="position:absolute;left:0;right:0;top:250px;text-align:center;${TITULO};font-size:480px;line-height:1;color:transparent;-webkit-text-stroke:4px rgba(247,182,207,.55);z-index:2">2027</div>${marcaApp()}
+      <div data-area style="position:absolute;left:80px;right:80px;top:330px;z-index:6;text-align:center">
+        <div style="font-family:'Caveat';font-weight:700;font-size:96px;line-height:1;color:#F2C76E;transform:rotate(-3deg)">${esc(p.manuscrito || 'Feliz ano novo!')}</div>
+        <div style="margin-top:24px">${tit(p, '#fff', COR.rosa, 124)}</div>
+        <div style="${TEXTO};font-size:34px;font-weight:600;line-height:1.28;color:#FDEEF4;margin:24px auto 0;max-width:780px">${rico(p.sub || '', COR.rosaSuave)}</div></div>
+      ${botaoApp(p.botao || 'Comece 2027 pelo desafio', 'escuro', 'left:50%;bottom:80px;transform:translateX(-50%)')}${textura(.3)}`;
+  },
+  // Tela dividida 2026 × 2027.
+  split(p) {
+    const col = (ano, its, nova) => `<div style="flex:1;position:relative;padding:220px 40px 0 ${nova ? 44 : 80}px;${nova ? `background:${DEGRADE}` : 'background:#ECE6E8'}">
+      <div style="${TITULO};font-size:210px;line-height:.85;color:${nova ? '#fff' : '#B9AAB0'}">${ano}</div>
+      <div style="display:flex;flex-direction:column;gap:34px;margin-top:40px">${lista(its).map(t => `<div style="display:flex;gap:14px;align-items:flex-start;${TEXTO};font-size:40px;font-weight:700;line-height:1.15;color:${nova ? '#fff' : '#8E7D84'}"><span style="flex:none;width:48px;height:48px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:${nova ? '#fff' : '#CDBFC5'};color:${nova ? COR.magenta : '#fff'}">${nova ? '✓' : '✕'}</span><span style="${nova ? '' : 'text-decoration:line-through;text-decoration-thickness:3px'}">${esc(t)}</span></div>`).join('')}</div></div>`;
+    return `<div style="position:absolute;inset:0;display:flex">${col('2026', p.antes, false)}${col('2027', p.depois, true)}</div>${confete('split', 24, ['#F2C76E', '#fff'], [560, 120, 480, 300])}
+      ${marcaApp('claro')}<div data-area style="position:absolute;left:80px;right:80px;top:230px;bottom:200px;z-index:-1"></div>
+      ${botaoApp(p.botao || 'Vire a chave', 'claro', 'left:50%;bottom:80px;transform:translateX(-50%)')}${textura(.28)}`;
+  },
+};
+
 const LAYOUTS = {
   // Quadrado 1080×1080 para grupo de WhatsApp: margem de segurança de 80 px, marca do app no alto (ícone "E" +
   // Ética Gabaritada), título grande para ler na miniatura e um visual à direita: celular com tela real do app
@@ -86,8 +208,9 @@ const LAYOUTS = {
       ${p.sub ? `<div style="${TEXTO};font-size:${p.tsub || 36}px;font-weight:600;line-height:1.28;color:${cTxt}">${rico(p.sub, cDest)}</div>` : ''}
     </div>`;
     const botao = `<div style="position:absolute;left:${M}px;bottom:${M}px;z-index:7"><span style="display:inline-block;background:${claro ? COR.vinho : '#fff'};color:${claro ? '#fff' : COR.vinho};${TEXTO};font-size:36px;font-weight:800;border-radius:48px 48px 48px 0;padding:22px 40px;box-shadow:0 18px 36px rgba(20,4,12,.3)">${rico(p.botao || 'Entre pelo link', claro ? COR.rosaSuave : COR.magenta)}</span></div>`;
-    return `<div style="position:absolute;inset:0;background:${fundo}"></div>${marca}${vis}${corpo}${botao}${textura(claro ? .25 : .35)}`;
+    return `<div style="position:absolute;inset:0;background:${fundo}"></div>${p.festa ? confete(p.festa, 46, claro ? [COR.magenta, COR.rosa, '#E8B04B', COR.vinho] : [COR.rosa, '#F2C76E', '#fff', COR.rosaSuave]) : ''}${p.selo ? seloAno(p.selo, claro) : ''}${marca}${vis}${corpo}${botao}${textura(claro ? .25 : .35)}`;
   },
+  ano(p) { return (ANO[p.estilo] || ANO.calendario)(p); },
   // Ref. "Como criar um produto digital lucrativo do zero": celular (ou foto) no alto, título empilhado com uma
   // palavra em degradê rosa, acento manuscrito e linha de apoio.
   manchete(p, c, H, story) {
