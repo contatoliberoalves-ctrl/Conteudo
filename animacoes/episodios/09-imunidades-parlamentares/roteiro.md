@@ -1,10 +1,10 @@
 # Episódio 9: Imune a Tudo?
 
-**Situação:** roteiro, versão 1, à espera do ok do Líbero. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
+**Situação:** aprovado pelo Líbero em 31/12/2026, em produção no Canva. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
 **Pergunta na tela:** Deputado pode falar e fazer o que quiser?
 **Erro do aluno:** achar que imunidade é impunidade.
 **Ideia:** anime de super-herói. O deputado Fulgêncio acha que a imunidade é um superpoder contra tudo. Líbero, o herói de verdade, testa o escudo dele, um golpe por vez.
-**Elenco:** Líbero (protagonista: jaqueta de couro sobre a camisa branca, moto, CF verde); deputado Fulgêncio (inventado: 50 anos, bigode fino, topete enorme, capa roxa, vaidoso e atrapalhado).
+**Elenco:** Líbero (protagonista: blazer marinho, camisa branca, moto, CF verde); deputado Fulgêncio (inventado: 50 anos, bigode fino, topete enorme, capa roxa, vaidoso e atrapalhado).
 
 ## Cena 1: o desafio (0–15 s)
 | Tempo | Imagem | Fala |
@@ -19,7 +19,7 @@
 |---|---|---|
 | 0–3,5 | Fulgêncio discursa numa tribuna. Flechas de papel em chamas vêm de todos os lados | **Fulgêncio:** Essa obra é uma vergonha! |
 | 3,5–8 | O escudo acende, e as flechas batem e caem. Líbero passa no meio delas, sem se abalar | **Líbero:** Falou pelo mandato? Não responde por isso. |
-| 8–11 | Corte: churrasco no quintal. Fulgêncio aponta o garfo para o vizinho | **Fulgêncio:** Seu ladrão de picanha! |
+| 8–11 | Corte: quintal. Fulgêncio grita por cima do muro com o vizinho | **Fulgêncio:** Vizinho caloteiro! |
 | 11–15 | O escudo apaga: puf. Uma flecha espeta o topete dele | **Líbero:** Briga de vizinho não é mandato. |
 
 ## Cena 3: a prisão (30–45 s)
@@ -72,6 +72,7 @@ Que outro conteúdo você quer explicado assim?
 
 ## Para a produção
 - Texto dos arts. 27, § 1º, 29, VIII, e 53 conferido na cópia da Constituição baixada do Planalto em 30/12/2026.
-- A exigência de ligação com o mandato vem da jurisprudência do STF, não do texto do art. 53. Conferir no site do STF antes de produzir.
+- A exigência de ligação com o mandato vem da jurisprudência do STF: vale para falas fora da Casa; dentro dela, a proteção é tratada como absoluta. Conferido em 01/01/2027 por fontes secundárias e peças do STF (Migalhas, USP). A aplicação varia conforme o caso.
 - Fulgêncio é inventado: não lembrar político real, partido, bandeira ou prédio do Congresso.
 - Nada escrito nos papéis nem no trem. As fichas entram na montagem.
+- Enquanto a regra é falada, o artigo aparece na tela: art. 53, caput (palavra); art. 53, § 2º (prisão); art. 53, §§ 3º a 5º (processo).
