@@ -2,12 +2,16 @@
 """Monta a Pauta num arquivo único.
 Saídas: dist/pauta.html e dist/artifact.html (sem fotos, vão para o git) e, se existir a pasta fotos-padrao/
 (criada por preparar_fotos.py, fora do git), dist/com-foto/pauta.html e dist/com-foto/artifact.html com as fotos de exemplo."""
-import base64, json, pathlib, re
+import base64, json, os, pathlib, re
 R = pathlib.Path(__file__).parent
 src = R / 'src'
 base = (src / 'index.html').read_text(encoding='utf-8')
-css = '\n'.join((src / f).read_text(encoding='utf-8') for f in ['style.css', 'modelos.css', 'estudio.css', 'escritorio.css'])
-js = '\n'.join((src / f).read_text(encoding='utf-8') for f in ['areas.js', 'conteudo.js', 'modelos.js', 'estudio.js', 'escritorio.js', 'tendencias.js', 'app.js'])
+# A coleção Ateliê (atelie.css/atelie.js) entra quando os arquivos existirem; o app funciona sem ela.
+# PAUTA_SEM=atelie monta sem uma coleção (ex.: para testar o app sem ela).
+sem = {x.strip() for x in os.environ.get('PAUTA_SEM', '').split(',') if x.strip()}
+opc = lambda l: [f for f in l if (src / f).exists() and f.rsplit('.', 1)[0] not in sem]
+css = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['style.css', 'modelos.css', 'estudio.css', 'escritorio.css', 'atelie.css']))
+js = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['areas.js', 'conteudo.js', 'modelos.js', 'estudio.js', 'escritorio.js', 'atelie.js', 'tendencias.js', 'app.js']))
 
 def monta(pasta, fotos):
     pre = f'window.FOTOS_PADRAO = {json.dumps(fotos)};\n' if fotos else ''
