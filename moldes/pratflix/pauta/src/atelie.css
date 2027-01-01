@@ -812,3 +812,6 @@
 .at-duotom .at-arroba { position:relative; font-family:var(--ft); font-size:16px; color:#F6F6F4 } .at-duotom .at-ft { font-family:var(--ft) } .at-duotom .at-c-fim .at-md { font-family:var(--fs); font-style:italic }
 .at-duotom.at-k-fim .at-acoes { display:none }
 .at-duotom.story .at-c-top.at-baixo { top:50%; bottom:240px }
+
+/* elementos que o editor liga/desliga */
+.at.el-sem-tag :is(.at-tag, .at-over), .at.el-sem-sub .at-cs, .at.el-sem-marca :is(.at-cab, .at-marca, .at-fio-h, .at-of:not(.at-ofb)), .at.el-sem-pag :is(.at-rod, .at-ofb) { display:none !important }

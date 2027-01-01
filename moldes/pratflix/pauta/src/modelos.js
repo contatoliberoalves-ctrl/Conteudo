@@ -221,3 +221,167 @@ function slides(tid, ctx) {
 const FONTES_URL = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;800&family=Fraunces:ital,wght@0,900;1,900&family=IBM+Plex+Sans:wght@400;600&family=Inter+Tight:wght@500;800&family=Archivo+Black&family=Archivo:wght@400;700&family=Caveat:wght@700&family=Nunito:wght@500;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;700&family=Bricolage+Grotesque:wght@500;800&family=Anton&family=IBM+Plex+Mono:wght@500;700&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;800&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Jost:wght@400;600&family=Rubik:wght@500;800&family=Sora:wght@400;700&family=Outfit:wght@400;700&family=Work+Sans:wght@400;700&display=swap';
 return { IDT, PACKS, TPL, slides, FONTES_URL };
 })();
+
+// Pauta · Variações de capa compartilhadas pelas coleções (Clássica, Escritórios, Ateliê e as stories do Editorial).
+// Cada variação é uma composição própria (foto cheia, recorte, meio a meio, tipográfica, bloco de cor, moldura, citação,
+// pergunta, manchete) montada com as cores e as fontes da identidade. Também gera as paletas prontas, os pares de fonte
+// alternativos e os destaques de cada coleção. Slides 540×675 (feed) e 540×960 (stories); prefixo de classe .vc
+window.VARIA = (() => {
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const marca = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>').replace(/_(.+?)_/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const limpa = s => String(s ?? '').replace(/[*_]/g, '');
+const pad = n => String(n).padStart(2, '0');
+
+/* ---------- cor ---------- */
+const hex = c => { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + [...c.slice(1)].map(x => x + x).join(''); return /^#[0-9a-f]{6}/i.test(c) ? c.slice(0, 7).toUpperCase() : null };
+const rgb = c => { const h = hex(c) || '#808080'; return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) };
+const lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) };
+function hsl(c) { const [r, g, b] = rgb(c).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60 }
+  return { h, s, l } }
+function deHsl(h, s, l) { h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l));
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('').toUpperCase() }
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase() };
+const sobre = c => contraste(c, '#FFFFFF') >= contraste(c, '#151515') ? '#FFFFFF' : '#151515';
+// A primeira opção com contraste suficiente; se nenhuma tiver, a de maior contraste.
+const melhor = (fundo, ops, min = 3) => ops.filter(hex).find(o => contraste(o, fundo) >= min) || ops.filter(hex).reduce((m, o) => contraste(o, fundo) > contraste(m, fundo) ? o : m, sobre(fundo));
+// Acento no matiz pedido com a luminosidade que melhor contrasta com todos os fundos dados.
+function acento(h, s, fundos, l0 = .5) { let best = null, bv = -1;
+  for (let l = .22; l <= .8; l += .02) { const c = deHsl(h, s, l), v = Math.min(...fundos.map(f => contraste(c, f))) - Math.abs(l - l0) * .6; if (v > bv) { bv = v; best = c } }
+  return best }
+
+/* ---------- paletas prontas (derivadas das cores de cada identidade) ---------- */
+const PALETAS = [['id', 'Da identidade'], ['noite', 'Noturna'], ['papel', 'Papel e tinta'], ['tom', 'Tom sobre tom'], ['compl', 'Complementar'], ['vivo', 'Contraste'], ['suave', 'Suave']];
+// Leva as cores de qualquer coleção para um esquema comum: fundo, texto, capa, texto da capa, acento e acento 2.
+const gen = (c, col) => col === 'editorial' ? { fundo:c.cl, texto:c.ink, capa:c.es, capaT:c.on, ac:c.ac, ac2:c.ac2 } : { fundo:c.bg, texto:c.ink, capa:c.cbg, capaT:c.cink, ac:c.ac, ac2:c.ac2 };
+function geraG(c, col, id) {
+  const g = gen(c, col); if (id === 'id' || !id) return null;
+  const sat = x => hsl(x).s, base = [g.ac, g.ac2, g.capa, g.texto].find(x => hex(x) && sat(x) > .18 && hsl(x).l > .08 && hsl(x).l < .92), hA = base ? hsl(base).h : 218, sA = base ? Math.max(.5, sat(base)) : .6;
+  const escura = lum(g.capa) < lum(g.fundo) ? g.capa : g.texto, hD = hsl(escura).s > .06 ? hsl(escura).h : hA, sD = Math.min(.42, hsl(escura).s + .08), capaEscura = lum(g.capa) < .3;
+  let o;
+  if (id === 'noite') { const f = deHsl(hD, sD, .12), cp = deHsl(hD, sD + .05, .075), t = deHsl(hD, .16, .93); o = { fundo:f, texto:t, capa:cp, capaT:t, ac:acento(hA, Math.max(sA, .6), [f, cp], .64), ac2:deHsl(hA, .3, .74) } }
+  if (id === 'papel') { const f = '#F2EDE3', t = '#1B1A17', cp = capaEscura ? '#1B1A17' : '#E8E0D1'; o = { fundo:f, texto:t, capa:cp, capaT:capaEscura ? '#F2EDE3' : t, ac:acento(hA, Math.max(sA, .62), [f, cp], .45), ac2:'#B7AC97' } }
+  if (id === 'tom') { const f = deHsl(hA, .42, .935), t = deHsl(hA, .55, .15), cp = capaEscura ? deHsl(hA, .5, .19) : deHsl(hA, .46, .86); o = { fundo:f, texto:t, capa:cp, capaT:capaEscura ? deHsl(hA, .35, .94) : t, ac:acento(hA, .72, [f, cp], .45), ac2:deHsl(hA, .45, .72) } }
+  if (id === 'compl') o = { ...g, ac:acento(hA + 165, Math.max(sA, .62), [g.fundo, g.capa], .5), ac2:g.ac };
+  if (id === 'vivo') { const f = '#FFFFFF', t = '#0E0E0E'; o = { fundo:f, texto:t, capa:t, capaT:f, ac:acento(hA, .95, [f, t], .52), ac2:deHsl(hA + 28, .9, .62) } }
+  if (id === 'suave') { const f = deHsl(hA + 14, .46, .955), t = deHsl(hD, .34, .2), cp = deHsl(hA, .44, .87); o = { fundo:f, texto:t, capa:cp, capaT:t, ac:acento(hA, .62, [f, cp], .42), ac2:deHsl(hA + 38, .52, .8) } }
+  return o;
+}
+// Converte para as chaves da coleção.
+function paraCol(g, col, c0) {
+  const claro = lum(g.fundo) > .3;
+  if (col === 'editorial') { const es = contraste(g.capa, g.fundo) > 1.8 ? g.capa : g.texto, on = melhor(es, [g.capaT, g.fundo, '#FFFFFF', '#151515'], 4.5);
+    return { cl:g.fundo, es, ink:g.texto, on, ac:g.ac, ac2:g.ac2, ac3:mix(g.ac, g.fundo, .68), pa:mix(g.fundo, claro ? '#FFFFFF' : '#000000', .35), aon:sobre(g.ac), hcl:contraste(g.ac, g.fundo) >= 2.4 ? g.ac : g.texto, hce:melhor(es, [g.ac2, g.ac, on], 2.6), hca:sobre(g.ac) } }
+  const o = { bg:g.fundo, sf:claro ? mix(g.fundo, '#FFFFFF', .62) : mix(g.fundo, '#FFFFFF', .07), ink:g.texto, mu:mix(g.texto, g.fundo, .38), ac:g.ac, ac2:g.ac2, on:sobre(g.ac), cbg:g.capa, cink:g.capaT };
+  if (c0 && 'x3' in c0) { o.x3 = g.ac2; o.x4 = g.texto } return o;
+}
+const paleta = (idt, col, id) => { const g = geraG(idt.c, col, id); return g ? paraCol(g, col, idt.c) : null };
+// Amostra de 4 cores para as miniaturas do editor.
+const amostra = (idt, col, id) => { const c = (id && id !== 'id' && paleta(idt, col, id)) || idt.c, g = gen(c, col); return [g.capa, g.fundo, g.ac, g.ac2] };
+
+/* ---------- fontes alternativas ---------- */
+const G = 'https://fonts.googleapis.com/css2?', SANS = 'Arial, sans-serif', SER = 'Georgia, serif';
+const FONTES = {
+  serifa:{ nome:'Playfair + Inter', url:'family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;800', t:`'Playfair Display', ${SER}`, b:`'Inter', ${SANS}`, tw:700, tt:'none', tl:'-.015em', lh:1.04, k:1 },
+  grotesca:{ nome:'Inter Tight', url:'family=Inter+Tight:ital,wght@0,400;0,600;0,800;1,500', t:`'Inter Tight', ${SANS}`, b:`'Inter Tight', ${SANS}`, tw:800, tt:'none', tl:'-.045em', lh:.98, k:1.02 },
+  condensada:{ nome:'Anton + Inter', url:'family=Anton&family=Inter:wght@400;600;800', t:`'Anton', Impact, sans-serif`, b:`'Inter', ${SANS}`, tw:400, tt:'uppercase', tl:'.005em', lh:.98, k:1.04 },
+  elegante:{ nome:'Cormorant + Manrope', url:'family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@400;600;800', t:`'Cormorant Garamond', ${SER}`, b:`'Manrope', ${SANS}`, s:`'Cormorant Garamond', ${SER}`, tw:600, tt:'none', tl:'-.01em', lh:1, k:1.14 },
+  editorial:{ nome:'Fraunces + DM Sans', url:'family=Fraunces:ital,wght@0,600;1,400&family=DM+Sans:wght@400;700', t:`'Fraunces', ${SER}`, b:`'DM Sans', ${SANS}`, s:`'Fraunces', ${SER}`, tw:600, tt:'none', tl:'-.03em', lh:1, k:1 },
+  geometrica:{ nome:'Sora', url:'family=Sora:wght@400;700', t:`'Sora', ${SANS}`, b:`'Sora', ${SANS}`, tw:700, tt:'none', tl:'-.045em', lh:1.02, k:.95 },
+  'ed-playfair':{ nome:'Playfair + manuscrita', url:'family=Playfair+Display:wght@600&family=Yellowtail&family=Inter+Tight:wght@400;600;800', d:`'Playfair Display', ${SER}`, dw:600, dl:'-.045em', dlh:.9, dt:'none', s:"'Yellowtail', cursive", sk:1.3, it:false, b:`'Inter Tight', ${SANS}` },
+  'ed-grotesca':{ nome:'Inter Tight + Instrument', url:'family=Inter+Tight:wght@400;600;800&family=Instrument+Serif:ital@0;1', d:`'Inter Tight', ${SANS}`, dw:800, dl:'-.06em', dlh:.9, dt:'none', s:`'Instrument Serif', ${SER}`, sk:1.08, it:true, b:`'Inter Tight', ${SANS}` },
+  'ed-gloock':{ nome:'Gloock + Instrument', url:'family=Gloock&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800', d:`'Gloock', ${SER}`, dw:400, dl:'-.035em', dlh:.92, dt:'none', s:`'Instrument Serif', ${SER}`, sk:1.08, it:true, b:`'Inter Tight', ${SANS}` },
+  'ed-anton':{ nome:'Anton + Instrument', url:'family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800', d:`'Anton', Impact, sans-serif`, dw:400, dl:'0', dlh:.92, dt:'uppercase', s:`'Instrument Serif', ${SER}`, sk:1.02, it:true, b:`'Inter Tight', ${SANS}` }
+};
+const FONTES_COL = { escritorio:['serifa', 'grotesca', 'condensada', 'elegante'], classica:['editorial', 'geometrica', 'condensada', 'serifa'], atelie:['elegante', 'grotesca', 'editorial', 'condensada'], editorial:['ed-playfair', 'ed-grotesca', 'ed-gloock', 'ed-anton'] };
+const fonteURL = id => FONTES[id] ? G + FONTES[id].url + '&display=swap' : '';
+// Aplica o par de fontes às chaves da identidade (mantém o que a coleção usa e o par não define, como a fonte de rótulos).
+function fonte(col, id, f0) { const F = FONTES[id]; if (!F) return f0;
+  if (col === 'editorial') return { ...f0, d:F.d, dw:F.dw, dl:F.dl, dlh:F.dlh, dt:F.dt, s:F.s, sk:F.sk, it:F.it, b:F.b };
+  return { ...f0, t:F.t, b:F.b, s:F.s || f0.s || '', tw:F.tw, tt:F.tt, tl:F.tl, lh:F.lh, k:F.k, it:false } }
+
+/* ---------- destaques que cada coleção sabe desenhar ---------- */
+const DQ_NOME = { cor:'Cor', italico:'Itálico', sublinhado:'Sublinhado', marcatexto:'Marca-texto', caixa:'Caixa', pilula:'Etiqueta', faixa:'Faixa', tarja:'Tarja', manuscrita:'Manuscrita', script:'Manuscrita', recorte:'Recorte', corte:'Corte', caneta:'Caneta', duasvozes:'Duas vozes' };
+const DQ_COL = { escritorio:['cor', 'italico', 'sublinhado', 'marcatexto', 'caixa', 'pilula', 'tarja', 'manuscrita'], classica:['cor', 'italico', 'sublinhado', 'marcatexto', 'caixa', 'pilula', 'tarja', 'manuscrita'],
+  atelie:['cor', 'italico', 'sublinhado', 'marcatexto', 'faixa', 'tarja', 'manuscrita', 'recorte', 'corte', 'duasvozes'], editorial:['script', 'italico', 'cor', 'caixa', 'sublinhado', 'marcatexto'] };
+
+/* ---------- variações de capa ---------- */
+const V = [
+  { id:'foto', nome:'Foto cheia', foto:'sim' }, { id:'recorte', nome:'Foto recortada', foto:'sim', selo:true }, { id:'split', nome:'Meio a meio', foto:'sim' },
+  { id:'tipo', nome:'Tipográfica', selo:true }, { id:'invertida', nome:'Bloco de cor', foto:'opc' }, { id:'moldura', nome:'Moldura', al:'c' },
+  { id:'citacao', nome:'Citação', foto:'opc' }, { id:'pergunta', nome:'Pergunta' }, { id:'manchete', nome:'Manchete', foto:'opc' }
+];
+const VID = Object.fromEntries(V.map(v => [v.id, v]));
+// Fichas de cor de cada coleção para as variações.
+function fichas(col, idt) { const c = idt.c, f = idt.f;
+  if (col === 'editorial') return { bg:c.cl, sf:c.pa, ink:c.ink, mu:mix(c.ink, c.cl, .4), ac:c.ac, ac2:c.ac2, on:c.aon, cbg:c.es, cink:c.on, ft:f.d, fb:f.b, fs:f.s, scr:/cursive/.test(f.s || '') ? f.s : '', tw:f.dw, tt:f.dt, tl:f.dl, lh:Math.max(.92, +f.dlh || 1), k:1, it:false, rad:0 };
+  return { bg:c.bg, sf:c.sf, ink:c.ink, mu:c.mu, ac:c.ac, ac2:c.ac2, on:c.on, cbg:c.cbg, cink:c.cink, ft:f.t, fb:f.b, fs:f.s || '', scr:/cursive/.test(f.s || '') ? f.s : '', tw:f.tw, tt:f.tt, tl:f.tl, lh:Math.max(.92, +f.lh || 1), k:f.k || 1, it:!!f.it, rad:Math.min(+idt.rad || 0, 22) } }
+// Cores de cada composição: fundo, texto, destaque e enfeite (sempre com contraste conferido).
+function tons(v, T) {
+  let bg = T.cbg, fg = T.cink;
+  if (v === 'tipo') { bg = T.bg; fg = T.ink }
+  if (v === 'invertida') { bg = T.ac; fg = T.on }
+  if (v === 'moldura') { bg = T.bg; fg = T.ink }
+  if (v === 'manchete') { bg = T.sf || T.bg; fg = T.ink }
+  if (contraste(bg, fg) < 4.5) fg = melhor(bg, [fg, T.ink, T.cink, '#151515', '#FFFFFF'], 4.5);
+  const hc = v === 'invertida' ? melhor(bg, [T.cbg, T.ink, T.ac2, fg], 3) : melhor(bg, [T.ac, T.ac2, fg], 2.6);
+  const dc = v === 'invertida' ? melhor(bg, [T.cbg, T.ink, fg], 2.2) : melhor(bg, [T.ac, T.ac2, fg], 1.9);
+  const bloco = melhor(bg, [T.cbg, T.ink, T.ac, fg], 2.2);
+  return { bg, fg, hc, dc, bloco, bon:melhor(bloco, [bg, fg, '#FFFFFF', '#151515'], 4.5), aon:T.on };
+}
+const numDe = t => (limpa(t).match(/^\s*(\d{1,3})(?=\D|$)/) || [])[1] || '';
+const inic = s => (String(s || '').trim().split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2) || 'A').toUpperCase();
+const SELO = (id, txt, ic) => `<div class="vc-selo"><svg viewBox="0 0 120 120"><defs><path id="vcs-${id}" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><circle cx="60" cy="60" r="58" fill="var(--vdc)"/><text><textPath href="#vcs-${id}">${esc(txt)}</textPath></text></svg><i>${ic}</i></div>`;
+const IC_SALVA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const IC_SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16 M14 6l6 6-6 6"/></svg>';
+let uid = 0;
+
+// o: { T (fichas), d:{ tag, titulo, sub }, k:{ tag, titulo, sub } (chaves editáveis), fotos, slot, nome, handle, story, n, el:{}, al, edit, area, temFoto }
+function slide(v, o) {
+  const T = o.T, cf = VID[v] || V[0], t = tons(v, T), el = o.el || {}, story = !!o.story, k = o.k || {}, d = o.d || {}, n = o.n || 1, id = 'v' + (++uid);
+  const liga = x => x === 'selo' ? (el.selo ?? !!cf.selo) : x === 'foto' ? (cf.foto === 'sim' || (el.foto ?? !!o.temFoto)) : el[x] !== false;
+  const E = (kk, val, cls, tag = 'div') => `<${tag} class="${cls}"${o.edit && kk ? ` contenteditable="true" spellcheck="false" data-k="${kk}"` : ''}>${marca(val)}</${tag}>`;
+  const slot = o.slot || 'f1', foto = (cls = '') => `<div class="vc-foto ${cls}" data-foto="${slot}">${o.fotos?.[slot] ? `<img src="${o.fotos[slot]}" alt="">` : `<span class="vc-ph"><b>${esc(inic(o.nome || o.handle))}</b>${o.edit ? '<i>Toque para pôr a sua foto</i>' : ''}</span>`}</div>`;
+  const tag = (cls = '') => liga('tag') && d.tag ? E(k.tag, d.tag, 'vc-tag ' + cls, 'span') : '', T_ = (cls = '') => E(k.titulo, d.titulo, 'vc-t ' + cls), sub = (cls = '') => liga('sub') && d.sub ? E(k.sub, d.sub, 'vc-sub ' + cls) : '';
+  const topo = () => liga('marca') ? `<div class="vc-top"><span>${esc(o.nome || '')}</span><span>${esc(o.handle || '')}</span></div>` : '';
+  const pag = (txt) => liga('pag') && n > 1 ? `<div class="vc-pag"><span>${txt || `${pad(1)} / ${pad(n)}`}</span>${IC_SETA}</div>` : '';
+  const selo = (txt, ic) => liga('selo') ? SELO(id, txt, ic) : '';
+  const deco = h => liga('deco') ? h : '';
+  const num = numDe(d.titulo), area = limpa(o.area || d.tag || '').toUpperCase().split(/[\s·/,-]+/).sort((a, b) => b.length - a.length)[0] || '';
+  let c = '';
+  if (v === 'foto') c = `${liga('foto') ? foto('vc-cheia') : ''}<div class="vc-veu"></div>${deco('<i class="vc-borda"></i>')}${topo()}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${pag()}${selo('SALVE · COMPARTILHE · SALVE · COMPARTILHE · ', IC_SALVA)}`;
+  else if (v === 'recorte') c = `${topo()}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${deco('<i class="vc-sombra"></i>')}${foto('vc-quadro')}${selo('GUARDE ESTE POST · GUARDE ESTE POST · ', IC_SALVA)}${pag()}`;
+  else if (v === 'split') c = `${foto('vc-meia')}${deco('<i class="vc-costura"></i>')}${topo()}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${pag()}${selo('SALVE · COMPARTILHE · SALVE · COMPARTILHE · ', IC_SALVA)}`;
+  else if (v === 'tipo') c = `${topo()}<div class="vc-big ${num ? 'num' : 'pal'}"><span>${esc(num || area || '§')}</span></div>${deco('<i class="vc-pontos"></i>')}${selo(num ? 'PARA SALVAR · PARA SALVAR · PARA SALVAR · ' : 'ENTENDA EM 1 MINUTO · ', IC_SALVA)}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${pag()}`;
+  else if (v === 'invertida') c = `${topo()}${liga('foto') ? foto('vc-bola') : ''}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${deco(`<div class="vc-base"><span>${esc(o.handle || '')}</span>${n > 1 ? IC_SETA : ''}</div>`)}${liga('deco') ? '' : pag()}${selo('SALVE · COMPARTILHE · SALVE · COMPARTILHE · ', IC_SALVA)}`;
+  else if (v === 'moldura') c = `${deco('<i class="vc-quadro1"></i><i class="vc-quadro2"></i><i class="vc-canto c1"></i><i class="vc-canto c2"></i><i class="vc-canto c3"></i><i class="vc-canto c4"></i>')}${topo()}<div class="vc-txt">${tag()}${T_()}${deco('<i class="vc-losango"></i>')}${sub()}</div>${pag()}${selo('SALVE · COMPARTILHE · SALVE · COMPARTILHE · ', IC_SALVA)}`;
+  else if (v === 'citacao') c = `${deco('<div class="vc-aspas">“</div>')}${topo()}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${liga('marca') || liga('foto') ? `<div class="vc-autor">${liga('foto') ? foto('vc-mini') : ''}<span><b>${esc(o.nome || o.handle || '')}</b><small>${esc(o.handle || '')}</small></span></div>` : ''}${pag()}${selo('SALVE · COMPARTILHE · SALVE · COMPARTILHE · ', IC_SALVA)}`;
+  else if (v === 'pergunta') c = `${deco('<div class="vc-q">?</div>')}${topo()}<div class="vc-txt">${tag()}${T_()}${sub()}</div>${liga('pag') ? `<div class="vc-resp"><span>${n > 1 ? 'Arraste para a resposta' : 'Responda nos comentários'}</span>${IC_SETA}</div>` : ''}${selo('MITO OU VERDADE · MITO OU VERDADE · ', '<b>?</b>')}`;
+  else if (v === 'manchete') c = `${liga('marca') ? `<div class="vc-cab"><span>Nº ${pad(new Date().getDate())}</span><b>${esc(o.nome || o.handle || '')}</b><span>${esc(o.handle || '')}</span></div>` : ''}<div class="vc-txt">${tag()}${T_()}</div><div class="vc-col ${liga('foto') ? 'com-foto' : ''}">${liga('sub') && d.sub ? E(k.sub, d.sub, 'vc-sub') : `<div class="vc-sub">${esc(o.area || '')}</div>`}${liga('foto') ? foto('vc-fcol') : ''}</div>${pag()}${selo('EDIÇÃO DE HOJE · EDIÇÃO DE HOJE · ', IC_SALVA)}`;
+  const st = `--vbg:${t.bg};--vfg:${t.fg};--vh:${t.hc};--vdc:${t.dc};--vbl:${t.bloco};--vbon:${t.bon};--vac:${T.ac};--von:${T.on};--vac2:${T.ac2};--vmu:${mix(t.fg, t.bg, .3)};--vft:${T.ft};--vfb:${T.fb};--vfs:${T.fs || T.ft};--vtw:${T.tw};--vtt:${T.tt};--vtl:${T.tl};--vlh:${T.lh};--vk:${T.k};--vfi:${T.it ? 'italic' : 'normal'};--vrad:${T.rad || 0}px;--vselo:${sobre(t.dc)};--vhon:${sobre(t.hc)};--vscr:${T.scr || "'Caveat', cursive"}`;
+  const al = o.al || cf.al || 'e', off = ['tag', 'sub', 'marca', 'pag', 'deco'].filter(x => !liga(x)).map(x => 'vc-sem-' + x).join(' ');
+  return `<div class="mx vc vcv-${v} vq-${o.hl || 'cor'} ${story ? 'story' : 'feed'} vc-al-${al} ${off}" style="${st}">${c}</div>`;
+}
+
+// Ajuste dos títulos das variações: aplica --tk, reduz até caber na caixa e ajusta o número/palavra gigante à largura.
+function ajusta(raiz) {
+  const sls = raiz.classList?.contains('vc') ? [raiz] : [...(raiz.querySelectorAll?.('.mx.vc') || [])];
+  sls.forEach(sl => {
+    const tk = parseFloat(sl.style.getPropertyValue('--tk')) || 1, box = sl.querySelector('.vc-txt'), t = sl.querySelector('.vc-t'), s = sl.querySelector('.vc-txt .vc-sub');
+    const big = sl.querySelector('.vc-big span');
+    if (big) { const w = big.parentElement.clientWidth, h = big.parentElement.clientHeight; if (!big.dataset.fs) big.dataset.fs = parseFloat(getComputedStyle(big).fontSize); let fs = +big.dataset.fs; big.style.fontSize = fs + 'px';
+      const sw = big.scrollWidth, sh = big.offsetHeight; if (sw && w) { fs = Math.min(fs, fs * w / sw * .98, h && sh ? fs * h / sh : fs); big.style.fontSize = fs + 'px' } }
+    if (!box || !t) return;
+    if (!t.dataset.fs) t.dataset.fs = parseFloat(getComputedStyle(t).fontSize); if (s && !s.dataset.fs) s.dataset.fs = parseFloat(getComputedStyle(s).fontSize);
+    t.style.fontSize = t.dataset.fs * tk + 'px'; if (s) s.style.fontSize = s.dataset.fs + 'px';
+    const gap = parseFloat(getComputedStyle(box).rowGap) || 0, kids = () => [...box.children].filter(x => x.offsetParent !== null);
+    const precisa = () => kids().reduce((a, x) => a + x.offsetHeight, 0) + gap * Math.max(0, kids().length - 1);
+    const estoura = () => precisa() > box.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1;
+    for (let i = 0; i < 40 && estoura(); i++) { const fs = parseFloat(t.style.fontSize); if (fs * .94 >= t.dataset.fs * .38) t.style.fontSize = fs * .94 + 'px'; else if (s && parseFloat(s.style.fontSize) > 13) s.style.fontSize = parseFloat(s.style.fontSize) * .94 + 'px'; else break }
+    if (estoura()) sl.dataset.longo = 1; else delete sl.dataset.longo;
+  });
+}
+return { V, VID, slide, ajusta, fichas, PALETAS, paleta, amostra, FONTES, FONTES_COL, fonte, fonteURL, DQ_NOME, DQ_COL, contraste, melhor, lum, mix, numDe };
+})();

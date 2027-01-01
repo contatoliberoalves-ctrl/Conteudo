@@ -80,7 +80,7 @@
 .ex .ex-tv i::before { content:"ATENÇÃO"; position:absolute; left:50%; top:30%; transform:translateX(-50%); font:900 15px var(--b); letter-spacing:.12em; color:#fff; background:#c0392b; padding:2px 8px }
 .ex .ex-tv i::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, #0002 0 2px, transparent 2px 4px) }
 .ex .ex-tv::after { content:""; position:absolute; right:18px; top:30px; width:22px; height:22px; border-radius:50%; background:#c9a46a; box-shadow:0 40px 0 #c9a46a, 0 80px 0 -6px #8a6d44 }
-.ex .ex-cartaz { position:absolute; top:236px; left:6px; right:6px; text-align:center; font-size:148px; color:var(--on); z-index:3; text-shadow:0 6px 30px #0006 }
+.ex .ex-cartaz { position:absolute; top:236px; left:6px; right:6px; max-height:188px; text-align:center; font-size:148px; color:var(--on); z-index:3; text-shadow:0 6px 30px #0006 }
 .ex .ex-linha { position:absolute; top:430px; left:40px; right:40px; text-align:center; font:800 11.5px var(--b); text-transform:uppercase; letter-spacing:.14em }
 .ex .ex-creditos { position:absolute; top:462px; left:48px; right:48px; text-align:center; font:600 8.6px/1.5 var(--b); text-transform:uppercase; letter-spacing:.04em; opacity:.75 }
 .ex .ex-classif { position:absolute; bottom:46px; left:36px; right:36px; border-top:1.5px solid currentColor; padding-top:9px; text-align:center; font:800 10px var(--b); text-transform:uppercase; letter-spacing:.06em }
@@ -132,7 +132,7 @@
 .ex .f-polaroide .ex-ph { inset:10px 10px 36px }
 .ex .ex-alf { position:absolute; left:140px; top:22px; width:24px; z-index:6 }
 .ex .n-cad { right:28px; top:66px; width:156px; transform:rotate(5deg); background:color-mix(in srgb, var(--ac) 40%, var(--pa)) }
-.ex .ex-cad { position:absolute; left:46px; right:22px; top:288px; font-size:66px; z-index:4 }
+.ex .ex-cad { position:absolute; left:46px; right:22px; top:288px; max-height:236px; font-size:66px; z-index:4 }
 .ex .ex-pontilhado { position:absolute; left:46px; right:28px; bottom:30px; border-top:2px dotted currentColor; border-bottom:2px dotted currentColor; padding:8px 0; font:500 12.5px/1.35 var(--b) }
 
 /* capa: papel com clipe */
@@ -140,8 +140,8 @@
 .ex .ex-cal span { border-right:1px solid color-mix(in srgb, currentColor 16%, transparent); border-bottom:1px solid color-mix(in srgb, currentColor 16%, transparent); font:400 34px var(--d); padding:12px 16px; opacity:.3 }
 .ex .ex-papel { position:absolute; left:80px; right:80px; top:96px; bottom:96px; background:var(--pa); color:var(--ink); transform:rotate(-2.5deg); box-shadow:0 2px 0 #0001, 0 28px 44px -22px #0009; padding:50px 30px 30px; display:flex; flex-direction:column; justify-content:center; gap:14px; text-align:center; z-index:3 }
 .ex .ex-clipe { position:absolute; width:26px; left:30px; top:-28px; transform:rotate(-8deg); z-index:4 }
-.ex .ex-pl { font:400 19px/1.2 var(--b); letter-spacing:-.035em }
-.ex .ex-scr { font-family:var(--fs); font-style:var(--sit); font-weight:400; font-size:calc(44px * var(--sk)); line-height:.95; color:var(--hcl); letter-spacing:0; text-transform:none }
+.ex .ex-pl { font:var(--tw, 700) 34px/1.05 var(--d); letter-spacing:-.03em }
+.ex .ex-scr { font-family:var(--fs); font-style:var(--sit); font-weight:400; font-size:calc(58px * var(--sk)); line-height:.95; color:var(--hcl); letter-spacing:0; text-transform:none }
 .ex .ex-pa { font:600 9.5px var(--b); letter-spacing:.14em; text-transform:uppercase; opacity:.55; margin-top:8px }
 
 /* capa: pop */
@@ -155,8 +155,9 @@
 /* capa: data */
 .ex .ex-espiral { position:absolute; top:-12px; left:34px; right:34px; display:flex; justify-content:space-between; z-index:6 }
 .ex .ex-espiral i { width:12px; height:42px; border-radius:8px; border:3px solid #cfcfcf; box-shadow:inset 0 0 0 1px #0003 }
-.ex .ex-da { position:absolute; top:62px; left:0; right:0; text-align:center; font-size:52px }
-.ex .ex-dt { position:absolute; top:112px; left:0; right:0; text-align:center; font-size:66px; color:var(--hc) }
+.ex .ex-dcab { position:absolute; top:52px; left:28px; right:28px; height:168px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; z-index:2 }
+.ex .ex-da { text-align:center; font-size:52px; line-height:.95 }
+.ex .ex-dt { text-align:center; font-size:66px; line-height:.95; color:var(--hc) }
 .ex .ex-dias { position:absolute; top:232px; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:26px; font:400 100px/1 var(--d); letter-spacing:-.04em; opacity:1 }
 .ex .ex-dias > span { opacity:.45 }
 .ex .ex-dias b { position:relative; color:var(--hc); font-weight:inherit; display:grid; place-items:center }
@@ -242,5 +243,11 @@
 .ex[data-hl="caixa"] .ex-d { line-height:1.02 }
 .ex .ex-foto img { object-position:var(--fx, 50%) var(--fy, 50%); transform:scale(var(--fz, 1)); transform-origin:var(--fx, 50%) var(--fy, 50%) }
 .mx.sem-grao::after, .ex.sem-grao::after { display:none }
-.arte .ex-gig, .arte .ex-cartaz, .arte .ex-zt, .arte .ex-zb, .arte .ex-da, .arte .ex-dt, .arte .ex-pop { white-space:nowrap }
+.arte .ex-gig { white-space:nowrap }
 .arte .ex-gig { font-size:120px }
+
+/* destaques extras e elementos que o editor liga/desliga */
+.ex[data-hl="sublinhado"] .hl { color:inherit; text-decoration:underline; text-decoration-color:var(--hc); text-decoration-thickness:.08em; text-underline-offset:.1em; text-decoration-skip-ink:none }
+.ex[data-hl="marcatexto"] .hl { color:inherit; background:linear-gradient(transparent 56%, color-mix(in srgb, var(--ac) 75%, transparent) 56% 92%, transparent 92%); -webkit-box-decoration-break:clone; box-decoration-break:clone }
+.ex.el-sem-tag :is(.ex-pill, .ex-balao, .ex-tags, .ex-sobre), .ex.el-sem-sub :is(.ex-nota, .ex-creditos, .ex-linha, .ex-sub, .ex-assin:not(.est)), .ex.el-sem-marca :is(.ex-top, .ex-assin), .ex.el-sem-pag .ex-bot,
+.ex.el-sem-deco :is(.ex-st, .ex-flor, .ex-ramo, .ex-miudo, .ex-raio, .ex-pasta, .ex-fantasma, .ex-luz, .ex-meio-tom, .ex-olhos), .ex.el-sem-selo :is(.ex-classif, .ex-adesivo) { display:none !important }

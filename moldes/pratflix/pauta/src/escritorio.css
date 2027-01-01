@@ -203,3 +203,10 @@
 .of.story { --tmax:340px } .of.story.L-gigante, .of.story.L-diagonal, .of.story.L-cinema, .of.story.L-terra, .of.story.L-ampulheta { --tmax:220px }
 .L-gigante { --tmax:210px } .L-azulao .hl { color:#FFE27A }
 .L-vidro .hl { color:#FFE27A } .L-azulao .hl { color:#FFE27A }
+
+/* destaques extras e elementos que o editor liga/desliga */
+.of.hl-tarja .hl { background:currentColor; padding:0 .1em; -webkit-box-decoration-break:clone; box-decoration-break:clone } .of.hl-tarja .hl { background:var(--ink); color:var(--bg) } .of.hl-tarja.capa .hl { background:var(--cink); color:var(--cbg) }
+.of.hl-manuscrita .hl { font-family:'Caveat', cursive; font-weight:700; font-style:normal; text-transform:none; letter-spacing:0; font-size:1.18em; line-height:.8 }
+.of.el-sem-tag .of-tag, .of.el-sem-sub .of-sub, .of.el-sem-marca :is(.of-top, .of-marca, .of-assin, .of-script, .of-card-pe, .of-pe, .of-cab), .of.el-sem-pag :is(.of-arr, .of-rod, .of-idx),
+.of.el-sem-deco :is(.of-mark, .of-glow, .of-pal, .of-blob, .of-forma, .of-sol, .of-ilbal, .of-listras, .of-luz, .of-moldura, .of-col, .of-malhete, .of-faixa, .of-aspas, .of-fio, .of-regua, .of-quad, .of-pilha, .of-fundo, .of-faixa-top, .of-lorem),
+.of.el-sem-selo :is(.of-selo, .of-carimbo, .of-badges, .of-mono, .of-bal) { display:none !important }

@@ -80,10 +80,15 @@ function recarregarDeFora(msg) {
 }
 window.addEventListener('storage', e => { if (e.key === chave() && e.newValue && EMAIL) { try { if ((JSON.parse(e.newValue).rev || 0) > (S.rev || 0)) recarregarDeFora('Atualizado com as mudanças feitas em outra aba.') } catch {} } });
 let rota = 'inicio', toastT = null, toastAcao = null;
+// Bonequinho do Líbero: só na interface (nunca nas artes nem nos PNGs). Existe só na versão com fotos (window.BONECO).
+const boneco = (pose, cls = '') => { const src = window.BONECO?.[pose]; return src ? `<img class="bnc ${cls}" src="${src}" alt="" aria-hidden="true" draggable="false">` : '' };
+const TOAST_BNC = { close:'errado', flag:'atencao', check:'certo', bolt:'certo', target:'certo', chart:'certo', trophy:'certo', spark:'certo' };
 // toast(texto, ícone, ação opcional { rot, fn }, duração)
 function toast(t, ic = 'check', acao = null, ms) {
   const el = $('#toast'); toastAcao = acao?.fn || null;
-  el.innerHTML = `${I(ic)}<span>${E(t)}</span>${acao ? `<button type="button" data-toastacao>${E(acao.rot)}</button>` : ''}`;
+  const bp = TOAST_BNC[ic], bn = bp ? boneco(bp, 'mini') : '';
+  el.innerHTML = `${bn || I(ic)}<span>${E(t)}</span>${acao ? `<button type="button" data-toastacao>${E(acao.rot)}</button>` : ''}`;
+  el.classList.remove('on'); void el.offsetWidth;
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { el.classList.remove('on'); toastAcao = null }, ms || (acao ? 6000 : 3200));
 }
 async function copiar(t, ok = 'Copiado.') { try { await navigator.clipboard.writeText(t); toast(ok, 'copy') } catch { toast('Não foi possível copiar. Selecione o texto e copie.', 'close') } }
@@ -247,9 +252,9 @@ const CONQ = [
 ];
 function verificaGanhos() {
   if (!C.perfil) return;
-  const nv = nivel(); let mudou = false; if (nv.n > (C.nivelVisto || 0)) { if (C.nivelVisto) { confete(); toast(`Subiu para o nível ${nv.n}: ${nv.nome}!`, 'trophy') } C.nivelVisto = nv.n; mudou = true }
+  const nv = nivel(); let mudou = false; if (nv.n > (C.nivelVisto || 0)) { if (C.nivelVisto) { confete(); festa('aprovado', `Nível ${nv.n}: ${nv.nome}`, 'Você subiu de nível.') || toast(`Subiu para o nível ${nv.n}: ${nv.nome}!`, 'trophy') } C.nivelVisto = nv.n; mudou = true }
   const novas = CONQ.filter(c => c.ok() && !C.conqVistas.includes(c.id));
-  if (novas.length) { if (C.conqVistas.length) { confete(); toast(`Conquista desbloqueada: ${novas[0].t}`, 'trophy') } C.conqVistas.push(...novas.map(c => c.id)); mudou = true }
+  if (novas.length) { if (C.conqVistas.length) { confete(); festa('podio', novas[0].t, 'Conquista desbloqueada.') || toast(`Conquista desbloqueada: ${novas[0].t}`, 'trophy') } C.conqVistas.push(...novas.map(c => c.id)); mudou = true }
   if (mudou) salvar();
 }
 function missoesHoje() {
@@ -265,6 +270,12 @@ function missoesHoje() {
   return out.map(m => ({ ...m, feita:feitas.includes(m.k) }));
 }
 
+/* ---------- comemoração com o bonequinho (some sozinha) ---------- */
+function festa(pose, t, d) {
+  const b = boneco(pose, ''); if (!b) return false;
+  $('.festa')?.remove(); const el = document.createElement('div'); el.className = 'festa'; el.setAttribute('role', 'status');
+  el.innerHTML = `${b}<strong>${E(t)}</strong><span>${E(d)}</span>`; document.body.appendChild(el); setTimeout(() => el.remove(), 3500); return true;
+}
 /* ---------- confete ---------- */
 function confete() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -308,37 +319,81 @@ const limpa = l => (l || '').replace(/^“|”$/g, '').replace(/^\[|\]$/g, '');
 const itensDe = T => T.map(t => { const pr = principal(t); return { t:limpa(pr), d:t.linhas.filter(x => x !== pr).map(limpa).join(' ') } });
 const fimDe = u => ({ titulo:limpa(u.linhas[0] || u.rot), sub:limpa(u.linhas.slice(1).join(' ')) });
 const tplDe = (col, grupo) => (COLS[col].TPL.find(t => t.grupo === grupo) || COLS[col].TPL.find(t => t.grupo === 'carrossel') || COLS[col].TPL[0]).id;
+// Variação automática: cada peça escolhe o estilo (alterna entre os até 2 da pessoa), a composição da capa e a paleta de forma
+// determinística, pela posição entre as peças do mesmo formato (data, depois id), para que vizinhas não se repitam e o feed pareça
+// planejado. Lista e passo a passo puxam a capa com número; mito/pergunta, a capa de pergunta. p.arte = { v, paleta } tem prioridade.
+const SEQ_V = { feed:['nativa', 'tipo', 'foto', 'invertida', 'nativa', 'recorte', 'citacao', 'split', 'nativa', 'manchete', 'moldura', 'pergunta'], classica:['nativa', 'tipo', 'invertida', 'moldura', 'nativa', 'manchete', 'citacao', 'pergunta'],
+  vert:['nativa', 'foto', 'tipo', 'invertida', 'moldura', 'citacao'], vertcl:['nativa', 'tipo', 'invertida', 'moldura', 'citacao', 'pergunta'], ed:['manchete', 'janela', 'zine', 'cartaz', 'caderno', 'foto', 'pop', 'papel', 'nativa', 'data'] };
+const SEQ_PAL = ['', '', 'tom', '', '', 'noite'];
+const DICA_COL = { editorial:{ tipo:null, pergunta:'pop', foto:'foto', manchete:'manchete' }, classica:{ foto:'citacao' } };
+const vertDe = p => p.formato.startsWith('reels') || p.formato === 'stories';
+let planoC = { k:'', m:null };
+function dicaV(p) { const t = String(p.titulo || '').replace(/[*_]/g, '');
+  if (/^\s*\d{1,3}(?=\D|$)/.test(t)) return 'tipo'; if (/\bmitos?\b|\bverdade\b|\bpode ou não\b/i.test(t) || p.pilar === 'desmistificar') return 'pergunta';
+  if (p.pilar === 'conexao') return 'foto'; if (p.pilar === 'autoridade') return 'manchete'; return null }
+function listaVar(e, vert) {
+  if (e.col === 'editorial') { if (vert) return ['nativa', ...VAR_ST_ED]; const pr = COLS.editorial.PACKS[e.serie || 'ea2']?.s?.[0]?.v || 'manchete'; return [pr, ...SEQ_V.ed.filter(x => x !== pr)] }
+  return e.col === 'classica' ? (vert ? SEQ_V.vertcl : SEQ_V.classica) : (vert ? SEQ_V.vert : SEQ_V.feed);
+}
+// Plano de todas as peças de uma vez (por formato, em ordem de data): a peça não repete a composição da vizinha nem a da última do mesmo estilo.
+// Capas do Editorial desenhadas para um destaque curto (uma ou duas palavras ao lado da foto): só entram no automático quando o fim do título é curto.
+const CAPA_CURTA = ['foto', 'manchete', 'zine', 'pop', 'data', 'papel'];
+function curtas(L, e, p) { if (e.col !== 'editorial' || (partesTit(p.titulo)[1] || '').length <= 14) return L; const L2 = L.filter(x => !CAPA_CURTA.includes(x)); return L2.length ? L2 : L }
+function planoArte() {
+  const est = C.perfil?.estilos || [], k = est.join(',') + '#' + C.posts.map(x => x.id + x.data + x.formato + x.pilar + (x.arte ? JSON.stringify(x.arte) : '') + x.titulo.slice(0, 12)).join('|');
+  if (planoC.k === k) return planoC.m;
+  const es = est.map(achaEst).filter(Boolean), m = {}, g = {};
+  if (es.length) [...C.posts].sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : a.id < b.id ? -1 : 1).forEach(p => (g[p.formato] ||= []).push(p));
+  Object.values(g).forEach(l => { const ult = {}; let viz = null;
+    l.forEach((p, i) => { const e = es[i % es.length], vi = Math.floor(i / es.length), vert = vertDe(p), L = curtas(listaVar(e, vert), e, p), man = p.arte || {}, ke = (e.serie || e.col + e.i?.id) + vert;
+      const seq = j => L[((j % L.length) + L.length) % L.length], h0 = dicaV(p), h = L.includes(DICA_COL[e.col]?.[h0] || h0) ? (DICA_COL[e.col]?.[h0] || h0) : null, evita = [ult[ke], viz];
+      let v = h && !evita.includes(h) ? h : seq(vi);
+      for (let j = 1; evita.includes(v) && j < L.length; j++) v = seq(vi + j);
+      if (man.v && L.includes(man.v)) v = man.v;
+      m[p.id] = { e, v, paleta:man.paleta !== undefined ? man.paleta : SEQ_PAL[vi % SEQ_PAL.length], lista:L, manual:!!(man.v || man.paleta !== undefined) };
+      ult[ke] = v; viz = v }) });
+  planoC = { k, m }; return m;
+}
+const escolhaArte = p => planoArte()[p.id] || null;
 // Monta as telas da peça na arte escolhida (capa da série + uma tela por bloco do roteiro). Sem estilo escolhido: null.
 function artePost(p, todas = false) {
-  const k = C.perfil?.estilos?.[0], e = k && achaEst(k); if (!e) return null;
+  const esc0 = escolhaArte(p); if (!esc0) return null; const { e, v } = esc0;
   fontesCol(e.col);
-  const vert = p.formato.startsWith('reels') || p.formato === 'stories', [a, b] = partesTit(p.titulo), ar = AREA[p.area]?.nome || '', pi = P.PILARES[p.pilar]?.nome || '', T = todas ? telas(p).out : [];
+  const vert = vertDe(p), [a, b] = partesTit(p.titulo), ar = AREA[p.area]?.nome || '', pi = P.PILARES[p.pilar]?.nome || '', T = todas ? telas(p).out : [];
   const ctx = (d, idt) => ({ idt, d, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() });
+  // O que a pessoa ajustou no editor para aquele modelo (fontes, destaque, elementos, cores) vale também no cronograma.
+  const estDo = tid => { const s = estDe(tid), pal = p.arte?.paleta !== undefined ? p.arte.paleta : (s.paleta || Object.keys(s.cores || {}).length ? s.paleta : esc0.paleta); return { ...s, v, paleta:pal } };
+  const acab = (sl, st) => { const ce = classesEl(st, e.col); return sl.map(h => h.replace('class="mx ', `class="mx ${st.grao ? '' : 'sem-grao '}${ce}`)) };
+  const nTel = () => todas ? 0 : p.formato === 'carrossel' ? telas(p).out.length : 1;
+  const dcP = { d:{ tag:ar, titulo:`${a} *${b}*`, sub:'' }, k:{}, area:ar };
   if (e.col === 'editorial') {
-    const idt = idtCol('editorial'), base = vert ? 'es3' : (e.serie && e.t.grupo === 'carrossel' && p.formato === 'carrossel') ? e.serie : (e.serie && e.t.grupo === 'unica' ? e.serie : (e.serie || 'ea2'));
-    const pk = clone(COLS.editorial.PACKS[vert ? 'es3' : base]); pk.area = ar;
-    let s0 = pk.s[0]; if (vert) Object.assign(s0, { pre:a, titulo:`*${b}*`, sub:ar, hora:horaDe(p.id) }); else s0 = capaSerie(s0, p);
+    const tidE = vert ? 'es3' : (e.serie || 'ea2'), st = estDo(tidE), idt = idtEf('editorial', idtCol('editorial'), st), base = tidE;
+    const pk = clone(COLS.editorial.PACKS[base]); pk.area = ar;
+    let s0 = pk.s[0]; if (vert) Object.assign(s0, { pre:a, titulo:`*${b}*`, sub:ar, hora:horaDe(p.id) }); else { s0 = v === s0.v ? capaSerie(s0, p) : COLS.editorial.capaComo({ v:'foto', pill:a, titulo:b, foto:s0.foto }, v, { area:ar, pilar:pi, nome:C.perfil?.nome }); s0.area = ar }
     const ss = [s0];
     if (todas) T.slice(1).forEach((t, i, l) => { const pr = principal(t), resto = t.linhas.filter(x => x !== pr).map(limpa).join(' ');
       ss.push(i === l.length - 1 ? { t:'cta', tom:i % 2 ? 'cl' : 'es', titulo:limpa(pr), sub:resto || 'Salve e compartilhe.' } : { t:'texto', tom:i % 2 ? 'cl' : 'es', lead:t.rot, titulo:limpa(pr), nota:resto }) });
-    pk.s = ss; return COLS.editorial.slides('x', ctx(pk, idt));
+    pk.s = ss; let sl = COLS.editorial.slides('x', ctx(pk, idt));
+    if (vert && v !== 'nativa') { sl = sl.slice(); sl[0] = capaVar('editorial', v, idt, st, dcP, { story:true, n:todas ? sl.length : nTel() }) }
+    return acab(sl, st);
   }
-  if (e.col === 'escritorio') { const idt = e.i, tid = vert ? 'o4' : p.formato === 'post' ? 'o3' : 'o1', pk = clone(COLS.escritorio.PACKS[tid]);
+  const fim = (tid, sl, st, idt) => { if (v === 'nativa') return acab(sl, st); const out = sl.slice(); out[0] = capaVar(e.col, v, idt, st, dcP, { story:vert, n:todas ? sl.length : nTel() }); return acab(out, st) };
+  if (e.col === 'escritorio') { const tid = vert ? 'o4' : p.formato === 'post' ? 'o3' : 'o1', st = estDo(tid), idt = idtEf('escritorio', e.i, st), pk = clone(COLS.escritorio.PACKS[tid]);
     Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*`, sub:pi });
     if (tid === 'o1' && todas) { pk.itens = itensDe(T.slice(1, -1)); const u = T[T.length - 1]; if (u && T.length > 1) pk.fim = fimDe(u) }
-    const sl = COLS.escritorio.slides(tid, ctx(pk, idt)); return todas || tid !== 'o1' ? sl : sl.slice(0, 1) }
-  if (e.col === 'atelie') { const A = COLS.atelie, idt = e.i, tid = tplDe('atelie', vert ? 'stories' : p.formato === 'post' ? 'unica' : 'carrossel');
+    const sl = COLS.escritorio.slides(tid, ctx(pk, idt)); return fim(tid, todas || tid !== 'o1' ? sl : sl.slice(0, 1), st, idt) }
+  if (e.col === 'atelie') { const A = COLS.atelie, tid = tplDe('atelie', vert ? 'stories' : p.formato === 'post' ? 'unica' : 'carrossel'), st = estDo(tid), idt = idtEf('atelie', e.i, st);
     let pk;
     if (typeof A.dePeca === 'function') pk = A.dePeca(tid, { titulo:p.titulo, partes:[a, b], area:ar, pilar:pi, formato:p.formato, telas:T.map(t => ({ rot:t.rot, titulo:limpa(principal(t)), texto:t.linhas.filter(x => x !== principal(t)).map(limpa).join(' ') })), nome:C.perfil.nome, handle:handle() });
     if (!pk) { pk = clone(A.PACKS?.[tid] || {});
       if (Array.isArray(pk.s) && pk.s[0]) { pk.area = ar; Object.assign(pk.s[0], { titulo:`${a} *${b}*` }) }
       else { Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*`, sub:pi }); if (todas && Array.isArray(pk.itens) && T.length > 2) { pk.itens = itensDe(T.slice(1, -1)); pk.fim = fimDe(T[T.length - 1]) } } }
-    const sl = A.slides(tid, ctx(pk, idt)); return todas ? sl : sl.slice(0, 1) }
-  const idt = e.i, tid = vert ? (p.formato === 'stories' ? 's1' : 'e1') : p.formato === 'post' ? 't2' : 'c1', pk = clone(COLS.classica.PACKS[tid]);
+    const sl = A.slides(tid, ctx(pk, idt)); return fim(tid, todas ? sl : sl.slice(0, 1), st, idt) }
+  const tid = vert ? (p.formato === 'stories' ? 's1' : 'e1') : p.formato === 'post' ? 't2' : 'c1', st = estDo(tid), idt = idtEf('classica', e.i, st), pk = clone(COLS.classica.PACKS[tid]);
   Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*` });
   if (tid === 'c1') { const mid = T.slice(1, -1); pk.itens = todas ? itensDe(mid) : pk.itens.slice(0, 1).map(t => ({ t:limpa(t.t || ''), d:t.d || '' })); if (todas && T.length > 1) pk.fim = fimDe(T[T.length - 1]) }
   const sl = COLS.classica.slides(tid, ctx(pk, idt));
-  return tid === 'c1' && todas ? [sl[0], ...sl.slice(1, 1 + pk.itens.length), sl[sl.length - 1]] : sl;
+  return fim(tid, tid === 'c1' && todas ? [sl[0], ...sl.slice(1, 1 + pk.itens.length), sl[sl.length - 1]] : sl, st, idt);
 }
 const arteHTML = (h, cls = '') => `<span class="arte ${cls} ${h.includes(' story ') ? 'arte-v' : ''}"><span class="arte-in">${h}</span></span>`;
 // Escala as artes ao tamanho do cartão e ajusta os títulos (também nas miniaturas dos modelos).
@@ -393,11 +448,12 @@ function shell(html) {
   <nav class="tabbar" aria-label="Atalhos">${MOBILE.map(id => { const n = NAV().find(x => x.id === id); return `<a href="#${id}" class="${rota === id ? 'on' : ''}" ${rota === id ? 'aria-current="page"' : ''}>${I(n.ic)}<span>${n.nome.split(' ')[0] === 'Banco' ? 'Ideias' : n.nome.split(' ')[0]}</span></a>` }).join('')}<button type="button" data-acao="menu" aria-label="Todas as seções" aria-expanded="false" aria-controls="side">${I('menu')}<span>Mais</span></button></nav></div>`;
 }
 const marcaNome = () => (C.perfil.marca || C.perfil.nome);
-const cab = (sec, h, p = '', acoes = '') => `<header class="cab"><div><span class="eyebrow"><i></i>${E(sec)}</span><h1>${h}</h1>${p ? `<p class="lead">${p}</p>` : ''}</div>${acoes ? `<div class="cab-acoes">${acoes}</div>` : ''}</header>`;
+const cab = (sec, h, p = '', acoes = '', pose = '') => { const b = pose ? boneco(pose, 'vivo') : ''; return `<header class="cab ${b ? 'com-bnc' : ''}"><div>${b ? `<span class="cab-bnc">${b}</span>` : ''}<div class="cab-txt">${sec ? `<span class="eyebrow">${E(sec)}</span>` : ''}<h1>${h}</h1>${p ? `<p class="lead">${p}</p>` : ''}</div></div>${acoes ? `<div class="cab-acoes">${acoes}</div>` : ''}</header>` };
+const cabP = (pose, sec, h, p = '', acoes = '') => cab(sec, h, p, acoes, pose);
 const chipF = f => `<span class="fchip" style="--c:${P.FORMATOS[f]?.cor || '#888'}">${E(P.FORMATOS[f]?.curto || f)}</span>`;
 const dot = ar => `<span class="adot" style="--c:${AREA[ar]?.cor || '#888'}" title="${E(AREA[ar]?.nome)}"></span>`;
 const stTag = s => `<span class="st st-${s}">${STATUS[STI[s]].nome}</span>`;
-const vazio = (ic, t, d = '', btn = '', cls = '') => `<div class="vazio ${cls}"><span class="v-ic">${I(ic)}</span><strong>${t}</strong>${d ? `<p>${d}</p>` : ''}${btn}</div>`;
+const vazio = (ic, t, d = '', btn = '', cls = '') => `<div class="vazio ${cls}">${boneco(ic === 'search' ? 'pensando' : 'duvida', 'vivo') || `<span class="v-ic">${I(ic)}</span>`}<strong>${t}</strong>${d ? `<p>${d}</p>` : ''}${btn}</div>`;
 
 /* ---------- onboarding (com prévia ao vivo) ---------- */
 let wiz = { passo:0, d:{} };
@@ -412,16 +468,17 @@ function onboarding(modo = 'novo') {
 function previa() {
   const d = wiz.d, h = new Date().getHours(), nome = (d.nome || 'você').split(' ')[0];
   return `<div class="prev" style="--brand:${d.cor}"><div class="prev-bar"><i></i><i></i><i></i></div><div class="prev-in"><div class="prev-side"><span class="prev-av">${E((d.marca || d.nome || 'L')[0].toUpperCase())}</span>${'<i></i>'.repeat(7)}</div>
-    <div class="prev-main"><small>${E((d.marca || 'Sua marca').toUpperCase())} · INÍCIO</small><b>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, <em>${E(nome)}</em>.</b>
+    <div class="prev-main"><small>${E(d.marca || 'Sua marca')}</small><b>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, <em>${E(nome)}</em>.</b>
       <div class="prev-cards"><div><small>Seguidores</small><strong>2.940</strong><div class="pc-bars">${[30, 45, 38, 60, 72, 90].map(v => `<i style="height:${v}%"></i>`).join('')}</div></div><div><small>Alcance</small><strong>14,2 mil</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 L25 22 L45 23 L60 12 L80 9 L100 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div><small>Ideias</small><strong>${d.areas.length ? d.areas.length * 100 : '—'}</strong><span class="pc-chip">${d.areas.length ? 'prontas' : 'escolha as áreas'}</span></div></div>
       <div class="prev-capas">${(d.areas.length ? d.areas : ['familia', 'consumidor', 'trabalho']).concat(['previdenciario']).slice(0, 4).map((a, i) => `<div class="prev-capa ${i % 2 ? 'esc' : ''}"><span>${E(AREA[a].temas[i].q)}</span></div>`).join('')}</div></div></div></div>`;
 }
 const diasDe = d => (d.dias && d.dias.length ? d.dias : DIAS_FREQ[d.freq] || DIAS_FREQ[3]);
+const POSE_WIZ = ['anotando', 'assinatura', 'mapa_mental', 'cronometro', 'podcast', 'notebook'];
 function desenhaWiz() {
   const d = wiz.d, p = wiz.passo;
   aplicaCor(d.cor || CORES[0]);
-  if (p === -1) { $('#app').innerHTML = `<div class="wiz wiz-intro"><div class="intro"><span class="wordmark">libs <i>production</i><small>PratFlix</small></span><h1>Seu estúdio de conteúdo jurídico, <em>pronto em 3 minutos.</em></h1><p>Responda seis perguntas rápidas. A Libs Production monta o seu plano de 6 meses e deixa as artes com a cara da sua marca.</p>
-    <ol class="intro-lista"><li><b>01</b>Você, a sua marca e as suas áreas de atuação.</li><li><b>02</b>O ritmo de publicação que cabe na sua semana.</li><li><b>03</b>O estilo das artes dos seus posts.</li></ol><button class="btn lg" data-wiz="1">Começar ${I('arrow')}</button></div></div>`; $('[data-wiz]')?.focus(); return }
+  if (p === -1) { $('#app').innerHTML = `<div class="wiz wiz-intro"><div class="intro">${boneco('bem_vindo')}<span class="wordmark">libs <i>production</i><small>PratFlix</small></span><h1>Seu estúdio de conteúdo jurídico pronto em 3 minutos</h1><p>Responda seis perguntas rápidas. A Libs Production monta o seu plano de 6 meses e deixa as artes com a cara da sua marca.</p>
+    <ul class="intro-lista"><li>${I('user')}Você, a sua marca e as suas áreas</li><li>${I('cal')}O ritmo que cabe na sua semana</li><li>${I('palette')}O estilo das suas artes</li></ul><button class="btn lg" data-wiz="1">Começar ${I('arrow')}</button></div></div>`; $('[data-wiz]')?.focus(); return }
   const op = (name, v, l, sub = '', multi = false) => { const on = multi ? (d[name] || []).includes(v) : d[name] === v;
     return `<button type="button" class="opt ${on ? 'on' : ''}" data-op="${name}" data-v="${v}" data-multi="${multi ? 1 : ''}" aria-pressed="${on}"><strong>${l}</strong>${sub ? `<small>${sub}</small>` : ''}</button>` };
   let corpo = '';
@@ -435,7 +492,7 @@ function desenhaWiz() {
     <div class="grupo"><span class="grupo-t">Cor da marca</span><div class="cores">${CORES.map(c => `<button type="button" class="cor ${d.cor === c ? 'on' : ''}" style="--c:${c}" data-cor="${c}" aria-label="Cor ${c}" aria-pressed="${d.cor === c}"></button>`).join('')}<label class="cor arco" title="Outra cor"><span class="sr">Escolher outra cor</span><input type="color" id="w-corlivre" value="${d.cor}"></label></div></div>`;
   if (p === 2) corpo = `<h2>Em quais áreas você atua?</h2><p class="sub">De 1 a 4. Cada área traz 100 ideias prontas. A principal aparece mais no calendário.</p>
     <div class="areas-w">${AREAS.map(a => { const on = d.areas.includes(a.id), pr = d.principal === a.id;
-      return `<button type="button" class="aw ${on ? 'on' : ''}" data-area="${a.id}" style="--c:${a.cor}" aria-pressed="${on}"><span class="aw-ic">${I(a.ic)}</span><strong>${a.nome}</strong>${on ? `<span class="aw-pr ${pr ? 'is' : ''}" data-principal="${a.id}" role="button" tabindex="0">${pr ? '★ Principal' : 'Tornar principal'}</span>` : ''}</button>` }).join('')}</div>`;
+      return `<button type="button" class="aw ${on ? 'on' : ''}" data-area="${a.id}" style="--c:${a.cor}" aria-pressed="${on}"><span class="aw-ic">${I(a.ic)}</span><strong>${a.nome}</strong>${on ? `<span class="aw-pr ${pr ? 'is' : ''}" data-principal="${a.id}" role="button" tabindex="0">${pr ? `${I('star')}Principal` : 'Tornar principal'}</span>` : ''}</button>` }).join('')}</div>`;
   if (p === 3) { const dl = diasDe(d);
     corpo = `<h2>Qual ritmo cabe na sua semana?</h2><p class="sub">Constância vale mais que volume.</p>
     <div class="grupo"><span class="grupo-t">Publicações por semana</span><div class="opts">${[2, 3, 4, 5].map(n => `<button type="button" class="opt ${dl.length === n ? 'on' : ''}" data-freq="${n}" aria-pressed="${dl.length === n}"><strong>${n}×</strong><small>cerca de ${n} h por semana</small></button>`).join('')}</div></div>
@@ -453,7 +510,7 @@ function desenhaWiz() {
     ${wiz.modo === 'editar' ? `<label class="check-w"><input type="checkbox" id="w-manter" ${d.manter ? 'checked' : ''}><span><b>Manter as ${nFeitas} ${nFeitas === 1 ? 'peça que já saiu' : 'peças que já saíram'} de “Ideia”</b><br><span class="muted">Roteiros, status, legendas e números continuam. Só as ideias ainda não trabalhadas são refeitas.</span></span></label>` : ''}`; }
   const ok = p === 0 ? (d.nome || '').trim().length > 1 : p === 2 ? d.areas.length > 0 : p === 5 ? d.estilos.length > 0 : true;
   $('#app').innerHTML = `<div class="wiz"><div class="wiz-topo"><span class="wordmark">libs <i>production</i></span><span class="wiz-prog" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="${p + 1}" aria-label="Passo ${p + 1} de 6">${PASSOS.map((_, i) => `<i class="${i <= p ? 'on' : ''}"></i>`).join('')}</span>${p > 0 ? `<button class="link-w" data-wiz="-1">${I('left')}Voltar</button>` : wiz.modo !== 'novo' ? `<button class="link-w" data-acao="cancelawiz">Cancelar</button>` : '<span></span>'}</div>
-    <div class="wiz-grid ${p === 5 ? 'larga' : ''}"><section class="wiz-l"><span class="passo">Passo ${p + 1} de 6 · ${PASSOS[p]}</span>${corpo}
+    <div class="wiz-grid ${p === 5 ? 'larga' : ''}"><section class="wiz-l"><div class="wiz-cab">${boneco(POSE_WIZ[p], 'vivo')}<span class="passo">Passo ${p + 1} de 6 · ${PASSOS[p]}</span></div>${corpo}
       <div class="acoes"><button class="btn lg" data-wiz="1" ${ok ? '' : 'disabled'}>${p === 5 ? (wiz.modo === 'editar' ? 'Salvar e refazer o plano' : 'Salvar e gerar meu plano') : 'Continuar'} ${I(p === 5 ? 'check' : 'arrow')}</button>${p === 0 && !ok ? '<span class="small muted">Digite pelo menos 2 letras.</span>' : ''}${p === 2 && !ok ? '<span class="small muted">Escolha pelo menos uma área.</span>' : ''}</div></section>
       ${p === 5 ? '' : `<div class="wiz-r" aria-hidden="true">${previa()}</div>`}</div></div>`;
   fontesCol(filtroEst);
@@ -471,7 +528,7 @@ function concluirWiz() {
   const { cor, estAuto, estMexeu, manter:_m, ...pf } = d; C.cor = cor; C.perfil = pf; aplicaEstilo(pf.estilos?.[0]); C.posts = gerarPlano(pf, manter); if (wiz.modo !== 'editar') C.tarefas = {};
   salvar(); aplicaCor();
   if (antes) { wiz = { passo:0, d:{}, vistoIntro:true }; location.hash = 'cronograma'; render(); toast(`Plano refeito: ${C.posts.length} peças${manter.length ? `, ${manter.length} mantidas` : ''}.`, 'refresh', { rot:'Desfazer', fn:() => { C.posts = antes; salvar(); render(false); toast('Plano anterior de volta.', 'undo') } }, 9000); return }
-  $('#app').innerHTML = `<div class="wiz wiz-intro"><div class="intro"><span class="wordmark">libs <i>production</i></span><h1>Sua marca <em>está no ar.</em></h1><p>${C.posts.length} peças distribuídas em 26 semanas, ${todasIdeias(pf.areas).length} ideias no seu banco e a primeira missão esperando por você.</p><button class="btn lg" data-acao="abrirpauta">Abrir minha Libs Production ${I('arrow')}</button></div></div>`;
+  $('#app').innerHTML = `<div class="wiz wiz-intro"><div class="intro">${boneco('comemorando')}<span class="wordmark">libs <i>production</i></span><h1>Sua marca está no ar</h1><p>${C.posts.length} peças distribuídas em 26 semanas, ${todasIdeias(pf.areas).length} ideias no seu banco e a primeira missão esperando por você.</p><button class="btn lg" data-acao="abrirpauta">Abrir minha Libs Production ${I('arrow')}</button></div></div>`;
   $('[data-acao="abrirpauta"]')?.focus(); confete(); wiz = { passo:0, d:{}, vistoIntro:true };
 }
 
@@ -509,7 +566,7 @@ function alternaEstilo(lista, k) { const l = lista.includes(k) ? lista.filter(x 
 function aplicaEstilo(k) { const e = achaEst(k); if (!e) return; const m = mstate(); m.col = e.col; if (e.serie) { m.idt.editorial ||= SERIE_IDT[e.serie]; abaMod = e.t.grupo } else m.idt[e.col] = e.i.id }
 function modalEstilos() {
   const sel = C.perfil.estilos || [];
-  modal(`<span class="eyebrow"><i></i>Seus estilos</span><h2 class="m-t" id="m-tit">Escolha até 2 estilos de arte</h2><p class="muted">O primeiro vira a capa das peças no cronograma. Os dois ficam à mão em Modelos.</p><div class="est-modal">${gradeEstilos(sel, C.perfil, 'm')}</div><div class="acoes fim"><button class="btn" data-mfechar ${sel.length ? '' : 'disabled'}>${I('check')}Pronto</button></div>`, 'larga');
+  modal(`<span class="eyebrow">Seus estilos</span><h2 class="m-t" id="m-tit">Escolha até 2 estilos de arte</h2><p class="muted">O primeiro vira a capa das peças no cronograma. Os dois ficam à mão em Modelos.</p><div class="est-modal">${gradeEstilos(sel, C.perfil, 'm')}</div><div class="acoes fim"><button class="btn" data-mfechar ${sel.length ? '' : 'disabled'}>${I('check')}Pronto</button></div>`, 'larga');
   ajustaTextos($('#modal'));
 }
 
@@ -522,7 +579,7 @@ function grafLinha(vals, o = {}) {
   const W = 320, H = 80, n = vals.length; if (n < 2) return `<div class="graf-vazio">${o.vazio || 'Registre 2 semanas para ver a linha.'}</div>`;
   const max = Math.max(...vals, 1), min = Math.min(...vals), y = v => H - 6 - ((v - min) / Math.max(max - min, 1)) * (H - 12), x = i => i * (W / (n - 1));
   const d = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  return `<svg class="graf" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${o.label || 'Evolução'}"><path d="${d} L${W},${H} L0,${H} Z" fill="currentColor" opacity=".1"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${o.label || 'Evolução'}"><path class="g-fill" d="${d} L${W},${H} L0,${H} Z" fill="currentColor" opacity=".1"/><path class="g-lin" d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
 const met = () => C.metricas.slice().sort((a, b) => a.data.localeCompare(b.data));
 const delta = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : null;
@@ -543,39 +600,43 @@ function inicio() {
   const feitos = passos.filter(z => z.ok).length, iAt = passos.findIndex(z => !z.ok), prox = C.posts.filter(p => p.status !== 'publicado' && p.data >= iso(hoje())).slice(0, 6), pub = ps.filter(p => p.status === 'publicado').length, conqs = CONQ.filter(c => c.ok()).slice(-3).reverse();
   const foco = C.posts.find(atrasada) || prox[0], tag = s => s.href ? ['a', `href="${s.href}"`] : s.post ? ['button', `data-post="${s.post}"`] : ['div', ''];
   const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-  return cab(`Início · semana ${w + 1} de 26`, `${saud}, <em>${E(pf.nome.split(' ')[0])}</em>.`, sub, `<span class="semana-pill" style="--c:${fase.cor}">Mês ${fase.n} · ${E(fase.nome)}</span><button class="btn" data-novo="${iso(somaDias(hoje(), 1))}">${I('plus')}Nova peça</button>`) +
+  const poseSaud = atr ? 'atencao' : ps.length && pub === ps.length ? 'comemorando' : h < 12 ? 'cafe' : h < 18 ? 'notebook' : 'estudando';
+  const cFoco = `<section class="card c7"><div class="card-h"><div><h2>${foco && atrasada(foco) ? 'Peça atrasada' : 'Próxima peça'}</h2><span class="rot">${foco ? `${fmtD(foco.data)} · semana ${foco.semana + 1}` : 'Cronograma em dia'}</span></div>${foco ? `<a href="#cronograma" class="link">Cronograma ${I('right')}</a>` : ''}</div>
+      ${foco ? `<div class="foco"><button class="foco-capa" data-post="${foco.id}" aria-label="Abrir ${E(foco.titulo)}">${capa(foco, { chips:false })}</button><div class="foco-corpo"><span class="lp-meta">${chipF(foco.formato)}${stTag(foco.status)}</span><h3>${E(foco.titulo)}</h3>${atrasada(foco) && boneco('cronometro') ? `<p class="foco-aviso">${boneco('cronometro')}<span>Passou do dia marcado. Publique ou troque a data.</span></p>` : ''}<p class="muted small">Próximo passo: ${proximoPasso(foco)}.</p>
+        <div class="acoes"><button class="btn" data-post="${foco.id}">${I('eye')}Abrir a peça</button>${STI[foco.status] < 5 ? `<button class="btn sec" data-mover="${foco.id}" data-d="1">Avançar para ${STATUS[STI[foco.status] + 1].nome} ${I('right')}</button>` : ''}</div></div></div>` : vazio('check', 'Nenhuma peça pendente', 'Todas as peças do plano estão publicadas. Que tal pegar uma ideia nova no banco?', '<a class="btn sec" href="#ideias">Abrir o Banco de ideias</a>')}</section>`;
+  const cSemana = (cls = '') => `<section class="card ${cls}"><div class="card-h"><div><h2>Sua semana</h2><span class="rot">Semana ${w + 1} · ${E(sem.tema)}</span></div><a href="#producao" class="link">Produção ${I('right')}</a></div>
+      <div class="semana-anel"><div class="anel" style="--p:${ps.length ? pub / ps.length : 0}" role="img" aria-label="${pub} de ${ps.length} publicadas"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div><strong>${pub}/${ps.length}</strong><span>publicadas</span></div></div>
+      <div class="semana-l">${ps.map(p => `<button class="sp ${p.status === 'publicado' ? 'ok' : ''}" data-post="${p.id}"><span>${p.status === 'publicado' ? I('check') : fmt(p.data, { weekday:'short' }).replace('.', '')}</span><strong>${E(p.titulo)}</strong></button>`).join('') || '<p class="muted small">Crie uma peça para esta semana com “Nova peça”.</p>'}</div></div></section>`;
+  const cMissoes = cls => `<section class="card ${cls}"><div class="card-h"><div><h2>Missões de hoje</h2><span class="rot">${mis.filter(z => z.feita).length} de ${mis.length} feitas · +10 XP cada</span></div></div>
+      <ul class="missoes">${mis.map(z => `<li class="${z.feita ? 'ok' : ''}"><button class="mis-ck" data-missao="${z.k}" aria-pressed="${z.feita}" aria-label="${z.feita ? 'Desmarcar' : 'Marcar como feita'}: ${E(z.t)}">${I('check')}</button><div>${z.post ? `<button class="link-t" data-post="${z.post}">${E(z.t)}</button>` : `<span>${E(z.t)}</span>`}</div><em>+${z.xp}</em></li>`).join('')}</ul></section>`;
+  const cNivel = cls => `<section class="card ${cls}"><div class="nivel-l"><div><h2>Nível ${nv.n} · ${E(nv.nome)}</h2><span class="rot"><span data-cnt="${x}">${num(x)}</span> XP${nv.prox ? ` · faltam ${num(nv.ate - x)} para ${E(nv.prox)}` : ' · nível máximo'}</span></div><span class="fogo" title="Semanas completas seguidas">${I('flame')}${sequencia()}</span></div>
+      <i class="barra grossa"><b style="width:${Math.round(nv.pct * 100)}%"></b></i>
+      <div class="conq-mini">${conqs.map(c => `<div class="cm">${I(c.ic)}<span>${E(c.t)}</span></div>`).join('')}<a class="cm mais" href="#conquistas"><b>${CONQ.filter(c => c.ok()).length}/${CONQ.length}</b><span>conquistas</span></a></div></section>`;
+  const cProx = cls => `<section class="card ${cls}"><div class="card-h"><div><h2>Próximas peças</h2><span class="rot">As ${prox.length} próximas do cronograma</span></div><a href="#cronograma" class="link">Ver tudo ${I('right')}</a></div>${prox.length ? `<div class="prox-capas">${prox.map(p => `<button class="pc-item" data-post="${p.id}" aria-label="${E(p.titulo)}">${capa(p, { chips:false, quad:true })}<small>${fmtD(p.data)}</small></button>`).join('')}</div>` : vazio('cal', 'Nenhuma peça futura', 'Acrescente ideias do banco ao cronograma.', '<a class="btn sec" href="#ideias">Banco de ideias</a>', 'compacto')}</section>`;
+  const l8 = m.slice(-8), mx8 = Math.max(...l8.map(z => +z.alcance), 1), dSeg = u && a ? u.seguidores - a.seguidores : null;
+  const cSeg = `<section class="card rosa so-metricas"><div class="card-h"><div><h2>Seguidores</h2></div><span class="pill-b">${E(pf.arroba || '@seuperfil')}</span></div>
+      ${u ? `<div class="big-row"><div><span class="big" data-cnt="${u.seguidores}">${num(u.seguidores)}</span><small>seguidores agora</small></div>${dSeg !== null ? `<div><span class="mid">${dSeg >= 0 ? '+' : ''}${num(dSeg)}</span><small>na semana</small></div>` : ''}</div>
+      <div class="barras" aria-hidden="true">${l8.map((r, i) => `<i class="${i === l8.length - 1 ? 'ult' : ''}" style="height:${Math.max(3, +r.alcance / mx8 * 100)}%;--k:${i}" title="${fmt(r.data)}: ${num(r.alcance)}"></i>`).join('')}</div><div class="rosa-f"><span>Alcance por semana</span><span>${Math.min(8, m.length)} ${m.length === 1 ? 'semana' : 'semanas'}</span></div>`
+      : `<div class="big-row"><div><span class="big">0</span><small>semanas registradas</small></div></div><p class="rosa-vazio">Registre a primeira semana e acompanhe seguidores e alcance crescerem aqui.</p><button class="btn branco sm" data-acao="regmet">${I('plus')}Registrar semana</button>`}</section>`;
+  const cAlc = `<section class="card so-metricas"><div class="card-h"><div><h2>Alcance</h2><span class="rot">Última semana registrada</span></div>${u && a ? dChip(delta(+u.alcance, +a.alcance)) : ''}</div>
+      ${u ? `<span class="big" data-cnt="${u.alcance}">${num(u.alcance)}</span>${grafLinha(l8.map(r => +r.alcance), { label:'Alcance por semana', vazio:'Com 2 semanas registradas, a curva aparece aqui.' })}
+      <div class="mini3"><div><strong data-cnt="${u.salvos}">${num(u.salvos)}</strong><small>salvamentos</small></div><div><strong data-cnt="${u.compart}">${num(u.compart)}</strong><small>compartilhamentos</small></div><div><strong data-cnt="${u.mensagens}">${num(u.mensagens)}</strong><small>mensagens</small></div></div>`
+      : vazio('spark', 'A leitura começa com 2 semanas', 'Depois disso, a Libs Production compara formatos e sugere o próximo passo em Insights.', '<a class="btn ghost sm" href="#analytics">Como registrar</a>', 'compacto')}</section>`;
+  return cab('', `${saud}, <em>${E(pf.nome.split(' ')[0])}</em>.`, sub, `<span class="semana-pill" style="--c:${fase.cor}">Mês ${fase.n} · ${E(fase.nome)}</span><button class="btn" data-novo="${iso(somaDias(hoje(), 1))}">${I('plus')}Nova peça</button>`, poseSaud) +
   (feitos < passos.length ? `<section class="card passos" aria-label="Primeiros passos"><div class="card-h"><div><h2>Deixe a Libs Production com a sua cara</h2><span class="rot">Primeiros passos · ${feitos} de ${passos.length} · +25 XP cada</span></div><i class="barra" role="progressbar" aria-valuenow="${feitos}" aria-valuemin="0" aria-valuemax="${passos.length}"><b style="width:${feitos / passos.length * 100}%"></b></i></div>
     <div class="passos-l" style="--n:${passos.length}">${passos.map((s, i) => { const [tg, at] = tag(s); return `<${tg} ${at} class="passo-i ${s.ok ? 'ok' : ''} ${i === iAt ? 'atual' : ''}"><span class="passo-n">${s.ok ? I('check') : i + 1}</span><strong>${s.t}</strong><small>${s.d}</small>${s.ok ? '' : '<em>+25 XP</em>'}</${tg}>` }).join('')}</div></section>` : '') +
-  `<div class="g12"><section class="card c7"><div class="card-h"><div><h2>${foco && atrasada(foco) ? 'Peça atrasada' : 'Próxima peça'}</h2><span class="rot">${foco ? `${fmtD(foco.data)} · semana ${foco.semana + 1}` : 'Cronograma em dia'}</span></div>${foco ? `<a href="#cronograma" class="link">Cronograma ${I('right')}</a>` : ''}</div>
-      ${foco ? `<div class="foco"><button class="foco-capa" data-post="${foco.id}" aria-label="Abrir ${E(foco.titulo)}">${capa(foco, { chips:false })}</button><div class="foco-corpo"><span class="lp-meta">${chipF(foco.formato)}${stTag(foco.status)}</span><h3>${E(foco.titulo)}</h3><p class="muted small">Próximo passo: ${proximoPasso(foco)}.</p>
-        <div class="acoes"><button class="btn" data-post="${foco.id}">${I('eye')}Abrir a peça</button>${STI[foco.status] < 5 ? `<button class="btn sec" data-mover="${foco.id}" data-d="1">Avançar para ${STATUS[STI[foco.status] + 1].nome} ${I('right')}</button>` : ''}</div></div></div>` : vazio('check', 'Nenhuma peça pendente', 'Todas as peças do plano estão publicadas. Que tal pegar uma ideia nova no banco?', '<a class="btn sec" href="#ideias">Abrir o Banco de ideias</a>')}</section>
-    <section class="card c5"><div class="card-h"><div><h2>Sua semana</h2><span class="rot">${E(sem.tema)}</span></div><a href="#producao" class="link">Produção ${I('right')}</a></div>
-      <div class="semana-top"><span class="num-g">${pub}<span class="faint">/${ps.length}</span></span><span class="muted small">${ps.length ? 'publicadas nesta semana' : 'sem peças nesta semana'}</span></div><i class="barra grossa"><b style="width:${ps.length ? pub / ps.length * 100 : 0}%"></b></i>
-      <div class="semana-l">${ps.map(p => `<button class="sp ${p.status === 'publicado' ? 'ok' : ''}" data-post="${p.id}"><span>${fmt(p.data, { weekday:'short' })}</span><strong>${E(p.titulo)}</strong>${stTag(p.status)}</button>`).join('') || '<p class="muted small" style="padding-top:12px">Crie uma peça para esta semana com “Nova peça”.</p>'}</div></section></div>
-  <div class="g12"><section class="card c7"><div class="card-h"><div><h2>Missões de hoje</h2><span class="rot">${mis.filter(z => z.feita).length} de ${mis.length} feitas · +10 XP cada</span></div></div>
-      <ul class="missoes">${mis.map(z => `<li class="${z.feita ? 'ok' : ''}"><button class="mis-ck" data-missao="${z.k}" aria-pressed="${z.feita}" aria-label="${z.feita ? 'Desmarcar' : 'Marcar como feita'}: ${E(z.t)}">${I('check')}</button><div>${z.post ? `<button class="link-t" data-post="${z.post}">${E(z.t)}</button>` : `<span>${E(z.t)}</span>`}</div><em>+${z.xp}</em></li>`).join('')}</ul></section>
-    <section class="card c5"><div class="nivel-l"><div><h2>Nível ${nv.n} · ${E(nv.nome)}</h2><span class="rot">${num(x)} XP${nv.prox ? ` · faltam ${num(nv.ate - x)} para ${E(nv.prox)}` : ' · nível máximo'}</span></div><span class="fogo" title="Semanas completas seguidas">${I('flame')}${sequencia()}</span></div>
-      <i class="barra grossa"><b style="width:${Math.round(nv.pct * 100)}%"></b></i>
-      <div class="conq-mini">${conqs.map(c => `<div class="cm">${I(c.ic)}<span>${E(c.t)}</span></div>`).join('')}<a class="cm mais" href="#conquistas"><b>${CONQ.filter(c => c.ok()).length}/${CONQ.length}</b><span>conquistas</span></a></div></section></div>
-  <section class="card"><div class="card-h"><div><h2>Próximas peças</h2><span class="rot">As ${prox.length} próximas do cronograma</span></div><a href="#cronograma" class="link">Ver tudo ${I('right')}</a></div>${prox.length ? `<div class="prox-capas">${prox.map(p => `<button class="pc-item" data-post="${p.id}" aria-label="${E(p.titulo)}">${capa(p, { chips:false, quad:true })}<small>${fmtD(p.data)}</small></button>`).join('')}</div>` : vazio('cal', 'Nenhuma peça futura', 'Acrescente ideias do banco ao cronograma.', '<a class="btn sec" href="#ideias">Banco de ideias</a>', 'compacto')}</section>
-  <div class="g2 so-metricas"><section class="card"><div class="card-h"><div><h2>Seguidores</h2><span class="rot">${E(pf.arroba || '@seuperfil')}</span></div>${u ? '' : ''}</div>
-      ${u ? `<div class="kpi-v"><span class="num-g">${num(u.seguidores)}</span>${a ? `<span class="dchip ${u.seguidores - a.seguidores >= 0 ? 'up' : 'down'}">${u.seguidores - a.seguidores >= 0 ? '+' : ''}${num(u.seguidores - a.seguidores)} na semana</span>` : ''}</div>
-      <div class="barras" aria-hidden="true">${m.slice(-8).map((r, i, l) => { const mx = Math.max(...l.map(z => +z.alcance), 1); return `<i class="${i === l.length - 1 ? 'ult' : ''}" style="height:${Math.max(3, +r.alcance / mx * 100)}%" title="${fmt(r.data)}: ${num(r.alcance)}"></i>` }).join('')}</div><span class="rot" style="display:block;margin-top:8px">Alcance por semana · ${Math.min(8, m.length)} ${m.length === 1 ? 'semana' : 'semanas'}</span>`
-      : vazio('chart', 'Sem números ainda', 'Registre a primeira semana para ver seguidores e alcance evoluírem aqui.', `<button class="btn sec sm" data-acao="regmet">${I('plus')}Registrar semana</button>`, 'compacto')}</section>
-    <section class="card"><div class="card-h"><div><h2>Alcance</h2><span class="rot">Última semana registrada</span></div>${u && a ? dChip(delta(+u.alcance, +a.alcance)) : ''}</div>
-      ${u ? `<span class="num-g">${num(u.alcance)}</span>${grafLinha(m.slice(-8).map(r => +r.alcance), { label:'Alcance por semana', vazio:'Com 2 semanas registradas, a curva aparece aqui.' })}
-      <div class="nums-l"><div><strong>${num(u.salvos)}</strong><small>salvamentos</small></div><div><strong>${num(u.compart)}</strong><small>compartilhamentos</small></div><div><strong>${num(u.mensagens)}</strong><small>mensagens</small></div></div>`
-      : vazio('spark', 'A leitura começa com 2 semanas', 'Depois disso, a Libs Production compara formatos e sugere o próximo passo em Insights.', '<a class="btn ghost sm" href="#analytics">Como registrar</a>', 'compacto')}</section></div>
-  <div class="g2"><section class="card"><div class="card-h"><div><h2>Tarefas da semana ${w + 1}</h2><span class="rot">${sem.tarefas.filter((_, i) => C.tarefas[`${w}.${i}`]).length} de ${sem.tarefas.length} · +15 XP cada</span></div></div>
+  (soProduzir() ? `<div class="g12">${cFoco}${cSemana('c5')}</div><div class="g12">${cMissoes('c7')}${cNivel('c5')}</div>${cProx('')}`
+    : `<div class="g3 topo">${cSeg}${cAlc}${cSemana('')}</div><div class="g12">${cFoco}${cMissoes('c5')}</div><div class="g12">${cProx('c8')}${cNivel('c4')}</div>`) +
+  `<div class="g2"><section class="card"><div class="card-h"><div><h2>Tarefas da semana ${w + 1}</h2><span class="rot">${sem.tarefas.filter((_, i) => C.tarefas[`${w}.${i}`]).length} de ${sem.tarefas.length} · +15 XP cada</span></div></div>
       <ul class="tarefas">${sem.tarefas.map((t, i) => tarefaLi(`${w}.${i}`, t)).join('')}</ul></section>
-    <section class="card"><div class="card-h"><div><h2>Stories da semana</h2><span class="rot">Uma ideia por dia</span></div></div><ul class="stories-sem">${P.STORIES_SEMANA.map((s, i) => `<li class="${(new Date().getDay() + 6) % 7 === i ? 'hoje' : ''}"><b>${s.d.slice(0, 3)}</b><span>${E(s.ideia)}</span></li>`).join('')}</ul></section></div>`;
+    <section class="card"><div class="card-h"><div><h2>Stories da semana</h2><span class="rot">Uma ideia por dia</span></div></div><ul class="stories-sem">${P.STORIES_SEMANA.map((s, i) => `<li class="${(new Date().getDay() + 6) % 7 === i ? 'hoje' : ''}"><b>${s.d}</b><span>${E(s.ideia)}</span></li>`).join('')}</ul></section></div>`;
 }
 let vistaCron = null, mesCal = null, semCal = null, listaN = 6;
 function cronograma() {
   if (!vistaCron) vistaCron = innerWidth < 760 ? 'lista' : 'mes';
   const tabs = `<div class="seg" role="group" aria-label="Visão do cronograma">${[['mes', 'Mês', 'cal'], ['semana', 'Semana', 'week'], ['lista', 'Lista', 'list'], ['plano', '6 meses', 'layers']].map(([k, l, ic]) => `<button data-vcron="${k}" aria-pressed="${vistaCron === k}">${I(ic)}${l}</button>`).join('')}</div>`;
   const dica = { mes:'Arraste uma peça para outro dia ou abra a peça e troque a data.', semana:'A semana em detalhe. Arraste entre os dias ou abra a peça.', lista:'Tudo em ordem de data. Mude o dia direto na lista, sem arrastar.', plano:'Uma fase por mês, com metas, tarefas e peças distribuídas.' }[vistaCron];
-  const topo = cab('Planejamento', 'Cronograma', dica, tabs + `<button class="btn sec" data-acao="ics">${I('download')}Exportar agenda</button>`);
+  const topo = cabP('cronometro', 'Planejamento', 'Cronograma', dica, tabs + `<button class="btn sec" data-acao="ics">${I('download')}Exportar agenda</button>`);
   if (vistaCron === 'plano') return topo + plano6();
   if (vistaCron === 'semana') return topo + semanaV();
   if (vistaCron === 'lista') return topo + listaV();
@@ -611,10 +672,10 @@ function plano6() {
   return `<div class="mapa">${P.FASES.map(f => { const ps = C.posts.filter(p => P.SEMANAS[p.semana]?.f === f.n), pub = ps.filter(p => p.status === 'publicado').length, at = P.SEMANAS[w0].f === f.n, feito = ps.length && pub === ps.length;
       return `<a href="#fase-${f.n}" data-irfase="${f.n}" class="mapa-n ${at ? 'at' : ''} ${feito ? 'ok' : ''}" style="--c:${f.cor}"><span class="mn-bola">Mês ${f.n}${feito ? ' · completo' : at ? ' · agora' : ''}</span><strong>${f.nome}</strong><small>${pub}/${ps.length} peças</small></a>` }).join('')}</div>
   <div class="fases">${P.FASES.map(f => { const sems = P.SEMANAS.map((s, i) => ({ ...s, i })).filter(s => s.f === f.n), ps = C.posts.filter(p => sems.some(s => s.i === p.semana)), pub = ps.filter(p => p.status === 'publicado').length, at = sems.some(s => s.i === w0);
-    return `<section class="card fase ${at ? 'atual' : ''}" id="fase-${f.n}" style="--c:${f.cor}"><div class="fase-cab"><span class="fase-n">${String(f.n).padStart(2, '0')}</span><div><span class="eyebrow"><i></i>Mês ${f.n}${at ? ' · você está aqui' : ''}</span><h2>${f.nome}</h2><p class="muted small">${E(f.obj)}</p></div><div class="fase-prog"><strong>${pub}/${ps.length}</strong><small>peças publicadas</small><i class="barra"><b style="width:${ps.length ? pub / ps.length * 100 : 0}%"></b></i></div></div>
+    return `<section class="card fase ${at ? 'atual' : ''}" id="fase-${f.n}" style="--c:${f.cor}"><div class="fase-cab"><span class="fase-n">${f.n}</span><div><span class="eyebrow">Mês ${f.n}${at ? ' · você está aqui' : ''}</span><h2>${f.nome}</h2><p class="muted small">${E(f.obj)}</p></div><div class="fase-prog"><strong>${pub}/${ps.length}</strong><small>peças publicadas</small><i class="barra"><b style="width:${ps.length ? pub / ps.length * 100 : 0}%"></b></i></div></div>
       <ul class="kpis">${f.kpis.map(k => `<li>${I('flag')}${E(k)}</li>`).join('')}</ul>
       <div class="semanas">${sems.map(s => { const lp = C.posts.filter(p => p.semana === s.i), tf = s.tarefas.filter((_, j) => C.tarefas[`${s.i}.${j}`]).length;
-        return `<details class="semana" ${s.i === w0 ? 'open' : ''}><summary><span class="sem-n">S${String(s.i + 1).padStart(2, '0')}</span><strong>${E(s.tema)}</strong><span class="muted">${fmt(somaDias(segunda(dataDe(C.perfil.inicio)), s.i * 7))} · ${lp.filter(p => p.status === 'publicado').length}/${lp.length} peças · ${tf}/${s.tarefas.length} tarefas</span>${I('right', 'ic chev')}</summary>
+        return `<details class="semana" ${s.i === w0 ? 'open' : ''}><summary><span class="sem-n">Semana ${s.i + 1}</span><strong>${E(s.tema)}</strong><span class="muted">${fmt(somaDias(segunda(dataDe(C.perfil.inicio)), s.i * 7))} · ${lp.filter(p => p.status === 'publicado').length}/${lp.length} peças · ${tf}/${s.tarefas.length} tarefas</span>${I('right', 'ic chev')}</summary>
           <div class="sem-corpo"><div class="plist">${lp.map(linhaPost).join('') || '<p class="muted small">Sem peças nesta semana.</p>'}</div><ul class="tarefas">${s.tarefas.map((t, j) => tarefaLi(`${s.i}.${j}`, t)).join('')}</ul></div></details>` }).join('')}</div></section>` }).join('')}</div>`;
 }
 let filtroP = { st:'todos', q:'', dens:4 };
@@ -670,7 +731,7 @@ function roteiros() {
     <ol class="glist">${P.GANCHOS.map(g => { const t = g.replace('{t}', tema); return `<li><span>${E(t)}</span><button class="btn sm ghost" data-copy="${E(t)}">${I('copy')}Copiar</button></li>` }).join('')}</ol>`;
   if (abaRot === 'ctas') c = `<ol class="glist">${P.CTAS.map((x, i) => { const t = CTA(a, i); return `<li><span>${E(t)}</span><button class="btn sm ghost" data-copy="${E(t)}">${I('copy')}Copiar</button></li>` }).join('')}</ol><div class="nota">${I('shield')}<span>Convide a salvar, compartilhar e comentar. “Me chame para contratar” soa como captação: veja a tela <a class="link" href="#etica">Ética</a>.</span></div>`;
   if (abaRot === 'estruturas') c = `<div class="estr">${Object.entries(P.FORMATOS).map(([k, f]) => `<button class="card estr-c" data-estr="${k}">${chipF(k)}<h3>${f.nome}</h3><p class="muted small">${f.dur} · cerca de ${f.tempo} min</p></button>`).join('')}</div>`;
-  return cab('Criação', 'Roteiros', '20 fórmulas de gancho, chamadas finais dentro da ética e a estrutura de cada formato.') + `<div class="tabs" role="tablist">${abas.map(([k, l]) => `<button role="tab" data-abarot="${k}" aria-selected="${abaRot === k}">${l}</button>`).join('')}</div>${c}`;
+  return cabP('anotando', 'Criação', 'Roteiros', '20 fórmulas de gancho, chamadas finais dentro da ética e a estrutura de cada formato.') + `<div class="tabs" role="tablist">${abas.map(([k, l]) => `<button role="tab" data-abarot="${k}" aria-selected="${abaRot === k}">${l}</button>`).join('')}</div>${c}`;
 }
 function leitura() {
   const pubs = C.posts.filter(p => p.status === 'publicado'), comN = pubs.filter(p => p.num && +p.num.alcance), m = met(), u = m[m.length - 1], a = m[m.length - 2];
@@ -716,14 +777,14 @@ ${C.posts.filter(p => p.status === 'publicado').slice(-8).map(p => `- ${p.data} 
 Analise: 1) o que está crescendo e o que caiu; 2) quais formatos e temas funcionaram melhor; 3) três ações para a próxima semana, respeitando o Provimento 205/2021 da OAB (sem promessa de resultado nem captação).`;
 function comoConectar() {
   return `<section class="card"><div class="card-h"><div><h2>Três jeitos de trazer os números</h2><span class="rot">Nada precisa ser conectado</span></div><button class="btn ghost sm" data-acao="modoproduzir">${I('pen')}Usar só para produzir</button></div>
-    <div class="cx3"><div class="cx"><span class="cx-n">01</span><b>À mão, 2 minutos por semana</b><p class="muted">No Instagram: perfil › Painel profissional › Insights › últimos 7 dias. Copie os 6 números, sempre no mesmo dia.</p><button class="btn sm" data-acao="regmet">${I('plus')}Registrar semana</button></div>
-      <div class="cx"><span class="cx-n">02</span><b>Com IA, a partir de prints</b><p class="muted">Mande os prints de Insights ao ChatGPT ou ao Claude com o pedido pronto e cole a resposta aqui.</p><div class="acoes"><button class="btn sm sec" data-copy="${E(PROMPT_PRINT)}">${I('copy')}Copiar o pedido</button><button class="btn sm" data-acao="colarmet">${I('upload')}Colar a resposta</button></div></div>
-      <div class="cx"><span class="cx-n">03</span><b>Pedir uma análise completa</b><p class="muted">O pedido já vai com os seus números e as peças publicadas. Cole numa IA e receba uma leitura detalhada.</p><button class="btn sm sec" data-copy="${E(promptAnalise())}">${I('copy')}Copiar o pedido de análise</button></div></div>
+    <div class="cx3"><div class="cx"><b>À mão, 2 minutos por semana</b><p class="muted">No Instagram: perfil › Painel profissional › Insights › últimos 7 dias. Copie os 6 números, sempre no mesmo dia.</p><button class="btn sm" data-acao="regmet">${I('plus')}Registrar semana</button></div>
+      <div class="cx"><b>Com IA, a partir de prints</b><p class="muted">Mande os prints de Insights ao ChatGPT ou ao Claude com o pedido pronto e cole a resposta aqui.</p><div class="acoes"><button class="btn sm sec" data-copy="${E(PROMPT_PRINT)}">${I('copy')}Copiar o pedido</button><button class="btn sm" data-acao="colarmet">${I('upload')}Colar a resposta</button></div></div>
+      <div class="cx"><b>Pedir uma análise completa</b><p class="muted">O pedido já vai com os seus números e as peças publicadas. Cole numa IA e receba uma leitura detalhada.</p><button class="btn sm sec" data-copy="${E(promptAnalise())}">${I('copy')}Copiar o pedido de análise</button></div></div>
     <p class="muted small" style="margin-top:14px">A ligação automática com o Instagram depende de conta comercial e da API da Meta. Ela poderá ser ativada quando a Libs Production estiver no servidor da PratFlix.</p></section>`;
 }
 function insights() {
   const l = leitura(), ini = somaDias(hoje(), -30), pub = C.posts.filter(p => p.status === 'publicado').length, prod = C.posts.filter(p => ['roteiro', 'producao', 'edicao'].includes(p.status)).length, atr = C.posts.filter(atrasada).length;
-  return cab('Desempenho', 'Insights', 'Uma leitura dos seus números e do seu cronograma, refeita sempre que você registra dados.', `<button class="btn sec" data-acao="leitura">${I('refresh')}Refazer a leitura</button>`) +
+  return cabP('revisao', 'Desempenho', 'Insights', 'Uma leitura dos seus números e do seu cronograma, refeita sempre que você registra dados.', `<button class="btn sec" data-acao="leitura">${I('refresh')}Refazer a leitura</button>`) +
   `<section class="card leitura"><div class="lt-top"><span>Leitura da Libs</span><span>${fmt(ini, { day:'2-digit', month:'2-digit', year:'numeric' })} a ${fmt(hoje(), { day:'2-digit', month:'2-digit', year:'numeric' })}</span></div>
     <h2>${E(l.titulo)}</h2><p>${E(l.texto)}</p>
     <div class="lt-cols"><div><h3>O que está funcionando</h3><ul>${l.func.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h3>Experimentos</h3><ul>${l.exp.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h3>Próximos temas</h3><ul>${l.temas.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div></section>
@@ -742,8 +803,8 @@ function analytics() {
   const novos = l => l.length > 1 ? (+l[l.length - 1].seguidores) - (+l[0].seguidores) : 0;
   const kpis = [['Alcance', soma(cur, 'alcance'), prev.length ? soma(prev, 'alcance') : null], ['Salvamentos', soma(cur, 'salvos'), prev.length ? soma(prev, 'salvos') : null], ['Compartilhamentos', soma(cur, 'compart'), prev.length ? soma(prev, 'compart') : null], ['Seguidores novos', novos(cur), prev.length > 1 ? novos(prev) : null]];
   const u = m[m.length - 1];
-  if (!C.metricas.length) return cab('Desempenho', 'Analytics', 'Seus números semana a semana, em gráficos e tabela.') + `<section class="card" style="margin-bottom:16px">${vazio('chart', 'Nenhuma semana registrada', 'Comece pelos números desta semana. Em 2 semanas, os gráficos e a leitura de Insights aparecem.', `<button class="btn" data-acao="regmet">${I('plus')}Registrar a primeira semana</button>`)}</section>` + comoConectar();
-  return cab('Desempenho', 'Analytics', `${E(C.perfil.arroba || '')}${u ? ` · ${num(u.seguidores)} seguidores` : ''} · ${m.length} ${m.length === 1 ? 'semana registrada' : 'semanas registradas'}`, `<div class="seg" role="group" aria-label="Período">${[4, 8, 12, 26].map(n => `<button data-per="${n}" aria-pressed="${perA === n}">${n} sem.</button>`).join('')}</div><button class="btn" data-acao="regmet">${I('plus')}Registrar semana</button>`) +
+  if (!C.metricas.length) return cabP('meta', 'Desempenho', 'Analytics', 'Seus números semana a semana, em gráficos e tabela.') + `<section class="card" style="margin-bottom:16px">${vazio('chart', 'Nenhuma semana registrada', 'Comece pelos números desta semana. Em 2 semanas, os gráficos e a leitura de Insights aparecem.', `<button class="btn" data-acao="regmet">${I('plus')}Registrar a primeira semana</button>`)}</section>` + comoConectar();
+  return cabP('meta', 'Desempenho', 'Analytics', `${E(C.perfil.arroba || '')}${u ? ` · ${num(u.seguidores)} seguidores` : ''} · ${m.length} ${m.length === 1 ? 'semana registrada' : 'semanas registradas'}`, `<div class="seg" role="group" aria-label="Período">${[4, 8, 12, 26].map(n => `<button data-per="${n}" aria-pressed="${perA === n}">${n} sem.</button>`).join('')}</div><button class="btn" data-acao="regmet">${I('plus')}Registrar semana</button>`) +
   `<div class="g4">${kpis.map(([t, v, p]) => `<section class="card kpi"><span class="rot">${t}</span><div class="kpi-v"><span class="num">${num(v)}</span>${p !== null ? dChip(delta(v, p)) : ''}</div><small class="muted">${p !== null ? `Período anterior: ${num(p)}` : 'Compara quando houver o período anterior'}</small></section>`).join('')}</div>
   <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>Alcance e visitas ao perfil</h2><span class="rot">Por semana · linha cheia: alcance · tracejada: visitas</span></div></div>${grafDuplo(cur)}</section>
   <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>Semanas registradas</h2><span class="rot">Da mais recente para a mais antiga</span></div></div><div class="tab-w"><table><thead><tr><th>Semana</th><th>Seguidores</th><th>Alcance</th><th>Salvos</th><th>Compart.</th><th>Visitas</th><th>Mensagens</th><th><span class="sr">Ações</span></th></tr></thead><tbody>${m.slice().reverse().map(r => `<tr><td>${fmt(r.data)}</td>${['seguidores', 'alcance', 'salvos', 'compart', 'visitas', 'mensagens'].map(k => `<td>${num(r[k])}</td>`).join('')}<td><button class="btn ghost sq sm" data-delmet="${r.data}" aria-label="Apagar a semana de ${fmt(r.data)}">${I('trash')}</button></td></tr>`).join('')}</tbody></table></div></section>
@@ -761,9 +822,9 @@ function grafDuplo(l) {
 }
 function conquistas() {
   const nv = nivel(), x = xp(), ok = CONQ.filter(c => c.ok()).length;
-  return cab('Desempenho', 'Conquistas', 'Cada etapa vale XP: roteiros, publicações, tarefas, números registrados e missões do dia.') +
+  return cabP('podio', 'Desempenho', 'Conquistas', 'Cada etapa vale XP: roteiros, publicações, tarefas, números registrados e missões do dia.') +
   `<section class="card nivel-g" style="margin-bottom:16px"><span class="ng-n">${nv.n}</span><div><span class="rot">Nível ${nv.n} de ${NIVEIS.length}</span><h2>${E(nv.nome)}</h2><p>${num(x)} XP${nv.prox ? ` · faltam ${num(nv.ate - x)} XP para ${E(nv.prox)}` : ' · nível máximo'}</p></div><span class="fogo" title="Semanas completas seguidas">${I('flame')}${sequencia()} ${sequencia() === 1 ? 'semana' : 'semanas'} seguidas</span><i class="barra grossa"><b style="width:${Math.round(nv.pct * 100)}%"></b></i></section>
-  <div class="niveis">${NIVEIS.map((n, i) => `<div class="nv ${i + 1 < nv.n ? 'ok' : i + 1 === nv.n ? 'at' : ''}"><span>${i + 1 < nv.n ? I('check') : String(i + 1).padStart(2, '0')}</span><strong>${n[1]}</strong><small>${num(n[0])} XP</small></div>`).join('')}</div>
+  <div class="niveis">${NIVEIS.map((n, i) => `<div class="nv ${i + 1 < nv.n ? 'ok' : i + 1 === nv.n ? 'at' : ''}"><span>${i + 1 < nv.n ? I('check') : i + 1}</span><strong>${n[1]}</strong><small>${num(n[0])} XP</small></div>`).join('')}</div>
   <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>Conquistas</h2><span class="rot">${ok} de ${CONQ.length} desbloqueadas</span></div></div><div class="badges">${CONQ.map(c => { const k = c.ok(); return `<div class="badge ${k ? 'ok' : ''}"><span class="bd-ic">${I(k ? c.ic : 'lock')}</span><strong>${c.t}</strong><small>${c.d}</small></div>` }).join('')}</div></section>
   <section class="card"><div class="card-h"><div><h2>Como ganhar XP</h2></div></div><div class="xp-tab">${[['Peça em Roteiro', 10], ['Em gravação ou criação', 20], ['Em revisão', 30], ['Programada', 40], ['Publicada', 60], ['Tarefa do cronograma', 15], ['Missão do dia', 10], ['Primeiro passo', 25], ['Semana de métricas', 30], ['Semana completa', 50]].map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}</div></section>`;
 }
@@ -806,7 +867,7 @@ function estudio() {
   <div class="guia ${fig ? 'com-fig' : ''}"><div class="guia-l">${g.secoes.map(s => `<section class="card"><div class="card-h"><div><h2>${E(s.h)}</h2></div></div><ul class="lista-ok">${s.itens.map(i => `<li>${I('check')}<span>${E(i)}</span></li>`).join('')}</ul></section>`).join('')}</div>${fig}</div>`;
 }
 function etica() {
-  return cab('Marca', 'Ética', 'Cole o texto do post, do roteiro ou da legenda. A Libs Production aponta trechos que costumam contrariar o Provimento 205/2021 e o Código de Ética da OAB.') +
+  return cabP('etica', 'Marca', 'Ética', 'Cole o texto do post, do roteiro ou da legenda. A Libs Production aponta trechos que costumam contrariar o Provimento 205/2021 e o Código de Ética da OAB.') +
   `<div class="g12"><section class="card c7"><div class="card-h"><div><h2>Verificador de texto</h2><span class="rot">O resultado aparece enquanto você digita</span></div></div><label class="sr" for="etx">Texto para verificar</label><textarea id="etx" rows="10" placeholder="Cole aqui a legenda, o roteiro ou o texto do post."></textarea><div id="eres" class="eres"></div><p class="muted small" style="margin-top:12px">O verificador procura padrões comuns e não substitui a sua leitura das normas da OAB.</p></section>
     <div class="coluna c5"><section class="card"><div class="card-h"><div><h2>Pode</h2></div></div><ul class="lista-ok">${P.ETICA_PODE.map(x => `<li>${I('check')}<span>${E(x)}</span></li>`).join('')}</ul></section><section class="card"><div class="card-h"><div><h2>Não pode</h2></div></div><ul class="lista-no">${P.ETICA_NAO.map(x => `<li>${I('close')}<span>${E(x)}</span></li>`).join('')}</ul></section></div></div>`;
 }
@@ -840,10 +901,51 @@ const handle = () => { const a = (C.perfil.arroba || '').trim(); return a ? (a.s
 function setK(o, k, v) { const ks = k.split('.'); let x = o; ks.slice(0, -1).forEach((z, i) => { x = x[z] ??= (/^\d+$/.test(ks[i + 1]) ? [] : {}) }); x[ks.at(-1)] = v }
 function dadosMod(tid) { const m = mstate(); if (m.dados?.[tid]) return JSON.parse(JSON.stringify(m.dados[tid])); const base = JSON.parse(JSON.stringify(MC().PACKS[tid])), ov = m.txt[tid] || {}; Object.entries(ov).forEach(([k, v]) => setK(base, k, v)); return base }
 const materializa = tid => { const m = mstate(); m.dados ||= {}; if (!m.dados[tid]) { m.dados[tid] = dadosMod(tid); delete m.txt[tid] } return m.dados[tid] };
+/* ---------- variações de capa, paletas, fontes, destaques e elementos (window.VARIA) ---------- */
+const VA = window.VARIA;
+const CAPA_TIDS = { escritorio:['o1', 'o2', 'o3', 'o4'], atelie:['a1', 'a2', 'a3', 'a4', 'a5', 'a7', 'a8'], classica:['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 's1'] };
+const VAR_COL = col => col === 'classica' ? ['tipo', 'invertida', 'moldura', 'citacao', 'pergunta', 'manchete'] : VA.V.map(v => v.id);
+const VAR_ST_ED = ['foto', 'tipo', 'invertida', 'moldura', 'citacao', 'pergunta'];
+// Variações que um modelo aceita. Editorial no feed: as composições de capa da própria coleção; nos stories: as comuns.
+function variacoesDe(col, tid, d) {
+  if (!VA) return [];
+  if (col === 'editorial') { const s0 = d?.s?.[0]; if (!s0) return []; if (s0.t === 'capa') return COLS.editorial.CAPAS.map(([id, nome]) => ({ id, nome, ed:true }));
+    return s0.t === 'story' && s0.v === 'bastidor' ? [{ id:'nativa', nome:'Original' }, ...VAR_ST_ED.map(id => ({ id, nome:VA.VID[id].nome }))] : [] }
+  if (!(CAPA_TIDS[col] || []).includes(tid)) return [];
+  return [{ id:'nativa', nome:'Original' }, ...VAR_COL(col).map(id => ({ id, nome:VA.VID[id].nome }))];
+}
+const vAtual = (col, st, d) => col === 'editorial' && d?.s?.[0]?.t === 'capa' ? d.s[0].v : (st.v || 'nativa');
+function fontesAlt(id) { const u = id === 'caveat' ? 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap' : VA?.fonteURL(id); if (!u || fontesOk.has(u)) return; fontesOk.add(u); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.append(l) }
+// Identidade com a paleta pronta, as cores personalizadas, o par de fontes e o destaque escolhidos.
+function idtEf(col, idt, st) {
+  let o = idt;
+  if (VA && st.paleta && st.paleta !== 'id') { const c = VA.paleta(idt, col, st.paleta); if (c) o = { ...o, c:{ ...o.c, ...c } } }
+  if (st.cores && Object.keys(st.cores).length) o = comCores(o, st.cores, col);
+  if (VA && st.fonte && VA.FONTES[st.fonte]) { o = { ...o, f:VA.fonte(col, st.fonte, o.f) }; fontesAlt(st.fonte) }
+  if (st.dq && (VA?.DQ_COL[col] || []).includes(st.dq)) { o = { ...o, hl:st.dq }; if (['manuscrita', 'caneta'].includes(st.dq)) fontesAlt('caveat') }
+  return o;
+}
+// Texto da capa para as variações comuns (e as chaves editáveis).
+function dadosCapa(col, idt, d) {
+  const ex = idt.ex || {};
+  if (col === 'editorial') { const s = d.s[0]; return { d:{ tag:d.area || '', titulo:s.pre ? `${s.pre}\n${s.titulo}` : s.titulo, sub:s.sub || '' }, k:{ tag:'area', titulo:s.pre ? '' : 's.0.titulo', sub:'s.0.sub' }, area:d.area || '' } }
+  return { d:{ tag:d.tag || ex.tag || d.area || '', titulo:d.titulo || ex.titulo || '', sub:d.sub || ex.sub || '' }, k:{ tag:'tag', titulo:'titulo', sub:'sub' }, area:d.area || d.tag || ex.tag || '' };
+}
+function capaVar(col, v, idt, st, dc, o = {}) {
+  if (st.dq && ['manuscrita', 'caneta'].includes(idt.hl)) fontesAlt('caveat');
+  return VA.slide(v, { T:VA.fichas(col, idt), d:dc.d, k:o.edit ? dc.k : {}, fotos:fotosEf(), nome:C.perfil.nome, handle:handle(), story:o.story, n:o.n || 1, el:st.el, al:st.al, edit:o.edit, area:dc.area, temFoto:col !== 'classica', hl:idt.hl });
+}
+// Troca a primeira tela pela variação escolhida (quando o modelo tem capa e a variação é comum).
+function comVar(col, tid, sl, ie, st, d, edit) {
+  const v = st.v; if (!VA || !v || v === 'nativa' || !sl.length) return sl;
+  const lv = variacoesDe(col, tid, d); if (!lv.some(x => x.id === v && !x.ed)) return sl;
+  const out = sl.slice(); out[0] = capaVar(col, v, ie, st, dadosCapa(col, ie, d), { story:sl[0].includes(' story '), n:sl.length, edit }); return out;
+}
+const classesEl = (st, col) => `${Object.entries(st.el || {}).filter(([, on]) => on === false).map(([k]) => 'el-sem-' + k).join(' ')}${st.al === 'c' && col === 'classica' ? ' al-c' : ''} `;
 function slidesDe(tid, idt, edit = false) {
-  const st = estDe(tid), aj = `--tk:${st.tk};--fx:${st.fx}%;--fy:${st.fy}%;--fz:${st.fz};`;
-  return MC().slides(tid, { idt:comCores(idt, st.cores), d:dadosMod(tid), edit, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() })
-    .map(h => h.replace('style="', 'style="' + aj).replace('class="mx ', `class="mx ${st.grao ? '' : 'sem-grao '}`));
+  const st = estDe(tid), col = mstate().col, ie = idtEf(col, idt, st), d = dadosMod(tid), aj = `--tk:${st.tk};--fx:${st.fx}%;--fy:${st.fy}%;--fz:${st.fz};`, ce = classesEl(st, col);
+  const sl = comVar(col, tid, MC().slides(tid, { idt:ie, d, edit, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() }), ie, st, d, edit);
+  return sl.map(h => h.replace('style="', 'style="' + aj).replace('class="mx ', `class="mx ${st.grao ? '' : 'sem-grao '}${ce}`));
 }
 const tipoTh = h => h.includes(' story ') ? 'story' : h.includes(' quad ') ? 'quad' : '';
 function modelos() {
@@ -873,24 +975,67 @@ function modelos() {
 function abrirMod(tid) { ed = { tid, foco:document.activeElement }; let el = $('#ed'); if (!el) { el = document.createElement('div'); el.id = 'ed'; document.body.append(el) } document.body.classList.add('travado'); $('#app').inert = true; desenhaEd(); $('.ed-x')?.focus() }
 const CAMPOS_COR = { editorial:[['cl', 'Fundo claro'], ['es', 'Cor de apoio'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']], escritorio:[['bg', 'Fundo'], ['cbg', 'Fundo da capa'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']], classica:[['bg', 'Fundo'], ['cbg', 'Fundo da capa'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']] };
 const camposCor = (col, idt) => (col === 'atelie' ? (COLS.atelie.CAMPOS_COR || CAMPOS_COR.escritorio) : CAMPOS_COR[col]).filter(([k]) => idt.c?.[k] !== undefined);
-function desenhaEd() {
-  const el = $('#ed'); if (!el || !ed) return; const col = mstate().col, t = MC().TPL.find(x => x.id === ed.tid), idt = idtAtual(), st = estDe(ed.tid), cor = comCores(idt, st.cores).c, comFoto = col !== 'classica', edS = col === 'editorial', FE = fotosEf();
-  const prox = C.posts.filter(p => p.status !== 'publicado').slice(0, 40), n = dadosMod(ed.tid).s?.length || slidesDe(ed.tid, idt).length, aberto = el.querySelector('.ed')?.classList.contains('aj-aberto');
+// Painel de ajustes do editor: variação da capa, paletas prontas e cores, elementos, destaque, fontes, texto, foto e acabamento.
+const EL_NOME = { tag:'Etiqueta da área', sub:'Subtítulo', marca:'Nome e @', foto:'Foto', pag:'Página e seta', deco:'Enfeites', selo:'Selo' };
+const EL_NATIVO = { escritorio:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'], classica:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'], atelie:['tag', 'sub', 'marca', 'pag'], editorial:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'] };
+function miniVar(col, tid, idt, st, d, v) {
+  if (v.ed) { const pk = clone(d); pk.s = [v.id === pk.s[0].v ? pk.s[0] : COLS.editorial.capaComo(pk.s[0], v.id, { area:pk.area, nome:C.perfil.nome })]; return COLS.editorial.slides(tid, { idt, d:pk, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() })[0].replace(/ data-foto="[^"]*"/g, '') }
+  const sl = MC().slides(tid, { idt, d, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() }).slice(0, 1);
+  return (v.id === 'nativa' ? sl[0] : capaVar(col, v.id, idt, { ...st, v:v.id }, dadosCapa(col, idt, d), { story:sl[0].includes(' story '), n:2 })).replace(/ data-foto="[^"]*"/g, '');
+}
+function painelAj() {
+  const col = mstate().col, idt = idtAtual(), st = estDe(ed.tid), ie = idtEf(col, idt, st), d = dadosMod(ed.tid), cor = ie.c, comFoto = col !== 'classica', FE = fotosEf();
+  const lv = variacoesDe(col, ed.tid, d), va = vAtual(col, st, d), comum = VA && va !== 'nativa' && !!VA.VID[va] && !(col === 'editorial' && d.s?.[0]?.t === 'capa'), el = st.el || {};
   const rg = (k, rot, min, max, passo, v, suf) => `<label class="ed-rg"><span>${rot}<b data-v="${k}">${Math.round(v * (suf === '%' && max <= 3 ? 100 : 1))}${suf}</b></span><input type="range" min="${min}" max="${max}" step="${passo}" value="${v}" data-est="${k}"></label>`;
+  const chip = (attr, val, rot, on, extra = '') => `<button type="button" class="ed-chip ${on ? 'on' : ''}" data-${attr}="${val}" aria-pressed="${on}" ${extra}>${rot}</button>`;
+  const els = comum ? ['tag', 'sub', 'marca', ...(VA.VID[va].foto === 'opc' && comFoto ? ['foto'] : []), 'pag', 'deco', 'selo'] : EL_NATIVO[col] || [];
+  const ligado = k => k === 'selo' && comum ? (el.selo ?? !!VA.VID[va].selo) : k === 'foto' ? (el.foto ?? comFoto) : el[k] !== false;
+  const fontes = VA?.FONTES_COL[col] || []; fontes.forEach(fontesAlt); fontesAlt('caveat');
+  const alinha = comum || col === 'classica', al = st.al || (comum && VA.VID[va].al) || 'e';
+  const sec = (tit, corpo, extra = '') => `<section class="ed-g ${extra}"><h3>${tit}</h3>${corpo}</section>`;
+  return (lv.length ? sec('Variação da capa', `<div class="ed-vars">${lv.map(v => { const h = miniVar(col, ed.tid, ie, st, d, v), on = v.id === va; return `<button type="button" class="ed-v ${on ? 'on' : ''}" data-edv="${v.id}" aria-pressed="${on}" aria-label="Variação ${E(v.nome)}"><span class="ed-vth ${h.includes(' story ') ? 'st' : ''}">${h}</span><small>${E(v.nome)}</small></button>` }).join('')}</div>`) : '') +
+    sec('Paleta', `<div class="ed-pals">${(VA?.PALETAS || []).map(([id, nome]) => { const on = (st.paleta || 'id') === id && !Object.keys(st.cores || {}).length; return `<button type="button" class="ed-pal ${on ? 'on' : ''}" data-edpal="${id}" aria-pressed="${on}"><span>${VA.amostra(idt, col, id).map(x => `<i style="background:${x}"></i>`).join('')}</span><small>${E(nome)}</small></button>` }).join('')}</div>
+      <details class="ed-mais" ${Object.keys(st.cores || {}).length ? 'open' : ''}><summary>Cores personalizadas</summary><div class="ed-cores">${camposCor(col, idt).map(([k, r]) => `<label title="${r}"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(cor[k] || '') ? cor[k] : '#888888'}" data-cor-ed="${k}"><span>${r}</span></label>`).join('')}${Object.keys(st.cores || {}).length ? '<button class="link" data-edcores>Voltar às cores da paleta</button>' : ''}</div></details>`) +
+    (els.length ? sec('Elementos', `<div class="ed-els">${els.map(k => `<label class="ed-sw"><input type="checkbox" data-edel="${k}" ${ligado(k) ? 'checked' : ''}><span class="ed-sw-i"></span>${EL_NOME[k]}</label>`).join('')}</div>`) : '') +
+    sec('Destaque do título', `<div class="ed-chips">${chip('eddq', '', 'Da identidade', !st.dq)}${(VA?.DQ_COL[col] || []).map(x => chip('eddq', x, `<span class="dq-am dq-${x}">${VA.DQ_NOME[x]}</span>`, st.dq === x)).join('')}</div><p class="ed-nota">Vale para as palavras entre *asteriscos*.</p>`) +
+    sec('Fontes', `<div class="ed-fontes">${chip('edfonte', '', `<b style="font-family:${idt.f.t || idt.f.d}">Aa</b><small>Da identidade</small>`, !st.fonte)}${fontes.map(id => { const F = VA.FONTES[id]; return chip('edfonte', id, `<b style="font-family:${F.t || F.d};font-weight:${F.tw || F.dw};text-transform:${F.tt || F.dt || 'none'}">Aa</b><small>${E(F.nome)}</small>`, st.fonte === id) }).join('')}</div>`) +
+    sec('Texto', `${rg('tk', 'Tamanho do título ', .7, 1.4, .05, st.tk, '%')}${alinha ? `<div class="ed-seg" role="group" aria-label="Alinhamento">${[['e', 'À esquerda'], ['c', 'Centralizado']].map(([k, r]) => chip('edal', k, r, al === k)).join('')}</div>` : ''}`) +
+    (comFoto ? sec('Foto', `${rg('fz', 'Zoom ', 1, 2.5, .05, st.fz, '%')}${rg('fx', 'Horizontal ', 0, 100, 1, st.fx, '%')}${rg('fy', 'Vertical ', 0, 100, 1, st.fy, '%')}<div class="ed-fotos">${['f1', 'f2', 'f3'].map((k, i) => `<label style="background-image:url(${FE[k] || ''})" title="Trocar a foto ${i + 1}"><span>${i + 1}</span><input type="file" accept="image/*" data-upfoto="${k}" class="sr" aria-label="Trocar a foto ${i + 1}"></label>`).join('')}</div>`) : '') +
+    sec('Acabamento', `<label class="ed-sw"><input type="checkbox" data-est="grao" ${st.grao ? 'checked' : ''}><span class="ed-sw-i"></span>Textura de papel</label>`);
+}
+const escalaVth = () => $$('.ed-vth').forEach(b => { if (b.clientWidth && b.firstElementChild) b.firstElementChild.style.transform = `scale(${b.clientWidth / 540})` });
+function redesenhaAj() { const a = $('.ed-aj-c'), sc = $('.ed-aj'); if (!a || !ed) return; const y = sc?.scrollTop || 0, foco = document.activeElement?.closest?.('.ed-aj-c') ? seletorDe(document.activeElement) : null; a.innerHTML = painelAj(); escalaVth(); if (sc) sc.scrollTop = y; ajustaTextos(a); desenhaSlides(); if (foco) $(foco)?.focus({ preventScroll:true }) }
+// Cliques do painel (variação, paleta, destaque, fonte, alinhamento) e do visualizador (trocar visual).
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-edv], [data-edpal], [data-eddq], [data-edfonte], [data-edal], [data-vtroca], [data-vcores], [data-vauto]'); if (!b) return; const d = b.dataset;
+  if (ed && d.edv !== undefined) { const col = mstate().col, dd = dadosMod(ed.tid);
+    if (col === 'editorial' && dd.s?.[0]?.t === 'capa') { const m = materializa(ed.tid); m.s[0] = COLS.editorial.capaComo(m.s[0], d.edv, { area:m.area, nome:C.perfil.nome }); salvar() } else setEst('v', d.edv);
+    return redesenhaAj() }
+  if (ed && d.edpal !== undefined) { const m = mstate(); (m.estilo ||= {})[ed.tid] = { ...estDe(ed.tid), paleta:d.edpal === 'id' ? '' : d.edpal, cores:{} }; salvar(); return redesenhaAj() }
+  if (ed && d.eddq !== undefined) { setEst('dq', d.eddq); return redesenhaAj() }
+  if (ed && d.edfonte !== undefined) { setEst('fonte', d.edfonte); return redesenhaAj() }
+  if (ed && d.edal !== undefined) { setEst('al', d.edal); return redesenhaAj() }
+  const p = vw && C.posts.find(x => x.id === vw.id); if (!p) return; const es = escolhaArte(p); if (!es) return;
+  if (d.vtroca !== undefined) { const L = es.lista; p.arte = { ...(p.arte || {}), v:L[(L.indexOf(es.v) + 1) % L.length] } }
+  if (d.vcores !== undefined) { const ids = ['', ...VA.PALETAS.slice(1).map(x => x[0])], at = ids.indexOf(es.paleta || ''); p.arte = { ...(p.arte || {}), paleta:ids[(at + 1) % ids.length] } }
+  if (d.vauto !== undefined) delete p.arte;
+  const kf = ['vtroca', 'vcores', 'vauto'].find(k => d[k] !== undefined); salvar(); desenhaVw(); ($(`[data-${kf === 'vauto' ? 'vtroca' : kf}]`))?.focus();
+});
+window.addEventListener('resize', () => { if (ed) escalaVth() });
+document.addEventListener('change', e => { const t = e.target; if (!ed || t.dataset?.edel === undefined) return; const st = estDe(ed.tid); setEst('el', { ...(st.el || {}), [t.dataset.edel]:t.checked }); redesenhaAj() });
+function desenhaEd() {
+  const el = $('#ed'); if (!el || !ed) return; const col = mstate().col, t = MC().TPL.find(x => x.id === ed.tid), idt = idtAtual(), edS = col === 'editorial';
+  const prox = C.posts.filter(p => p.status !== 'publicado').slice(0, 40), n = dadosMod(ed.tid).s?.length || slidesDe(ed.tid, idt).length, aberto = el.querySelector('.ed')?.classList.contains('aj-aberto');
   el.innerHTML = `<div class="ed ${aberto ? 'aj-aberto' : ''}" role="dialog" aria-modal="true" aria-label="Editor do modelo ${E(t.nome)}"><div class="ed-h"><button class="ed-x" data-edx aria-label="Fechar o editor">${I('close')}</button><h2>${E(t.nome)}<small>${E(t.desc || '')}</small></h2>
     <select id="ed-idt" aria-label="Identidade">${MC().IDT.map(i => `<option value="${i.id}" ${i.id === idt.id ? 'selected' : ''}>${E(i.nome)}</option>`).join('')}</select>
     ${prox.length ? `<select id="ed-post" aria-label="Preencher com uma peça do cronograma"><option value="">Preencher com uma peça…</option>${prox.map(p => `<option value="${p.id}">${fmt(p.data)} · ${E(p.titulo.slice(0, 60))}</option>`).join('')}</select>` : ''}
     <button class="btn sec ed-mob-aj" data-edaj aria-expanded="${!!aberto}">${I('sliders')}Ajustes</button><button class="btn ghost" data-edreset>${I('refresh')}Restaurar</button><button class="btn" data-edbaixa>${I('download')}<span id="ed-bx">${n > 1 ? 'Baixar tudo (.zip)' : 'Baixar PNG'}</span></button></div>
     <aside class="ed-aj" aria-label="Ajustes"><div class="ed-aj-h"><b>Ajustes</b><button class="btn ghost sq sm" data-edaj aria-label="Fechar os ajustes">${I('close')}</button></div>
-      <div class="ed-g"><small>Cores</small><div class="ed-cores">${camposCor(col, idt).map(([k, r]) => `<label title="${r}"><input type="color" value="${cor[k]}" data-cor-ed="${k}"><span>${r}</span></label>`).join('')}${Object.keys(st.cores).length ? '<button class="link" data-edcores>Voltar às cores da identidade</button>' : ''}</div></div>
-      <div class="ed-g"><small>Texto</small>${rg('tk', 'Tamanho do título ', .7, 1.4, .05, st.tk, '%')}</div>
-      ${comFoto ? `<div class="ed-g"><small>Foto</small>${rg('fz', 'Zoom ', 1, 2.5, .05, st.fz, '%')}${rg('fx', 'Horizontal ', 0, 100, 1, st.fx, '%')}${rg('fy', 'Vertical ', 0, 100, 1, st.fy, '%')}</div>
-      <div class="ed-g"><small>Suas fotos</small><div class="ed-fotos">${['f1', 'f2', 'f3'].map((k, i) => `<label style="background-image:url(${FE[k] || ''})" title="Trocar a foto ${i + 1}"><span>${i + 1}</span><input type="file" accept="image/*" data-upfoto="${k}" class="sr" aria-label="Trocar a foto ${i + 1}"></label>`).join('')}</div></div>` : ''}
-      <div class="ed-g"><small>Acabamento</small><label class="ed-ck"><input type="checkbox" data-est="grao" ${st.grao ? 'checked' : ''}> Textura de papel</label></div>
+      <div class="ed-aj-c">${painelAj()}</div>
     </aside>
     <div class="ed-palco"><p class="ed-dica">${I('pen')}<span>Clique no texto para editar. <b>*asteriscos*</b> destacam${edS ? ', <b>_sublinhados_</b> põem em negrito. Toque na foto para trocar' : ''}.</span><span id="ed-aviso"></span><input type="file" id="ed-foto" accept="image/*" data-upfoto="f1" hidden></p>
     <div class="ed-sl"></div></div></div>`;
-  desenhaSlides();
+  desenhaSlides(); const aj = $('.ed-aj-c'); escalaVth(); if (aj) requestAnimationFrame(() => { escalaVth(); ajustaTextos(aj) });
 }
 function desenhaSlides(manterScroll = true) {
   const box = $('.ed-sl'); if (!box || !ed) return; const sx = manterScroll ? box.scrollLeft : 0, sl = slidesDe(ed.tid, idtAtual(), true), ops = mstate().col === 'editorial' && dadosMod(ed.tid).s;
@@ -913,7 +1058,7 @@ function setEst(k, v) { const m = mstate(); (m.estilo ||= {})[ed.tid] = { ...est
 function fotoDe(f) { return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1080 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', .8)) }; im.onerror = erro; im.src = r.result }; r.onerror = erro; r.readAsDataURL(f) }) }
 function fecharEd() { const f = ed?.foco; ed = null; $('#ed')?.remove(); $('#app').inert = false; document.body.classList.remove('travado'); render(false); setTimeout(() => (f && document.contains(f) ? f : $('[data-mod]'))?.focus?.(), 0) }
 // Diminui o título quando o texto passa do tamanho do slide.
-function ajustaTextos(raiz) { if (COLS.atelie?.ajusta && raiz.querySelector?.('.mx.at')) { try { COLS.atelie.ajusta(raiz) } catch {} } raiz.querySelectorAll('.mx:not(.at)').forEach(sl => {
+function ajustaTextos(raiz) { if (COLS.atelie?.ajusta && raiz.querySelector?.('.mx.at')) { try { COLS.atelie.ajusta(raiz) } catch {} } if (VA && raiz.querySelector?.('.mx.vc')) { try { VA.ajusta(raiz) } catch {} } raiz.querySelectorAll('.mx:not(.at):not(.vc)').forEach(sl => {
   const tk = parseFloat(sl.style.getPropertyValue('--tk')) || 1; if (tk !== 1) sl.querySelectorAll('.mx-t').forEach(t => t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * tk + 'px');
   const ehOf = sl.classList.contains('of'), largo = () => [...sl.querySelectorAll('.mx-t')].find(t => t.scrollWidth > t.clientWidth + (ehOf ? Math.max(14, t.clientWidth * .07) : 1));
   for (let n = 0, l; n < 18 && (l = largo()); n++) l.style.fontSize = parseFloat(getComputedStyle(l).fontSize) * .92 + 'px';
@@ -922,23 +1067,29 @@ function ajustaTextos(raiz) { if (COLS.atelie?.ajusta && raiz.querySelector?.('.
   // Editorial: título que passa da borda de baixo (ou de cima) do slide também encolhe; se não couber, marca o slide.
   if (sl.classList.contains('ex')) { const fora = () => { const r = sl.getBoundingClientRect(), m = r.height * .004; return [...sl.querySelectorAll('.mx-t')].find(t => { const q = t.getBoundingClientRect(); return q.height && (q.bottom > r.bottom + m || q.top < r.top - m) }) };
     let n = 0, l; for (; n < 14 && (l = fora()); n++) l.style.fontSize = parseFloat(getComputedStyle(l).fontSize) * .93 + 'px';
+    // Título que passa por baixo da foto recortada (arco, círculo, polaroide) também encolhe; foto de fundo (mais de 55% do slide) não conta.
+    const r0 = sl.getBoundingClientRect(), fts = [...sl.querySelectorAll('.ex-foto')].map(f => f.getBoundingClientRect()).filter(q => q.width * q.height < r0.width * r0.height * .55 && q.width > 4);
+    const bate = () => [...sl.querySelectorAll('.mx-t')].find(t => [...t.getClientRects()].some(q => fts.some(f => q.right > f.left + 4 && q.left < f.right - 4 && q.bottom > f.top + 4 && q.top < f.bottom - 4)));
+    sl.querySelectorAll('.mx-t').forEach(t => { const mh = parseFloat(getComputedStyle(t).maxHeight); if (mh > 0) for (let k = 0; k < 16; k++) { const fs = parseFloat(getComputedStyle(t).fontSize); if (fs < 26 || t.scrollHeight <= t.clientHeight + fs * .35) break; t.style.fontSize = fs * .92 + 'px' } });
+    sl.querySelectorAll('.ex-dcab').forEach(c => { for (let k = 0; k < 16 && c.scrollHeight > c.clientHeight + 2; k++) c.querySelectorAll('.mx-t').forEach(t => t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * .92 + 'px') });
+    for (let k = 0; fts.length && k < 16 && (l = bate()); k++) { const fs = parseFloat(getComputedStyle(l).fontSize); if (fs < 14) break; l.style.fontSize = fs * .92 + 'px' }
     if (fora()) sl.dataset.longo = 1; else delete sl.dataset.longo } }) }
 function carregaScript(src, global) { return window[global] ? Promise.resolve() : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.append(s) }) }
 async function pngsDe(idxs) {
   await carregaScript('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js', 'htmlToImage');
   const off = document.createElement('div'); off.className = 'ed-off'; off.innerHTML = slidesDe(ed.tid, idtAtual()).filter((_, i) => idxs.includes(i)).join(''); document.body.append(off); ajustaTextos(off);
   await document.fonts.ready; const out = [];
-  try { const fontCSS = await cssFontes(idtAtual());
+  try { const st = estDe(ed.tid), fontCSS = await cssFontes(idtEf(mstate().col, idtAtual(), st), [st.fonte, ['manuscrita', 'caneta'].includes(st.dq) ? 'caveat' : ''].filter(Boolean));
     for (const n of off.children) out.push(await htmlToImage.toBlob(n, { pixelRatio:2, width:n.offsetWidth, height:n.offsetHeight, ...(fontCSS ? { fontEmbedCSS:fontCSS } : { skipFonts:true }), cacheBust:false })) }
   finally { off.remove() }
   return out;
 }
 // Embute só as fontes da identidade (subconjunto latino) para o PNG sair com a tipografia certa.
 const cacheF = {};
-async function cssFontes(idt) {
-  const ck = mstate().col + ':' + idt.id; if (cacheF[ck]) return cacheF[ck];
-  const fams = [idt.f.t, idt.f.d, idt.f.s, idt.f.b, idt.f.n, idt.motivo === 'tech' ? "'IBM Plex Mono'" : ''].filter(Boolean).map(f => f.split(',')[0].replace(/'/g, '').trim());
-  try { const css = await (await fetch(MC().FONTES_URL)).text(), out = [];
+async function cssFontes(idt, extras = []) {
+  const ck = mstate().col + ':' + idt.id + ':' + extras.join(','); if (cacheF[ck]) return cacheF[ck];
+  const fams = [idt.f.t, idt.f.d, idt.f.s, idt.f.b, idt.f.n, idt.motivo === 'tech' ? "'IBM Plex Mono'" : '', extras.includes('caveat') ? "'Caveat'" : ''].filter(Boolean).map(f => f.split(',')[0].replace(/'/g, '').trim());
+  try { const urls = [MC().FONTES_URL, ...extras.map(x => x === 'caveat' ? 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap' : VA?.fonteURL(x)).filter(Boolean)], css = (await Promise.all(urls.map(async u => (await fetch(u)).text()))).join('\n'), out = [];
     for (const m of css.matchAll(/\/\*\s*([\w-]+)\s*\*\/\s*(@font-face\s*\{[^}]+\})/g)) { if (m[1] !== 'latin') continue; const bloco = m[2], fam = (bloco.match(/font-family:\s*'([^']+)'/) || [])[1]; if (!fams.includes(fam)) continue;
       const url = (bloco.match(/url\(([^)]+)\)/) || [])[1]; if (!url) continue;
       const b = await (await fetch(url)).blob(), d = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b) });
@@ -969,8 +1120,8 @@ function tendencias() {
   const pf = C.perfil, a = AREA[pf.principal], av = areaVir && pf.areas.includes(areaVir) ? areaVir : pf.principal, sinais = ['todos', ...new Set(TD.VIRAIS.map(v => v.sinal))];
   const lista = TD.VIRAIS.map((v, i) => ({ v, i })).filter(({ v }) => fVir === 'todos' || v.sinal === fVir), usadas = new Set(C.posts.map(p => p.ideia));
   return cab('Criação', 'Tendências', 'O que mais aparece, engaja e circula nos perfis de advocacia, em formatos prontos para o seu cronograma.') +
-  `<section class="card tend-hero" style="margin-bottom:16px"><span class="rot" style="color:inherit;opacity:.6">O que a análise mostrou</span><h2 style="margin-top:8px">Conteúdo útil, dito em poucas palavras, do jeito que as pessoas falam.</h2><p>${E(TD.ANALISE.resumo)}</p></section>
-  <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>8 padrões dos posts que mais circulam</h2></div></div><div class="achados">${TD.ANALISE.achados.map((x, i) => `<div class="achado"><i>${String(i + 1).padStart(2, '0')}</i><b>${E(x.t)}</b><span>${E(x.d)}</span></div>`).join('')}</div></section>
+  `<section class="card tend-hero" style="margin-bottom:16px"><div class="hero-l"><div><span class="rot">O que a análise mostrou</span><h2 style="margin-top:8px">Conteúdo útil, dito em poucas palavras, do jeito que as pessoas falam.</h2><p>${E(TD.ANALISE.resumo)}</p></div>${boneco('ideia', 'vivo')}</div></section>
+  <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>8 padrões dos posts que mais circulam</h2></div></div><div class="achados">${TD.ANALISE.achados.map((x, i) => `<div class="achado"><b>${E(x.t)}</b><span>${E(x.d)}</span></div>`).join('')}</div></section>
   <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>Escolha o formato pelo resultado que você quer</h2><span class="rot">Toque para filtrar os formatos abaixo</span></div></div><div class="sinais">${TD.ANALISE.sinais.map(x => `<button class="sinal" data-fvir="${E(x.k)}" data-rola="1" aria-pressed="${fVir === x.k}"><b>${E(PLURAL_SINAL[x.k] || 'Mais ' + x.k.toLowerCase())}</b><span>${E(x.d)}</span></button>`).join('')}</div></section>
   <section class="card" style="margin-bottom:16px" id="virais"><div class="card-h"><div><h2>${TD.VIRAIS.length} formatos que viralizam</h2><span class="rot">Exemplos com temas de ${E(a.nome)}</span></div></div>
     <div class="chips" style="margin-bottom:16px">${sinais.map(k => `<button class="chip" data-fvir="${E(k)}" aria-pressed="${fVir === k}">${k === 'todos' ? 'Todos' : E(k)}</button>`).join('')}</div>
@@ -979,7 +1130,7 @@ function tendencias() {
         <div class="acoes"><button class="btn sm sec" data-addideia="${id}">${I('plus')}${usadas.has(id) ? 'De novo' : 'Cronograma'}</button><button class="btn sm ghost" data-verideia="${id}">Estrutura</button></div></article>` }).join('')}</div></section>
   <section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>Ideias com potencial por área</h2><span class="rot">Também estão no <a href="#ideias" class="link" style="min-height:0">Banco de ideias</a></span></div></div>
     <div class="chips" style="margin-bottom:14px">${pf.areas.map(z => `<button class="chip" data-varea="${z}" aria-pressed="${z === av}">${dot(z)}${E(AREA[z].nome)}</button>`).join('')}</div>
-    <div class="av-lista">${(TD.AREA_VIRAIS[av] || []).map((z, i) => { const id = `va:${av}:${i}`; return `<div class="av-it"><span class="num-i">${String(i + 1).padStart(2, '0')}</span><b>${E(z[0])}</b>${chipF(z[1])}<small class="muted">${P.PILARES[z[2]].nome}</small><span class="acoes"><button class="btn sm sec" data-addideia="${id}" aria-label="Pôr no cronograma: ${E(z[0])}">${I('plus')}</button><button class="btn sm ghost" data-verideia="${id}">Roteiro</button></span></div>` }).join('')}</div></section>
+    <div class="av-lista">${(TD.AREA_VIRAIS[av] || []).map((z, i) => { const id = `va:${av}:${i}`; return `<div class="av-it"><b>${E(z[0])}</b>${chipF(z[1])}<small class="muted">${P.PILARES[z[2]].nome}</small><span class="acoes"><button class="btn sm sec" data-addideia="${id}" aria-label="Pôr no cronograma: ${E(z[0])}">${I('plus')}</button><button class="btn sm ghost" data-verideia="${id}">Roteiro</button></span></div>` }).join('')}</div></section>
   <section class="card"><div class="card-h"><div><h2>Ritmo que faz crescer</h2></div></div><ul class="ritmo">${TD.ANALISE.ritmo.map(x => `<li>${I('check')}<span>${E(x)}</span></li>`).join('')}</ul></section>`;
 }
 const usoBytes = () => { try { let t = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); t += (k.length + (localStorage.getItem(k) || '').length) * 2 } return t } catch { return 0 } };
@@ -1029,10 +1180,11 @@ function desenhaVw() {
       <span class="sl-rot">${E(t.rot)}</span><div class="sl-t">${i === 0 ? destaca(princ.replace(/^“|”$/g, '')) : E(princ.replace(/^“|”$/g, ''))}</div>${mini ? '' : `<div class="sl-r">${resto.map(l => `<p class="${/^\[.*\]$/.test(l) ? 'ph' : ''}">${E(l)}</p>`).join('')}</div>`}
       <span class="sl-pg">${i + 1}/${out.length}</span>${i === 0 && p.formato === 'carrossel' && !mini ? '<span class="sl-arr">Arrasta →</span>' : ''}</div>` };
   const leg = legDe(p);
-  $('#modal').innerHTML = `<div class="vw" role="dialog" aria-modal="true" aria-labelledby="vw-tit-l">
-    <div class="vw-palco"><div class="vw-top"><div class="seg" role="group" aria-label="Modo">${[['ver', 'Visualizar', 'eye'], ['editar', 'Editar roteiro', 'pen']].map(([k, l, ic]) => `<button data-vmodo="${k}" aria-pressed="${vw.modo === k}">${I(ic)}${l}</button>`).join('')}</div><span class="rot">${vw.modo === 'ver' ? `Tela ${vw.slide + 1} de ${out.length}` : p.roteiro ? 'Roteiro personalizado' : 'Roteiro do modelo'}</span></div>
+  const jaVw = !!$('#modal .vw'), trocou = vw.slideAnt !== vw.slide; vw.slideAnt = vw.slide;
+  $('#modal').innerHTML = `<div class="vw ${jaVw ? 'ja' : ''}" role="dialog" aria-modal="true" aria-labelledby="vw-tit-l">
+    <div class="vw-palco"><div class="vw-top"><div class="seg" role="group" aria-label="Modo">${[['ver', 'Visualizar', 'eye'], ['editar', 'Editar roteiro', 'pen']].map(([k, l, ic]) => `<button data-vmodo="${k}" aria-pressed="${vw.modo === k}">${I(ic)}${l}</button>`).join('')}</div><span class="rot">${vw.modo === 'ver' ? `Tela ${vw.slide + 1} de ${out.length}` : p.roteiro ? 'Roteiro personalizado' : 'Roteiro do modelo'}</span>${usaArte && vw.modo === 'ver' ? `<div class="vw-visual" role="group" aria-label="Visual da peça"><button class="btn sm sec" data-vtroca title="Percorre as composições de capa desta peça">${I('spark')}Trocar visual</button><button class="btn sm ghost" data-vcores title="Percorre as paletas prontas">${I('palette')}Cores</button>${p.arte ? `<button class="btn sm ghost" data-vauto title="Volta à escolha automática do cronograma">${I('refresh')}Automático</button>` : ''}</div>` : ''}</div>
       ${vw.modo === 'editar' ? `<div class="vw-edit"><label class="sr" for="vw-rot">Roteiro</label><textarea id="vw-rot">${E(rotDe(p))}</textarea><div class="acoes"><button class="btn sm sec" data-copyel="vw-rot">${I('copy')}Copiar roteiro</button>${p.roteiro ? `<button class="btn sm ghost" data-regen>${I('refresh')}Voltar ao roteiro do modelo</button>` : ''}<span class="muted small">Linhas em branco separam as telas.</span></div></div>` :
-      `<div class="vw-slide"><button class="vw-arr" data-sl="-1" aria-label="Tela anterior" ${vw.slide ? '' : 'disabled'}>${I('left')}</button>${slideHTML(s, vw.slide)}<button class="vw-arr" data-sl="1" aria-label="Próxima tela" ${ultimo ? 'disabled' : ''}>${I('right')}</button></div>
+      `<div class="vw-slide ${trocou ? 'troca' : ''}"><button class="vw-arr" data-sl="-1" aria-label="Tela anterior" ${vw.slide ? '' : 'disabled'}>${I('left')}</button>${slideHTML(s, vw.slide)}<button class="vw-arr" data-sl="1" aria-label="Próxima tela" ${ultimo ? 'disabled' : ''}>${I('right')}</button></div>
       <div class="vw-thumbs" role="group" aria-label="Telas">${out.map((t, i) => `<button class="vw-th ${i === vw.slide ? 'on' : ''} ${vert ? 'vert' : ''}" data-slg="${i}" aria-label="Tela ${i + 1}" ${i === vw.slide ? 'aria-current="true"' : ''}>${slideHTML(t, i, true)}</button>`).join('')}</div>`}</div>
     <aside class="vw-painel"><div class="vw-p-top"><span class="rot">${chipF(p.formato)}<span>Semana ${p.semana + 1}</span></span><button class="vw-x" data-vfechar aria-label="Fechar a peça">${I('close')}</button></div>
       <div class="vw-corpo"><span class="sr" id="vw-tit-l">Peça: ${E(p.titulo)}</span><label class="sr" for="vw-tit">Título</label><textarea class="vw-tit" id="vw-tit" rows="2">${E(p.titulo)}</textarea>
@@ -1085,7 +1237,7 @@ function remarca(p, data, msg = true) {
 /* ---------- janelas ---------- */
 function modal(html, cls = '') {
   const aberto = !!$('#modal').innerHTML, sel = aberto ? seletorDe(document.activeElement) : null; if (!aberto) abreCamada();
-  $('#modal').innerHTML = `<div class="ov" data-ov><div class="mbox ${cls}" role="dialog" aria-modal="true" aria-labelledby="m-tit"><button class="vw-x mbox-x" data-mfechar aria-label="Fechar">${I('close')}</button>${html}</div></div>`;
+  $('#modal').innerHTML = `<div class="ov ${aberto ? 'ja' : ''}" data-ov><div class="mbox ${cls}" role="dialog" aria-modal="true" aria-labelledby="m-tit"><button class="vw-x mbox-x" data-mfechar aria-label="Fechar">${I('close')}</button>${html}</div></div>`;
   const alvo = (sel && $('#modal ' + sel)) || $('#modal [autofocus]') || $('#modal .mbox-x'); alvo?.focus({ preventScroll:true });
 }
 function fecharModal(semRender = false) { cmd = null; $('#modal').innerHTML = ''; if (!semRender) render(false); fechaCamada() }
@@ -1103,7 +1255,7 @@ function mostrarEtica(txt, alvo) {
 }
 const CAMPOS_MET = [['seguidores', 'Seguidores'], ['alcance', 'Alcance da semana'], ['salvos', 'Salvamentos'], ['compart', 'Compartilhamentos'], ['visitas', 'Visitas ao perfil'], ['mensagens', 'Mensagens recebidas']];
 function regMet(pre = {}, nota = '') {
-  modal(`<span class="eyebrow"><i></i>Analytics</span><h2 class="m-t" id="m-tit">Registrar semana</h2><p class="muted">Copie os números de Insights do Instagram, sempre no mesmo dia da semana.</p>
+  modal(`<span class="eyebrow">Analytics</span><h2 class="m-t" id="m-tit">Registrar semana</h2><p class="muted">Copie os números de Insights do Instagram, sempre no mesmo dia da semana.</p>
     <form id="fmet" class="fmet"><label class="campo">Último dia da semana<input type="date" name="data" value="${pre.data || iso(hoje())}" required></label>${CAMPOS_MET.map(([k, l]) => `<label class="campo">${l}<input type="number" min="0" name="${k}" inputmode="numeric" value="${pre[k] ?? ''}" required></label>`).join('')}${nota ? `<div class="nota">${I('spark')}<span>${nota}</span></div>` : ''}<div class="acoes"><button class="btn">${I('check')}Salvar semana <em>+30 XP</em></button></div></form>`);
   $('#fmet input[name="seguidores"]')?.focus();
 }
@@ -1148,7 +1300,8 @@ function execCmd(i) { const x = cmd?.l?.[i]; if (!x) return; fecharModal(true); 
 /* ---------- ajuda e contas ---------- */
 function ajuda() {
   const K = MAC ? '⌘' : 'Ctrl';
-  modal(`<span class="eyebrow"><i></i>Central de ajuda</span><h2 class="m-t" id="m-tit">Como usar a Libs Production</h2><p class="muted">Respostas curtas para as dúvidas mais comuns.</p>
+  const bAj = boneco('professor_livro', 'vivo');
+  modal(`<div class="${bAj ? 'm-cab' : ''}">${bAj}<div><span class="eyebrow">Central de ajuda</span><h2 class="m-t" id="m-tit">Como usar a Libs Production</h2><p class="muted">Respostas curtas para as dúvidas mais comuns.</p></div></div>
     <div class="ajuda">${[['Por onde começo?', '<p>Siga os primeiros passos do Início: escolha o estilo das artes, copie uma bio e abra a primeira peça. A missão do dia mostra a próxima tarefa.</p>'],
       ['Como mudo a data de uma peça?', '<p>No computador, arraste a peça no Cronograma. No celular, use a visão <b>Lista</b> e troque a data direto, ou abra a peça e toque em “+1 dia”, “+1 semana” ou “Próximo dia livre”.</p>'],
       ['Apaguei sem querer. E agora?', '<p>Depois de apagar uma peça ou uma semana de números, aparece “Desfazer” no aviso do rodapé por alguns segundos. Ao refazer o plano, também dá para desfazer.</p>'],
@@ -1160,7 +1313,7 @@ function ajuda() {
 }
 function modalContas() {
   const l = S.contas.filter(c => c.perfil);
-  modal(`<span class="eyebrow"><i></i>Contas</span><h2 class="m-t" id="m-tit">Trocar de conta</h2><div class="contas-l">${l.map(c => `<button class="${c.id === C.id ? 'on' : ''}" data-conta="${c.id}" ${c.id === C.id ? 'aria-current="true"' : ''}>${av(c)}<span><strong>${E(c.perfil.marca || c.perfil.nome)}</strong><small>${E(c.perfil.arroba || 'sem @')} · ${c.posts.length} peças</small></span>${c.id === C.id ? `<span class="on-dot on">Aberta</span>` : I('right')}</button>`).join('')}</div>
+  modal(`<span class="eyebrow">Contas</span><h2 class="m-t" id="m-tit">Trocar de conta</h2><div class="contas-l">${l.map(c => `<button class="${c.id === C.id ? 'on' : ''}" data-conta="${c.id}" ${c.id === C.id ? 'aria-current="true"' : ''}>${av(c)}<span><strong>${E(c.perfil.marca || c.perfil.nome)}</strong><small>${E(c.perfil.arroba || 'sem @')} · ${c.posts.length} peças</small></span>${c.id === C.id ? `<span class="on-dot on">Aberta</span>` : I('right')}</button>`).join('')}</div>
     <div class="acoes" style="margin-top:16px"><button class="btn sec" data-acao="novaconta">${I('plus')}Adicionar conta</button><a class="btn ghost" href="#contas">Gerenciar contas</a></div>`);
 }
 
@@ -1193,8 +1346,8 @@ const TIT = { inicio:'Início', cronograma:'Cronograma', carrosseis:'Carrosséis
 function aplicaTema() { const t = S.tema || 'auto'; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t }
 function telaEntrar(msg = '') {
   aplicaCor(CORES[0]);
-  $('#app').innerHTML = `<div class="entrar-lado"><div class="entrar-arte"><span class="entrar-grade" aria-hidden="true"></span><span class="wordmark">libs <i>production</i><small>PratFlix</small></span><blockquote>Conteúdo jurídico com <em>constância</em>, método e ética.</blockquote><span class="rot">Cronograma de 6 meses · 1.000 ideias · artes na sua identidade</span></div>
-    <div class="entrar-form"><div class="intro"><span class="eyebrow"><i></i>Entrar</span><h1>Entre com o seu e-mail da PratFlix</h1><p>É ele que guarda o seu cronograma, as suas ideias e os seus modelos neste navegador.</p>
+  $('#app').innerHTML = `<div class="entrar-lado"><div class="entrar-arte"><span class="entrar-grade" aria-hidden="true"></span><span class="wordmark">libs <i>production</i><small>PratFlix</small></span><div class="entrar-meio"><div><blockquote>Conteúdo jurídico com constância, método e ética.</blockquote><span class="rot">Cronograma de 6 meses, 1.000 ideias e artes na sua identidade</span></div>${boneco('bem_vindo', 'pula')}</div></div>
+    <div class="entrar-form"><div class="intro"><span class="eyebrow">Entrar</span><h1>Entre com o seu e‑mail da PratFlix</h1><p>É ele que guarda o seu cronograma, as suas ideias e os seus modelos neste navegador.</p>
     <form id="fentrar" class="entrar-f" novalidate><label class="sr" for="w-email">E-mail da PratFlix</label><input id="w-email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required aria-describedby="entrar-msg"><button class="btn lg" type="submit">Entrar ${I('arrow')}</button></form>
     <p class="entrar-msg" id="entrar-msg" role="alert">${E(msg)}</p><small class="entrar-ps">A Libs Production faz parte da plataforma PratFlix, para alunos.</small></div></div></div>`;
   setTimeout(() => $('#w-email')?.focus(), 50);
@@ -1215,8 +1368,65 @@ function render(topo = true) {
   if (soProduzir() && (h === 'insights' || h === 'analytics')) { h = 'inicio'; history.replaceState(null, '', '#inicio') }
   rota = PAGS[h] ? h : 'inicio';
   const y = window.scrollY; shell(PAGS[rota]()); document.title = `${TIT[rota]} · Libs Production`; window.scrollTo(0, topo ? 0 : y);
-  document.body.classList.remove('menu-aberto'); verificaGanhos();
+  document.body.classList.remove('menu-aberto'); verificaGanhos(); movimento();
 }
+/* ---------- movimento (só CSS + um pouco de JS; tudo desligado em prefers-reduced-motion) ---------- */
+const semMov = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rotaAnim = null, ioEntra = null;
+const indPos = {};
+// Indicador que desliza até o item ativo (barra lateral, botões segmentados e abas).
+function indicador(key, cont, ativo, animar) {
+  if (!cont || !ativo || !ativo.offsetWidth) return;
+  let ind = cont.querySelector(':scope > .ind'); if (!ind) { ind = document.createElement('span'); ind.className = 'ind'; ind.setAttribute('aria-hidden', 'true'); cont.prepend(ind) }
+  cont.classList.add('com-ind');
+  const aba = cont.classList.contains('tabs'), alvo = { x:ativo.offsetLeft, y:aba ? ativo.offsetTop + ativo.offsetHeight - 3 : ativo.offsetTop, w:ativo.offsetWidth, h:ativo.offsetHeight };
+  const pos = q => { ind.style.transform = `translate(${q.x}px, ${q.y}px)`; ind.style.width = q.w + 'px'; if (!aba) ind.style.height = q.h + 'px' };
+  const ant = indPos[key];
+  if (animar && ant && !semMov()) { ind.style.transition = 'none'; pos(ant); void ind.offsetWidth; ind.style.transition = ''; pos(alvo) } else { ind.style.transition = 'none'; pos(alvo); void ind.offsetWidth; ind.style.transition = '' }
+  indPos[key] = alvo;
+}
+function deslizantes(animar = true) {
+  const nav = $('.side-nav'); indicador('nav', nav, nav?.querySelector('.nav.on'), animar);
+  $$('#conteudo .seg:not(.dens)').forEach((s, i) => indicador(`${rota}.seg${i}`, s, s.querySelector('[aria-pressed="true"]'), animar));
+  $$('#conteudo .tabs').forEach((s, i) => indicador(`${rota}.tab${i}`, s, s.querySelector('[aria-selected="true"]'), animar));
+}
+window.addEventListener('resize', () => deslizantes(false));
+document.fonts?.ready?.then(() => deslizantes(false));
+// Entrada em cascata dos blocos da página e números que contam até o valor.
+const GRADES = '.g2, .g3, .g4, .g12, .grade, .ideias, .kanban, .agenda, .fases, .badges, .mods, .meus, .virais, .achados, .estr, .glist, .idts';
+function entrada() {
+  const pg = $('#conteudo'); if (!pg) return; pg.classList.add('entra');
+  ioEntra?.disconnect();
+  ioEntra = new IntersectionObserver(es => { let k = 0; es.forEach(en => { if (!en.isIntersecting) return; const el = en.target; ioEntra.unobserve(el); el.style.setProperty('--i', Math.min(k++, 10)); el.classList.add('v'); setTimeout(() => { el.classList.remove('st-a', 'v'); el.style.removeProperty('--i') }, 2600) }) }, { rootMargin:'0px 0px -6% 0px' });
+  const els = []; [...pg.children].forEach(c => { if (c.matches(GRADES)) els.push(...c.children); else els.push(c) });
+  els.forEach(el => { el.classList.add('st-a'); ioEntra.observe(el) });
+  setTimeout(() => $$('#conteudo .st-a:not(.v)').forEach(el => el.classList.remove('st-a')), 4000);
+  $$('#conteudo [data-cnt]').forEach(el => { const fim = +el.dataset.cnt; if (!isFinite(fim) || Math.abs(fim) < 2) return; const t0 = performance.now() + 250, dur = 1100; el.textContent = num(0);
+    (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - (1 - k) ** 3; el.textContent = num(Math.round(fim * e)); if (k < 1) requestAnimationFrame(f) })(performance.now()) });
+}
+function movimento() {
+  const nova = rota !== rotaAnim; rotaAnim = rota;
+  deslizantes(true);
+  if (nova && !semMov()) entrada();
+  marcaArtes();
+}
+// Brilho de carregamento nas artes: some quando a arte já foi escalada ao cartão.
+function marcaArtes() {
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.arte:not(.pronta)').forEach(a => { if (a.firstElementChild?.style.transform) a.classList.add('pronta') })));
+}
+new MutationObserver(() => marcaArtes()).observe($('#modal'), { childList:true });
+document.fonts?.addEventListener?.('loadingdone', () => marcaArtes());
+// Inclinação 3D das capas sob o mouse.
+let tiltEl = null;
+const soltaTilt = () => { if (!tiltEl) return; tiltEl.classList.remove('inclina'); tiltEl.style.removeProperty('--rx'); tiltEl.style.removeProperty('--ry'); tiltEl = null };
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || semMov()) return;
+  const card = e.target.closest?.('.gcard, .pc-item, .foco-capa, .mod, .est'), alvo = card?.querySelector('.capa, .par, .th');
+  if (alvo !== tiltEl) soltaTilt(); if (!alvo) return;
+  const r = alvo.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+  alvo.classList.add('inclina'); alvo.style.setProperty('--rx', `${(-py * 9).toFixed(2)}deg`); alvo.style.setProperty('--ry', `${(px * 11).toFixed(2)}deg`); tiltEl = alvo;
+}, { passive:true });
+document.addEventListener('mouseleave', soltaTilt); window.addEventListener('scroll', soltaTilt, { passive:true });
 window.addEventListener('hashchange', () => { if (ed) { ed = null; $('#ed')?.remove(); fechaCamada() } if (vw) fecharVw(true); else if ($('#modal').innerHTML) fecharModal(true); render(); $('#conteudo')?.focus({ preventScroll:true }) });
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if ((S.tema || 'auto') === 'auto' && $('.side')) render(false) });
 
@@ -1293,7 +1503,7 @@ document.addEventListener('click', e => {
   if (d.acao === 'novaconta') { if ($('#modal').innerHTML) fecharModal(true); wiz = { passo:0, d:{}, vistoIntro:true }; onboarding('conta'); return }
   if (d.corconta) { const c = S.contas.find(x => x.id === d.corconta); c.cor = d.k; if (c === C) C.flags.identidade = true; salvar(); render(false); $(`[data-corconta="${d.corconta}"][data-k="${d.k}"]`)?.focus(); return }
   if (d.delconta) { const c = S.contas.find(x => x.id === d.delconta);
-    return modal(`<span class="eyebrow"><i></i>Contas</span><h2 class="m-t" id="m-tit">Remover ${E(c.perfil.marca || c.perfil.nome)}?</h2><p class="muted">O plano, as peças e os números desta conta saem deste navegador. Dá para desfazer logo depois.</p><div class="acoes fim"><button class="btn ghost" data-mfechar>Cancelar</button><button class="btn perigo" data-delconta2="${c.id}">${I('trash')}Remover conta</button></div>`) }
+    return modal(`<span class="eyebrow">Contas</span><h2 class="m-t" id="m-tit">Remover ${E(c.perfil.marca || c.perfil.nome)}?</h2><p class="muted">O plano, as peças e os números desta conta saem deste navegador. Dá para desfazer logo depois.</p><div class="acoes fim"><button class="btn ghost" data-mfechar>Cancelar</button><button class="btn perigo" data-delconta2="${c.id}">${I('trash')}Remover conta</button></div>`) }
   if (d.delconta2) { const i = S.contas.findIndex(c => c.id === d.delconta2), [c] = S.contas.splice(i, 1), eraAtual = C.id === c.id; if (eraAtual) { C = S.contas.find(x => x.perfil) || S.contas[0]; S.atual = C.id } salvar(); fecharModal();
     toast('Conta removida.', 'trash', { rot:'Desfazer', fn:() => { S.contas.splice(i, 0, c); if (eraAtual) { C = c; S.atual = c.id } salvar(); render(false) } }); return }
   if (d.mover) { const p = C.posts.find(x => x.id === d.mover), i = Math.max(0, Math.min(5, STI[p.status] + +d.d)); p.status = STATUS[i].id; salvar(); if (+d.d > 0) toast(`${STATUS[i].nome}! +${PTS[STATUS[i].id] - PTS[STATUS[i - 1].id]} XP`, 'bolt'); if (i === 5 && +d.d > 0) confete(); if (innerWidth < 1024 && rota === 'producao') etapaMob = p.status; render(false); return }
@@ -1321,7 +1531,7 @@ document.addEventListener('click', e => {
   if (d.per) { perA = +d.per; render(false); $(`[data-per="${d.per}"]`)?.focus(); return }
   if (d.abarot) { abaRot = d.abarot; render(false); $(`[data-abarot="${d.abarot}"]`)?.focus(); return }
   if (d.estr) { const fake = novoPost({ ideia:`${C.perfil.principal}:0:${{ carrossel:'passo', reels:'mito', 'reels-texto':'mito', post:'quando', stories:'caixa', live:'live', youtube:'longo' }[d.estr]}`, area:C.perfil.principal, formato:d.estr, titulo:'', pilar:'educar' });
-    return modal(`<span class="eyebrow"><i></i>Estrutura</span><h2 class="m-t" id="m-tit">${P.FORMATOS[d.estr].nome}</h2><p class="muted">${P.FORMATOS[d.estr].dur}</p><pre class="pre">${E(roteiro(fake))}</pre>`) }
+    return modal(`<span class="eyebrow">Estrutura</span><h2 class="m-t" id="m-tit">${P.FORMATOS[d.estr].nome}</h2><p class="muted">${P.FORMATOS[d.estr].dur}</p><pre class="pre">${E(roteiro(fake))}</pre>`) }
   if (d.abaest) { abaEst = d.abaest; render(false); $(`[data-abaest="${d.abaest}"]`)?.focus(); return }
   if (d.delmet) { const r = C.metricas.find(m => m.data === d.delmet); C.metricas = C.metricas.filter(m => m !== r); salvar(); render(false); toast(`Semana de ${fmt(r.data)} apagada.`, 'trash', { rot:'Desfazer', fn:() => { C.metricas.push(r); salvar(); render(false) } }); return }
   if (d.tema) { S.tema = d.tema; salvar(); render(false); $(`[data-tema="${d.tema}"]`)?.focus(); return }
@@ -1331,7 +1541,7 @@ document.addEventListener('click', e => {
   if (d.acao === 'ics') return baixar('libs-production-agenda.ics', ics(), 'text/calendar');
   if (d.acao === 'modoproduzir') { C.perfil.modo = 'produzir'; salvar(); location.hash = 'inicio'; render(); toast('Modo produzir: as telas de números ficaram escondidas. Dá para voltar em Ajustes.', 'pen'); return }
   if (d.acao === 'modocompleto') { C.perfil.modo = 'completo'; salvar(); render(false); toast('Insights e Analytics de volta ao menu.', 'chart'); return }
-  if (d.acao === 'colarmet') return modal(`<span class="eyebrow"><i></i>Analytics</span><h2 class="m-t" id="m-tit">Colar a resposta da IA</h2><p class="muted">Cole as linhas que a IA devolveu. Você confere os números antes de salvar.</p><label class="sr" for="colamet">Resposta da IA</label><textarea id="colamet" rows="9" placeholder="data: 08/11/2026&#10;seguidores: 548&#10;alcance: 5,2 mil&#10;…"></textarea><div class="acoes" style="margin-top:14px"><button class="btn" data-acao="lercolado">${I('check')}Conferir os números</button></div>`);
+  if (d.acao === 'colarmet') return modal(`<span class="eyebrow">Analytics</span><h2 class="m-t" id="m-tit">Colar a resposta da IA</h2><p class="muted">Cole as linhas que a IA devolveu. Você confere os números antes de salvar.</p><label class="sr" for="colamet">Resposta da IA</label><textarea id="colamet" rows="9" placeholder="data: 08/11/2026&#10;seguidores: 548&#10;alcance: 5,2 mil&#10;…"></textarea><div class="acoes" style="margin-top:14px"><button class="btn" data-acao="lercolado">${I('check')}Conferir os números</button></div>`);
   if (d.acao === 'lercolado') { const r = lerColado($('#colamet').value), achou = CAMPOS_MET.filter(([k]) => r[k] !== undefined).length;
     if (!achou) return toast('Não encontrei os números. Confira o texto colado.', 'close');
     return regMet(r, `${achou} de 6 números encontrados na resposta. Confira e complete antes de salvar.`) }
@@ -1360,7 +1570,7 @@ document.addEventListener('change', e => {
   if (t.id === 'w-corlivre') { lerWiz(); wiz.d.cor = t.value; desenhaWiz(); return }
   if (t.id === 'corlivre') { C.cor = t.value; C.flags.identidade = true; salvar(); render(false); return }
   if (t.id === 'imp') { const f = t.files[0]; if (!f) return; f.text().then(txt => { const r = validaImport(txt); t.value = ''; if (!r) return toast('Arquivo inválido. Use um arquivo exportado pela Libs Production.', 'close', null, 5000); impPend = r; const np = r.contas.reduce((s, c) => s + c.posts.length, 0);
-    modal(`<span class="eyebrow"><i></i>Importar</span><h2 class="m-t" id="m-tit">Importar ${r.contas.length} ${r.contas.length === 1 ? 'conta' : 'contas'}?</h2><p class="muted">O arquivo tem ${r.contas.map(c => E(c.perfil.marca || c.perfil.nome)).join(', ')}, com ${np} peças no total. Os dados atuais ficam guardados como cópia antes da troca.</p><div class="acoes fim" style="margin-top:20px"><button class="btn ghost" data-mfechar>Cancelar</button><button class="btn sec" data-acao="impjunta">Juntar às contas atuais</button><button class="btn" data-acao="impsub">Substituir tudo</button></div>`) }) }
+    modal(`<span class="eyebrow">Importar</span><h2 class="m-t" id="m-tit">Importar ${r.contas.length} ${r.contas.length === 1 ? 'conta' : 'contas'}?</h2><p class="muted">O arquivo tem ${r.contas.map(c => E(c.perfil.marca || c.perfil.nome)).join(', ')}, com ${np} peças no total. Os dados atuais ficam guardados como cópia antes da troca.</p><div class="acoes fim" style="margin-top:20px"><button class="btn ghost" data-mfechar>Cancelar</button><button class="btn sec" data-acao="impjunta">Juntar às contas atuais</button><button class="btn" data-acao="impsub">Substituir tudo</button></div>`) }) }
 });
 document.addEventListener('input', e => {
   const t = e.target;

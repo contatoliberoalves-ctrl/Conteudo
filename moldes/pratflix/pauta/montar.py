@@ -10,7 +10,7 @@ base = (src / 'index.html').read_text(encoding='utf-8')
 # PAUTA_SEM=atelie monta sem uma coleção (ex.: para testar o app sem ela).
 sem = {x.strip() for x in os.environ.get('PAUTA_SEM', '').split(',') if x.strip()}
 opc = lambda l: [f for f in l if (src / f).exists() and f.rsplit('.', 1)[0] not in sem]
-css = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['style.css', 'modelos.css', 'estudio.css', 'escritorio.css', 'atelie.css']))
+css = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['style.css', 'modelos.css', 'estudio.css', 'escritorio.css', 'atelie.css', 'editor.css']))
 js = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['areas.js', 'conteudo.js', 'modelos.js', 'estudio.js', 'escritorio.js', 'atelie.js', 'tendencias.js', 'app.js']))
 
 def monta(pasta, fotos, boneco=None):

@@ -156,6 +156,39 @@ function vars(idt) {
   return `--cl:${c.cl};--es:${c.es};--ink:${c.ink};--on:${c.on};--ac:${c.ac};--ac2:${c.ac2};--ac3:${c.ac3};--pa:${c.pa};--aon:${c.aon};--hcl:${c.hcl};--hce:${c.hce};--hca:${c.hca};--d:${f.d};--dw:${f.dw};--dl:${f.dl};--dlh:${f.dlh};--dt:${f.dt};--fs:${f.s};--sk:${f.sk};--b:${f.b};--n:${f.n};--sit:${f.it ? 'italic' : 'normal'}`;
 }
 
+
+/* ---------- troca da composição da capa (variações) ---------- */
+const CAPAS = [['foto', 'Arco com foto', 'cl'], ['manchete', 'Manchete', 'cl'], ['cartaz', 'Cartaz', 'es'], ['nativa', 'Texto nativo', 'es'], ['zine', 'Zine', 'cl'], ['janela', 'Janela', 'es'], ['caderno', 'Fichário', 'ac'], ['papel', 'Papel e clipe', 'ac'], ['pop', 'Pop', 'es'], ['data', 'Calendário', 'es']];
+const L_ = x => String(x || '').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
+// As duas partes do título de uma capa, em qualquer composição.
+function partesCapa(s) {
+  const v = s.v; let a = '', b = '';
+  if (v === 'foto') [a, b] = [s.pill, s.titulo]; else if (v === 'cartaz') [a, b] = [s.sobre, s.titulo]; else if (v === 'zine') [a, b] = [s.titulo, s.baixo];
+  else if (v === 'papel') [a, b] = [s.titulo, s.script]; else if (v === 'data') [a, b] = [s.antes, s.titulo];
+  else if (v === 'pre' || s.pre) [a, b] = [s.pre, s.titulo];
+  else { const t = String(s.titulo || ''), ln = t.split('\n'); if (ln.length > 1) { const k = ln.findIndex(x => /\*/.test(x)); const i = k > 0 ? k : ln.length - 1; [a, b] = [ln.slice(0, i).join(' '), ln.slice(i).join(' ')] } else { const m = t.match(/^(.*?)\s*\*(.+?)\*(.*)$/); [a, b] = m ? [m[1], m[2] + m[3]] : ['', t] } }
+  a = L_(a); b = L_(b);
+  if (!a) { const w = b.split(' '); if (w.length > 3) { const h = Math.ceil(w.length / 2); a = w.slice(0, h).join(' '); b = w.slice(h).join(' ') } }
+  return [a, b];
+}
+// Reescreve a capa s0 na composição v, mantendo o texto (o: { area, pilar, nome }).
+function capaComo(s0, v, o = {}) {
+  const [a, b] = partesCapa(s0), ar = o.area || '', pi = o.pilar || ar, nm = o.nome || '', tom = (CAPAS.find(x => x[0] === v) || [])[2] || 'cl';
+  const foto = s0.foto || (v === 'zine' ? 'f2' : v === 'data' || v === 'caderno' ? 'f3' : 'f1'), s = { t:'capa', v, tom, foto };
+  const ab = a ? `${a}\n*${b}*` : `*${b}*`;
+  if (v === 'foto') Object.assign(s, { pill:a || ar, titulo:b, nota:ar });
+  else if (v === 'manchete') Object.assign(s, { tag:ar, titulo:ab, pill:pi });
+  else if (v === 'cartaz') Object.assign(s, { sobre:a || ar, titulo:`*${b}*`, linha:ar, creditos:`Um conteúdo${nm ? ' de ' + nm : ''} sobre ${ar.toLowerCase() || 'os seus direitos'}.`, selo:'Salve para ver de novo.' });
+  else if (v === 'nativa') Object.assign(s, { titulo:ab, caixa:'Arrasta para entender…' });
+  else if (v === 'zine') Object.assign(s, { tag1:ar, tag2:pi !== ar ? pi : 'explicado', titulo:a || b, baixo:a ? `*${b}*` : '' });
+  else if (v === 'janela') Object.assign(s, { lead:ar, titulo:a ? `${a} *${b}*` : `*${b}*` });
+  else if (v === 'caderno') Object.assign(s, { titulo:ab, nota:pi, rodape:ar });
+  else if (v === 'papel') Object.assign(s, { titulo:a || b, script:a ? b : '', assin:ar });
+  else if (v === 'pop') Object.assign(s, { titulo:ab, selo:'explicado sem juridiquês', baixo:ar });
+  else if (v === 'data') { const d = new Date(), dd = n => String(new Date(d.getTime() + n * 864e5).getDate()).padStart(2, '0'); Object.assign(s, { antes:a, titulo:b, dias:[dd(-1), dd(0), dd(1)], rotulo:'anote', depois:ar, sub:'' }) }
+  return s;
+}
+
 /* ---------- gerador ---------- */
 function slides(tid, ctx) {
   const { idt, d, edit, handle, nome = '', fotos = {} } = ctx, out = [], N = d.s.length;
@@ -176,9 +209,9 @@ function slides(tid, ctx) {
     else if (s.t === 'capa' && s.v === 'zine') c = `${topo()}<div class="ex-fantasma">${esc((s.baixo || '').replace(/[*_.]/g, ''))}</div>${miudo(s.titulo + ' ' + s.baixo, 'm-esq')}<div class="ex-tags">${E(k + 'tag1', s.tag1, 'ex-tg a', 'span')}${E(k + 'tag2', s.tag2, 'ex-tg b', 'span')}</div>${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-zt')}<div class="ex-moldura">${foto(s.foto, 'f-oval')}</div>${E(k + 'baixo', s.baixo, 'mx-t ex-d ex-zb')}<div class="ex-st s1">${SVG.estrela('var(--ac)')}</div><div class="ex-st s2">${SVG.purpurina()}</div><div class="ex-st s3">${SVG.estrela('var(--ink)')}</div><div class="ex-st s4">${SVG.estrela('var(--ac2)')}</div>${rod(i)}`;
     else if (s.t === 'capa' && s.v === 'janela') c = `${topo()}<div class="ex-pasta p1">${SVG.pasta('var(--ac)')}</div><div class="ex-pasta p2">${SVG.pasta('var(--ac)')}</div><div class="ex-jan"><div class="ex-jan-b"><i></i><i></i><i></i><span>${esc(handle)}</span></div><div class="ex-jan-c">${E(k + 'lead', s.lead, 'ex-lead')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-jt')}<small>${esc(nome)} · ${esc(d.area)}</small></div></div>${rod(i)}`;
     else if (s.t === 'capa' && s.v === 'caderno') c = `<div class="ex-fichario"><div class="ex-aros">${'<i></i>'.repeat(5)}</div><div class="ex-folha">${foto(s.foto, 'f-polaroide')}<div class="ex-alf">${SVG.alfinete('var(--ac)')}</div><div class="ex-nota n-cad">${E(k + 'nota', s.nota, 'ex-mao')}</div>${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-cad')}${E(k + 'rodape', s.rodape, 'ex-pontilhado')}</div></div>`;
-    else if (s.t === 'capa' && s.v === 'papel') c = `${N > 1 ? topo() : ''}<div class="ex-cal">${['08', '09', '10', '11', '15', '16', '17', '18'].map(n => `<span>${n}</span>`).join('')}</div><div class="ex-papel">${SVG.clipe}${E(k + 'titulo', s.titulo, 'ex-pl')}${E(k + 'script', s.script, 'mx-t ex-scr')}${E(k + 'assin', s.assin, 'ex-pa')}</div>${N > 1 ? rod(i) : ''}`;
+    else if (s.t === 'capa' && s.v === 'papel') c = `${N > 1 ? topo() : ''}<div class="ex-cal">${['08', '09', '10', '11', '15', '16', '17', '18'].map(n => `<span>${n}</span>`).join('')}</div><div class="ex-papel">${SVG.clipe}${E(k + 'titulo', s.titulo, 'mx-t ex-pl')}${E(k + 'script', s.script, 'mx-t ex-scr')}${E(k + 'assin', s.assin, 'ex-pa')}</div>${N > 1 ? rod(i) : ''}`;
     else if (s.t === 'capa' && s.v === 'pop') c = `${topo()}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-pop')}<div class="ex-raio r1">${SVG.raio('var(--ac2)')}</div><div class="ex-raio r2">${SVG.raio('var(--ac2)')}</div><div class="ex-meio-tom"></div>${foto(s.foto, 'f-recorte')}<div class="ex-adesivo">${E(k + 'selo', s.selo, '', 'span')}</div>${E(k + 'baixo', s.baixo, 'ex-fita')}`;
-    else if (s.t === 'capa' && s.v === 'data') c = `<div class="ex-espiral">${'<i></i>'.repeat(9)}</div>${E(k + 'antes', s.antes, 'mx-t ex-d ex-da')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-dt')}<div class="ex-dias">${s.dias.map((n, j) => j === 1 ? `<b>${E(k + 'dias.' + j, n, '', 'span')}<small>${esc(s.rotulo)}</small></b>` : E(k + 'dias.' + j, n, '', 'span')).join('')}</div>${foto(s.foto, 'f-selo')}${E(k + 'depois', s.depois, 'mx-t ex-d ex-dd')}${E(k + 'sub', s.sub, 'ex-sub')}`;
+    else if (s.t === 'capa' && s.v === 'data') c = `<div class="ex-espiral">${'<i></i>'.repeat(9)}</div><div class="ex-dcab">${E(k + 'antes', s.antes, 'mx-t ex-d ex-da')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-dt')}</div><div class="ex-dias">${s.dias.map((n, j) => j === 1 ? `<b>${E(k + 'dias.' + j, n, '', 'span')}<small>${esc(s.rotulo)}</small></b>` : E(k + 'dias.' + j, n, '', 'span')).join('')}</div>${foto(s.foto, 'f-selo')}${E(k + 'depois', s.depois, 'mx-t ex-d ex-dd')}${E(k + 'sub', s.sub, 'ex-sub')}`;
     else if (s.t === 'texto') c = `${topo()}${deco()}<div class="ex-centro">${E(k + 'lead', s.lead, 'ex-lead')}${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-tt')}${s.nota ? E(k + 'nota', s.nota, 'ex-caixa') : ''}</div>${rod(i)}`;
     else if (s.t === 'caminho') c = `${topo()}<div class="ex-sel">${E(k + 'lead', s.lead, 'ex-lead')}<i></i><i></i><i></i><i></i></div>${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-ct')}<div class="ex-trilha"><svg viewBox="0 0 460 200" preserveAspectRatio="none"><path d="M30 20H400a40 40 0 0 1 0 80H70a40 40 0 0 0 0 80H440" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${s.passos.map((p, j) => `<span class="ex-no n${j}">${E(k + 'passos.' + j, p, '', 'em')}</span>`).join('')}</div>${E(k + 'rodape', s.rodape, 'ex-faixa')}${rod(i)}`;
     else if (s.t === 'lista') c = `${topo()}${deco()}<div class="ex-lcol">${E(k + 'titulo', s.titulo, 'mx-t ex-d ex-lt')}<ul class="ex-lista">${s.itens.map((x, j) => `<li><i></i>${E(k + 'itens.' + j, x, '', 'span')}</li>`).join('')}</ul></div><div class="ex-postit">${SVG.clipe}${E(k + 'postit', s.postit, 'ex-mao')}</div>${rod(i)}`;
@@ -194,5 +227,5 @@ function slides(tid, ctx) {
   return out;
 }
 const FONTES_URL = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Yellowtail&family=Nothing+You+Could+Do&family=Playfair+Display:wght@600&family=Hanken+Grotesk:wght@400;600;800&family=Gloock&family=Homemade+Apple&family=Mrs+Saint+Delafield&family=Rubik:wght@400;600;800&family=Mr+Dafoe&family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Lato:wght@400;700;900&family=Lobster&display=swap';
-return { nome:'Editorial', IDT, PACKS, TPL, slides, FONTES_URL, temFoto:true };
+return { nome:'Editorial', IDT, PACKS, TPL, slides, FONTES_URL, temFoto:true, CAPAS, partesCapa, capaComo };
 })();
