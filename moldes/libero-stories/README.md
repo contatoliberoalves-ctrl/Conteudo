@@ -1,6 +1,6 @@
 # Libero Stories (@liberofilho) · 1080×1920
 
-Stories com espaço livre para o adesivo de link do Instagram (retângulo de 760×190 entre 1290 e 1480 px de altura, com moldura tracejada opcional: `"guia": false` tira).
+Tipo `simples` (tons claros, só "Desafio", título e "Link do grupo pra participar:", espaço livre embaixo; estilos `papel`, `linho`, `libero`). Tipo `link`: stories com espaço livre para o adesivo de link do Instagram (retângulo de 760×190 entre 1290 e 1480 px de altura, com moldura tracejada opcional: `"guia": false` tira).
 
 Gerar: `ln -sfn /opt/node-tools/node_modules node_modules && CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs [id]`.
 

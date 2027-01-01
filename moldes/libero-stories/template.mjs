@@ -91,6 +91,32 @@ function link(s) {
   ${e.pos}`;
 }
 
+// simples: tons claros e só texto (kicker, título, chamada) com o espaço do link livre embaixo, sem moldura.
+//   estilo papel (creme, serifada sépia), linho (branco quente, verde-oliva) ou libero (off-white, azul, Big Shoulders).
+const S = {
+  papel: { bg: '#F7F1E6', grao: .22, kick: "font-family:Inter;font-weight:700;font-size:30px;letter-spacing:.42em;color:#A67C3A",
+    tit: "font-family:'Cormorant Garamond';font-weight:600;font-size:150px;line-height:1;color:#3B2A1A;letter-spacing:-1px", des: 'font-style:italic;color:#A67C3A',
+    cham: "font-family:Inter;font-weight:500;font-size:40px;color:#5C4630" },
+  linho: { bg: '#FBFAF6', grao: .12, kick: "font-family:Inter;font-weight:700;font-size:30px;letter-spacing:.42em;color:#7E8F6A",
+    tit: "font-family:'Cormorant Garamond';font-weight:600;font-size:150px;line-height:1;color:#2E3A28;letter-spacing:-1px", des: 'font-style:italic;color:#7E8F6A',
+    cham: "font-family:Inter;font-weight:500;font-size:40px;color:#4A5443" },
+  libero: { bg: COR.off, grao: .35, kick: `font-family:'Schibsted Grotesk';font-weight:800;font-size:32px;letter-spacing:.16em;color:#fff;background:${COR.azul};padding:10px 24px`,
+    tit: `${TITULO};font-size:168px;line-height:.92;color:${COR.azul}`, des: `color:${COR.navy}`,
+    cham: `font-family:'Schibsted Grotesk';font-weight:700;font-size:42px;color:${COR.navy}` },
+};
+function simples(s) {
+  const e = S[s.estilo] || S.papel;
+  const tit = lista(s.titulo).map(l => esc(l).replace(/\[\[(.+?)\]\]/g, `<span style="${e.des}">$1</span>`)).join('<br>');
+  const esq = s.estilo === 'libero';
+  return `<div style="position:absolute;inset:0;background:${e.bg}"></div>
+  <div style="position:absolute;inset:0;background-image:${RUIDO};opacity:${e.grao};mix-blend-mode:multiply"></div>
+  <div data-cabe style="position:absolute;left:120px;right:120px;top:480px;height:724px;padding-bottom:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:40px;${esq ? '' : 'align-items:center;text-align:center'}">
+    <div><span style="${e.kick}">${esc(s.kicker || 'DESAFIO')}</span></div>
+    <div style="${e.tit}${s.ts ? `;font-size:${s.ts}px` : ''}">${tit}</div>
+  </div>
+  <div style="position:absolute;left:120px;right:120px;top:1250px;${esq ? '' : 'text-align:center'};${e.cham}">${esc(s.chamada || 'Link do grupo pra participar:')}</div>`;
+}
+
 export function slides(c) {
-  return lista(c.slides).map(s => link(s));
+  return lista(c.slides).map(s => s.tipo === 'simples' ? simples(s) : link(s));
 }
