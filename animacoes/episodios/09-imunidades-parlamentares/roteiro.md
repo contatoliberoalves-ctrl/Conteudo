@@ -1,10 +1,10 @@
 # Episódio 9: Imune a Tudo?
 
-**Situação:** aprovado pelo Líbero em 31/12/2026, em produção no Canva. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
+**Situação:** aprovado pelo Líbero em 31/12/2026, produzido no Canva e entregue em 01/01/2027, à espera da avaliação. **Duração:** cerca de 1 min 30 s (5 cenas de 15 s, resumo e tela final).
 **Pergunta na tela:** Deputado pode falar e fazer o que quiser?
 **Erro do aluno:** achar que imunidade é impunidade.
 **Ideia:** anime de super-herói. O deputado Fulgêncio acha que a imunidade é um superpoder contra tudo. Líbero, o herói de verdade, testa o escudo dele, um golpe por vez.
-**Elenco:** Líbero (protagonista: blazer marinho, camisa branca, moto, CF verde); deputado Fulgêncio (inventado: 50 anos, bigode fino, topete enorme, capa roxa, vaidoso e atrapalhado).
+**Elenco:** Líbero (protagonista: blazer marinho, camisa branca, moto, CF verde); deputado Fulgêncio (inventado: 60 anos, bigode grisalho, topete prateado, terno roxo, gravata dourada e capa, vaidoso e atrapalhado).
 
 ## Cena 1: o desafio (0–15 s)
 | Tempo | Imagem | Fala |
