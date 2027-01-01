@@ -3,9 +3,19 @@
    peças, métricas e identidade. Dados no navegador (localStorage), com exportação. */
 (() => {
 const P = window.PAUTA, AREAS = window.AREAS, TD = window.TENDENCIAS, COLS = { editorial:window.ESTUDIO, escritorio:window.ESCRITORIO, classica:window.MODELOS };
-// Quarta coleção opcional: entra sozinha quando atelie.js estiver no pacote.
-if (window.ATELIE?.IDT?.length && window.ATELIE?.TPL?.length) COLS.atelie = window.ATELIE;
-const NOME_COL = { editorial:'Editorial', escritorio:'Escritórios', classica:'Clássica', atelie:'Ateliê' };
+// Coleções extras opcionais (Ateliê, Retrato, Formatos): cada uma entra sozinha quando o seu .js estiver no pacote (window.ATELIE,
+// window.RETRATO, window.FORMATOS), com a mesma API. TPL com `tipo` ganha `grupo` (o app agrupa os modelos por ele).
+const EXTRAS = ['atelie', 'retrato', 'formatos'], GLOBAL_X = { atelie:'ATELIE', retrato:'RETRATO', formatos:'FORMATOS' }, PREF_X = { atelie:'at', retrato:'rt', formatos:'fm' };
+EXTRAS.forEach(c => { const X = window[GLOBAL_X[c]]; if (X?.IDT?.length && X?.TPL?.length) { X.TPL.forEach(t => { t.grupo ||= t.tipo }); COLS[c] = X } });
+const XS = () => EXTRAS.filter(c => COLS[c]), ehX = col => EXTRAS.includes(col) && !!COLS[col];
+const prefX = c => COLS[c]?.cls || PREF_X[c];
+// Coleção extra com catálogo próprio de capas (CAPAS): a composição vai para slides() como ctx.v, em vez das variações comuns.
+const capasX = col => ehX(col) && Array.isArray(COLS[col].CAPAS) && COLS[col].CAPAS.length ? COLS[col].CAPAS : null;
+// Ordem das capas no automático: intercala os grupos (fundo, lado, separado) para vizinhas não se parecerem.
+function ordemCapas(L) { if (!L.some(x => x[2])) return L.map(x => x[0]); const g = {}; L.forEach(x => (g[x[2] || '_'] ||= []).push(x[0])); const ks = Object.keys(g), out = [];
+  for (let i = 0; out.length < L.length; i++) ks.forEach(k => { if (g[k][i]) out.push(g[k][i]) }); return out }
+const capaPadraoX = (col, idt) => { const L = capasX(col); if (!L) return null; return idt?.capa && L.some(x => x[0] === idt.capa) ? idt.capa : L[0][0] };
+const NOME_COL = { editorial:'Editorial', escritorio:'Escritórios', classica:'Clássica', ...Object.fromEntries(XS().map(c => [c, COLS[c].nome || c])) };
 // Fontes das coleções: carregadas só quando uma arte daquela coleção aparece.
 const fontesOk = new Set();
 function fontesCol(col) { const u = COLS[col]?.FONTES_URL; if (!u || fontesOk.has(u)) return; fontesOk.add(u); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.append(l) }
@@ -332,6 +342,7 @@ function dicaV(p) { const t = String(p.titulo || '').replace(/[*_]/g, '');
   if (/^\s*\d{1,3}(?=\D|$)/.test(t)) return 'tipo'; if (/\bmitos?\b|\bverdade\b|\bpode ou não\b/i.test(t) || p.pilar === 'desmistificar') return 'pergunta';
   if (p.pilar === 'conexao') return 'foto'; if (p.pilar === 'autoridade') return 'manchete'; return null }
 function listaVar(e, vert) {
+  if (capasX(e.col)) { const L = ordemCapas(capasX(e.col)), pr = capaPadraoX(e.col, e.i); return [pr, ...L.filter(x => x !== pr)] }
   if (e.col === 'editorial') { if (vert) return ['nativa', ...VAR_ST_ED]; const pr = COLS.editorial.PACKS[e.serie || 'ea2']?.s?.[0]?.v || 'manchete'; return [pr, ...SEQ_V.ed.filter(x => x !== pr)] }
   return e.col === 'classica' ? (vert ? SEQ_V.vertcl : SEQ_V.classica) : (vert ? SEQ_V.vert : SEQ_V.feed);
 }
@@ -382,12 +393,13 @@ function artePost(p, todas = false) {
     Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*`, sub:pi });
     if (tid === 'o1' && todas) { pk.itens = itensDe(T.slice(1, -1)); const u = T[T.length - 1]; if (u && T.length > 1) pk.fim = fimDe(u) }
     const sl = COLS.escritorio.slides(tid, ctx(pk, idt)); return fim(tid, todas || tid !== 'o1' ? sl : sl.slice(0, 1), st, idt) }
-  if (e.col === 'atelie') { const A = COLS.atelie, tid = tplDe('atelie', vert ? 'stories' : p.formato === 'post' ? 'unica' : 'carrossel'), st = estDo(tid), idt = idtEf('atelie', e.i, st);
+  if (ehX(e.col)) { const A = COLS[e.col], tid = tplDe(e.col, vert ? 'stories' : p.formato === 'post' ? 'unica' : 'carrossel'), st = estDo(tid), idt = idtEf(e.col, e.i, st);
     let pk;
     if (typeof A.dePeca === 'function') pk = A.dePeca(tid, { titulo:p.titulo, partes:[a, b], area:ar, pilar:pi, formato:p.formato, telas:T.map(t => ({ rot:t.rot, titulo:limpa(principal(t)), texto:t.linhas.filter(x => x !== principal(t)).map(limpa).join(' ') })), nome:C.perfil.nome, handle:handle() });
     if (!pk) { pk = clone(A.PACKS?.[tid] || {});
       if (Array.isArray(pk.s) && pk.s[0]) { pk.area = ar; Object.assign(pk.s[0], { titulo:`${a} *${b}*` }) }
       else { Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*`, sub:pi }); if (todas && Array.isArray(pk.itens) && T.length > 2) { pk.itens = itensDe(T.slice(1, -1)); pk.fim = fimDe(T[T.length - 1]) } } }
+    if (capasX(e.col)) { const sl = A.slides(tid, { ...ctx(pk, idt), v }); return acab(todas ? sl : sl.slice(0, 1), st) }
     const sl = A.slides(tid, ctx(pk, idt)); return fim(tid, todas ? sl : sl.slice(0, 1), st, idt) }
   const tid = vert ? (p.formato === 'stories' ? 's1' : 'e1') : p.formato === 'post' ? 't2' : 'c1', st = estDo(tid), idt = idtEf('classica', e.i, st), pk = clone(COLS.classica.PACKS[tid]);
   Object.assign(pk, { area:ar, tag:ar, titulo:`${a} *${b}*` });
@@ -543,7 +555,7 @@ const achaEst = k => { const [col, id] = (k || '').split(':');
   const i = COLS[col]?.IDT.find(x => x.id === id); return i ? { col, i } : null };
 const nomeEst = e => e.serie ? e.t.nome : e.i.nome;
 const porArea = (l, area) => [...l.filter(i => (i.ideal || []).includes(area)), ...l.filter(i => !(i.ideal || []).includes(area))];
-function estilosRec(area) { return [...SERIES().map(t => 'serie:' + t.id), ...porArea(COLS.escritorio.IDT, area).map(i => 'escritorio:' + i.id), ...(COLS.atelie ? porArea(COLS.atelie.IDT, area).map(i => 'atelie:' + i.id) : []), ...porArea(COLS.classica.IDT, area).map(i => 'classica:' + i.id)] }
+function estilosRec(area) { return [...SERIES().map(t => 'serie:' + t.id), ...porArea(COLS.escritorio.IDT, area).map(i => 'escritorio:' + i.id), ...XS().flatMap(c => porArea(COLS[c].IDT, area).map(i => c + ':' + i.id)), ...porArea(COLS.classica.IDT, area).map(i => 'classica:' + i.id)] }
 let filtroEst = 'editorial';
 const tidPadrao = col => ({ editorial:'ea2', escritorio:'o1', classica:'c1' }[col] || tplDe(col, 'carrossel'));
 function thumbEstilo(col, idt, d = {}, serie) {
@@ -551,12 +563,12 @@ function thumbEstilo(col, idt, d = {}, serie) {
   if (serie) idt = COLS.editorial.IDT.find(x => x.id === SERIE_IDT[serie]) || idt;
   return C2.slides(tid, { idt, d:pack, handle:(d.arroba || C.perfil?.arroba || '@seuperfil'), nome:d.nome || C.perfil?.nome || '', fotos:fotosEf() })[0];
 }
-const ABAS_EST = () => [['editorial', 'Séries editoriais', 'com foto'], ['escritorio', 'Escritórios', `${COLS.escritorio.IDT.length} variações`], ...(COLS.atelie ? [['atelie', 'Ateliê', `${COLS.atelie.IDT.length} estilos`]] : []), ['classica', 'Clássica', `${COLS.classica.IDT.length} identidades`]];
+const ABAS_EST = () => [['editorial', 'Séries editoriais', 'com foto'], ['escritorio', 'Escritórios', `${COLS.escritorio.IDT.length} variações`], ...XS().map(c => [c, NOME_COL[c], `${COLS[c].IDT.length} estilos`]), ['classica', 'Clássica', `${COLS.classica.IDT.length} identidades`]];
 function gradeEstilos(sel, d, modo) {
   if (!COLS[filtroEst]) filtroEst = 'editorial';
   fontesCol(filtroEst);
   const area = d.principal || d.areas?.[0] || C.perfil?.principal, ord = estilosRec(area).map(achaEst).filter(e => e && e.col === filtroEst);
-  const recC = new Set(['classica', 'escritorio', 'atelie'].filter(c => COLS[c]).flatMap(c => COLS[c].IDT.filter(i => (i.ideal || []).includes(area)).map(i => c + ':' + i.id)));
+  const recC = new Set(['classica', 'escritorio', ...EXTRAS].filter(c => COLS[c]).flatMap(c => COLS[c].IDT.filter(i => (i.ideal || []).includes(area)).map(i => c + ':' + i.id)));
   return `<div class="est-top"><div class="seg" role="group" aria-label="Coleção">${ABAS_EST().map(([k, n, s]) => `<button type="button" data-festilo="${k}" data-modo="${modo}" aria-pressed="${filtroEst === k}">${n} <span>${s}</span></button>`).join('')}</div><span class="est-sel" aria-live="polite">${sel.length} de 2 escolhidos${sel.map(k => { const e = achaEst(k); return e ? ` · <b>${E(nomeEst(e))}</b>` : '' }).join('')}</span></div>${filtroEst === 'editorial' ? '<p class="est-nota">Cada série tem um jeito próprio de contar: capa, miolo e fechamento. As cores você escolhe depois, em Modelos.</p>' : ''}
     <div class="est-grade ${filtroEst === 'editorial' ? 'series' : ''}">${ord.map(e => { const k = e.serie ? 'serie:' + e.serie : chEst(e.col, e.i.id), on = sel.includes(k);
       const tela = e.serie ? COLS.editorial.slides(e.serie, { idt:COLS.editorial.IDT.find(x => x.id === SERIE_IDT[e.serie]), d:clone(COLS.editorial.PACKS[e.serie]), handle:d.arroba || C.perfil?.arroba || '@seuperfil', nome:d.nome || C.perfil?.nome || '', fotos:fotosEf() }) : null;
@@ -886,7 +898,7 @@ function comCores(idt, ov, col = mstate().col) {
     if (ov.es) c.on = lum(c.es) > .45 ? '#1A1A1A' : '#FFFFFF';
     if (ov.ac) { c.aon = lum(c.ac) > .45 ? '#1A1A1A' : '#FFFFFF'; c.hcl = lum(c.ac) > .6 ? c.ink : c.ac; c.hca = c.aon }
     if (ov.ac2 || ov.es || ov.ac) c.hce = lum(c.es) < .3 ? (lum(c.ac2) > .25 ? c.ac2 : '#FFFFFF') : c.ac;
-  } else if (col === 'atelie' && typeof COLS.atelie.comCores === 'function') return COLS.atelie.comCores(idt, ov);
+  } else if (ehX(col) && typeof COLS[col].comCores === 'function') return COLS[col].comCores(idt, ov);
   else {
     if (ov.bg) { c.ink = lum(c.bg) > .4 ? '#141414' : '#F5F5F5'; c.mu = lum(c.bg) > .4 ? '#555555' : '#BBBBBB'; c.sf = lum(c.bg) > .4 ? '#FFFFFF' : '#1E1E1E' }
     if (ov.cbg) c.cink = lum(c.cbg) > .4 ? '#141414' : '#F5F5F5';
@@ -903,18 +915,27 @@ function dadosMod(tid) { const m = mstate(); if (m.dados?.[tid]) return JSON.par
 const materializa = tid => { const m = mstate(); m.dados ||= {}; if (!m.dados[tid]) { m.dados[tid] = dadosMod(tid); delete m.txt[tid] } return m.dados[tid] };
 /* ---------- variações de capa, paletas, fontes, destaques e elementos (window.VARIA) ---------- */
 const VA = window.VARIA;
+// Pares de fonte e destaques do editor: os da coleção em VARIA; nas extras sem entrada própria, os que a coleção declara (FONTES_ALT, HL) ou os do Ateliê.
+const fontesColDe = col => (VA?.FONTES_COL[col] || (ehX(col) && (COLS[col].FONTES_ALT || VA?.FONTES_COL.atelie)) || []).filter(id => VA?.FONTES[id]);
+const dqDe = col => VA?.DQ_COL[col] || (ehX(col) && VA ? (COLS[col].HL || VA.DQ_COL.atelie || []).filter(x => VA.DQ_NOME[x]) : []);
 const CAPA_TIDS = { escritorio:['o1', 'o2', 'o3', 'o4'], atelie:['a1', 'a2', 'a3', 'a4', 'a5', 'a7', 'a8'], classica:['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 's1'] };
 const VAR_COL = col => col === 'classica' ? ['tipo', 'invertida', 'moldura', 'citacao', 'pergunta', 'manchete'] : VA.V.map(v => v.id);
 const VAR_ST_ED = ['foto', 'tipo', 'invertida', 'moldura', 'citacao', 'pergunta'];
 // Variações que um modelo aceita. Editorial no feed: as composições de capa da própria coleção; nos stories: as comuns.
-function variacoesDe(col, tid, d) {
+const capaTids = {};
+function variacoesDe(col, tid, d, sl) {
   if (!VA) return [];
   if (col === 'editorial') { const s0 = d?.s?.[0]; if (!s0) return []; if (s0.t === 'capa') return COLS.editorial.CAPAS.map(([id, nome]) => ({ id, nome, ed:true }));
     return s0.t === 'story' && s0.v === 'bastidor' ? [{ id:'nativa', nome:'Original' }, ...VAR_ST_ED.map(id => ({ id, nome:VA.VID[id].nome }))] : [] }
+  if (capasX(col)) { const L = capasX(col), tem = sl ? roteiroTemCapa(col, tid, sl) : (capaTids[col + tid] ??= roteiroTemCapa(col, tid, COLS[col].slides(tid, { idt:COLS[col].IDT[0], d:clone(COLS[col].PACKS?.[tid] || {}), fotos:{} })));
+    return tem ? ordemCapas(L).map(id => ({ id, nome:L.find(x => x[0] === id)[1], x:true })) : [] }
   if (!(CAPA_TIDS[col] || []).includes(tid)) return [];
   return [{ id:'nativa', nome:'Original' }, ...VAR_COL(col).map(id => ({ id, nome:VA.VID[id].nome }))];
 }
-const vAtual = (col, st, d) => col === 'editorial' && d?.s?.[0]?.t === 'capa' ? d.s[0].v : (st.v || 'nativa');
+// Primeira tela é capa? (as coleções extras marcam a capa com a classe <prefixo>-capa na raiz)
+const roteiroTemCapa = (col, tid, sl) => { const p = prefX(col), cl = (sl?.[0] || '').match(/class="mx ([^"]*)"/)?.[1] || ''; return !!cl && (new RegExp(`\\b${p}-capa\\b`).test(cl) || !new RegExp(`\\b${p}-(meio|miolo)\\b`).test(cl)) };
+const vAtual = (col, st, d, idt) => { if (capasX(col)) { const L = capasX(col); return st.v && L.some(x => x[0] === st.v) ? st.v : capaPadraoX(col, idt || idtAtual()) }
+  return col === 'editorial' && d?.s?.[0]?.t === 'capa' ? d.s[0].v : (st.v || 'nativa') };
 function fontesAlt(id) { const u = id === 'caveat' ? 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap' : VA?.fonteURL(id); if (!u || fontesOk.has(u)) return; fontesOk.add(u); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.append(l) }
 // Identidade com a paleta pronta, as cores personalizadas, o par de fontes e o destaque escolhidos.
 function idtEf(col, idt, st) {
@@ -922,7 +943,7 @@ function idtEf(col, idt, st) {
   if (VA && st.paleta && st.paleta !== 'id') { const c = VA.paleta(idt, col, st.paleta); if (c) o = { ...o, c:{ ...o.c, ...c } } }
   if (st.cores && Object.keys(st.cores).length) o = comCores(o, st.cores, col);
   if (VA && st.fonte && VA.FONTES[st.fonte]) { o = { ...o, f:VA.fonte(col, st.fonte, o.f) }; fontesAlt(st.fonte) }
-  if (st.dq && (VA?.DQ_COL[col] || []).includes(st.dq)) { o = { ...o, hl:st.dq }; if (['manuscrita', 'caneta'].includes(st.dq)) fontesAlt('caveat') }
+  if (st.dq && dqDe(col).includes(st.dq)) { o = { ...o, hl:st.dq }; if (['manuscrita', 'caneta'].includes(st.dq)) fontesAlt('caveat') }
   return o;
 }
 // Texto da capa para as variações comuns (e as chaves editáveis).
@@ -937,14 +958,14 @@ function capaVar(col, v, idt, st, dc, o = {}) {
 }
 // Troca a primeira tela pela variação escolhida (quando o modelo tem capa e a variação é comum).
 function comVar(col, tid, sl, ie, st, d, edit) {
-  const v = st.v; if (!VA || !v || v === 'nativa' || !sl.length) return sl;
+  const v = st.v; if (!VA || !v || v === 'nativa' || !sl.length || capasX(col)) return sl;
   const lv = variacoesDe(col, tid, d); if (!lv.some(x => x.id === v && !x.ed)) return sl;
   const out = sl.slice(); out[0] = capaVar(col, v, ie, st, dadosCapa(col, ie, d), { story:sl[0].includes(' story '), n:sl.length, edit }); return out;
 }
 const classesEl = (st, col) => `${Object.entries(st.el || {}).filter(([, on]) => on === false).map(([k]) => 'el-sem-' + k).join(' ')}${st.al === 'c' && col === 'classica' ? ' al-c' : ''} `;
 function slidesDe(tid, idt, edit = false) {
   const st = estDe(tid), col = mstate().col, ie = idtEf(col, idt, st), d = dadosMod(tid), aj = `--tk:${st.tk};--fx:${st.fx}%;--fy:${st.fy}%;--fz:${st.fz};`, ce = classesEl(st, col);
-  const sl = comVar(col, tid, MC().slides(tid, { idt:ie, d, edit, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() }), ie, st, d, edit);
+  const sl = comVar(col, tid, MC().slides(tid, { idt:ie, d, edit, handle:handle(), nome:C.perfil.nome, fotos:fotosEf(), ...(capasX(col) ? { v:vAtual(col, st, d, idt) } : {}) }), ie, st, d, edit);
   return sl.map(h => h.replace('style="', 'style="' + aj).replace('class="mx ', `class="mx ${st.grao ? '' : 'sem-grao '}${ce}`));
 }
 const tipoTh = h => h.includes(' story ') ? 'story' : h.includes(' quad ') ? 'quad' : '';
@@ -956,10 +977,10 @@ function modelos() {
   const atual = chEst(m.col, idt.id), chE = e => e.serie ? 'serie:' + e.serie : chEst(e.col, e.i.id), ativo = e => e.serie ? m.col === 'editorial' : chE(e) === atual, foraDosMeus = meus.length && !meus.some(ativo);
   const am = i => { const c = i.c || {}, f = i.f || {};
     if (m.col === 'editorial') return `<span class="idt-am" style="background:${c.es};color:${c.on}"><b style="font-family:${f.d};font-weight:${f.dw};letter-spacing:${f.dl}">Aa<em style="font-family:${f.s};font-style:${f.it ? 'italic' : 'normal'};font-weight:400;color:${c.hce};margin-left:4px">a</em></b><i>${[c.cl, c.ac, c.ac2].map(x => `<span style="background:${x}"></span>`).join('')}</i></span>`;
-    if (m.col === 'atelie' || !(c.cbg || c.bg)) return `<span class="th" style="--s:.27;justify-self:start">${thumbEstilo(m.col, i)}</span>`;
+    if (ehX(m.col) || !(c.cbg || c.bg)) return `<span class="th" style="--s:.27;justify-self:start">${thumbEstilo(m.col, i)}</span>`;
     return `<span class="idt-am" style="background:${c.cbg || c.bg};color:${c.cink || c.ink}"><b style="font-family:${f.t};font-weight:${f.tw};font-style:${f.it ? 'italic' : 'normal'}">Aa</b><i>${[c.bg, c.ac, c.ac2].filter(Boolean).map(x => `<span style="background:${x}"></span>`).join('')}</i></span>` };
   const fontes = [idt.f?.d || idt.f?.t, idt.f?.s, idt.f?.b].filter(Boolean);
-  const cols = [['editorial', 'Editorial', `${COLS.editorial.TPL.length} modelos com foto, colagem e papel`], ['escritorio', 'Escritórios', `${COLS.escritorio.IDT.length} variações sóbrias, com foto`], ...(COLS.atelie ? [['atelie', 'Ateliê', `${COLS.atelie.IDT.length} estilos · ${COLS.atelie.TPL.length} modelos`]] : []), ['classica', 'Clássica', `${COLS.classica.IDT.length} identidades tipográficas`]];
+  const cols = [['editorial', 'Editorial', `${COLS.editorial.TPL.length} modelos com foto, colagem e papel`], ['escritorio', 'Escritórios', `${COLS.escritorio.IDT.length} variações sóbrias, com foto`], ...XS().map(c => [c, NOME_COL[c], `${COLS[c].IDT.length} estilos · ${COLS[c].TPL.length} modelos`]), ['classica', 'Clássica', `${COLS.classica.IDT.length} identidades tipográficas`]];
   return cab('Marca', 'Modelos', 'Artes prontas na sua identidade. Edite o texto direto no slide, ajuste cores e fotos e baixe em PNG de 1080 px.', `<a class="btn sec" href="#tendencias">${I('flame')}O que está engajando</a>`) +
   `<section class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>${meus.length ? 'Seus estilos' : 'Escolha os seus estilos de arte'}</h2><span class="rot">${meus.length ? 'Toque para abrir' : 'Até 2 estilos'}</span></div><div class="acoes"><button class="btn sec sm" data-acao="trocaestilos">${I('palette')}${meus.length ? 'Trocar' : 'Escolher'}</button><button class="btn ghost sm" data-acao="vertodos" aria-expanded="${verTodos || !meus.length}">${I('grid')}${verTodos ? 'Esconder as coleções' : 'Todas as coleções'}</button></div></div>
     ${meus.length ? `<div class="meus">${meus.map(e => { const k = chE(e), on = ativo(e); return `<button class="meu ${on ? 'on' : ''}" ${e.serie ? `data-abreserie="${e.serie}"` : `data-meuestilo="${k}"`} aria-pressed="${on}"><span class="th">${e.serie ? COLS.editorial.slides(e.serie, { idt:comCores(idtCol('editorial'), estDe(e.serie).cores, 'editorial'), d:m.col === 'editorial' ? dadosMod(e.serie) : clone(COLS.editorial.PACKS[e.serie]), handle:handle(), nome:C.perfil.nome, fotos:fotosEf() })[0] : thumbEstilo(e.col, e.i)}</span><span><strong>${E(nomeEst(e))}</strong><small>${E(e.serie ? e.t.desc : e.i.desc || '')}</small><em>${e.serie ? `Série editorial · cores ${E(idtCol('editorial').nome)}` : `Coleção ${NOME_COL[e.col]}${on ? ' · aberta abaixo' : ''}`}</em></span></button>` }).join('')}</div>${foraDosMeus ? `<p class="muted small" style="margin-top:10px">Você está vendo <b>${E(idt.nome)}</b>, que não está entre os seus estilos.</p>` : ''}` : '<p class="muted small">Os estilos escolhidos aparecem aqui, prontos para usar. Enquanto isso, explore as coleções abaixo.</p>'}${fotosBox}</section>` +
@@ -969,35 +990,36 @@ function modelos() {
     <div class="idt-info"><span class="muted">Combina com: ${(idt.ideal || []).map(a => `${dot(a)} ${E(AREA[a]?.nome || a)}`).join(' · ') || 'todas as áreas'}</span>${fontes.length ? `<span class="muted small">Fontes: ${fontes.map(f => E(f.split(',')[0].replace(/'/g, ''))).filter((x, i, l) => l.indexOf(x) === i).join(' + ')}</span>` : ''}</div></section>` : '') +
   `<section class="card"><div class="tabs" role="tablist">${GRUPOS.filter(([k]) => MC().TPL.some(t => t.grupo === k)).map(([k, n, ic]) => `<button data-mtab="${k}" role="tab" aria-selected="${abaMod === k}">${I(ic)}${n} <span>${MC().TPL.filter(t => t.grupo === k).length}</span></button>`).join('')}</div>
     ${lista.length ? `<div class="mods">${lista.map(t => { const sl = slidesDe(t.id, idt), tp = tipoTh(sl[0]);
-      const th = m.col === 'atelie' && tp !== 'quad' && tp !== 'story' && sl.length > 1 ? `<span class="par"><span class="th">${sl[0]}</span><span class="th">${sl[1]}</span></span>` : tp === 'quad' ? `<span class="dests">${sl.slice(0, 6).map(h => `<span class="th quad">${h}</span>`).join('')}</span>` : `<span class="th ${tp}">${sl[0]}</span>`;
+      const th = ehX(m.col) && tp !== 'quad' && tp !== 'story' && sl.length > 1 ? `<span class="par"><span class="th">${sl[0]}</span><span class="th">${sl[1]}</span></span>` : tp === 'quad' ? `<span class="dests">${sl.slice(0, 6).map(h => `<span class="th quad">${h}</span>`).join('')}</span>` : `<span class="th ${tp}">${sl[0]}</span>`;
       return `<button class="mod" data-mod="${t.id}">${th}<span class="mod-n">${minhasS.includes(t.id) && m.col === 'editorial' ? '<span class="st st-seu">Seu estilo</span>' : ''}<strong>${E(t.nome)}</strong><span class="rot">${sl.length} ${sl.length > 1 ? 'telas' : 'tela'}</span></span><small>${E(t.desc || '')}</small></button>` }).join('')}</div>` : '<p class="col-vazia">Nenhum modelo neste grupo.</p>'}</section>`;
 }
 function abrirMod(tid) { ed = { tid, foco:document.activeElement }; let el = $('#ed'); if (!el) { el = document.createElement('div'); el.id = 'ed'; document.body.append(el) } document.body.classList.add('travado'); $('#app').inert = true; desenhaEd(); $('.ed-x')?.focus() }
 const CAMPOS_COR = { editorial:[['cl', 'Fundo claro'], ['es', 'Cor de apoio'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']], escritorio:[['bg', 'Fundo'], ['cbg', 'Fundo da capa'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']], classica:[['bg', 'Fundo'], ['cbg', 'Fundo da capa'], ['ac', 'Destaque'], ['ac2', 'Destaque 2']] };
-const camposCor = (col, idt) => (col === 'atelie' ? (COLS.atelie.CAMPOS_COR || CAMPOS_COR.escritorio) : CAMPOS_COR[col]).filter(([k]) => idt.c?.[k] !== undefined);
+const camposCor = (col, idt) => (ehX(col) ? (COLS[col].CAMPOS_COR || CAMPOS_COR.escritorio) : CAMPOS_COR[col]).filter(([k]) => idt.c?.[k] !== undefined);
 // Painel de ajustes do editor: variação da capa, paletas prontas e cores, elementos, destaque, fontes, texto, foto e acabamento.
 const EL_NOME = { tag:'Etiqueta da área', sub:'Subtítulo', marca:'Nome e @', foto:'Foto', pag:'Página e seta', deco:'Enfeites', selo:'Selo' };
 const EL_NATIVO = { escritorio:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'], classica:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'], atelie:['tag', 'sub', 'marca', 'pag'], editorial:['tag', 'sub', 'marca', 'pag', 'deco', 'selo'] };
 function miniVar(col, tid, idt, st, d, v) {
   if (v.ed) { const pk = clone(d); pk.s = [v.id === pk.s[0].v ? pk.s[0] : COLS.editorial.capaComo(pk.s[0], v.id, { area:pk.area, nome:C.perfil.nome })]; return COLS.editorial.slides(tid, { idt, d:pk, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() })[0].replace(/ data-foto="[^"]*"/g, '') }
+  if (v.x) return MC().slides(tid, { idt, d, handle:handle(), nome:C.perfil.nome, fotos:fotosEf(), v:v.id })[0].replace(/ data-foto="[^"]*"/g, '');
   const sl = MC().slides(tid, { idt, d, handle:handle(), nome:C.perfil.nome, fotos:fotosEf() }).slice(0, 1);
   return (v.id === 'nativa' ? sl[0] : capaVar(col, v.id, idt, { ...st, v:v.id }, dadosCapa(col, idt, d), { story:sl[0].includes(' story '), n:2 })).replace(/ data-foto="[^"]*"/g, '');
 }
 function painelAj() {
   const col = mstate().col, idt = idtAtual(), st = estDe(ed.tid), ie = idtEf(col, idt, st), d = dadosMod(ed.tid), cor = ie.c, comFoto = col !== 'classica', FE = fotosEf();
-  const lv = variacoesDe(col, ed.tid, d), va = vAtual(col, st, d), comum = VA && va !== 'nativa' && !!VA.VID[va] && !(col === 'editorial' && d.s?.[0]?.t === 'capa'), el = st.el || {};
+  const lv = variacoesDe(col, ed.tid, d), va = vAtual(col, st, d, idt), comum = VA && !capasX(col) && va !== 'nativa' && !!VA.VID[va] && !(col === 'editorial' && d.s?.[0]?.t === 'capa'), el = st.el || {};
   const rg = (k, rot, min, max, passo, v, suf) => `<label class="ed-rg"><span>${rot}<b data-v="${k}">${Math.round(v * (suf === '%' && max <= 3 ? 100 : 1))}${suf}</b></span><input type="range" min="${min}" max="${max}" step="${passo}" value="${v}" data-est="${k}"></label>`;
   const chip = (attr, val, rot, on, extra = '') => `<button type="button" class="ed-chip ${on ? 'on' : ''}" data-${attr}="${val}" aria-pressed="${on}" ${extra}>${rot}</button>`;
-  const els = comum ? ['tag', 'sub', 'marca', ...(VA.VID[va].foto === 'opc' && comFoto ? ['foto'] : []), 'pag', 'deco', 'selo'] : EL_NATIVO[col] || [];
+  const els = comum ? ['tag', 'sub', 'marca', ...(VA.VID[va].foto === 'opc' && comFoto ? ['foto'] : []), 'pag', 'deco', 'selo'] : EL_NATIVO[col] || (ehX(col) && (COLS[col].EL || EL_NATIVO.atelie)) || [];
   const ligado = k => k === 'selo' && comum ? (el.selo ?? !!VA.VID[va].selo) : k === 'foto' ? (el.foto ?? comFoto) : el[k] !== false;
-  const fontes = VA?.FONTES_COL[col] || []; fontes.forEach(fontesAlt); fontesAlt('caveat');
+  const fontes = fontesColDe(col); fontes.forEach(fontesAlt); fontesAlt('caveat');
   const alinha = comum || col === 'classica', al = st.al || (comum && VA.VID[va].al) || 'e';
   const sec = (tit, corpo, extra = '') => `<section class="ed-g ${extra}"><h3>${tit}</h3>${corpo}</section>`;
   return (lv.length ? sec('Variação da capa', `<div class="ed-vars">${lv.map(v => { const h = miniVar(col, ed.tid, ie, st, d, v), on = v.id === va; return `<button type="button" class="ed-v ${on ? 'on' : ''}" data-edv="${v.id}" aria-pressed="${on}" aria-label="Variação ${E(v.nome)}"><span class="ed-vth ${h.includes(' story ') ? 'st' : ''}">${h}</span><small>${E(v.nome)}</small></button>` }).join('')}</div>`) : '') +
     sec('Paleta', `<div class="ed-pals">${(VA?.PALETAS || []).map(([id, nome]) => { const on = (st.paleta || 'id') === id && !Object.keys(st.cores || {}).length; return `<button type="button" class="ed-pal ${on ? 'on' : ''}" data-edpal="${id}" aria-pressed="${on}"><span>${VA.amostra(idt, col, id).map(x => `<i style="background:${x}"></i>`).join('')}</span><small>${E(nome)}</small></button>` }).join('')}</div>
       <details class="ed-mais" ${Object.keys(st.cores || {}).length ? 'open' : ''}><summary>Cores personalizadas</summary><div class="ed-cores">${camposCor(col, idt).map(([k, r]) => `<label title="${r}"><input type="color" value="${/^#[0-9a-f]{6}$/i.test(cor[k] || '') ? cor[k] : '#888888'}" data-cor-ed="${k}"><span>${r}</span></label>`).join('')}${Object.keys(st.cores || {}).length ? '<button class="link" data-edcores>Voltar às cores da paleta</button>' : ''}</div></details>`) +
     (els.length ? sec('Elementos', `<div class="ed-els">${els.map(k => `<label class="ed-sw"><input type="checkbox" data-edel="${k}" ${ligado(k) ? 'checked' : ''}><span class="ed-sw-i"></span>${EL_NOME[k]}</label>`).join('')}</div>`) : '') +
-    sec('Destaque do título', `<div class="ed-chips">${chip('eddq', '', 'Da identidade', !st.dq)}${(VA?.DQ_COL[col] || []).map(x => chip('eddq', x, `<span class="dq-am dq-${x}">${VA.DQ_NOME[x]}</span>`, st.dq === x)).join('')}</div><p class="ed-nota">Vale para as palavras entre *asteriscos*.</p>`) +
+    sec('Destaque do título', `<div class="ed-chips">${chip('eddq', '', 'Da identidade', !st.dq)}${dqDe(col).map(x => chip('eddq', x, `<span class="dq-am dq-${x}">${VA.DQ_NOME[x]}</span>`, st.dq === x)).join('')}</div><p class="ed-nota">Vale para as palavras entre *asteriscos*.</p>`) +
     sec('Fontes', `<div class="ed-fontes">${chip('edfonte', '', `<b style="font-family:${idt.f.t || idt.f.d}">Aa</b><small>Da identidade</small>`, !st.fonte)}${fontes.map(id => { const F = VA.FONTES[id]; return chip('edfonte', id, `<b style="font-family:${F.t || F.d};font-weight:${F.tw || F.dw};text-transform:${F.tt || F.dt || 'none'}">Aa</b><small>${E(F.nome)}</small>`, st.fonte === id) }).join('')}</div>`) +
     sec('Texto', `${rg('tk', 'Tamanho do título ', .7, 1.4, .05, st.tk, '%')}${alinha ? `<div class="ed-seg" role="group" aria-label="Alinhamento">${[['e', 'À esquerda'], ['c', 'Centralizado']].map(([k, r]) => chip('edal', k, r, al === k)).join('')}</div>` : ''}`) +
     (comFoto ? sec('Foto', `${rg('fz', 'Zoom ', 1, 2.5, .05, st.fz, '%')}${rg('fx', 'Horizontal ', 0, 100, 1, st.fx, '%')}${rg('fy', 'Vertical ', 0, 100, 1, st.fy, '%')}<div class="ed-fotos">${['f1', 'f2', 'f3'].map((k, i) => `<label style="background-image:url(${FE[k] || ''})" title="Trocar a foto ${i + 1}"><span>${i + 1}</span><input type="file" accept="image/*" data-upfoto="${k}" class="sr" aria-label="Trocar a foto ${i + 1}"></label>`).join('')}</div>`) : '') +
@@ -1058,7 +1080,7 @@ function setEst(k, v) { const m = mstate(); (m.estilo ||= {})[ed.tid] = { ...est
 function fotoDe(f) { return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1080 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL('image/jpeg', .8)) }; im.onerror = erro; im.src = r.result }; r.onerror = erro; r.readAsDataURL(f) }) }
 function fecharEd() { const f = ed?.foco; ed = null; $('#ed')?.remove(); $('#app').inert = false; document.body.classList.remove('travado'); render(false); setTimeout(() => (f && document.contains(f) ? f : $('[data-mod]'))?.focus?.(), 0) }
 // Diminui o título quando o texto passa do tamanho do slide.
-function ajustaTextos(raiz) { if (COLS.atelie?.ajusta && raiz.querySelector?.('.mx.at')) { try { COLS.atelie.ajusta(raiz) } catch {} } if (VA && raiz.querySelector?.('.mx.vc')) { try { VA.ajusta(raiz) } catch {} } raiz.querySelectorAll('.mx:not(.at):not(.vc)').forEach(sl => {
+function ajustaTextos(raiz) { XS().forEach(c => { const p = prefX(c); if (COLS[c].ajusta && p && (raiz.matches?.('.mx.' + p) || raiz.querySelector?.('.mx.' + p))) { try { COLS[c].ajusta(raiz) } catch {} } }); if (VA && raiz.querySelector?.('.mx.vc')) { try { VA.ajusta(raiz) } catch {} } raiz.querySelectorAll('.mx:not(.vc)' + XS().map(c => `:not(.${prefX(c)})`).join('')).forEach(sl => {
   const tk = parseFloat(sl.style.getPropertyValue('--tk')) || 1; if (tk !== 1) sl.querySelectorAll('.mx-t').forEach(t => t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * tk + 'px');
   const ehOf = sl.classList.contains('of'), largo = () => [...sl.querySelectorAll('.mx-t')].find(t => t.scrollWidth > t.clientWidth + (ehOf ? Math.max(14, t.clientWidth * .07) : 1));
   for (let n = 0, l; n < 18 && (l = largo()); n++) l.style.fontSize = parseFloat(getComputedStyle(l).fontSize) * .92 + 'px';

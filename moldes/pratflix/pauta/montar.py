@@ -6,12 +6,12 @@ import base64, json, os, pathlib, re
 R = pathlib.Path(__file__).parent
 src = R / 'src'
 base = (src / 'index.html').read_text(encoding='utf-8')
-# A coleção Ateliê (atelie.css/atelie.js) entra quando os arquivos existirem; o app funciona sem ela.
+# As coleções extras (Ateliê, Retrato, Formatos: atelie/retrato/formatos .css e .js) entram quando os arquivos existirem; o app funciona sem elas.
 # PAUTA_SEM=atelie monta sem uma coleção (ex.: para testar o app sem ela).
 sem = {x.strip() for x in os.environ.get('PAUTA_SEM', '').split(',') if x.strip()}
 opc = lambda l: [f for f in l if (src / f).exists() and f.rsplit('.', 1)[0] not in sem]
-css = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['style.css', 'modelos.css', 'estudio.css', 'escritorio.css', 'atelie.css', 'editor.css']))
-js = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['areas.js', 'conteudo.js', 'modelos.js', 'estudio.js', 'escritorio.js', 'atelie.js', 'tendencias.js', 'app.js']))
+css = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['style.css', 'modelos.css', 'estudio.css', 'escritorio.css', 'atelie.css', 'retrato.css', 'formatos.css', 'editor.css']))
+js = '\n'.join((src / f).read_text(encoding='utf-8') for f in opc(['areas.js', 'conteudo.js', 'modelos.js', 'estudio.js', 'escritorio.js', 'atelie.js', 'retrato.js', 'formatos.js', 'tendencias.js', 'app.js']))
 
 def monta(pasta, fotos, boneco=None):
     pre = (f'window.FOTOS_PADRAO = {json.dumps(fotos)};\n' if fotos else '') + (f'window.BONECO = {json.dumps(boneco)};\n' if boneco else '')
