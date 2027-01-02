@@ -27,6 +27,7 @@ Saída em `saida/<id>/1.png … N.png` e `painel.png`.
   - `numero`: `numero` gigante vazado à direita (listas: "4 sanções");
   - `versus`: `lados: [a, b]`, metade degradê e metade branca com o selo VS, `texto` embaixo;
   - `pergunta`: interrogação gigante e `opcoes`;
+  - `bilhete`: bilhete de aposta inclinado no alto (`bilhete`: {`topo`, `linhas`: [{`texto`, `tag`}], `rodape`}) e título embaixo (`topoTitulo` muda a altura);
   - `desafio`: como a tela do app: `progresso` ({`valor` 0–100, `texto` no lugar do %, `rotulo`}), `titulo`, `texto`, `pilula`.
 - `texto`: `titulo`, barra, `texto`; `palavra` vertical na borda (`palavraLado`: `esquerda`/`direita`).
 - `impacto`: `titulo` dentro de um bloco e `sub`.

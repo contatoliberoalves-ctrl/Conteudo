@@ -116,6 +116,29 @@ const CAPAS = {
         ${lista(s.opcoes).length ? `<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:10px">${lista(s.opcoes).map((o, i) => `<span style="border-radius:40px 40px 40px 0;padding:22px 48px;font-size:46px;font-weight:800;${i ? `border:4px solid ${t.acento};color:${t.tit}` : `background:${t.caixaBg};color:${t.caixaFg}`}">${esc(o)}</span>`).join('')}</div>` : ''}
       </div>${pe(t)}`;
   },
+  // Bilhete de aposta inclinado (recortes laterais e picote), com as apostas e etiquetas; título embaixo.
+  // Campos: bilhete {topo, linhas: [{texto, tag}], rodape}, kicker, titulo, texto.
+  bilhete(s, t) {
+    const b = s.bilhete || {};
+    const furo = lado => `<div style="position:absolute;${lado}:-34px;top:118px;width:68px;height:68px;border-radius:50%;background:${COR.vinhoMedio}"></div>`;
+    const linhas = lista(b.linhas).map((l, i) => `<div style="display:flex;align-items:center;gap:22px;padding:20px 0;border-top:3px dashed #F1D2DF">
+      <span style="${TITULO};font-size:46px;color:${COR.magenta};width:52px">${pad2(i + 1)}</span>
+      <span style="flex:1;font-size:36px;font-weight:700;line-height:1.15;color:${COR.tinta}">${esc(l.texto)}</span>
+      ${l.tag ? `<span style="flex:none;background:${i === 0 ? COR.vinho : COR.rosaClaro};color:${i === 0 ? '#fff' : COR.vinho};border-radius:12px;padding:8px 16px;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">${esc(l.tag)}</span>` : ''}
+    </div>`).join('');
+    return `<div style="position:absolute;left:120px;right:120px;top:120px;transform:rotate(-4deg);transform-origin:center;z-index:3">
+        <div style="position:relative;background:#fff;border-radius:26px;padding:40px 52px 30px;box-shadow:0 34px 70px rgba(43,10,24,.45)">
+          ${furo('left')}${furo('right')}
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:26px">
+            <span style="${TITULO};font-size:54px;color:${COR.vinho}">${esc(b.topo || 'Bilhete')}</span>
+            <span style="font-size:24px;font-weight:800;letter-spacing:.14em;color:${COR.magenta}">✦ ÉTICA</span></div>
+          ${linhas}
+          ${b.rodape ? `<div style="border-top:3px dashed #F1D2DF;padding-top:20px;display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${COR.cinza}"><span>${esc(b.rodape)}</span><span style="letter-spacing:.02em;font-family:monospace;color:${COR.vinho}">|||| ||| |||| || |||</span></div>` : ''}
+        </div></div>
+      <div data-area style="position:absolute;left:110px;right:110px;top:${s.topoTitulo || 760}px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:4">
+        ${kicker(s.kicker, t)}${titulo(s, t, 190, 860)}${s.texto ? corpo(s, t, 40) : ''}
+      </div>${pe(t)}`;
+  },
   // Card do desafio, como a tela do app: kicker "✦ DIA 5 DE 5", título, subtítulo, anel de progresso e pílula.
   desafio(s, t) {
     return `<div data-area style="position:absolute;left:110px;right:110px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:34px;z-index:3">
