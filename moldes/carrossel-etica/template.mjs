@@ -14,6 +14,7 @@ const TEMAS = {
   rosa: { bg: `linear-gradient(160deg,${COR.rosaClaro} 0%,#FFF4F8 45%,#FFFFFF 80%)`, tit: COR.vinho, txt: COR.tinta, acento: COR.magenta, kicker: COR.magenta, caixaBg: COR.vinho, caixaFg: '#fff', linha: '#EFC9D9', num: COR.magenta, anel: COR.rosa, palavra: 'rgba(184,51,106,.1)', cartao: '#FFFFFF', escuro: false },
 };
 const PERFIL = '@eticagabaritadanaoba';
+let perfilAtual = PERFIL; // "perfil" no carrossel troca o @ do rodapé e do selo da capa
 const TITULO = "font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase";
 const RUIDO = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
@@ -46,7 +47,7 @@ function textura(t) {
 const faixa = t => t.escuro ? '' : `<div style="position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,${COR.rosa},${COR.vinho});z-index:4"></div>`;
 function rodape(t) {
   const st = `position:absolute;bottom:72px;font-size:26px;font-weight:600;letter-spacing:.08em;color:${t.txt};z-index:4`;
-  return `<div style="${st};left:110px">${PERFIL}</div><div style="${st};right:110px;color:${t.kicker}">✦ Ética Gabaritada</div>`;
+  return `<div style="${st};left:110px">${esc(perfilAtual)}</div><div style="${st};right:110px;color:${t.kicker}">✦ Ética Gabaritada</div>`;
 }
 // Anéis vazados cortados nos cantos (superior direito e lateral esquerda), rosa em vez do vermelho do Libero.
 function aneis(s, t) {
@@ -80,7 +81,7 @@ function progresso(p, t, tam = 260) {
 const area = (html, esq = 110, dir = 110, extra = '') => `<div data-area style="position:absolute;left:${esq}px;right:${dir}px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:32px;z-index:3${extra}">${html}</div>`;
 
 // Selo do perfil e "Arraste →" no pé das capas.
-const pe = t => `<div style="position:absolute;left:110px;bottom:72px;background:${t.caixaBg};color:${t.caixaFg};border-radius:999px;font-size:28px;font-weight:700;padding:10px 24px;z-index:6">${PERFIL}</div>
+const pe = t => `<div style="position:absolute;left:110px;bottom:72px;background:${t.caixaBg};color:${t.caixaFg};border-radius:999px;font-size:28px;font-weight:700;padding:10px 24px;z-index:6">${esc(perfilAtual)}</div>
   <div style="position:absolute;right:110px;bottom:82px;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${t.txt};z-index:6">Arraste →</div>`;
 
 // Capas alternativas ("estilo" no slide de capa).
@@ -215,6 +216,7 @@ const TIPOS = {
 };
 
 export function renderCarrossel(c) {
+  perfilAtual = c.perfil || PERFIL;
   const slides = lista(c.slides);
   const n = slides.length;
   const avisos = [];

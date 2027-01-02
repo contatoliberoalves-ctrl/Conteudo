@@ -8,7 +8,7 @@ Saída em `saida/<id>/1.png … N.png` e `painel.png`.
 
 ## Carrossel (`dados.json` é uma lista)
 
-- `id`, `titulo`, `tema` (assunto, para a galeria) e `slides`.
+- `id`, `titulo`, `tema` (assunto, para a galeria) e `slides`. `perfil` (opcional) troca o @ do rodapé e do selo da capa (ex.: "@liberofilho").
 
 ## Campos comuns a todo slide
 
