@@ -1,6 +1,6 @@
 # Episódio 11: PEC Futebol Clube
 
-**Situação:** em produção no Canva em 01/01/2027 (tema e roteiro escolhidos sem parar para aprovação, como o Líbero pediu). **Duração:** cerca de 1 min 40 s.
+**Situação:** produzido no Canva e entregue em 02/01/2027, à espera da avaliação do Líbero. **Duração:** 1 min 43 s.
 **Pergunta na tela:** Dá pra mudar qualquer coisa na Constituição?
 **Erro do aluno:** achar que emenda vai para sanção do Presidente, ou que tudo pode ser mudado.
 **Ideia:** anime de futebol. A proposta de emenda é a bola. Dois turnos viram dois jogos em cada Casa, e as cláusulas pétreas são quatro goleiros de pedra.

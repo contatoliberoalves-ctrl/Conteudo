@@ -1,6 +1,6 @@
 # Episódio 10: O Dragão do Habeas Corpus
 
-**Situação:** roteiro pronto em 01/01/2027, aprovado pelo Líbero no mesmo dia, produzido no Canva e entregue em 01/01/2027. **Duração:** 1 min 41 s (5 cenas de 15 s, resumo e tela final).
+**Situação:** roteiro pronto em 01/01/2027, aprovado pelo Líbero no mesmo dia, produzido no Canva, entregue em 01/01/2027 e aprovado por ele. **Duração:** 1 min 41 s (5 cenas de 15 s, resumo e tela final).
 **Pergunta na tela:** Preso, barrado ou ignorado: qual remédio usar?
 **Erro do aluno:** usar habeas corpus (ou mandado de segurança) para tudo.
 **Para quem:** quem nunca entendeu os remédios. Cada cena mostra o problema, o remédio errado falhando e o remédio certo funcionando.
