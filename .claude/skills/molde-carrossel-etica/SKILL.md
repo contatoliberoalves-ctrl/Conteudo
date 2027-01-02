@@ -21,3 +21,19 @@ Pasta: `moldes/carrossel-etica/`. O visual está em `template.mjs` e **não deve
 3. Gere: `cd moldes/carrossel-etica && CHROMIUM_PATH=/opt/pw-browsers/chromium RENDER_PROXY=$HTTPS_PROXY node render.mjs <id>`.
 4. O script precisa terminar com ✓. Se avisar que o texto não cabe ou encosta nos anéis/rodapé, encurte ou divida o slide. Confira os PNGs.
 5. Atualize a galeria (seção "Galeria" do `CLAUDE.md`, sempre no mesmo link) e faça commit de `dados.json`.
+
+## Mensagem do ManyChat (todo post de Ética)
+
+Todo post de Ética com CTA do desafio leva também o campo `"manychat"` no `dados.json`: a mensagem automática que o ManyChat manda a quem comenta a palavra do CTA. Envie esse texto ao usuário junto com a legenda. Comece com uma frase ligada ao tema do post e depois use a base abaixo, como está (aqui os emojis são do autor e ficam):
+
+O Desafio Ética Gabaritada é minha preparação de reta final pra você gabaritar Ética na OAB 48! 🎯
+
+Você escolhe uma trilha de 21, 14 ou 7 dias, com:
+✅ Questões comentadas
+✅ Artigos com grifos e anotações
+✅ 30 mapas mentais e fichas de revisão
+✅ Acompanhamento do progresso
+
+Tudo pelo computador ou celular! 📲
+
+Inscreva-se: https://liberofilho.com/desafio-etica/
