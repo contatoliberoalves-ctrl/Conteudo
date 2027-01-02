@@ -5,16 +5,19 @@
 const P = window.PAUTA, AREAS = window.AREAS, TD = window.TENDENCIAS, COLS = { editorial:window.ESTUDIO, escritorio:window.ESCRITORIO, classica:window.MODELOS };
 // Coleções extras opcionais (Ateliê, Retrato, Formatos): cada uma entra sozinha quando o seu .js estiver no pacote (window.ATELIE,
 // window.RETRATO, window.FORMATOS), com a mesma API. TPL com `tipo` ganha `grupo` (o app agrupa os modelos por ele).
-const EXTRAS = ['atelie', 'retrato', 'formatos'], GLOBAL_X = { atelie:'ATELIE', retrato:'RETRATO', formatos:'FORMATOS' }, PREF_X = { atelie:'at', retrato:'rt', formatos:'fm' };
+const EXTRAS = ['atelie', 'retrato', 'formatos', 'autorais'], GLOBAL_X = { atelie:'ATELIE', retrato:'RETRATO', formatos:'FORMATOS', autorais:'AUTORAIS' }, PREF_X = { atelie:'at', retrato:'rt', formatos:'fm', autorais:'au' };
 EXTRAS.forEach(c => { const X = window[GLOBAL_X[c]]; if (X?.IDT?.length && X?.TPL?.length) { X.TPL.forEach(t => { t.grupo ||= t.tipo }); COLS[c] = X } });
 const XS = () => EXTRAS.filter(c => COLS[c]), ehX = col => EXTRAS.includes(col) && !!COLS[col];
 const prefX = c => COLS[c]?.cls || PREF_X[c];
 // Coleção extra com catálogo próprio de capas (CAPAS): a composição vai para slides() como ctx.v, em vez das variações comuns.
-const capasX = col => ehX(col) && Array.isArray(COLS[col].CAPAS) && COLS[col].CAPAS.length ? COLS[col].CAPAS : null;
+// Coleção com capas por identidade (capasDe): cada identidade tem o seu próprio catálogo; sem idt, vale a identidade aberta no editor.
+const capasX = (col, idt) => { if (!ehX(col)) return null; const X = COLS[col];
+  if (typeof X.capasDe === 'function') { let i = idt; if (!i) { try { i = idtAtual() } catch {} } const L = X.capasDe(i || X.IDT[0]); return L?.length ? L : null }
+  return Array.isArray(X.CAPAS) && X.CAPAS.length ? X.CAPAS : null };
 // Ordem das capas no automático: intercala os grupos (fundo, lado, separado) para vizinhas não se parecerem.
 function ordemCapas(L) { if (!L.some(x => x[2])) return L.map(x => x[0]); const g = {}; L.forEach(x => (g[x[2] || '_'] ||= []).push(x[0])); const ks = Object.keys(g), out = [];
   for (let i = 0; out.length < L.length; i++) ks.forEach(k => { if (g[k][i]) out.push(g[k][i]) }); return out }
-const capaPadraoX = (col, idt) => { const L = capasX(col); if (!L) return null; return idt?.capa && L.some(x => x[0] === idt.capa) ? idt.capa : L[0][0] };
+const capaPadraoX = (col, idt) => { const L = capasX(col, idt); if (!L) return null; return idt?.capa && L.some(x => x[0] === idt.capa) ? idt.capa : L[0][0] };
 const NOME_COL = { editorial:'Editorial', escritorio:'Escritórios', classica:'Clássica', ...Object.fromEntries(XS().map(c => [c, COLS[c].nome || c])) };
 // Fontes das coleções: carregadas só quando uma arte daquela coleção aparece.
 const fontesOk = new Set();
@@ -342,7 +345,7 @@ function dicaV(p) { const t = String(p.titulo || '').replace(/[*_]/g, '');
   if (/^\s*\d{1,3}(?=\D|$)/.test(t)) return 'tipo'; if (/\bmitos?\b|\bverdade\b|\bpode ou não\b/i.test(t) || p.pilar === 'desmistificar') return 'pergunta';
   if (p.pilar === 'conexao') return 'foto'; if (p.pilar === 'autoridade') return 'manchete'; return null }
 function listaVar(e, vert) {
-  if (capasX(e.col)) { const L = ordemCapas(capasX(e.col)), pr = capaPadraoX(e.col, e.i); return [pr, ...L.filter(x => x !== pr)] }
+  if (capasX(e.col, e.i)) { const L = ordemCapas(capasX(e.col, e.i)), pr = capaPadraoX(e.col, e.i); return [pr, ...L.filter(x => x !== pr)] }
   if (e.col === 'editorial') { if (vert) return ['nativa', ...VAR_ST_ED]; const pr = COLS.editorial.PACKS[e.serie || 'ea2']?.s?.[0]?.v || 'manchete'; return [pr, ...SEQ_V.ed.filter(x => x !== pr)] }
   return e.col === 'classica' ? (vert ? SEQ_V.vertcl : SEQ_V.classica) : (vert ? SEQ_V.vert : SEQ_V.feed);
 }
@@ -361,7 +364,7 @@ function planoArte() {
       let v = h && !evita.includes(h) ? h : seq(vi);
       for (let j = 1; evita.includes(v) && j < L.length; j++) v = seq(vi + j);
       if (man.v && L.includes(man.v)) v = man.v;
-      m[p.id] = { e, v, paleta:man.paleta !== undefined ? man.paleta : SEQ_PAL[vi % SEQ_PAL.length], lista:L, manual:!!(man.v || man.paleta !== undefined) };
+      m[p.id] = { e, v, paleta:man.paleta !== undefined ? man.paleta : e.col === 'autorais' ? '' : SEQ_PAL[vi % SEQ_PAL.length], lista:L, manual:!!(man.v || man.paleta !== undefined) };
       ult[ke] = v; viz = v }) });
   planoC = { k, m }; return m;
 }
@@ -417,7 +420,8 @@ function escalaArtes(raiz = document) {
 let escT = null; const agendaEscala = () => { cancelAnimationFrame(escT); escT = requestAnimationFrame(() => escalaArtes()) };
 const obs = new MutationObserver(agendaEscala); ['#app', '#modal'].forEach(s => { const el = $(s); if (el) obs.observe(el, { childList:true, subtree:true }) });
 window.addEventListener('resize', agendaEscala);
-document.fonts.addEventListener?.('loadingdone', agendaEscala);
+// Fonte que chega depois do primeiro ajuste: mede de novo (o ajuste parte do tamanho original, então repetir não acumula).
+document.fonts.addEventListener?.('loadingdone', () => { $$('.arte > [data-fit], .th[data-fit]').forEach(el => delete el.dataset.fit); agendaEscala() });
 function capa(p, o = {}) {
   const arte = !o.generica && artePost(p);
   if (arte) { const st = STATUS[STI[p.status]]; return `<div class="capa capa-arte ${arte[0].includes(' story ') ? 'vert' : ''}">${arteHTML(arte[0])}${o.chips === false ? '' : `<div class="capa-chips"><span class="cchip c-${p.status}">${st.chip}</span></div>`}</div>` }
@@ -934,7 +938,7 @@ function variacoesDe(col, tid, d, sl) {
 }
 // Primeira tela é capa? (as coleções extras marcam a capa com a classe <prefixo>-capa na raiz)
 const roteiroTemCapa = (col, tid, sl) => { const p = prefX(col), cl = (sl?.[0] || '').match(/class="mx ([^"]*)"/)?.[1] || ''; return !!cl && (new RegExp(`\\b${p}-capa\\b`).test(cl) || !new RegExp(`\\b${p}-(meio|miolo)\\b`).test(cl)) };
-const vAtual = (col, st, d, idt) => { if (capasX(col)) { const L = capasX(col); return st.v && L.some(x => x[0] === st.v) ? st.v : capaPadraoX(col, idt || idtAtual()) }
+const vAtual = (col, st, d, idt) => { if (capasX(col, idt)) { const L = capasX(col, idt); return st.v && L.some(x => x[0] === st.v) ? st.v : capaPadraoX(col, idt || idtAtual()) }
   return col === 'editorial' && d?.s?.[0]?.t === 'capa' ? d.s[0].v : (st.v || 'nativa') };
 function fontesAlt(id) { const u = id === 'caveat' ? 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap' : VA?.fonteURL(id); if (!u || fontesOk.has(u)) return; fontesOk.add(u); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.append(l) }
 // Identidade com a paleta pronta, as cores personalizadas, o par de fontes e o destaque escolhidos.

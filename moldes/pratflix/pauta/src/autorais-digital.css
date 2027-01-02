@@ -1,0 +1,697 @@
+/* Autorais · linha "Contemporâneo e digital" (dgapp, dgsuico, dgneon, dgdados, dgmono) */
+
+/* ───────────── 1. PROTOCOLO · interface de app ───────────── */
+.au-dgapp { --r:22px }
+.au-dgapp .au-dgapp-bg { inset:0 }
+.au-dgapp .au-fit { overflow-wrap:normal; padding-right:.1em }
+.au-dgapp .au-tit { font-size:46px; color:var(--ink); text-wrap:balance }
+.au-dgapp .au-sub { font-size:17px; line-height:1.42; color:var(--mu); text-wrap:pretty }
+.au-dgapp .au-tag { font:600 13px/1.2 var(--fb); color:var(--ac); letter-spacing:0 }
+.au-dgapp .au-marca { font:600 13px/1.2 var(--fb) }
+.au-dgapp .au-pag { font:600 12px/1 var(--fb); color:var(--mu); font-variant-numeric:tabular-nums }
+.au-dgapp .au-box { display:flex; flex-direction:column; gap:14px }
+.au-dgapp-card { background:var(--sf); border-radius:var(--r); box-shadow:0 1px 0 #0D152408, 0 14px 34px -12px #0D152433 }
+.au-dgapp-ico { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--ac); color:#fff; flex:none }
+.au-dgapp-ico svg { width:18px; height:18px }
+.au-dgapp-ico.s { width:24px; height:24px; border-radius:7px } .au-dgapp-ico.s svg { width:14px; height:14px }
+.au-dgapp-ico.p { background:#ffffff33; width:24px; height:24px; border-radius:7px } .au-dgapp-ico.p svg { width:14px; height:14px }
+.au-dgapp-ico.g { width:44px; height:44px; border-radius:13px; background:color-mix(in srgb, var(--ac) 12%, #fff); color:var(--ac) } .au-dgapp-ico.g svg { width:24px; height:24px }
+.au-dgapp-ico.w { background:#fff; color:var(--ac) }
+.au-dgapp-status { left:30px; right:30px; top:16px; height:20px; display:flex; justify-content:space-between; align-items:center; font:700 14px/1 var(--fb); color:var(--ink); z-index:3 }
+.au-dgapp-status.cl { color:#fff } .au-dgapp-status span { display:flex; gap:2px; align-items:flex-end }
+.au-dgapp-status span i { width:3px; background:currentColor; border-radius:1px } .au-dgapp-status span i:nth-child(1) { height:4px } .au-dgapp-status span i:nth-child(2) { height:6px } .au-dgapp-status span i:nth-child(3) { height:8px } .au-dgapp-status span i:nth-child(4) { height:10px }
+.au-dgapp-status em { width:22px; height:11px; border:1.5px solid currentColor; border-radius:3px; margin-left:6px; background:linear-gradient(90deg, currentColor 70%, transparent 70%) content-box; padding:1px }
+.au-dgapp-sw { display:inline-block; width:46px; height:28px; border-radius:14px; background:#C9CFDA; position:relative; flex:none }
+.au-dgapp-sw i { position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 2px 4px #0003 }
+.au-dgapp-sw.on { background:var(--ac) } .au-dgapp-sw.on i { left:21px }
+
+/* capa notificação */
+.au-dgapp-veu { inset:0; background:linear-gradient(180deg, #0D152466 0, transparent 22%, transparent 40%, #0D1524B0 100%) }
+.au-dgapp .au-dgapp-nbox { left:24px; right:24px; justify-content:flex-end; gap:10px }
+.au-dgapp-mini { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:16px; background:#1B2333B8; backdrop-filter:blur(14px); color:#fff; margin:0 14px; flex:none }
+.au-dgapp-mini .au-tag { color:#fff; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .au-dgapp-mini .h { font-size:12px; opacity:.7 }
+.au-dgapp-ncard { padding:18px 22px 22px; display:flex; flex-direction:column; gap:10px; min-height:0 }
+.au-dgapp-nhd { display:flex; align-items:center; gap:10px; color:var(--mu) } .au-dgapp-nhd .au-marca { color:var(--ink); flex:1 } .au-dgapp-nhd .h { font-size:12px }
+.au-dgapp-ncard .au-tit { font-size:40px }
+.story .au-dgapp-ncard .au-tit { font-size:44px }
+
+/* capa celular */
+.au-dgapp-pontos { inset:0; background:radial-gradient(circle, #0D152418 1.2px, transparent 1.6px) 0 0/18px 18px }
+.au-dgapp-fone { right:30px; width:218px; border:7px solid var(--ink); border-radius:36px; background:var(--sf); overflow:hidden; box-shadow:0 30px 50px -20px #0D152466 }
+.au-dgapp-fone .au-dgapp-status { left:18px; right:18px; top:10px; font-size:11px }
+.au-dgapp-fone .tela { position:absolute; inset:34px 10px 10px; display:flex; flex-direction:column; gap:12px }
+.au-dgapp .au-dgapp-ff { position:relative; flex:1 1 62%; border-radius:20px; min-height:0 }
+.au-dgapp-fui { flex:0 0 auto; display:flex; flex-direction:column; gap:7px; padding:0 4px 6px }
+.au-dgapp-fui b { height:10px; width:70%; background:var(--ink); border-radius:5px } .au-dgapp-fui i { height:7px; width:92%; background:#D6DBE4; border-radius:4px } .au-dgapp-fui i.c { width:60% }
+.au-dgapp-fui span { display:flex; gap:6px; margin-top:6px } .au-dgapp-fui em { flex:1; height:30px; border-radius:10px; background:var(--ac) } .au-dgapp-fui em + em { background:#E3E7EE }
+.au-dgapp .au-dgapp-tbox { left:32px; right:270px; justify-content:center; gap:16px }
+.au-dgapp-tbox .au-tit { font-size:40px }
+.au-dgapp-lab { display:flex; align-items:center; gap:8px }
+.au-dgapp-btn { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border-radius:12px; background:var(--ink); color:#fff; font:600 14px/1 var(--fb) }
+.au-dgapp-btn svg { width:16px; height:16px }
+.story .au-dgapp-fone { width:230px } .story .au-dgapp-tbox { right:282px } .story .au-dgapp-tbox .au-tit { font-size:42px }
+
+/* capa perfil */
+.mx.au-dgapp.au-v-perfil { background:var(--ac) }
+.au-dgapp-aro { width:520px; height:520px; border-radius:50%; border:1.5px solid #ffffff2e; right:-240px; top:-200px }
+.au-dgapp-aro.b { width:360px; height:360px; left:-200px; top:auto; bottom:-160px; right:auto }
+.au-dgapp .au-dgapp-pbox { left:28px; right:28px; justify-content:center }
+.au-dgapp-pcard { flex:1 1 auto; padding:0 26px 22px; display:flex; flex-direction:column; gap:14px; min-height:0; overflow:hidden }
+.au-dgapp .au-dgapp-pcv { position:relative; flex:1 1 90px; min-height:70px; margin:0 -26px; border-radius:var(--r) var(--r) 0 0 }
+.au-dgapp-pcard .au-dgapp-phd { margin-top:-44px; align-items:flex-end }
+.au-dgapp-pcard .au-dgapp-phd .q { padding-bottom:4px }
+.au-dgapp-phd { display:flex; align-items:center; gap:14px }
+.au-dgapp .au-dgapp-av { position:relative; width:84px; height:84px; border-radius:50%; flex:none; box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--ac) }
+.au-dgapp-phd .n { font:800 19px/1.15 var(--ft); letter-spacing:-.02em; display:flex; align-items:center; gap:6px }
+.au-dgapp-phd .v { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--ac); color:#fff } .au-dgapp-phd .v svg { width:11px; height:11px }
+.au-dgapp-phd .m { font-size:13px; color:var(--mu); margin-top:3px }
+.au-dgapp-pcard .au-tit { font-size:44px }
+.au-dgapp-pbt { display:flex; gap:8px; margin-top:4px } .au-dgapp-pbt span { flex:1; display:grid; place-items:center; height:42px; border-radius:12px; background:#EEF1F5; font:600 14px/1 var(--fb) }
+.au-dgapp-pbt span.a { background:var(--ac); color:#fff } .au-dgapp-pbt span.q { flex:0 0 42px } .au-dgapp-pbt svg { width:16px; height:16px }
+
+/* capa ajustes (foto ao lado) */
+.au-dgapp .au-dgapp-sf { left:0; top:0; bottom:0; width:232px }
+.au-dgapp-status.sp { color:#fff; right:auto; width:180px }
+.au-dgapp-spn { left:210px; right:0; top:0; bottom:0; background:var(--bg); border-radius:26px 0 0 26px }
+.au-dgapp .au-dgapp-sbox { left:244px; right:30px; justify-content:center; gap:16px }
+.au-dgapp-sh { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.au-dgapp-sbox .au-tit { font-size:38px }
+.au-dgapp-lin { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; background:var(--sf); border-radius:14px; font:500 13px/1.2 var(--fb); color:var(--ink) }
+.au-dgapp-lin + .au-dgapp-lin { margin-top:-8px }
+.story .au-dgapp-sf { width:220px } .story .au-dgapp-spn { left:200px } .story .au-dgapp-sbox { left:232px; right:28px } .story .au-dgapp-sbox .au-tit { font-size:40px }
+
+/* capa busca (tipográfica) */
+.mx.au-dgapp.au-v-busca { background:var(--sf) }
+.au-dgapp-bbar { left:28px; right:28px; height:50px; border-radius:14px; background:#EEF1F5; display:flex; align-items:center; gap:10px; padding:0 16px; color:var(--mu) }
+.au-dgapp-bbar svg { width:20px; height:20px } .au-dgapp-bbar .au-tag { color:var(--ink); font-size:16px; font-weight:500 }
+.au-dgapp-bbar .cur { width:2px; height:22px; background:var(--ac); margin-left:-6px }
+.au-dgapp .au-dgapp-bbox { left:32px; right:32px; justify-content:center; gap:14px }
+.au-dgapp-res { font:600 12px/1 var(--fb); color:var(--mu); text-transform:uppercase; letter-spacing:.08em }
+.au-dgapp-bbox .au-tit { font-size:50px }
+.au-dgapp-tec { left:0; right:0; height:212px; background:#D5D9E0; padding:12px 6px 10px; display:flex; flex-direction:column; gap:9px }
+.au-dgapp-tec div { display:flex; gap:5px; justify-content:center; flex:1 } .au-dgapp-tec i { flex:0 0 46px; border-radius:6px; background:#fff; display:grid; place-items:center; font:400 17px/1 var(--fb); font-style:normal; color:var(--ink); box-shadow:0 1px 0 #0003 }
+.au-dgapp-tec .l1 { padding:0 24px } .au-dgapp-tec .l2 { padding:0 56px } .au-dgapp-tec .l3 i.w { flex:0 0 96px; background:#B4BAC6; font-size:14px } .au-dgapp-tec .l3 i.e { flex:1; font-size:14px; color:var(--mu) } .au-dgapp-tec .l3 i.ok { background:var(--ac); color:#fff }
+.story .au-dgapp-tec i { flex-basis:43px } .story .au-dgapp-bbox .au-tit { font-size:54px }
+
+/* capa player */
+.au-dgapp-veu.v { background:linear-gradient(180deg, #0D152499 0, transparent 20%, transparent 36%, #0D1524E6 78%) }
+.au-dgapp-top { left:28px; right:28px; display:flex; align-items:center; gap:10px; color:#fff }
+.au-dgapp-top .au-marca { flex:1 } .au-dgapp-top .vivo { font:600 12px/1 var(--fb); padding:7px 10px; border-radius:8px; background:#ffffff26; backdrop-filter:blur(8px) }
+.au-dgapp .au-dgapp-vbox { left:30px; right:30px; justify-content:flex-end; gap:12px }
+.au-dgapp-vbox .au-tag { color:#9DB5FF } .au-dgapp-vbox .au-tit { color:#fff; font-size:46px } .au-dgapp-vbox .au-sub { color:#ffffffcc }
+.au-dgapp.au-v-video .hl { color:#9DB5FF }
+.au-dgapp-player { left:30px; right:30px; color:#fff }
+.au-dgapp-player .tr { position:relative; height:4px; border-radius:2px; background:#ffffff40 } .au-dgapp-player .tr i { position:absolute; left:0; top:0; bottom:0; width:24%; border-radius:2px; background:#fff }
+.au-dgapp-player .tr b { position:absolute; left:24%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#fff }
+.au-dgapp-player .tc { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font:500 12px/1 var(--fb); font-variant-numeric:tabular-nums; opacity:.9 }
+.au-dgapp-player .pl { width:34px; height:34px; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center } .au-dgapp-player .pl svg { width:14px; height:14px; margin-left:2px }
+
+/* capa álbum */
+.mx.au-dgapp.au-v-album { background:var(--sf) }
+.au-dgapp-ahd { left:26px; right:26px; display:flex; align-items:center; gap:10px; font:600 15px/1 var(--fb) } .au-dgapp-ahd span svg { width:20px; height:20px; color:var(--ac) } .au-dgapp-ahd b { flex:1 } .au-dgapp-ahd em { font-style:normal; font-size:13px; color:var(--ac) }
+.au-dgapp-grid { left:26px; right:26px; display:grid; grid-template-columns:1.35fr 1fr; grid-template-rows:1fr 1fr; gap:6px }
+.au-dgapp-grid .c { position:relative; border-radius:14px; overflow:hidden } .au-dgapp-grid .c0 { grid-row:1 / 3 }
+.au-dgapp .au-dgapp-gf { inset:0 }
+.au-dgapp-grid .ok { position:absolute; right:9px; top:9px; width:24px; height:24px; border-radius:50%; background:var(--ac); color:#fff; display:grid; place-items:center; box-shadow:0 0 0 2px #fff } .au-dgapp-grid .ok svg { width:13px; height:13px }
+.au-dgapp .au-dgapp-abox { left:30px; right:30px; justify-content:flex-start; gap:12px }
+.au-dgapp-abox .au-tit { font-size:44px }
+
+/* miolos */
+.mx.au-dgapp.au-meio { background:var(--bg) }
+.au-dgapp-m { position:absolute; inset:0 }
+.au-dgapp-m > * { position:absolute }
+.au-dgapp-nav { left:26px; right:26px; top:34px; height:40px; display:flex; align-items:center; gap:12px; font:700 13px/1 var(--fb); letter-spacing:.06em }
+.story .au-dgapp-nav { top:150px }
+.au-dgapp-nav .b { width:36px; height:36px; border-radius:11px; background:var(--sf); display:grid; place-items:center } .au-dgapp-nav .b svg { width:18px; height:18px }
+.au-dgapp-nav b { flex:1 } .au-dgapp-nav .au-pag { padding:8px 11px; border-radius:10px; background:var(--sf) }
+.au-dgapp .au-dgapp-mbox { left:26px; right:26px; justify-content:center; gap:12px }
+.au-dgapp-mc { flex:1 1 auto; padding:30px 30px 32px; display:flex; flex-direction:column; justify-content:flex-end; gap:18px; min-height:0 }
+.au-dgapp-ilu { position:relative; flex:1 1 auto; min-height:64px; margin:-12px -12px 6px; border-radius:16px; background:color-mix(in srgb, var(--ac) 9%, #fff); overflow:hidden }
+.au-dgapp-ilu i { position:absolute; left:22px; bottom:18px; width:58px; height:58px; border-radius:17px; background:var(--ac); color:#fff; display:grid; place-items:center; box-shadow:0 12px 24px -8px color-mix(in srgb, var(--ac) 60%, transparent) }
+.au-dgapp-ilu i svg { width:30px; height:30px }
+.au-dgapp-ilu em { position:absolute; right:20px; top:18px; font:700 13px/1 var(--fb); font-style:normal; color:var(--ac); font-variant-numeric:tabular-nums }
+.au-dgapp-ilu .g { position:absolute; border:1.5px solid color-mix(in srgb, var(--ac) 22%, transparent); border-radius:50% }
+.au-dgapp-ilu .g1 { width:240px; height:240px; right:-70px; bottom:-120px } .au-dgapp-ilu .g2 { width:150px; height:150px; right:-25px; bottom:-75px; background:color-mix(in srgb, var(--ac) 8%, transparent) }
+.au-dgapp .au-dgapp-mt { font-size:50px; text-wrap:balance }
+.au-dgapp .au-dgapp-md { font-size:21px; line-height:1.48; color:var(--mu); text-wrap:pretty }
+.au-dgapp-dots { left:0; right:0; display:flex; justify-content:center; gap:7px } .au-dgapp-dots i { width:8px; height:8px; border-radius:4px; background:#0D152426 } .au-dgapp-dots i.on { width:26px; background:var(--ac) }
+.au-dgapp-wid { flex:1 1 auto; padding:26px 28px 20px; display:flex; flex-direction:column; gap:6px; min-height:0 }
+.au-dgapp-wid .k { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.au-dgapp .au-dgapp-wl { font:600 16px/1.25 var(--fb); color:var(--mu) }
+.au-dgapp-wid .up { width:30px; height:30px; border-radius:50%; background:color-mix(in srgb, var(--ac) 12%, #fff); color:var(--ac); display:grid; place-items:center; transform:rotate(-45deg) } .au-dgapp-wid .up svg { width:16px; height:16px }
+.au-dgapp .au-dgapp-big { margin-top:auto; font-size:132px; line-height:1; color:var(--ac); letter-spacing:-.05em; white-space:nowrap }
+.au-dgapp .au-dgapp-spark { width:100%; height:86px; flex:none }
+.story .au-dgapp-spark { height:150px }
+.au-dgapp-wd { padding:20px 24px } .au-dgapp-wd .au-b { font-size:20px; line-height:1.46; color:var(--ink) }
+.au-dgapp-arq { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:18px; background:var(--ink); color:#fff }
+.au-dgapp-arq > div { flex:1; min-width:0 } .au-dgapp .au-dgapp-an { font:700 17px/1.2 var(--fb) } .au-dgapp-arq span { font-size:12px; opacity:.65 }
+.au-dgapp-arq .au-dgapp-ico.g { background:#ffffff1f; color:#fff }
+.au-dgapp-arq .au-selo { width:26px; height:26px; border-radius:50%; background:#2BC48A; display:grid; place-items:center; color:#fff } .au-dgapp-arq .au-selo svg { width:14px; height:14px }
+.au-dgapp-chd { left:0; right:0; padding:0 24px; display:flex; align-items:center; gap:12px; background:var(--sf); border-bottom:1px solid #0D152414 }
+.story .au-dgapp-chd { left:20px; right:20px; border-radius:22px; border:0 }
+.au-dgapp .au-dgapp-cav { position:relative; width:46px; height:46px; border-radius:50%; flex:none }
+.au-dgapp-chd > div { flex:1 } .au-dgapp-chd b { display:block; font:700 16px/1.2 var(--fb) } .au-dgapp-chd span { font-size:12px; color:#1FA971 }
+.au-dgapp .au-dgapp-cbox { left:24px; right:24px; justify-content:center; gap:14px }
+.au-dgapp-dia { align-self:center; font:600 12px/1 var(--fb); color:var(--mu); padding:7px 12px; border-radius:10px; background:#0D15240d; margin-bottom:6px }
+.au-dgapp-bal { align-self:flex-start; max-width:86%; padding:16px 18px; border-radius:22px 22px 22px 6px; background:var(--sf); box-shadow:0 8px 20px -12px #0D152455 }
+.au-dgapp-bal .au-b { font-size:19px; line-height:1.45 } .au-dgapp-bal .h { display:flex; justify-content:flex-end; align-items:center; gap:4px; font-size:11px; color:var(--mu); margin-top:6px } .au-dgapp-bal .h svg { width:13px; height:13px; color:var(--ac) }
+.au-dgapp-bal.eu { align-self:flex-end; background:var(--ac); color:#fff; border-radius:22px 22px 6px 22px }
+.au-dgapp .au-dgapp-ct { font-size:38px; color:#fff }
+.au-dgapp-dig { display:flex; gap:5px; padding:14px 16px; background:var(--sf); border-radius:18px; align-self:flex-start } .au-dgapp-dig i { width:7px; height:7px; border-radius:50%; background:#9AA3B2 } .au-dgapp-dig i:nth-child(2) { opacity:.6 } .au-dgapp-dig i:nth-child(3) { opacity:.3 }
+.au-dgapp-inp { left:24px; right:24px; height:48px; border-radius:24px; background:var(--sf); display:flex; align-items:center; justify-content:space-between; padding:0 6px 0 20px; font-size:15px; color:var(--mu) }
+.au-dgapp-inp i { width:38px; height:38px; border-radius:50%; background:var(--ac); color:#fff; display:grid; place-items:center } .au-dgapp-inp i svg { width:18px; height:18px }
+.au-dgapp-grp { font:700 12px/1 var(--fb); letter-spacing:.1em; color:var(--mu); padding-left:6px }
+.au-dgapp-tg { padding:28px 28px 30px; display:flex; flex-direction:column; gap:18px } .au-dgapp-tg .r { display:flex; justify-content:space-between; align-items:flex-start; gap:16px }
+.au-dgapp-tg .r .au-dgapp-sw { margin-top:6px }
+.au-dgapp-tg2 { padding:16px 24px; display:flex; justify-content:space-between; align-items:center; font:500 15px/1.2 var(--fb); color:var(--mu) }
+.au-dgapp-seg { left:28px; right:28px; display:flex; gap:6px } .au-dgapp-seg i { flex:1; height:6px; border-radius:3px; background:#0D15241f } .au-dgapp-seg i.on { background:var(--ac) }
+.au-dgapp-pn { left:28px; font:600 14px/1 var(--fb); color:var(--ac) }
+.au-dgapp .au-dgapp-pasb { left:28px; right:28px; justify-content:center; gap:20px }
+.au-dgapp .au-dgapp-pt { font-size:60px } .au-dgapp .au-dgapp-pd { font-size:23px; line-height:1.48; color:var(--mu) }
+.au-dgapp-cta { left:28px; right:28px; height:58px; border-radius:16px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; gap:10px; font:600 17px/1 var(--fb) } .au-dgapp-cta svg { width:18px; height:18px }
+.au-dgapp-post { left:24px; right:24px; background:var(--sf); border-radius:26px; padding:16px; display:flex; flex-direction:column; gap:14px; box-shadow:0 14px 34px -14px #0D152444 }
+.au-dgapp-post > * { position:relative }
+.au-dgapp-post .hd { display:flex; align-items:center; gap:10px; font-size:14px } .au-dgapp-post .hd b { flex:1 }
+.au-dgapp .au-dgapp-pav { position:relative; width:34px; height:34px; border-radius:50% }
+.au-dgapp .au-dgapp-pf { position:relative; flex:1 1 50%; min-height:150px; border-radius:16px }
+.au-dgapp .au-dgapp-pob { position:relative; flex:0 1 auto; display:flex; flex-direction:column; gap:8px; padding:0 6px 6px; max-height:52%; overflow:visible }
+.au-dgapp-pob .au-dgapp-mt { font-size:32px } .au-dgapp-pob .au-dgapp-md { font-size:17px }
+
+/* fim */
+.mx.au-dgapp.au-fim { background:var(--ac) }
+.au-dgapp-fbg { inset:0; background:radial-gradient(circle at 80% 10%, #ffffff2a 0, transparent 40%), radial-gradient(circle, #ffffff22 1.2px, transparent 1.6px) 0 0/20px 20px }
+.au-dgapp-fhd { left:28px; right:28px; display:flex; align-items:center; gap:10px; color:#fff; font:700 16px/1 var(--fb) }
+.au-dgapp-sheet { left:0; right:0; background:var(--sf); border-radius:30px 30px 0 0; padding:14px 28px 30px; display:flex; flex-direction:column; gap:20px }
+.au-dgapp-sheet > * { position:relative }
+.au-dgapp-sheet .alca { align-self:center; width:44px; height:5px; border-radius:3px; background:#D3D8E0 }
+.au-dgapp .au-dgapp-fbox { display:flex; flex-direction:column; justify-content:flex-end; gap:8px }
+.au-dgapp .au-dgapp-ft { font-size:40px } .au-dgapp .au-dgapp-fs { font-size:17px; color:var(--mu) }
+.au-dgapp-acts { display:flex; gap:10px } .au-dgapp-acts span { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; font:600 13px/1 var(--fb) }
+.au-dgapp-acts i { width:58px; height:58px; border-radius:50%; background:#EEF1F5; color:var(--ink); display:grid; place-items:center } .au-dgapp-acts i svg { width:24px; height:24px }
+.au-dgapp-acts span:first-child i { background:var(--ac); color:#fff }
+.au-dgapp-who { display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid #0D152414 }
+.au-dgapp .au-dgapp-wav { position:relative; width:46px; height:46px; border-radius:50%; flex:none }
+.au-dgapp-who > div { flex:1; min-width:0 } .au-dgapp-who b { display:block; font:700 15px/1.2 var(--fb) } .au-dgapp-who .au-marca { color:var(--mu); font-weight:500 }
+.au-dgapp-who .seg { padding:11px 18px; border-radius:12px; background:var(--ink); color:#fff; font:600 14px/1 var(--fb) }
+
+.au-dgapp-fgr { left:28px; right:28px; top:150px; display:flex; align-items:center; gap:18px; color:#fff }
+.au-dgapp-ftel { position:relative; width:118px; height:118px; flex:none }
+.au-dgapp .au-dgapp-fgf { inset:0; border-radius:50%; box-shadow:0 0 0 4px #ffffff55 }
+.au-dgapp-ftel .au-selo { position:absolute; right:2px; bottom:4px; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--ac); display:grid; place-items:center } .au-dgapp-ftel .au-selo svg { width:16px; height:16px }
+.au-dgapp-fgr .q b { display:block; font:800 26px/1.1 var(--ft); letter-spacing:-.02em } .au-dgapp-fgr .au-marca { display:block; margin-top:6px; font-size:15px; opacity:.85 } .au-dgapp-fgr em { display:block; margin-top:10px; font:600 12px/1 var(--fb); font-style:normal; letter-spacing:.1em; text-transform:uppercase; opacity:.7 }
+
+/* ───────────── 2. GRADE · suíço brutalista ───────────── */
+.au-dgsuico .au-fit { overflow-wrap:normal; padding-right:.1em }
+.au-dgsuico .au-tit { font-size:66px; color:var(--ink) }
+.au-dgsuico .au-sub { font:500 18px/1.32 var(--fb); color:var(--ink) }
+.au-dgsuico .au-tag { font:700 13px/1.1 var(--fb); text-transform:uppercase; letter-spacing:.04em; color:var(--ac) }
+.au-dgsuico .au-marca { font:inherit }
+.au-dgsuico .au-box { display:flex; flex-direction:column; gap:14px }
+.au-dgsuico .au-foto img, .au-dgsuico .au-foto .au-ph { filter:grayscale(1) contrast(1.15) }
+.au-dgsuico-grade { left:32px; right:32px; top:0; bottom:0; display:grid; grid-template-columns:repeat(6, 1fr); pointer-events:none; z-index:0 }
+.au-dgsuico-grade i { border-left:1px solid #0B0B0B1c } .au-dgsuico-grade i:last-child { border-right:1px solid #0B0B0B1c }
+.au-dgsuico-grade.cl i { border-color:#ffffff24 }
+.au-dgsuico-grade.meia { top:auto; height:0 }
+.au-dgsuico-meta { left:32px; right:32px; display:grid; grid-template-columns:2fr 3fr 1fr; padding-top:8px; border-top:3px solid var(--ink); font:700 12px/1.2 var(--fb); letter-spacing:.04em; text-transform:uppercase; color:var(--ink); z-index:2 }
+.au-dgsuico-meta span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .au-dgsuico-meta .r { text-align:right; font-variant-numeric:tabular-nums }
+.au-dgsuico-meta .au-marca { text-transform:none }
+.au-dgsuico-meta.cl { color:#fff; border-color:#fff }
+.au-dgsuico-meta.meio { right:calc(540px - 32px - 476px / 6 * 4 + 18px); grid-template-columns:1fr auto }
+.au-dgsuico-meta.meio span:nth-child(2) { display:none }
+.au-dgsuico-qd { width:calc(476px / 6); height:calc(476px / 6); background:var(--ac) }
+.au-dgsuico-qd.s { width:26px; height:26px }
+.au-dgsuico-qd.p { position:relative; flex:none; width:44px; height:12px }
+.au-dgsuico-hr { left:32px; right:32px; height:3px; background:var(--ink) }
+/* cartaz */
+.mx.au-dgsuico.au-v-poster { background:var(--bg) }
+.au-dgsuico .au-dgsuico-pbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgsuico-pbx .au-tit { font-size:84px }
+.au-dgsuico .au-dgsuico-psb { right:32px; justify-content:flex-start; gap:8px }
+/* negativo */
+.au-dgsuico .au-dgsuico-bg { inset:0 }
+.au-dgsuico-veu { inset:0; background:linear-gradient(180deg, #0B0B0B80 0, #0B0B0B1a 26%, #0B0B0BB8 52%, #0B0B0BF2 100%) }
+.au-dgsuico-bar { height:14px; background:var(--ac) }
+.au-dgsuico .au-dgsuico-nbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgsuico-nbx .au-tit { color:#fff; font-size:72px } .au-dgsuico-nbx .au-sub { color:#ffffffd9; padding-left:calc(476px / 3); border-top:2px solid #fff; padding-top:12px }
+.au-dgsuico.au-v-negativo .hl, .au-dgsuico.au-v-bloco .hl { color:var(--ac) }
+/* bloco */
+.au-dgsuico-blk { left:0; background:var(--ac); color:#fff }
+.au-dgsuico .au-dgsuico-bbx { position:absolute; left:32px; right:20px; top:26px; bottom:32px; justify-content:flex-start; gap:12px }
+.au-dgsuico-bbx .au-tag { color:#fff } .au-dgsuico-bbx .au-tit { color:#fff; font-size:62px }
+.mx.au.au-dgsuico.au-v-bloco .au-dgsuico-bbx .hl { color:var(--ink) }
+.au-dgsuico-vm { right:32px; font:700 13px/1 var(--fb); color:#fff; padding:8px 10px; background:var(--ink) }
+/* coluna */
+.au-dgsuico .au-dgsuico-cf { top:0; bottom:0; right:0; left:calc(32px + 476px / 6 * 4) }
+.au-dgsuico .au-dgsuico-cbx { left:32px; justify-content:flex-end; gap:18px }
+.au-dgsuico-cbx .au-tit { font-size:58px }
+/* faixa */
+.au-dgsuico .au-dgsuico-fbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgsuico-fbx .au-tit { font-size:70px }
+.au-dgsuico .au-dgsuico-ff { left:0; right:0 }
+.au-dgsuico .au-dgsuico-fsb { right:32px; justify-content:flex-start }
+.au-dgsuico-ftg { left:32px; width:calc(476px / 3 - 14px) }
+/* tríptico */
+.au-dgsuico-tri { left:32px; right:32px; display:grid; grid-template-columns:repeat(3, 1fr); gap:0 }
+.au-dgsuico .au-dgsuico-tf { position:relative; height:100% }
+.au-dgsuico .au-dgsuico-tf.t1 { background:var(--ac) }
+.au-dgsuico .au-dgsuico-tf.t1 img, .au-dgsuico .au-dgsuico-tf.t1 .au-ph { mix-blend-mode:multiply }
+.au-dgsuico .au-dgsuico-tbx { left:32px; right:32px; justify-content:flex-start }
+.au-dgsuico-tbx .au-tit { font-size:62px }
+/* quadro */
+.au-dgsuico-qm { left:32px; display:flex; flex-direction:column; justify-content:space-between; border-top:3px solid var(--ink); padding-top:12px }
+.au-dgsuico-qm div { display:flex; flex-direction:column; gap:6px; font:600 14px/1.2 var(--fb) }
+.au-dgsuico-qm .l { font:800 18px/1.1 var(--ft); letter-spacing:-.02em }
+.au-dgsuico .au-dgsuico-qbx { left:32px; right:32px; justify-content:flex-start }
+.au-dgsuico-qbx .au-tit { font-size:62px }
+/* miolos */
+.au-dgsuico-m { position:absolute; inset:0 } .au-dgsuico-m > * { position:absolute }
+.au-dgsuico .au-dgsuico-md { font:500 21px/1.36 var(--fb); color:var(--ink); text-wrap:pretty }
+.au-dgsuico .au-dgsuico-rbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgsuico .au-dgsuico-mt { font-size:78px }
+.au-dgsuico .au-dgsuico-rd { right:32px; justify-content:flex-start }
+.story .au-dgsuico-md { font-size:25px } .story .au-dgsuico-dt { font-size:50px } .story .au-dgsuico-pd { font-size:31px } .story .au-dgsuico-tt { font-size:72px }
+.mx.au-dgsuico.au-m-dado { background:var(--ac) }
+.au-dgsuico-m-dado .au-dgsuico-meta { color:#fff; border-color:#fff }
+.au-dgsuico .au-dgsuico-dbx { left:32px; right:32px; justify-content:center }
+.au-dgsuico .au-dgsuico-big { font-size:190px; line-height:.86; color:#fff; letter-spacing:-.06em; white-space:nowrap }
+.au-dgsuico .au-dgsuico-dtx { left:32px; right:32px; border-top:3px solid var(--ink); padding-top:16px; justify-content:flex-start }
+.au-dgsuico .au-dgsuico-dt { font-size:40px }
+.mx.au-dgsuico.au-m-lei { background:var(--ink); color:#fff }
+.au-dgsuico-lv { left:32px; width:10px; background:var(--ac) }
+.au-dgsuico .au-dgsuico-lbx { left:62px; right:32px; justify-content:flex-start; gap:12px }
+.au-dgsuico-lbx .k { font:700 12px/1 var(--fb); letter-spacing:.08em; text-transform:uppercase; color:var(--ac) }
+.au-dgsuico .au-dgsuico-lei { font-size:64px; color:#fff }
+.au-dgsuico-lbx .sp { flex:1 1 auto; min-height:20px; border-bottom:1px solid #ffffff33 }
+.au-dgsuico .au-dgsuico-lt { font-size:38px; color:var(--ac) }
+.au-dgsuico-lbx .au-dgsuico-md { color:#ffffffde }
+.au-dgsuico-th { left:32px; right:32px; font:700 12px/1 var(--fb); letter-spacing:.06em; text-transform:uppercase; border-bottom:3px solid var(--ink); padding-bottom:10px; height:26px; color:var(--mu) }
+.au-dgsuico-th span { position:absolute; left:0 }
+.au-dgsuico .au-dgsuico-tab { left:32px; right:32px; justify-content:flex-start; gap:16px; padding-top:18px }
+.au-dgsuico .au-dgsuico-tt { font-size:68px; color:var(--ac) }
+.au-dgsuico-tab .au-dgsuico-md { font-size:24px }
+.au-dgsuico-tab .c2 { border-top:1px solid #0B0B0B33; padding-top:16px }
+.au-dgsuico-tf2 { left:32px; right:32px; display:flex; justify-content:space-between; border-top:3px solid var(--ink); padding-top:8px; font:700 12px/1 var(--fb); letter-spacing:.04em; text-transform:uppercase }
+.au-dgsuico .au-dgsuico-mf { left:0; right:0 }
+.au-dgsuico .au-dgsuico-fbx2 { left:32px; right:32px; justify-content:flex-start; gap:12px }
+.au-dgsuico .au-dgsuico-ft { font-size:54px }
+.au-dgsuico-ph { left:0; right:0; top:0; background:var(--ink) }
+.au-dgsuico .au-dgsuico-pq { left:32px; right:32px; justify-content:flex-end }
+.au-dgsuico .au-dgsuico-pt { font-size:76px; color:#fff }
+.au-dgsuico-m-pergunta .au-dgsuico-pt .hl { color:var(--ac) }
+.au-dgsuico .au-dgsuico-pa { right:32px; justify-content:flex-start; border-left:10px solid var(--ac); padding-left:20px }
+.au-dgsuico .au-dgsuico-pd { font:600 25px/1.3 var(--fb) }
+.au-dgsuico .au-dgsuico-ix { left:32px; right:32px; justify-content:flex-start; gap:0 }
+.au-dgsuico-ix .row { display:flex; gap:0; border-top:1px solid #0B0B0B40; padding:10px 0 12px; font:600 17px/1.2 var(--fb); color:#0B0B0B80 }
+.au-dgsuico-ix .row .k { flex:0 0 calc(476px / 6); font:800 14px/1.3 var(--ft); font-variant-numeric:tabular-nums }
+.au-dgsuico-ix .row .q { flex:1; min-width:0 }
+.au-dgsuico-ix .row .o { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.au-dgsuico-ix .row.on { flex:1 1 auto; border-top:3px solid var(--ink); color:var(--ink); padding:14px 0 18px; min-height:0 }
+.au-dgsuico-ix .row.on .k { color:var(--ac); font-size:18px }
+.au-dgsuico-ix .row.on .q { display:flex; flex-direction:column; gap:12px }
+.au-dgsuico .au-dgsuico-it { font-size:56px; color:var(--ink) }
+.au-dgsuico .au-dgsuico-id { font:500 20px/1.36 var(--fb); color:var(--ink) }
+.story .au-dgsuico-ix .row { padding:14px 0 16px; font-size:19px }
+/* fim */
+.au-dgsuico .au-dgsuico-fim { left:32px; right:32px; justify-content:flex-end; gap:16px }
+.au-dgsuico .au-dgsuico-fmt { font-size:82px } .au-dgsuico .au-dgsuico-fms { font:500 20px/1.35 var(--fb); padding-left:calc(476px / 3) }
+.au-dgsuico-acs { left:32px; right:32px; display:grid; grid-template-columns:repeat(3, 1fr); border-top:3px solid var(--ink) }
+.au-dgsuico-acs span { display:flex; flex-direction:column; justify-content:space-between; padding:14px 12px 12px; border-right:1px solid #0B0B0B33 }
+.au-dgsuico-acs span:last-child { border-right:0 }
+.au-dgsuico-acs span.a { background:var(--ac); color:#fff; border-right:0 }
+.au-dgsuico-acs svg { width:26px; height:26px } .au-dgsuico-acs b { font:900 24px/1 var(--ft); letter-spacing:-.03em }
+
+/* ───────────── 3. PLANTÃO · noturno com um brilho só ───────────── */
+.au-dgneon { --glow:0 0 14px color-mix(in srgb, var(--ac) 70%, transparent), 0 0 34px color-mix(in srgb, var(--ac) 35%, transparent) }
+.au-dgneon .au-fit { overflow-wrap:normal; padding-right:.08em }
+.au-dgneon .au-tit { font-size:50px; color:var(--ink) }
+.au-dgneon .hl { text-shadow:0 0 18px color-mix(in srgb, var(--ac) 55%, transparent) }
+.au-dgneon .au-sub { font:400 17px/1.5 var(--fb); color:var(--mu) }
+.au-dgneon .au-tag { font:500 12px/1.2 var(--fb); letter-spacing:.18em; text-transform:uppercase; color:var(--ac) }
+.au-dgneon .au-marca { font:500 13px/1 var(--fb); color:var(--mu) }
+.au-dgneon .au-pag { font:500 12px/1 var(--fb); color:var(--mu); letter-spacing:.1em }
+.au-dgneon .au-box { display:flex; flex-direction:column; gap:14px }
+.au-dgneon .au-foto img { filter:saturate(.85) }
+.au-dgneon-topo { left:34px; right:34px; display:flex; align-items:center; gap:10px; font:500 12px/1 var(--fb); letter-spacing:.12em; text-transform:uppercase; color:var(--ink); z-index:3 }
+.au-dgneon-topo i { width:7px; height:7px; border-radius:50%; background:var(--ac); box-shadow:var(--glow) }
+.au-dgneon-topo span { flex:1 } .au-dgneon-topo .au-marca { letter-spacing:0; text-transform:none }
+.au-dgneon-topo.dir { left:calc(46% + 10px); white-space:nowrap } .au-dgneon-topo.dir .au-marca { display:none }
+/* retrato */
+.au-dgneon .au-dgneon-bg { inset:0 }
+.au-dgneon-veu { inset:0; background:linear-gradient(180deg, #0A0D13aa 0, transparent 18%, transparent 30%, #0A0D13d9 56%, #0A0D13 86%) }
+.au-dgneon-fio { left:34px; width:2px; background:var(--ac); box-shadow:var(--glow); border-radius:2px }
+.au-dgneon .au-dgneon-rbx { left:56px; right:34px; justify-content:flex-end }
+.au-dgneon-rbx .au-tit { font-size:52px }
+/* horizonte */
+.au-dgneon .au-dgneon-hf { left:0; right:0; top:0 }
+.au-dgneon-hveu { left:0; right:0; top:0; background:linear-gradient(180deg, #0A0D1399 0, transparent 22%, transparent 45%, #0A0D13 100%) }
+.au-dgneon-hz { left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, var(--ac) 30%, var(--ac) 70%, transparent); box-shadow:var(--glow) }
+.au-dgneon .au-dgneon-hbx { left:34px; right:34px; justify-content:flex-end }
+.au-dgneon-hbx .au-tit { font-size:50px }
+/* janela */
+.au-dgneon-jan { left:34px; right:34px; border-radius:26px; overflow:hidden; box-shadow:0 0 0 1px color-mix(in srgb, var(--ac) 70%, transparent), var(--glow) }
+.au-dgneon .au-dgneon-jf { inset:0 }
+.au-dgneon-jan .au-selo { position:absolute; left:14px; bottom:14px; padding:8px 12px; border-radius:10px; background:#0A0D13cc; backdrop-filter:blur(8px) }
+.au-dgneon .au-dgneon-jbx { left:34px; right:34px; justify-content:flex-start }
+.au-dgneon-jbx .au-tit { font-size:48px }
+/* órbita */
+.au-dgneon-orb { right:34px }
+.au-dgneon .au-dgneon-of { inset:16px; border-radius:50% }
+.au-dgneon .au-dgneon-arc { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--ac) 80%, transparent)) }
+.au-dgneon-otg { left:34px; width:180px; display:flex; flex-direction:column; gap:10px }
+.au-dgneon-otg .l { font:300 22px/1.2 var(--ft); color:var(--ink); letter-spacing:-.02em }
+.au-dgneon .au-dgneon-obx { left:34px; right:34px; justify-content:flex-start }
+.au-dgneon-obx .au-tit { font-size:50px }
+/* arco */
+.au-dgneon-arcf { right:34px; width:196px; border-radius:98px 98px 18px 18px; overflow:hidden; box-shadow:0 0 0 1.5px var(--ac), var(--glow) }
+.au-dgneon .au-dgneon-af { inset:0 }
+.au-dgneon-vt { left:34px; display:flex; align-items:center; gap:10px; font:300 30px/1 var(--ft); color:var(--ink); letter-spacing:-.02em }
+.au-dgneon-vt i { width:8px; height:8px; border-radius:50%; background:var(--ac); box-shadow:var(--glow) }
+.au-dgneon .au-dgneon-abx { left:34px; right:252px; justify-content:flex-end }
+.au-dgneon-abx .au-tit { font-size:40px }
+.au-dgneon .au-dgneon-am { margin-top:6px; padding-top:14px; border-top:1px solid var(--ac2) }
+/* penumbra (lado) */
+.au-dgneon .au-dgneon-lf { left:0; top:0; bottom:0; width:58% }
+.au-dgneon-lveu { left:0; top:0; bottom:0; width:60%; background:linear-gradient(90deg, transparent 40%, #0A0D13 100%) }
+.au-dgneon .au-dgneon-lbx { left:calc(46% + 10px); right:32px; justify-content:flex-end }
+.au-dgneon-lbx .au-tit { font-size:40px }
+/* reflexo (lado) */
+.au-dgneon .au-dgneon-xf { right:0; top:0; bottom:0; width:44% }
+.au-dgneon-xl { right:44%; top:0; bottom:0; width:2px; background:var(--ac); box-shadow:var(--glow) }
+.au-dgneon-xh { left:34px; display:flex; flex-direction:column; gap:8px } .au-dgneon-xh b { font:300 44px/1 var(--ft); letter-spacing:-.03em; color:var(--ac); text-shadow:var(--glow) } .au-dgneon-xh span { font:500 12px/1 var(--fb); letter-spacing:.16em; color:var(--mu) }
+.au-dgneon .au-dgneon-xbx { left:34px; right:calc(44% + 26px); justify-content:flex-end }
+.au-dgneon-xbx .au-tit { font-size:40px }
+/* letreiro */
+.au-dgneon-pts { inset:0; background:radial-gradient(circle, #ffffff14 1px, transparent 1.4px) 0 0/16px 16px; mask:linear-gradient(180deg, #000, transparent 85%) }
+.au-dgneon-halo { width:420px; height:420px; right:-160px; top:-120px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--ac) 22%, transparent), transparent 65%) }
+.au-dgneon-halo.b { right:auto; left:-180px; top:auto; bottom:-160px }
+.au-dgneon .au-dgneon-tbx { left:34px; right:34px; justify-content:center }
+.au-dgneon-tbx .au-tit { font-size:72px; font-weight:300; letter-spacing:-.045em }
+.au-dgneon-tbx .au-tit .hl { font-weight:600 }
+.au-dgneon-tsb { left:34px; right:34px; display:flex; flex-direction:column; gap:10px; padding-top:16px; border-top:1px solid var(--ac2) }
+/* miolos */
+.au-dgneon-m { position:absolute; inset:0 } .au-dgneon-m > * { position:absolute }
+.au-dgneon .au-dgneon-mt { font-size:44px; color:var(--ink) }
+.au-dgneon .au-dgneon-md { font:400 20px/1.55 var(--fb); color:#C3CAD7; text-wrap:pretty }
+.story .au-dgneon-md { font-size:24px } .story .au-dgneon-mt { font-size:54px } .story .au-dgneon-tb .au-dgneon-mt { font-size:62px }
+.au-dgneon .au-dgneon-nb { left:34px; right:34px; justify-content:center }
+.au-dgneon-card { position:relative; flex:1 1 auto; background:var(--sf); border-radius:24px; padding:34px 30px 24px; display:flex; flex-direction:column; justify-content:flex-end; gap:18px; border:1px solid #ffffff0d; min-height:0 }
+.au-dgneon-card::before { content:""; position:absolute; left:30px; top:-1px; width:96px; height:3px; border-radius:2px; background:var(--ac); box-shadow:var(--glow) }
+.au-dgneon-card .ft { display:flex; justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--ac2); font:500 12px/1 var(--fb); letter-spacing:.12em; text-transform:uppercase; color:var(--mu) }
+.au-dgneon-card .au-dgneon-mt { margin-top:auto; font-size:50px }
+.au-dgneon-card { background:var(--sf) repeating-linear-gradient(180deg, transparent 0 41px, #ffffff0a 41px 42px) }
+.au-dgneon-card .nh { display:flex; justify-content:space-between; font:500 12px/1 var(--fb); letter-spacing:.14em; text-transform:uppercase; color:var(--ac) }
+.au-dgneon-card .nh span + span { color:var(--mu) }
+.au-dgneon-gg { left:50%; width:360px; margin-left:-180px } .au-dgneon-gg svg { width:100%; height:auto }
+.au-dgneon-gg .g { filter:drop-shadow(0 0 6px var(--ac)) }
+.au-dgneon .au-dgneon-gv { left:140px; right:140px; justify-content:flex-end; align-items:center }
+.au-dgneon .au-dgneon-big { font-size:70px; font-weight:600; color:var(--ac); text-shadow:var(--glow); white-space:nowrap; text-align:center }
+.au-dgneon .au-dgneon-gt { left:34px; right:34px; justify-content:flex-start; padding-top:22px; border-top:1px solid var(--ac2) }
+.story .au-dgneon-gg { width:400px; margin-left:-200px } .story .au-dgneon-gv { left:150px; right:150px }
+.au-dgneon-cb { left:34px; width:2px; background:var(--ac); box-shadow:var(--glow) }
+.au-dgneon .au-dgneon-cx { left:60px; right:34px; justify-content:flex-end; gap:20px }
+.au-dgneon-cx .aspa { margin-bottom:auto; font:300 150px/.8 var(--ft); color:var(--ac); text-shadow:var(--glow); height:90px }
+.au-dgneon .au-dgneon-lei { font:500 14px/1.2 var(--fb); letter-spacing:.14em; text-transform:uppercase; color:var(--ac) }
+.au-dgneon .au-dgneon-ct { font-size:62px; font-weight:300; letter-spacing:-.04em }
+.au-dgneon-mh { left:24px; right:24px; display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:20px; background:var(--sf) }
+.au-dgneon .au-dgneon-mav { position:relative; width:44px; height:44px; border-radius:50%; flex:none; box-shadow:0 0 0 2px var(--ac2) }
+.au-dgneon-mh > div { flex:1 } .au-dgneon-mh b { display:block; font:600 15px/1.2 var(--ft) } .au-dgneon-mh span { font-size:12px; color:var(--ac) }
+.au-dgneon .au-dgneon-mb { left:24px; right:24px; justify-content:center; gap:14px }
+.au-dgneon-mb .dia { align-self:center; font:500 11px/1 var(--fb); letter-spacing:.14em; text-transform:uppercase; color:var(--mu) }
+.au-dgneon-mb .bal { align-self:flex-start; max-width:88%; background:var(--sf); border-radius:22px 22px 22px 6px; padding:18px 20px 12px; border:1px solid #ffffff0d }
+.au-dgneon-mb .bal.eu { align-self:flex-end; background:var(--ac2); border-radius:22px 22px 6px 22px; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent) }
+.au-dgneon .au-dgneon-bt { font-size:38px } .au-dgneon .au-dgneon-bd { font:400 20px/1.5 var(--fb); color:var(--ink) }
+.au-dgneon-mb .h { display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-top:8px; font-size:11px; color:var(--mu) } .au-dgneon-mb .h svg { width:13px; height:13px; color:var(--ac) }
+.au-dgneon-tl { left:40px; width:14px; display:flex; flex-direction:column; justify-content:space-between; align-items:center }
+.au-dgneon-tl::before { content:""; position:absolute; top:6px; bottom:6px; left:6px; width:2px; background:var(--ac2) }
+.au-dgneon-tl i { position:relative; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--ac2) }
+.au-dgneon-tl i.ok { background:var(--ac2) } .au-dgneon-tl i.on { background:var(--ac); border-color:var(--ac); box-shadow:var(--glow) }
+.au-dgneon .au-dgneon-tb { left:84px; right:34px; justify-content:center; gap:18px }
+.au-dgneon-tb .k { font:500 12px/1 var(--fb); letter-spacing:.16em; text-transform:uppercase; color:var(--ac) }
+.au-dgneon-tb .au-dgneon-mt { font-size:54px }
+.au-dgneon-pf { left:34px; right:34px; border-radius:22px; overflow:hidden; border-left:3px solid var(--ac); box-shadow:-6px 0 22px -8px color-mix(in srgb, var(--ac) 70%, transparent) }
+.au-dgneon .au-dgneon-pff { inset:0 }
+.au-dgneon .au-dgneon-pb { left:34px; right:34px; justify-content:flex-start }
+.au-dgneon .au-dgneon-lx { left:34px; right:34px; justify-content:center; gap:0 }
+.au-dgneon-lx .r { display:flex; align-items:center; gap:16px; padding:13px 0; border-bottom:1px solid var(--ac2); font:500 17px/1.25 var(--fb); color:var(--mu) }
+.au-dgneon-lx .r i { flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ac2); display:grid; place-items:center; color:var(--bg) } .au-dgneon-lx .r i svg { width:14px; height:14px }
+.au-dgneon-lx .r.ok i { background:var(--ac2); color:var(--mu) } .au-dgneon-lx .r.ok span { text-decoration:line-through; text-decoration-color:var(--ac2) }
+.au-dgneon-lx .r span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.au-dgneon-lx .r.on { align-items:flex-start; padding:22px 0; color:var(--ink) }
+.au-dgneon-lx .r.on i { background:var(--ac); border-color:var(--ac); box-shadow:var(--glow); margin-top:8px }
+.au-dgneon-lx .r.on > div { flex:1; min-width:0; display:flex; flex-direction:column; gap:10px }
+.au-dgneon .au-dgneon-lt { font-size:40px }
+.story .au-dgneon-lx .r { padding:16px 0; font-size:19px }
+/* fim */
+.au-dgneon .au-dgneon-fb { left:34px; right:34px; justify-content:flex-end }
+.au-dgneon .au-dgneon-ft { font-size:58px; font-weight:300; letter-spacing:-.045em } .au-dgneon .au-dgneon-fs { font:400 19px/1.5 var(--fb); color:var(--mu) }
+.au-dgneon-acs { left:34px; right:34px; display:flex; gap:12px }
+.au-dgneon-acs span { flex:1; display:flex; align-items:center; gap:10px; padding:12px; border-radius:16px; border:1px solid var(--ac2); font:500 14px/1 var(--fb) }
+.au-dgneon-acs i { width:34px; height:34px; border-radius:50%; background:var(--sf); display:grid; place-items:center; flex:none } .au-dgneon-acs svg { width:17px; height:17px }
+.au-dgneon-acs .a { border-color:var(--ac); box-shadow:var(--glow); color:var(--ac) } .au-dgneon-acs .a i { background:var(--ac); color:var(--bg) }
+.au-dgneon-ass { left:34px; right:34px; display:flex; align-items:center; gap:14px; padding-top:18px; border-top:1px solid var(--ac2) }
+.au-dgneon .au-dgneon-aav { position:relative; width:46px; height:46px; border-radius:50%; flex:none }
+.au-dgneon-ass b { display:block; font:600 16px/1.2 var(--ft) }
+
+/* ───────────── 4. JURIMETRIA · infográfico ───────────── */
+.au-dgdados .au-fit { overflow-wrap:normal; padding-right:.08em }
+.au-dgdados .au-tit { font-size:66px; color:var(--ink) }
+.au-dgdados .au-sub { font:400 17px/1.45 var(--fb); color:var(--mu) }
+.au-dgdados .au-tag { font:600 13px/1.2 var(--fb); letter-spacing:.06em; text-transform:uppercase; color:var(--ac2) }
+.au-dgdados .au-marca { font:500 12px/1 var(--fb) }
+.au-dgdados .au-pag { font:600 12px/1 var(--fb); font-variant-numeric:tabular-nums }
+.au-dgdados .au-box { display:flex; flex-direction:column; gap:12px }
+.au-dgdados-cab { left:32px; right:32px; display:grid; grid-template-columns:1fr auto auto; gap:16px; align-items:center; padding-bottom:9px; border-bottom:1.5px solid var(--ink); font:600 12px/1 var(--fb); color:var(--ink) }
+.au-dgdados-cab .k { letter-spacing:.08em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .au-dgdados-cab .r { color:var(--ac); font-variant-numeric:tabular-nums }
+.au-dgdados-cab.cl { color:#fff; border-color:#ffffffaa } .au-dgdados-cab.cl .r { color:var(--x3) }
+.au-dgdados-fonte { left:32px; right:32px; display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid #14202B33; font:500 12px/1 var(--fb); color:var(--mu) }
+.au-dgdados-fonte span:first-child::before { content:"Fonte: "; font-weight:600; color:var(--ink) }
+/* barras */
+.au-dgdados .au-dgdados-bbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgdados-bbx .au-tit { font-size:74px }
+.au-dgdados-graf { left:32px; right:32px; display:flex; align-items:flex-end; gap:10px; border-bottom:2px solid var(--ink); background:repeating-linear-gradient(0deg, transparent 0 calc(25% - 1px), #14202B1a calc(25% - 1px) 25%) }
+.au-dgdados-graf i { flex:1; background:#14202B22 } .au-dgdados-graf i.on { background:var(--ac) }
+.au-dgdados-graf em { position:absolute; left:calc((100% - 60px) / 7 * 5 + 50px); transform:translate(-25%, -8px); font:600 11px/1.1 var(--fb); font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:var(--ac); white-space:nowrap; background:var(--bg); padding:2px 4px }
+.au-dgdados .au-dgdados-sbx { left:32px; right:32px; height:46px; justify-content:center }
+.au-dgdados-sbx .au-sub { font-size:15px; line-height:1.35 }
+/* colunas com foto */
+.au-dgdados .au-dgdados-cbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgdados-cbx .au-tit { font-size:68px }
+.au-dgdados-cols { left:32px; right:32px; border-bottom:2px solid var(--ink) }
+.au-dgdados-cols .c { position:absolute; bottom:0; overflow:hidden; background:var(--p1) }
+.au-dgdados .au-dgdados-cf { bottom:0; width:476px }
+.au-dgdados-cols .c.on { box-shadow:inset 0 5px 0 var(--ac) }
+.au-dgdados-csb { left:calc(32px + 192px); width:92px; text-align:center; transform:translateY(-100%) }
+.au-dgdados-csb .au-tag { color:var(--ac); font-size:11px; line-height:1.1; display:block }
+/* rosca */
+.au-dgdados-pz { right:32px }
+.au-dgdados .au-dgdados-pzf { inset:13%; border-radius:50% }
+.au-dgdados-pz svg { position:absolute; inset:0; width:100%; height:100% }
+.au-dgdados-pzl { left:32px; display:flex; flex-direction:column; gap:10px; font:500 14px/1 var(--fb) }
+.au-dgdados-pzl span { display:flex; align-items:center; gap:8px } .au-dgdados-pzl i { width:12px; height:12px }
+.au-dgdados-pzl b { margin-top:14px; font:700 22px/1.05 var(--ft); max-width:170px }
+.au-dgdados .au-dgdados-pbx { left:32px; right:32px; justify-content:flex-start }
+.au-dgdados-pbx .au-tit { font-size:62px }
+/* painel */
+.au-dgdados .au-dgdados-lf { left:0; top:0; bottom:0; width:44% }
+.au-dgdados-lc { left:calc(44% + 26px); right:32px; display:flex; justify-content:space-between; align-items:center; padding-bottom:9px; border-bottom:1.5px solid var(--ink) }
+.au-dgdados-lc .k { font:700 12px/1 var(--fb); letter-spacing:.1em; text-transform:uppercase }
+.au-dgdados .au-dgdados-lbx { left:calc(44% + 26px); right:32px; justify-content:center }
+.au-dgdados-lbx .au-tit { font-size:56px }
+.au-dgdados-hb { left:calc(44% + 26px); right:32px; display:flex; flex-direction:column; gap:7px } .au-dgdados-hb i { display:block; height:12px }
+.au-dgdados .au-dgdados-lsb { left:calc(44% + 26px); right:32px; justify-content:flex-end }
+.au-dgdados-lsb .au-sub { font-size:15px }
+/* retícula / linha (foto de fundo) */
+.au-dgdados .au-dgdados-bg { inset:0 }
+.au-dgdados-ht { inset:0; background:radial-gradient(circle, #14202B55 1.3px, transparent 1.8px) 0 0/7px 7px; mix-blend-mode:multiply }
+.au-dgdados-veu { inset:0; background:linear-gradient(180deg, #14202B99 0, transparent 20%, transparent 36%, #14202BE6 66%, #14202B 100%) }
+.au-dgdados-veu.l { background:linear-gradient(180deg, #14202BB0 0, #14202B66 40%, #14202BEE 70%, #14202B 100%) }
+.au-dgdados-pin { right:60px; width:150px; height:60px }
+.au-dgdados-pin i { position:absolute; right:0; top:0; width:18px; height:18px; border-radius:50%; border:3px solid var(--x3); background:#14202B80 }
+.au-dgdados-pin b { position:absolute; right:9px; top:18px; width:1.5px; height:34px; background:var(--x3) }
+.au-dgdados-pin span { position:absolute; right:0; top:54px; font:600 12px/1 var(--fb); letter-spacing:.08em; text-transform:uppercase; color:#14202B; background:var(--x3); padding:5px 8px; white-space:nowrap }
+.au-dgdados .au-dgdados-obx, .au-dgdados .au-dgdados-nbx { left:32px; right:32px; justify-content:flex-end }
+.au-dgdados-obx .au-tit, .au-dgdados-nbx .au-tit { color:#fff; font-size:68px } .au-dgdados-obx .au-sub, .au-dgdados-nbx .au-sub { color:#ffffffcc }
+.au-dgdados.au-v-pontos .hl, .au-dgdados.au-v-linha .hl { color:var(--x3) }
+.au-dgdados-nbx .au-tag { color:var(--x3) }
+.au-dgdados .au-dgdados-ln { left:32px; width:476px }
+.au-dgdados-lp { right:26px; width:14px; height:14px; border-radius:50%; background:var(--x3); margin-top:-7px; box-shadow:0 0 0 5px #F2B13440 }
+/* ficha */
+.au-dgdados .au-dgdados-ff { right:0; top:0; bottom:0; width:42% }
+.au-dgdados-fch { left:32px; right:calc(42% + 24px); display:flex; flex-direction:column }
+.au-dgdados-fch div { display:grid; grid-template-columns:70px 1fr; gap:8px; padding:9px 0; border-top:1px solid #14202B33; font:500 13px/1.2 var(--fb); align-items:baseline }
+.au-dgdados-fch div:first-child { border-top:1.5px solid var(--ink) } .au-dgdados-fch span { color:var(--mu); font-size:12px } .au-dgdados-fch b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.au-dgdados .au-dgdados-fbx { left:32px; right:calc(42% + 24px); justify-content:flex-end }
+.au-dgdados-fbx .au-tit { font-size:54px }
+/* miolos */
+.au-dgdados-m { position:absolute; inset:0 } .au-dgdados-m > * { position:absolute }
+.au-dgdados .au-dgdados-mt { font-size:62px; color:var(--ink) }
+.au-dgdados .au-dgdados-md { font:400 22px/1.5 var(--fb); color:#35414D; text-wrap:pretty }
+.story .au-dgdados-md { font-size:25px } .story .au-dgdados-mt { font-size:70px }
+.au-dgdados .au-dgdados-kb { left:32px; right:32px; justify-content:flex-end }
+.au-dgdados .au-dgdados-big { font-size:190px; line-height:.85; color:var(--ac); font-weight:800; letter-spacing:-.03em; white-space:nowrap }
+.au-dgdados-kbar { left:32px; right:32px; height:14px; background:#14202B14 } .au-dgdados-kbar i { position:absolute; left:0; top:0; bottom:0; background:var(--ac) }
+.au-dgdados-kbar span { position:absolute; top:-6px; width:2px; height:26px; background:var(--ink) }
+.au-dgdados-kax { left:32px; right:32px; display:flex; justify-content:space-between; font:500 11px/1 var(--fb); color:var(--mu) }
+.au-dgdados .au-dgdados-kt { left:32px; right:32px; justify-content:flex-start }
+.au-dgdados .au-dgdados-rk { left:32px; right:32px; justify-content:center; gap:10px }
+.au-dgdados-rk .r { position:relative; display:flex; flex-direction:column; gap:10px; font:500 15px/1.2 var(--fb); color:var(--mu) }
+.au-dgdados-rk .r .b { height:12px; background:#14202B22 }
+.au-dgdados-rk .r span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.au-dgdados-rk .r.on { padding:10px 0 12px; gap:12px } .au-dgdados-rk .r.on .b { height:22px; background:var(--ac2) }
+.au-dgdados .au-dgdados-rt { font-size:50px; color:var(--ink) }
+.au-dgdados .au-dgdados-ft { left:32px; right:32px; justify-content:center; gap:0 }
+.au-dgdados-ft .h { background:var(--ac2); color:#fff; padding:18px 22px; display:flex; flex-direction:column; gap:6px }
+.au-dgdados-ft .h span { font:600 12px/1 var(--fb); letter-spacing:.1em; text-transform:uppercase; opacity:.75 }
+.au-dgdados .au-dgdados-lei { font:700 40px/1.05 var(--ft) }
+.au-dgdados-ft .c { background:var(--sf); padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px; border:1.5px solid var(--ac2); border-top:0 }
+.au-dgdados-ax { left:46px; right:46px; height:60px; border-top:2px solid var(--ink) }
+.au-dgdados-ax span { position:absolute; top:-9px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px }
+.au-dgdados-ax i { width:16px; height:16px; border-radius:50%; background:var(--bg); border:2px solid var(--ink) } .au-dgdados-ax b { font:600 13px/1 var(--fb); color:var(--mu) }
+.au-dgdados-ax .ok i { background:var(--ink) } .au-dgdados-ax .on i { width:26px; height:26px; margin-top:-5px; background:var(--ac); border-color:var(--ac); box-shadow:0 0 0 6px #E4572E30 } .au-dgdados-ax .on b { color:var(--ac) }
+.au-dgdados .au-dgdados-eb { left:32px; right:32px; justify-content:center; gap:16px }
+.au-dgdados-eb .k { font:700 13px/1 var(--fb); letter-spacing:.1em; text-transform:uppercase; color:var(--ac) }
+.au-dgdados-eb .au-dgdados-mt { font-size:72px }
+.au-dgdados-dn { left:32px } .au-dgdados-dn svg { width:100%; height:100% }
+.au-dgdados-dn b { position:absolute; inset:0; display:flex; align-items:baseline; justify-content:center; padding-top:calc(50% - 30px); font:800 56px/1 var(--ft); color:var(--ink) } .au-dgdados-dn small { font-size:.45em; color:var(--mu); margin-left:2px }
+.au-dgdados-dl { display:flex; flex-direction:column; gap:12px; font:500 14px/1 var(--fb) } .au-dgdados-dl span { display:flex; align-items:center; gap:8px } .au-dgdados-dl i { width:14px; height:14px; background:var(--ac2) } .au-dgdados-dl i.o { background:#14202B1f }
+.au-dgdados .au-dgdados-db { left:32px; right:32px; justify-content:flex-start }
+.au-dgdados-mf { left:32px; right:32px; overflow:hidden }
+.au-dgdados .au-dgdados-mff { inset:0 }
+.au-dgdados-mf .pin { position:absolute; right:22px; top:22px; width:22px; height:22px; border-radius:50%; background:var(--x3); box-shadow:0 0 0 6px #F2B13455 }
+.au-dgdados .au-dgdados-mb { left:32px; right:32px; justify-content:flex-start }
+/* fim */
+.au-dgdados-res { left:32px; right:32px; display:flex; flex-direction:column; gap:12px }
+.au-dgdados-res .k { font:700 12px/1 var(--fb); letter-spacing:.1em; text-transform:uppercase; color:var(--mu) }
+.au-dgdados-res .st { display:flex; height:30px; gap:3px }
+.au-dgdados-res .lg { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; font:500 14px/1.2 var(--fb) }
+.au-dgdados-res .lg span { display:flex; align-items:center; gap:8px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .au-dgdados-res .lg i { flex:none; width:11px; height:11px }
+.au-dgdados .au-dgdados-fb { left:32px; right:32px; justify-content:center }
+.au-dgdados .au-dgdados-fmt { font-size:76px } .au-dgdados .au-dgdados-fms { font:400 19px/1.45 var(--fb); color:var(--mu) }
+.au-dgdados-acs { left:32px; right:32px; display:flex; gap:10px; padding-top:16px; border-top:1.5px solid var(--ink) }
+.au-dgdados-acs span { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; height:50px; border:1.5px solid var(--ink); font:600 15px/1 var(--fb) }
+.au-dgdados-acs span.a { background:var(--ink); color:#fff } .au-dgdados-acs svg { width:18px; height:18px }
+
+/* ───────────── 5. AUTOS · documento técnico em monoespaçada ───────────── */
+.au-dgmono .au-fit { overflow-wrap:normal; padding-right:.1em }
+.au-dgmono .au-tit { font-size:44px; color:var(--ink) }
+.au-dgmono.au-hl-sublinhado .hl { text-decoration-thickness:.09em; text-underline-offset:.14em; color:var(--ac) }
+.au-dgmono .au-sub { font:400 16px/1.55 var(--fb); color:var(--mu) }
+.au-dgmono .au-tag { font:500 12px/1.2 var(--ft); letter-spacing:.02em; color:var(--ac) }
+.au-dgmono .au-tag::before { content:"# " }
+.au-dgmono .au-marca { font:500 12px/1 var(--ft) }
+.au-dgmono .au-box { display:flex; flex-direction:column; gap:14px }
+.au-dgmono-cab { left:32px; right:32px; display:flex; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid var(--ink); font:400 12px/1 var(--ft); color:var(--ink) }
+.au-dgmono-cab .r { color:var(--mu) }
+.au-dgmono-cab.cl { color:#fff; border-color:#ffffff99 } .au-dgmono-cab.cl .r { color:#ffffffaa }
+.au-dgmono-cab.meia { right:calc(50% + 14px) }
+.au-dgmono-pe { left:32px; right:32px; display:flex; justify-content:space-between; padding-top:8px; border-top:1px solid #15151533; font:400 12px/1 var(--ft); color:var(--mu) }
+.au-dgmono-pe.meia { right:calc(50% + 14px) }
+.au-dgmono-mira { position:absolute; inset:0; pointer-events:none }
+.au-dgmono-mira i { position:absolute; width:16px; height:16px; border:0 solid var(--ink) }
+.au-dgmono-mira .a { left:-8px; top:-8px; border-left-width:1px; border-top-width:1px } .au-dgmono-mira .b { right:-8px; top:-8px; border-right-width:1px; border-top-width:1px }
+.au-dgmono-mira .c { left:-8px; bottom:-8px; border-left-width:1px; border-bottom-width:1px } .au-dgmono-mira .d { right:-8px; bottom:-8px; border-right-width:1px; border-bottom-width:1px }
+.au-dgmono-mira.cl i { border-color:#fff }
+.au-dgmono-mira.g { inset:24px } .au-dgmono-mira.g i { width:26px; height:26px }
+.au-dgmono-mira.p i { width:12px; height:12px; border-color:var(--ac) }
+/* terminal */
+.au-dgmono-gut { left:32px; width:22px; display:flex; flex-direction:column; justify-content:space-between; font:400 10px/1 var(--ft); color:#15151540 }
+.au-dgmono-gut i { font-style:normal }
+.au-dgmono-cmd { left:66px; right:32px; font:400 13px/1.3 var(--ft); color:var(--ac); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.au-dgmono .au-dgmono-tbx { left:66px; right:32px; justify-content:center; gap:16px }
+.au-dgmono-tbx .au-tit { font-size:50px }
+.au-dgmono-tbx .cur { display:block; width:20px; height:5px; background:var(--ac); margin-top:-6px }
+/* figura (lado) */
+.au-dgmono-fr { left:40px; width:206px }
+.au-dgmono .au-dgmono-ff { inset:0 }
+.au-dgmono-leg { left:40px; width:206px; font:400 11px/1.2 var(--ft); color:var(--mu); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.au-dgmono-leg.l { left:32px; right:32px; width:auto }
+.au-dgmono .au-dgmono-fbx { left:272px; right:32px; justify-content:flex-end }
+.au-dgmono-fbx .au-tit { font-size:36px }
+/* especificação */
+.au-dgmono .au-dgmono-bg { inset:0 }
+.au-dgmono .au-dgmono-sp { left:24px; right:24px; justify-content:flex-end }
+.au-dgmono-sp .card { background:var(--sf); padding:0 22px 22px; display:flex; flex-direction:column; gap:14px }
+.au-dgmono-sp .h { display:flex; justify-content:space-between; padding:12px 0 10px; margin-bottom:4px; border-bottom:1px solid var(--ink); font:400 11px/1 var(--ft); letter-spacing:.04em; text-transform:uppercase; color:var(--mu) }
+.au-dgmono-sp .au-tit { font-size:42px }
+/* cota */
+.au-dgmono-fm { left:32px; width:236px }
+.au-dgmono .au-dgmono-fmf { inset:0 }
+.au-dgmono-dim { font:400 10px/1 var(--ft); color:var(--ac) }
+.au-dgmono-dim.h { left:32px; width:236px; height:10px; border-left:1px solid var(--ac); border-right:1px solid var(--ac) }
+.au-dgmono-dim.h::before { content:""; position:absolute; left:0; right:0; top:5px; border-top:1px solid var(--ac) }
+.au-dgmono-dim.h span { position:absolute; left:50%; top:-1px; transform:translateX(-50%); background:var(--bg); padding:0 6px }
+.au-dgmono-dim.v { left:278px; width:10px; border-top:1px solid var(--ac); border-bottom:1px solid var(--ac) }
+.au-dgmono-dim.v::before { content:""; position:absolute; top:0; bottom:0; left:5px; border-left:1px solid var(--ac) }
+.au-dgmono-dim.v span { position:absolute; top:50%; left:5px; transform:translate(-50%, -50%) rotate(-90deg); background:var(--bg); padding:0 6px }
+.au-dgmono-fmn { left:310px; right:32px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; padding:12px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink) } .au-dgmono-fmn > span:last-child { font:400 12px/1.7 var(--ft); color:var(--mu) }
+.au-dgmono .au-dgmono-mbx { left:32px; right:32px; justify-content:flex-start }
+/* arquivos */
+.au-dgmono .au-dgmono-abx { left:32px; right:32px; justify-content:flex-end }
+.au-dgmono-abx .au-tit { font-size:48px }
+.au-dgmono-ls { left:32px; right:32px; font:400 13px/1 var(--ft) }
+.au-dgmono-ls .hd { display:flex; justify-content:space-between; padding:0 0 8px; border-bottom:1px solid var(--ink); font-size:11px; color:var(--mu); text-transform:uppercase; letter-spacing:.04em }
+.au-dgmono-ls .r { display:flex; align-items:center; gap:14px; border-bottom:1px solid #15151526; padding:8px 0 }
+.au-dgmono .au-dgmono-lf { position:relative; height:100%; aspect-ratio:1 }
+.au-dgmono-ls .r span { flex:1 } .au-dgmono-ls .r em { font-style:normal; color:var(--mu); font-size:11px }
+.au-dgmono-ls .r:first-of-type span { color:var(--ac) }
+/* régua */
+.au-dgmono-veu { inset:0; background:linear-gradient(180deg, #151515aa 0, #15151526 26%, #151515c4 56%, #151515f2 100%) }
+.au-dgmono-rg { pointer-events:none } .au-dgmono-rg.v { left:12px; top:60px; bottom:60px; width:8px; background:repeating-linear-gradient(180deg, #ffffff88 0 1px, transparent 1px 12px) }
+.au-dgmono-rg.hz { left:60px; right:60px; bottom:12px; height:8px; background:repeating-linear-gradient(90deg, #ffffff88 0 1px, transparent 1px 12px) }
+.au-dgmono .au-dgmono-obx { left:32px; right:32px; justify-content:flex-end }
+.au-dgmono-obx .au-tit { color:#fff; font-size:46px } .au-dgmono-obx .au-sub { color:#ffffffc4 } .au-dgmono-obx .au-tag { color:#7FD8BE }
+.au-dgmono.au-v-overlay .hl, .au-dgmono.au-v-spec .au-dgmono-obx .hl { color:#7FD8BE; text-decoration-color:#7FD8BE }
+/* meia página */
+.au-dgmono-half { right:0; top:0; bottom:0; width:50%; padding:14px; }
+.au-dgmono .au-dgmono-hf { inset:14px; }
+.au-dgmono-half::after { content:""; position:absolute; inset:8px; border:1px solid var(--ink); pointer-events:none }
+.au-dgmono-sec { left:32px; font:500 30px/1.1 var(--ft); color:var(--ac) } .au-dgmono-sec span { font:400 11px/1 var(--ft); color:var(--mu); letter-spacing:.06em }
+.au-dgmono .au-dgmono-dbx { left:32px; right:calc(50% + 14px); justify-content:flex-end }
+.au-dgmono-dbx .au-tit { font-size:34px }
+/* miolos */
+.au-dgmono-m { position:absolute; inset:0 } .au-dgmono-m > * { position:absolute }
+.au-dgmono .au-dgmono-mt { font-size:48px; color:var(--ink) }
+.au-dgmono .au-dgmono-md { font:400 22px/1.6 var(--fb); color:#3A3A36; text-wrap:pretty }
+.story .au-dgmono-md { font-size:25px } .story .au-dgmono-mt { font-size:56px }
+.au-dgmono-sn { left:32px; font:500 14px/1 var(--ft); color:var(--ac) }
+.au-dgmono .au-dgmono-sb { left:32px; right:32px; justify-content:center; gap:20px }
+.au-dgmono-sb .au-dgmono-mt { font-size:58px }
+.au-dgmono-sb .rule { height:1px; background:var(--ink); width:64px }
+.au-dgmono .au-dgmono-lg { left:32px; right:32px; justify-content:center; gap:22px; font-family:var(--ft) }
+.au-dgmono-lg .l { display:grid; grid-template-columns:26px 1fr; gap:10px; align-items:start }
+.au-dgmono-lg .p { font:500 20px/1.5 var(--ft); color:var(--ac) }
+.au-dgmono .au-dgmono-lt { font-size:44px; padding-top:0 }
+.au-dgmono-lg .l.a { padding-left:0; border-left:0 } .au-dgmono-lg .l.a .au-dgmono-md { font-family:var(--ft); font-size:18px; line-height:1.6; color:#3A3A36; background:var(--sf); border:1px solid #15151526; padding:16px 18px }
+.au-dgmono-lg .cur { display:inline-block; width:12px; height:22px; background:var(--ac); margin-top:4px }
+.au-dgmono .au-dgmono-kb { left:32px; right:32px; justify-content:flex-end }
+.au-dgmono .au-dgmono-big { font-size:140px; font-weight:500; color:var(--ac); letter-spacing:-.06em; line-height:1; white-space:nowrap }
+.au-dgmono-asc { left:32px; right:32px; height:20px; display:flex; gap:3px; align-items:stretch } .au-dgmono-asc i { flex:1; background:#15151517 } .au-dgmono-asc i.on { background:var(--ac) }
+.au-dgmono-asc span { flex:none; margin-left:10px; font:500 14px/20px var(--ft); color:var(--ac) }
+.au-dgmono .au-dgmono-kt { left:32px; right:32px; justify-content:flex-start; padding-top:20px; border-top:1px solid var(--ink) }
+.au-dgmono .au-dgmono-cd { left:32px; right:32px; justify-content:center; gap:0 }
+.au-dgmono-cd .ref { font:400 13px/1.2 var(--ft); color:var(--mu); padding:0 0 10px } .au-dgmono .au-dgmono-lei { color:var(--ac); font:500 13px/1.2 var(--ft) }
+.au-dgmono-cd .blk { position:relative; background:var(--sf); border:1px solid #15151533; padding:26px 24px 28px; display:flex; flex-direction:column; gap:16px }
+.au-dgmono-cd .au-dgmono-mira { inset:6px }
+.au-dgmono-cd .au-dgmono-mt { font-size:52px }
+.au-dgmono .au-dgmono-tb { left:32px; right:32px; justify-content:center; gap:0; border-top:1px solid var(--ink) }
+.au-dgmono-tb .r { display:grid; grid-template-columns:92px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid #15151526; font:400 14px/1.3 var(--ft); align-items:baseline }
+.au-dgmono-tb .k { font:400 12px/1.3 var(--ft); color:var(--mu) }
+.au-dgmono-tb .r.t { padding:18px 0 } .au-dgmono-tb .r.t .au-dgmono-mt { font-size:40px; color:var(--ac) }
+.au-dgmono-tb .r.d { padding:18px 0; border-bottom:1px solid var(--ink) }
+.au-dgmono-pg { left:32px; right:32px; font:400 18px/1 var(--ft); color:var(--mu); white-space:nowrap; letter-spacing:-.02em } .au-dgmono-pg .on { color:var(--ac) }
+.au-dgmono .au-dgmono-pb { left:32px; right:32px; justify-content:center; gap:18px }
+.au-dgmono-pb .k { font:500 13px/1 var(--ft); color:var(--ac) }
+.au-dgmono .au-dgmono-pt { font-size:62px }
+.story .au-dgmono-pt { font-size:60px }
+.au-dgmono-mf { left:32px; right:32px }
+.au-dgmono .au-dgmono-mff { inset:0 }
+.au-dgmono .au-dgmono-fb2 { left:32px; right:32px; justify-content:flex-start }
+/* fim */
+.au-dgmono .au-dgmono-fim { left:32px; right:32px; justify-content:flex-end; gap:16px }
+.au-dgmono .au-dgmono-fmt { font-size:54px } .au-dgmono .au-dgmono-fms { font:400 18px/1.55 var(--fb); color:var(--mu) }
+.au-dgmono-keys { left:32px; right:32px; display:flex; gap:10px; padding:18px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink) }
+.au-dgmono-keys span { flex:1; display:flex; align-items:center; gap:10px; font:400 14px/1 var(--ft) }
+.au-dgmono-keys kbd { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--ink); border-bottom-width:3px; border-radius:5px; font:500 14px/1 var(--ft); background:var(--sf) }
+.au-dgmono-keys span:first-child kbd { background:var(--ac); color:#fff; border-color:var(--ac) }
+.au-dgmono-ass { left:32px; right:32px; display:flex; flex-direction:column; gap:6px; font:400 12px/1.2 var(--ft) }
+.au-dgmono-ass .k { color:var(--mu) } .au-dgmono-ass b { font:500 20px/1.2 var(--ft); letter-spacing:-.03em } .au-dgmono-ass .au-marca { color:var(--ac) }

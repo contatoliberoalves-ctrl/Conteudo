@@ -1,0 +1,22 @@
+/* Autorais · base comum (cada identidade desenha o resto em autorais-*.css, sempre com o prefixo .au-<id>) */
+.mx.au, .mx.au.story { padding:0; display:block; background:var(--bg); color:var(--ink); font-family:var(--fb); font-size:17px; line-height:1.4; letter-spacing:0; font-weight:400 }
+.mx.au > * { position:absolute; z-index:auto }
+.mx.au * { box-sizing:border-box }
+.au .au-fit { font-family:var(--ft); font-weight:var(--tw); text-transform:var(--tt); letter-spacing:var(--tl); line-height:var(--lh); overflow-wrap:break-word; hyphens:manual }
+.au .au-b { overflow-wrap:break-word }
+.au .au-foto { overflow:hidden; background:var(--p1) }
+.au .au-foto img, .au .au-foto .au-ph { width:100%; height:100%; object-fit:cover; object-position:calc(50% + var(--fx, 0) * 1%) calc(50% + var(--fy, 0) * 1%); display:block; transform:scale(var(--fz, 1)) }
+.au .au-phi { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); font:600 11px/1.2 var(--fb); font-style:normal; color:#fff; background:#0009; padding:5px 9px; border-radius:6px; white-space:nowrap; pointer-events:none }
+.au .au-foto { position:absolute }
+/* Destaques do título */
+.au.au-hl-cor .hl { color:var(--ac) }
+.au.au-hl-italico .hl { font-family:var(--fs); font-style:italic; font-weight:400; text-transform:none }
+.au.au-hl-sublinhado .hl { text-decoration:underline; text-decoration-color:var(--ac); text-decoration-thickness:.08em; text-underline-offset:.13em }
+.au.au-hl-marcatexto .hl { background:linear-gradient(transparent 55%, color-mix(in srgb, var(--ac) 70%, transparent) 55% 92%, transparent 92%); -webkit-box-decoration-break:clone; box-decoration-break:clone }
+.au.au-hl-caixa .hl { background:var(--ac); color:var(--on); padding:0 .1em; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+/* Elementos que o editor liga e desliga */
+.au.el-sem-tag .au-tag, .au.el-sem-sub .au-sub, .au.el-sem-marca .au-marca, .au.el-sem-pag .au-pag, .au.el-sem-deco .au-deco, .au.el-sem-selo .au-selo { display:none !important }
+/* Grão opcional (a identidade liga com --grao) */
+.mx.au::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:60; opacity:var(--grao, 0); mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") }
+.mx.au.sem-grao::after { display:none }
